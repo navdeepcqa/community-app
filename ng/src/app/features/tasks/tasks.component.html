@@ -1,0 +1,341 @@
+<div class="content-container">
+  <ul class="breadcrumb">
+    <li class="active">{{ 'label.anchor.tasks' | translate }}</li>
+  </ul>
+  <div class="card">
+    <div class="content">
+      <div class="toolbar">
+        <h4>{{ 'label.heading.pendingtasks' | translate }}</h4>
+      </div>
+      <br />
+      <div class="">
+        <fieldset>
+          <mifos-api-validate />
+          <mifos-tabset>
+            <!-- Checker inbox -->
+            <ng-template [mifosTab]="'label.heading.checkerinbox' | translate" [hiddenTab]="hidden('ALL_FUNCTIONS_READ')">
+              <div class="head-affix">
+                <table class="table condensed-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <div class="form-inline">
+                          <div class="form-group">
+                            <span class="input-append grpinputicons">
+                              <input #userInput autocomplete="off" type="text" class="form-control"
+                                [attr.placeholder]="'label.input.searchbyuser' | translate"
+                                [mifosTypeahead]="appUsers()" [itemLabel]="userLabel" (selectItem)="viewUser($event)" />
+                              <button type="button" (click)="isCollapsed.set(!isCollapsed())" class="btn control btn-default"><i class="fa fa-chevron-down"></i></button>
+                              <button type="button" (click)="search()" class="btn btn-primary control"><i class="fa fa-search icon-white"></i></button>
+                            </span>
+                          </div>
+                          <div class="form-group">
+                            <span>
+                              <button type="button" class="btn btn-success" (click)="approveOrRejectChecker('approve')"><i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.approve' | translate }}</button>
+                              <button type="button" class="btn btn-danger" (click)="deleteChecker()"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}</button>
+                              <button type="button" class="btn btn-warning" (click)="approveOrRejectChecker('reject')"><i class="fa fa-times"></i>&nbsp;&nbsp;{{ 'label.button.reject' | translate }}</button>
+                            </span>
+                          </div>
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                </table>
+              </div>
+              <div [mifosCollapse]="isCollapsed()" class="blockoverlay" style="overflow-y: scroll">
+                <div class="form-group">
+                  <input type="text" mifosDatePop [formControl]="dateFrom" class="form-control" [attr.placeholder]="'label.input.fromdate' | translate" />
+                </div>
+                <div class="form-group">
+                  <div>
+                    <input type="text" mifosDatePop [formControl]="dateTo" class="form-control" [attr.placeholder]="'label.input.todate' | translate" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div>
+                    <select class="form-control" (change)="setFormData('action', $event)">
+                      <option value="">{{ 'label.all' | translate }}</option>
+                      <option value="">--{{ 'label.selectaction' | translate }}--</option>
+                      @for (action of checkerTemplate()?.['actionNames'] ?? []; track $index) {
+                        <option [value]="action">{{ action }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div>
+                    <select class="form-control" (change)="setFormData('entity', $event)">
+                      <option value="">{{ 'label.all' | translate }}</option>
+                      <option value="">--{{ 'label.selectaction' | translate }}--</option>
+                      @for (entity of checkerTemplate()?.['entityNames'] ?? []; track $index) {
+                        <option [value]="entity">{{ entity }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div>
+                    <input type="text" class="form-control" [attr.placeholder]="'label.input.resourceid' | translate" (input)="setFormData('resourceId', $event)" />
+                  </div>
+                </div>
+                <span>
+                  <a (click)="search()" class="btn btn-primary"><i class="icon-search icon-white"></i>{{ 'label.button.advancesearch' | translate }}</a>
+                  <br /><br />
+                </span>
+              </div>
+              @if (searchData()) {
+                <div>
+                  <table class="table" style="margin-top: -20px">
+                    <thead>
+                      <tr class="graybg">
+                        <th><input type="checkbox" [checked]="allChecked(checkData, searchData()!)" (click)="toggleAll(checkData, searchData()!)" /></th>
+                        <th>{{ 'label.heading.id' | translate }}</th>
+                        <th>{{ 'label.heading.madeondate' | translate }}</th>
+                        <th>{{ 'label.heading.status' | translate }}</th>
+                        <th>{{ 'label.heading.user' | translate }}</th>
+                        <th>{{ 'label.heading.action' | translate }}</th>
+                        <th>{{ 'label.heading.entity' | translate }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (data of slice(searchData()!, 'inbox'); track data['id']) {
+                        <tr class="pointer-main">
+                          <td><input type="checkbox" [checked]="checkData[data['id']]" (change)="check(checkData, data['id'], $event)" /></td>
+                          <td class="pointer" (click)="routeTo(data['id'])">{{ data['id'] }}</td>
+                          <td class="pointer" (click)="routeTo(data['id'])">{{ data['madeOnDate'] | dateFormat }}</td>
+                          <td class="pointer" (click)="routeTo(data['id'])">{{ data['processingResult'] }}</td>
+                          <td class="pointer" (click)="routeTo(data['id'])">{{ data['maker'] }}</td>
+                          <td class="pointer" (click)="routeTo(data['id'])">{{ data['actionName'] }}</td>
+                          <td class="pointer" (click)="routeTo(data['id'])">{{ data['entityName'] }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+              <div class="text-center">
+                <mifos-pagination [page]="page('inbox')" [totalItems]="searchData()?.length ?? 0" [itemsPerPage]="perPage" (pageChange)="setPage('inbox', $event)" />
+              </div>
+            </ng-template>
+
+            <!-- Client approval -->
+            <ng-template [mifosTab]="'label.heading.clientapproval' | translate" [hiddenTab]="hidden('READ_CLIENT')">
+              <div class="head-affix">
+                <table class="table condensed-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <input [value]="filterText()" (input)="filterText.set($any($event.target).value)" type="text" class="input-sm form-control"
+                          [attr.placeholder]="'label.input.filterbyname' | translate" />
+                      </th>
+                      <th>
+                        <button type="button" class="btn btn-success" (click)="approveClient()" [mifosHasPermission]="'ACTIVATE_CLIENT'">
+                          <i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.approve' | translate }}
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                </table>
+              </div>
+              @for (g of groupedClients(); track g.officeName; let gi = $index) {
+                @let rows = pendingClients(g.clients);
+                <div>
+                  <table class="table condensed-table">
+                    <tr>
+                      <td><strong>{{ g.officeName }}</strong></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <table class="table condensed-table">
+                          <thead>
+                            <tr class="graybg">
+                              <th><input type="checkbox" [checked]="allChecked(approveData, g.clients)" (click)="toggleAll(approveData, g.clients)" /></th>
+                              <th>{{ 'label.heading.name' | translate }}</th>
+                              <th>{{ 'label.heading.accnum' | translate }}</th>
+                              <th>{{ 'label.heading.staff' | translate }}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (client of slice(rows, '_' + gi); track client['id']) {
+                              <tr class="pointer-main">
+                                <td><input type="checkbox" [checked]="approveData[client['id']]" (change)="check(approveData, client['id'], $event)" /></td>
+                                <td class="pointer" (click)="routeToClient(client['id'])">{{ client['displayName'] }}</td>
+                                <td class="pointer" (click)="routeToClient(client['id'])">{{ client['accountNo'] }}</td>
+                                <td class="pointer" (click)="routeToClient(client['id'])">{{ client['staffName'] }}</td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                  <div class="text-center">
+                    <mifos-pagination [page]="page('_' + gi)" [totalItems]="rows.length" [itemsPerPage]="perPage" (pageChange)="setPage('_' + gi, $event)" />
+                  </div>
+                </div>
+              }
+            </ng-template>
+
+            <!-- Loan approval -->
+            <ng-template [mifosTab]="'label.heading.loanapproval' | translate" [hiddenTab]="hidden('READ_LOAN')">
+              <div class="head-affix">
+                <table class="table condensed-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <input [value]="filterText1()" (input)="filterText1.set($any($event.target).value)" type="text" class="input-sm form-control"
+                          [attr.placeholder]="'label.input.filterbyname' | translate" />
+                      </th>
+                      <th>
+                        <button type="button" class="btn btn-success" (click)="approveLoan()" [mifosHasPermission]="'APPROVE_LOAN'">
+                          <i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.approve' | translate }}
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                </table>
+              </div>
+              @for (office of loanOffices(); track office['id']; let oi = $index) {
+                @let rows = filtered(office['loans'], filterText1());
+                <div>
+                  <table class="table condensed-table">
+                    <tr [class.ng-hide]="!(office['loans'].length > 0)">
+                      <td><strong>{{ office['name'] }}</strong></td>
+                    </tr>
+                    <tr [class.ng-hide]="!(office['loans'].length > 0)">
+                      <td>
+                        <table class="table condensed-table">
+                          <thead>
+                            <tr class="graybg">
+                              <th><input type="checkbox" [checked]="allChecked(loanTemplate, office['loans'])" (click)="toggleAll(loanTemplate, office['loans'])" /></th>
+                              <th>{{ 'label.heading.client' | translate }}</th>
+                              <th>{{ 'label.heading.loan' | translate }}</th>
+                              <th>{{ 'label.heading.amount' | translate }}</th>
+                              <th>{{ 'label.heading.loanpurpose' | translate }}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (loan of slice(rows, '__' + oi); track loan['id']) {
+                              <tr>
+                                <td><input type="checkbox" [checked]="loanTemplate[loan['id']]" (change)="check(loanTemplate, loan['id'], $event)" /></td>
+                                <td class="pointer"><a [attr.href]="'#/viewclient/' + loan['clientId']">{{ loan['clientName'] }}</a></td>
+                                <td class="pointer"><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['loanProductName'] }}({{ loan['accountNo'] }})</a></td>
+                                <td class="pointer">{{ loan['principal'] | ngNumber }}</td>
+                                <td class="pointer">{{ loan['loanPurposeName'] }}</td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                  <div class="text-center">
+                    <mifos-pagination [page]="page('__' + oi)" [totalItems]="rows.length" [itemsPerPage]="perPage" (pageChange)="setPage('__' + oi, $event)" />
+                  </div>
+                </div>
+              }
+            </ng-template>
+
+            <!-- Loan disbursal -->
+            <ng-template [mifosTab]="'label.heading.loandisbursal' | translate" [hiddenTab]="hidden('READ_LOAN')">
+              <div class="head-affix">
+                <table class="table condensed-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <input [value]="filterText2()" (input)="filterText2.set($any($event.target).value)" type="text" class="input-sm form-control"
+                          [attr.placeholder]="'label.input.filterbyname' | translate" />
+                      </th>
+                      <th>
+                        <button type="button" class="btn btn-success" (click)="disburseLoan()" [mifosHasPermission]="'APPROVE_LOAN'">
+                          <i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.disburse' | translate }}
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                </table>
+              </div>
+              <div>
+                <table class="table condensed-table">
+                  <thead>
+                    <tr class="graybg">
+                      <th><input type="checkbox" [checked]="allChecked(loanDisbursalTemplate, loans())" (click)="toggleAll(loanDisbursalTemplate, loans())" /></th>
+                      <th>{{ 'label.heading.client' | translate }}</th>
+                      <th>{{ 'label.heading.loanaccountnum' | translate }}</th>
+                      <th>{{ 'label.heading.loanproduct' | translate }}</th>
+                      <th>{{ 'label.heading.principal' | translate }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (loan of slice(disbursalLoans(), 'loan-disbursal'); track loan['id']) {
+                      <tr>
+                        <td><input type="checkbox" [checked]="loanDisbursalTemplate[loan['id']]" (change)="check(loanDisbursalTemplate, loan['id'], $event)" /></td>
+                        <td><a [attr.href]="'#/viewclient/' + loan['clientId']">{{ loan['clientName'] }}</a></td>
+                        <td><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['accountNo'] }}</a></td>
+                        <td><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['loanProductName'] }}</a></td>
+                        <td>{{ loan['principal'] | ngNumber }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-center">
+                <mifos-pagination [page]="page('loan-disbursal')" [totalItems]="disbursalLoans().length" [itemsPerPage]="perPage" (pageChange)="setPage('loan-disbursal', $event)" />
+              </div>
+            </ng-template>
+
+            <!-- Reschedule loan -->
+            <ng-template [mifosTab]="'label.heading.rescheduleloan' | translate" [hiddenTab]="hidden('RESCHEDULE_LOAN')">
+              <div class="head-affix">
+                <table class="table condensed-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <input [value]="filterText2()" (input)="filterText2.set($any($event.target).value)" type="text" class="input-sm form-control"
+                          [attr.placeholder]="'label.input.filterbyname' | translate" />
+                      </th>
+                      <th>
+                        <button type="button" class="btn btn-success" (click)="approveBulkLoanReschedule()" [mifosHasPermission]="'APPROVE_LOANRESCHEDULE'">
+                          <i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.approve' | translate }}
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                </table>
+              </div>
+              <div>
+                <table class="table condensed-table">
+                  <thead>
+                    <tr class="graybg">
+                      <th><input type="checkbox" [checked]="allChecked(rescheduleChecks, rescheduleData())" (click)="toggleAll(rescheduleChecks, rescheduleData())" /></th>
+                      <th>{{ 'label.heading.client' | translate }}</th>
+                      <th>{{ 'label.heading.reschulerequest' | translate }}</th>
+                      <th>{{ 'label.heading.loanaccountnum' | translate }}</th>
+                      <th>{{ 'label.heading.reschedulefrom' | translate }}</th>
+                      <th>{{ 'label.heading.reschedulereason' | translate }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (r of slice(rescheduleRows(), 'rescheduleLoan'); track r['id']) {
+                      <tr>
+                        <td><input type="checkbox" [checked]="rescheduleChecks[r['id']]" (change)="check(rescheduleChecks, r['id'], $event)" /></td>
+                        <td><a [attr.href]="'#/viewclient/' + r['clientId']">{{ r['clientName'] }}</a></td>
+                        <td><a [attr.href]="'#/loans/' + r['loanId'] + '/viewreschedulerequest/' + r['id']">{{ r['id'] }}</a></td>
+                        <td><a [attr.href]="'#/viewloanaccount/' + r['loanId']">{{ r['loanAccountNumber'] }}</a></td>
+                        <td><a>{{ r['rescheduleFromDate'] | dateFormat }}</a></td>
+                        <td><a>{{ r['rescheduleReasonCodeValue']?.['name'] }}</a></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div class="text-center">
+                <mifos-pagination [page]="page('rescheduleLoan')" [totalItems]="rescheduleRows().length" [itemsPerPage]="perPage" (pageChange)="setPage('rescheduleLoan', $event)" />
+              </div>
+            </ng-template>
+          </mifos-tabset>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>

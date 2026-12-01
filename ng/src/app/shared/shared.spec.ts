@@ -1,0 +1,73 @@
+import { FormControl, Validators } from '@angular/forms';
+import { TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
+import { parseTyped, toStruct } from './date-pop.directive';
+import { FormValidateComponent } from './form-validate.component';
+import { pageList } from './pagination.component';
+import { dotRemove, formatFineractDate, prettifyDataTableColumn } from './pipes';
+
+describe('pipes', () => {
+  it('formats Fineract date arrays with the given format', () => {
+    expect(formatFineractDate([2024, 1, 5], 'dd MMMM yyyy', null)).toBe('05 January 2024');
+    expect(formatFineractDate(null, 'dd MMMM yyyy', null)).toBe('');
+  });
+
+  it('delegates to the legacy dateFilter when available', () => {
+    const filter = vi.fn(() => '05 janvier 2024');
+    expect(formatFineractDate([2024, 1, 5], 'dd MMMM yyyy', filter)).toBe('05 janvier 2024');
+    expect(filter).toHaveBeenCalled();
+  });
+
+  it('removes dots like DotRemove', () => {
+    expect(dotRemove('..Head Office')).toBe('Head Office');
+    expect(dotRemove('')).toBeUndefined();
+  });
+
+  it('prettifies data table column names', () => {
+    expect(prettifyDataTableColumn('Gender_cd_gender')).toBe('gender');
+    expect(prettifyDataTableColumn('x_cv_')).toBe('x');
+    expect(prettifyDataTableColumn('code_cd')).toBe('code');
+    expect(prettifyDataTableColumn('plain')).toBe('plain');
+  });
+});
+
+describe('pageList (dirPagination 0.9.1 algorithm)', () => {
+  it('lists all pages when they fit', () => {
+    expect(pageList(1, 3)).toEqual([1, 2, 3]);
+  });
+
+  it('adds gaps like the original', () => {
+    expect(pageList(1, 20)).toEqual([1, 2, 3, 4, 5, 6, 7, '...', 20]);
+    expect(pageList(10, 20)).toEqual([1, '...', 8, 9, 10, 11, 12, '...', 20]);
+    expect(pageList(20, 20)).toEqual([1, '...', 14, 15, 16, 17, 18, 19, 20]);
+  });
+});
+
+describe('date-pop helpers', () => {
+  it('parses typed text like the legacy datepicker', () => {
+    expect((parseTyped('05 January 2024') as Date).getDate()).toBe(5);
+    expect(parseTyped('not a date')).toBe('not a date');
+    expect(parseTyped('')).toBeNull();
+  });
+
+  it('converts limits to NgbDateStruct', () => {
+    expect(toStruct([2024, 2, 3])).toEqual({ year: 2024, month: 2, day: 3 });
+    expect(toStruct(new Date(2024, 1, 3))).toEqual({ year: 2024, month: 2, day: 3 });
+    expect(toStruct(null)).toBeNull();
+  });
+});
+
+describe('FormValidateComponent', () => {
+  beforeEach(() => TestBed.configureTestingModule({ providers: [provideTranslateService({ fallbackLang: 'en' })] }));
+
+  it('shows the required message only after a submit attempt', () => {
+    const fixture = TestBed.createComponent(FormValidateComponent);
+    const control = new FormControl('', Validators.required);
+    fixture.componentRef.setInput('control', control);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('small.error')).toBeNull();
+    fixture.componentRef.setInput('submitted', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('small.error').textContent).toContain('label.requirefield');
+  });
+});

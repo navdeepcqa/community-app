@@ -17,7 +17,7 @@ import { openLegacyModal } from '../../shared/legacy-modal';
   preserveWhitespaces: true,
   imports: [TranslatePipe, ApiValidateComponent],
   template: `
-    <div class="modal-header silver">
+    <div class="modal-header silver" tabindex="-1" ngbAutofocus>
       <h3 class="bolder">{{ title | translate }}</h3>
     </div>
     <div class="modal-body">

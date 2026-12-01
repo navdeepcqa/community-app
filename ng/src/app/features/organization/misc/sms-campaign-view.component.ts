@@ -37,7 +37,7 @@ type CampaignCommand = 'activate' | 'close' | 'reactivate' | 'delete';
   preserveWhitespaces: true,
   imports: [FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent],
   template: `
-    <form #f="ngForm" [attr.name]="formName()" novalidate="" (submit)="$event.preventDefault()">
+    <form #f="ngForm" [attr.name]="formName()" tabindex="-1" ngbAutofocus novalidate="" (submit)="$event.preventDefault()">
       <mifos-api-validate />
       <div class="modal-dialog">
         <div class="modal-header silver">

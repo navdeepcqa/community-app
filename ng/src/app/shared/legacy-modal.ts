@@ -7,6 +7,10 @@ import { NgbModal, NgbModalOptions, NgbModalRef } from '@ng-bootstrap/ng-bootstr
  * backdrop only as `.modal-backdrop.in` (opacity .5). ng-bootstrap renders Bootstrap 5 classes (`d-block`, `show`),
  * so without this the dialog is in the DOM but transparent. Same approach as slice S4's legacy modal styling, made
  * shared: add the Bootstrap 3 `in` class to window and backdrop, and give the window `display:block`.
+ *
+ * Focus: UI Bootstrap focuses the dialog itself; ng-bootstrap focuses `[ngbAutofocus]` or else the first focusable
+ * element (which opens a date picker on a date field). Dialog templates therefore put `tabindex="-1" ngbAutofocus`
+ * on their root element.
  */
 let stylesAdded = false;
 
@@ -18,7 +22,9 @@ export function addLegacyModalStyles(doc: Document = document): void {
   stylesAdded = true;
   const style = doc.createElement('style');
   style.setAttribute('data-mifos', 'legacy-modal');
-  style.textContent = 'ngb-modal-window.modal{display:block;overflow-y:auto}ngb-modal-backdrop.modal-backdrop{position:fixed;inset:0}';
+  style.textContent =
+    'ngb-modal-window.modal{display:block;overflow-y:auto}ngb-modal-backdrop.modal-backdrop{position:fixed;inset:0}' +
+    '[ngbautofocus]:focus{outline:none}';
   doc.head.appendChild(style);
 }
 

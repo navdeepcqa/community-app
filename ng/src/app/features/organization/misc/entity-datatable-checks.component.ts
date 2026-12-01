@@ -27,7 +27,7 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
   preserveWhitespaces: true,
   imports: [FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, FormValidateComponent],
   template: `
-    <form #f="ngForm" name="createdatatablecheckform" novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
+    <form #f="ngForm" name="createdatatablecheckform" tabindex="-1" ngbAutofocus novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
       <mifos-api-validate />
       <div class="modal-dialog">
         <div class="modal-header silver">
@@ -144,7 +144,7 @@ export class CreateDatatableCheckComponent implements OnInit {
   preserveWhitespaces: true,
   imports: [TranslatePipe, ApiValidateComponent],
   template: `
-    <form name="deletedatatablecheck" novalidate="" (submit)="$event.preventDefault()">
+    <form name="deletedatatablecheck" tabindex="-1" ngbAutofocus novalidate="" (submit)="$event.preventDefault()">
       <mifos-api-validate />
       <div class="modal-dialog">
         <div class="modal-header silver">

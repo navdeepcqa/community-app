@@ -8,18 +8,28 @@ import { DIGITS_PATTERN, NAME_PATTERN, cleanBody, fieldContains, statusLookup, y
 import { orderByKey } from './provisioning/provisioning.component';
 import { S2_ROUTES, S2_SCREENS, routeTemplate } from './s2-routes';
 import { recurrenceOf } from './settings/org-settings.component';
+import { legacyParams, toReportField } from './misc/sms-campaign-edit.component';
+import { SMS_TABS } from './misc/sms-campaign-view.component';
 
 describe('S2 route table', () => {
-  it('migrates 52 of the 55 appendix A routes, each path once, each screen registered', () => {
-    expect(S2_ROUTES.length).toBe(52);
-    expect(new Set(S2_ROUTES.map((r) => r.path)).size).toBe(52);
+  it('migrates all 55 appendix A routes, each path once, each screen registered', () => {
+    expect(S2_ROUTES.length).toBe(55);
+    expect(new Set(S2_ROUTES.map((r) => r.path)).size).toBe(55);
     for (const r of S2_ROUTES) {
       expect(S2_SCREENS[r.screen], r.screen).toBeTypeOf('function');
     }
-    const ids = S2_ROUTES.map((r) => r.id);
-    expect(ids).not.toContain('S2-R033');
-    expect(ids).not.toContain('S2-R034');
-    expect(ids).not.toContain('S2-R035');
+    const ids = new Set(S2_ROUTES.map((r) => r.id));
+    for (let i = 1; i <= 55; i++) {
+      expect(ids.has('S2-R' + String(i).padStart(3, '0'))).toBe(true);
+    }
+  });
+
+  it('SMS campaign helpers', () => {
+    const f = toReportField(['OfficeIdSelectOne', 'officeId', 'Office', 'select', 'number', '0', 'Y', 'N', null]);
+    expect(f.inputName).toBe('R_officeId');
+    expect(f.parentParameterName).toBeNull();
+    expect(legacyParams({ b: 2, a: 'x', c: undefined, d: { k: 1 } }).toString()).toBe('a=x&b=2&d=%7B%22k%22:1%7D');
+    expect(SMS_TABS.map((t) => t.status)).toEqual([100, 150, 200, 300, 400]);
   });
 
   it("builds the AngularJS template for S1's lazy <mifos-route> host", () => {

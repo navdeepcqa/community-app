@@ -44,6 +44,9 @@ export const S2_SCREENS: Record<string, ScreenLoader> = {
   'bulk-import': () => import('./bulkimport/bulk-import.component').then((m) => m.BulkImportComponent),
   'bulk-loan': () => import('./misc/bulk-loan.component').then((m) => m.BulkLoanComponent),
   'sms-campaigns': () => import('./misc/sms-campaigns.component').then((m) => m.SmsCampaignsComponent),
+  'sms-campaign-create': () => import('./misc/sms-campaign-edit.component').then((m) => m.SmsCampaignCreateComponent),
+  'sms-campaign-edit': () => import('./misc/sms-campaign-edit.component').then((m) => m.SmsCampaignEditComponent),
+  'sms-campaign-view': () => import('./misc/sms-campaign-view.component').then((m) => m.SmsCampaignViewComponent),
   'entity-datatable-checks': () => import('./misc/entity-datatable-checks.component').then((m) => m.EntityDatatableChecksComponent),
 };
 
@@ -124,8 +127,19 @@ export const S2_ROUTES: MigratedRoute[] = [
     inputs: { criteriaId: 'criteriaId' },
   },
   { id: 'S2-R032', path: '/smscampaigns', screen: 'sms-campaigns' },
-  // S2-R033 /createsmscampaign, S2-R034 /viewsmscampaign/:campaignId, S2-R035 /editsmscampaign/:campaignId stay on
-  // AngularJS for now (angular-wizard + uib-tabset + PaginatorService); see build-s2.md "Deferred".
+  { id: 'S2-R033', path: '/createsmscampaign', screen: 'sms-campaign-create' },
+  {
+    id: 'S2-R034',
+    path: '/viewsmscampaign/:campaignId',
+    screen: 'sms-campaign-view',
+    inputs: { campaignId: 'campaignId' },
+  },
+  {
+    id: 'S2-R035',
+    path: '/editsmscampaign/:campaignId',
+    screen: 'sms-campaign-edit',
+    inputs: { campaignId: 'campaignId' },
+  },
   { id: 'S2-R036', path: '/entitydatatablechecks', screen: 'entity-datatable-checks' },
   ...BULK,
   { id: 'S2-R055', path: '/bulkimport', screen: 'bulk-import-home' },

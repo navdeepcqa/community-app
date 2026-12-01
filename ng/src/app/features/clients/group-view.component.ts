@@ -240,7 +240,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                           <div class="col-md-5 meeting">
                             <div class="alert alert-warning" role="alert">
                               <table>
-                                <tr>
+                                <tbody><tr>
                                   <th>{{ 'label.heading.nextmeetingon' | translate }}</th>
                                   <td>
                                     <span class="padded-td"
@@ -260,7 +260,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                 <tr [class.ng-hide]="g.status?.value !== 'Closed'">
                                   <th>{{ 'label.heading.closedate' | translate }}</th>
                                   <td><span class="padded-td">{{ g.timeline?.closedOnDate | dateFormat }}</span></td>
-                                </tr>
+                                </tr></tbody>
                               </table>
                             </div>
                           </div>
@@ -525,7 +525,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                           <div class="">
                             <h4><strong>{{ g.name }} {{ 'label.heading.details' | translate }}</strong></h4>
                             <table class="table-minified">
-                              <tr [class.ng-hide]="!g.activationDate">
+                              <tbody><tr [class.ng-hide]="!g.activationDate">
                                 <th>{{ 'label.heading.activationdate' | translate }}</th>
                                 <td><span class="padded-td">{{ g.activationDate | dateFormat }}</span></td>
                               </tr>
@@ -542,16 +542,16 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                 <td>
                                   <span class="padded-td"><a class="list-group-item-text" [attr.href]="'#/viewcenter/' + (g.centerId ?? '')">{{ g.centerName }}</a></span>
                                 </td>
-                              </tr>
+                              </tr></tbody>
                             </table>
                             <h4><strong>{{ 'label.heading.summary' | translate }}</strong></h4>
                             <table class="table-minified">
-                              @for (row of summaryRows; track row[1]) {
+                              <tbody>@for (row of summaryRows; track row[1]) {
                                 <tr>
                                   <th>{{ row[0] | translate }}</th>
                                   <td>{{ summary()?.[row[1]] }}</td>
                                 </tr>
-                              }
+                              }</tbody>
                             </table>
                           </div>
                         </div>
@@ -640,11 +640,11 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                     <br />
                     <div [class.ng-hide]="!dt()?.isData">
                       <table class="table" [class.ng-hide]="!dt()?.isMultirow">
-                        <thead>
+                        <thead><tr>
                           @for (column of dt()?.details?.columnHeaders ?? []; track $index) {
                             <th>{{ column.columnName | prettifyDataTableColumn }}</th>
                           }
-                        </thead>
+                        </tr></thead>
                         <tbody>
                           @for (data of dt()?.details?.data ?? []; track $index) {
                             <tr class="pointer-main">
@@ -656,12 +656,12 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                         </tbody>
                       </table>
                       <table class="table table-bordered" [class.ng-hide]="dt()?.isMultirow">
-                        @for (value of dt()?.singleRow ?? []; track $index) {
+                        <tbody>@for (value of dt()?.singleRow ?? []; track $index) {
                           <tr>
                             <td class="graybg table-font-nav">{{ value.key | prettifyDataTableColumn }}</td>
                             <td><span class="padded-td">{{ value.value }}</span></td>
                           </tr>
-                        }
+                        }</tbody>
                       </table>
                     </div>
                   </div>

@@ -656,7 +656,7 @@ export class ClientCollateralEditComponent implements OnInit {
         <div class="row">
           <div class="col-md-6">
             <table class="table table-bordered table-striped">
-              <tr>
+              <tbody><tr>
                 <td>{{ 'label.heading.name' | translate }}</td>
                 <td>{{ collateral()?.name }}</td>
               </tr>
@@ -671,7 +671,7 @@ export class ClientCollateralEditComponent implements OnInit {
               <tr>
                 <td>{{ 'label.heading.totalCollateralValue' | translate }}</td>
                 <td>{{ collateral()?.totalCollateral }}</td>
-              </tr>
+              </tr></tbody>
             </table>
           </div>
         </div>

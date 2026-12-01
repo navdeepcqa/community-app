@@ -80,7 +80,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
             <div class="form-group">
               <label class="control-label offset2"><h3>{{ 'label.heading.attachmeeting' | translate }}</h3></label>
               <table class="form-horizontal width40">
-                <tr>
+                <tbody><tr>
                   <td class="width40">
                     <label class="control-label">{{ 'label.input.meetingstartdate' | translate }} <span class="required">*</span></label>
                   </td>
@@ -95,13 +95,13 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                   <td>
                     <input type="checkbox" [checked]="formData.repeating === true" (change)="formData.repeating = $any($event.target).checked" />
                   </td>
-                </tr>
+                </tr></tbody>
               </table>
               <span [class.ng-hide]="!formData.repeating"
                 ><label class="control-label offset2 paddedtop"><h4 class="paddedleft paddedtop">{{ 'label.heading.repeatdetails' | translate }}</h4></label></span
               >
               <table class="width40" [class.ng-hide]="!formData.repeating">
-                <tr>
+                <tbody><tr>
                   <td class="width30">
                     <label class="control-label">{{ 'label.input.repeats' | translate }} </label>
                     <select class="input-sm form-control" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
@@ -121,10 +121,10 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                   <td class="width40">
                     <label class="paddedtop25px">{{ periodValue() }} </label>
                   </td>
-                </tr>
+                </tr></tbody>
               </table>
               <table width="40%">
-                <tr [class.ng-hide]="!formData.repeating">
+                <tbody><tr [class.ng-hide]="!formData.repeating">
                   @for (o of repeatsOnOptions(); track o.value) {
                     <td [class.ng-hide]="formData.frequency != '2'">
                       <input type="radio" name="repeatsOnDay" [checked]="formData.repeatsOnDay == o.value" (change)="formData.repeatsOnDay = o.value" />
@@ -132,7 +132,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                     </td>
                     <td></td>
                   }
-                </tr>
+                </tr></tbody>
               </table>
             </div>
             <div class="col-md-offset-1">
@@ -919,7 +919,7 @@ export class AssignStaffComponent implements OnInit {
               <div [class.ng-hide]="!destinationGroup()">
                 @if (view() === 1) {
                   <table>
-                    <tr>
+                    <tbody><tr>
                       <td>
                         <h3>{{ 'label.heading.destinationgroupdetails' | translate }}</h3>
                       </td>
@@ -943,7 +943,7 @@ export class AssignStaffComponent implements OnInit {
                     <tr>
                       <td>{{ 'label.heading.externalid' | translate }}</td>
                       <td>{{ groupdata()?.externalId }}</td>
-                    </tr>
+                    </tr></tbody>
                   </table>
                 }
               </div>

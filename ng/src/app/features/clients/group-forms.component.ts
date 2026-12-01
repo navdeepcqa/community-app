@@ -167,7 +167,7 @@ interface WizardStep {
                           <div class="paddedtop10">
                             <p>{{ 'label.heading.clientdetails' | translate }}</p>
                             <table class="table">
-                              <tr>
+                              <tbody><tr>
                                 <td width="35%">{{ 'label.heading.name' | translate }}</td>
                                 <td width="65%">{{ client()?.displayName }}</td>
                               </tr>
@@ -178,7 +178,7 @@ interface WizardStep {
                               <tr>
                                 <td>{{ 'label.heading.office' | translate }}</td>
                                 <td>{{ client()?.officeName }}</td>
-                              </tr>
+                              </tr></tbody>
                             </table>
                           </div>
                         </div>
@@ -503,7 +503,7 @@ export class GroupCreateComponent implements OnInit {
                     <div [class.ng-hide]="!available()" class="col-md-6 col-md-offset-1">
                       <p>{{ 'label.heading.groupdetails' | translate }}</p>
                       <table class="table">
-                        <tr>
+                        <tbody><tr>
                           <td>{{ 'label.heading.name' | translate }}</td>
                           <td>{{ client()?.displayName }}</td>
                         </tr>
@@ -514,7 +514,7 @@ export class GroupCreateComponent implements OnInit {
                         <tr>
                           <td>{{ 'label.heading.office' | translate }}</td>
                           <td>{{ client()?.officeName }}</td>
-                        </tr>
+                        </tr></tbody>
                       </table>
                     </div>
                   </div>

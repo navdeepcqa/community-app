@@ -202,7 +202,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                         <div class="col-md-6 meeting">
                           <div class="alert alert-warning" role="alert">
                             <table>
-                              <tr>
+                              <tbody><tr>
                                 <td><strong>{{ 'label.heading.nextmeetingon' | translate }}</strong></td>
                                 <td>
                                   <span class="padded-td"
@@ -221,7 +221,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                               <tr [class.ng-hide]="c.status?.value !== 'Closed'">
                                 <td><strong>{{ 'label.heading.closedate' | translate }}</strong></td>
                                 <td><span class="padded-td">{{ c.timeline?.closedOnDate | dateFormat }}</span></td>
-                              </tr>
+                              </tr></tbody>
                             </table>
                           </div>
                         </div>
@@ -286,7 +286,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                         <div class="">
                           <h4><strong>{{ c.name }} {{ 'label.heading.details' | translate }}</strong></h4>
                           <table class="table-minified">
-                            <tr [class.ng-hide]="!c.externalId">
+                            <tbody><tr [class.ng-hide]="!c.externalId">
                               <th>{{ 'label.input.externalid' | translate }}</th>
                               <td><span class="padded-td">{{ c.externalId }}</span></td>
                             </tr>
@@ -297,16 +297,16 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                             <tr [class.ng-hide]="!c.staffName">
                               <th>{{ 'label.heading.staff' | translate }}</th>
                               <td><span class="padded-td">{{ c.staffName }}</span></td>
-                            </tr>
+                            </tr></tbody>
                           </table>
                           <h4><strong>{{ 'label.heading.summary' | translate }}</strong></h4>
                           <table class="table-minified">
-                            @for (row of summaryRows; track row[1]) {
+                            <tbody>@for (row of summaryRows; track row[1]) {
                               <tr>
                                 <th>{{ row[0] | translate }}</th>
                                 <td><span class="padded-td">{{ summary()?.[row[1]] }}</span></td>
                               </tr>
-                            }
+                            }</tbody>
                           </table>
                         </div>
                       </div>
@@ -360,11 +360,11 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                   <br />
                   <div [class.ng-hide]="!dt()?.isData">
                     <table class="table" [class.ng-hide]="!dt()?.isMultirow">
-                      <thead>
+                      <thead><tr>
                         @for (column of dt()?.details?.columnHeaders ?? []; track $index) {
                           <th>{{ column.columnName | prettifyDataTableColumn }}</th>
                         }
-                      </thead>
+                      </tr></thead>
                       <tbody>
                         @for (data of dt()?.details?.data ?? []; track $index) {
                           <tr class="pointer-main">
@@ -376,12 +376,12 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                       </tbody>
                     </table>
                     <table class="table table-bordered" [class.ng-hide]="dt()?.isMultirow">
-                      @for (value of dt()?.singleRow ?? []; track $index) {
+                      <tbody>@for (value of dt()?.singleRow ?? []; track $index) {
                         <tr>
                           <td class="graybg table-font-nav">{{ value.key | prettifyDataTableColumn }}</td>
                           <td><span class="padded-td">{{ value.value }}</span></td>
                         </tr>
-                      }
+                      }</tbody>
                     </table>
                   </div>
                 </div>
@@ -650,7 +650,7 @@ export class CenterViewComponent implements OnInit {
                       <div [class.ng-hide]="!available()">
                         <p>{{ 'label.heading.groupdetails' | translate }}</p>
                         <table class="table">
-                          <tr>
+                          <tbody><tr>
                             <td class="width36">{{ 'label.heading.name' | translate }}</td>
                             <td class="width60">{{ group()?.name }}</td>
                           </tr>
@@ -661,7 +661,7 @@ export class CenterViewComponent implements OnInit {
                           <tr>
                             <td>{{ 'label.heading.office' | translate }}</td>
                             <td>{{ group()?.officeName }}</td>
-                          </tr>
+                          </tr></tbody>
                         </table>
                       </div>
                     </div>
@@ -959,7 +959,7 @@ export class CenterEditComponent implements OnInit {
                     <div [class.ng-hide]="!available()" class="col-md-6 col-md-offset-1">
                       <p>{{ 'label.heading.groupdetails' | translate }}</p>
                       <table class="table">
-                        <tr>
+                        <tbody><tr>
                           <td>{{ 'label.heading.name' | translate }}</td>
                           <td>{{ group()?.name }}</td>
                         </tr>
@@ -970,7 +970,7 @@ export class CenterEditComponent implements OnInit {
                         <tr>
                           <td>{{ 'label.heading.office' | translate }}</td>
                           <td>{{ group()?.officeName }}</td>
-                        </tr>
+                        </tr></tbody>
                       </table>
                     </div>
                   </div>

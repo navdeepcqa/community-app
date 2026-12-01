@@ -259,7 +259,7 @@ export class ClientChargePayComponent implements OnInit {
         <div class="row">
           <div class="col-md-6">
             <table class="table table-bordered table-striped">
-              <tr>
+              <tbody><tr>
                 <td>{{ 'label.heading.currency' | translate }}</td>
                 <td>{{ c?.currency?.name }}</td>
               </tr>
@@ -290,13 +290,13 @@ export class ClientChargePayComponent implements OnInit {
               <tr>
                 <td>{{ 'label.heading.outstanding' | translate }}</td>
                 <td>{{ c?.amountOutstanding | ngNumber }}</td>
-              </tr>
+              </tr></tbody>
             </table>
           </div>
         </div>
         <div class="row">
           <h3>{{ 'label.heading.transactions' | translate }}</h3>
-          <table id="transactionsTable" [class.ng-hide]="!((c?.clientTransactionDatas?.length ?? 0) > 0)" class="table table-condensed">
+          <table id="transactionsTable" [class.ng-hide]="!((c?.clientTransactionDatas?.length ?? 0) > 0)" class="table table-condensed"><tbody>
             <tr class="graybg">
               <th>{{ 'label.heading.id' | translate }}</th>
               <th>{{ 'label.heading.officeName' | translate }}</th>
@@ -321,7 +321,7 @@ export class ClientChargePayComponent implements OnInit {
                   }
                 </td>
               </tr>
-            }
+            }</tbody>
           </table>
         </div>
         <div class="col-md-offset-5">
@@ -383,7 +383,7 @@ export class ClientChargeViewComponent implements OnInit {
       <form novalidate="" class="card form-horizontal well">
         <h3>{{ 'label.heading.charges' | translate }}</h3>
         <hr />
-        <table id="chargesTable" [class.ng-hide]="!(charges().length > 0)" class="table table-condensed">
+        <table id="chargesTable" [class.ng-hide]="!(charges().length > 0)" class="table table-condensed"><tbody>
           <tr class="graybg">
             <th>{{ 'label.heading.name' | translate }}</th>
             <th>{{ 'label.heading.dueasof' | translate }}</th>
@@ -403,7 +403,7 @@ export class ClientChargeViewComponent implements OnInit {
               <td class="pointer" (click)="routeToCharge(charge.id)">{{ charge.amountWaived | ngNumber }}</td>
               <td class="pointer" (click)="routeToCharge(charge.id)">{{ charge.amountOutstanding | ngNumber }}</td>
             </tr>
-          }
+          }</tbody>
         </table>
         <mifos-pagination [page]="page()" [totalItems]="total()" [itemsPerPage]="perPage" (pageChange)="load($event)" />
         <div class="col-md-offset-5">

@@ -696,13 +696,13 @@ export class ClientTransferComponent implements OnInit {
           <div class="row">
             <div class="col-sm-3 col-md-3" style="margin: 10px">
               <table class="table">
-                @for (templateData of templates(); track $index) {
+                <tbody>@for (templateData of templates(); track $index) {
                   <tr [class.graybg]="templateData.id == selectedTemplate()">
                     <td>
                       <a (click)="getClientTemplate(templateData.id)">{{ templateData.name }}</a>
                     </td>
                   </tr>
-                }
+                }</tbody>
               </table>
             </div>
             <div class="col-sm-8 col-md-8" [class.ng-hide]="!template()" style="margin: 10px">

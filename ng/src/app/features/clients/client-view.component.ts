@@ -520,7 +520,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </span>
                         </div>
                         <table class="table table-condensed">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.name' | translate }}</th>
                             <th>{{ 'label.heading.dueasof' | translate }}</th>
                             <th>{{ 'label.heading.due' | translate }}</th>
@@ -550,7 +550,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                                 </a>
                               </td>
                             </tr>
-                          }
+                          }</tbody>
                         </table>
                       </div>
                       <br />
@@ -570,7 +570,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           <strong>{{ 'label.heading.loanaccoverview' | translate }}</strong>
                         </span>
                         <table class="table table-condensed" [class.ng-hide]="!openLoan()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.loanaccount' | translate }}</th>
                             <th>{{ 'label.heading.loanamount' | translate }}</th>
@@ -634,10 +634,10 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                                 </td>
                               }
                             </tr>
-                          }
+                          }</tbody>
                         </table>
                         <table class="table table-condensed" [class.ng-hide]="openLoan()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.loanaccount' | translate }}</th>
                             <th>{{ 'label.heading.loanamount' | translate }}</th>
@@ -669,7 +669,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                                 <span [class.ng-hide]="!loanaccount.timeline?.closedOnDate">{{ loanaccount.timeline?.closedOnDate | dateFormat }}</span>
                               </td>
                             </tr>
-                          }
+                          }</tbody>
                         </table>
                       </div>
                       <div [class.ng-hide]="!accounts().savingsAccounts">
@@ -689,22 +689,22 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </span>
                         </div>
                         <table class="table table-condensed" [class.ng-hide]="!openSaving()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
                             <th>{{ 'label.heading.lastActive' | translate }}</th>
                             <th class="center">{{ 'label.heading.balance' | translate }}</th>
                             <th>Actions</th>
                           </tr>
-                          <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Savings' }" />
+                          <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Savings' }" /></tbody>
                         </table>
                         <table class="table table-condensed" [class.ng-hide]="openSaving()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
                             <th>{{ 'label.heading.closedate' | translate }}</th>
                           </tr>
-                          <ng-container [ngTemplateOutlet]="savingsClosedRows" [ngTemplateOutletContext]="{ type: 'Savings' }" />
+                          <ng-container [ngTemplateOutlet]="savingsClosedRows" [ngTemplateOutletContext]="{ type: 'Savings' }" /></tbody>
                         </table>
                       </div>
                       <!-- Collateral Overview -->
@@ -722,7 +722,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </span>
                         </div>
                         <table class="table table-condensed">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.id' | translate }}</th>
                             <th>{{ 'label.heading.name' | translate }}</th>
                             <th>{{ 'label.heading.quantity' | translate }}</th>
@@ -739,7 +739,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               <td class="pointer" (click)="routeToCollateral(collateral.id)">{{ collateral.total }}</td>
                               <td class="pointer center" (click)="routeToCollateral(collateral.id)">{{ collateral.totalCollateral }}</td>
                             </tr>
-                          }
+                          }</tbody>
                         </table>
                       </div>
                       <!-- Fixed deposits overview -->
@@ -760,22 +760,22 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </span>
                         </div>
                         <table class="table table-condensed" [class.ng-hide]="!openFixed()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
                             <th>{{ 'label.heading.lastActive' | translate }}</th>
                             <th class="center">{{ 'label.heading.balance' | translate }}</th>
                             <th>Actions</th>
                           </tr>
-                          <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Fixed Deposit' }" />
+                          <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Fixed Deposit' }" /></tbody>
                         </table>
                         <table class="table table-condensed" [class.ng-hide]="openFixed()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
                             <th>{{ 'label.heading.closedate' | translate }}</th>
                           </tr>
-                          <ng-container [ngTemplateOutlet]="savingsClosedRows" [ngTemplateOutletContext]="{ type: 'Fixed Deposit' }" />
+                          <ng-container [ngTemplateOutlet]="savingsClosedRows" [ngTemplateOutletContext]="{ type: 'Fixed Deposit' }" /></tbody>
                         </table>
                       </div>
                       <!-- Recurring deposits overview -->
@@ -796,22 +796,22 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </span>
                         </div>
                         <table class="table table-condensed" [class.ng-hide]="!openRecurring()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
                             <th>{{ 'label.heading.lastActive' | translate }}</th>
                             <th class="center">{{ 'label.heading.balance' | translate }}</th>
                             <th>Actions</th>
                           </tr>
-                          <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Recurring Deposit' }" />
+                          <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Recurring Deposit' }" /></tbody>
                         </table>
                         <table class="table table-condensed" [class.ng-hide]="openRecurring()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
                             <th>{{ 'label.heading.closedate' | translate }}</th>
                           </tr>
-                          <ng-container [ngTemplateOutlet]="savingsClosedRows" [ngTemplateOutletContext]="{ type: 'Recurring Deposit' }" />
+                          <ng-container [ngTemplateOutlet]="savingsClosedRows" [ngTemplateOutletContext]="{ type: 'Recurring Deposit' }" /></tbody>
                         </table>
                       </div>
                       <div [class.ng-hide]="!accounts().shareAccounts">
@@ -831,7 +831,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </span>
                         </div>
                         <table class="table table-condensed" [class.ng-hide]="!openShares()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.shareaccount' | translate }}</th>
                             <th class="center">{{ 'label.heading.approvedshares' | translate }}</th>
@@ -882,10 +882,10 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                                 </td>
                               }
                             </tr>
-                          }
+                          }</tbody>
                         </table>
                         <table class="table table-condensed" [class.ng-hide]="openShares()">
-                          <tr class="graybg">
+                          <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.shareaccount' | translate }}</th>
                             <th class="center">{{ 'label.heading.approvedshares' | translate }}</th>
@@ -906,7 +906,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                                 <span [class.ng-hide]="!shareaccount.timeline?.closedDate"></span>
                               </td>
                             </tr>
-                          }
+                          }</tbody>
                         </table>
                       </div>
                     </div>
@@ -938,7 +938,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         <a>{{ 'label.showClientSignature' | translate }}</a>
                       </div>
                       <table class="table-minified">
-                        <tr>
+                        <tbody><tr>
                           <th class="table-bold">{{ 'label.input.activationdate' | translate }}</th>
                           <td>
                             <span class="padded-td"
@@ -1013,7 +1013,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         <tr>
                           <th>{{ 'label.numofactivesavings' | translate }}</th>
                           <td><span class="padded-td">{{ summary()?.activeSavings }}</span></td>
-                        </tr>
+                        </tr></tbody>
                       </table>
                     </div>
                   </div>
@@ -1258,11 +1258,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                     <br />
                     <div [class.ng-hide]="!dt()?.isData">
                       <table class="table" [class.ng-hide]="!dt()?.isMultirow">
-                        <thead>
+                        <thead><tr>
                           @for (column of dt()?.details?.columnHeaders ?? []; track $index) {
                             <th>{{ column.columnName | prettifyDataTableColumn }}</th>
                           }
-                        </thead>
+                        </tr></thead>
                         <tbody>
                           @for (data of dt()?.details?.data ?? []; track $index) {
                             <tr class="pointer-main">
@@ -1274,12 +1274,12 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         </tbody>
                       </table>
                       <table class="table table-bordered width450px" [class.ng-hide]="dt()?.isMultirow">
-                        @for (value of dt()?.singleRow ?? []; track $index) {
+                        <tbody>@for (value of dt()?.singleRow ?? []; track $index) {
                           <tr>
                             <td class="graybg table-font-nav">{{ value.key | prettifyDataTableColumn }}</td>
                             <td><span class="padded-td">{{ value.value }}</span></td>
                           </tr>
-                        }
+                        }</tbody>
                       </table>
                     </div>
                   </div>

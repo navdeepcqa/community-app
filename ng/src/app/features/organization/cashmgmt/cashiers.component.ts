@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, computed, inject, input, signal } from '
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
 import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
@@ -439,7 +440,10 @@ export class CashierEditComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.isEdit()) {
-      this.api.cashier(this.tellerId()!, this.cashierId()!).subscribe((c) => {
+      // Same request order as EditCashierController (cashier, then template), but the form is filled once both are
+      // in, so the Chosen widget always draws the saved staff (it could redraw before the options arrived).
+      forkJoin([this.api.cashier(this.tellerId()!, this.cashierId()!), this.api.cashierTemplate(this.tellerId()!)]).subscribe(([c, t]) => {
+        this.template.set(t);
         this.cashier.set(c);
         const patch: Record<string, unknown> = {
           description: c.description ?? null,
@@ -453,10 +457,9 @@ export class CashierEditComponent implements OnInit {
           const e = c.endTime.split(':');
           Object.assign(patch, { hourStartTime: Number(s[0]), minStartTime: Number(s[1]), hourEndTime: Number(e[0]), minEndTime: Number(e[1]) });
         }
-        this.form.patchValue(patch);
+        setTimeout(() => this.form.patchValue(patch));
       });
       this.form.controls.staffId.disable();
-      this.api.cashierTemplate(this.tellerId()!).subscribe((d) => this.template.set(d));
     } else {
       this.api.cashierTemplate(this.tellerId()!).subscribe((d) => this.template.set(d));
       this.form.controls.isFullDay.setValue(true);

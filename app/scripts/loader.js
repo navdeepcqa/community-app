@@ -129,7 +129,13 @@
         componentsInit().then(function(){
             require(['test/testInitializer'], function (testMode) {
                 if (!testMode) {
-                    angular.bootstrap(document, ['MifosX_Application']);
+                    if (window.mifosNgHybrid) {
+                        // Angular 22 hybrid shell (ng/src/app/legacy-loader.ts) boots AngularJS via UpgradeModule.
+                        window.__mifosLegacyReady = true;
+                        window.dispatchEvent(new Event('mifos-legacy-ready'));
+                    } else {
+                        angular.bootstrap(document, ['MifosX_Application']);
+                    }
                 }
             });
         });

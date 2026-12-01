@@ -1,0 +1,7 @@
+.git
+node_modules
+app/bower_components
+dist
+ng/node_modules
+ng/dist
+ng/.angular

@@ -39,6 +39,13 @@ test('a nested <form> is dropped like the browser HTML parser does', () => {
   assert.doesNotMatch(html, /ng-hide/.source === 'x' ? /x/ : /\[class\.ng-hide\]/);
 });
 
+test('a stray <body> in a view is dropped, so the rows after it get the implicit <tbody>', async () => {
+  const { postfix } = await import('./ngjs-template-postfix.mjs');
+  const { html } = convertTemplate(`<table><thead><tr><th>a</th></tr></thead><body><tr><td>1</td></tr></body></table>`);
+  assert.doesNotMatch(html, /<\/?body/);
+  assert.match(postfix(html), /<\/thead><tbody><tr><td>1<\/td><\/tr><\/tbody><\/table>/);
+});
+
 test('post-fixes: clicks never cancel, implicit tbody, one ng-hide binding', async () => {
   const { postfix } = await import('./ngjs-template-postfix.mjs');
   const html = postfix(

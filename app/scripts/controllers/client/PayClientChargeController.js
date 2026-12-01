@@ -21,7 +21,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('PayClientChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.PayClientChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('PayClientChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.PayClientChargeController]).run(["$log", function ($log) {
         $log.info("PayClientChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

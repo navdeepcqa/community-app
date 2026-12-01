@@ -18,6 +18,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("ngSummary", [mifosX.directives.SummaryDirective]).run(function ($log) {
+mifosX.ng.application.directive("ngSummary", [mifosX.directives.SummaryDirective]).run(["$log", function ($log) {
     $log.info("SummaryDirective initialized");
-});
+}]);

@@ -32,6 +32,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            activateHolidayCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.deleteHoliday = function () {
                 $uibModal.open({
@@ -51,11 +52,12 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            deleteHolidayCtrl.$inject = ['$scope', '$uibModalInstance'];
 
         }
     });
-    mifosX.ng.application.controller('ViewHolController', ['$scope', '$routeParams', 'ResourceFactory', '$uibModal', '$location', '$route', mifosX.controllers.ViewHolController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewHolController', ['$scope', '$routeParams', 'ResourceFactory', '$uibModal', '$location', '$route', mifosX.controllers.ViewHolController]).run(["$log", function ($log) {
         $log.info("ViewHolController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

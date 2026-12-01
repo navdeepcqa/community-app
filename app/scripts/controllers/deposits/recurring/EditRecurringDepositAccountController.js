@@ -439,10 +439,11 @@
                     $scope.chartSlab.incentives.splice(index, 1);
                 }
             };
+            IncentiveCtrl.$inject = ['$scope', '$uibModalInstance', 'data', 'chartSlab'];
 
         }
     });
-    mifosX.ng.application.controller('EditRecurringDepositAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter','$uibModal', mifosX.controllers.EditRecurringDepositAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('EditRecurringDepositAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter','$uibModal', mifosX.controllers.EditRecurringDepositAccountController]).run(["$log", function ($log) {
         $log.info("EditRecurringDepositAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

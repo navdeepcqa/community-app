@@ -111,7 +111,7 @@
 
         }
     });
-    mifosX.ng.application.controller('CreateTemplateController', ['$scope', 'ResourceFactory', '$location', '$rootScope', mifosX.controllers.CreateTemplateController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateTemplateController', ['$scope', 'ResourceFactory', '$location', '$rootScope', mifosX.controllers.CreateTemplateController]).run(["$log", function ($log) {
         $log.info("CreateTemplateController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

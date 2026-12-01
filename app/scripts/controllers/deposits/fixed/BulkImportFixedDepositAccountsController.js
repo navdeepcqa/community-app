@@ -80,7 +80,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkImportFixedDepositAccountsController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportFixedDepositAccountsController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkImportFixedDepositAccountsController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportFixedDepositAccountsController]).run(["$log", function ($log) {
         $log.info("BulkImportFixedDepositAccountsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

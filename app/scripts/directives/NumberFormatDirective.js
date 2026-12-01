@@ -80,7 +80,7 @@
         }
     });
 }(mifosX.directives || {}));
-mifosX.ng.application.directive("numberFormat", ['$filter', '$locale','$parse', mifosX.directives.NumberFormatDirective]).run(function ($log) {
+mifosX.ng.application.directive("numberFormat", ['$filter', '$locale','$parse', mifosX.directives.NumberFormatDirective]).run(["$log", function ($log) {
     $log.info("NumberFormatDirective initialized");
-});
+}]);
 

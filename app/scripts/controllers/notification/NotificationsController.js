@@ -113,7 +113,7 @@
     });
     mifosX.ng.application.controller('NotificationsController', ['$scope', '$rootScope', 'ResourceFactory', '$location',
         '$timeout', 'NotificationResponseHeaderFactory' , 'localStorageService', mifosX.controllers.NotificationsController])
-        .run(function ($log) {
+        .run(["$log", function ($log) {
         $log.info("NotificationsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

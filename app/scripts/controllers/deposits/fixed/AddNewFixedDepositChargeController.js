@@ -48,7 +48,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AddNewFixedDepositChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewFixedDepositChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('AddNewFixedDepositChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewFixedDepositChargeController]).run(["$log", function ($log) {
         $log.info("AddNewFixedDepositChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

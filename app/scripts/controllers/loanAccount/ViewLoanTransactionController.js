@@ -63,6 +63,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            UndoTransactionModel.$inject = ['$scope', '$uibModalInstance', 'accountId', 'transactionId'];
           scope.generateDetailTable = function () {
             //add principal amount
             var principalDetail = {
@@ -174,7 +175,7 @@
           };
         }
     });
-    mifosX.ng.application.controller('ViewLoanTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', '$uibModal', '$rootScope', mifosX.controllers.ViewLoanTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewLoanTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', '$uibModal', '$rootScope', mifosX.controllers.ViewLoanTransactionController]).run(["$log", function ($log) {
         $log.info("ViewLoanTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

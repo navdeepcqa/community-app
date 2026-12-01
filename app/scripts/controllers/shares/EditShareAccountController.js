@@ -84,7 +84,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('EditShareAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditShareAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('EditShareAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditShareAccountController]).run(["$log", function ($log) {
         $log.info("EditShareAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

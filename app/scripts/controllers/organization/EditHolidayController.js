@@ -69,7 +69,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditHolidayController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditHolidayController]).run(function ($log) {
+    mifosX.ng.application.controller('EditHolidayController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditHolidayController]).run(["$log", function ($log) {
         $log.info("EditHolidayController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

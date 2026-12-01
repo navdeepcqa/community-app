@@ -792,7 +792,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('GLIMLoanAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.GLIMLoanAccountActionsController]).run(function ($log) {
+    mifosX.ng.application.controller('GLIMLoanAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.GLIMLoanAccountActionsController]).run(["$log", function ($log) {
         $log.info("GLIMLoanAccountActionsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

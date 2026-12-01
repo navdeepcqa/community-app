@@ -28,7 +28,7 @@
 
         }
     });
-    mifosX.ng.application.controller('CreditBureauSummaryController', ['$scope', '$rootScope','$http','API_VERSION', 'ResourceFactory','$routeParams', '$location', mifosX.controllers.CreditBureauSummaryController]).run(function ($log) {
+    mifosX.ng.application.controller('CreditBureauSummaryController', ['$scope', '$rootScope','$http','API_VERSION', 'ResourceFactory','$routeParams', '$location', mifosX.controllers.CreditBureauSummaryController]).run(["$log", function ($log) {
         $log.info("CreditBureauSummaryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -38,9 +38,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            UndoTransactionModel.$inject = ['$scope', '$uibModalInstance', 'accountId', 'transactionId'];
         }
     });
-    mifosX.ng.application.controller('ViewSavingsTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', '$uibModal', mifosX.controllers.ViewSavingsTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewSavingsTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', '$uibModal', mifosX.controllers.ViewSavingsTransactionController]).run(["$log", function ($log) {
         $log.info("ViewSavingsTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

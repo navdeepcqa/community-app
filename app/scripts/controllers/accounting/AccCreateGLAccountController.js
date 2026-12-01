@@ -74,7 +74,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AccCreateGLAccountController', ['$scope', 'ResourceFactory', '$location','$routeParams', mifosX.controllers.AccCreateGLAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('AccCreateGLAccountController', ['$scope', 'ResourceFactory', '$location','$routeParams', mifosX.controllers.AccCreateGLAccountController]).run(["$log", function ($log) {
         $log.info("AccCreateGLAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

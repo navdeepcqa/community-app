@@ -30,7 +30,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AddNewClientChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewClientChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('AddNewClientChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewClientChargeController]).run(["$log", function ($log) {
         $log.info("AddNewClientChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

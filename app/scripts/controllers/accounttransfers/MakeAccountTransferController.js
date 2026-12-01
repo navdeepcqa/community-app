@@ -63,7 +63,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('MakeAccountTransferController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.MakeAccountTransferController]).run(function ($log) {
+    mifosX.ng.application.controller('MakeAccountTransferController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.MakeAccountTransferController]).run(["$log", function ($log) {
         $log.info("MakeAccountTransferController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

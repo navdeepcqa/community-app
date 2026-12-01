@@ -51,7 +51,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AddNewSavingsChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewSavingsChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('AddNewSavingsChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewSavingsChargeController]).run(["$log", function ($log) {
         $log.info("AddNewSavingsChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

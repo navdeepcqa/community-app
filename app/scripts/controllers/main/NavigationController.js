@@ -200,7 +200,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('NavigationController', ['$scope', 'ResourceFactory', mifosX.controllers.NavigationController]).run(function ($log) {
+    mifosX.ng.application.controller('NavigationController', ['$scope', 'ResourceFactory', mifosX.controllers.NavigationController]).run(["$log", function ($log) {
         $log.info("NavigationController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -60,7 +60,7 @@
 
         }
     });
-    mifosX.ng.application.controller('TellersController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.TellersController]).run(function ($log) {
+    mifosX.ng.application.controller('TellersController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.TellersController]).run(["$log", function ($log) {
         $log.info("TellersController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -13,7 +13,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('UrlToString', ['dateFilter', mifosX.filters.UrlToString]).run(function ($log) {
+    mifosX.ng.application.filter('UrlToString', ['dateFilter', mifosX.filters.UrlToString]).run(["$log", function ($log) {
         $log.info("UrlToString filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

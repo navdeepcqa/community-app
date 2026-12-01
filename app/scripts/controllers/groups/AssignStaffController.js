@@ -23,7 +23,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AssignStaffController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.AssignStaffController]).run(function ($log) {
+    mifosX.ng.application.controller('AssignStaffController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.AssignStaffController]).run(["$log", function ($log) {
         $log.info("AssignStaffController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

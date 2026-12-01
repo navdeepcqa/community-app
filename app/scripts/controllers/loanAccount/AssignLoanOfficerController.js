@@ -33,7 +33,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AssignLoanOfficerController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.AssignLoanOfficerController]).run(function ($log) {
+    mifosX.ng.application.controller('AssignLoanOfficerController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.AssignLoanOfficerController]).run(["$log", function ($log) {
         $log.info("AssignLoanOfficerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

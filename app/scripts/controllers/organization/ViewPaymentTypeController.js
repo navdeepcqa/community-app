@@ -22,6 +22,7 @@
                    $uibModalInstance.dismiss('cancel');
                };
            }
+           PaymentTypeDeleteCtrl.$inject = ['$scope', '$uibModalInstance', 'paymentTypeId'];
                 scope.deletePaymentType = function (id) {
                     $uibModal.open({
                         templateUrl: 'deletePaymentType.html',
@@ -36,7 +37,7 @@
 
                 }
     });
-    mifosX.ng.application.controller('ViewPaymentTypeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.ViewPaymentTypeController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewPaymentTypeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.ViewPaymentTypeController]).run(["$log", function ($log) {
         $log.info("ViewPaymentTypeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

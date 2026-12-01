@@ -462,9 +462,9 @@
     })
     ;
     mifosX.ng.application.controller('CollectionSheetController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', 'localStorageService',
-            '$route', '$timeout', mifosX.controllers.CollectionSheetController]).run(function ($log) {
+            '$route', '$timeout', mifosX.controllers.CollectionSheetController]).run(["$log", function ($log) {
             $log.info("CollectionSheetController initialized");
-        });
+        }]);
 }
     (mifosX.controllers || {})
     )

@@ -193,7 +193,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AdHocQuerySearchController', ['$scope', '$routeParams', 'dateFilter', 'ResourceFactory', mifosX.controllers.AdHocQuerySearchController]).run(function ($log) {
+    mifosX.ng.application.controller('AdHocQuerySearchController', ['$scope', '$routeParams', 'dateFilter', 'ResourceFactory', mifosX.controllers.AdHocQuerySearchController]).run(["$log", function ($log) {
         $log.info("AdHocQuerySearchController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -147,7 +147,7 @@
 
         }
     });
-    mifosX.ng.application.controller('EditTemplateController', ['$scope', 'ResourceFactory', '$location', '$routeParams', '$rootScope', mifosX.controllers.EditTemplateController]).run(function ($log) {
+    mifosX.ng.application.controller('EditTemplateController', ['$scope', 'ResourceFactory', '$location', '$routeParams', '$rootScope', mifosX.controllers.EditTemplateController]).run(["$log", function ($log) {
         $log.info("EditTemplateController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

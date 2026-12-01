@@ -30,7 +30,7 @@
             } ;
         }
     });
-    mifosX.ng.application.controller('CreateFloatingRateController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.CreateFloatingRateController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateFloatingRateController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.CreateFloatingRateController]).run(["$log", function ($log) {
         $log.info("CreateFloatingRateController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

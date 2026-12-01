@@ -35,6 +35,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             }
+            DeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.deletePreferences = function(){
                 $uibModal.open({
@@ -45,7 +46,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewAccountNumberPreferencesController', ['$scope', 'ResourceFactory', '$location','$routeParams','$uibModal',mifosX.controllers.ViewAccountNumberPreferencesController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewAccountNumberPreferencesController', ['$scope', 'ResourceFactory', '$location','$routeParams','$uibModal',mifosX.controllers.ViewAccountNumberPreferencesController]).run(["$log", function ($log) {
         $log.info("ViewAccountNumberPreferencesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

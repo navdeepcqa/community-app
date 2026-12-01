@@ -18,6 +18,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("ngAutofocus", ['$timeout', '$parse', mifosX.directives.AutofocusDirective]).run(function ($log) {
+mifosX.ng.application.directive("ngAutofocus", ['$timeout', '$parse', mifosX.directives.AutofocusDirective]).run(["$log", function ($log) {
     $log.info("AutofocusDirective initialized");
-});
+}]);

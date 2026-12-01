@@ -320,7 +320,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('RecurringDepositAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.RecurringDepositAccountActionsController]).run(function ($log) {
+    mifosX.ng.application.controller('RecurringDepositAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.RecurringDepositAccountActionsController]).run(["$log", function ($log) {
         $log.info("RecurringDepositAccountActionsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

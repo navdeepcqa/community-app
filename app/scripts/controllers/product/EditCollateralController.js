@@ -33,7 +33,7 @@
 
         }
     });
-    mifosX.ng.application.controller('EditCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditCollateralController]).run(function ($log) {
+    mifosX.ng.application.controller('EditCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditCollateralController]).run(["$log", function ($log) {
         $log.info("EditCollateralController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

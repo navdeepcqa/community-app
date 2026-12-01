@@ -151,6 +151,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DelChargeCtrl.$inject = ['$scope', '$uibModalInstance', 'ids'];
 
             resourceFactory.LoanAccountResource.getLoanAccountDetails({loanId: routeParams.id, associations: 'all',exclude: 'guarantors,futureSchedule'}, function (data) {
                 scope.loandetails = data;
@@ -461,6 +462,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DelInstructionCtrl.$inject = ['$scope', '$uibModalInstance', 'ids'];
 
             resourceFactory.loanResource.getAllNotes({loanId: routeParams.id,resourceType:'notes'}, function (data) {
                 scope.loanNotes = data;
@@ -732,7 +734,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ViewLoanDetailsController', ['$scope', '$routeParams', 'ResourceFactory','PaginatorService', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.ViewLoanDetailsController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewLoanDetailsController', ['$scope', '$routeParams', 'ResourceFactory','PaginatorService', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.ViewLoanDetailsController]).run(["$log", function ($log) {
         $log.info("ViewLoanDetailsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

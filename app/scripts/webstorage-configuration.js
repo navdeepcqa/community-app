@@ -1,7 +1,8 @@
-define(['angular', 'webstorage'], function (angular) {
+// Loaded as an ordered global script by the Angular CLI build (slice S0b); previously an AMD module.
+(function (angular) {
     angular.module('webStorageModule')
         .constant('prefix', 'mifosX')
-        .run(function ($log, webStorage) {
+        .run(["$log", "webStorage", function ($log, webStorage) {
             if (webStorage.isSupported) {
                 if (webStorage.local.isSupported) {
                     $log.info('Using local storage');
@@ -11,5 +12,5 @@ define(['angular', 'webstorage'], function (angular) {
                     $log.warn('Using memory storage: a page reload will clear all stored data');
                 }
             }
-        });
-});
+        }]);
+}(window.angular));

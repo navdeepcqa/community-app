@@ -99,7 +99,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('EditShareProductController', ['$scope', 'ResourceFactory', 'dateFilter', '$location', '$routeParams', mifosX.controllers.EditShareProductController]).run(function ($log) {
+    mifosX.ng.application.controller('EditShareProductController', ['$scope', 'ResourceFactory', 'dateFilter', '$location', '$routeParams', mifosX.controllers.EditShareProductController]).run(["$log", function ($log) {
         $log.info("EditShareProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

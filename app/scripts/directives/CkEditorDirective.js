@@ -28,6 +28,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("ckEditor", [mifosX.directives.CkEditorDirective]).run(function ($log) {
+mifosX.ng.application.directive("ckEditor", [mifosX.directives.CkEditorDirective]).run(["$log", function ($log) {
     $log.info("CkEditorDirective initialized");
-});
+}]);

@@ -81,7 +81,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkImportSavingsAccountController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportSavingsAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkImportSavingsAccountController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportSavingsAccountController]).run(["$log", function ($log) {
         $log.info("BulkImportSavingsAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

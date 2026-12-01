@@ -53,7 +53,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkImportFixedDepositTransactionsController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportFixedDepositTransactionsController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkImportFixedDepositTransactionsController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportFixedDepositTransactionsController]).run(["$log", function ($log) {
         $log.info("BulkImportFixedDepositTransactionsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

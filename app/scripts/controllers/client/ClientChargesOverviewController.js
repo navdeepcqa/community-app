@@ -24,7 +24,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ClientChargesOverviewController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.ClientChargesOverviewController]).run(function ($log) {
+    mifosX.ng.application.controller('ClientChargesOverviewController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.ClientChargesOverviewController]).run(["$log", function ($log) {
         $log.info("ClientChargesOverviewController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

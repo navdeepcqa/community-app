@@ -33,7 +33,7 @@
 
         }
     });
-    mifosX.ng.application.controller('RescheduleLoansRequestController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.RescheduleLoansRequestController]).run(function ($log) {
+    mifosX.ng.application.controller('RescheduleLoansRequestController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.RescheduleLoansRequestController]).run(["$log", function ($log) {
         $log.info("RescheduleLoansRequestController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

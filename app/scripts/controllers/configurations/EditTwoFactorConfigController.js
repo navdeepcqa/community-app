@@ -55,8 +55,8 @@
 
     });
     mifosX.ng.application.controller('EditTwoFactorConfigController', ['$scope', 'ResourceFactory', '$routeParams', '$location',
-        mifosX.controllers.EditTwoFactorConfigController]).run(function ($log) {
+        mifosX.controllers.EditTwoFactorConfigController]).run(["$log", function ($log) {
         $log.info("EditTwoFactorConfigController initialized");
-    });
+    }]);
 
 }(mifosX.controllers || {}));

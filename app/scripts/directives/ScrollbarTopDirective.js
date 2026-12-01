@@ -80,6 +80,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("scroll", [mifosX.directives.ScrollbarTopDirective]).run(function ($log) {
+mifosX.ng.application.directive("scroll", [mifosX.directives.ScrollbarTopDirective]).run(["$log", function ($log) {
     $log.info("ScrollbarTopDirective initialized");
-});
+}]);

@@ -39,6 +39,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("mfOverlay", [mifosX.directives.overlayDirective]).run(function ($log) {
+mifosX.ng.application.directive("mfOverlay", [mifosX.directives.overlayDirective]).run(["$log", function ($log) {
     $log.info("overlayDirective initialized");
-});
+}]);

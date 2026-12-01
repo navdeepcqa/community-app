@@ -1,79 +1,41 @@
 #!/usr/bin/env node
-// Turns the legacy production index.html (Grunt output) into the hybrid host page (spec MIFOS-NG-MIGRATION §5 P1, slice S0a):
-//  - the RequireJS <script data-main=... src=...require.js> becomes an inert placeholder that Angular loads itself
-//    (ng/src/app/legacy-loader.ts), so zone.js and Angular always start first;
-//  - adds the Angular bundles and a build marker (<meta name="build">);
-//  - preloads require.js, the legacy loader and the largest legacy scripts, so they download while Angular
-//    downloads and boots (execution order is unchanged; slice S0a.1, regressions 58/62/237);
-//  - writes version.json next to the page.
+// Stamps the built host page with its build identity (spec MIFOS-NG-MIGRATION, slices S0a/S0b):
+//  - adds the build marker <meta name="build" content="<git SHA>">;
+//  - appends ?v=<SHA> to the CLI bundles referenced by app/index.html (polyfills.js, scripts.js, main.js,
+//    styles.css), because the build keeps their file names stable (outputHashing "media");
+//  - preloads scripts.js, the largest bundle, so it downloads while the page is parsed;
+//  - writes version.json next to the page: { app, commit, angular, angularjs, build: "angular-cli" }.
+// Since S0b app/index.html already references the Angular CLI bundles; RequireJS is gone.
 // Usage: node patch-legacy-index.mjs <index.html> <commit> <angularVersion> <angularjsVersion>
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-const REQUIRE_TAG = /<script[^>]*data-main=["']([^"']+)["'][^>]*src=["']([^"']*require(?:\.min)?\.js)["'][^>]*>\s*<\/script>/i;
+export const BUNDLES = ['polyfills.js', 'scripts.js', 'main.js', 'styles.css'];
 
-// Legacy scripts RequireJS fetches before the login form renders, largest first (Grunt output names; hashed ones as patterns).
-export const LEGACY_PRELOADS = [
-  { dir: 'scripts/controllers', name: /^controllers\.[0-9a-f]+\.js$/ },
-  'bower_components/ckeditor/ckeditor.js',
-  'bower_components/nvd3/nv.d3.min.js',
-  'bower_components/angular/angular.min.js',
-  'scripts/modules/angularjs-nvd3-directives.js',
-  'bower_components/d3/d3.min.js',
-  'bower_components/angular-bootstrap/ui-bootstrap-tpls.min.js',
-  'bower_components/angular-bootstrap/ui-bootstrap.min.js',
-  'bower_components/jquery/dist/jquery.min.js',
-  { dir: 'scripts', name: /^routes-initialTasks-webstorage-configuration\.[0-9a-f]+\.js$/ },
-  'scripts/services/ResourceFactoryProvider.js',
-  { dir: 'scripts/directives', name: /^directives\.[0-9a-f]+\.js$/ },
-];
-
-/** Resolves LEGACY_PRELOADS against the built site in `root`; entries that do not exist are skipped. */
-export function findLegacyPreloads(root, list = LEGACY_PRELOADS) {
-  const out = [];
-  for (const entry of list) {
-    if (typeof entry === 'string') {
-      if (existsSync(join(root, entry))) out.push(entry);
-      continue;
-    }
-    const dir = join(root, entry.dir);
-    if (!existsSync(dir)) continue;
-    for (const name of readdirSync(dir).sort()) {
-      if (entry.name.test(name)) out.push(`${entry.dir}/${name}`);
-    }
-  }
-  return out;
-}
-
-export function patchIndex(html, commit, preloads = []) {
-  const match = html.match(REQUIRE_TAG);
-  if (!match) {
-    throw new Error('Legacy RequireJS entry not found in index.html');
-  }
-  if (html.includes('text/x-mifos-legacy')) {
+export function patchIndex(html, commit) {
+  if (html.includes('<meta name="build"')) {
     throw new Error('index.html is already patched');
   }
-  const [tag, main, src] = match;
   const v = encodeURIComponent(commit);
-  const replacement =
-    `<script type="text/x-mifos-legacy" data-main="${main}" data-src="${src}"></script>\n` +
-    `<script src="ng/polyfills.js?v=${v}" type="module"></script>\n` +
-    `<script src="ng/main.js?v=${v}" type="module"></script>`;
-  let out = html.replace(tag, replacement);
-  const meta = `<meta name="build" content="${commit}">`;
+  let out = html;
+  for (const bundle of BUNDLES) {
+    const ref = new RegExp(`((?:src|href)=")${bundle.replace('.', '\\.')}(")`);
+    if (!ref.test(out)) {
+      throw new Error(`index.html does not reference ${bundle}`);
+    }
+    out = out.replace(ref, `$1${bundle}?v=${v}$2`);
+  }
   if (!/<head[^>]*>/i.test(out)) {
     throw new Error('<head> not found in index.html');
   }
-  const loader = /\.js$/.test(main) ? main : `${main}.js`;
-  const links = [src, loader, ...preloads.filter((p) => p !== src && p !== loader)]
-    .map((href) => `\n    <link rel="preload" as="script" href="${href}">`)
-    .join('');
-  out = out.replace(/<head[^>]*>/i, (h) => `${h}\n    ${meta}${links}`);
-  return out;
+  const head =
+    `\n    <meta name="build" content="${commit}">` +
+    `\n    <link rel="preload" as="script" href="scripts.js?v=${v}">`;
+  return out.replace(/<head[^>]*>/i, (h) => h + head);
 }
 
 export function versionJson(commit, angular, angularjs) {
-  return JSON.stringify({ app: 'mifos-community-app', commit, angular, angularjs }, null, 2) + '\n';
+  return JSON.stringify({ app: 'mifos-community-app', commit, angular, angularjs, build: 'angular-cli' }, null, 2) + '\n';
 }
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
@@ -83,8 +45,7 @@ if (isMain) {
     console.error('usage: patch-legacy-index.mjs <index.html> <commit> <angularVersion> <angularjsVersion>');
     process.exit(2);
   }
-  const preloads = findLegacyPreloads(dirname(indexPath));
-  writeFileSync(indexPath, patchIndex(readFileSync(indexPath, 'utf8'), commit, preloads));
+  writeFileSync(indexPath, patchIndex(readFileSync(indexPath, 'utf8'), commit));
   writeFileSync(join(dirname(indexPath), 'version.json'), versionJson(commit, angular, angularjs));
-  console.log(`patched ${indexPath} (commit ${commit}, angular ${angular}, angularjs ${angularjs}, ${preloads.length} legacy preloads)`);
+  console.log(`patched ${indexPath} (commit ${commit}, angular ${angular}, angularjs ${angularjs}, build angular-cli)`);
 }

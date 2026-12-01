@@ -40,6 +40,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ChargeDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.waiveCharge = function () {
                 resourceFactory.savingsResource.save({ resourceType: 'charges', accountId: scope.savingId, chargeId: scope.chargeId}, {}, function (data) {
                     location.path('/viewsavingaccount/' + scope.savingId);
@@ -48,7 +49,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewSavingChargeController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewSavingChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewSavingChargeController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewSavingChargeController]).run(["$log", function ($log) {
         $log.info("ViewSavingChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

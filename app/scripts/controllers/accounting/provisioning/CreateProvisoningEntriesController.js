@@ -17,7 +17,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateProvisoningEntriesController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.CreateProvisoningEntriesController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateProvisoningEntriesController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.CreateProvisoningEntriesController]).run(["$log", function ($log) {
         $log.info("CreateProvisoningEntriesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

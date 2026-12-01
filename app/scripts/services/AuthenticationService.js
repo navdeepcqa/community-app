@@ -156,7 +156,7 @@
             });
         }
     });
-    mifosX.ng.services.service('AuthenticationService', ['$rootScope', 'HttpService', 'SECURITY', 'localStorageService','$timeout','webStorage', mifosX.services.AuthenticationService]).run(function ($log) {
+    mifosX.ng.services.service('AuthenticationService', ['$rootScope', 'HttpService', 'SECURITY', 'localStorageService','$timeout','webStorage', mifosX.services.AuthenticationService]).run(["$log", function ($log) {
         $log.info("AuthenticationService initialized");
-    });
+    }]);
 }(mifosX.services || {}));

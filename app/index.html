@@ -7,7 +7,9 @@
     <style>[data-ng-cloak] {
         display: none !important;
     }</style>
-    <link href="styles/styles.css" rel="stylesheet"/>
+    <!-- Built by the Angular CLI (slice S0b): Font Awesome 3 icon classes, then the compiled legacy stylesheet. -->
+    <link href="styles/fontawesome.css" rel="stylesheet"/>
+    <link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="preview whitebg" id="top" data-spy="scroll" data-target=".subnav" data-offset="80"
       data-ng-controller="MainController">
@@ -400,7 +402,10 @@
         </div>
     </div>
 </div>
-<!-- Le javascript -->
-<script type='text/javascript' data-main="scripts/loader.js" src='bower_components/requirejs/require.js'></script>
+<!-- Le javascript (Angular CLI build, slice S0b). All three are deferred and run in this order once the page is
+     parsed: zone.js, then the legacy AngularJS libraries and sources, then the Angular shell that boots them. -->
+<script src="polyfills.js" type="module"></script>
+<script src="scripts.js" defer></script>
+<script src="main.js" type="module"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
             scope.dividendTransactions = paginatorService.paginate(fetchFunction, 10);
         }
     });
-    mifosX.ng.application.controller('ViewShareProductDividendController', ['$scope', '$routeParams', 'PaginatorService', 'ResourceFactory', '$location', mifosX.controllers.ViewShareProductDividendController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewShareProductDividendController', ['$scope', '$routeParams', 'PaginatorService', 'ResourceFactory', '$location', mifosX.controllers.ViewShareProductDividendController]).run(["$log", function ($log) {
         $log.info("ViewShareProductDividendController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

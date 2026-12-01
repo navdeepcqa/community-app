@@ -11,73 +11,27 @@ https://openmf.github.io/community-app?baseApiUrl=https://demo.fineract.dev&tena
 
 ## Building from source
 
-1. Ensure you have
+The app is built by the Angular 22 CLI (it runs the AngularJS screens inside an Angular hybrid shell; see
+[ng/README.md](ng/README.md)). There is no Bower, Grunt, Compass or Ruby step any more.
 
-   * ```npm``` installed - goto http://nodejs.org/download/ to download the installer for your OS.
-   * ```ruby``` installed - goto https://www.ruby-lang.org/en/documentation/installation/ to download the latest version of ruby.
-
-Note: On Ubuntu Linux you can use `sudo apt-get install npm nodejs-legacy`, which avoids the `/usr/bin/env: node: No such file or directory` problem.
-
-Note that on Linux distributions you'll need to install the Ruby Development package (e.g. `sudo dnf install ruby-devel` on Fedora), and not just `ruby`, otherwise `bundle install` below will fail when it gets to installing `ffi` which uses native extensions.
-
-1. Clone this repository to your local filesystem (default branch is 'develop'):
+1. Install Node.js 22 (https://nodejs.org) and clone this repository (default branch is `develop`):
 
    ```
-    git clone https://github.com/openMF/community-app.git
-   ```
-   
-1. To download the dependencies, and be able to build, first install bower & grunt:
-
-   ```
-    npm install -g bower
-    npm install -g grunt-cli
+   git clone https://github.com/openMF/community-app.git
+   cd community-app
    ```
 
-If this fails with `npm WARN checkPermissions Missing write access to /usr/local/lib` and `npm ERR! code EACCES` because you are not running `npm` with `sudo` as `root` (which you rightfully really shouldn't!) then use `npm config set prefix ~` once before doing `npm install`.  Note that in that case `bower` and `grunt` will be installed into `./bin/bower` instead of `/usr/local/bin`, and so you need to prefix it in the usages below.
-
-
-1. Next pull the runtime and build time dependencies by running `bower`, `npm`, and `gem` commands on the project root folder:
+2. Install the dependencies and build:
 
    ```
-    bower install
+   npm ci
+   npm run build
    ```
-For Windows PC, before you run `npm install` check in the root folder if any package-lock.json is generated and delete it then you can run `npm install` other wise you will be faced with `Npm ERR! code EPERM  error errno -4048 error { Error: EPERM: operation not permitted, rename ....` a permission error even if you are using administrator user 
-   ```
-    npm install
-   ```
-   ```
-    gem install bundler
-   ```
-   ```
-    bundle install
-   ```
-   
-   If you used `npm config set prefix ~`, then you have to use `./bin/bower install` instead of `bower install`.
 
+   The site is written to `dist/mifos-ng/browser`. Serve that folder with any static web server, for example
+   `npx http-server dist/mifos-ng/browser -p 9002`, and open http://localhost:9002/?baseApiUrl=https://localhost:8443&tenantIdentifier=default.
 
-1. To preview the app, run the following command on the project root folder:
-
-   ```
-    grunt serve
-   ```
-   
-   If you used `npm config set prefix ~`, then you have to use `./bin/grunt serve` instead of `grunt serve`.
-
-   or open the 'index.html' file in FIREFOX browser
-
-   Note: If you see a warning similar to the one shown below on running `grunt serve` , try increasing the number of open files limit as per the suggestions at http://stackoverflow.com/questions/34588/how-do-i-change-the-number-of-open-files-limit-in-linux/
-
-   ```
-    Waiting...Warning: EMFILE, too many open files
-
-   ```
-   
-1. You can use these credentials to log in:
-
-   ```
-    Username: mifos
-    Password: password
-   ```
+3. For development, `npm run watch` rebuilds on every change.
 
 You are done.
 
@@ -100,48 +54,22 @@ If you want to connect to the Fineract API running elsewhere, then append the `b
 
 ## Adding dependencies
 
-You can also add more dependencies on bower.json.
-You can search for them in http://sindresorhus.com/bower-components/ or even:
+Add libraries with `npm install --save-exact <package>@<version>`. A legacy AngularJS library or source file must
+also be added, in load order, to `ng/tools/legacy-scripts.mjs` (then run `node ng/tools/legacy-scripts.mjs --write`).
+Libraries that are not on npm go under `ng/vendor/<name>/<version>/` with their licence.
 
-```
-bower search <package>
-```
+## Build tasks
 
-## Running grunt tasks
-
-Grunt tasks are used to automate repetitive tasks like minification, compilation, unit testing, linting, production builds, etc
-
-Following are the tasks integrated.
-
-### Validate JS and HTML files
-
-Validate the JS files to detect errors and potential problems in JavaScript code. All errors output will be written to jshint-log.xml file which get created under project base directory.
-Checks the markup validity of HTML files. All errors output will be written to console.
-
-```
-grunt validate
-```
-
-### Build
-
-Build the code for production deployment.
-
-```
-grunt prod
-```
-
-### Serve
-
-Use this for development.
-Start a static server and open the project in the default browser. The application will hit the demo server.
-
-```
-grunt serve
-```
+| Task | Command |
+|---|---|
+| Production build | `npm run build` |
+| Development build, rebuilt on change | `npm run watch` |
+| Angular unit tests | `npm test` |
+| Build-tool tests (script order, DI annotations, host page) | `npm run test:tools` |
 
 ### Docker
 
-This project publishes a Docker image (since #[3112](https://github.com/openMF/community-app/issues/3112)) available on https://hub.docker.com/r/openmf/community-app/.  Our [Dockerfile](Dockerfile) uses a Ruby and Node.JS base image to build the current repo and deploy the app on Nginx, which is exposed on port 80 within the container.  It can be used like this to access the webapp on http://localhost:9090 in your browser:
+This project publishes a Docker image (since #[3112](https://github.com/openMF/community-app/issues/3112)) available on https://hub.docker.com/r/openmf/community-app/.  Our [Dockerfile](Dockerfile) builds the current repo with Node.js and the Angular CLI and deploys the app on Nginx, which is exposed on port 80 within the container.  It can be used like this to access the webapp on http://localhost:9090 in your browser:
 
     docker run --name community-app -it -p 9090:80 openmf/community-app
 
@@ -160,12 +88,12 @@ Access the webapp on http://localhost in your browser.
 
 ### Compile sass to css
 
-```
-grunt compass:dev
-```
+The legacy stylesheet `app/styles-dev/styles.scss` is compiled by `npm run build`.
+
 ## Running the tests
 
-Just open test/SpecRunner.html in the browser.
+`npm test` and `npm run test:tools`. The old Jasmine specs in `test/` ran through RequireJS and Grunt/Karma and are
+no longer wired to a runner; their scenarios are covered by the migration's ContextQA test suites.
 
 ## Getting Started doc
 

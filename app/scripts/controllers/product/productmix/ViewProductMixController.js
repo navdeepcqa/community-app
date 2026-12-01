@@ -28,6 +28,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ProductmixDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.restrict = function () {
                 for (var i in this.allowed) {
                     for (var j in scope.allowedProducts) {
@@ -85,7 +86,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewProductMixController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewProductMixController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewProductMixController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewProductMixController]).run(["$log", function ($log) {
         $log.info("ViewProductMixController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -43,9 +43,9 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditMeetingBasedOnMeetingDatesController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditMeetingBasedOnMeetingDatesController]).run(function ($log) {
+    mifosX.ng.application.controller('EditMeetingBasedOnMeetingDatesController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditMeetingBasedOnMeetingDatesController]).run(["$log", function ($log) {
         $log.info("EditMeetingBasedOnMeetingDatesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 
 

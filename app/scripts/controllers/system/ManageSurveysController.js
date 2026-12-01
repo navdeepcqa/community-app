@@ -111,7 +111,7 @@
         }
     });
 
-    mifosX.ng.application.controller('ManageSurveysController', ['$scope', 'ResourceFactory', '$location','WizardHandler', mifosX.controllers.ManageSurveysController]).run(function ($log) {
+    mifosX.ng.application.controller('ManageSurveysController', ['$scope', 'ResourceFactory', '$location','WizardHandler', mifosX.controllers.ManageSurveysController]).run(["$log", function ($log) {
         $log.info("ManageSurveysController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

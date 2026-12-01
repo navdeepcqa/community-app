@@ -8,12 +8,18 @@ $state-success-text:#1abc9c;
 
 /* Load External Stylesheets */
 
-@import "../bower_components/bootstrap-sass/assets/stylesheets/bootstrap";
-@import "../bower_components/bootstrap-sass/assets/stylesheets/bootstrap";
-@import "../bower_components/fontawesome/scss/font-awesome";
-@import "../bower_components/angular-bootstrap/ui-bootstrap-csp.css";
-@import "../bower_components/chosen/chosen.css";
-@import "../bower_components/ng-scrollbar/dist/ng-scrollbar.css";
+// Slice S0b: libraries come from npm (ng/node_modules, Sass include path) and are compiled by the Angular CLI.
+// The Compass build hoisted three plain-CSS @imports to the top of the stylesheet. Only chosen.css was served
+// (ui-bootstrap-csp.css and ng-scrollbar.css returned 404 and never applied), so chosen.css is inlined first, in
+// the same cascade position, and the other two are dropped to keep the rendered styles identical.
+@import "chosen-js/chosen";
+// Font URLs are resolved by the Angular CLI relative to this file and emitted with the build (no more 404 for the
+// Glyphicons font, which the Bower build never served).
+// (resolved relative to this file; Font Awesome keeps its own default, relative to its partials.)
+$icon-font-path: "../../node_modules/bootstrap-sass/assets/fonts/bootstrap/";
+// bootstrap-sass was imported twice by the Compass build; one import gives the same selectors and cascade.
+@import "bootstrap-sass/assets/stylesheets/bootstrap";
+@import "font-awesome/scss/font-awesome";
 
 
 

@@ -71,7 +71,7 @@
 
         }
     });
-    mifosX.ng.application.controller('EditWorkingDaysController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', '$filter',  mifosX.controllers.EditWorkingDaysController]).run(function ($log) {
+    mifosX.ng.application.controller('EditWorkingDaysController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', '$filter',  mifosX.controllers.EditWorkingDaysController]).run(["$log", function ($log) {
         $log.info("EditWorkingDaysController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

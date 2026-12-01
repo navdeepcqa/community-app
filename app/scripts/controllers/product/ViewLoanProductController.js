@@ -43,7 +43,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewLoanProductController', ['$scope', '$routeParams', '$location', '$anchorScroll' , 'ResourceFactory', mifosX.controllers.ViewLoanProductController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewLoanProductController', ['$scope', '$routeParams', '$location', '$anchorScroll' , 'ResourceFactory', mifosX.controllers.ViewLoanProductController]).run(["$log", function ($log) {
         $log.info("ViewLoanProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

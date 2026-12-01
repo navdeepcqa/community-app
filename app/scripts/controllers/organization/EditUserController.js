@@ -92,7 +92,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditUserController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditUserController]).run(function ($log) {
+    mifosX.ng.application.controller('EditUserController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditUserController]).run(["$log", function ($log) {
         $log.info("EditUserController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

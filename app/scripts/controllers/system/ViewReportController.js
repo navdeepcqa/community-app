@@ -22,9 +22,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            NoncoreReportDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
         }
     });
-    mifosX.ng.application.controller('ViewReportController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewReportController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewReportController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewReportController]).run(["$log", function ($log) {
         $log.info("ViewReportController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

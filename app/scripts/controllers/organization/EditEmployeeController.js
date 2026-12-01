@@ -34,7 +34,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditEmployeeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditEmployeeController]).run(function ($log) {
+    mifosX.ng.application.controller('EditEmployeeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditEmployeeController]).run(["$log", function ($log) {
         $log.info("EditEmployeeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

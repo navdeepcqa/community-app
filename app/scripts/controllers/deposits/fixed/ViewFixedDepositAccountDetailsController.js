@@ -275,6 +275,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DelInstructionCtrl.$inject = ['$scope', '$uibModalInstance', 'ids'];
 
             resourceFactory.DataTablesResource.getAllDataTables({apptable: 'm_savings_account'}, function (data) {
                 scope.savingdatatables = data;
@@ -344,9 +345,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            IncentiveCtrl.$inject = ['$scope', '$uibModalInstance', 'chartSlab'];
         }
     });
-    mifosX.ng.application.controller('ViewFixedDepositAccountDetailsController', ['$scope', '$routeParams', 'ResourceFactory', 'PaginatorService', '$location', '$route', 'dateFilter','$uibModal', mifosX.controllers.ViewFixedDepositAccountDetailsController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewFixedDepositAccountDetailsController', ['$scope', '$routeParams', 'ResourceFactory', 'PaginatorService', '$location', '$route', 'dateFilter','$uibModal', mifosX.controllers.ViewFixedDepositAccountDetailsController]).run(["$log", function ($log) {
         $log.info("ViewFixedDepositAccountDetailsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -167,6 +167,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CheckerApproveCtrl.$inject = ['$scope', '$uibModalInstance', 'action'];
 
             scope.deleteChecker = function () {
                 if (scope.checkData) {
@@ -208,6 +209,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CheckerDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.approveClient = function () {
                 if (scope.approveData) {
@@ -286,6 +288,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ApproveClientCtrl.$inject = ['$scope', '$uibModalInstance', 'items'];
 
             scope.routeTo = function (id) {
                 location.path('viewcheckerinbox/' + id);
@@ -399,6 +402,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             }
+            ApproveLoanCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.bulkApproval = function () {
                 scope.formData.approvedOnDate = dateFilter(new Date(), scope.df);
@@ -457,6 +461,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             }
+            DisburseLoanCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.bulkDisbursal = function () {
                 scope.formData.actualDisbursementDate = dateFilter(new Date(), scope.df);
@@ -515,6 +520,7 @@
                   $uibModalInstance.dismiss('cancel');
                 };
               }
+              ApproveBulkLoanRescheduleCtrl.$inject = ['$scope', '$uibModalInstance'];
               scope.checkerInboxAllCheckBoxesClickedForBulkLoanRescheduleApproval = function() {                var newValue = !scope.checkerInboxAllCheckBoxesMetForBulkLoanRescheduleApproval();
                 scope.checkForBulkLoanRescheduleApprovalData = [];
                 if(!angular.isUndefined(scope.loanRescheduleData)) {
@@ -568,7 +574,7 @@
                 };
         }
     });
-    mifosX.ng.application.controller('TaskController', ['$scope', 'ResourceFactory', '$route', 'dateFilter', '$uibModal', '$location', mifosX.controllers.TaskController]).run(function ($log) {
+    mifosX.ng.application.controller('TaskController', ['$scope', 'ResourceFactory', '$route', 'dateFilter', '$uibModal', '$location', mifosX.controllers.TaskController]).run(["$log", function ($log) {
         $log.info("TaskController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

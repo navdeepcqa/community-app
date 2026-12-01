@@ -80,7 +80,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkImportCOAController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportCOAController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkImportCOAController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportCOAController]).run(["$log", function ($log) {
         $log.info("BulkImportCOAController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

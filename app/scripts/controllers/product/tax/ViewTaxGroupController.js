@@ -8,7 +8,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewTaxGroupController', ['$scope', 'ResourceFactory', '$routeParams',  mifosX.controllers.ViewTaxGroupController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewTaxGroupController', ['$scope', 'ResourceFactory', '$routeParams',  mifosX.controllers.ViewTaxGroupController]).run(["$log", function ($log) {
         $log.info("ViewTaxGroupController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

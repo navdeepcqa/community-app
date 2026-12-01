@@ -19,7 +19,7 @@
 
         }
     });
-    mifosX.ng.application.controller('EditConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditConfigurationController]).run(function ($log) {
+    mifosX.ng.application.controller('EditConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditConfigurationController]).run(["$log", function ($log) {
         $log.info("EditConfigurationController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

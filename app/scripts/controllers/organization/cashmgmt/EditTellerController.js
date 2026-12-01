@@ -51,7 +51,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditTellerController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditTellerController]).run(function ($log) {
+    mifosX.ng.application.controller('EditTellerController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditTellerController]).run(["$log", function ($log) {
         $log.info("EditTellerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

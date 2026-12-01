@@ -13,9 +13,9 @@
             });
         }
     });
-    mifosX.ng.application.controller('ViewAuditController', ['$scope', 'ResourceFactory', '$routeParams', mifosX.controllers.ViewAuditController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewAuditController', ['$scope', 'ResourceFactory', '$routeParams', mifosX.controllers.ViewAuditController]).run(["$log", function ($log) {
         $log.info("ViewAuditController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 
 

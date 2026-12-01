@@ -60,9 +60,9 @@
             }];
         }
     });
-    mifosX.ng.services.config(function ($provide) {
+    mifosX.ng.services.config(["$provide", function ($provide) {
         $provide.provider('HttpService', mifosX.services.HttpServiceProvider);
-    }).run(function ($log) {
+    }]).run(["$log", function ($log) {
         $log.info("HttpService initialized");
-    });
+    }]);
 }(mifosX.services || {}));

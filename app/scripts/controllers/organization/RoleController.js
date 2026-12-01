@@ -27,7 +27,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('RoleController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.RoleController]).run(function ($log) {
+    mifosX.ng.application.controller('RoleController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.RoleController]).run(["$log", function ($log) {
         $log.info("RoleController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

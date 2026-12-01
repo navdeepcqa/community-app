@@ -1,59 +1,49 @@
-# MifosNg
+# Angular 22 hybrid shell for the Mifos X community app
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+The repository root is an Angular 22 CLI workspace (`angular.json`, `package.json`). It serves the existing
+AngularJS 1.8.3 back-office app (`app/`) inside an Angular shell (`ng/src`) through `@angular/upgrade`'s
+`UpgradeModule`. Screens are migrated to Angular slice by slice (spec MIFOS-NG-MIGRATION §10).
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Build (slice S0b: Angular CLI only)
 
 ```bash
-ng generate component component-name
+npm ci
+npm run build          # ng build --configuration production → dist/mifos-ng/browser
+npm test               # Angular unit tests (Vitest)
+npm run test:tools     # build-tool tests (node --test ng/tools/*.test.mjs)
+docker build --build-arg GIT_SHA=$(git rev-parse --short=8 HEAD) -t mifos-community-app .
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+There is no Bower, Grunt, RequireJS, Compass or Ruby step. One build target produces the whole site:
 
-```bash
-ng generate --help
-```
+| Output | Source |
+|---|---|
+| `polyfills.js`, `main.js` | Angular shell (`ng/src/main.ts`, `ng/src/app`) |
+| `scripts.js` | Legacy libraries and `app/scripts/**` as ordered global scripts. The list lives in `ng/tools/legacy-scripts.mjs`; run `node ng/tools/legacy-scripts.mjs --write` after adding or removing a legacy source |
+| `styles.css` | `app/styles-dev/styles.scss`, compiled by the CLI with npm `bootstrap-sass`, `font-awesome` and `chosen-js` |
+| `views/`, `global-translations/`, `images/`, `fonts/`, `angular/`, `scripts/config/`, `styles/fontawesome.css`, `release.json` | Copied from `app/` at the same URLs |
+| `bower_components/ckeditor/`, `bower_components/angular-utils-pagination/dirPagination.tpl.html` | CKEditor 4 (npm `ckeditor4`) and the pagination template, at their old URLs |
+| `index.html`, `version.json` | `app/index.html`, stamped by `ng/tools/patch-legacy-index.mjs` (build marker, `?v=<sha>`, `version.json` with `"build": "angular-cli"`) |
 
-## Building
+The host page loads `polyfills.js` (zone.js), then `scripts.js`, then `main.js`. All three are deferred and run in
+document order, so AngularJS is evaluated after zone.js. The shell checks that `window.angular` and `window.mifosX`
+are present, hands AngularJS to `setAngularJSGlobal` and calls `UpgradeModule.bootstrap(document.documentElement,
+['MifosX_Application'])`.
 
-To build the project run:
+## Explicit dependency injection
 
-```bash
-ng build
-```
+The CLI renames local identifiers when it bundles global scripts, so AngularJS cannot read injection names from
+function parameters. The legacy sources therefore carry explicit annotations (`['$log', function ($log) {…}]`,
+`Name.$inject = […]`):
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- in S0b they were added once with `ng-annotate-patched -a`;
+- `ng/tools/annotate-legacy-di.mjs --write` adds them for controllers passed by reference (the `$uibModal`
+  dialogs), which ng-annotate does not follow.
 
-## Running unit tests
+`npm run test:tools` fails if a function the injector calls is left without annotations. New or changed legacy code
+must keep explicit annotations.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Libraries
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Versions are unchanged from the Bower build. Most come from npm. The libraries listed in `ng/vendor/README.md` are
+vendored with their licences.

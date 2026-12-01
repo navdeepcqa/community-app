@@ -81,9 +81,9 @@
 
 
     });
-    mifosX.ng.application.controller('AddressFormController', ['$scope','ResourceFactory', '$routeParams', '$location', mifosX.controllers.AddressFormController]).run(function ($log) {
+    mifosX.ng.application.controller('AddressFormController', ['$scope','ResourceFactory', '$routeParams', '$location', mifosX.controllers.AddressFormController]).run(["$log", function ($log) {
         $log.info("AddressFormController initialized");
-    });
+    }]);
 
 }
 (mifosX.controllers || {}));

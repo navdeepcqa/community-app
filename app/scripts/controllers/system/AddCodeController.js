@@ -9,8 +9,8 @@
             };
         }
     });
-    mifosX.ng.application.controller('AddCodeController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.AddCodeController]).run(function ($log) {
+    mifosX.ng.application.controller('AddCodeController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.AddCodeController]).run(["$log", function ($log) {
         $log.info("AddCodeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

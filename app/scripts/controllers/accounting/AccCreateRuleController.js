@@ -114,7 +114,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AccCreateRuleController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.AccCreateRuleController]).run(function ($log) {
+    mifosX.ng.application.controller('AccCreateRuleController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.AccCreateRuleController]).run(["$log", function ($log) {
         $log.info("AccCreateRuleController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

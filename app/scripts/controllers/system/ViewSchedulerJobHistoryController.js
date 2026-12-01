@@ -25,9 +25,10 @@
                     $uibModalInstance.dismiss('close');
                 };
             };
+            ErrorLogCtrl.$inject = ['$scope', '$uibModalInstance', 'history'];
         }
     });
-    mifosX.ng.application.controller('ViewSchedulerJobHistoryController', ['$scope', 'ResourceFactory', 'PaginatorService', '$routeParams', '$uibModal', mifosX.controllers.ViewSchedulerJobHistoryController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewSchedulerJobHistoryController', ['$scope', 'ResourceFactory', 'PaginatorService', '$routeParams', '$uibModal', mifosX.controllers.ViewSchedulerJobHistoryController]).run(["$log", function ($log) {
         $log.info("ViewSchedulerJobHistoryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

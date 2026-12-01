@@ -141,7 +141,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('SearchTransactionController', ['$scope', 'ResourceFactory', 'PaginatorService', 'dateFilter', '$location', mifosX.controllers.SearchTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('SearchTransactionController', ['$scope', 'ResourceFactory', 'PaginatorService', 'dateFilter', '$location', mifosX.controllers.SearchTransactionController]).run(["$log", function ($log) {
         $log.info("SearchTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

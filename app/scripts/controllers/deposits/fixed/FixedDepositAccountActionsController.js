@@ -308,7 +308,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('FixedDepositAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.FixedDepositAccountActionsController]).run(function ($log) {
+    mifosX.ng.application.controller('FixedDepositAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.FixedDepositAccountActionsController]).run(["$log", function ($log) {
         $log.info("FixedDepositAccountActionsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

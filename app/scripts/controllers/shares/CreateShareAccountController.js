@@ -93,7 +93,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('CreateShareAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter','WizardHandler', mifosX.controllers.CreateShareAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateShareAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter','WizardHandler', mifosX.controllers.CreateShareAccountController]).run(["$log", function ($log) {
         $log.info("CreateShareAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

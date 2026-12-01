@@ -51,7 +51,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('SmsCampaignsController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.SmsCampaignsController]).run(function ($log) {
+    mifosX.ng.application.controller('SmsCampaignsController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.SmsCampaignsController]).run(["$log", function ($log) {
         $log.info("SmsCampaignsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

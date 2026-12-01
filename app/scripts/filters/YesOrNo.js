@@ -12,7 +12,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('YesOrNo', ['dateFilter', mifosX.filters.YesOrNo]).run(function ($log) {
+    mifosX.ng.application.filter('YesOrNo', ['dateFilter', mifosX.filters.YesOrNo]).run(["$log", function ($log) {
         $log.info("YesOrNo filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

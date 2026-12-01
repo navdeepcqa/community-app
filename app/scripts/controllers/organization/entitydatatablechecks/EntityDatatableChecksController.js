@@ -125,6 +125,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CreateDataTableCheckCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.deleteDataTableCheck = function (id) {
                 $uibModal.open({
@@ -150,9 +151,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             }
+            DeleteDataTableCheckCtrl.$inject = ['$scope', '$uibModalInstance', 'entityDatatableCheckId'];
         }
     });
-    mifosX.ng.application.controller('EntityDatatableChecksController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', '$uibModal', '$route', mifosX.controllers.EntityDatatableChecksController]).run(function ($log) {
+    mifosX.ng.application.controller('EntityDatatableChecksController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', '$uibModal', '$route', mifosX.controllers.EntityDatatableChecksController]).run(["$log", function ($log) {
         $log.info("EntityDatatableChecksController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

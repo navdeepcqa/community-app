@@ -23,10 +23,11 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            AccDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
         }
     });
-    mifosX.ng.application.controller('ViewAccountingClosureController', ['$scope', 'ResourceFactory', '$location', '$routeParams', '$uibModal', mifosX.controllers.ViewAccountingClosureController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewAccountingClosureController', ['$scope', 'ResourceFactory', '$location', '$routeParams', '$uibModal', mifosX.controllers.ViewAccountingClosureController]).run(["$log", function ($log) {
         $log.info("ViewAccountingClosureController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

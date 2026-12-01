@@ -31,7 +31,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateOfficeController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateOfficeController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateOfficeController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateOfficeController]).run(["$log", function ($log) {
         $log.info("CreateOfficeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

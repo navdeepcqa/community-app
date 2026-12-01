@@ -14,7 +14,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AccOGMController', ['$scope', 'ResourceFactory',  'PaginatorService', '$routeParams','$location','$uibModal', mifosX.controllers.AccOGMController]).run(function ($log) {
+    mifosX.ng.application.controller('AccOGMController', ['$scope', 'ResourceFactory',  'PaginatorService', '$routeParams','$location','$uibModal', mifosX.controllers.AccOGMController]).run(["$log", function ($log) {
         $log.info("AccOGMController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

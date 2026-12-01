@@ -48,7 +48,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AddNewRecurringDepositChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewRecurringDepositChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('AddNewRecurringDepositChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewRecurringDepositChargeController]).run(["$log", function ($log) {
         $log.info("AddNewRecurringDepositChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -320,6 +320,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            UploadPicCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.capturePic = function () {
                 $uibModal.open({
                     templateUrl: 'capturepic.html',
@@ -390,6 +391,7 @@
                     $scope.picture = null;
                 }
             };
+            CapturePicCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.deletePic = function () {
                 $uibModal.open({
                     templateUrl: 'deletePic.html',
@@ -413,6 +415,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DeletePicCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.uploadSig = function () {
                 $uibModal.open({
                     templateUrl: 'uploadsig.html',
@@ -442,6 +445,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            UploadSigCtrl.$inject = ['$scope', '$uibModalInstance'];
             
             scope.deleteSig = function () {
                 $uibModal.open({
@@ -478,6 +482,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DeleteSigCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.unassignStaffCenter = function () {
                 $uibModal.open({
@@ -496,6 +501,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ClientDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             var ClientUnassignCtrl = function ($scope, $uibModalInstance) {
                 $scope.unassign = function () {
                     resourceFactory.clientResource.save({clientId: routeParams.id, command: 'unassignstaff'}, scope.staffData, function (data) {
@@ -507,6 +513,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ClientUnassignCtrl.$inject = ['$scope', '$uibModalInstance'];
             resourceFactory.clientAccountResource.get({clientId: routeParams.id}, function (data) {
                 scope.clientAccounts = data;
                 if(data.loanAccounts){
@@ -865,6 +872,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            EditNoteCtrl.$inject = ['$scope', '$uibModalInstance', 'items'];
 
             var DeleteNoteCtrl = function ($scope, $uibModalInstance, items) {
                 $scope.deleteNote = function (clientId, entityId, index) {
@@ -877,6 +885,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DeleteNoteCtrl.$inject = ['$scope', '$uibModalInstance', 'items'];
 
             scope.deleteClientIdentifierDocument = function (clientId, entityId, index) {
                 resourceFactory.clientIdenfierResource.delete({clientId: clientId, id: entityId}, '', function (data) {
@@ -929,6 +938,7 @@
                     scope.uploadSig();
                 };
             };
+            ViewClientWithoutSignature.$inject = ['$scope', '$uibModalInstance'];
 
             var ViewLargerClientSignature = function($scope,$uibModalInstance){
                 var loadSignature = function(){
@@ -966,6 +976,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ViewLargerClientSignature.$inject = ['$scope', '$uibModalInstance'];
 
             var ViewLargerPicCtrl = function ($scope, $uibModalInstance) {
                 var loadImage = function () {
@@ -983,6 +994,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ViewLargerPicCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             resourceFactory.creditBureauTemplate.get(function (data) {
                 scope.creditbureaus = data;
@@ -1034,7 +1046,7 @@
         }
     });
 
-    mifosX.ng.application.controller('ViewClientController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', '$http', '$uibModal', 'API_VERSION', '$timeout', '$rootScope', 'Upload', mifosX.controllers.ViewClientController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewClientController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', '$http', '$uibModal', 'API_VERSION', '$timeout', '$rootScope', 'Upload', mifosX.controllers.ViewClientController]).run(["$log", function ($log) {
         $log.info("ViewClientController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

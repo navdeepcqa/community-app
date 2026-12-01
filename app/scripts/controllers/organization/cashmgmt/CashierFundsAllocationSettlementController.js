@@ -47,7 +47,7 @@
             }; 
         }
     });
-    mifosX.ng.application.controller('CashierFundsAllocationSettlementController', ['$scope', '$routeParams', '$route', '$location', 'dateFilter', 'ResourceFactory', mifosX.controllers.CashierFundsAllocationSettlementController]).run(function ($log) {
+    mifosX.ng.application.controller('CashierFundsAllocationSettlementController', ['$scope', '$routeParams', '$route', '$location', 'dateFilter', 'ResourceFactory', mifosX.controllers.CashierFundsAllocationSettlementController]).run(["$log", function ($log) {
         $log.info("CashierFundsAllocationSettlementController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

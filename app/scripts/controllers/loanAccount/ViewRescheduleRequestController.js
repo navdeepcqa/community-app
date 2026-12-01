@@ -71,7 +71,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewRescheduleRequestController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.ViewRescheduleRequestController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewRescheduleRequestController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.ViewRescheduleRequestController]).run(["$log", function ($log) {
         $log.info("ViewRescheduleRequestController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

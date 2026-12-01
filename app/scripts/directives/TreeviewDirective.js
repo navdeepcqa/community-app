@@ -105,6 +105,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("treeModel", ['$compile', mifosX.directives.TreeviewDirective]).run(function ($log) {
+mifosX.ng.application.directive("treeModel", ['$compile', mifosX.directives.TreeviewDirective]).run(["$log", function ($log) {
     $log.info("TreeviewDirective initialized");
-});
+}]);

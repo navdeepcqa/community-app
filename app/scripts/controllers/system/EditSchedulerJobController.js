@@ -21,7 +21,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditSchedulerJobController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditSchedulerJobController]).run(function ($log) {
+    mifosX.ng.application.controller('EditSchedulerJobController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditSchedulerJobController]).run(["$log", function ($log) {
         $log.info("EditSchedulerJobController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

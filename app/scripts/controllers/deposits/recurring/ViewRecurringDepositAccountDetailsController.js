@@ -313,6 +313,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DelInstructionCtrl.$inject = ['$scope', '$uibModalInstance', 'ids'];
 
             resourceFactory.DataTablesResource.getAllDataTables({apptable: 'm_savings_account'}, function (data) {
                 scope.savingdatatables = data;
@@ -390,6 +391,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            IncentiveCtrl.$inject = ['$scope', '$uibModalInstance', 'chartSlab'];
 
             scope.transactionSort = {
                 column: 'date',
@@ -407,7 +409,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewRecurringDepositAccountDetailsController', ['$scope', '$routeParams', 'ResourceFactory', 'PaginatorService', '$location', '$route', 'dateFilter','$uibModal', mifosX.controllers.ViewRecurringDepositAccountDetailsController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewRecurringDepositAccountDetailsController', ['$scope', '$routeParams', 'ResourceFactory', 'PaginatorService', '$location', '$route', 'dateFilter','$uibModal', mifosX.controllers.ViewRecurringDepositAccountDetailsController]).run(["$log", function ($log) {
         $log.info("ViewRecurringDepositAccountDetailsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -63,6 +63,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            GlAccDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.changeState = function (disabled) {
                 resourceFactory.accountCoaResource.update({'glAccountId': routeParams.id}, {disabled: !disabled}, function (data) {
                     route.reload();
@@ -70,7 +71,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AccViewGLAccountContoller', ['$scope', '$routeParams', '$location', 'ResourceFactory', '$route', '$uibModal', mifosX.controllers.AccViewGLAccountContoller]).run(function ($log) {
+    mifosX.ng.application.controller('AccViewGLAccountContoller', ['$scope', '$routeParams', '$location', 'ResourceFactory', '$route', '$uibModal', mifosX.controllers.AccViewGLAccountContoller]).run(["$log", function ($log) {
         $log.info("AccViewGLAccountContoller initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

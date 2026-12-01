@@ -68,7 +68,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('OfficesController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.OfficesController]).run(function ($log) {
+    mifosX.ng.application.controller('OfficesController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.OfficesController]).run(["$log", function ($log) {
         $log.info("OfficesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

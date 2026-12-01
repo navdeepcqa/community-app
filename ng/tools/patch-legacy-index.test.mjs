@@ -1,62 +1,45 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { findLegacyPreloads, patchIndex, versionJson } from './patch-legacy-index.mjs';
+import { patchIndex, versionJson } from './patch-legacy-index.mjs';
 
-const LEGACY = `<!DOCTYPE html>
+const PAGE = `<!DOCTYPE html>
 <html>
 <head>
 <title>{{ 'label.heading.mifosxclient' | translate }}</title>
+<link href="styles/fontawesome.css" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
 </head>
 <body>
-<script type='text/javascript' data-main="scripts/loader.1d57fea8.js" src='bower_components/requirejs/require.js'></script>
+<script src="polyfills.js" type="module"></script>
+<script src="scripts.js" defer></script>
+<script src="main.js" type="module"></script>
 </body>
 </html>`;
 
-test('replaces the RequireJS entry with an inert placeholder and the Angular bundles', () => {
-  const out = patchIndex(LEGACY, 'abc123');
-  assert.match(out, /<script type="text\/x-mifos-legacy" data-main="scripts\/loader.1d57fea8.js" data-src="bower_components\/requirejs\/require.js"><\/script>/);
-  assert.match(out, /<script src="ng\/polyfills.js\?v=abc123" type="module"><\/script>/);
-  assert.match(out, /<script src="ng\/main.js\?v=abc123" type="module"><\/script>/);
-  assert.doesNotMatch(out, /<script type='text\/javascript' data-main=/);
+test('adds the build marker and a scripts.js preload to <head>', () => {
+  const out = patchIndex(PAGE, 'abc123');
+  assert.match(out, /<head>\n {4}<meta name="build" content="abc123">\n {4}<link rel="preload" as="script" href="scripts.js\?v=abc123">/);
 });
 
-test('adds the build marker to <head>', () => {
-  assert.match(patchIndex(LEGACY, 'abc123'), /<head>\n {4}<meta name="build" content="abc123">/);
+test('cache-busts every CLI bundle with the commit and keeps their order', () => {
+  const out = patchIndex(PAGE, 'abc123');
+  assert.match(out, /<link href="styles.css\?v=abc123" rel="stylesheet"\/>/);
+  const order = [...out.matchAll(/<script src="([^"?]+)\?v=abc123"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['polyfills.js', 'scripts.js', 'main.js']);
+  assert.match(out, /<script src="scripts.js\?v=abc123" defer><\/script>/);
+  assert.match(out, /href="styles\/fontawesome.css"/);
 });
 
-test('preloads require.js, the legacy loader and the given legacy scripts once each', () => {
-  const out = patchIndex(LEGACY, 'abc123', ['bower_components/angular/angular.min.js', 'bower_components/requirejs/require.js']);
-  const hrefs = [...out.matchAll(/<link rel="preload" as="script" href="([^"]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, [
-    'bower_components/requirejs/require.js',
-    'scripts/loader.1d57fea8.js',
-    'bower_components/angular/angular.min.js',
-  ]);
-  assert.ok(out.indexOf('rel="preload"') < out.indexOf('</head>'));
-});
-
-test('finds the built legacy scripts to preload, skipping missing ones', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mifos-preload-'));
-  for (const f of ['scripts/controllers/controllers.a128cc9a.js', 'scripts/controllers/other.js', 'bower_components/angular/angular.min.js']) {
-    mkdirSync(join(root, f, '..'), { recursive: true });
-    writeFileSync(join(root, f), '');
-  }
-  assert.deepEqual(findLegacyPreloads(root), ['scripts/controllers/controllers.a128cc9a.js', 'bower_components/angular/angular.min.js']);
-});
-
-test('fails when the RequireJS entry is missing', () => {
-  assert.throws(() => patchIndex('<html><head></head><body></body></html>', 'x'), /RequireJS entry not found/);
+test('fails when a bundle is not referenced', () => {
+  assert.throws(() => patchIndex(PAGE.replace('<script src="main.js" type="module"></script>', ''), 'x'), /does not reference main.js/);
 });
 
 test('refuses to patch twice', () => {
-  assert.throws(() => patchIndex(patchIndex(LEGACY, 'a') + LEGACY.slice(LEGACY.indexOf('<script')), 'b'), /already patched/);
+  assert.throws(() => patchIndex(patchIndex(PAGE, 'a'), 'b'), /already patched/);
 });
 
 test('writes version.json with the build identity', () => {
   assert.deepEqual(JSON.parse(versionJson('abc123', '22.3.0', '1.8.3')), {
-    app: 'mifos-community-app', commit: 'abc123', angular: '22.3.0', angularjs: '1.8.3',
+    app: 'mifos-community-app', commit: 'abc123', angular: '22.3.0', angularjs: '1.8.3', build: 'angular-cli',
   });
 });

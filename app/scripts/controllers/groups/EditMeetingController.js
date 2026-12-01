@@ -95,8 +95,8 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditMeetingController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditMeetingController]).run(function ($log) {
+    mifosX.ng.application.controller('EditMeetingController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditMeetingController]).run(["$log", function ($log) {
         $log.info("EditMeetingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

@@ -23,7 +23,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AddLoanCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.AddLoanCollateralController]).run(function ($log) {
+    mifosX.ng.application.controller('AddLoanCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.AddLoanCollateralController]).run(["$log", function ($log) {
         $log.info("AddLoanCollateralController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

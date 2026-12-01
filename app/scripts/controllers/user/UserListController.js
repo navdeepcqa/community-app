@@ -25,7 +25,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('UserListController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.UserListController]).run(function ($log) {
+    mifosX.ng.application.controller('UserListController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.UserListController]).run(["$log", function ($log) {
         $log.info("UserListController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

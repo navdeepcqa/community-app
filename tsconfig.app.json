@@ -6,9 +6,9 @@
     "types": []
   },
   "include": [
-    "src/**/*.ts"
+    "ng/src/**/*.ts"
   ],
   "exclude": [
-    "src/**/*.spec.ts"
+    "ng/src/**/*.spec.ts"
   ]
 }

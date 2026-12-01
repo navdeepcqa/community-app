@@ -381,7 +381,7 @@
         } // End of GLIMAccountController
 
     });
-    mifosX.ng.application.controller('NewGLIMAccountController', ['$scope', '$rootScope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', 'WizardHandler', mifosX.controllers.NewGLIMAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('NewGLIMAccountController', ['$scope', '$rootScope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', 'WizardHandler', mifosX.controllers.NewGLIMAccountController]).run(["$log", function ($log) {
         $log.info("NewGLIMAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -1115,7 +1115,8 @@
         $locationProvider.hashPrefix('');
         $locationProvider.html5Mode(false);
     };
-    mifosX.ng.application.config(defineRoutes).run(function ($log) {
+    defineRoutes.$inject = ["$routeProvider", "$locationProvider"];
+    mifosX.ng.application.config(defineRoutes).run(["$log", function ($log) {
         $log.info("Routes definition completed");
-    });
+    }]);
 }(mifosX || {}));

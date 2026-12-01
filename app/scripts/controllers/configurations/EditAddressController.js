@@ -142,9 +142,9 @@
 
 
     });
-    mifosX.ng.application.controller('EditAddressController', ['$scope','ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditAddressController]).run(function ($log) {
+    mifosX.ng.application.controller('EditAddressController', ['$scope','ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditAddressController]).run(["$log", function ($log) {
         $log.info("EditAddressController initialized");
-    });
+    }]);
 
 }
 (mifosX.controllers || {}));

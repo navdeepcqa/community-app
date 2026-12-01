@@ -54,7 +54,7 @@
 
         }
     });
-    mifosX.ng.application.controller('CurrencyConfigController', ['$scope', 'ResourceFactory', '$route', mifosX.controllers.CurrencyConfigController]).run(function ($log) {
+    mifosX.ng.application.controller('CurrencyConfigController', ['$scope', 'ResourceFactory', '$route', mifosX.controllers.CurrencyConfigController]).run(["$log", function ($log) {
         $log.info("CurrencyConfigController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

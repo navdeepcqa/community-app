@@ -53,6 +53,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("rcSubmit", ['$parse', mifosX.directives.FormSubmitValidateDirective]).run(function ($log) {
+mifosX.ng.application.directive("rcSubmit", ['$parse', mifosX.directives.FormSubmitValidateDirective]).run(["$log", function ($log) {
     $log.info("FormSubmitValidateDirective initialized");
-});
+}]);

@@ -71,8 +71,8 @@
         }
 
     });
-    mifosX.ng.application.controller('AddProductMixController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.AddProductMixController]).run(function ($log) {
+    mifosX.ng.application.controller('AddProductMixController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.AddProductMixController]).run(["$log", function ($log) {
         $log.info("AddProductMixController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

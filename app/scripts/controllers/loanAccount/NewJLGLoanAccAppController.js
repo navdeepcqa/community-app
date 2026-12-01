@@ -276,7 +276,7 @@
         } // End of NewJLGLoanAccAppController
 
     });
-    mifosX.ng.application.controller('NewJLGLoanAccAppController', ['$scope', '$rootScope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.NewJLGLoanAccAppController]).run(function ($log) {
+    mifosX.ng.application.controller('NewJLGLoanAccAppController', ['$scope', '$rootScope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.NewJLGLoanAccAppController]).run(["$log", function ($log) {
         $log.info("NewJLGLoanAccAppController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

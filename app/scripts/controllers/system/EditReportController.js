@@ -81,7 +81,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditReportController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.EditReportController]).run(function ($log) {
+    mifosX.ng.application.controller('EditReportController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.EditReportController]).run(["$log", function ($log) {
         $log.info("EditReportController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

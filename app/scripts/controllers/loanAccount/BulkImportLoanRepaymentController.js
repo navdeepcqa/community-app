@@ -55,7 +55,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkImportLoanRepaymentController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportLoanRepaymentController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkImportLoanRepaymentController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportLoanRepaymentController]).run(["$log", function ($log) {
         $log.info("BulkImportLoanRepaymentController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

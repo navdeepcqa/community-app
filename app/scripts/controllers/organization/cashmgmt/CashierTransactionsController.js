@@ -78,7 +78,7 @@
             scope.initPage();
         }
     });
-    mifosX.ng.application.controller('CashierTransactionsController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.CashierTransactionsController]).run(function ($log) {
+    mifosX.ng.application.controller('CashierTransactionsController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.CashierTransactionsController]).run(["$log", function ($log) {
         $log.info("CashierTransactionsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

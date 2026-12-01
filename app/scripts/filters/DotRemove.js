@@ -15,7 +15,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('DotRemove', ['dateFilter', mifosX.filters.DotRemove]).run(function ($log) {
+    mifosX.ng.application.filter('DotRemove', ['dateFilter', mifosX.filters.DotRemove]).run(["$log", function ($log) {
         $log.info("DotRemove filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

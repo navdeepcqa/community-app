@@ -272,11 +272,12 @@
                     $scope.chartSlab.incentives.splice(index, 1);
                 }
             };
+            IncentiveCtrl.$inject = ['$scope', '$uibModalInstance', 'data', 'chartSlab'];
 
         }
 
     });
-    mifosX.ng.application.controller('CreateInterestRateChartController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter','$uibModal', mifosX.controllers.CreateInterestRateChartController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateInterestRateChartController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter','$uibModal', mifosX.controllers.CreateInterestRateChartController]).run(["$log", function ($log) {
         $log.info("CreateInterestRateChartController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

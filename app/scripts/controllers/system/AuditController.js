@@ -158,7 +158,7 @@
             scope.searchAudit();
         }
     });
-    mifosX.ng.application.controller('AuditController', ['$scope', 'ResourceFactory', 'PaginatorService', 'dateFilter', '$location', mifosX.controllers.AuditController]).run(function ($log) {
+    mifosX.ng.application.controller('AuditController', ['$scope', 'ResourceFactory', 'PaginatorService', 'dateFilter', '$location', mifosX.controllers.AuditController]).run(["$log", function ($log) {
         $log.info("AuditController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -96,7 +96,7 @@
 
         }
     });
-    mifosX.ng.application.controller('GroupController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.GroupController]).run(function ($log) {
+    mifosX.ng.application.controller('GroupController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.GroupController]).run(["$log", function ($log) {
         $log.info("GroupController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

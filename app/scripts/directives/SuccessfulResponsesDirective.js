@@ -67,6 +67,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("successfulResponses", ['$compile', '$rootScope', mifosX.directives.SuccessfulResponsesDirective]).run(function ($log) {
+mifosX.ng.application.directive("successfulResponses", ['$compile', '$rootScope', mifosX.directives.SuccessfulResponsesDirective]).run(["$log", function ($log) {
     $log.info("SuccessfulResponsesDirective initialized");
-});
+}]);

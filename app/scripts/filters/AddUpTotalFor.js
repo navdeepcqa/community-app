@@ -36,7 +36,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('AddUpTotalFor', [mifosX.filters.AddUpTotalFor]).run(function ($log) {
+    mifosX.ng.application.filter('AddUpTotalFor', [mifosX.filters.AddUpTotalFor]).run(["$log", function ($log) {
         $log.info("AddUpTotalFor filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

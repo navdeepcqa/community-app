@@ -40,7 +40,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateTaxGroupController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateTaxGroupController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateTaxGroupController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateTaxGroupController]).run(["$log", function ($log) {
         $log.info("CreateTaxGroupController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -25,9 +25,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CollateralDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
         }
     });
-    mifosX.ng.application.controller('ViewCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewCollateralController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewCollateralController]).run(["$log", function ($log) {
         $log.info("ViewCollateralController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

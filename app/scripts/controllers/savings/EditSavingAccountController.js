@@ -164,7 +164,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditSavingAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditSavingAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('EditSavingAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditSavingAccountController]).run(["$log", function ($log) {
         $log.info("EditSavingAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -22,7 +22,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('RecurringDepositProductController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.RecurringDepositProductController]).run(function ($log) {
+    mifosX.ng.application.controller('RecurringDepositProductController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.RecurringDepositProductController]).run(["$log", function ($log) {
         $log.info("RecurringDepositProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -64,6 +64,7 @@
                         $uibModalInstance.dismiss('cancelDisableRole');
                     };
                 };
+                RoleDisableCtrl.$inject = ['$scope', '$uibModalInstance'];
 
                 scope.enableRolesConfirmation = function () {
                     $uibModal.open({
@@ -83,6 +84,7 @@
                         $uibModalInstance.dismiss('cancelEnableRole');
                     };
                 };
+                RoleEnableCtrl.$inject = ['$scope', '$uibModalInstance'];
 
                 scope.deleteRolesConfirmation = function () {
                     $uibModal.open({
@@ -102,6 +104,7 @@
                         $uibModalInstance.dismiss('cancelDeleteRole');
                     };
                 };
+                RoleDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
                 scope.cancel = function () {
                     route.reload();
@@ -237,7 +240,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('ViewRoleController', ['$scope', '$routeParams', 'ResourceFactory', '$route','$uibModal', mifosX.controllers.ViewRoleController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewRoleController', ['$scope', '$routeParams', 'ResourceFactory', '$route','$uibModal', mifosX.controllers.ViewRoleController]).run(["$log", function ($log) {
         $log.info("ViewRoleController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

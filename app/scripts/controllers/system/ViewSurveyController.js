@@ -10,7 +10,7 @@
         }
     });
 
-    mifosX.ng.application.controller('ViewSurveyController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.ViewSurveyController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewSurveyController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.ViewSurveyController]).run(["$log", function ($log) {
         $log.info("ViewSurveyController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

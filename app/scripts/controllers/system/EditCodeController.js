@@ -46,9 +46,9 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditCodeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditCodeController]).run(function ($log) {
+    mifosX.ng.application.controller('EditCodeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditCodeController]).run(["$log", function ($log) {
         $log.info("EditCodeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 
 

@@ -19,7 +19,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ViewFixedDepositTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ViewFixedDepositTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewFixedDepositTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ViewFixedDepositTransactionController]).run(["$log", function ($log) {
         $log.info("ViewFixedDepositTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

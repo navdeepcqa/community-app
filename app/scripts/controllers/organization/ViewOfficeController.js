@@ -59,7 +59,7 @@
         }
 
     });
-    mifosX.ng.application.controller('ViewOfficeController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewOfficeController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewOfficeController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewOfficeController]).run(["$log", function ($log) {
         $log.info("ViewOfficeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

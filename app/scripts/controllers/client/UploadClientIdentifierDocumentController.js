@@ -18,7 +18,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('UploadClientIdentifierDocumentController', ['$scope', '$location', '$routeParams', 'API_VERSION', 'Upload', '$rootScope', mifosX.controllers.UploadClientIdentifierDocumentController]).run(function ($log) {
+    mifosX.ng.application.controller('UploadClientIdentifierDocumentController', ['$scope', '$location', '$routeParams', 'API_VERSION', 'Upload', '$rootScope', mifosX.controllers.UploadClientIdentifierDocumentController]).run(["$log", function ($log) {
         $log.info("UploadClientIdentifierDocumentController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

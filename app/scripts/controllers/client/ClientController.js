@@ -90,7 +90,7 @@
 
 
 
-    mifosX.ng.application.controller('ClientController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ClientController]).run(function ($log) {
+    mifosX.ng.application.controller('ClientController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ClientController]).run(["$log", function ($log) {
         $log.info("ClientController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

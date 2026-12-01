@@ -53,7 +53,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkLoanReassignmentController', ['$scope', 'ResourceFactory', '$route', 'dateFilter', mifosX.controllers.BulkLoanReassignmentController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkLoanReassignmentController', ['$scope', 'ResourceFactory', '$route', 'dateFilter', mifosX.controllers.BulkLoanReassignmentController]).run(["$log", function ($log) {
         $log.info("BulkLoanReassignmentController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -6,7 +6,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('sort', ['dateFilter', mifosX.filters.sort]).run(function ($log) {
+    mifosX.ng.application.filter('sort', ['dateFilter', mifosX.filters.sort]).run(["$log", function ($log) {
         $log.info("sort filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

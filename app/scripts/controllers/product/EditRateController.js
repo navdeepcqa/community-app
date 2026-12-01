@@ -36,7 +36,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditRateController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditRateController]).run(function ($log) {
+    mifosX.ng.application.controller('EditRateController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditRateController]).run(["$log", function ($log) {
         $log.info("EditRateController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -37,7 +37,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ManageFundsController', ['$scope', '$location', 'ResourceFactory', mifosX.controllers.ManageFundsController]).run(function ($log) {
+    mifosX.ng.application.controller('ManageFundsController', ['$scope', '$location', 'ResourceFactory', mifosX.controllers.ManageFundsController]).run(["$log", function ($log) {
         $log.info("ManageFundsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

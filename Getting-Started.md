@@ -5,17 +5,17 @@ This is the default web application built on top of the MifosX platform for the 
 
 I will be here going through the community-app code mainly as many developers and, students have asked about how they can start working on community-app as our application structure is a bit different. About installation and setting up the application there is already much discussion on mailing lists and you can follow the github Readme file.
 Codebaseco
-We are using AngularJS and requirejs in our application so that we have proper code organization. Some of the advantages of going this direction include;way are we don’t have to worry about including script tags in the right order when building Angular app and. Also, here we can manually bootstrap our AangularJS application. Some Important Files
+We are using AngularJS inside an Angular 22 hybrid shell. Since the Angular CLI build (slice S0b of the migration) there is no RequireJS: the CLI bundles the libraries and every file under app/scripts as ordered global scripts (scripts.js), in the order listed in ng/tools/legacy-scripts.mjs. Some Important Files
 app/index.html
-	This is the first file you will start with usually. Here we have the code for the login page and sidenav. So, any changes you want to do in these components it can be directly done here. Also, you will see a script tag below in body of require js.
+	This is the first file you will start with usually. Here we have the code for the login page and sidenav. So, any changes you want to do in these components it can be directly done here. At the end of the body it loads, in this order, polyfills.js (zone.js), scripts.js (AngularJS, the libraries and app/scripts) and main.js (the Angular shell).
 
-<script type='text/javascript' data-main="scripts/loader.js" src='bower_components/requirejs/require.js'></script>
+<script src="polyfills.js" type="module"></script>
+<script src="scripts.js" defer></script>
+<script src="main.js" type="module"></script>
 
-## app/scripts/loader.js
+## ng/src/app/app-module.ts
 
-
-
-	Here you will find requirejs config. In paths, we set aliases for the libraries and plugins used and, then we defined that angular should be shimmed. You will see a deps variable which mentioned says that specific plugin’s dependency. For example: webcam-directive needs angularjs library to load before that. Next, you will see that the angular application is manually bootstrapped rather than using ng-app syntax where you usually see it's done like this belowangular.bootstrap(document, ['MifosX_Application']);
+	The Angular shell. It checks that AngularJS and the mifosX modules are loaded and boots the AngularJS application with UpgradeModule, the equivalent of angular.bootstrap(document, ['MifosX_Application']). Functions that AngularJS injects must carry explicit annotations (['$scope', function ($scope) {...}] or Name.$inject = [...]) because the build renames parameters; npm run test:tools checks this.
 
 ## app/scripts/MifosX.js
 
@@ -73,7 +73,6 @@ Here all the styles files are defined.
 			->WEB-INF
 			->angular
 			->i18n			          → angularjs locale definitions 
-			->bower_components		→ Libraries
 			->fonts				        → Font libraries
 			->global-translations	→ locale labels file for different languages 
 			->images			        → images files 

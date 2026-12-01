@@ -46,7 +46,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditCenterController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditCenterController]).run(function ($log) {
+    mifosX.ng.application.controller('EditCenterController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditCenterController]).run(["$log", function ($log) {
         $log.info("EditCenterController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

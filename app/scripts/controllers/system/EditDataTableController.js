@@ -157,7 +157,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditDataTableController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditDataTableController]).run(function ($log) {
+    mifosX.ng.application.controller('EditDataTableController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditDataTableController]).run(["$log", function ($log) {
         $log.info("EditDataTableController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

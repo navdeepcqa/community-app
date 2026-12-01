@@ -52,6 +52,7 @@
                     $uibModalInstance.dismiss('close');
                 };
             };
+            ErrorLogCtrl.$inject = ['$scope', '$uibModalInstance', 'ids'];
 
             scope.routeTo = function (id){
                 location.path('/viewschedulerjob/'+id);
@@ -112,7 +113,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('SchedulerJobsController', ['$scope', 'ResourceFactory', '$route','$location','$uibModal', mifosX.controllers.SchedulerJobsController]).run(function($log) {
+    mifosX.ng.application.controller('SchedulerJobsController', ['$scope', 'ResourceFactory', '$route','$location','$uibModal', mifosX.controllers.SchedulerJobsController]).run(["$log", function($log) {
       $log.info("SchedulerJobsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

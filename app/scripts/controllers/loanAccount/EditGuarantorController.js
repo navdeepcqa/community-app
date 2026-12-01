@@ -48,7 +48,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditGuarantorController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.EditGuarantorController]).run(function ($log) {
+    mifosX.ng.application.controller('EditGuarantorController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.EditGuarantorController]).run(["$log", function ($log) {
         $log.info("EditGuarantorController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

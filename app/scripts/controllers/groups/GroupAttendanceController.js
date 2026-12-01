@@ -40,9 +40,9 @@
             };
         }
     });
-    mifosX.ng.application.controller('GroupAttendanceController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.GroupAttendanceController]).run(function ($log) {
+    mifosX.ng.application.controller('GroupAttendanceController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.GroupAttendanceController]).run(["$log", function ($log) {
         $log.info("GroupAttendanceController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 
 

@@ -118,7 +118,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('DefineOpeningBalancesController', ['$scope', 'ResourceFactory', '$location', '$translate', '$routeParams', 'dateFilter', mifosX.controllers.DefineOpeningBalancesController]).run(function ($log) {
+    mifosX.ng.application.controller('DefineOpeningBalancesController', ['$scope', 'ResourceFactory', '$location', '$translate', '$routeParams', 'dateFilter', mifosX.controllers.DefineOpeningBalancesController]).run(["$log", function ($log) {
         $log.info("DefineOpeningBalancesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

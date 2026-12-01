@@ -106,9 +106,10 @@
                     $uibModalInstance.dismiss('close');
                 };
             };
+            ErrorLogCtrl.$inject = ['$scope', '$uibModalInstance', 'transaction'];
         }
     });
-    mifosX.ng.application.controller('StandingInstructionsHistoryController', ['$scope', 'ResourceFactory', 'PaginatorService', 'dateFilter', '$uibModal', mifosX.controllers.StandingInstructionsHistoryController]).run(function ($log) {
+    mifosX.ng.application.controller('StandingInstructionsHistoryController', ['$scope', 'ResourceFactory', 'PaginatorService', 'dateFilter', '$uibModal', mifosX.controllers.StandingInstructionsHistoryController]).run(["$log", function ($log) {
         $log.info("StandingInstructionsHistoryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

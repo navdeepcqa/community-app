@@ -56,7 +56,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateReportController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.CreateReportController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateReportController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.CreateReportController]).run(["$log", function ($log) {
         $log.info("CreateReportController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

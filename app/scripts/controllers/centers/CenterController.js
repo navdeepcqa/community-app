@@ -96,7 +96,7 @@
 
         }
     });
-    mifosX.ng.application.controller('CenterController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.CenterController]).run(function ($log) {
+    mifosX.ng.application.controller('CenterController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.CenterController]).run(["$log", function ($log) {
         $log.info("CenterController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

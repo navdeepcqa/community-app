@@ -39,7 +39,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AddLoanChargeController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.AddLoanChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('AddLoanChargeController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.AddLoanChargeController]).run(["$log", function ($log) {
         $log.info("AddLoanChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

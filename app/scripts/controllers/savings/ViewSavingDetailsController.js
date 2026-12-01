@@ -488,6 +488,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DelInstructionCtrl.$inject = ['$scope', '$uibModalInstance', 'ids'];
 
             scope.printReport = function () {
                 window.print();
@@ -529,7 +530,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewSavingDetailsController', ['$scope', '$routeParams', 'ResourceFactory','PaginatorService' , '$location','$uibModal', '$route', 'dateFilter', '$sce', '$rootScope', 'API_VERSION', mifosX.controllers.ViewSavingDetailsController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewSavingDetailsController', ['$scope', '$routeParams', 'ResourceFactory','PaginatorService' , '$location','$uibModal', '$route', 'dateFilter', '$sce', '$rootScope', 'API_VERSION', mifosX.controllers.ViewSavingDetailsController]).run(["$log", function ($log) {
         $log.info("ViewSavingDetailsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

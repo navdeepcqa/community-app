@@ -1,0 +1,2278 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "mifos-ng": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "inlineTemplate": true,
+          "inlineStyle": true,
+          "style": "scss",
+          "skipTests": true,
+          "standalone": false
+        },
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true,
+          "standalone": false
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
+        },
+        "@schematics/angular:interceptor": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true,
+          "standalone": false
+        },
+        "@schematics/angular:resolver": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
+        }
+      },
+      "root": "",
+      "sourceRoot": "ng/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "ng/src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "ng/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "app/views",
+                "output": "views"
+              },
+              {
+                "glob": "**/*",
+                "input": "app/global-translations",
+                "output": "global-translations"
+              },
+              {
+                "glob": "**/*",
+                "input": "app/images",
+                "output": "images"
+              },
+              {
+                "glob": "**/*",
+                "input": "app/fonts",
+                "output": "fonts"
+              },
+              {
+                "glob": "**/*",
+                "input": "app/angular",
+                "output": "angular"
+              },
+              {
+                "glob": "*.json",
+                "input": "app/scripts/config",
+                "output": "scripts/config"
+              },
+              {
+                "glob": "{index.html,release.json,.nojekyll}",
+                "input": "app",
+                "output": "."
+              },
+              {
+                "glob": "fontawesome.css",
+                "input": "app/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/ckeditor4",
+                "output": "bower_components/ckeditor",
+                "ignore": [
+                  "samples/**",
+                  "CHANGES.md",
+                  "README.md",
+                  "SECURITY.md",
+                  "composer.json",
+                  "bower.json"
+                ]
+              },
+              {
+                "glob": "dirPagination.tpl.html",
+                "input": "ng/vendor/angular-utils-pagination/0.9.1",
+                "output": "bower_components/angular-utils-pagination"
+              }
+            ],
+            "polyfills": [
+              "zone.js"
+            ],
+            "index": false,
+            "outputPath": {
+              "base": "dist/mifos-ng",
+              "browser": "browser"
+            },
+            "styles": [
+              {
+                "input": "app/styles-dev/styles.scss",
+                "bundleName": "styles",
+                "inject": false
+              }
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+            "scripts": [
+              {
+                "input": "ng/src/legacy/ckeditor-basepath.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/underscore/underscore-min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/ng-file-upload/dist/ng-file-upload-shim.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/jquery/dist/jquery.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/chosen.jquery.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular/angular.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "ng/vendor/d3/3.3.13/d3.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/ckeditor4/ckeditor.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/q/q.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-route/angular-route.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-resource/angular-resource.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-translate/dist/angular-translate.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/notificationWidget.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-ui-bootstrap/dist/ui-bootstrap.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/ng-file-upload/dist/ng-file-upload.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "ng/vendor/angular-webstorage/0.14.0/angular-webstorage.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "ng/vendor/ng-idle/0.3.5/angular-idle.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/datepicker.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/configurations.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-sanitize/angular-sanitize.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/localstorage.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/csv.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/KeyboardManager.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-dynamic-locale/tmhDynamicLocale.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "ng/vendor/webcam-directive/3.2.1/webcam.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "ng/vendor/angular-utils-pagination/0.9.1/dirPagination.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/angular-wizard.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/ng-scrollbar/dist/ng-scrollbar.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-translate-loader-static-files/angular-translate-loader-static-files.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "ng/vendor/nvd3/1.1.15-beta/nv.d3.min.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "node_modules/angular-ui-bootstrap/dist/ui-bootstrap-tpls.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/modules/angularjs-nvd3-directives.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/mifosX.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/services/ResourceFactoryProvider.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/services/HttpServiceProvider.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/services/AuthenticationService.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/services/SessionManager.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/services/Paginator.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/services/UIConfigService.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/services/NotificationResponseHeaderProvider.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/routes.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/initialTasks.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/webstorage-configuration.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/models/Langs.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/models/LoggedInUser.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/models/Role.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/models/cashierTxnAmount.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/models/clientStatus.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/models/roleMap.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/AddUpTotalFor.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/DateFormat.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/DayMonthFormat.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/DotRemove.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/FormatNumber.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/SearchFilter.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/StatusLookup.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/TranslateDataTableColumn.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/UrlToString.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/YesOrNo.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/filters/sort.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/ActivitiesDisplayPanelDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/ApiValidationDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/AutofocusDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/BigPanelDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/ChosenComboboxDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/CkEditorDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/DecimalDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/DialogDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/FormSubmitValidateDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/FormValidateDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/HasPermissionDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/LateValidateDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/NumberFormatDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/OnBlurDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/OverlayDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/PanelDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/ScrollableDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/ScrollbarTopDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/SuccessfulResponsesDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/SummaryDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/TabsPersistenceDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/directives/TreeviewDirective.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccCoaController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccCreateGLAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccCreateRuleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccEditGLAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccEditRuleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccFreqPostingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccOGMController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccViewGLAccountContoller.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccountingClosureController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AccountingRuleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/AddFinancialMappingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/BulkImportCOAController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/BulkImportJournalEntriesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/DefineOpeningBalancesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/EditFinancialActivityMappingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/FinancialActivityMappingsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/JournalEntryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/PeriodicAccrualAccountingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/SearchTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/ViewAccRuleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/ViewAccountingClosureController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/ViewFinancialActivityController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/ViewTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/provisioning/CreateProvisoningEntriesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/provisioning/ViewAllProvisoningEntriesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/provisioning/ViewProvisioningEntryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounting/provisioning/ViewProvisioningJournalEntriesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/CreateStandingInstructionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/EditStandingInstructionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/ListStandingInstructionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/ListTransactionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/MakeAccountTransferController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/StandingInstructionsHistoryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/ViewAccountTransferDetailsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/accounttransfers/ViewStandingInstructionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/adhocquery/AdHocQueryListController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/adhocquery/CreateAdHocQueryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/adhocquery/EditAdHocQueryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/adhocquery/ViewAdHocQueryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/BulkImportCentersController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/CenterAttendanceController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/CenterController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/CloseCenterController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/CreateCenterController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/EditCenterController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/ManageGroupMembersController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/centers/ViewCenterController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/AddFamilyMembersController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/AddNewClientChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/BulkImportClientsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ClientActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ClientChargesOverviewController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ClientController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ClientDocumentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ClientIdentifierController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ClientScreenReportController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/CreateClientCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/CreateClientController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/EditClientCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/EditClientController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/EditFamilyMemberController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/PayClientChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/SurveyController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/TransactionClientController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/UploadClientIdentifierDocumentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ViewAllClientCollateralsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ViewClientChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ViewClientCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ViewClientController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/client/ViewClientSurveyController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/collection/CollectionSheetController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/collection/IndividualCollectionSheetController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/collection/ProductiveCollectionSheetController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/AddNewCreditBureauConfigurationController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/AddNewCreditBureauController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/AddressFormController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/CreditBureauConfigurationController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/EditAddressController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/EditConfigurationController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/EditCreditBureauConfigurationController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/EditExternalServicesConfigurationController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/EditTwoFactorConfigController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/ExternalServicesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/GlobalConfigurationController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/MapCreditBureauToLpController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/ViewCreditBureauSummaryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/ViewExternalServicesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/configurations/ViewTwoFactorConfigController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/AddNewFixedDepositChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/BulkImportFixedDepositAccountsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/BulkImportFixedDepositTransactionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/CreateFixedDepositAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/EditDepositAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/FixedDepositAccountActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/ViewFixedDepositAccountDetailsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/fixed/ViewFixedDepositTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/AddNewRecurringDepositChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/BulkImportRecurringDepositController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/BulkImportRecurringDepositTransactionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/CreateRecurringDepositAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/EditRecurringDepositAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/RecurringDepositAccountActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/ViewRecurringDepositAccountDetailsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/deposits/recurring/ViewRecurringDepositTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/AddRoleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/AssignStaffController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/AttachMeetingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/BulkImportGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/CloseGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/CreateGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/EditGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/EditMeetingBasedOnMeetingDatesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/EditMeetingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/GroupAttendanceController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/GroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/MemberManageController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/TransferClientsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/groups/ViewGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/AddLoanChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/AddLoanCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/AdjustRepaymentSchedule.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ApproveLoanRescheduleRequestController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/AssignLoanOfficerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/BulkImportGuarantorController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/BulkImportLoanAccountsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/BulkImportLoanRepaymentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/CreditBureauSummaryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/CreditReportFetchThitsaWorksController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/CreditReportUploadThitsaWorksController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/EditGuarantorController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/EditLoanAccAppController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/EditLoanChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/EditLoanCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/GlimLoanAccountActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/GuarantorController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ListGuarantorController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/LoanAccountActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/LoanDocumentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/LoanForeclosureController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/LoanScreenReportController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/NewGLIMAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/NewJLGLoanAccAppController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/NewLoanAccAppController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/PreviewLoanRepaymentScheduleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/RejectLoanRescheduleRequestController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/RescheduleLoansRequestController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ViewGLIMAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ViewLoanChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ViewLoanCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ViewLoanCollateralDataController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ViewLoanDetailsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ViewLoanTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/loanAccount/ViewRescheduleRequestController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/AdHocQuerySearchController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/ExpertSearchController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/LoginFormController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/MainController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/NavigationController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/ProfileController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/RichDashboard.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/SearchController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/TaskController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/ViewCheckerinboxController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/main/ViewMakerCheckerTaskController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/notification/NotificationsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/AddHolController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/BulkImportEmployeeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/BulkImportOfficesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/BulkLoanReassignmentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/CreateEmployeeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/CreateOfficeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/CreatePaymentTypeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/CreateRoleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/CreateUserController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/CurrencyConfigController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EditEmployeeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EditHolidayController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EditOfficeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EditPasswordPreferencesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EditPaymentTypeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EditUserController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EditWorkingDaysController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/EmployeeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/HolController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/MakerCheckerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/ManageFundsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/OfficesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/RoleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/ViewEmployeeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/ViewHolController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/ViewOfficeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/ViewPaymentTypeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/ViewRoleController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/CashierFundsAllocationSettlementController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/CashierTransactionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/CreateCashierForTellerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/CreateTellerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/EditCashierController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/EditTellerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/TellersController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/ViewCashierController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/ViewCashiersForTellerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/cashmgmt/ViewTellerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/entitydatatablechecks/EntityDatatableChecksController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/provisioning/CreateProvisioningCriteriaController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/provisioning/EditProvisioningCriteriaController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/provisioning/ViewAllProvisoningCriteriaController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/provisioning/ViewProvisioningCriteriaController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/smscampaigns/CreateSmsCampaignController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/smscampaigns/EditSmsCampaignController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/smscampaigns/SmsCampaignsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/organization/smscampaigns/ViewSmsCampaignController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateFixedDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateInterestRateChartController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateLoanProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateRateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateRecurringDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateSavingProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/CreateShareProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditFixedDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditInterestRateChartController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditLoanProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditRateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditRecurringDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditSavingProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/EditShareProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/FixedDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/InterestRateChartController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/LoanProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/RateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/RecurringDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/SavingProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ShareProductActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ShareProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ShareProductDividendController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewCollateralController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewFixedDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewLoanProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewRateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewRecurringDepositProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewSavingProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewShareProductController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/ViewShareProductDividendController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/floatingrates/CreateFloatingRateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/floatingrates/EditFloatingRateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/floatingrates/FloatingRatesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/floatingrates/ViewFloatingRateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/productmix/AddProductMixController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/productmix/ProductMixController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/productmix/ViewProductMixController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/CreateTaxComponentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/CreateTaxGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/EditTaxComponentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/EditTaxGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/TaxComponentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/TaxGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/ViewTaxComponentController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/product/tax/ViewTaxGroupController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/reports/RunReportsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/reports/ViewReportsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/reports/XBRLController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/reports/XBRLReportController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/AddNewMemberToGSIMController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/AddNewSavingsChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/AssignSavingsOfficerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/BulkImportSavingsAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/BulkImportSavingsAccountsTransactionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/CreateGSIMAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/CreateSavingAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/EditGSIMAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/EditSavingAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/GSIMAccountActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/HoldSavingsAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/HoldSavingsTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/ListOnHoldTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/SavingAccountActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/UnAssignSavingsOfficerController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/ViewGSIMaccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/ViewSavingChargeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/ViewSavingDetailsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/savings/ViewSavingsTransactionController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/selfservice/CreateSelfServiceUserController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/shares/BulkImportShareAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/shares/CreateShareAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/shares/EditShareAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/shares/ShareAccountActionsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/shares/ViewShareAccountController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/AccountNumberPreferencesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/AddAccountNumberPreferencesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/AddCodeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/AuditController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/CodeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/CreateDataTableController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/CreateHookController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/CreateReportController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/DataTableController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/DataTableEntryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EditAccountNumberPreferencesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EditCodeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EditDataTableController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EditHookController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EditReportController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EditSchedulerJobController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EditSurveyController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/EntityToEntityMappingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/HookController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/MakeDataTableEntryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ManageSurveysController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ReportsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/SchedulerJobsController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewAccountNumberPreferencesController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewAuditController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewCodeController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewDataTableController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewHookController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewReportController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewSchedulerJobController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewSchedulerJobHistoryController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/system/ViewSurveyController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/template/CreateTemplateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/template/EditTemplateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/template/TemplateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/template/ViewTemplateController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/user/BulkImportUsersController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/user/UserController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/user/UserFormController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/user/UserListController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/user/UserSettingController.js",
+                "bundleName": "scripts",
+                "inject": false
+              },
+              {
+                "input": "app/scripts/controllers/user/ViewUserController.js",
+                "bundleName": "scripts",
+                "inject": false
+              }
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "300kB",
+                  "maximumError": "500kB"
+                },
+                {
+                  "type": "bundle",
+                  "name": "scripts",
+                  "maximumWarning": "4MB",
+                  "maximumError": "5MB"
+                }
+              ],
+              "outputHashing": "media"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "mifos-ng:build:production"
+            },
+            "development": {
+              "buildTarget": "mifos-ng:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "buildTarget": "::development",
+            "runner": "vitest"
+          }
+        }
+      }
+    }
+  }
+}

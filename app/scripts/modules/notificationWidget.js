@@ -11,7 +11,7 @@
 angular.module('notificationWidget', [])
 // set up the interceptor
     .config(['$httpProvider', function ($httpProvider) {
-        $httpProvider.interceptors.push(function ($q, $injector, $location, $rootScope) {
+        $httpProvider.interceptors.push(["$q", "$injector", "$location", "$rootScope", function ($q, $injector, $location, $rootScope) {
             var notificationChannel, $http;
 
             function removeErrors() {
@@ -206,7 +206,7 @@ angular.module('notificationWidget', [])
                     return $q.reject(rejection);
                 }
             }
-        })
+        }])
     }])
     // declare the notification pub/sub channel
     .factory('requestNotificationChannel', ['$rootScope', function ($rootScope) {

@@ -29,6 +29,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            AdHocDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.deleteadhocquery = function () {
                 $modal.open({
@@ -38,7 +39,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ViewAdHocQueryController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', '$uibModal', mifosX.controllers.ViewAdHocQueryController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewAdHocQueryController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', '$uibModal', mifosX.controllers.ViewAdHocQueryController]).run(["$log", function ($log) {
         $log.info("ViewAdHocQueryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -10,7 +10,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('ProductMixController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ProductMixController]).run(function ($log) {
+    mifosX.ng.application.controller('ProductMixController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ProductMixController]).run(["$log", function ($log) {
         $log.info("ProductMixController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

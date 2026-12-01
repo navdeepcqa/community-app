@@ -155,7 +155,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AccEditRuleController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.AccEditRuleController]).run(function ($log) {
+    mifosX.ng.application.controller('AccEditRuleController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.AccEditRuleController]).run(["$log", function ($log) {
         $log.info("AccEditRuleController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -16,10 +16,10 @@ export class AppModule implements DoBootstrap {
   constructor(private readonly upgrade: UpgradeModule) {}
 
   ngDoBootstrap(): void {
-    loadLegacyApp(document, window as HybridWindow)
+    loadLegacyApp(window as HybridWindow)
       .then(() => {
-        // @angular/upgrade captures the AngularJS global when it is imported; AngularJS is loaded later by
-        // RequireJS, so hand it over explicitly (official API) before bootstrapping.
+        // @angular/upgrade looks for the AngularJS global when it is imported, inside the main bundle; hand over the
+        // instance loaded by scripts.js explicitly (official API) before bootstrapping.
         setAngularJSGlobal(legacyAngularJs(window as HybridWindow));
         // Same root and options as the legacy `angular.bootstrap(document, ['MifosX_Application'])`
         // (document element so bindings in <head>, such as the page title, keep working).

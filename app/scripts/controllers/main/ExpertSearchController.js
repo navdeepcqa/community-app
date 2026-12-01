@@ -185,8 +185,8 @@
         }
 
     });
-    mifosX.ng.application.controller('ExpertSearchController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ExpertSearchController]).run(function ($log) {
+    mifosX.ng.application.controller('ExpertSearchController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ExpertSearchController]).run(["$log", function ($log) {
         $log.info("ExpertSearchController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

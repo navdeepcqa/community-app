@@ -240,7 +240,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('EditChargeController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditChargeController]).run(["$log", function ($log) {
         $log.info("EditChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -62,7 +62,7 @@
 
         }
     });
-    mifosX.ng.application.controller('SearchController', ['$scope', '$routeParams', 'ResourceFactory', mifosX.controllers.SearchController]).run(function ($log) {
+    mifosX.ng.application.controller('SearchController', ['$scope', '$routeParams', 'ResourceFactory', mifosX.controllers.SearchController]).run(["$log", function ($log) {
         $log.info("SearchController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

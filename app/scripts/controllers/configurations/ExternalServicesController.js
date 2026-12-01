@@ -42,9 +42,9 @@
 
     });
     mifosX.ng.application.controller('ExternalServicesController', ['$scope', 'ResourceFactory', '$location', '$route',
-        mifosX.controllers.ExternalServicesController]).run(function ($log){
+        mifosX.controllers.ExternalServicesController]).run(["$log", function ($log){
         $log.info("ExternalServicesController initialized");
-    });
+    }]);
 
 
 }(mifosX.controllers || {}));

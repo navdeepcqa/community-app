@@ -92,6 +92,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            GroupUnassignCtrl.$inject = ['$scope', '$uibModalInstance'];
             var GroupDeleteCtrl = function ($scope, $uibModalInstance) {
                 $scope.delete = function () {
                     resourceFactory.groupResource.delete({groupId: routeParams.id}, {}, function (data) {
@@ -103,6 +104,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            GroupDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.cancel = function (id) {
                 resourceFactory.groupResource.get({groupId: id}, function (data) {
                     route.reload();
@@ -232,7 +234,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewGroupController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', '$uibModal', mifosX.controllers.ViewGroupController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewGroupController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', '$uibModal', mifosX.controllers.ViewGroupController]).run(["$log", function ($log) {
         $log.info("ViewGroupController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

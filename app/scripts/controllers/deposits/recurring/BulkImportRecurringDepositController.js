@@ -79,7 +79,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkImportRecurringDepositController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportRecurringDepositController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkImportRecurringDepositController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportRecurringDepositController]).run(["$log", function ($log) {
         $log.info("BulkImportRecurringDepositController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

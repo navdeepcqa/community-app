@@ -46,7 +46,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('StatusLookup', [mifosX.filters.StatusLookup]).run(function ($log) {
+    mifosX.ng.application.filter('StatusLookup', [mifosX.filters.StatusLookup]).run(["$log", function ($log) {
         $log.info("StatusLookup filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

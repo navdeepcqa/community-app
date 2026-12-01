@@ -26,7 +26,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('LoanProductController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.LoanProductController]).run(function ($log) {
+    mifosX.ng.application.controller('LoanProductController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.LoanProductController]).run(["$log", function ($log) {
         $log.info("LoanProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

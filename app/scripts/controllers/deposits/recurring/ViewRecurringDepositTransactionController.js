@@ -19,7 +19,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ViewRecurringDepositTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ViewRecurringDepositTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewRecurringDepositTransactionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ViewRecurringDepositTransactionController]).run(["$log", function ($log) {
         $log.info("ViewRecurringDepositTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

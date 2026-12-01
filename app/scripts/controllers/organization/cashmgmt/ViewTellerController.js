@@ -7,7 +7,7 @@
         }
 
     });
-    mifosX.ng.application.controller('ViewTellerController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewTellerController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewTellerController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewTellerController]).run(["$log", function ($log) {
         $log.info("ViewTellerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

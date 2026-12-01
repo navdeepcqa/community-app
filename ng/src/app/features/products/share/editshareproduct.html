@@ -1,0 +1,331 @@
+<div class="content-container">
+<ul class="breadcrumb">
+    <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+    <li><a href="#/shareproducts">{{ ('label.anchor.shareproducts') | translate }}</a></li>
+    <li class="active">{{ ('label.anchor.editshareproduct') | translate }}</li>
+</ul>
+<form name="createshareproductform" novalidate="" class="card form-horizontal well" #createshareproductform="ngForm" (ngSubmit)="attempted['createshareproductform'] = true; createshareproductform.valid && (s.submit?.())">
+<mifos-api-validate />
+<fieldset>
+<h3>{{ ('label.heading.details') | translate }}</h3>
+<hr>
+<div class="form-group">
+    <label class="control-label col-sm-2">{{ ('label.input.productname') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductname') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-3">
+        <input [mifosAutofocus]="true" id="name" class="form-control" name="name" type="text" required mifosLateValidate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+    </div>
+    <div class="col-sm-3">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['name'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-sm-2">{{ ('label.input.product.shortname') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductshortname') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-3">
+        <input type="text" id="shortName" name="shortName" class="form-control" maxlength="4" required mifosLateValidate [ngModel]="s.formData?.shortName" (ngModelChange)="s.$set?.('formData.shortName', $event)" />
+    </div>
+    <div class="col-sm-3">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['shortName'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-sm-2">{{ ('label.input.description') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductdescription') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-3">
+        <textarea rows="2" id="description" name="description" class="form-control" required mifosLateValidate [ngModel]="s.formData?.description" (ngModelChange)="s.$set?.('formData.description', $event)"></textarea>
+    </div>
+    <div class="col-sm-3">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['description'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+</div>
+<h3>{{ ('label.heading.currency') | translate }}</h3>
+<hr>
+<div class="form-group">
+    <label class="control-label col-sm-2">{{ ('label.input.currency') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.currency') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <select id="currencyCode" class="form-control" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let currency of s.product?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
+    </div>
+    <label class="control-label col-sm-2 col-sm-offset-2">{{ ('label.input.decimalplaces') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductdecimalplaces') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input type="text" id="digitsAfterDecimal" name="decimalplace" class="form-control" required mifosLateValidate [ngModel]="s.formData?.digitsAfterDecimal" (ngModelChange)="s.$set?.('formData.digitsAfterDecimal', $event)" />
+    </div>
+    <div class="col-sm-2">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['decimalplace'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-sm-2">{{ ('label.input.multiplesof') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.multiplesof') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input type="text" id="inMultiplesOf" class="form-control" name="multiplesof" required mifosLateValidate [ngModel]="s.formData?.inMultiplesOf" (ngModelChange)="s.$set?.('formData.inMultiplesOf', $event)" />
+    </div>
+    <div class="col-sm-2">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['multiplesof'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+</div>
+
+<h3>{{ ('label.heading.terms') | translate }}</h3>
+<hr>
+<div class="form-group">
+    <label class="control-label col-sm-2">{{ ('label.input.totalnumberofshares') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.totalshares') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input id="totalnumberofshares" name="totalnumberofshares" mifosNumberFormat class="form-control" required mifosLateValidate [ngModel]="s.formData?.totalShares" (ngModelChange)="s.$set?.('formData.totalShares', $event)" />
+    </div>
+    <div class="col-sm-2">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['totalnumberofshares'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+
+    <label class="control-label col-sm-2">{{ ('label.input.totalsharestobeissue') | translate }}
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.totalsharestobeissued') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input type="text" id="totalsharestobeissued" name="totalsharestobeissued" mifosNumberFormat class="form-control" [ngModel]="s.formData?.sharesIssued" (ngModelChange)="s.$set?.('formData.sharesIssued', $event)" />
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="control-label col-sm-2">{{ ('label.input.nominalprice') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.nominalprice') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input id="nominalprice" name="nominalprice" mifosNumberFormat class="form-control" required mifosLateValidate [ngModel]="s.formData?.unitPrice" (ngModelChange)="s.$set?.('formData.unitPrice', $event)" />
+    </div>
+    <div class="col-sm-2">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['nominalprice'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+
+    <label class="control-label col-sm-2">{{ ('label.input.capitalvalue') | translate }}
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.capitalvalue') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input type="text" id="capitalvalue" name="capitalvaue" class="form-control" maxlength="4" disabled [ngModel]="s.formData?.shareCapital" (ngModelChange)="s.$set?.('formData.shareCapital', $event)" />
+    </div>
+</div>
+
+<h3>{{ ('label.heading.settings') | translate }}</h3>
+
+<hr>
+
+<div class="form-group">
+    <label class="control-label col-sm-3">{{ ('label.input.sharesperclient') | translate }}
+        <span class="required">*</span>
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharesperclient') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input id="minimumshares" placeholder="{{ ('label.input.minimum') | translate }}" type="text" class="form-control" required [ngModel]="s.formData?.minimumShares" (ngModelChange)="s.$set?.('formData.minimumShares', $event)" [ngModelOptions]="{ standalone: true }">
+    </div>
+    <div class="col-sm-2">
+        <input type="text" id="nominalsharesperclient" placeholder="{{ ('label.input.default') | translate }}" name="interestRatePerPeriod" class="form-control" required [ngModel]="s.formData?.nominalShares" (ngModelChange)="s.$set?.('formData.nominalShares', $event)" />
+    </div>
+    <div class="col-sm-2">
+        <input id="maximumshares" placeholder="{{ ('label.input.maximum') | translate }}" type="text" class="form-control" required [ngModel]="s.formData?.maximumShares" (ngModelChange)="s.$set?.('formData.maximumShares', $event)" [ngModelOptions]="{ standalone: true }">
+    </div>
+    <div class="col-sm-2">
+        <mifos-form-validate [control]="createshareproductform?.controls?.['nominalsharesperclient'] ?? null" [submitted]="!!(attempted['createshareproductform'] || createshareproductform?.submitted)" />
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="control-label col-sm-3">{{ ('label.input.minimumactiveperiod') | translate }}
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.minimumactiveperiod') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input id="minimumactiveperiod" type="text" class="form-control" mifosNumberFormat [ngModel]="s.formData?.minimumActivePeriodForDividends" (ngModelChange)="s.$set?.('formData.minimumActivePeriodForDividends', $event)" [ngModelOptions]="{ standalone: true }">
+    </div>
+
+    <div class="col-sm-2">
+        <select id="minimumactiveperiodFrequencyType" class="form-control" [ngModel]="(s.formData?.minimumactiveperiodFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.minimumactiveperiodFrequencyType', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of s.product?.minimumActivePeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+            
+        </select>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="control-label col-sm-3">{{ ('label.input.lockinPeriodFrequency') | translate }}
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductlockinPeriodFrequency') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input id="lockinPeriodFrequency" type="text" class="form-control" [ngModel]="s.formData?.lockinPeriodFrequency" (ngModelChange)="s.$set?.('formData.lockinPeriodFrequency', $event)" [ngModelOptions]="{ standalone: true }">
+    </div>
+    <div class="col-sm-2">
+        <select id="lockinPeriodFrequencyType" class="form-control" [ngModel]="(s.formData?.lockinPeriodFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.lockinPeriodFrequencyType', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of s.product?.lockinPeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+            
+        </select>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="control-label col-sm-3">{{ ('label.input.allowdividendsforinactiveclients') | translate }}
+        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductallowdividends') | translate }}" container="body"></i>
+    </label>
+    <div class="col-sm-2">
+        <input id="withdrawalFeeForTransfers" type="checkbox" [ngModel]="s.formData?.allowDividendCalculationForInactiveClients" (ngModelChange)="s.$set?.('formData.allowDividendCalculationForInactiveClients', $event)" [ngModelOptions]="{ standalone: true }" />
+    </div>
+</div>
+
+<h3>{{ ('label.heading.marketprice') | translate }}</h3>
+<hr>
+
+<div class="form-group">
+    <div class="col-sm-3">
+        <label class="bolder">{{ ('label.input.marketpriceperiods') | translate }}
+            &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.marketpriceaddition') | translate }}" container="body"></i>
+        </label>
+    </div>
+    <div class="col-sm-1">
+        <button id="add" (click)="s.addMarketPricePeriod?.(); null" class="btn btn-primary" name="add"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.add') | translate }}</button>
+    </div>
+</div>
+
+<BR>
+<table class="table width50">
+    <tbody><tr class="graybg" class="width50">
+        <th>{{ ('label.heading.fromdate') | translate }}
+            &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.marketpricestartdate') | translate }}" container="body"></i></th>
+        <th>{{ ('label.heading.sharenominalprice') | translate }}
+            &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.marketprice') | translate }}" container="body"></i></th>
+        <th> {{ ('label.heading.actions') | translate }}</th>
+    </tr>
+    <tr *ngFor="let marketpriceperiod of s.formData?.marketPricePeriods; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+        <td>
+            <div>
+                <input type="text" id="fromDate1" [name]="'fromDate1_' + $index" mifosDatePop min="'2000-01-01'" max="restrictDate" class="form-control" required #ngf_fromDate1="ngModel" [ngModel]="marketpriceperiod?.fromDate" (ngModelChange)="marketpriceperiod.fromDate = $event" />
+                <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_fromDate1?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
+            </div>
+        </td>
+        <td>
+            <div>
+                <input id="shareValue" [name]="'shareValue_' + $index" class="form-control" type="text" mifosNumberFormat required #ngf_shareValue="ngModel" [ngModel]="marketpriceperiod?.shareValue" (ngModelChange)="marketpriceperiod.shareValue = $event" />
+                <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_shareValue?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
+            </div>
+        </td>
+        <td>
+            <a (click)="s.deleteMarketPricePeriod?.($index); null"><i class="fa fa-times-circle fa-2x"></i></a>
+        </td>
+    </tr>
+</tbody></table>
+
+<h3>{{ ('label.heading.charges') | translate }}</h3>
+<hr>
+<div class="form-group">
+    <div class="col-sm-3">
+        <select class="form-control" [ngModel]="(s.chargeId) ?? null" (ngModelChange)="s.$set?.('chargeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (s.product?.chargeOptions) | ngjs:'filter':s.formData?.currencyCode:s.strict" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
+            
+        </select>
+    </div>
+    <div class="col-sm-1">
+        <a class="btn btn-primary" (click)="s.chargeSelected?.(s.chargeId); null"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.add') | translate }}</a>
+    </div>
+</div>
+<div class="form-group col-md-12">
+    <table class="table">
+        <tbody><tr class="graybg">
+            <th>{{ ('label.heading.name') | translate }}</th>
+            <th>{{ ('label.heading.type') | translate }}</th>
+            <th></th>
+            <th>{{ ('label.heading.amount') | translate }}</th>
+            <th></th>
+            <th>{{ ('label.heading.collectedon') | translate }}</th>
+            <th></th>
+            <th>{{ ('label.heading.actions') | translate }}</th>
+        </tr>
+        <tr *ngFor="let charge of s.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+            <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
+            <td>{{ charge?.chargeCalculationType?.value }}</td>
+            <td></td>
+            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+            <td></td>
+            <td>{{ charge?.chargeTimeType?.value }}</td>
+            <td></td>
+            <td><a href="" (click)="s.deleteCharge?.($index); null"><i class="fa fa-times-circle fa-2x"></i></a></td>
+        </tr>
+    </tbody></table>
+</div>
+
+    <h3>{{ ('label.heading.accounting') | translate }}</h3>
+    <hr>
+    <div class="radio-inline">
+        <label>
+            <input type="radio" value="1" [ngModel]="s.formData?.accountingRule" (ngModelChange)="s.$set?.('formData.accountingRule', $event)" [ngModelOptions]="{ standalone: true }">{{ ('label.input.none') | translate }}
+        </label>
+    </div>
+    <div class="radio-inline">
+        <label>
+            <input type="radio" value="2" [ngModel]="s.formData?.accountingRule" (ngModelChange)="s.$set?.('formData.accountingRule', $event)" [ngModelOptions]="{ standalone: true }">{{ ('label.input.cash') | translate }}
+        </label>
+    </div>
+    <hr>
+
+    <div class="col-md-12" [class.ng-hide]="!(s.formData?.accountingRule==2)">
+        <div class="form-group">
+            <h4>{{ ("label.heading.assets") | translate }}</h4>
+            <label class="control-label col-sm-2">{{ ('label.input.sharereference') | translate }}
+                <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharereference') | translate }}" container="body"></i>
+            </label>
+            <div class="col-sm-3">
+                <select id="shareReferenceId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.shareReferenceId) ?? null" (ngModelChange)="s.$set?.('formData.shareReferenceId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                </select>
+            </div>
+        </div>
+        <hr>
+        <div class="form-group">
+            <h4>{{ ("label.heading.liabilities") | translate }}</h4>
+            <label class="control-label col-sm-2">{{ ('label.input.sharecontrol') | translate }}
+                <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharecontrol') | translate }}" container="body"></i>
+            </label>
+            <div class="col-sm-3">
+                <select id="savingsControlAccountId" [mifosChosen]="s.liabilityAccountOptions" [ngModel]="(s.formData?.shareSuspenseId) ?? null" (ngModelChange)="s.$set?.('formData.shareSuspenseId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let liabilityAccount of s.liabilityAccountOptions" [ngValue]="liabilityAccount?.id">{{ liabilityAccount?.name }}</option>
+                </select>
+            </div>
+        </div>
+        <hr>
+        <div class="form-group">
+            <h4>{{ ("label.heading.shareequity") | translate }}</h4>
+            <label class="control-label col-sm-2">{{ ('label.input.equity') | translate }}
+                <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.equityaccount') | translate }}" container="body"></i>
+            </label>
+            <div class="col-sm-3">
+                <select id="interestOnSavingsAccountId" [mifosChosen]="s.equityAccountOptions" [ngModel]="(s.formData?.shareEquityId) ?? null" (ngModelChange)="s.$set?.('formData.shareEquityId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let expenseAccount of s.equityAccountOptions" [ngValue]="expenseAccount?.id">{{ expenseAccount?.name }}</option>
+                </select>
+            </div>
+        </div>
+        <hr>
+        <div class="form-group">
+            <h4>{{ ("label.heading.income") | translate }}</h4>
+            <label class="control-label col-sm-2">{{ ('label.input.incomefromfees') | translate }}
+                <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.incomefromfees') | translate }}" container="body"></i>
+            </label>
+            <div class="col-sm-3">
+                <select id="incomeFromFeeAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromFeeAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+<div class="col-md-offset-5 paddedtop">
+    <button id="cancel" type="reset" class="btn btn-default" (click)="s.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+    <button id="save" type="submit" (click)="s.submit?.(); null" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SHAREPRODUCT'">{{ ('label.button.save') | translate }}
+    </button>
+</div>
+</fieldset>
+</form>
+</div>

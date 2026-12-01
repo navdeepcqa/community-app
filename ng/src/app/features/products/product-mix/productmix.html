@@ -1,0 +1,25 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.productmix') | translate }}</li>
+    </ul>
+   
+	<div class="card well">
+	<div class="pull-right paddedbottom20">
+        <a href="#/addproductmix" class="btn btn-primary" [mifosHasPermission]="'CREATE_PRODUCTMIX'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.add') | translate }}</a>
+    </div>
+	    <br>
+	    <table class="table">
+	        <thead>
+	        <tr class="graybg">
+	            <th>{{ ('label.heading.productname') | translate }}</th>
+	        </tr>
+	        </thead>
+	        <tbody>
+	        <tr *ngFor="let productmix of (s.productmixes) | ngjs:'orderBy':'productName':s.reverse; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+	            <td class="pointer" (click)="s.routeTo?.(productmix.productId); null">{{ productmix?.productName }}</td>
+	        </tr>
+	        </tbody>
+	    </table>
+	</div>
+</div>

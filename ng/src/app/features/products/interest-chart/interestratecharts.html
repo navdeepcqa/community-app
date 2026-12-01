@@ -1,0 +1,80 @@
+<div class="content-container">
+    
+        <ul class="breadcrumb">
+            <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a> </li>
+            <li><a href="{{ '#/' + s.productsLink }}">{{ ('label.anchor.' + s.productsLink) | translate }}</a></li>
+            <li><a href="#/{{ s.viewProductLink }}/{{ s.productId }}">{{ s.productName }}</a> </li>
+            <li class="active">{{ ('label.anchor.interestratecharts') | translate }}</li>
+        </ul>
+    <div class="card well">
+        <div class="pull-right">
+            <a href="#/createinterestratechart/{{ s.productId }}/{{ s.productName }}/{{ s.productType }}" class="btn btn-primary"><i class="fa fa-plus "></i>{{ ('label.button.createinterestratechart') | translate }}</a>
+        </div>
+    
+
+    <div class="row-fluid">
+        <legend>{{ ('label.heading.interestratecharts') | translate }}</legend>
+
+        <div *ngFor="let chart of (s.charts) | ngjs:'orderBy':'fromDate':!s.reverse; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+            <span>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (chart?.fromDate) | ngjs:'DateFormat' }}</span>
+            &nbsp;&nbsp;<span>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (chart?.endDate) | ngjs:'DateFormat' }}
+    </span>
+
+            <div class="pull-right">
+                <div class="btn-group">
+                    <a href="#/editinterestratecharts/{{ chart?.id }}/{{ s.productId }}/{{ s.productName }}/{{ s.productType }}" class="btn btn-primary"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
+                </div>
+            </div>
+            <table width="98%" class="table table-bordered">
+                <tbody><tr class="bottomborder graybg">
+                    <td [class.ng-hide]="!(chart?.isPrimaryGroupingByAmount)">{{ ('label.heading.interestratedetails.amount.range') | translate }}</td>
+                    <td>{{ ('label.heading.interestratedetails.period.from.to') | translate }}</td>
+                    <td [class.ng-hide]="chart?.isPrimaryGroupingByAmount">{{ ('label.heading.interestratedetails.amount.range') | translate }}</td>
+                    <td>{{ ('label.heading.interestratedetails.interest') | translate }}</td>
+                    <td>{{ ('label.heading.interestratedetails.description') | translate }}</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr *ngFor="let chartSlab of chart?.chartSlabs; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <td [class.ng-hide]="!(chart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
+                    <td [class.ng-hide]="!(chartSlab?.fromPeriod != undefined)">{{ chartSlab?.fromPeriod }} - {{ chartSlab?.toPeriod }} {{ chartSlab?.periodType?.value }}</td>
+                    <td [class.ng-hide]="!(chartSlab?.fromPeriod == undefined)">&nbsp;</td>
+                    <td [class.ng-hide]="!(!chart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
+                    <td [class.ng-hide]="!(!chart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom == undefined)">&nbsp;</td>
+                    <td>{{ chartSlab?.annualInterestRate }}</td>
+                    <td>{{ chartSlab?.description }}</td>
+                    <td>
+                        <a (click)="s.incentives?.($index,$index); null"><i class=""></i>{{ ('label.incentive.row') | translate }}</a>
+                    </td>
+                </tr>
+            </tbody></table>
+            <hr />
+
+        </div>
+        <ng-template mifosModalTemplate="incentive.html" let-m>
+            <div class="modal-header silver">
+                <h3 class="bolder">{{ ('label.heading.incentives') | translate }}</h3>
+                <h3 class="bolder">{{ ('label.heading.customerattributes') | translate }}</h3>
+                <table class="table table-bordered width100">
+                    <tbody><tr class="graybg">
+                        <td class="width20">{{ ('label.heading.interestratedetails.incentive.attributename') | translate }}</td>
+                        <td class="width20">{{ ('label.heading.interestratedetails.incentive.conditiontype') | translate }}</td>
+                        <td class="width20">{{ ('label.heading.interestratedetails.incentive.attributevalue') | translate }}</td>
+                        <td class="width20">{{ ('label.heading.interestratedetails.incentive.incentivetype') | translate }}</td>
+                        <td class="width20">{{ ('label.heading.interestratedetails.incentive.amount') | translate }}</td>
+                    </tr>
+                    <tr *ngFor="let incentiveData of m.chartSlab?.incentives; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>{{ (incentiveData?.attributeName?.code) | translate }}</td>
+                        <td>{{ (incentiveData?.conditionType?.code) | translate }} </td>
+                        <td>{{ incentiveData?.attributeValueDesc }} </td>
+                        <td>{{ (incentiveData?.incentiveType?.code) | translate }} </td>
+                        <td>{{ incentiveData?.amount }}</td>
+                    </tr>
+                </tbody></table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-warning" (click)="m.cancel?.(); null">{{ ('label.button.close') | translate }}</button>
+            </div>
+        </ng-template>
+    </div>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li><a href="#/floatingrates">{{ ('label.anchor.floatingrates') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.floatingrate') | translate }}</li>
+    </ul>
+
+    <form name="newfloatingrateform" novalidate="" class="card form-horizontal well" #newfloatingrateform="ngForm" (ngSubmit)="attempted['newfloatingrateform'] = true; newfloatingrateform.valid && (s.submit?.())">
+        <mifos-api-validate />
+        <fieldset>
+            <div class="form-group">
+                <div class="col-sm-3">
+                    <label class="control-label" for="name">{{ ('label.input.floatingratename') | translate }}<span class="required">*</span>
+                        &nbsp;
+                        <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.floatingratename') | translate }}"></i>
+                    </label>
+                </div>
+                <div class="col-sm-2">
+                    <input name="name" type="text" id="name" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                </div>
+                <div class="col-sm-2">
+                    <mifos-form-validate [control]="newfloatingrateform?.controls?.['name'] ?? null" [submitted]="!!(attempted['newfloatingrateform'] || newfloatingrateform?.submitted)" />
+                </div>
+
+                <div class="col-sm-3">
+                    <input type="checkbox" name="name1" [ngModel]="s.formData?.isBaseLendingRate" (ngModelChange)="s.$set?.('formData.isBaseLendingRate', $event)" />
+                    <label class="control-label">{{ ('label.input.isbaselendingrate') | translate }}
+                        &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.isBaseLendingRate') | translate }}" container="body"></i>
+                    </label>
+                </div>
+
+                <div class="col-sm-2">
+                    <input type="checkbox" name="name1" [ngModel]="s.formData?.isActive" (ngModelChange)="s.$set?.('formData.isActive', $event)" />
+                    <label class="control-label">{{ ('label.input.active') | translate }}
+                        &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.isActive') | translate }}"></i>
+                    </label>
+                </div>
+
+            </div>
+            <hr />
+            <div class="form-group">
+                <div class="col-sm-3">
+                    <label class="control-label bolder">{{ ('label.heading.rateperiods') | translate }}
+                        &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.rateperiods') | translate }}"></i>
+                    </label>
+                </div>
+                <div class="col-sm-1">
+                    <button id="add" (click)="s.addRatePeriod?.(); null" class="btn btn-primary" name="add"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.add') | translate }}</button>
+                </div>
+            </div>
+
+            <BR>
+            <table class="table width80" [class.ng-hide]="!(s.formData?.ratePeriods?.length>0)">
+                <tbody><tr class="graybg">
+                    <th>{{ ('label.heading.fromdate') | translate }}
+                        <span class="required">*</span>
+                        &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.floatingfromdate') | translate }}"></i></th>
+                    <th>{{ ('label.heading.interestrate') | translate }}
+                        <span class="required">*</span>
+                        &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.floatigannualinterest') | translate }}"></i></th>
+                    <th>{{ ('label.heading.isdifferentaialtobaselendingrate') | translate }}
+                        &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.floatingisdifferential') | translate }}"></i></th>
+                    <th> {{ ('label.heading.actions') | translate }}</th>
+                </tr>
+
+                <tr *ngFor="let rateperiod of s.formData?.ratePeriods; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <td>
+                        <div>
+                            <input type="text" id="fromDate1{{ $index }}" [name]="'fromDate1_' + $index" mifosDatePop min="'2000-01-01'" max="restrictDate" class="form-control" required #ngf_fromDate1="ngModel" [ngModel]="rateperiod?.fromDate" (ngModelChange)="rateperiod.fromDate = $event" />
+                            <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_fromDate1?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div>
+                            <input id="interestRate1{{ $index }}" [name]="'interestRate1_' + $index" class="form-control" type="text" mifosNumberFormat required #ngf_interestRate1="ngModel" [ngModel]="rateperiod?.interestRate" (ngModelChange)="rateperiod.interestRate = $event" />
+                            <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_interestRate1?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <input id="isDifferentialToBaseLendingRate" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />
+                    </td>
+                    <td>
+                        <a (click)="s.deleteRatePeriod?.($index); null"><i class="fa fa-times-circle fa-2x"></i></a>
+                    </td>
+                </tr>
+            </tbody></table>
+
+            <div class="col-md-offset-4">
+                <a id="cancel" href="#/floatingrates">
+                    <button type="reset" class="btn btn-default">{{ ('label.button.cancel') | translate }}</button>
+                </a>
+                <button id="save" type="submit" (click)="s.visitValidation=true; null" class="btn btn-primary" [mifosHasPermission]="'UPDATE_FLOATINGRATE'">{{ ('label.button.save') | translate }}
+                </button>
+            </div>
+        </fieldset>
+    </form>
+
+</div>

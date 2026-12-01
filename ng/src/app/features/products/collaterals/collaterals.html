@@ -1,0 +1,40 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.collaterals') | translate }}</li>
+    </ul>
+    
+    <div class="card well">
+        <div class="toolbar">
+        <h4>List of Collaterals</h4>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-md-2 col-sm-3 paddedbottom20">
+                <a href="#/createcollateral" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_COLLATERAL'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcollateral') | translate }}</a>
+            </div>
+        </div>
+        <table class="table">
+            <thead>
+            <tr class="graybg">
+                <th>{{ ('label.heading.name') | translate }}</th>
+                <th>{{ ('label.heading.quality') | translate }}</th>
+                <th>{{ ('label.heading.basePrice') | translate }}</th>
+                <th>{{ ('label.heading.pctToBase') | translate }}</th>
+                <th>{{ ('label.heading.unitType') | translate }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let collateral of ((s.collaterals) | ngjs:'orderBy':'name':s.reverse) | ngjsPage:(s.CollateralsPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.name) | translate }}</td>
+                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.quality) | translate }}</td>
+                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.basePrice }}</td>
+                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.pctToBase }}</td>
+                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.unitType }}</td>
+            </tr>
+            </tbody>
+        </table>
+        <mifos-pagination [page]="__pg" [totalItems]="((s.collaterals) | ngjs:'orderBy':'name':s.reverse)?.length || 0" [itemsPerPage]="s.CollateralsPerPage" (pageChange)="__pg = $event" />
+    </div>
+    
+</div>

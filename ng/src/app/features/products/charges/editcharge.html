@@ -1,0 +1,207 @@
+<div class="content-container">
+    <mifos-api-validate />
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li><a href="#/charges">{{ ('label.anchor.charges') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.editcharge') | translate }}</li>
+    </ul>
+    <form name="editchargeform" novalidate class="card form-horizontal well" #editchargeform="ngForm" (ngSubmit)="attempted['editchargeform'] = true; editchargeform.valid && (s.submit?.())">
+        <fieldset>
+            <legend>{{ ('label.heading.editcharge') | translate }}</legend>
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.chargesappliesto') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <select id="chargeAppliesTo" [disabled]="true" class="form-control" [ngModel]="(s.formData?.chargeAppliesTo) ?? null" (ngModelChange)="s.$set?.('formData.chargeAppliesTo', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let chargesapply of s.template?.chargeAppliesToOptions" [ngValue]="chargesapply?.id">{{ chargesapply?.value }}</option>
+                    </select>
+                </div>
+            </div>
+            <hr />
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="name">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input name="name" [mifosAutofocus]="true" type="text" id="name" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <mifos-form-validate [control]="editchargeform?.controls?.['name'] ?? null" [submitted]="!!(attempted['editchargeform'] || editchargeform?.submitted)" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.currency') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <select id="currencyCode" class="form-control" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let currency of s.template?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.chargetimetype') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <select id="chargeTimeType" class="form-control" [ngModel]="(s.formData?.chargeTimeType) ?? null" (ngModelChange)="s.$set?.('formData.chargeTimeType', $event); s.chargeTimeChange?.(s.formData.chargeTimeType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let timetype of s.chargeTimeTypeOptions" [ngValue]="timetype?.id">{{ timetype?.value }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.chargecalculation') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <select id="chargeCalculationType" class="form-control" [ngModel]="(s.formData?.chargeCalculationType) ?? null" (ngModelChange)="s.$set?.('formData.chargeCalculationType', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let chargecalculation of (s.template?.chargeCalculationTypeOptions) | ngjs:'filter':s.filterChargeCalculations?.(s.formData?.chargeTimeType)" [ngValue]="chargecalculation?.id">{{ chargecalculation?.value }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(s.showenablepaymenttype)">
+                <label class="col-sm-2">{{ ('label.input.enablepaymenttype') | translate }} <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.charge.enablePaymentType') | translate }}" container="body"></i> </label>
+
+                <div class="col-sm-2">
+                    <label class="checkbox">
+                        <input id="enablePaymentType" type="checkbox" [ngModel]="s.formData?.enablePaymentType" (ngModelChange)="s.$set?.('formData.enablePaymentType', $event); s.setOptions?.()" [ngModelOptions]="{ standalone: true }">
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(s.showpaymenttype)">
+                <label class="control-label col-sm-2">{{ ('label.input.paymenttype') | translate }} </label>
+
+                <div class="col-sm-2">
+                    <select id="paymentTypeId" class="form-control" [ngModel]="(s.formData?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('formData.paymentTypeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let paymentType of s.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(s.showenablefreewithdrawal)">
+                <label class="control-label col-sm-2" for="enablefreewithdrawal">{{ ('label.input.enablefreewithdrawal') | translate }} <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.charge.enablefreewithdrawal') | translate }}" container="body"></i> </label>
+
+                <div class="col-sm-3">
+                    <label class="checkbox">
+                        <input id="enablefreewithdrawal" type="checkbox" [ngModel]="s.formData?.enableFreeWithdrawalCharge" (ngModelChange)="s.$set?.('formData.enableFreeWithdrawalCharge', $event); s.setOptions?.()" [ngModelOptions]="{ standalone: true }">
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(s.showfreewithdrawalfrequency)">
+                <label class="control-label col-sm-2">{{ ('label.input.freewithdrawalfrequency') | translate }}<span class="required">*</span> <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.charge.freeWithdrawalFrequency') | translate }}" container="body"></i></label>
+
+                <div class="col-sm-3">
+                    <input id="freewithdrawalfrequency" name="amount" type="text" class="form-control" mifosNumberFormat late-Validate [ngModel]="s.formData?.freeWithdrawalFrequency" (ngModelChange)="s.$set?.('formData.freeWithdrawalFrequency', $event)" />
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(s.showrestartfrequency)">
+                <label class="control-label col-sm-2">{{ ('label.input.restartcount') | translate }}<span class="required">*</span> <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.charge.restartCountFrequency') | translate }}" container="body"></i></label>
+
+                <div class="col-sm-3">
+                    <input id="freerestartfrequency" name="amount" type="text" class="form-control" mifosNumberFormat late-Validate [ngModel]="s.formData?.restartCountFrequency" (ngModelChange)="s.$set?.('formData.restartCountFrequency', $event)" />
+                </div>
+                <div class="form-group">
+
+                    <div class="col-sm-2">
+                        <select id="countFrequencyType" class="form-control" [ngModel]="(s.formData?.countFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.countFrequencyType', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let repaymentFrequencyType of s.filteredItems" [ngValue]="repaymentFrequencyType?.id">{{ repaymentFrequencyType?.value }}</option>
+                        </select>
+                    </div>
+
+
+                    <div class="col-sm-2">
+                        <mifos-form-validate [control]="null" />
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-group" [class.ng-hide]="s.showdatefield || s.flag">
+                <label class="control-label col-sm-2">{{ ('label.input.chargepaymentby') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <select id="chargePaymentMode" class="form-control" [ngModel]="(s.formData?.chargePaymentMode) ?? null" (ngModelChange)="s.$set?.('formData.chargePaymentMode', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let chargepayment of s.template?.chargePaymetModeOptions" [ngValue]="chargepayment?.id">{{ chargepayment?.value }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" [class.ng-hide]="!(s.showdatefield)">
+                <label class="control-label col-sm-2">{{ ('label.input.duedate') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input id="duedate" type="text" mifosDatePop min="minDate" class="form-control" [ngModel]="s.first?.date" (ngModelChange)="s.$set?.('first.date', $event)" [ngModelOptions]="{ standalone: true }" />
+                </div>
+            </div>
+            <div class="form-group" [class.ng-hide]="!(s.showFrequencyOptions)">
+                <label class="control-label col-sm-2">{{ ('label.input.addfeefrequency') | translate }}&nbsp;</label>
+                <div class="col-sm-3">
+                    <label class="checkbox">
+                        <input id="addfeefrequency" type="checkbox" ng-true-value="true" ng-false-value="false" [ngModel]="s.addfeefrequency" (ngModelChange)="s.$set?.('addfeefrequency', $event)" [ngModelOptions]="{ standalone: true }">
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(s.addfeefrequency)">
+                <label class="control-label col-sm-2" for="feeFrequency">{{ ('label.input.feefrequency') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <select id="feeFrequency" name="feeFrequency" class="form-control" [ngModel]="(s.formData?.feeFrequency) ?? null" (ngModelChange)="s.$set?.('formData.feeFrequency', $event)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let frequency of s.template?.feeFrequencyOptions" [ngValue]="frequency?.id">{{ frequency?.value }}</option>
+                    
+                </select>
+                <mifos-form-validate [control]="null" />       
+                </div>
+            </div>
+            <div class="form-group" [class.ng-hide]="!(s.addfeefrequency)">
+                <label class="control-label col-sm-2" for="feeInterval">{{ ('label.input.frequencyInterval') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input class="input-sm form-control" id="feeIntervalLoan" name="feeIntervalLoan" type="text" late-Validate [ngModel]="s.formData?.feeInterval" (ngModelChange)="s.$set?.('formData.feeInterval', $event)" />
+                    <mifos-form-validate [control]="null" />
+                </div>
+            </div>
+            <div class="form-group" [class.ng-hide]="!(s.repeatEvery)">
+                <label class="control-label col-sm-2" for="feeInterval">{{ ('label.input.repeatsevery') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input class="input-sm form-control" id="feeInterval" name="feeInterval" type="text" [required]="s.repeatEvery" late-Validate [ngModel]="s.formData?.feeInterval" (ngModelChange)="s.$set?.('formData.feeInterval', $event)" />{{ ('label.input.months') | translate }}
+                    <mifos-form-validate [control]="editchargeform?.controls?.['feeInterval'] ?? null" [submitted]="!!(attempted['editchargeform'] || editchargeform?.submitted)" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="amount">{{ ('label.input.amount') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input name="amount" type="text" id="amount" class="form-control" mifosNumberFormat required late-Validate [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" />
+                    <mifos-form-validate [control]="editchargeform?.controls?.['amount'] ?? null" [submitted]="!!(attempted['editchargeform'] || editchargeform?.submitted)" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="active">{{ ('label.input.active') | translate }}</label>
+
+                <div class="col-sm-3">
+                    <label class="checkbox">
+                        <input id="active" type="checkbox" [ngModel]="s.formData?.active" (ngModelChange)="s.$set?.('formData.active', $event)" [ngModelOptions]="{ standalone: true }">
+                    </label>
+                </div>
+            </div>
+            <div class="form-group" [class.ng-hide]="!(s.showPenalty)">
+                <label class="control-label col-sm-2" for="ispenalty">{{ ('label.input.ispenalty') | translate }}</label>
+
+                <div class="col-sm-3">
+                    <label class="checkbox">
+                        <input id="ispenalty" type="checkbox" [ngModel]="s.formData?.penalty" (ngModelChange)="s.$set?.('formData.penalty', $event)" [ngModelOptions]="{ standalone: true }">
+                    </label>
+                </div>
+            </div>
+            <div class="form-group" [class.ng-hide]="!(s.showGLAccount)">
+                <label class="control-label col-sm-2">{{ ('label.input.incomefromcharges') | translate }}</label>
+                <div class="col-sm-3">
+                    <select id="incomeOrLiabilityAccountId" [mifosChosen]="s.accountMappingForCharge" [ngModel]="(s.formData?.incomeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let accountMappingForCharge of s.accountMappingForCharge" [ngValue]="accountMappingForCharge?.id">{{ accountMappingForCharge?.name }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.taxgroup') | translate }}</label>
+                <div class="col-sm-3">
+                    <select id="taxGroupId" [mifosChosen]="s.template?.taxGroupOptions" [ngModel]="(s.formData?.taxGroupId) ?? null" (ngModelChange)="s.$set?.('formData.taxGroupId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let taxGroup of s.template?.taxGroupOptions" [ngValue]="taxGroup?.id">{{ taxGroup?.name }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-offset-3">
+                <a id="cancel" href="#/viewcharge/{{ s.template?.id }}" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+                <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_CHARGE'">{{ ('label.button.save') | translate }}</button>
+            </div>
+        </fieldset>
+    </form>
+</div>

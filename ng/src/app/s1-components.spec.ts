@@ -265,3 +265,24 @@ describe('LazyRouteComponent', () => {
     delete lazy.SCREENS['dummy'];
   });
 });
+
+describe('prefetchScreens', () => {
+  it('waits for page load and idle time, then fetches the screens', async () => {
+    const lazy = await import('./lazy-route.component');
+    lazy.resetFeatureInjector();
+    const loaded = vi.fn(async () => DummyScreenComponent);
+    lazy.SCREENS['prefetch-test'] = loaded;
+    let onLoad: (() => void) | null = null;
+    const fakeWin = {
+      document: { readyState: 'loading' },
+      addEventListener: (_: string, fn: () => void) => (onLoad = fn),
+      setTimeout: (fn: () => void) => fn(),
+    } as unknown as Window;
+    TestBed.configureTestingModule({});
+    lazy.prefetchScreens(TestBed.inject(EnvironmentInjector), fakeWin);
+    expect(loaded).not.toHaveBeenCalled();
+    onLoad!();
+    expect(loaded).toHaveBeenCalled();
+    delete lazy.SCREENS['prefetch-test'];
+  });
+});

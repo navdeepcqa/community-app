@@ -1,8 +1,9 @@
-import { DoBootstrap, Injector, NgModule, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { DoBootstrap, EnvironmentInjector, Injector, NgModule, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { setAngularJSGlobal, UpgradeModule } from '@angular/upgrade/static';
 import { LegacyBridgeService } from './core/legacy-bridge.service';
 import { HybridWindow, LEGACY_ANGULARJS_MODULE, legacyAngularJs, loadLegacyApp } from './legacy-loader';
+import { prefetchScreens } from './lazy-route.component';
 import { registerS1 } from './s1-registration';
 
 /**
@@ -35,6 +36,7 @@ export class AppModule implements DoBootstrap {
         // Same root and options as the legacy `angular.bootstrap(document, ['MifosX_Application'])`
         // (document element so bindings in <head>, such as the page title, keep working).
         this.upgrade.bootstrap(document.documentElement, [LEGACY_ANGULARJS_MODULE], { strictDi: false });
+        prefetchScreens(this.injector.get(EnvironmentInjector));
       })
       .catch((error: unknown) => console.error('[mifos-ng] hybrid bootstrap failed', error));
   }

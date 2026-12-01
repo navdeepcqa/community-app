@@ -40,6 +40,27 @@ export function loadFeatureInjector(parent: EnvironmentInjector): Promise<Enviro
   return featureInjector;
 }
 
+/**
+ * Fetches the screens' code once the page is idle after start-up, so the first visit to a
+ * migrated route does not wait for downloads, while start-up downloads stay exactly as on the baseline.
+ */
+export function prefetchScreens(parent: EnvironmentInjector, win: Window = window): void {
+  // Code only: the injector (and with it the translation table) is created when a migrated screen first opens.
+  void parent;
+  const run = () => {
+    import('./features/feature-providers').catch(() => undefined);
+    Object.values(SCREENS).forEach((load) => load().catch(() => undefined));
+  };
+  const idle = () =>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (win as any).requestIdleCallback ? (win as any).requestIdleCallback(run, { timeout: 3000 }) : win.setTimeout(run, 500);
+  if (win.document.readyState === 'complete') {
+    idle();
+  } else {
+    win.addEventListener('load', idle, { once: true });
+  }
+}
+
 /** Test hook: forget the cached injector. */
 export function resetFeatureInjector(): void {
   featureInjector = null;

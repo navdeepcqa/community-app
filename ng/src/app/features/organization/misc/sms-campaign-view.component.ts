@@ -55,7 +55,7 @@ type CampaignCommand = 'activate' | 'close' | 'reactivate' | 'delete';
               <input [id]="inputId()" [name]="inputId()" type="text" mifosDatePop [(ngModel)]="date" #d="ngModel" [minDate]="min" [maxDate]="max" class="form-control" required />
             </div>
             <div class="col-sm-4">
-              <mifos-form-validate [control]="d.control" [submitted]="false" />
+              <mifos-form-validate [control]="d.control" [submitted]="submitted" />
             </div>
             <br />
             <br />
@@ -77,6 +77,8 @@ export class SmsCampaignDialogComponent {
   command: CampaignCommand = 'activate';
   campaignId: string | number = '';
   date: Date | string | null = null;
+  /** The dialog buttons sit in a form without `type`, so Confirm also submits it (`$submitted`). */
+  submitted = false;
   readonly min = new Date('2000-01-01');
   readonly max = new Date('2050-01-01');
 
@@ -99,6 +101,7 @@ export class SmsCampaignDialogComponent {
   }
 
   confirm(): void {
+    this.submitted = true;
     const url = `${V}/smscampaigns/${this.campaignId}`;
     if (this.command === 'delete') {
       this.http.delete(url).subscribe({ next: (r) => this.modal.close(r), error: () => undefined });

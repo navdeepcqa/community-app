@@ -579,6 +579,10 @@ export class SmsCampaignCreateComponent implements OnInit {
 
   getColumnHeaders(): void {
     const errors = this.rp.validationErrors();
+    if (!errors.length && !this.c.report) {
+      // Legacy: `scope.campaignData.report.reportName` throws a TypeError before any request when no rule is chosen.
+      return;
+    }
     if (errors.length) {
       this.errors.set({ status: null, details: [errors] });
       return;

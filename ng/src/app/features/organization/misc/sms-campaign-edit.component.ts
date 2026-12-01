@@ -370,6 +370,8 @@ interface WizardStep {
                                   }
                                 </select>
                               </div>
+                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
+                              <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                             </div>
                           }
                           @for (p of rp.reportTextParams(); track p.name) {
@@ -378,6 +380,8 @@ interface WizardStep {
                               <div class="col-sm-3">
                                 <input [id]="p.inputName" [name]="p.inputName" type="text" [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
                               </div>
+                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
+                              <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                             </div>
                           }
                           @for (p of rp.reportDateParams(); track p.name) {
@@ -386,6 +390,8 @@ interface WizardStep {
                               <div class="col-sm-3">
                                 <input [id]="p.inputName" [name]="p.inputName" type="text" mifosDatePop [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
                               </div>
+                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
+                              <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                             </div>
                           }
                         </div>
@@ -760,6 +766,8 @@ export class SmsCampaignCreateComponent implements OnInit {
                         }
                       </select>
                     </div>
+                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
+                              <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                   </div>
                 }
                 @for (p of rp.reportTextParams(); track p.name) {
@@ -768,6 +776,8 @@ export class SmsCampaignCreateComponent implements OnInit {
                     <div class="col-sm-3">
                       <input [id]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
                     </div>
+                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
+                              <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                   </div>
                 }
                 @for (p of rp.reportDateParams(); track p.name) {
@@ -776,6 +786,8 @@ export class SmsCampaignCreateComponent implements OnInit {
                     <div class="col-sm-3">
                       <input [id]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
                     </div>
+                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
+                              <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                   </div>
                 }
                 <hr />

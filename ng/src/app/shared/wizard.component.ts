@@ -1,4 +1,4 @@
-import { Component, ContentChild, OnDestroy, booleanAttribute, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ContentChild, OnDestroy, booleanAttribute, inject, input, output } from '@angular/core';
 import { NgForm } from '@angular/forms';
 
 /**
@@ -14,6 +14,9 @@ import { NgForm } from '@angular/forms';
 @Component({
   selector: 'div[mifosWizard]',
   standalone: true,
+  // Eager like the route host and the ported screens: next()/checkValid() are called from the steps' projected content
+  // (declared in the screen's view), so an OnPush wizard would keep showing the old progress indicator.
+  changeDetection: ChangeDetectionStrategy.Eager,
   exportAs: 'mifosWizard',
   host: { class: 'wiz-container' },
   template: `<div class="row "><div class="col-md-12 "><h3 [class.ng-hide]="enabledSteps().length > 1">{{
@@ -89,7 +92,7 @@ export class WizardComponent {
       return;
     }
     const current = this.enabledSteps()[Math.max(this.currentStepNumber() - 1, 0)];
-    const form = current?.form ?? null;
+    const form = current && !current.wzIgnoreForm() ? current.form : null;
     if (onClick && form) {
       this.checkValid(form, onClick);
     }
@@ -188,6 +191,8 @@ export class WizardComponent {
 export class WzStepComponent implements OnDestroy {
   readonly wzTitle = input('');
   readonly wzDisabled = input(false, { transform: booleanAttribute });
+  /** The step's first form has no `ng-submit` (legacy then never wires it, so a header click does not validate it). */
+  readonly wzIgnoreForm = input(false, { transform: booleanAttribute });
   /** The step's form; legacy only wires it when the form has `ng-submit`, which every product step form has. */
   @ContentChild(NgForm) form: NgForm | null = null;
 

@@ -1,0 +1,19 @@
+import { EnvironmentProviders, Provider } from '@angular/core';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
+import { apiInterceptor } from '../core/api.interceptor';
+import { LanguageSyncService, LegacyFilesTranslateLoader } from '../core/i18n';
+import { OfficesApi } from './offices/offices.api';
+
+/**
+ * Providers for the migrated screens. They are created the first time a migrated screen opens (lazy-route.component.ts),
+ * so HttpClient, ngx-translate and the screens' services are not part of the start-up bundle.
+ */
+export function featureProviders(): (Provider | EnvironmentProviders)[] {
+  return [
+    provideHttpClient(withInterceptors([apiInterceptor])),
+    provideTranslateService({ loader: provideTranslateLoader(LegacyFilesTranslateLoader), fallbackLang: 'en' }),
+    LanguageSyncService,
+    OfficesApi,
+  ];
+}

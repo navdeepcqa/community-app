@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { findLegacyPreloads, patchIndex, versionJson } from './patch-legacy-index.mjs';
+import { findLegacyPreloads, findNgEntries, patchIndex, versionJson } from './patch-legacy-index.mjs';
 
 const LEGACY = `<!DOCTYPE html>
 <html>
@@ -59,4 +59,19 @@ test('writes version.json with the build identity', () => {
   assert.deepEqual(JSON.parse(versionJson('abc123', '22.3.0', '1.8.3')), {
     app: 'mifos-community-app', commit: 'abc123', angular: '22.3.0', angularjs: '1.8.3',
   });
+});
+
+test('uses content-hashed Angular entry names as-is (no query), so lazy chunks share one main', () => {
+  const out = patchIndex(LEGACY, 'abc123', [], { main: 'main-ABC123.js', polyfills: 'polyfills-XYZ.js' });
+  assert.match(out, /<script src="ng\/polyfills-XYZ.js" type="module"><\/script>/);
+  assert.match(out, /<script src="ng\/main-ABC123.js" type="module"><\/script>/);
+  assert.doesNotMatch(out, /main-ABC123\.js\?v=/);
+});
+
+test('finds the hashed entry files in <site>/ng', () => {
+  const root = mkdtempSync(join(tmpdir(), 'mifos-entries-'));
+  mkdirSync(join(root, 'ng'));
+  for (const f of ['main-ABC123.js', 'polyfills-XYZ.js', 'chunk-QQ.js']) writeFileSync(join(root, 'ng', f), '');
+  assert.deepEqual(findNgEntries(root), { main: 'main-ABC123.js', polyfills: 'polyfills-XYZ.js' });
+  assert.deepEqual(findNgEntries(mkdtempSync(join(tmpdir(), 'mifos-empty-'))), { main: null, polyfills: null });
 });

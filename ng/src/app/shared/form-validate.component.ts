@@ -1,0 +1,33 @@
+import { Component, input } from '@angular/core';
+import { AbstractControl } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+
+/**
+ * Port of the legacy `<form-validate valattributeform=… valattribute=…>` element (FormValidateDirective.js):
+ * while the field is invalid, shows `label.requirefield` once the form was submitted (rc-submit "attempted"),
+ * and `label.mustbenumeric` for a numeric-format error. Same markup and classes as the baseline.
+ * Default change detection on purpose: it must re-check the control's validity as the user types.
+ * `aria-live` lets screen readers announce the message (§16); `id` lets the field reference it via aria-describedby.
+ */
+@Component({
+  selector: 'mifos-form-validate',
+  standalone: true,
+  imports: [TranslatePipe],
+  template: `
+    @if (control()?.invalid) {
+      <span [attr.id]="messageId()" aria-live="polite">
+        @if (control()?.errors?.['required'] && submitted()) {
+          <small class="error">{{ 'label.requirefield' | translate }}</small>
+        }
+        @if (control()?.errors?.['nval']) {
+          <small class="required error">{{ 'label.mustbenumeric' | translate }}</small>
+        }
+      </span>
+    }
+  `,
+})
+export class FormValidateComponent {
+  readonly control = input<AbstractControl | null>(null);
+  readonly submitted = input(false);
+  readonly messageId = input<string | null>(null);
+}

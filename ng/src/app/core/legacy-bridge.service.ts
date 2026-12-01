@@ -1,0 +1,102 @@
+import { Injectable } from '@angular/core';
+
+/**
+ * Access to the AngularJS side of the hybrid while it exists (S1–S9).
+ *
+ * The AppModule hands over the AngularJS `$injector` right after `UpgradeModule.bootstrap`. Angular code uses this
+ * bridge only for things that still live in AngularJS during the hybrid:
+ * - `$location`, so migrated screens navigate through the legacy ngRoute router (same `#/` URLs);
+ * - `$rootScope` events and state that legacy screens read (`errorDetails`, `permissionsChanged`, `$translateChangeSuccess`);
+ * - the legacy `dateFilter` (locale-aware through tmhDynamicLocale) for exact date output.
+ *
+ * Everything degrades to a no-op when no injector is attached (unit tests, and after S10 removes AngularJS).
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type AngularJsInjector = { get(name: string): any };
+
+@Injectable({ providedIn: 'root' })
+export class LegacyBridgeService {
+  private injector: AngularJsInjector | null = null;
+
+  attach(injector: AngularJsInjector): void {
+    this.injector = injector;
+  }
+
+  get attached(): boolean {
+    return this.injector !== null;
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  get<T = any>(name: string): T | null {
+    return this.injector ? (this.injector.get(name) as T) : null;
+  }
+
+  /** Runs `fn` against `$rootScope` inside an AngularJS digest. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  withRootScope(fn: (rootScope: any) => void): void {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const rootScope = this.get<any>('$rootScope');
+    if (!rootScope) {
+      return;
+    }
+    if (rootScope.$$phase) {
+      fn(rootScope);
+    } else {
+      rootScope.$applyAsync(() => fn(rootScope));
+    }
+  }
+
+  /** Subscribes to a `$rootScope` event. Returns the unsubscribe function. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  on(event: string, handler: (...args: any[]) => void): () => void {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const rootScope = this.get<any>('$rootScope');
+    return rootScope ? rootScope.$on(event, handler) : () => undefined;
+  }
+
+  broadcast(event: string, ...args: unknown[]): void {
+    this.withRootScope((rootScope) => rootScope.$broadcast(event, ...args));
+  }
+
+  /** Navigates through the legacy router, exactly like `$location.path(path)` in the old controllers. */
+  navigate(path: string): void {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const location = this.get<any>('$location');
+    if (location) {
+      this.withRootScope(() => location.path(path));
+    } else {
+      window.location.hash = '#' + path;
+    }
+  }
+
+  /** Reloads the current legacy route (`$route.reload()`). */
+  reloadRoute(): void {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const route = this.get<any>('$route');
+    if (route) {
+      this.withRootScope(() => route.reload());
+    } else {
+      window.location.reload();
+    }
+  }
+
+  /**
+   * The AngularJS scope an element lives in (the route's ng-view scope, which inherits MainController helpers such as
+   * `searchCriteria`/`saveSC`). Needs AngularJS debug info, which the legacy app keeps enabled.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  scopeOf(element: Element): any {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const ng = (window as any).angular;
+    if (!this.injector || !ng?.element) {
+      return null;
+    }
+    const scope = ng.element(element).scope?.();
+    return scope ?? null;
+  }
+
+  /** The legacy `dateFilter`, or null when AngularJS is not attached. */
+  dateFilter(): ((value: Date, format: string) => string) | null {
+    return this.get('dateFilter');
+  }
+}

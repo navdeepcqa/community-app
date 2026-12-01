@@ -46,7 +46,12 @@ export class ApiValidateComponent {
 
   argsOf(error: { args?: { params: { value: unknown }[] } }): Record<string, unknown> {
     const out: Record<string, unknown> = {};
-    (error.args?.params ?? []).forEach((p, i) => (out[String(i)] = p.value));
+    // ngx-translate resolves dotted paths but not `[i]`, so `{{params[0].value}}` (as angular-translate interpolates
+    // it) needs a literal "params[0]" key.
+    (error.args?.params ?? []).forEach((p, i) => {
+      out[String(i)] = p.value;
+      out['params[' + i + ']'] = p;
+    });
     return { ...out, params: error.args?.params ?? [] };
   }
 }

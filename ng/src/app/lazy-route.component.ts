@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   ComponentRef,
   EnvironmentInjector,
@@ -68,6 +69,8 @@ export function resetFeatureInjector(): void {
 
 @Component({
   selector: 'mifos-route',
+  // Angular 22 defaults to OnPush; Eager lets the migrated screen inside (also Eager) refresh on every digest-driven check.
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: '',
 })

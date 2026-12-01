@@ -31,9 +31,12 @@ export const apiInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, nex
   const errors = inject(ApiErrorStore);
   const config = currentApiConfig();
 
-  let headers = req.headers
-    .set('Fineract-Platform-TenantId', config.tenantId)
-    .set('Content-Type', 'application/json; charset=utf-8');
+  let headers = req.headers.set('Fineract-Platform-TenantId', config.tenantId);
+  // Multipart uploads (ng-file-upload in the legacy app) let the browser set `multipart/form-data; boundary=…`;
+  // a JSON content type would make Fineract reject the upload (S5 documents/photos, S2 bulk import).
+  if (!(req.body instanceof FormData)) {
+    headers = headers.set('Content-Type', 'application/json; charset=utf-8');
+  }
   const auth = session.authorizationHeader();
   if (auth) {
     headers = headers.set('Authorization', auth);

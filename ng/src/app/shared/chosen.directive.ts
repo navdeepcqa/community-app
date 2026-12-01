@@ -34,8 +34,13 @@ export class ChosenDirective implements AfterViewInit, OnDestroy {
     }
     this.$el = jq(this.el.nativeElement);
     this.$el.chosen({ search_contains: true });
-    // Chosen fires a jQuery 'change' on the select; forward it to Angular forms.
-    this.$el.on('change', () => this.el.nativeElement.dispatchEvent(new Event('change')));
+    // Chosen fires a jQuery 'change' on the select; forward it to Angular forms. Only jQuery-triggered events: a native
+    // change already reached Angular, and re-dispatching it would come back through jQuery's native listener forever.
+    this.$el.on('change', (e: { isTrigger?: unknown }) => {
+      if (e.isTrigger) {
+        this.el.nativeElement.dispatchEvent(new Event('change'));
+      }
+    });
     this.sub = this.control?.valueChanges?.subscribe(() => this.refresh()) ?? null;
     this.refresh();
   }
@@ -52,9 +57,25 @@ export class ChosenDirective implements AfterViewInit, OnDestroy {
     if (this.$el) {
       // Let Angular render the options/selection first.
       setTimeout(() => {
+        selectNullOption(this.el.nativeElement, this.control?.value);
         this.$el.trigger('liszt:updated');
         this.$el.trigger('chosen:updated');
       });
     }
+  }
+}
+
+/**
+ * AngularJS selects the empty option (`value=""`/null) when the model is null or undefined; Angular's select accessor
+ * builds "0: undefined" for an undefined model and leaves nothing selected (`selectedIndex -1`). Select the null
+ * option in that case so the select (and Chosen) shows the same text as the legacy app.
+ */
+export function selectNullOption(select: HTMLSelectElement, value: unknown): void {
+  if (select.multiple || select.selectedIndex !== -1 || (value !== null && value !== undefined)) {
+    return;
+  }
+  const index = Array.from(select.options).findIndex((o) => /^\d+: null$/.test(o.value) || o.value === '');
+  if (index >= 0) {
+    select.selectedIndex = index;
   }
 }

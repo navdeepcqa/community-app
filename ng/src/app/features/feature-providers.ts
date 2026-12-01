@@ -5,6 +5,7 @@ import { apiInterceptor } from '../core/api.interceptor';
 import { LanguageSyncService, LegacyFilesTranslateLoader } from '../core/i18n';
 import { OfficesApi } from './offices/offices.api';
 import { S2_PROVIDERS } from './organization/s2-providers';
+import { S5_PROVIDERS } from './clients/s5-providers';
 
 /**
  * Providers for the migrated screens. They are created the first time a migrated screen opens (lazy-route.component.ts),
@@ -17,5 +18,6 @@ export function featureProviders(): (Provider | EnvironmentProviders)[] {
     LanguageSyncService,
     OfficesApi,
     ...S2_PROVIDERS,
+    ...S5_PROVIDERS,
   ];
 }

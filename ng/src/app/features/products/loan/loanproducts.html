@@ -24,7 +24,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let loanproduct of ((s.loanproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:(s.LoanProductsPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let loanproduct of ((s.loanproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.LoanProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="s.routeTo?.(loanproduct.id); null">{{ loanproduct?.name }}</td>
                 <td class="pointer" (click)="s.routeTo?.(loanproduct.id); null">{{ loanproduct?.shortName }}</td>
                 <td class="pointer" (click)="s.routeTo?.(loanproduct.id); null">{{ (loanproduct?.closeDate) | ngjs:'DateFormat' }}</td>

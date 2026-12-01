@@ -27,7 +27,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let charge of ((s.charges) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':{name:s.filterText}) | ngjsPage:(s.ChargesPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let charge of ((s.charges) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':{name:s.filterText}) | ngjsPage:__pg:(s.ChargesPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="s.routeTo?.(charge.id); null">{{ charge?.name }}</td>
                 <td class="pointer" (click)="s.routeTo?.(charge.id); null">{{ (charge?.chargeAppliesTo?.code) | translate }}</td>
                 <td class="pointer" (click)="s.routeTo?.(charge.id); null">{{ charge?.penalty }}</td>

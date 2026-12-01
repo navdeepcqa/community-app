@@ -21,7 +21,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let savingproduct of ((s.savingproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:(s.SavingsProductsPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let savingproduct of ((s.savingproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.SavingsProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="s.routeTo?.(savingproduct.id); null">{{ savingproduct?.name }}</td>
                 <td class="pointer" (click)="s.routeTo?.(savingproduct.id); null">{{ savingproduct?.shortName }}</td>
             </tr>

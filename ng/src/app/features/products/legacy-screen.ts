@@ -20,7 +20,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
 import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 import { LegacyResourceFactory } from '../../shared/legacy-resource';
-import { RESOURCES } from '../../shared/legacy-resources';
+import { LEGACY_RESOURCES as RESOURCES } from '../../core/legacy-resources';
+import { openLegacyModal } from '../../shared/legacy-modal';
 import { WizardComponent } from '../../shared/wizard.component';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -61,25 +62,12 @@ export class ModalTemplateDirective {
   selector: 'mifos-legacy-modal',
   standalone: true,
   imports: [NgTemplateOutlet],
-  template: '<ng-container *ngTemplateOutlet="template; context: { $implicit: scope }" />',
+  // UI Bootstrap focuses the dialog itself (not its first field, which would open a date picker): shared/legacy-modal.ts
+  template: '<div tabindex="-1" ngbAutofocus><ng-container *ngTemplateOutlet="template; context: { $implicit: scope }" /></div>',
 })
 export class LegacyModalHostComponent {
   template: TemplateRef<unknown> | null = null;
   scope: any = {};
-}
-
-let modalStyles = false;
-function injectModalStyles(): void {
-  if (modalStyles) {
-    return;
-  }
-  modalStyles = true;
-  // Bootstrap 3 shows `.modal` only with an inline `display:block` and `.in`; ng-bootstrap's window uses Bootstrap 5
-  // classes (`d-block`, `show`), so the dialog gets the same visible state as the legacy UI Bootstrap modal here.
-  const style = document.createElement('style');
-  style.setAttribute('data-mifos', 'legacy-modal');
-  style.textContent = 'ngb-modal-window.modal{display:block;overflow-y:auto}ngb-modal-backdrop.modal-backdrop{position:fixed;inset:0}';
-  document.head.appendChild(style);
 }
 
 /** Annotates a modal controller with its dependency names (kept through minification). */
@@ -315,7 +303,6 @@ export abstract class LegacyScreen implements OnInit, DoCheck, OnDestroy {
 
   // ----- $uibModal -----
   private openModal(opts: any): any {
-    injectModalStyles();
     const tpl = this.modalTemplates?.find((t) => t.mifosModalTemplate() === opts.templateUrl);
     let resolveResult!: (v: any) => void;
     let rejectResult!: (v: any) => void;
@@ -324,10 +311,7 @@ export abstract class LegacyScreen implements OnInit, DoCheck, OnDestroy {
       rejectResult = rej;
     });
     result.catch(() => undefined);
-    const ref = this.modals.open(LegacyModalHostComponent, {
-      injector: this.ngInjector,
-      windowClass: 'in',
-      backdropClass: 'in',
+    const ref = openLegacyModal(this.modals, LegacyModalHostComponent, this.ngInjector, {
       size: opts.size,
       backdrop: opts.backdrop ?? true,
     });
@@ -398,7 +382,10 @@ function wrapResource(rf: LegacyResourceFactory, name: string): any {
   const def = RESOURCES[name];
   const out: any = {};
   for (const action of Object.keys(res)) {
-    const meta = def.actions[action] ?? { method: action === 'save' ? 'POST' : action === 'remove' || action === 'delete' ? 'DELETE' : 'GET', isArray: action === 'query' };
+    const meta: { method: string; isArray?: boolean } = def.actions[action] ?? {
+      method: action === 'save' ? 'POST' : action === 'remove' || action === 'delete' ? 'DELETE' : 'GET',
+      isArray: action === 'query',
+    };
     const hasBody = /^(POST|PUT|PATCH)$/i.test(meta.method);
     out[action] = (...args: any[]) => {
       let params: any = {};

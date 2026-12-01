@@ -21,7 +21,7 @@
             </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let shareproduct of ((s.shareproducts?.pageItems) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:(s.ShareProductsPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+        <tr *ngFor="let shareproduct of ((s.shareproducts?.pageItems) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.ShareProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
             <td class="pointer" (click)="s.routeTo?.(shareproduct.id); null">{{ shareproduct?.name }}</td>
             <td class="pointer" (click)="s.routeTo?.(shareproduct.id); null">{{ shareproduct?.shortName }}</td>
             <td class="pointer" (click)="s.routeTo?.(shareproduct.id); null">{{ shareproduct?.totalShares }}</td>

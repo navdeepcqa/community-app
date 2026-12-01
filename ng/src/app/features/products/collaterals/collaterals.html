@@ -25,7 +25,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let collateral of ((s.collaterals) | ngjs:'orderBy':'name':s.reverse) | ngjsPage:(s.CollateralsPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let collateral of ((s.collaterals) | ngjs:'orderBy':'name':s.reverse) | ngjsPage:__pg:(s.CollateralsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.name) | translate }}</td>
                 <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.quality) | translate }}</td>
                 <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.basePrice }}</td>

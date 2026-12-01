@@ -20,7 +20,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let product of ((s.depositproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:(s.RecurringDepositsPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let product of ((s.depositproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.RecurringDepositsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="s.routeTo?.(product.id); null">{{ product?.name }}</td>
                 <td class="pointer" (click)="s.routeTo?.(product.id); null">{{ product?.shortName }}</td>
             </tr>

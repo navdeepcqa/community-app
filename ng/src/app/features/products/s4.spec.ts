@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { buildUrl, encodeUriQuery, legacyRequest, serializeParams, toJson } from '../../shared/legacy-resource';
-import { RESOURCES } from '../../shared/legacy-resources';
+import { LEGACY_RESOURCES as RESOURCES, LegacyResourceFactory, buildUrl, encodeUriQuery, serializeParams, toJsonValue } from '../../shared/legacy-resource';
 import { lateValidity } from '../../shared/late-validate.directive';
 import { S4_DEAD_ROUTES, S4_ROUTES, S4_SCREENS } from './s4-routes';
-import { NgjsEntriesPipe, NgjsPagePipe } from './product-imports';
+import { NgjsEntriesPipe, NgjsPagePipe } from '../../shared/ngjs-pipes';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { EmptyHrefDirective } from '../../shared/empty-href.directive';
@@ -26,7 +25,14 @@ describe('S4 route table', () => {
   });
 });
 
-describe('legacy $resource port', () => {
+const rf = Object.create(LegacyResourceFactory.prototype) as LegacyResourceFactory;
+const legacyRequest = (def: (typeof RESOURCES)[string], action: string, params: Record<string, unknown> = {}, data?: unknown) => {
+  const DEF: Record<string, { method: string; isArray?: boolean }> = { get: { method: 'GET' }, save: { method: 'POST' }, query: { method: 'GET', isArray: true }, remove: { method: 'DELETE' }, delete: { method: 'DELETE' } };
+  const r = rf.request(def, def.actions[action] ?? DEF[action], params, data);
+  return { method: r.method, url: r.url, body: r.body === undefined ? null : JSON.stringify(r.body) };
+};
+
+describe('legacy $resource port (shared core ResourceFactory)', () => {
   it('fills path params from params, then @data defaults, and drops missing segments', () => {
     const def = RESOURCES['loanProductResource'];
     expect(legacyRequest(def, 'get', { loanProductId: 1, template: true }).url).toBe(
@@ -58,7 +64,7 @@ describe('legacy $resource port', () => {
       'a=1&b=a+b&e=1&e=2&f=%7B%22k%22:1%7D',
     );
     expect(encodeUriQuery('a@b:c$d,e;f g', true)).toBe('a@b:c$d,e;f%20g');
-    expect(toJson({ a: 1, $$hashKey: 2, $b: 3 })).toBe('{"a":1,"$b":3}');
+    expect(toJsonValue({ a: 1, $$hashKey: 2, $b: 3 })).toEqual({ a: 1, $b: 3 });
   });
 
   it('strips trailing slashes and keeps :param in query values', () => {
@@ -81,7 +87,7 @@ describe('S4 template helpers', () => {
   it('dir-paginate page slice and ng-repeat object entries keep legacy order', () => {
     const page = new NgjsPagePipe();
     expect(page.transform([1, 2, 3, 4, 5], 2, 2)).toEqual([3, 4]);
-    expect(page.transform(null, 2, 1)).toEqual([]);
+    expect(page.transform(null as never, 1, 2)).toEqual([]);
     expect(new NgjsEntriesPipe().transform({ b: 1, a: 2 })).toEqual([
       { key: 'b', value: 1 },
       { key: 'a', value: 2 },

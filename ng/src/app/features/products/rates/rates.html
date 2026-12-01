@@ -25,7 +25,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let rate of ((s.rates) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:(s.RatesPerPage):__pg; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+      <tr *ngFor="let rate of ((s.rates) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.RatesPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
         <td class="pointer" (click)="s.routeTo?.(rate.id); null">{{ rate?.name }}</td>
         <td class="pointer" (click)="s.routeTo?.(rate.id); null">{{ (rate?.productApply) | translate }}</td>
         <td class="pointer" (click)="s.routeTo?.(rate.id); null">{{ (rate?.active) | ngjs:'YesOrNo' | translate }}

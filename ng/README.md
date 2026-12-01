@@ -154,3 +154,32 @@ and requests stay identical:
 Known, intentional differences (no user-visible effect): the legacy maker-checker page renders one extra invisible,
 zero-width grouping link (its `for…in` walked `$resource`'s `$promise`/`$resolved` keys); radios get a stable generated
 `name` instead of AngularJS's random uid; HTTP errors in the console say "fetch" instead of "XMLHttpRequest".
+
+## Slice S4 (Products): ported controllers on a legacy-scope shim
+
+S4 has 58 routes and ~15,000 lines of AngularJS views (the loan product wizard alone is 2,200), so its screens are
+ported mechanically and verified for exact parity instead of being rewritten by hand:
+
+- **Templates** (`features/products/<area>/*.html`) are converted from the legacy views by a deterministic converter
+  (directive for directive: `ng-show` → `[class.ng-hide]`, `ng-repeat`/`dir-paginate` → `*ngFor` (+ page slice and
+  `<mifos-pagination>`), `ng-options` → `<option *ngFor [ngValue]>` with the empty option first, `ng-model` →
+  `[ngModel]` + `$set()` (creates missing parent objects like `$parse.assign`), legacy filters → `| ngjs:'name'`
+  (runs the very same AngularJS filter while the hybrid exists), `uib-tooltip` → `ngbTooltip`, `<wizard>`/`<wz-step>` →
+  `div[mifosWizard]`/`div[mifosWzStep]`, `<script type="text/ng-template">` dialogs → `<ng-template mifosModalTemplate>`).
+  Every member reference reads `s.<name>` (`s` is the component, typed `any`, so templates keep the legacy names).
+- **Controllers** (`*.ctrl.ts`) are the legacy controller bodies, unchanged except for minification-safe dialog
+  annotations and local declarations of the legacy implicit globals. They run with the component as `$scope`
+  (`features/products/legacy-screen.ts`); their AngularJS dependencies are replaced by Angular equivalents with the same
+  API: `ResourceFactory` → the shared `core/resource-factory.service.ts` (S3's exact port of `$resource` + `$http` request
+  building, on HttpClient; re-exported as `LegacyResourceFactory` from `shared/legacy-resource.ts`), `$location` → the legacy router via `LegacyBridgeService`, `$uibModal` → ng-bootstrap through `shared/legacy-modal.ts`, `WizardHandler` →
+  `shared/wizard.component.ts`, `$watch` → re-run on every change-detection pass. Other services (`dateFilter`,
+  `$translate`, `$rootScope`) are the legacy ones while AngularJS is still loaded.
+- These files carry `// @ts-nocheck`: they are the original JavaScript. S10 (AngularJS removal) types them and replaces
+  the remaining legacy services.
+- `S4_DEAD_ROUTES` lists appendix A routes whose legacy view file does not exist (`#/loan/:id/viewcollateraldata/…`);
+  they keep the legacy definition so they behave exactly as before (the previous page stays on screen).
+- **Shared base for S5–S9** (one version of each): `features/products/legacy-screen.ts` (scope shim), `product-imports.ts`
+  (`PRODUCT_IMPORTS`), `shared/wizard.component.ts`, `shared/late-validate.directive.ts`, `shared/empty-href.directive.ts`,
+  `shared/show-hide.directive.ts`, the `ngjs`/`ngjsPage`/`ngjsEntries` pipes in `shared/ngjs-pipes.ts`, S3's
+  `shared/ng-trim.directive.ts`, `shared/legacy-modal.ts` and `chosen.directive.ts`, and the converter in
+  `ng/tools/legacy-port/` (see its README for the browser/jQuery/AngularJS behaviours it reproduces).

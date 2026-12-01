@@ -1,0 +1,93 @@
+<div class="content-container">
+        <ul class="breadcrumb">
+            <li><a href="#/templates">{{ ('label.anchor.templates') | translate }}</a></li>
+            <li><a href="#/viewtemplate/{{ s.templateId }}">{{ s.template?.template?.name }}</a></li>
+            <li class="active">{{ ('label.anchor.edittemplate') | translate }}</li>
+        </ul>
+    <mifos-api-validate />
+    <div class="card">
+        <div class="content">
+            <form class="" #form1="ngForm">
+                <fieldset>
+                    <div class="row">
+                        <div class="col-sm-7 col-md-7">
+                            <div class="row">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">{{ ('label.input.entity') | translate }}&nbsp;</label>
+                                        <select id="entity" class="form-control" [ngModel]="(s.formData?.entity) ?? null" (ngModelChange)="s.$set?.('formData.entity', $event); s.entityChange?.(s.formData.entity)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let entity of s.template?.entities" [ngValue]="entity?.id">{{ entity?.name }}</option> </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4 col-md-offset-1">
+                                    <div class="form-group">
+                                        <label class="control-label">{{ ('label.input.type') | translate }}&nbsp;</label>
+                                        <select id="type" class="form-control" [ngModel]="(s.formData?.type) ?? null" (ngModelChange)="s.$set?.('formData.type', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.template?.types" [ngValue]="type?.id">{{ type?.name }}</option> </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">{{ ('label.input.templatename') | translate }}&nbsp;</label>
+                                        <input id="name" type="text" class="form-control" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" [ngModelOptions]="{ standalone: true }" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-default input-large" (click)="s.advanceOptionClick?.(); null">{{ ('label.button.advancedoptions') | translate }}
+                                </button>
+                                <table *ngFor="let mapper of s.mappers; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="width100" [class.ng-hide]="!(s.advanceOption=='true')">{{ mapper }}
+                                    <tbody><tr [class.ng-hide]="!(mapper?.defaultAddIcon == 'true')">
+                                        <td class="width8">
+                                            <label class="control-label col-sm-12">{{ ('label.input.mapperkey') | translate }}&nbsp;</label>
+                                            <input type="text" class="input-sm form-control" [ngModel]="mapper?.mapperskey" (ngModelChange)="mapper.mapperskey = $event" [ngModelOptions]="{ standalone: true }">
+                                        </td>
+                                        <td class="width20 paddedleft">
+                                            <label class="control-label col-sm-12">{{ ('label.input.mappervalue') | translate }}&nbsp;</label>
+                                            <input type="text" class="input-sm form-control" [ngModel]="mapper?.mappersvalue" (ngModelChange)="mapper.mappersvalue = $event" [ngModelOptions]="{ standalone: true }">
+                                        </td>
+                                        <td class="width8 paddedleft">
+                                            <button class="btn margintop25px" (click)="s.addMapperKeyValue?.(); null">
+                                                <i class="fa fa-plus "></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr [class.ng-hide]="mapper?.defaultAddIcon == 'true'">
+                                        <td class="width8">
+                                            <label class="control-label col-sm-12">{{ ('label.input.mapperkey') | translate }}&nbsp;</label>
+                                            <input type="text" class="input-sm form-control" [ngModel]="mapper?.mapperskey" (ngModelChange)="mapper.mapperskey = $event" [ngModelOptions]="{ standalone: true }">
+                                        </td>
+                                        <td class="width20 paddedleft">
+                                            <label class="control-label col-sm-12">{{ ('label.input.mappervalue') | translate }}&nbsp;</label>
+                                            <input type="text" class="input-sm form-control" ` [ngModel]="mapper?.mappersvalue" (ngModelChange)="mapper.mappersvalue = $event" [ngModelOptions]="{ standalone: true }">
+                                        </td>
+                                        <td class="width8 paddedleft">
+                                            <button class="btn margintop25px" (click)="s.deleteMapperKeyValue?.($index); null">
+                                                <i class="fa fa-minus "></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </div>
+                            <div class="form-group">
+                                <mifos-rich-text editorId="templateeditor" [ngModel]="s.formData?.text" (ngModelChange)="s.$set?.('formData.text', $event)" [ngModelOptions]="{ standalone: true }"></mifos-rich-text>
+                            </div>
+                            <div>
+                                <button id="save" (click)="s.submit?.(); null" [mifosHasPermission]="'UPDATE_TEMPLATE'" class="btn btn-primary">{{ ('label.button.save') | translate }}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-5 col-sm-5 paddedleft">
+                            <uib-accordion *ngFor="let entity of s.templateEntity; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" close-others="true">
+                                <uib-accordion-group heading="{{ entity?.entityName }}">
+                                    <div *ngFor="let templateKey of entity?.templateKeys; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="templatekeys" (click)="s.templateKeySelected?.(templateKey); null">{{ templateKey }}
+                                    </div>
+                                </uib-accordion-group>
+                            </uib-accordion>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>

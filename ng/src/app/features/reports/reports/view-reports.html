@@ -1,0 +1,37 @@
+<div id="viewlptop"></div>
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li class="active">{{ s.type }}</li>
+    </ul>
+    <div class="card well">
+        <br>
+        <input type="text" (keyup)="s.addLocaleReportName?.();" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+        <table class="table">
+            <thead>
+            <tr class="graybg">
+                <th>{{ ('label.heading.name') | translate }}</th>
+                <th>{{ ('label.heading.type') | translate }}</th>
+                <th>{{ ('label.heading.category') | translate }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let report of ((s.reports) | ngjs:'orderBy':'report_name':s.reverse | ngjs:'filter':{report_name:s.filterText} | ngjs:'filter':s.filterByReportSubType) | ngjsPage:__pg:(s.ReportsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="s.routeTo?.(report); null">{{ (''+report?.report_name+'') | translate }}</td>
+                <td class="pointer" (click)="s.routeTo?.(report); null">{{ report?.report_type }}</td>
+                <td class="pointer" (click)="s.routeTo?.(report); null">{{ report?.report_category }}</td>
+            </tr>
+            </tbody>
+            <tbody><tr>
+                <td colspan="2">
+                </td>
+                <td class="pull-right">
+                    <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+                </td>
+            </tr>
+        </tbody></table>
+        <div *ngFor="let report of s.reports; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="true">
+            <input type="hidden" id="locale_name_{{ $index }}" [name]="'locale_name_' + $index" value="{{ (report?.report_name) | translate }}" [ngModel]="report?.report_locale_name" (ngModelChange)="report.report_locale_name = $event" />
+        </div>
+        <mifos-pagination [page]="__pg" [totalItems]="((s.reports) | ngjs:'orderBy':'report_name':s.reverse | ngjs:'filter':{report_name:s.filterText} | ngjs:'filter':s.filterByReportSubType)?.length || 0" [itemsPerPage]="s.ReportsPerPage" (pageChange)="__pg = $event" />
+    </div>
+</div>

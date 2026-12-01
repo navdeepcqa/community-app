@@ -1,0 +1,140 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ ('label.anchor.system') | translate }}</a></li>
+        <li><a href="#/surveys">{{ ('label.anchor.managesurveys') | translate }}</a></li>
+        <li><a href="#/viewsurvey/{{ s.id }}">{{ ('label.heading.survey') | translate }}</a></li>
+        <li class="active">{{ ('label.heading.editsurvey') | translate }}</li>
+    </ul>   
+    <form name="createsurveyform" #createsurveyform="ngForm">     
+        <div class="card">
+            <div class="card-content">
+                <div novalidate="" class="card form-horizontal well">
+                   <mifos-api-validate />
+                   <fieldset>
+                    <legend>{{ ('label.heading.survey') | translate }}</legend>
+                    <div class="form-group">
+                       <label class="control-label col-sm-2" for="key">{{ ('label.heading.key') | translate }}<span class="required">*</span></label>
+                       <div class="col-sm-3">
+                          <input type="text" id="key" name="key" maxlength="32" class="form-control" required late-Validate [ngModel]="s.formData?.key" (ngModelChange)="s.$set?.('formData.key', $event)" />
+                       </div>
+                       <div class="col-sm-1">
+                          <mifos-form-validate [control]="createsurveyform?.controls?.['key'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                       </div>
+                       <label class="control-label col-sm-1" for="name">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
+                       <div class="col-sm-3">
+                          <input type="text" id="name" name="name" maxlength="255" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                       </div>
+                       <div class="col-sm-1">
+                          <mifos-form-validate [control]="createsurveyform?.controls?.['name'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                       </div>
+                    </div>
+                    <div class="form-group">
+                       <label class="control-label col-sm-2" for="countrycode">{{ ('label.heading.countrycode') | translate }}<span class="required">*</span></label>
+                       <div class="col-sm-3">
+                          <input type="text" id="countrycode" name="countrycode" maxlength="2" max class="form-control" required late-Validate [ngModel]="s.formData?.countryCode" (ngModelChange)="s.$set?.('formData.countryCode', $event)" />
+                       </div>
+                       <div class="col-sm-1">
+                          <mifos-form-validate [control]="createsurveyform?.controls?.['countrycode'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                       </div>
+                       <label class="control-label col-sm-1" for="description">{{ ('label.input.description') | translate }}</label>
+                       <div class="col-sm-3">
+                          <textarea type="text" id="description" name="description" class="form-control" [ngModel]="s.formData?.description" (ngModelChange)="s.$set?.('formData.description', $event)"></textarea>
+                       </div>
+                       <div class="col-sm-1">
+                          <mifos-form-validate [control]="createsurveyform?.controls?.['description'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                       </div>
+                    </div>
+                    
+                    <div class="pull-right">
+                      <input type="submit" id="save1" type="submit" class="btn btn-primary" (click)="s.showQuestionsForm?.(); null" value="{{ ('label.button.proceed') | translate }}">       
+                    </div>
+                   </fieldset>  
+                </div>
+            </div>
+        </div>
+            <div class="card well" novalidate="" [class.ng-hide]="!(s.showQuestions)">
+                <div class="card-content">
+                    <legend>{{ ('label.heading.questions') | translate }}</legend>
+                    <div class="content">                        
+                         <fieldset>
+                        <div class="row">
+                            <div *ngFor="let question of s.formData?.questionDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="col-sm-12 well" [class.ng-hide]="!(s.formData?.questionDatas?.length>0)">
+                                <div name="addquestion" class="form-horizontal">
+                                  <div class="col-sm-12">
+                                      <label class="col-sm-2">{{ ('label.heading.question') | translate }} :&nbsp;{{ ($index+1) }}</label>
+                                      <a class="col-md-offset-9" (click)="s.deleteQuestion?.($index); null"><i class="fa fa-times-circle fa-2x"></i></a>
+                                  </div>
+                                    <div class="qform">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-2" for="key">{{ ('label.heading.key') | translate }}<span class="required">*</span></label>
+                                              <div class="col-sm-3">
+                                                  <input type="text" id="key" [name]="'key_' + $index" maxlength="32" class="form-control" required late-Validate [ngModel]="question?.key" (ngModelChange)="question.key = $event" />
+                                              </div>
+                                              <div class="col-sm-1">
+                                                  <mifos-form-validate [control]="createsurveyform?.controls?.['key'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                                              </div>
+                                              <label class="control-label col-sm-1" for="name">{{ ('label.text') | translate }}<span class="required">*</span></label>
+                                              <div class="col-sm-3">
+                                                  <input type="text" id="text" [name]="'text_' + $index" maxlength="255" class="form-control" required late-Validate [ngModel]="question?.text" (ngModelChange)="question.text = $event" />
+                                              </div>
+                                              <div class="col-sm-1">
+                                                  <mifos-form-validate [control]="createsurveyform?.controls?.['text'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                                              </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-2" for="description">{{ ('label.input.description') | translate }}</label>
+                                            <div class="col-sm-3">
+                                                <textarea type="text" id="description" [name]="'description_' + $index" class="form-control" [ngModel]="question?.description" (ngModelChange)="question.description = $event"></textarea>
+                                            </div>
+                                            <div class="col-sm-2">
+                                                <mifos-form-validate [control]="null" />
+                                            </div>
+                                        </div>
+                                            <div class="form-group">
+                                               <label class="control-label col-sm-2" for="description">{{ ('label.input.options') | translate }}
+                                                <span class="required">*</span></label>
+                                                <div class="col-sm-10">
+                                                    <a class="btn btn-primary" (click)="s.showOptionForm?.(question); null"><i class="fa fa-plus"></i></a>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-10 col-md-offset-2" [class.ng-hide]="!(question?.responseDatas?.length>0)">
+                                                <div *ngFor="let option of question?.responseDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="well col-sm-12">
+                                                   <label class="control-label col-sm-2" for="name">{{ ('label.text') | translate }}<span class="required">*</span>
+                                                    </label>
+                                                      <div class="col-sm-3">
+                                                          <input type="text" id="text" [name]="'text_' + $index" class="form-control" required late-Validate [ngModel]="option?.text" (ngModelChange)="option.text = $event" />
+                                                      </div>
+                                                      <div class="col-sm-1">
+                                                          <mifos-form-validate [control]="createsurveyform?.controls?.['text'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                                                      </div>
+                                                      <label class="control-label col-sm-2" for="name">{{ ('label.heading.value') | translate }}<span class="required">*</span></label>
+                                                      <div class="col-sm-3">
+                                                          <input type="number" id="text" [name]="'value_' + $index" onKeyPress="if(this.value.length>3) return false;" class="form-control" required late-Validate [ngModel]="option?.value" (ngModelChange)="option.value = $event" />
+                                                      </div>
+                                                      <div class="col-sm-1">
+                                                          <mifos-form-validate [control]="createsurveyform?.controls?.['text'] ?? null" [submitted]="!!(attempted['createsurveyform'] || createsurveyform?.submitted)" />
+                                                      </div>
+                                                      <div class="col-sm-1">
+                                                          <a (click)="s.deleteOption?.(question,$index); null"><i class="fa fa-times-circle fa-2x"></i></a>
+                                                      </div>
+                                                  </div>
+                                            </div>
+                                        <hr />
+                                    </div>    
+                                </div>                 
+                                </div>
+                        </div>
+                       </fieldset>
+                       <br>
+                        <div class="row col-sm-offset-5">
+                            <a class="btn btn-md btn-primary" (click)="s.showQuestionForm?.(); null"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.addquestion') | translate }}</a>
+                            <a class="btn btn-md btn-primary" (click)="s.updateSurvey?.(); null" [disabled]="!s.formData?.questionDatas?.length">{{ ('label.heading.editsurvey') | translate }}</a> 
+                        </div>
+                        <br />
+                    </div>
+                </div>
+             </div> 
+
+
+</form>
+</div>

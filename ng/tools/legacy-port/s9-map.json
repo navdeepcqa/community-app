@@ -1,0 +1,422 @@
+[
+ {
+  "id": "S9-R001",
+  "route": "/templates",
+  "view": "views/templates/templates.html",
+  "ctrls": [
+   "TemplateController"
+  ],
+  "files": [
+   "scripts/controllers/template/TemplateController.js"
+  ],
+  "apis": [
+   "GET /templates/:templateId/:resourceType (templateResource.get)"
+  ],
+  "perms": [
+   "CREATE_TEMPLATE"
+  ],
+  "nkeys": 6
+ },
+ {
+  "id": "S9-R002",
+  "route": "/createtemplate",
+  "view": "views/templates/createtemplate.html",
+  "ctrls": [
+   "CreateTemplateController"
+  ],
+  "files": [
+   "scripts/controllers/template/CreateTemplateController.js"
+  ],
+  "apis": [
+   "GET /templates/:templateId/:resourceType (templateResource.getTemplateDetails)",
+   "POST /templates/:templateId/:resourceType (templateResource.save)"
+  ],
+  "perms": [
+   "CREATE_TEMPLATE"
+  ],
+  "nkeys": 9
+ },
+ {
+  "id": "S9-R003",
+  "route": "/viewtemplate/:id",
+  "view": "views/templates/viewtemplate.html",
+  "ctrls": [
+   "ViewTemplateController"
+  ],
+  "files": [
+   "scripts/controllers/template/ViewTemplateController.js"
+  ],
+  "apis": [
+   "GET /templates/:templateId/:resourceType (templateResource.getTemplateDetails)",
+   "DELETE /templates/:templateId/:resourceType (templateResource.delete)"
+  ],
+  "perms": [
+   "UPDATE_TEMPLATE",
+   "DELETE_TEMPLATE"
+  ],
+  "nkeys": 9
+ },
+ {
+  "id": "S9-R004",
+  "route": "/edittemplate/:id",
+  "view": "views/templates/edittemplate.html",
+  "ctrls": [
+   "EditTemplateController"
+  ],
+  "files": [
+   "scripts/controllers/template/EditTemplateController.js"
+  ],
+  "apis": [
+   "GET /templates/:templateId/:resourceType (templateResource.getTemplateDetails)",
+   "PUT /templates/:templateId/:resourceType (templateResource.update)"
+  ],
+  "perms": [
+   "UPDATE_TEMPLATE"
+  ],
+  "nkeys": 9
+ },
+ {
+  "id": "S9-R005",
+  "route": "/viewsurvey/:id",
+  "view": "views/surveys/viewsurvey.html",
+  "ctrls": [
+   "ViewSurveyController"
+  ],
+  "files": [
+   "scripts/controllers/system/ViewSurveyController.js"
+  ],
+  "apis": [
+   "GET /surveys/:surveyId (surveyResource.get)"
+  ],
+  "perms": [],
+  "nkeys": 13
+ },
+ {
+  "id": "S9-R006",
+  "route": "/clients/survey/:clientId",
+  "view": "views/surveys/viewclientsurvey.html",
+  "ctrls": [
+   "ViewClientSurveyController"
+  ],
+  "files": [
+   "scripts/controllers/client/ViewClientSurveyController.js"
+  ],
+  "apis": [
+   "GET /surveys/scorecards/clients/:clientId (clientSurveyScorecardResource.get)"
+  ],
+  "perms": [],
+  "nkeys": 10
+ },
+ {
+  "id": "S9-R007",
+  "route": "/search/:query",
+  "view": "views/search/glresults.html",
+  "ctrls": [
+   "SearchController"
+  ],
+  "files": [
+   "scripts/controllers/main/SearchController.js"
+  ],
+  "apis": [
+   "GET /search (globalSearch.search)",
+   "GET /clients/:clientId/:anotherresource (clientResource.get)",
+   "GET /clients/:clientId/accounts (clientAccountResource.get)",
+   "GET /groups/:groupId/:anotherresource (groupResource.get)",
+   "GET /groups/:groupId/accounts (groupAccountResource.get)",
+   "GET /centers/:centerId/:anotherresource (centerResource.get)",
+   "GET /centers/:centerId/accounts (centerAccountResource.get)"
+  ],
+  "perms": [],
+  "nkeys": 15
+ },
+ {
+  "id": "S9-R008",
+  "route": "/reports/:type",
+  "view": "views/reports/view_reports.html",
+  "ctrls": [
+   "ViewReportsController"
+  ],
+  "files": [
+   "scripts/controllers/reports/ViewReportsController.js"
+  ],
+  "apis": [
+   "GET /runreports/:reportSource (runReportsResource.get)"
+  ],
+  "perms": [],
+  "nkeys": 5
+ },
+ {
+  "id": "S9-R009",
+  "route": "/run_report/:name",
+  "view": "views/reports/run_reports.html",
+  "ctrls": [
+   "RunReportsController"
+  ],
+  "files": [
+   "scripts/controllers/reports/RunReportsController.js"
+  ],
+  "apis": [
+   "GET /runreports/:reportSource (runReportsResource.getReport)",
+   "GET /reports/:id/:resourceType (reportsResource.get)"
+  ],
+  "perms": [],
+  "nkeys": 17
+ },
+ {
+  "id": "S9-R010",
+  "route": "/xbrl",
+  "view": "views/reports/xbrl.html",
+  "ctrls": [
+   "XBRLController"
+  ],
+  "files": [
+   "scripts/controllers/reports/XBRLController.js"
+  ],
+  "apis": [
+   "GET /mixtaxonomy (xbrlMixtaxonomyResource.get)",
+   "GET /glaccounts/:glAccountId (accountCoaResource.getAllAccountCoas)",
+   "PUT /mixmapping (xbrlMixMappingResource.update)",
+   "FILE /mixmapping",
+   "FILE /mixreport"
+  ],
+  "perms": [],
+  "nkeys": 9
+ },
+ {
+  "id": "S9-R011",
+  "route": "/xbrlreport",
+  "view": "views/reports/xbrlreport.html",
+  "ctrls": [
+   "XBRLReportController"
+  ],
+  "files": [
+   "scripts/controllers/reports/XBRLReportController.js"
+  ],
+  "apis": [],
+  "perms": [],
+  "nkeys": 3
+ },
+ {
+  "id": "S9-R012",
+  "route": "/productivesheet/:officeId/:officeName/:meetingDate/:staffId",
+  "view": "views/collection/productivecollectionsheet.html",
+  "ctrls": [
+   "ProductiveCollectionSheetController"
+  ],
+  "files": [
+   "scripts/controllers/collection/ProductiveCollectionSheetController.js"
+  ],
+  "apis": [
+   "GET /centers/:centerId/:anotherresource (centerResource.getAllMeetingFallCenters)",
+   "POST /centers/:centerId/:anotherresource (centerResource.save)"
+  ],
+  "perms": [],
+  "nkeys": 12
+ },
+ {
+  "id": "S9-R013",
+  "route": "/entercollectionsheet",
+  "view": "views/collection/collectionsheet.html",
+  "ctrls": [
+   "CollectionSheetController"
+  ],
+  "files": [
+   "scripts/controllers/collection/CollectionSheetController.js"
+  ],
+  "apis": [
+   "GET /offices/:officeId (officeResource.getAllOffices)",
+   "GET /staff/:staffId (employeeResource.getAllEmployees)",
+   "GET /centers/:centerId/:anotherresource (centerResource.getAllCenters)",
+   "GET /groups/:groupId/:anotherresource (groupResource.getAllGroups)",
+   "GET /centers/:centerId/:anotherresource (centerResource.get)",
+   "GET /groups/:groupId/:anotherresource (groupResource.get)",
+   "POST /centers/:centerId/:anotherresource (centerResource.save)",
+   "POST /groups/:groupId/:anotherresource (groupResource.save)"
+  ],
+  "perms": [],
+  "nkeys": 30
+ },
+ {
+  "id": "S9-R014",
+  "route": "/individualcollectionsheet",
+  "view": "views/collection/individualcollectionsheet.html",
+  "ctrls": [
+   "IndividualCollectionSheetController"
+  ],
+  "files": [
+   "scripts/controllers/collection/IndividualCollectionSheetController.js"
+  ],
+  "apis": [
+   "GET /offices/:officeId (officeResource.getAllOffices)",
+   "GET /staff/:staffId (employeeResource.getAllEmployees)",
+   "POST /collectionsheet (collectionSheetResource.save)"
+  ],
+  "perms": [],
+  "nkeys": 27
+ },
+ {
+  "id": "S9-R015",
+  "route": "/advsearch",
+  "view": "views/search/advsearch.html",
+  "ctrls": [
+   "AdHocQuerySearchController"
+  ],
+  "files": [
+   "scripts/controllers/main/AdHocQuerySearchController.js"
+  ],
+  "apis": [
+   "GET /search/template (globalSearchTemplateResource.get)",
+   "POST /search/advance/ (globalAdHocSearchResource.search)",
+   "getClientDetails /search/advance/ (globalAdHocSearchResource.getClientDetails)"
+  ],
+  "perms": [],
+  "nkeys": 32
+ },
+ {
+  "id": "S9-R016",
+  "route": "/surveys",
+  "view": "views/surveys/surveys.html",
+  "ctrls": [
+   "ManageSurveysController"
+  ],
+  "files": [
+   "scripts/controllers/system/ManageSurveysController.js"
+  ],
+  "apis": [
+   "GET /surveys/:surveyId (surveyResource.getAll)",
+   "POST /surveys/:surveyId (surveyResource.save)",
+   "POST /surveys/:surveyId (surveyResource.activateOrDeactivate)"
+  ],
+  "perms": [],
+  "nkeys": 15
+ },
+ {
+  "id": "S9-R017",
+  "route": "/surveys/add",
+  "view": "views/surveys/createsurvey.html",
+  "ctrls": [
+   "ManageSurveysController"
+  ],
+  "files": [
+   "scripts/controllers/system/ManageSurveysController.js"
+  ],
+  "apis": [
+   "GET /surveys/:surveyId (surveyResource.getAll)",
+   "POST /surveys/:surveyId (surveyResource.save)",
+   "POST /surveys/:surveyId (surveyResource.activateOrDeactivate)"
+  ],
+  "perms": [],
+  "nkeys": 14
+ },
+ {
+  "id": "S9-R018",
+  "route": "/editsurvey/:id",
+  "view": "views/surveys/editsurvey.html",
+  "ctrls": [
+   "EditSurveyController"
+  ],
+  "files": [
+   "scripts/controllers/system/EditSurveyController.js"
+  ],
+  "apis": [
+   "GET /surveys/:surveyId (surveyResource.get)",
+   "PUT /surveys/:surveyId (surveyResource.update)"
+  ],
+  "perms": [],
+  "nkeys": 15
+ },
+ {
+  "id": "S9-R019",
+  "route": "/adhocquery/",
+  "view": "views/adhocquery/adhocquerylists.html",
+  "ctrls": [
+   "AdHocQueryListController"
+  ],
+  "files": [
+   "scripts/controllers/adhocquery/AdHocQueryListController.js"
+  ],
+  "apis": [
+   "GET /adhocquery/:adHocId (adHocQueryResource.getAllAdHocQuery)"
+  ],
+  "perms": [
+   "CREATE_ADHOC"
+  ],
+  "nkeys": 11
+ },
+ {
+  "id": "S9-R020",
+  "route": "/createadhocquery/",
+  "view": "views/adhocquery/createadhocquery.html",
+  "ctrls": [
+   "CreateAdHocQueryController"
+  ],
+  "files": [
+   "scripts/controllers/adhocquery/CreateAdHocQueryController.js"
+  ],
+  "apis": [
+   "GET /adhocquery/template (adHocQueryTemplateResource.get)",
+   "POST /adhocquery/:adHocId (adHocQueryResource.save)"
+  ],
+  "perms": [
+   "CREATE_USER"
+  ],
+  "nkeys": 14
+ },
+ {
+  "id": "S9-R021",
+  "route": "/viewadhocquery/:id",
+  "view": "views/adhocquery/viewadhocquery.html",
+  "ctrls": [
+   "ViewAdHocQueryController"
+  ],
+  "files": [
+   "scripts/controllers/adhocquery/ViewAdHocQueryController.js"
+  ],
+  "apis": [
+   "GET /adhocquery/:adHocId (adHocQueryResource.get)",
+   "DELETE /adhocquery/:adHocId (adHocQueryResource.delete)"
+  ],
+  "perms": [
+   "UPDATE_ADHOC",
+   "DELETE_ADHOC"
+  ],
+  "nkeys": 14
+ },
+ {
+  "id": "S9-R022",
+  "route": "/editadhocquery/:id",
+  "view": "views/adhocquery/editadhocquery.html",
+  "ctrls": [
+   "EditAdHocQueryController"
+  ],
+  "files": [
+   "scripts/controllers/adhocquery/EditAdHocQueryController.js"
+  ],
+  "apis": [
+   "GET /adhocquery/:adHocId (adHocQueryResource.get)",
+   "PUT /adhocquery/:adHocId (adHocQueryResource.update)"
+  ],
+  "perms": [
+   "UPDATE_ADHOC"
+  ],
+  "nkeys": 16
+ },
+ {
+  "id": "S9-R023",
+  "route": "/selfservice/createuser/:clientId",
+  "view": "views/selfservice/createuser.html",
+  "ctrls": [
+   "CreateSelfServiceUserController"
+  ],
+  "files": [
+   "scripts/controllers/selfservice/CreateSelfServiceUserController.js"
+  ],
+  "apis": [
+   "GET /users/template (userTemplateResource.get)",
+   "GET /clients/:clientId/:anotherresource (clientResource.get)",
+   "POST /users/:userId (userListResource.save)"
+  ],
+  "perms": [],
+  "nkeys": 18
+ }
+]

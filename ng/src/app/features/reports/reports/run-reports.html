@@ -1,0 +1,130 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/reports/all">{{ ('label.anchor.reports') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.runreport') | translate }}</li>
+    </ul>
+	<div class="card well">
+    <mifos-api-validate [details]="s.errorDetails" />
+	    <div class="span gray-head" style="margin-left:0%;height:30px;">
+	          <span style="margin-left: 10px;font-size:20px;">
+	                <strong>{{ (''+s.reportName+'') | translate }}</strong>
+	                <button type="button" class="btn btn-primary pull-right" [class.ng-hide]="!(s.checkStatus?.())" (click)="s.isCollapsed=!s.isCollapsed; null"><i class="fa fa-chevron-down "></i>{{ ('label.button.parameters') | translate }}
+	                </button>
+	                <button type="button" [class.ng-hide]="s.hideChart" class="btn btn-primary pull-right" (click)="s.setTypePie?.(); null">
+	                    {{ ('label.input.piechart') | translate }}
+	                </button>
+	                <button type="button" [class.ng-hide]="s.hideChart" class="btn btn-primary pull-right" (click)="s.setTypeBar?.(); null">
+	                    <i class="fa fa-bar-chart-o"></i>&nbsp;&nbsp;{{ ('label.input.barchart') | translate }}
+	                </button>
+	          </span>
+	    </div>
+	    <div [class.ng-hide]="s.isCollapsed" class="alert-block form-horizontal">
+	        <br>
+
+	        <div *ngFor="let reportParam of s.reportParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group info">
+	            <label class="control-label col-sm-2" for="{{ reportParam?.variable }}">{{ (reportParam?.label) | translate }}</label>
+
+                <div class="col-sm-3">
+                    <select [mifosChosen]="reportParam?.selectOptions" id="{{ reportParam?.inputName }}" class="form-control input-xlarge" required [ngModel]="(s.formData?.[reportParam?.inputName]) ?? null" (ngModelChange)="s.$set?.('formData[reportParam.inputName]', $event, { reportParam: reportParam }); s.getDependencies?.(reportParam)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">--{{ ("label.menu.selectone") | translate }}--</option><option *ngFor="let selectOption of reportParam?.selectOptions" [ngValue]="selectOption?.id">{{ selectOption?.name }}</option>
+	                    
+	                </select>
+	            </div>
+	        </div>
+	        <div *ngFor="let reportTextParam of s.reportTextParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group info">
+	            <label class="control-label col-sm-2" for="{{ reportTextParam?.variable }}">{{ (reportTextParam?.label) | translate }}</label>
+
+	            <div class="col-sm-3">
+	                <input style="width: 257px" id="{{ reportTextParam?.inputName }}" type="text" class="form-control" required late-Validate [ngModel]="s.formData?.[reportTextParam?.inputName]" (ngModelChange)="s.$set?.('formData[reportTextParam.inputName]', $event, { reportTextParam: reportTextParam })" [ngModelOptions]="{ standalone: true }" />
+	            </div>
+	        </div>
+	        <div *ngFor="let reportDateParam of s.reportDateParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group info">
+	            <label class="control-label col-sm-2" for="{{ reportDateParam?.variable }}">{{ (reportDateParam?.label) | translate }}</label>
+
+	            <div class="col-sm-3">
+	                <input style="width: 257px" id="{{ reportDateParam?.inputName }}" type="text" mifosDatePop min="minDate" date-disabled="disabled(date, mode)" class="form-control" required late-Validate [ngModel]="s.formData?.[reportDateParam?.inputName]" (ngModelChange)="s.$set?.('formData[reportDateParam.inputName]', $event, { reportDateParam: reportDateParam })" [ngModelOptions]="{ standalone: true }" />
+	            </div>
+	        </div>
+	        <div class="form-group info" [class.ng-hide]="!(s.reportType == 'Pentaho')">
+	            <label class="control-label col-sm-2" for="outputType">{{ ('label.input.outputtype') | translate }}</label>
+
+	            <div class="col-sm-3">
+	                <select class="form-control input-xlarge" [ngModel]="s.formData?.outputType" (ngModelChange)="s.$set?.('formData.outputType', $event)" [ngModelOptions]="{ standalone: true }">
+	                    <option value="HTML">{{ ('label.input.showreport') | translate }}</option>
+	                    <option value="XLS">{{ ('label.input.exportexcel') | translate }}</option>
+	                    <option value="XLSX">{{ ('label.input.exportexcel2') | translate }}</option>
+	                    <option value="CSV">{{ ('label.input.exportcsv') | translate }}</option>
+	                    <option value="PDF">{{ ('label.input.pdfformat') | translate }}</option>
+	                </select>
+	            </div>
+	        </div>
+	        <div class="form-group info">
+	            <label class="control-label col-sm-2" for="decimalsChoice">{{ ('label.input.decimalplace') | translate }}</label>
+				<div class="col-sm-3">
+					<select id="decimalsChoice" class="form-control input-xlarge" [ngModel]="s.decimalsChoice" (ngModelChange)="s.$set?.('decimalsChoice', $event)" [ngModelOptions]="{ standalone: true }">
+			            <option value="">{{ ('label.input.no.decimalplaces') | translate }}</option>
+			            <option value="4">4</option>
+			            <option value="3">3</option>
+			            <option value="2">2</option>
+			            <option value="1">1</option>
+			            <option value="0">0</option>
+			        </select>
+				</div>
+	        </div>
+
+	        <span class="col-md-offset-3 paddedleft52px"><a id="run" (click)="s.runReport?.(); null" class="btn btn-primary control">
+	            &nbsp;&nbsp;{{ ('label.button.runreport') | translate }}</a></span>
+	    </div>
+	    <div style="visibility: hidden">
+	        <table>
+	            <tbody><tr>
+	                <td width="30%"></td>
+	                <td>
+	                    <input type="radio" value="pie" [ngModel]="s.type" (ngModelChange)="s.$set?.('type', $event)" [ngModelOptions]="{ standalone: true }">{{ ('label.input.pie') | translate }}<br />
+	                </td><td>
+	                </td><td>
+	                    <input type="radio" value="bar" [ngModel]="s.type" (ngModelChange)="s.$set?.('type', $event)" [ngModelOptions]="{ standalone: true }">{{ ('label.input.bar') | translate }}<br />
+	                </td>
+	            </tr>
+	        </tbody></table>
+	    </div>
+	    <div style="margin-left:-45px;overflow:auto">
+	        <div [class.ng-hide]="s.hideChart">
+	            <div [class.ng-hide]="!(s.type=='pie')">
+	                <mifos-legacy-chart markup='<nvd3-pie-chart data="chartData" id="pie" width="1100" height="900" x="xFunction()" y="yFunction()" tooltips="true" showLegend="true" showLabels="true" labelType="percent"><svg height="1300"></svg></nvd3-pie-chart>' [scopeValues]="{ chartData: s.chartData, xFunction: s.xFunction, yFunction: s.yFunction }" />
+	            </div>
+	            <div style="margin-left: 100px" [class.ng-hide]="!(s.type=='bar')">
+	                <mifos-legacy-chart markup='<nvd3-multi-bar-chart data="barData" id="barchart" width="1000" height="600" showValues="true" tooltips="true" rotateLabels="90"><svg></svg></nvd3-multi-bar-chart>' [scopeValues]="{ barData: s.barData }" />
+	            </div>
+	        </div>
+	    </div>
+
+	    <div [class.ng-hide]="s.hideTable">
+	        <div class="pull-right" [class.ng-hide]="!(s.reportType == 'Table')">
+	            <div type="button" class="btn btn-primary csv-wrap" [mifosCsv]="s.csvData"><div class="element"><i class="fa fa-file "></i>&nbsp;&nbsp;{{ ('label.button.exportcsv') | translate }}
+	            </div><a class="hidden-link ng-hide"></a></div>
+	        </div>
+	        <div mifosScrollTop>
+	            <table style="width: 1200px;white-space:nowrap" class="table table-bordered" data-anchor>
+	                <thead>
+	                <tr class="graybg">
+	                    <th *ngFor="let columnHeader of s.reportData?.columnHeaders; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ columnHeader?.columnName }}</th>
+	                </tr>
+	                </thead>
+	                <tbody>
+	                <!-- http://www.anujgakhar.com/2013/06/15/duplicates-in-a-repeater-are-not-allowed-in-angularjs/ -->
+	                <tr *ngFor="let row of s.reportData?.data; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" id="{{ $index }}" (click)="s.highlight?.($index); null">
+						<td *ngFor="let col of row?.row; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+							<span [class.ng-hide]="!(s.isDecimal?.($index))">{{ (col) | ngjs:'FormatNumber':s.decimalsChoice }}</span>
+							<span [class.ng-hide]="s.isDecimal?.($index)">{{ col }}</span>
+						</td>
+	                </tr>
+	                </tbody>
+	            </table>
+	        </div>
+	    </div>
+	    <div [mifosCollapse]="!!s.hidePentahoReport" class="row alert-block span tab-content">
+	        <br>
+	        <iframe id="rptLoadingFrame" [attr.src]="s.baseURL | legacyResourceUrl" frameborder="0" width="100%" height="600px"></iframe>
+	    </div>
+	</div>
+</div>

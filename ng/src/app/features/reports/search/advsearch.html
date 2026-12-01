@@ -1,0 +1,213 @@
+<div class="content-container">
+	<ul class="breadcrumb">
+        <li><a href="#/organization">{{ ('label.anchor.organization') | translate }}</a></li>
+	    <li class="active">{{ ('label.anchor.advsearch') | translate }}</li>
+	</ul>
+	<div class="card">
+		<div class="content">
+			<div class="toolbar">
+				<h4>{{ ('label.heading.adhoc.search.query.for.loans') | translate }}</h4>
+				<div class="pull-right">
+					<a [class.ng-hide]="!(s.showResults)" class="btn btn-primary" (click)="s.showResults=!s.showResults; null"><i class="fa fa-plus "></i>
+					</a>
+				</div>
+			</div>
+			<mifos-api-validate />
+			<div class="row-fluid">
+				    <div class="form-horizontal" [class.ng-hide]="s.showResults || s.showClientResults">
+				        <div class="form-group">
+				            <label class="col-sm-2 control-label">{{ ('label.input.adhoc.search.loanstatus') | translate }}</label>
+				            <div class="col-sm-4">
+				                <input id="allloans" type="checkbox" [ngModel]="s.formData?.allloans === 'all'" (ngModelChange)="s.$set?.('formData.allloans', $event ? 'all' : false)" [ngModelOptions]="{ standalone: true }">&nbsp;{{ ('label.all') | translate }}<br>
+								<input id="activeloans" type="checkbox" [ngModel]="s.formData?.activeloans === 'active'" (ngModelChange)="s.$set?.('formData.activeloans', $event ? 'active' : false)" [ngModelOptions]="{ standalone: true }">&nbsp;{{ ('loanStatusType.active') | translate }}<br>
+								<input id="overpaidloans" type="checkbox" [ngModel]="s.formData?.overpaidloans === 'overpaid'" (ngModelChange)="s.$set?.('formData.overpaidloans', $event ? 'overpaid' : false)" [ngModelOptions]="{ standalone: true }">&nbsp;{{ ('loanStatusType.overpaid') | translate }}
+				            </div>
+				            <div class="col-sm-4">
+				                <!--<input id="arrearloans" type="checkbox" ng-true-value="arrears" ng-model="formData.arrearloans" ng-disabled="true">&nbsp;{{'loanStatusType.witharrears' | translate}}<br>-->
+									<input id="closedloans" type="checkbox" [ngModel]="s.formData?.closedloans === 'closed'" (ngModelChange)="s.$set?.('formData.closedloans', $event ? 'closed' : false)" [ngModelOptions]="{ standalone: true }">&nbsp;{{ ('loanStatusType.closed.obligations.met') | translate }}<br>
+									<input id="writeoffloans" type="checkbox" [ngModel]="s.formData?.writeoffloans === 'writeoff'" (ngModelChange)="s.$set?.('formData.writeoffloans', $event ? 'writeoff' : false)" [ngModelOptions]="{ standalone: true }">&nbsp;{{ ('loanStatusType.closed.written.off') | translate }}
+				            </div>
+				        </div>
+				        <div class="form-group">
+				            <label class="col-sm-2 control-label">{{ ('label.input.product') | translate }}</label>
+				            <div class="col-sm-3">
+				                <select multiple="" class="form-control" [ngModel]="s.formData?.loanProducts" (ngModelChange)="s.$set?.('formData.loanProducts', $event)" [ngModelOptions]="{ standalone: true }">
+									<option *ngFor="let product of s.searchTemplate?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ product?.id }}">{{ product?.name }}</option>
+								</select>
+				            </div>
+				            <label class="col-sm-1 control-label">{{ ('label.office') | translate }}</label>
+				            <div class="col-sm-3">
+				                <select multiple="" class="form-control" [ngModel]="s.formData?.offices" (ngModelChange)="s.$set?.('formData.offices', $event)" [ngModelOptions]="{ standalone: true }">
+									<option *ngFor="let office of s.searchTemplate?.offices; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ office?.id }}">{{ office?.name }}</option>
+								</select>
+				            </div>
+				        </div>
+				        <div class="form-group">
+				            <label class="col-sm-2 control-label">{{ ('label.input.date.filter') | translate }}</label>
+				            <div class="col-sm-3">
+				                <select class="form-control" id="loandatetype" [ngModel]="s.formData?.loandatetype" (ngModelChange)="s.$set?.('formData.loandatetype', $event); s.updateLoanDateType?.()" [ngModelOptions]="{ standalone: true }">
+									<option value=""> --{{ ('label.selectone') | translate }}--</option>
+									<option value="approvalDate">{{ ('label.input.loan.approvaldate') | translate }}</option>
+									<option value="createdDate">{{ ('label.input.loan.createdondate') | translate }}</option>
+									<option value="disbursalDate">{{ ('label.input.loan.disbursaldate') | translate }}</option>
+								</select>
+				            </div>
+				            <label [class.ng-hide]="!(s.showDateFields)" class="col-sm-1 control-label">{{ ("label.input.between") | translate }}</label>
+				            <div class="col-sm-6">
+				                <div class="row">
+				                    <div class="col-sm-4">
+				                        <input [class.ng-hide]="!(s.showDateFields)" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" class="input-small form-control" [ngModel]="s.formData?.loanfromdate" (ngModelChange)="s.$set?.('formData.loanfromdate', $event)" [ngModelOptions]="{ standalone: true }">
+				                    </div>
+				                    <label class="col-sm-1 control-label">{{ ("label.and") | translate }}</label>
+				                    <div class="col-sm-4">
+							            <input [class.ng-hide]="!(s.showDateFields)" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" class="input-small form-control" [ngModel]="s.formData?.loantodate" (ngModelChange)="s.$set?.('formData.loantodate', $event)" [ngModelOptions]="{ standalone: true }">
+							        </div>
+							    </div>
+				            </div>
+				        </div>
+				        <div class="form-group">
+				            <div class="col-sm-2">
+				                <label class="col-sm-10 control-label">{{ ("label.input.adhoc.search.loanoutstanding.percentage") | translate }}</label>
+				                <input id="percentage" type="checkbox" class="pull-right" [ngModel]="s.formData?.includeOutStandingAmountPercentage" (ngModelChange)="s.$set?.('formData.includeOutStandingAmountPercentage', $event)" [ngModelOptions]="{ standalone: true }">
+				            </div>
+				            <div class="col-sm-3" [class.ng-hide]="!(s.formData?.includeOutStandingAmountPercentage)">
+				                <select id="percentagetype" class="form-control" [ngModel]="s.formData?.outStandingAmountPercentageCondition" (ngModelChange)="s.$set?.('formData.outStandingAmountPercentageCondition', $event); s.updatePercentageType?.()" [ngModelOptions]="{ standalone: true }">
+									<option value="between">{{ ("label.input.between") | translate }}</option>
+									<option value="&lt;=">&lt;=</option>
+									<option value="&gt;=">&gt;=</option>
+									<option value="&lt;">&lt;</option>
+									<option value="&gt;">&gt;</option>
+									<option value="=">=</option>
+								</select>
+				            </div>
+				            <label [class.ng-hide]="!(s.formData?.includeOutStandingAmountPercentage)" class="col-sm-1 control-label">{{ s.formData?.outStandingAmountPercentageCondition }}</label>
+				            <div class="col-sm-6" [class.ng-hide]="!(s.formData?.includeOutStandingAmountPercentage)">
+				                <span [class.ng-hide]="s.formData?.outStandingAmountPercentageCondition == 'between'" class="col-sm-6">
+									<input type="text" class="input-small form-control" [ngModel]="s.formData?.outStandingAmountPercentage" (ngModelChange)="s.$set?.('formData.outStandingAmountPercentage', $event)" [ngModelOptions]="{ standalone: true }">
+								</span>
+								
+				                <div class="row" [class.ng-hide]="!(s.formData?.outStandingAmountPercentageCondition == 'between')">
+				                    <div class="col-sm-4">
+				                        <input type="text" class="input-small form-control" [ngModel]="s.formData?.minOutStandingAmountPercentage" (ngModelChange)="s.$set?.('formData.minOutStandingAmountPercentage', $event)" [ngModelOptions]="{ standalone: true }">
+				                    </div>
+				                    <label class="col-sm-1 control-label">{{ ("label.and") | translate }}</label>
+				                    <div class="col-sm-4">
+							            <input type="text" class="input-small form-control" [ngModel]="s.formData?.maxOutStandingAmountPercentage" (ngModelChange)="s.$set?.('formData.maxOutStandingAmountPercentage', $event)" [ngModelOptions]="{ standalone: true }">
+							        </div>
+							    </div>
+				            </div>
+				        </div>
+				        
+				        <div class="form-group">
+				            <div class="col-sm-2">
+				                <label class="col-sm-10 control-label">{{ ("label.outstanding.amount") | translate }}</label>
+				                <input id="outstandingamount" type="checkbox" class="pull-right" [ngModel]="s.formData?.includeOutstandingAmount" (ngModelChange)="s.$set?.('formData.includeOutstandingAmount', $event)" [ngModelOptions]="{ standalone: true }">
+				            </div>
+				            <div class="col-sm-3" [class.ng-hide]="!(s.formData?.includeOutstandingAmount)">
+				                <select id="loandatetype" [class.ng-hide]="!(s.formData?.includeOutstandingAmount)" class="form-control" [ngModel]="s.formData?.outstandingAmountCondition" (ngModelChange)="s.$set?.('formData.outstandingAmountCondition', $event); s.updateOutstandingType?.()" [ngModelOptions]="{ standalone: true }">
+									<option value="between">{{ ("label.input.between") | translate }}</option>
+									<option value="&lt;=">&lt;=</option>
+									<option value="&gt;=">&gt;=</option>
+									<option value="&lt;">&lt;</option>
+									<option value="&gt;">&gt;</option>
+									<option value="=">=</option>
+								</select>
+				            </div>
+				            <label [class.ng-hide]="!(s.formData?.includeOutstandingAmount)" class="col-sm-1 control-label">{{ s.formData?.outstandingAmountCondition }}</label>
+				            <div class="col-sm-6" [class.ng-hide]="!(s.formData?.includeOutstandingAmount)">
+				                <span [class.ng-hide]="s.formData?.outstandingAmountCondition == 'between'" class="col-sm-6">
+									<input type="text" class="input-small form-control" [ngModel]="s.formData?.outstandingAmount" (ngModelChange)="s.$set?.('formData.outstandingAmount', $event)" [ngModelOptions]="{ standalone: true }">
+								</span>
+								
+				                <div class="row" [class.ng-hide]="!(s.formData?.outstandingAmountCondition == 'between')">
+				                    <div class="col-sm-4">
+				                        <input type="text" class="input-small form-control" [ngModel]="s.formData?.minOutstandingAmount" (ngModelChange)="s.$set?.('formData.minOutstandingAmount', $event)" [ngModelOptions]="{ standalone: true }">
+				                    </div>
+				                    <label class="col-sm-1 control-label">{{ ("label.and") | translate }}</label>
+				                    <div class="col-sm-4">
+							            <input type="text" class="input-small form-control" [ngModel]="s.formData?.maxOutstandingAmount" (ngModelChange)="s.$set?.('formData.maxOutstandingAmount', $event)" [ngModelOptions]="{ standalone: true }">
+							        </div>
+							    </div>
+				            </div>
+				        </div>
+						<div class="col-md-offset-5">
+							<button id="save" type="submit" class="btn btn-primary" (click)="s.submit?.(); null">{{ ('label.button.summary') | translate }}</button>
+						</div>
+				    </div>
+				    <div [class.ng-hide]="!(s.showResults)">
+				        <input [mifosAutofocus]="true" type="text" class="form-control marginbottom0px" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+				        <table class="table">
+				            <thead>
+				            <tr class="graybg">
+				                <th>{{ ('label.heading.officeName') | translate }}</th>
+				                <th>{{ ('label.heading.productname') | translate }}</th>
+				                <th>{{ ('label.heading.count') | translate }}</th>
+				                <th>{{ ('label.heading.loanoutstanding') | translate }}</th>
+				                <th>{{ ('label.heading.percentage') | translate }}</th>
+				            </tr>
+				            </thead>
+				            <tbody>
+				            <tr *ngFor="let result of (s.searchResults) | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+				                <td class="pointer" (click)="s.routeTo?.(); null">{{ result?.officeName }}</td>
+				                <td class="pointer" (click)="s.routeTo?.(); null">{{ result?.loanProductName }}</td>
+				                <td class="pointer" (click)="s.routeTo?.(); null">{{ result?.count }}</td>
+				                <td class="pointer" (click)="s.routeTo?.(); null">{{ result?.loanOutStanding }}</td>
+				                <td class="pointer" (click)="s.routeTo?.(); null">{{ result?.percentage }}</td>
+				            </tr>
+				            </tbody>
+				        </table>
+				    </div>
+
+					<div [class.ng-hide]="!(s.showClientResults)">
+						<input class="form-control marginbottom0px" type="text" [mifosAutofocus]="true" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+						<div class="pull-right">
+							<div type="button" class="btn btn-primary csv-wrap" [mifosCsv]="s.csvData"><div class="element"><i class="fa fa-file "></i>{{ ('label.button.exportcsv') | translate }}
+							</div><a class="hidden-link ng-hide"></a></div>
+						</div>
+						<table class="table">
+							<thead>
+							<tr class="graybg">
+								<th>{{ ('label.heading.client') | translate }}</th>
+								<th>{{ ('label.heading.product') | translate }}</th>
+								<th>{{ ('label.heading.disbursementdate') | translate }}</th>
+								<th>{{ ('label.heading.disburseamount') | translate }}</th>
+								<th>{{ ('label.heading.matureson') | translate }}</th>
+								<th>{{ ('label.heading.principal.outstanding') | translate }}</th>
+								<th>{{ ('label.heading.principal.repayment') | translate }}</th>
+								<th>{{ ('label.heading.arrears') | translate }}</th>
+								<th>{{ ('label.heading.interest.outstanding') | translate }}</th>
+								<th>{{ ('label.heading.interest.paid') | translate }}</th>
+							</tr>
+							</thead>
+							<tbody>
+							<tr *ngFor="let result of (s.clientResults) | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+								<td class="pointer">{{ result?.clientAccountNo }} - {{ result?.clientName }}</td>
+								<td class="pointer">{{ result?.loanProductId }} - {{ result?.loanProductName }}</td>
+								<td class="pointer ">{{ s.formatteddisbursedDate }}</td>
+								<td class="pointer justifyright">{{ (result?.disbursementAmount) | ngjs:'number' }}</td>
+								<td class="pointer">{{ s.formattedmaturedDate }}</td>
+								<td class="pointer justifyright">{{ (result?.principalOutstanding) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (result?.principalRepaid) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (result?.arrearsAmount) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (result?.interestOutstanding) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (result?.interestRepaid) | ngjs:'number' }}</td>
+							</tr>
+							<tr class="pointer-main">
+								<td class="pointer"><strong>{{ ('label.heading.total') | translate }} : </strong></td>
+								<td class="pointer"></td>
+								<td class="pointer"></td>
+								<td class="pointer justifyright">{{ (s.totaldisburementAmount) | ngjs:'number' }}</td>
+								<td class="pointer"></td>
+								<td class="pointer justifyright">{{ (s.totalPrincipalOutstanding) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (s.totalPrincipalRepaid) | ngjs:'number' }}</td>
+								<td class="pointer">{{ (s.totalArrearsAmount) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (s.totalInterestOutstanding) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (s.totalInterestRepaid) | ngjs:'number' }}</td>
+							</tr>
+							</tbody>
+						</table>
+					</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -183,3 +183,28 @@ ported mechanically and verified for exact parity instead of being rewritten by 
   `shared/show-hide.directive.ts`, the `ngjs`/`ngjsPage`/`ngjsEntries` pipes in `shared/ngjs-pipes.ts`, S3's
   `shared/ng-trim.directive.ts`, `shared/legacy-modal.ts` and `chosen.directive.ts`, and the converter in
   `ng/tools/legacy-port/` (see its README for the browser/jQuery/AngularJS behaviours it reproduces).
+
+## Slice S9 (Reports, templates, surveys, collection sheets, search, ad-hoc queries, self-service)
+
+S9 uses the S4 approach (converted views, legacy controllers as `*.ctrl.ts` against `LegacyScreen`). All 23 appendix A
+routes are migrated (`features/reports/s9-routes.ts`, wired by `s9-registration.ts`). `features/reports/reports-ui.ts`
+adds what S4 did not need, each reproducing the legacy DOM/behaviour:
+
+| Legacy | S9 replacement |
+|---|---|
+| `uib-tabset` / `uib-tab` (UI Bootstrap 1.3.2) | shared `<mifos-tabset>` + `ng-template[mifosTab]` (S3, `shared/ui-bootstrap.ts`) |
+| `uib-accordion` / `uib-accordion-group` | `UibAccordionComponent` / `UibAccordionGroupComponent` (`close-others`) |
+| `uib-collapse` | shared `[mifosCollapse]` |
+| `uib-typeahead="x.value as x.label for x in list \| filter:$viewValue \| limitTo:n"` | shared `input[mifosTypeahead]` (`selectItem` sets the model to `x.value`) |
+| `ng-csv` (replace: true) | `div.csv-wrap[mifosCsv]` + hidden link with the same `data:` URI and `download.csv` |
+| `scroll` (ScrollbarTopDirective) | `[mifosScrollTop]` (same jQuery wrapper markup) |
+| `nvd3-pie-chart` / `nvd3-multi-bar-chart` | shared `<mifos-legacy-chart>` (S1): compiled by the legacy `$compile`, identical chart output, until S10 |
+| `ng-show` + `ng-hide` on one element | shared `[mifosShowHide]` (S4 base) |
+| `ng-src` of a `$sce` blob URL / `ng-bind-html` of `$sce.trustAsHtml` | `legacyResourceUrl` / `legacyTrustedHtml` pipes |
+| `ck-Editor` (CKEditor 4) | **D4:** `<mifos-rich-text>` (ngx-editor 19, MIT). The template controllers import a `CKEDITOR` adapter (`instances.templateeditor.setData/getData/insertText/insertHtml`), so their code is unchanged |
+
+Generated with the shared tools: `FORCE=1 node ng/tools/legacy-port/gen-s9.js && node ng/tools/legacy-port/fixups-s9.js`
+(`map-s9.js` → `s9-map.json`). `fixups-s9.js` holds the S9-only conversions: ng-csv, nvd3 charts, the top scrollbar,
+uib-collapse, the trusted report iframe and template HTML, the XBRL tabs/typeahead, `ng-true-value` checkboxes,
+`input[type=email]` validation, the ngx-editor template editor, `ng-repeat-start/-end` rows in the individual collection
+sheet, and the report-dependency `eval("var params=…")` (a direct eval cannot declare variables in an ES module).

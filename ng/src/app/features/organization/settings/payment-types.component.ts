@@ -69,7 +69,6 @@ import { PaymentType, SettingsApi } from './settings.api';
                         class="btn btn-primary"
                         [mifosHasPermission]="'UPDATE_PAYMENTTYPE'"
                         (click)="showEdit(paymentType.id)"
-                        [attr.aria-label]="'label.button.edit' | translate"
                         ><i class="fa fa-edit "></i
                       ></a>
                     </td>
@@ -79,7 +78,6 @@ import { PaymentType, SettingsApi } from './settings.api';
                         type="button"
                         [mifosHasPermission]="'DELETE_PAYMENTTYPE'"
                         (click)="deletePaymentType(paymentType.id)"
-                        [attr.aria-label]="'label.button.delete' | translate"
                         ><i class="fa fa-times-circle fa-2x"></i>
                       </a>
                     </td>

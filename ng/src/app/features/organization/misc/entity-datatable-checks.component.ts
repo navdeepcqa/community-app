@@ -210,7 +210,7 @@ export class DeleteDatatableCheckComponent {
                 <td>{{ c.status?.value }}</td>
                 <td>{{ c.systemDefined }}</td>
                 <td>
-                  <a class="btn btn-sm btn-danger" (click)="deleteDataTableCheck(c.id)" [mifosHasPermission]="'DELETE_ENTITY_DATATABLE_CHECK'" [attr.aria-label]="'label.button.delete' | translate"
+                  <a class="btn btn-sm btn-danger" (click)="deleteDataTableCheck(c.id)" [mifosHasPermission]="'DELETE_ENTITY_DATATABLE_CHECK'"
                     ><i class="fa fa-trash-o "></i
                   ></a>
                 </td>

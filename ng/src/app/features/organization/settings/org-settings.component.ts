@@ -292,7 +292,7 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
                     <input disabled="" class="form-control input-xxlarge" [attr.placeholder]="currency.displayLabel" type="text" />&nbsp;&nbsp;
                   </div>
                   <div class="col-sm-2 col-md-2">
-                    <a (click)="deleteCur(currency.code)" [mifosHasPermission]="'UPDATE_CURRENCY'" aria-label="Remove currency"
+                    <a (click)="deleteCur(currency.code)" [mifosHasPermission]="'UPDATE_CURRENCY'"
                       ><i class="fa fa-times-circle fa-2x"></i
                     ></a>
                   </div>
@@ -400,7 +400,7 @@ export class CurrencyConfigComponent implements OnInit {
                     />
                   </div>
                   <div class="col-md-1">
-                    <a class="btn btn-primary" (click)="addFund()" [mifosHasPermission]="'CREATE_FUND'" aria-label="Add fund"
+                    <a class="btn btn-primary" (click)="addFund()" [mifosHasPermission]="'CREATE_FUND'"
                       ><i class="fa fa-plus"></i
                     ></a>
                   </div>
@@ -434,7 +434,6 @@ export class CurrencyConfigComponent implements OnInit {
                           class="btn btn-primary"
                           [mifosHasPermission]="'UPDATE_FUND'"
                           (click)="editFund(fund)"
-                          aria-label="Edit fund"
                           ><i class="fa fa-edit "></i
                         ></a>
                         <a [class.ng-hide]="!fund.edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_FUND'" (click)="saveFund(fund.id)"

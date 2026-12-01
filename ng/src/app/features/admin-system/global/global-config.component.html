@@ -1,0 +1,59 @@
+<mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+<div class="content-container">
+    <ul class="breadcrumb">
+      <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+      <li class="active">{{ 'label.anchor.globalconfigurations' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="toolbar">
+            <h4>Configuration</h4>
+        </div>
+        <br>
+        <div class="content">
+            <div class="row">
+                <div class="col-sm-10 col-md-10">
+                    <input [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                </div>
+                <div class="col-sm-2 col-md-2">
+                </div>
+            </div>
+        </div>
+        <hr />
+
+        <table class="table">
+            <thead>
+                <tr class="graybg">
+                    <th>{{ 'label.heading.name' | translate }}</th>
+                    <th>{{ 'label.heading.enabled' | translate }}</th>
+                    <th></th>
+                    <th>{{ 'label.heading.value' | translate }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="pointer-main" *ngFor="let config of ((configs | ngjsOrderBy:'name':reverse) | ngjsFilter:{name:filterText} | ngjsPage:pager.page:GlobalsPerPage); let $index = index">
+
+                    <td>
+
+                     {{ config?.name | translate }}
+                     &nbsp; &nbsp; &nbsp;<i class="fa fa-question-circle " title="{{ 'label.tooltip.global.' + config?.name | translate }}"></i>
+                 </td>
+                 <td>
+                    <i class="fa fa-check-circle fa-2x" style="color:green" ; [class.ng-hide]="!(config?.enabled)"></i>
+                    <i class="fa fa-times-circle fa-2x" style="color:red" ; [class.ng-hide]="config?.enabled"></i>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-primary" [class.ng-hide]="config?.enabled" (click)="enable(config.id, config.name); null" [mifosHasPermission]="'UPDATE_CONFIGURATION'"><i class="fa fa-unlock-alt"></i>&nbsp;&nbsp;{{ 'label.button.enable' | translate }}</button>
+                    <button type="button" class="btn btn-danger" [class.ng-hide]="!(config?.enabled)" (click)="disable(config.id, config.name); null" [mifosHasPermission]="'UPDATE_CONFIGURATION'"><i class="fa fa-lock"></i>&nbsp;&nbsp;{{ 'label.button.disable' | translate }}</button>
+                </td>
+                <td>{{ config?.value }}</td>
+                <td>
+                    <a class="btn btn-primary" title="{{ 'label.edit' | translate }}" [class.ng-hide]="!(config?.showEditvalue)" href="#/configurations/{{ config?.id }}/editconfig">
+                    <i class="fa fa-edit"></i></a>
+                </td>
+            </tr>
+        </tbody>
+        </table>
+        <mifos-pagination [page]="pager.page" [totalItems]="((configs | ngjsOrderBy:'name':reverse) | ngjsFilter:{name:filterText})?.length || 0" [itemsPerPage]="GlobalsPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+    </div>
+</div>

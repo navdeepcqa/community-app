@@ -1,0 +1,74 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.manageschedulerjobs' | translate }}</li>
+    </ul>
+    <div class="card">
+    	<div class="content">
+    		<div>
+    		    <table class="table-condensed">
+    		        <tbody><tr>
+    		            <td><h3><strong>{{ 'label.heading.schedulerstatus' | translate }}&nbsp;:</strong>&nbsp;{{ schedulerstatus }}</h3></td>
+    		            <td></td>
+    		            <td>
+    		                <button class="btn btn-warning" [class.ng-hide]="!(schedulerstatus=='Active')" (click)="suspendJobs(); null" [mifosHasPermission]="'UPDATE_SCHEDULER'"><i class="fa fa-times"></i>&nbsp;&nbsp;{{ 'label.button.suspend' | translate }}</button>
+    		                <button class="btn btn-success" [class.ng-hide]="!(schedulerstatus=='Standby')" (click)="activeJobs(); null" [mifosHasPermission]="'UPDATE_SCHEDULER'"><i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.activate' | translate }}</button>
+    		            </td>
+    		        </tr>
+    		    </tbody></table>
+    		    <hr [class.ng-hide]="!(sentForExecution)" />
+    		    <table [class.ng-hide]="!(sentForExecution)" class="table-condensed">
+    		        <tbody><tr class="graybg" [class.ng-hide]="!(sentForExecution)">
+    		            <th>{{ 'label.heading.jobssentforexecution' | translate }}<th>
+    		        </tr>
+    		        <tr *ngFor="let jobexecution of sentForExecution; let $index = index; let $first = first; let $last = last">
+    		            <td><i class="fa fa-check "></i>{{ jobexecution }}</td>
+    		        </tr>
+    		    </tbody></table>
+    		    <hr [class.ng-hide]="!(sentForExecution)" />
+    		    <br [class.ng-hide]="!(sentForExecution)" />
+    		    <table class="table">
+    		        <thead>
+    		            <tr class="graybg">
+    		                <th><input type="checkbox" [(ngModel)]="activeall" [ngModelOptions]="{standalone: true}" (ngModelChange)="selectAll(activeall)" /></th>
+    		                <th>{{ 'label.heading.name' | translate }}</th>
+    		                <th>{{ 'label.heading.nextrun' | translate }}</th>
+    		                <th>{{ 'label.heading.previousrun' | translate }}</th>
+    		                <th>{{ 'label.heading.previousrunstatus' | translate }}</th>
+    		                <th>{{ 'label.heading.currentlyrunning' | translate }}</th>
+    		                <th>{{ 'label.heading.errorlog' | translate }}</th>
+    		            </tr>
+    		        </thead>
+    		        <tbody>
+    		            <tr *ngFor="let job of jobs | ngjsOrderBy:'displayName':reverse; let $index = index; let $first = first; let $last = last" class="pointer-main">
+    		                <td><input type="checkbox" [ngModel]="job?.checkbox" (ngModelChange)="job.checkbox = $event" [ngModelOptions]="{standalone: true}" (ngModelChange)="runJobSelected(job.jobId, job.checkbox)" /></td>
+    		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.displayName }}</td>
+    		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.nextRunTime }}</td>
+    		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.lastRunHistory?.jobRunStartTime }}</td>
+    		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.lastRunHistory?.status }}</td>
+    		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.currentlyRunning | ngjsYesOrNo }}</td>
+    		                <td><button [class.ng-hide]="!(job?.lastRunHistory?.jobRunErrorLog)" class="btn btn-warning" (click)="errorLog(job.jobId); null"><i class="fa fa-exclamation"></i></button></td>
+    		            </tr>
+    		        </tbody>
+    		    </table>
+    		    <div class="col-md-offset-">
+    		        <button id="run" class="btn btn-primary" [mifosHasPermission]="'EXECUTEJOB_SCHEDULER'" (click)="runSelectedJobs(); null"><i class="fa fa-play "></i>&nbsp;&nbsp;{{ 'label.button.runselectedjobs' | translate }}</button>
+    		        <button id="cancel" class="btn btn-primary" (click)="refresh(); null"><i class="fa fa-repeat "></i>&nbsp;&nbsp;{{ 'label.button.refresh' | translate }}</button>
+    		    </div>
+    		</div>
+    	</div>
+    </div>
+
+	<ng-template #tpl_errorlog let-m>
+        	<div class="modal-header silver">
+            	<h3 class="bolder">{{ 'label.heading.errorlog' | translate }}</h3>
+        	</div>
+        	<div class="modal-body">
+            	<pre class="pre-wrap">{{ m.error }}</pre>
+        	</div>
+        	<div class="modal-footer">
+            	<button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.close' | translate }}</button>
+        	</div>
+    </ng-template>
+
+</div>

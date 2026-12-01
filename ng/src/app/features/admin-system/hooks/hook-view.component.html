@@ -1,0 +1,89 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/hooks">{{ 'label.anchor.managehooks' | translate }}</a></li>
+        <li class="active">{{ hook?.displayName }}</li>
+    </ul>
+
+    <ng-template #tpl_deletehook let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.delete' | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+            <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+            <br>
+            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
+        </div>
+    </ng-template>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ hook?.displayName }}</h4>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <div class="pull-right">
+                        <a href="#/edithook/{{ hook?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_HOOK'">
+                            <i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.edit' | translate }}
+                        </a>
+                        <button type="button" (click)="deletehook(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_HOOK'">
+                            <i class="fa fa-trash-o "></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <br>
+            <h3 class="bolder"></h3>
+            <div class="row">
+                <div class="col-md-5">
+                    <table class="table table-bordered table-striped">
+                        <tbody><tr>
+                            <td>{{ 'label.heading.hookname' | translate }}:</td>
+                            <td>{{ hook?.displayName }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ 'label.heading.isactive' | translate }}:</td>
+                            <td>{{ hook?.isActive }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ 'label.heading.activationdate' | translate }}:</td>
+                            <td>{{ hook?.createdAt }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ 'label.heading.updatedon' | translate }}:</td>
+                            <td>{{ hook?.updatedAt }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(hook?.templateId)">
+                            <td>{{ 'label.heading.ugdtemplateid' | translate }}:</td>
+                            <td>{{ hook?.templateId }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(hook?.templateName)">
+                            <td>{{ 'label.heading.ugdtemplatename' | translate }}:</td>
+                            <td>{{ hook?.templateName }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(hook?.events)">
+                            <td valign="top">{{ 'label.heading.events' | translate }}:</td>
+                            <td>
+                                <table>
+                                    <tbody><tr *ngFor="let event of hook?.events; let $index = index; let $first = first; let $last = last">
+                                        <td>
+                                            <span>{{ event?.actionName }} - {{ event?.entityName }}</span>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(hook?.config)" *ngFor="let conf of hook?.config; let $index = index; let $first = first; let $last = last">
+                            <td>{{ conf?.fieldName }}:</td>
+                            <td>{{ conf?.fieldValue }}</td>
+                        </tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+          

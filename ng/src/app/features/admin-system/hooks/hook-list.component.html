@@ -1,0 +1,36 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.managehooks' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="row">
+                <div class="col-md-6">
+                    <input autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                </div>
+                <div class="col-md-6">
+                    <a href="#/addhook" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_HOOK'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addhook' | translate }}</a>
+                </div>
+            </div>
+            <hr />
+            <table class="table">
+                <thead>
+                <tr class="graybg">
+                    <th>{{ 'label.heading.hooktemplate' | translate }}</th>
+                    <th>{{ 'label.heading.hookname' | translate }}</th>
+                    <th>{{ 'label.heading.isactive' | translate }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="pointer-main" *ngFor="let hook of (hooks | ngjsFilter:{displayName:filterText} | ngjsPage:pager.page:HooksPerPage); let $index = index">
+                    <td class="pointer" (click)="routeTo(hook.id); null">{{ hook?.name }}</td>
+                    <td class="pointer" (click)="routeTo(hook.id); null">{{ hook?.displayName }}</td>
+                    <td class="pointer" (click)="routeTo(hook.id); null">{{ hook?.isActive }}</td>
+                </tr>
+                </tbody>
+            </table>
+            <mifos-pagination [page]="pager.page" [totalItems]="(hooks | ngjsFilter:{displayName:filterText})?.length || 0" [itemsPerPage]="HooksPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+        </div>
+    </div>
+</div>

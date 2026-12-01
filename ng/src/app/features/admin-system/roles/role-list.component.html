@@ -1,0 +1,41 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.viewroles' | translate }}</li>
+    </ul>
+	<div class="card">
+		<div class="content">
+	    	<div class="toolbar"></div>
+	    	<br>
+	    	<div class="row">
+		        <div class="col-md-6">
+		            <input autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+		        </div>
+		        <div class="col-md-6">
+		            <a href="#/admin/addrole" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_ROLE'"><i class="fa fa-plus "></i> {{ 'label.button.addrole' | translate }}</a>
+		        </div>
+		    </div>
+		    <hr />
+		    <table class="table">
+		        <thead>
+		        <tr class="graybg">
+		            <th>{{ 'label.heading.name' | translate }}</th>
+		            <th>{{ 'label.heading.description' | translate }}</th>
+					<th>{{ 'label.heading.status' | translate }}</th>
+		        </tr>
+		        </thead>
+		        <tbody>
+		        <tr class="pointer-main" *ngFor="let role of ((roles | ngjsOrderBy:'name':reverse) | ngjsFilter:filterText | ngjsPage:pager.page:RolesPerPage); let $index = index">
+		            <td class="pointer" (click)="routeTo(role.id); null">{{ role?.name }}</td>
+		            <td class="pointer" (click)="routeTo(role.id); null">{{ role?.description }}</td>
+					<td class="pointer" (click)="routeTo(role.id); null">
+						<div *ngIf="!isRoleEnable(role?.disabled)">{{ 'label.heading.enabledrole' | translate }}</div>
+						<div *ngIf="isRoleEnable(role?.disabled)">{{ 'label.heading.disabled' | translate }}</div>
+					</td>
+		        </tr>
+		        </tbody>
+		    </table>
+	    </div>
+        <mifos-pagination [page]="pager.page" [totalItems]="((roles | ngjsOrderBy:'name':reverse) | ngjsFilter:filterText)?.length || 0" [itemsPerPage]="RolesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+	</div>
+</div>

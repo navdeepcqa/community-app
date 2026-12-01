@@ -1,0 +1,107 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li><a href="#/codes">{{ 'label.anchor.managecodes' | translate }}</a></li>
+        <li class="active">{{ code?.name | translate }}</li>
+    </ul>
+    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ code?.name | translate }}</h4>
+            </div>
+            <br />
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="pull-right">
+                            <button type="button" [class.ng-hide]="code?.systemDefined" (click)="showEditCode(); null" class="btn btn-primary" [mifosHasPermission]="'UPDATE_CODE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.editcode' | translate }}
+                            </button>
+                            <a href="#/editcode/{{ code?.id }}" class="btn btn-primary" [mifosHasPermission]="'CREATE_CODEVALUE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addcodevalues' | translate }}</a>
+                            <a (click)="delCode(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_CODE'" [class.ng-hide]="!(code?.systemDefined == false)"><i class="fa fa fa-trash-o"></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}</a>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <br>
+                <div [class.ng-hide]="!(newcode?.edit)">
+                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                    <div class="col-sm-3">
+                        <input type="text" [ngModel]="codename?.name" (ngModelChange)="codename.name = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                    </div>
+                    <button type="button" class="btn btn-default" (click)="showEditCode(1); null">{{ 'label.button.cancel' | translate }}
+                    </button>
+                    <button type="button" class="btn btn-primary" (click)="updateCode(); null" [mifosHasPermission]="'UPDATE_CODE'">{{ 'label.button.save' | translate }}
+                    </button>
+                    <hr />
+                </div>
+                <div>
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>{{ 'label.heading.name' | translate }}</th>
+                            <th>{{ 'label.heading.description' | translate }}</th>
+                            <th>{{ 'label.heading.position' | translate }}</th>
+                            <th>{{ 'label.heading.active' | translate }}</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let codevalue of codevalues; let $index = index; let $first = first; let $last = last">
+                            <td>
+                                <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.name }}</span>
+                                <input [class.ng-hide]="!(codevalue?.edit)" name="codevalue" [ngModel]="formData?.[codevalue?.id]?.name" (ngModelChange)="formData[codevalue.id].name = $event" type="text" class="form-control" required />
+                            </td>
+                            <td>
+                                <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.description }}</span>
+                                <textarea [class.ng-hide]="!(codevalue?.edit)" name="description" [ngModel]="formData?.[codevalue?.id]?.description" (ngModelChange)="formData[codevalue.id].description = $event" type="text" class="form-control"></textarea>
+                            </td>
+                            <td>
+                                <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.position }}</span>
+                                <input [class.ng-hide]="!(codevalue?.edit)" name="position" [ngModel]="formData?.[codevalue?.id]?.position" (ngModelChange)="formData[codevalue.id].position = $event" type="text" class="form-control" />
+                            </td>
+                            <td>
+                                <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.active }}</span>
+                                <input [class.ng-hide]="!(codevalue?.edit)" id="activeCheckbox" name="isActive" [ngModel]="formData?.[codevalue?.id]?.isActive" (ngModelChange)="formData[codevalue.id].isActive = $event" type="checkbox" class="form-control" />
+                            </td>
+                            <td>
+                                <button [class.ng-hide]="codevalue?.edit" class="btn btn-primary" type="button" [mifosHasPermission]="'UPDATE_CODEVALUE'" (click)="showEdit(codevalue.id,codevalue.name,codevalue.description,codevalue.position,codevalue,codevalue.active); null"><i class="fa fa-edit "></i></button>
+                                <button [class.ng-hide]="!(codevalue?.edit)" class="btn btn-primary" type="button" [mifosHasPermission]="'UPDATE_CODEVALUE'" (click)="editCodeValue(codevalue.id,codevalue); null">{{ 'label.button.save' | translate }}
+                                </button>
+                                <button [class.ng-hide]="codevalue?.edit" class="btn btn-danger" type="button" [mifosHasPermission]="'DELETE_CODEVALUE'" (click)="deleteCodeValue(codevalue.id); null"><i class="fa fa-trash-o "></i>
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-template #tpl_deletecode let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.delete' | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+
+            <br>
+            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
+        </div>
+    </ng-template>
+    <ng-template #tpl_deletecodevalue let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.delete' | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+
+            <br>
+            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
+        </div>
+    </ng-template>
+
+</div>
+
+

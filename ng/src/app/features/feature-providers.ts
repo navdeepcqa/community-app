@@ -4,6 +4,7 @@ import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/
 import { apiInterceptor } from '../core/api.interceptor';
 import { LanguageSyncService, LegacyFilesTranslateLoader } from '../core/i18n';
 import { OfficesApi } from './offices/offices.api';
+import { ResourceFactory } from '../core/resource-factory.service';
 import { S2_PROVIDERS } from './organization/s2-providers';
 import { ApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
@@ -18,6 +19,7 @@ export function featureProviders(): (Provider | EnvironmentProviders)[] {
     provideTranslateService({ loader: provideTranslateLoader(LegacyFilesTranslateLoader), fallbackLang: 'en' }),
     LanguageSyncService,
     OfficesApi,
+    ResourceFactory,
     ApiService,
     AuthService,
     ...S2_PROVIDERS,

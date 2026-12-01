@@ -1,0 +1,48 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/accountnumberpreferences">{{ 'label.anchor.accountNumberPreferences' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.editAccountNumberPreferences' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ 'label.heading.editAccountNumberPreferences' | translate }}</h4>
+            </div>
+            <br />
+            <form name="editprefform" novalidate="" class="form-horizontal" (ngSubmit)="editprefform.valid && (submit())" #editprefform="ngForm">
+                <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                <fieldset>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.accountType' | translate }}<span class="required">*</span></label>
+
+                        <div class="col-sm-3">
+                            {{ accountType }}
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.addPrefix' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input id="activeCheckbox" type="checkbox" [(ngModel)]="addPrefix" [ngModelOptions]="{standalone: true}">
+                        </div>
+                    </div>
+                    <div class="form-group" [class.ng-hide]="!(addPrefix)">
+                        <label class="control-label col-sm-2">{{ 'label.input.prefixField' | translate }}</label>
+                        <div class="col-sm-3">
+                            <select [mifosChosen]="prefixTypeOptions" id="prefixType" [ngModel]="(formData?.prefixType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.prefixType = $event; accountNumberPrefix(formData.prefixType)" [compareWith]="ngjsEq">
+                            <option *ngFor="let accountNumberPrefixType of prefixTypeOptions" [ngValue]="accountNumberPrefixType.id">{{ accountNumberPrefixType?.value }}</option></select>
+                        </div>
+                        <div class="col-sm-3" [class.ng-hide]="!(addCharacter)">
+                            <input type="text" name="prefixCharacter" [ngModel]="formData?.prefixCharacter" (ngModelChange)="formData.prefixCharacter = $event" [ngjsMaxlength]="maxlength" />
+                            <span style="color:red" [class.ng-hide]="!(editprefform?.controls?.['prefixCharacter']?.errors?.['maxlength'])">Prefix should NOT EXCEED length of the Account Number Length</span>
+                        </div>
+                    </div>
+                    <div class="col-md-offset-5">
+                        <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+                        <button id="submit" type="button" class="btn btn-primary" (click)="submit(); null" [mifosHasPermission]="'UPDATE_ACCOUNTNUMBERFORMAT'">{{ 'label.button.save' | translate }}</button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>

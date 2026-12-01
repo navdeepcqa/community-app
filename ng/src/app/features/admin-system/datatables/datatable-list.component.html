@@ -1,0 +1,36 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.managedatatables' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar"></div>
+            <br>
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="text" [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                </div>
+                <div class="col-md-6">
+                    <a href="#/createdatatable" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_DATATABLE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createdatatable' | translate }}</a>
+                </div>
+            </div>
+            <hr />
+            <table class="table">
+                <thead>
+                <tr class="graybg">
+                    <th>{{ 'label.heading.datatablename' | translate }}</th>
+                    <th>{{ 'label.heading.associatedwith' | translate }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="pointer-main" *ngFor="let datatable of ((datatables | ngjsOrderBy:'registeredTableName':reverse) | ngjsFilter:{registeredTableName:filterText} | ngjsPage:pager.page:DataTablesPerPage); let $index = index">
+                    <td class="pointer" (click)="routeTo(datatable.registeredTableName); null">{{ datatable?.registeredTableName }}</td>
+                    <td class="pointer" (click)="routeTo(datatable.registeredTableName); null">{{ datatable?.applicationTableName }}</td>
+                </tr>
+                </tbody>
+            </table>
+            <mifos-pagination [page]="pager.page" [totalItems]="((datatables | ngjsOrderBy:'registeredTableName':reverse) | ngjsFilter:{registeredTableName:filterText})?.length || 0" [itemsPerPage]="DataTablesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+        </div>
+    </div>
+</div>

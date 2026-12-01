@@ -21,7 +21,7 @@
                 </tr>
                 </thead>
                 
-                <ng-container *ngFor="let transaction of s.savingaccountdetails?.transactions; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><tr *ngIf="transaction?.transactionType?.id===20 && transaction?.releaseTransactionId === 0">
+                <tbody><ng-container *ngFor="let transaction of s.savingaccountdetails?.transactions; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><tr *ngIf="transaction?.transactionType?.id===20 && transaction?.releaseTransactionId === 0">
                     <td>{{ transaction?.id }}</td>
                     <td>{{ transaction?.accountNo }}</td>
                     <td>{{ (transaction?.reasonForBlock) | translate }}</td>
@@ -37,7 +37,7 @@
                     </td>
                 </tr></ng-container>
                 
-            </table>
+            </tbody></table>
 
         </div>
     </div>

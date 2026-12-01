@@ -182,6 +182,9 @@ function convert(html0, isModal) {
         const [whole, close, rawName, rawAttrs, selfClose] = m;
         const name = rawName.toLowerCase();
         i += whole.length;
+        // a <body>/</body> inside a view (legacy typo for <tbody>) is ignored by the HTML parser: it never opens an
+        // element, so rows after it still get the implicit <tbody>
+        if (name === 'body') continue;
         if (close) {
           // like the browser: close the nearest open element with this name, implicitly closing the ones inside it;
           // a stray closing tag is ignored

@@ -16,6 +16,7 @@
         }
     });
     mifosX.ng.services.config(["$provide", "$httpProvider", function ($provide, $httpProvider) {
+        mifosX.services.NotificationResponseHeaderProvider.$inject = ['$rootScope'];
         $provide.factory('NotificationResponseHeaderFactory', mifosX.services.NotificationResponseHeaderProvider);
         $httpProvider.interceptors.push(mifosX.services.NotificationResponseHeaderProvider);
     }]).run(["$log", function ($log) {

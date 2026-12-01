@@ -531,3 +531,13 @@ span.required {
 .pre-wrap {
   white-space: pre-wrap;
 }
+
+// Added to the compiled app/styles/styles.css by upstream (FINERACT-1510/1663) without a Sass source; moved here in
+// slice S0b when the CLI started compiling the Sass (used by views/savings/view_saving_account_details.html).
+.strike-grey{
+  text-decoration: line-through;
+  color: rgb(202 140 45);
+}
+.amber{
+  color: rgb(202 140 45);
+}

@@ -5,8 +5,9 @@
 // injection names from function parameters. In S0b the legacy sources were annotated once, without reformatting:
 //   1. ng-annotate-patched `-a` on app/scripts (run/config blocks, directives, filters, services, providers,
 //      `$inject` for functions referenced by name);
-//   2. this tool with `--write`: controllers passed by reference (`controller: SomeCtrl`, the $uibModal dialogs)
-//      and parameterised inline `controller:` / `resolve:` functions, which ng-annotate does not follow.
+//   2. this tool with `--write`: controllers passed by reference (`controller: SomeCtrl`, the $uibModal dialogs),
+//      parameterised inline `controller:` / `resolve:` functions, and functions registered by member reference
+//      (`$httpProvider.interceptors.push(mifosX.services.X)`), which ng-annotate does not follow.
 // `--check` (used by the tool tests) fails when a function would still need an annotation.
 // Usage: node ng/tools/annotate-legacy-di.mjs [--write|--check] <files...>
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -58,6 +59,33 @@ for (const file of files) {
       edits.push({ at: node.end, text: `\n${indent}${node.id.name}.$inject = ${JSON.stringify(names).replace(/","/g, "', '").replace(/^\["/, "['").replace(/"\]$/, "']")};` });
       refs.delete(node.id.name);
     }
+  });
+  // Functions registered by member reference, e.g. `$provide.factory('X', mifosX.services.X)` or
+  // `$httpProvider.interceptors.push(mifosX.services.X)`: annotate `mifosX.services.X.$inject` before that statement.
+  const DI_CALLS = new Set(['provider', 'factory', 'service', 'controller', 'directive', 'filter', 'decorator', 'config', 'run', 'component', 'animation']);
+  const defs = new Map();
+  walk.full(ast, (node) => {
+    if (node.type === 'Property' && node.key && (node.key.name || node.key.value) && node.value.type === 'FunctionExpression' && node.value.params.length) defs.set(node.key.name || node.key.value, node.value);
+  });
+  const memberDone = new Set();
+  walk.ancestor(ast, {
+    CallExpression(node, ancestors) {
+      if (node.callee.type !== 'MemberExpression') return;
+      const name = node.callee.property.name;
+      const isPush = name === 'push' && src.slice(node.callee.object.start, node.callee.object.end).endsWith('interceptors');
+      if (!DI_CALLS.has(name) && !isPush) return;
+      const arg = node.arguments[node.arguments.length - 1];
+      if (!arg || arg.type !== 'MemberExpression' || arg.property.type !== 'Identifier') return;
+      const path = src.slice(arg.start, arg.end);
+      const fn = defs.get(arg.property.name);
+      if (!fn || wrapped.has(fn) || memberDone.has(path) || src.includes(`${path}.$inject`)) return;
+      const stmt = [...ancestors].reverse().find((a) => a.type === 'ExpressionStatement');
+      if (!stmt) return;
+      const lineStart = src.lastIndexOf('\n', stmt.start) + 1;
+      const indent = src.slice(lineStart, stmt.start).match(/^\s*/)[0];
+      edits.push({ at: stmt.start, text: `${path}.$inject = [${fn.params.map((p) => `'${p.name}'`).join(', ')}];\n${indent}` });
+      memberDone.add(path);
+    },
   });
   for (const fn of inline) {
     const names = fn.params.map((p) => p.name);

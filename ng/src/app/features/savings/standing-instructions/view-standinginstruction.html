@@ -1,0 +1,141 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/liststandinginstructions/{{ s.standinginstruction?.fromOffice?.id }}/{{ s.standinginstruction?.fromClient?.id }}">{{ ('label.heading.liststandinginstruction') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.standinginstruction') | translate }}>
+    </li></ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ ('label.heading.viewstandinginstruction') | translate }}</h4>
+            </div>
+            <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true; standinginstructionform.valid && (s.submit?.())">
+                <fieldset>
+                    <div class="">
+                        <a title="{{ ('label.button.viewtransactionhistory') | translate }}" [mifosHasPermission]="'READ_ACCOUNTTRANSFER'" href="#/listaccounttransactions/{{ s.standinginstruction?.id }}">{{ ('label.button.viewtransactionhistory') | translate }}</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <tbody><tr>
+                                <td>{{ ('label.heading.name') | translate }}</td>
+                                <td>{{ s.standinginstruction?.name }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ ('label.heading.applicant') | translate }}</td>
+
+                                <td>{{ s.standinginstruction?.fromClient?.displayName }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ ('label.heading.type') | translate }}</td>
+
+                                <td>
+                                    {{ s.standinginstruction?.transferType?.value }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>{{ ('label.heading.priority') | translate }}</td>
+
+                                <td>
+                                    {{ s.standinginstruction?.priority?.value }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>{{ ('label.heading.status') | translate }}</td>
+
+                                <td>{{ s.standinginstruction?.status?.value }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ ('label.heading.fromaccounttype') | translate }}</td>
+
+                                <td>
+                                    {{ s.standinginstruction?.fromAccountType?.value }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>{{ ('label.heading.fromaccount') | translate }}</td>
+
+                                <td>
+                                    {{ s.standinginstruction?.fromAccount?.productName }} - {{ s.standinginstruction?.fromAccount?.accountNo }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>{{ ('label.heading.destination') | translate }}</td>
+
+                                <td [class.ng-hide]="!(s.allowclientedit)">
+                                 {{ ('label.heading.withinbank') | translate }}
+                             </td>
+                             <td [class.ng-hide]="s.allowclientedit">
+                                 {{ ('label.heading.ownaccount') | translate }}
+                             </td>
+                         </tr>
+                         <tr>
+                            <td>{{ ('label.input.tooffice') | translate }}</td>
+                            <td>{{ s.standinginstruction?.toOffice?.name }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ ('label.input.toclient') | translate }}</td>
+                            <td>{{ s.standinginstruction?.toClient?.displayName }}</td>
+                        </tr>
+                        <tr>
+                         <td>{{ ('label.input.toaccounttype') | translate }}</td>
+
+                         <td>
+                            {{ s.standinginstruction?.toAccountType?.value }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.toaccount') | translate }}</td>
+
+                        <td>
+                            {{ s.standinginstruction?.toAccount?.productName }} - {{ s.standinginstruction?.toAccount?.accountNo }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                     <td>{{ ('label.input.instructiontype') | translate }}</td>
+
+                     <td>{{ s.standinginstruction?.instructionType?.value }}</td>
+
+                 </tr>
+                 <tr>
+                    <td>{{ ('label.input.amount') | translate }}</td>
+                    <td>{{ (s.standinginstruction?.amount) | ngjs:'number' }}</td>
+                </tr>
+                <tr>
+                    <td>{{ ('label.heading.validfrom') | translate }}</td> 
+                    <td>{{ (s.standinginstruction?.validFrom) | ngjs:'DateFormat' }}</td>
+                    </tr><tr>
+                    </tr>
+                    <tr><td>{{ ('label.heading.validtill') | translate }}</td>
+
+                    <td>{{ (s.standinginstruction?.validTill) | ngjs:'DateFormat' }}</td>
+                </tr>
+                <tr>
+                    <td>{{ ('label.heading.recurrencetype') | translate }}</td>
+                    <td>{{ s.standinginstruction?.recurrenceType?.value }}</td>
+                </tr>
+                <tr>
+                    <td>{{ ('label.heading.recurrenceinterval') | translate }}</td>
+                    <td>{{ s.standinginstruction?.recurrenceInterval }}</td>
+                </tr>
+                <tr>
+                    <td>{{ ('label.heading.recurrencefrequency') | translate }}</td>
+                    <td>{{ s.standinginstruction?.recurrenceFrequency?.value }}</td>
+                </tr>
+                <tr>
+                    <td>{{ ('label.heading.recurrenceonmonthday') | translate }}</td>
+                    <td>{{ (s.standinginstruction?.recurrenceOnMonthDay) | ngjs:'DayMonthFormat' }}</td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>
+                        <a id="cancel" class="btn btn-default" (click)="s.cancel?.(); null" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'">{{ ('label.button.cancel') | translate }}</a>
+                        <a id="edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_STANDINGINSTRUCTION'" [class.ng-hide]="!(s.standinginstruction?.status?.value!='Deleted')" href="#/editstandinginstruction/{{ s.standinginstruction?.id }}/view">{{ ('label.button.edit') | translate }}</a>
+                    </td>
+                </tr>
+                </tbody></table>
+            </div>
+            </fieldset>
+        </form>
+        </div>
+    </div>
+</div>

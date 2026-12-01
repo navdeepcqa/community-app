@@ -1,0 +1,96 @@
+<div class="content-container">
+    <div class="paddedbottom10">
+        <ul class="breadcrumb">
+            <li><a href="#/viewsavingaccount/{{ s.transaction?.accountId }}">{{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
+            <li class="active">{{ ('label.anchor.viewtransaction') | translate }}</li>
+        </ul>
+    </div>
+
+    <ng-template mifosModalTemplate="undotransaction.html" let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ ('label.button.undo') | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+            <mifos-api-validate />
+            <br>
+            <button class="btn btn-warning" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-primary" (click)="m.undoTransaction?.(); null">{{ ('label.button.undo') | translate }}</button>
+        </div>
+    </ng-template>
+<div class="card well">
+    <mifos-api-validate />
+    <br>
+    <h3>{{ ('label.heading.transactiondetails') | translate }}</h3>
+    <hr>
+    <div [class.ng-hide]="s.transaction?.interestedPostedAsOn==false && (s.transaction?.transactionType?.id==17 || s.transaction?.transactionType?.id==3)" class="pull-right">
+        <div class="btn-group">
+            <a [class.ng-hide]="!(s.flag)" [mifosHasPermission]="'ADJUSTTRANSACTION_SAVINGSACCOUNT'" href="#/savingaccount/{{ s.transaction?.accountId }}/modifytransaction?transactionId={{ s.transaction?.id }}" class="btn btn-primary"><i class="fa fa-pencil "></i>{{ ('label.button.edit') | translate }}</a>
+            <a (click)="s.undo?.(s.transaction.accountId, s.transaction.id); null" class="btn btn-danger" [mifosHasPermission]="'UNDOTRANSACTION_SAVINGSACCOUNT'"><i class="fa fa-trash-o "></i>{{ ('label.button.undo') | translate }}</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <table class="width100">
+            <tbody><tr>
+                <td class="width20">{{ ('label.heading.transactionid') | translate }}</td>
+                <td class="width80">{{ s.transaction?.id }}</td>
+            </tr>
+            <tr>
+                <td>{{ ('label.heading.type') | translate }}</td>
+                <td>{{ s.transaction?.transactionType?.value }}</td>
+            </tr>
+            <tr>
+                <td>{{ ('label.heading.transactiondate') | translate }}</td>
+                <td>{{ (s.transaction?.date) | ngjs:'DateFormat' }}</td>
+            </tr>
+            <tr>
+                <td>{{ ('label.heading.currency') | translate }}</td>
+                <td>{{ s.transaction?.currency?.name }}</td>
+            </tr>
+            <tr>
+                <td>{{ ('label.heading.amount') | translate }}</td>
+                <td>{{ (s.transaction?.amount) | ngjs:'number' }}</td>
+            </tr>
+            <tr>
+                <td>{{ ('label.heading.lienTransaction') | translate }}</td>
+                <td>{{ s.transaction?.lienTransaction }}</td>
+            </tr>
+            <tr *ngIf="s.transaction?.note">
+                <td>{{ ('label.heading.notes') | translate }}</td>
+                <td>{{ s.transaction?.note }}</td>
+            </tr>
+
+        </tbody></table>
+        <table class="width100" [class.ng-hide]="!(s.transaction?.paymentDetailData)">
+            <tbody><tr>
+                <td class="width20"><strong>{{ ('label.heading.paymentdetails') | translate }}</strong></td>
+                <td class="width80"></td>
+            </tr>
+            <tr [class.ng-hide]="!(s.transaction?.paymentDetailData?.paymentType)">
+                <td>{{ ('label.heading.type') | translate }}</td>
+                <td>{{ s.transaction?.paymentDetailData?.paymentType?.name }}</td>
+            </tr>
+            <tr [class.ng-hide]="!(s.transaction?.paymentDetailData?.accountNumber)">
+                <td>{{ ('label.heading.accnum') | translate }}</td>
+                <td>{{ s.transaction?.paymentDetailData?.accountNumber }}</td>
+            </tr>
+            <tr [class.ng-hide]="!(s.transaction?.paymentDetailData?.checkNumber)">
+                <td>{{ ('label.heading.checknumber') | translate }}</td>
+                <td>{{ s.transaction?.paymentDetailData?.checkNumber }}</td>
+            </tr>
+            <tr [class.ng-hide]="!(s.transaction?.paymentDetailData?.routingCode)">
+                <td>{{ ('label.heading.routingcode') | translate }}</td>
+                <td>{{ s.transaction?.paymentDetailData?.routingCode }}</td>
+            </tr>
+            <tr [class.ng-hide]="!(s.transaction?.paymentDetailData?.receiptNumber)">
+                <td>{{ ('label.heading.receiptnumber') | translate }}</td>
+                <td>{{ s.transaction?.paymentDetailData?.receiptNumber }}</td>
+            </tr>
+            <tr [class.ng-hide]="!(s.transaction?.paymentDetailData?.bankNumber)">
+                <td>{{ ('label.heading.banknumber') | translate }}</td>
+                <td>{{ s.transaction?.paymentDetailData?.bankNumber }}</td>
+            </tr>
+        </tbody></table>
+    </div>
+</div>
+</div>

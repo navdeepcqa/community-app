@@ -1,0 +1,657 @@
+<div class="content-container">
+    <div>
+        <ul class="breadcrumb">
+            <li [class.ng-hide]="!(s.groupLevel == 1)"><a href="#/viewcenter/{{ s.savingaccountdetails?.groupId }}">{{ s.savingaccountdetails?.groupName }}</a>
+            </li><li [class.ng-hide]="!(s.groupLevel == 2)"><a href="#/viewgroup/{{ s.savingaccountdetails?.groupId }}">{{ s.savingaccountdetails?.groupName }}</a>
+            </li><li [class.ng-hide]="!(s.savingaccountdetails?.clientName)"><a href="#/viewclient/{{ s.savingaccountdetails?.clientId }}">{{ s.savingaccountdetails?.clientName }}</a>
+            </li><li class="active">{{ s.savingaccountdetails?.savingsProductName }}({{ s.savingaccountdetails?.accountNo }})</li>
+        </ul>
+    </div>
+    <ng-template mifosModalTemplate="savingsunassignstaff.html" let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ ('label.heading.unassignstaff') | translate }}</h3>
+        </div>
+        <div class="modal-body">
+            <mifos-api-validate />
+            <br>
+            <button class="btn btn-warning" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-primary" (click)="m.unassign?.(); null" [mifosHasPermission]="'REMOVESAVINGSOFFICER_SAVINGSACCOUNT'">{{ ('label.button.confirm') | translate }}</button>
+        </div>
+    </ng-template>
+    <ng-template mifosModalTemplate="savingsassignstaff.html" let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ ('label.heading.assignstaff') | translate }}</h3>
+        </div>
+        <div class="modal-body">
+            <select [mifosChosen]="m.fieldOfficers" id="fieldOfficerId" class="form-control" [ngModel]="m.formData?.fieldOfficerId" (ngModelChange)="m.formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null"></option><option *ngFor="let fieldOfficer of m.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
+                
+            </select>
+            <mifos-api-validate />
+            <br>
+            <br>
+            <br>
+            <button class="btn btn-warning" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-primary" (click)="m.unassign?.(); null" [mifosHasPermission]="'UPDATESAVINGSOFFICER_SAVINGSACCOUNT'">{{ ('label.button.confirm') | translate }}</button>
+            <br>
+        </div>
+    </ng-template>
+    <div class="card">
+        <br>
+        <div class="form-horizontal" [class.ng-hide]="!(s.report)">
+            <div class="form-group" [class.ng-hide]="!(s.viewSavingReport)">
+                <label class="control-label col-sm-2">{{ ('label.input.fromdate') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input id="fromDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" [ngModel]="s.date?.fromDate" (ngModelChange)="s.$set?.('date.fromDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                </div>
+                <label class="control-label col-sm-2">{{ ('label.input.todate') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input id="toDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" [ngModel]="s.date?.toDate" (ngModelChange)="s.$set?.('date.toDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                </div>
+            </div>
+            <div class="center" [class.ng-hide]="!(s.viewSavingReport)">
+                <button (click)="s.viewSavingDetails?.(); null" class="btn btn-default ng-binding">{{ ('label.button.back') | translate }}
+                </button>
+                <button (click)="s.viewPrintDetails?.(); null" class="btn btn-primary ng-binding">
+                    {{ ('label.button.viewprint') | translate }}
+                </button>
+            </div>
+        </div>
+        <div [mifosShowHide]="[!!(s.report), !!(s.hidePentahoReport)]" class="alert-block span tab-content">
+            <button [class.ng-hide]="!(s.printbtn)" (click)="s.printReport?.(); null" class="btn btn-primary">{{ ('label.button.print') | translate }}
+            </button>
+            <div id="printcontent">
+                <iframe id="rptLoadingFrame" [class.ng-hide]="!(s.viewReport)" [attr.src]="(s.viewReportDetails) | ngjsResourceUrl" frameborder="0" width="100%" height="600px"></iframe>
+            </div>
+            <div class="col-md-13 center" [class.ng-hide]="!(s.viewTransactionReport)">
+                <button (click)="s.viewSavingDetails?.(); null" class="btn btn-default ng-binding">{{ ('label.button.back') | translate }}
+                </button>
+            </div>
+        </div>
+        <div [class.ng-hide]="s.report">
+            <div class="span gray-head" style="margin-left:0%;">
+                  <span style="margin-left: 10px;font-size:24px">
+                        <strong><i [class.ng-hide]="!(s.savingaccountdetails?.subStatus?.id==0)" class="fa fa-stop {{ (s.savingaccountdetails?.status?.code) | ngjs:'StatusLookup' }}"></i><i [class.ng-hide]="s.savingaccountdetails?.subStatus?.id==0" class="fa fa-stop {{ (s.savingaccountdetails?.status?.code+s.savingaccountdetails?.subStatus?.value) | ngjs:'StatusLookup' }}"></i>&nbsp;{{ s.savingaccountdetails?.savingsProductName }}(#{{ s.savingaccountdetails?.accountNo }})</strong>
+             <br>     </span>
+            </div>
+            <br>
+            <div class="col-sm-12 col-md-12 primarydiv">
+                <div class="pull-right btn-group">
+
+                          <a *ngFor="let button of s.buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="s.clickEvent?.(button.name.replace('button.',''), s.savingaccountdetails.id); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
+                    <button type="button" class="btn btn-primary" (click)="s.clickEvent?.('assignSavingsOfficer',s.savingaccountdetails.id); null" [class.ng-hide]="s.savingaccountdetails?.fieldOfficerId" [mifosHasPermission]="'UPDATESAVINGSOFFICER_SAVINGSACCOUNT'">
+                        <i class="fa fa-user "></i>{{ ("label.button.assignstaff") | translate }}
+                    </button>
+                    <button type="button" class="btn btn-primary " (click)="s.clickEvent?.('unAssignSavingsOfficer',s.savingaccountdetails.id); null" [class.ng-hide]="!(s.savingaccountdetails?.fieldOfficerId)" [mifosHasPermission]="'REMOVESAVINGSOFFICER_SAVINGSACCOUNT'"><i class="fa fa-user "></i>{{ ("label.button.unassignstaff") | translate }}
+                    </button>
+
+                    <span [class.ng-hide]="!(s.buttons?.options)" uib-dropdown class="btn-group dropdown">
+                          <a uib-dropdown-toggle class="btn btn-primary">
+                              {{ ('label.button.more') | translate }}
+                              <span class="caret"></span>
+                          </a>
+                          <ul class="dropdown dropdown-menu dropdown-menu-right">
+                              <li *ngFor="let button of s.buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
+                                  <a (click)="s.clickEvent?.(button.name.replace('button.',''), s.savingaccountdetails.id); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
+                              </li>
+                          </ul>
+                      </span>
+                </div>
+            </div>
+            <br>
+            <div class="col-md-12" [class.ng-hide]="!(!s.savingaccountdetails?.status?.rejected && !s.savingaccountdetails?.status?.submittedAndPendingApproval)">
+                <h3>{{ ('label.heading.currentBalance') | translate }}: {{ s.savingaccountdetails?.currency?.displaySymbol }} {{ (s.savingaccountdetails?.summary?.accountBalance) | ngjs:'number' }}</h3>
+                <h3>{{ ('label.heading.availableBalance') | translate }}: {{ s.savingaccountdetails?.currency?.displaySymbol }} {{ (s.savingaccountdetails?.summary?.availableBalance) | ngjs:'number' }}</h3>
+            </div>
+            <div class="row" style="margin-left:-1px;margin-right: 1px;">
+                <div class="col-sm-7 col-md-7">
+
+                    <table class="table table-striped table-bordered" [class.ng-hide]="!s.savingaccountdetails?.status?.rejected && !s.savingaccountdetails?.status?.submittedAndPendingApproval">
+                        <tbody><tr>
+                            <th>{{ ('label.heading.activatedon') | translate }}</th>
+                            <td>{{ (s.savingaccountdetails?.timeline?.activatedOnDate) | ngjs:'DateFormat' }}<span [class.ng-hide]="s.savingaccountdetails?.timeline?.activatedOnDate">{{ ('label.notactivated') | translate }}</span>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <th>{{ ('label.heading.currency') | translate }}</th>
+                            <td>{{ s.savingaccountdetails?.currency?.name }}</td>
+                        </tr>
+                        <tr>
+                            <th>{{ ('label.heading.externalid') | translate }}</th>
+                            <td>{{ s.savingaccountdetails?.externalId }}</td>
+                        </tr>
+                    </tbody></table>
+                            <table class="table table-bordered view-table" [class.ng-hide]="!(!s.savingaccountdetails?.status?.rejected && !s.savingaccountdetails?.status?.submittedAndPendingApproval)">
+                                <tbody><tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalWithdrawals)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.totalwithdarawals') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalWithdrawals) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalWithdrawalFees)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.totalwithdrawalsfees') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalWithdrawalFees) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalAnnualFees)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.totalannualfees') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalAnnualFees) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalInterestEarned >= 0)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.totalinterestearned') | translate }}
+                                    </th>
+                                    <td><span class="padded-td" [ngClass]="{statusactiveoverdue : s.savingaccountdetails?.summary?.totalInterestEarned < 0}">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalInterestEarned) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalInterestPosted)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.totalinterestposted') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalInterestPosted) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.interestNotPosted >= 0)">
+                                    {{ (s.savingaccountdetails?.summary?.earnedInterestNotPosted) | ngjs:'number' }}
+                                    <th class="table-bold-acc fontnormal">{{ ('label.interestEarnedNotPosted') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">
+                                    {{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.interestNotPosted) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalOverdraftInterestDerived)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.totaloverdraftinterestderived') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalOverdraftInterestDerived) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.interestNotPosted < 0)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.overdraftInterestNotPosted') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.interestNotPosted) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="table-bold-acc fontnormal">{{ ('label.interestrate') | translate }}</th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.nominalAnnualInterestRate }}%</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="table-bold-acc fontnormal">{{ ('label.interestcompoundingperiod') | translate }}
+                                    
+                                    </th><td><span class="padded-td">{{ s.savingaccountdetails?.interestCompoundingPeriodType?.value }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="table-bold-acc fontnormal">{{ ('label.interestpostingperiod') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.interestPostingPeriodType?.value }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="table-bold-acc fontnormal">{{ ('label.interestcalculatedusing') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.interestCalculationType?.value }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="table-bold-acc fontnormal">{{ ('label.noofdaysinyear') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.interestCalculationDaysInYearType?.value }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.withdrawalFee)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.withdrawalfee') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.withdrawalFee?.currency?.displaySymbol }}&nbsp;&nbsp;{{ (s.savingaccountdetails?.withdrawalFee?.amount) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.lastActiveTransactionDate)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.lastActiveTransactionDate') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.lastActiveTransactionDate) | ngjs:'DateFormat' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="s.savingaccountdetails?.subStatus?.id==0">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.subStatus') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.subStatus?.value }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.daysToInactive)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.daysToInactive') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.daysToInactive) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.daysToDormancy)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.daysToDormancy') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.daysToDormancy) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.daysToEscheat)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.daysToEscheat') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.daysToEscheat) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.annualFee)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.annualfee') | translate }}</th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.annualFee?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.annualFee?.amount) | ngjs:'number' }}&nbsp;{{ ('label.on') | translate }}&nbsp;{{ (s.annualdueDate) | ngjs:'date':'d MMMM' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.allowOverdraft)">
+                                    <th class="table-bold-acc fontnormal">{{ ('label.heading.overdraftlimit') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.overdraftLimit) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.allowOverdraft)">
+                                    <th class="table-bold-acc fontnormal">
+                                        {{ ('label.heading.minoverdraftforinterestcalculation') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.minOverdraftForInterestCalculation) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.minBalanceForInterestCalculation)">
+                                    <th class="table-bold-acc fontnormal">
+                                        {{ ('label.heading.minbalanceforinterestcalculation') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.minBalanceForInterestCalculation) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.savingsAmountOnHold)">
+                                    <th class="table-bold-acc fontnormal">
+                                        {{ ('label.heading.balancehold') | translate }}
+                                    </th>
+                                    <td><span class="padded-td"></span>
+                                        <a class="btn-link" href="#/viewsavingsholdtransactions/{{ s.savingaccountdetails?.id }}">
+                                            {{ (s.savingaccountdetails?.savingsAmountOnHold) | ngjs:'number' }}
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.reasonForBlock)">
+                                    <th class="table-bold-acc fontnormal">
+                                        {{ ('label.heading.reasonforblock') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.reasonForBlock }}</span></td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.enforceMinRequiredBalance)">
+                                    <th class="table-bold-acc fontnormal">
+                                        {{ ('label.heading.enforceMinRequiredBalance') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.enforceMinRequiredBalance) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.enforceMinRequiredBalance)">
+                                    <th class="table-bold-acc fontnormal"> {{ ('label.heading.minRequiredBalance') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.minRequiredBalance) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.lienAllowed)">
+                                    <th class="table-bold-acc fontnormal"> {{ ('label.heading.maxAllowedLienLimit') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.maxAllowedLienLimit) | ngjs:'number' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.lastInterestCalculationDate)">
+                                    <th class="table-bold-acc fontnormal">
+                                        {{ ('label.heading.interest.calculation.date') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ (s.savingaccountdetails?.summary?.lastInterestCalculationDate) | ngjs:'DateFormat' }}</span>
+                                    </td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.showonhold)">
+                                    <th class="table-bold-acc fontnormal"> {{ ('label.heading.onholdfunds') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">
+                                     <a class="btn-link" [mifosHasPermission]="'READ_SAVINGSACCOUNT'" href="#/viewonholdtransactions/{{ s.savingaccountdetails?.id }}/viewsavingaccount/{{ s.savingaccountdetails?.id }}">
+                                         {{ (s.savingaccountdetails?.onHoldFunds) | ngjs:'number' }}
+                                     </a>
+                                    </span></td>
+                                </tr>
+                                <tr [class.ng-hide]="!(s.savingaccountdetails?.withHoldTax)">
+                                    <th class="table-bold-acc fontnormal"> {{ ('label.heading.withholdtaxgroup') | translate }}
+                                    </th>
+                                    <td><span class="padded-td">{{ s.savingaccountdetails?.taxGroup?.name }}</span></td>
+                                </tr>
+                            </tbody></table>
+                </div>
+                <div class="col-sm-5 col-md-5">
+                    <table class="table table-bordered table-striped" [class.ng-hide]="!s.savingaccountdetails?.status?.rejected && !s.savingaccountdetails?.status?.submittedAndPendingApproval">
+                        <tbody><tr>
+                            <th>{{ ('label.heading.fieldofficer') | translate }}</th>
+                            <td>{{ s.savingaccountdetails?.fieldOfficerName }}<span [class.ng-hide]="s.savingaccountdetails?.fieldOfficerName">{{ ('label.unassigned') | translate }}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>{{ ('label.heading.balance') | translate }}</th>
+                            <td [ngClass]="{statusactiveoverdue : s.savingaccountdetails?.summary?.accountBalance < 0}">{{ (s.savingaccountdetails?.summary?.accountBalance) | ngjs:'number' }}</td>
+                        </tr>
+                    </tbody></table>
+                    <table class="table table-bordered table-striped" [class.ng-hide]="!(!s.savingaccountdetails?.status?.rejected && !s.savingaccountdetails?.status?.submittedAndPendingApproval)">
+                        <tbody><tr>
+                            <th colspan="2"><center>{{ ('label.heading.savingsDetails') | translate }}</center></th>
+                        </tr>
+                        <tr>
+                            <th>{{ ('label.heading.activationdate') | translate }}</th>
+                            <td>{{ (s.savingaccountdetails?.timeline?.activatedOnDate) | ngjs:'DateFormat' }}</td>
+                        </tr>
+                        <tr>
+                            <th>{{ ('label.heading.fieldofficer') | translate }}</th>
+                            <td>{{ s.savingaccountdetails?.fieldOfficerName }}<span [class.ng-hide]="s.savingaccountdetails?.fieldOfficerName">{{ ('label.unassigned') | translate }}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>{{ ('label.heading.externalid') | translate }}</th>
+                            <td><span>{{ s.savingaccountdetails?.externalId }}</span><span [class.ng-hide]="s.savingaccountdetails?.externalId">{{ ('label.heading.notprovided') | translate }}</span></td>
+                        </tr>
+                        <tr>
+                            <th class="table-bold-loan">{{ ('label.heading.currency') | translate }}</th>
+                            <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.name }}({{ s.savingaccountdetails?.currency?.code }})</span></td>
+                        </tr>
+                        <tr>
+                            <th class="table-bold-acc fontnormal">{{ ('label.interestrate') | translate }}</th>
+                            <td><span class="padded-td">{{ s.savingaccountdetails?.nominalAnnualInterestRate }}%</span>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <br>
+                    <table class="table table-bordered table-striped" [class.ng-hide]="!(!s.savingaccountdetails?.status?.rejected && !s.savingaccountdetails?.status?.submittedAndPendingApproval)">
+                        <tbody><tr>
+                            <th colspan="2"><center>{{ ('label.heading.performancehistory') | translate }}</center></th>
+                        </tr>
+                        <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalDeposits)">
+                            <th class="table-bold-acc fontnormal">{{ ('label.totaldeposits') | translate }}
+                            </th>
+                            <td><span class="padded-td">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalDeposits) | ngjs:'number' }}</span>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(s.savingaccountdetails?.summary?.totalInterestEarned >= 0)">
+                            <th class="table-bold-acc fontnormal">{{ ('label.totalinterestearned') | translate }}
+                            </th>
+                            <td><span class="padded-td" [ngClass]="{statusactiveoverdue : s.savingaccountdetails?.summary?.totalInterestEarned < 0}">{{ s.savingaccountdetails?.currency?.displaySymbol }}&nbsp;{{ (s.savingaccountdetails?.summary?.totalInterestEarned) | ngjs:'number' }}</span>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                </div>
+            </div>
+            <div class="paddedleft" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
+                <hr class="marginbottom" />
+                <div mifosTabset class="scrollable" tabset-name="savingsAccountDetails" scrollable>
+                    <ng-template mifosTab (tabSelect)="s.convertDateArrayToObject?.('date')" heading="{{ ('label.heading.transactions') | translate }}" [tabHidden]="!(s.savingaccountdetails?.transactions)">
+                        <br>
+                        <button class="btn btn-primary pull-right" [class.ng-hide]="!(s.checkStatus?.())" (click)="s.export?.(); null">
+                            {{ ('label.button.export') | translate }}
+                        </button>
+                        <button class="btn btn-primary pull-right" [class.ng-hide]="!(s.checkStatus?.())" (click)="s.viewJournalEntries?.(); null" style="margin-right: 8px;">
+                            {{ ('label.button.viewjournalentries') | translate }}
+                        </button>
+                        <br>
+                        <table class="table table-bordered">
+                            <colgroup span="4"></colgroup>
+                            <thead>
+                            <tr>
+                                <th class="pointer" (click)="s.changeTransactionSort?.('id'); null">{{ ('label.heading.id') | translate }}
+                                </th>
+                                <th class="pointer" (click)="s.changeTransactionSort?.('date'); null">
+                                    {{ ('label.heading.transactiondate') | translate }}
+                                </th>
+                                <th class="pointer" (click)="s.changeTransactionSort?.('transactionType.value'); null">
+                                    {{ ('label.heading.transactiontype') | translate }}
+                                </th>
+                                <th class="pointer" (click)="s.changeTransactionSort?.('amount'); null">{{ ('label.heading.debit') | translate }}
+                                </th>
+                                <th class="pointer" (click)="s.changeTransactionSort?.('amount'); null">{{ ('label.heading.credit') | translate }}
+                                </th>
+                                <th class="pointer" (click)="s.changeTransactionSort?.('runningBalance'); null">
+                                    {{ ('label.heading.balance') | translate }}
+                                </th>
+                                <th class="pointer" (click)="s.changeTransactionSort?.('runningBalance'); null">
+                                    {{ ('label.heading.viewreceipts') | translate }}
+                                </th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngFor="let transaction of (s.savingaccountdetails?.transactions) | ngjs:'orderBy':s.transactionSort?.column?.[2]:s.transactionSort?.ascending; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main" [ngClass]="{'pointer-main strike-grey' : transaction?.reversed, 'pointer-main amber' : transaction?.isReversal, 
+                            'pointer-main': !(transaction?.reversed || transaction?.isReversal)}">
+                                <td class="pointer" (click)="s.routeTo?.(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer.id); null">
+                                    {{ transaction?.id }}
+                                </td>
+                                <td class="pointer" (click)="s.routeTo?.(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer.id); null">
+                                    {{ (transaction?.date) | ngjs:'DateFormat' }}
+                                </td>
+                                <td class="pointer" (click)="s.routeTo?.(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer.id); null">
+                                    {{ transaction?.transactionType?.value }}<span *ngIf="transaction?.isReversal">(R)</span>
+                                </td>
+                                <td class="pointer" (click)="s.routeTo?.(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer.id); null">
+                                    <div [class.ng-hide]="!((s.isDebit?.(transaction?.transactionType)&&!transaction?.isReversal)||
+                                    (!s.isDebit?.(transaction?.transactionType)&&transaction?.isReversal))">
+                                        {{ (transaction?.amount) | ngjs:'number' }}
+                                    </div>
+                                </td>
+                                <td class="pointer" (click)="s.routeTo?.(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer.id); null">
+                                    <div [class.ng-hide]="!((!s.isDebit?.(transaction?.transactionType)&&!transaction?.isReversal)||
+                                    (s.isDebit?.(transaction?.transactionType)&&transaction?.isReversal))">
+                                        {{ (transaction?.amount) | ngjs:'number' }}
+                                    </div>
+                                </td>
+                                <td class="pointer" (click)="s.routeTo?.(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer.id); null">
+                                    {{ (transaction?.runningBalance) | ngjs:'number' }}
+                                </td>
+                                <td><span *ngIf="transaction?.reversed!=true" (click)="s.viewSavingsTransactionReceipts?.(transaction.id); null">
+                                    <i class="fa fa-file-text fa fa-large"></i>
+                                </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <div>
+                            <button [class.ng-hide]="!(s.printbtn)" (click)="s.printReport?.(); null" class="btn btn-primary"><i class="fa fa-print ">{{ ('label.button.print') | translate }}
+                            </i></button>
+                            <div id="printreceiptcontent">
+                                <iframe id="rptLoadingreceiptFrame" [class.ng-hide]="!(s.viewReport)" [attr.src]="(s.viewReportDetails) | ngjsResourceUrl" frameborder="0" width="100%" height="800px"></iframe>
+                            </div>
+
+                        </div>
+                    </ng-template>
+                    <ng-template mifosTab heading="{{ ('label.anchor.standinginstruction') | translate }}" [tabHidden]="!(s.instructions?.currentPageItems?.length > 0)">
+                        <br>
+                        <table class="table">
+                            <thead>
+                            <tr class="graybg">
+                                <th>{{ ('label.heading.client') | translate }}</th>
+                                <th>{{ ('label.heading.fromaccount') | translate }}</th>
+                                <th>{{ ('label.heading.toclient') | translate }}</th>
+                                <th>{{ ('label.heading.toaccount') | translate }}</th>
+                                <th>{{ ('label.heading.amount') | translate }}</th>
+                                <th>{{ ('label.heading.validity') | translate }}</th>
+                                <th>&nbsp;</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngFor="let instruction of s.instructions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                                <td>{{ instruction?.fromClient?.displayName }}-{{ instruction?.fromClient?.id }}</td>
+                                <td>{{ instruction?.fromAccount?.accountNo }}({{ instruction?.fromAccountType?.value }})</td>
+                                <td>
+                                    <div [class.ng-hide]="!(instruction?.fromClient?.id != instruction?.toClient?.id)">{{ instruction?.toClient?.displayName }}</div>
+                                    <div [class.ng-hide]="!(instruction?.fromClient?.id == instruction?.toClient?.id)">{{ ('label.heading.ownaccount') | translate }}</div>
+
+                                </td>
+                                <td>{{ instruction?.toAccount?.accountNo }}({{ instruction?.toAccountType?.value }})</td>
+                                <td>{{ instruction?.instructionType?.value }}/{{ (instruction?.amount) | ngjs:'number' }}</td>
+                                <td>{{ (instruction?.validFrom) | ngjs:'DateFormat' }} to {{ (instruction?.validTill) | ngjs:'DateFormat' }}</td>
+                                <td class="select-row:selection">
+                                    <a type="button" class="btn btn-primary" ngbTooltip="{{ ('label.tooltip.editInstruction') | translate }}" [mifosHasPermission]="'UPDATE_STANDINGINSTRUCTION'" [class.ng-hide]="!(instruction?.status?.value!='Deleted')" href="#/editstandinginstruction/{{ instruction?.id }}/list">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <a type="button" class="btn btn-danger" ngbTooltip="{{ ('label.tooltip.deleteInstruction') | translate }}" [mifosHasPermission]="'DELETE_STANDINGINSTRUCTION'" [class.ng-hide]="!(instruction?.status?.value!='Deleted')" (click)="s.deletestandinginstruction?.(instruction.id); null">
+                                        <i class="fa fa-times"></i>
+                                    </a>
+                                    <a type="button" class="btn btn-warning" ngbTooltip="{{ ('label.tooltip.viewInstruction') | translate }}" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'" href="#/viewstandinginstruction/{{ instruction?.id }}">
+                                        <i class="fa fa-eye-slash"></i>
+                                    </a>
+
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </ng-template>
+                    <ng-container *ngFor="let savingdatatable of s.savingdatatables; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><ng-template mifosTab (tabSelect)="s.dataTableChange?.(savingdatatable)" heading="{{ savingdatatable?.registeredTableName }}" [tabPermission]="'READ_{{savingdatatable.registeredTableName}}'">
+                        <br>
+                        <mifos-api-validate />
+                        <div [class.ng-hide]="!(s.choice)" class="btn-group pull-right">
+                            <a [class.ng-hide]="!(s.datatabledetails?.isData)" class="btn btn-danger pull-right" [mifosHasPermission]="'DELETE_{{savingdatatable.registeredTableName}}'" (click)="s.deleteAll?.(savingdatatable.registeredTableName, s.savingaccountdetails.id); null"><i class="fa fa-trash "></i>{{ ('label.button.deleteall') | translate }}</a>
+                            <a [class.ng-hide]="!(s.showDataTableAddButton)" href="#/makedatatableentry/{{ savingdatatable?.registeredTableName }}/{{ s.savingaccountdetails?.id }}?fromEntity=savings" class="btn btn-primary" [mifosHasPermission]="'CREATE_{{savingdatatable.registeredTableName}}'"><i class="fa fa-plus "></i>{{ ('label.button.add') | translate }}</a>
+                            <a [class.ng-hide]="!(s.showDataTableEditButton)" href="#/viewsingledatatableentry/{{ savingdatatable?.registeredTableName }}/{{ s.savingaccountdetails?.id }}?mode=edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_{{savingdatatable.registeredTableName}}'"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
+                        </div>
+                        <br>
+                        <br>
+                        <div [class.ng-hide]="!(s.datatabledetails?.isData)">
+                            <table [class.ng-hide]="!(s.datatabledetails?.isMultirow)" class="table">
+                                <thead>
+                                <tr><th *ngFor="let column of s.datatabledetails?.columnHeaders; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ (column?.columnName) | ngjs:'prettifyDataTableColumn' }}
+                                </th>
+                                </tr></thead>
+                                <tbody>
+                                <tr *ngFor="let data of s.datatabledetails?.data; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                                    <td *ngFor="let row of data?.row; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer" (click)="s.viewDataTable?.(savingdatatable.registeredTableName,data); null">{{ row }}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <table class="table table-bordered width450px" [class.ng-hide]="s.datatabledetails?.isMultirow">
+                                <tbody><tr *ngFor="let value of s.singleRow; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                                    <td class="graybg table-font-nav">{{ (value?.key) | ngjs:'prettifyDataTableColumn' }}</td>
+                                    <td><span class="padded-td">{{ value?.value }}</span></td>
+                                </tr>
+                            </tbody></table>
+                        </div>
+                    </ng-template></ng-container>
+                    <ng-template mifosTab [tabHidden]="!(s.chargeTableShow)" [tabPermission]="'READ_SAVINGSACCOUNTCHARGE'" heading="{{ ('label.heading.charges') | translate }}">
+                        <br>
+                        <a class="btn btn-primary pull-right" [class.ng-hide]="!(s.showActiveCharges)" (click)="s.showActiveCharges=!s.showActiveCharges; null">{{ ('label.button.showInactiveCharges') | translate }}</a>
+                        <a class="btn btn-primary pull-right" [class.ng-hide]="s.showActiveCharges" (click)="s.showActiveCharges=!s.showActiveCharges; null">{{ ('label.button.showActiveCharges') | translate }}</a><br>
+                        <table class="table width100">
+                            <tbody><tr class="graybg">
+                                <th>{{ ('label.heading.name') | translate }}</th>
+                                <th>{{ ('label.heading.feeorpenalty') | translate }}</th>
+                                <th></th>
+                                <th>{{ ('label.heading.paymentdueat') | translate }}</th>
+                                <th></th>
+                                <th>{{ ('label.heading.dueasof') | translate }}</th>
+                                <th>{{ ('label.heading.repeatson') | translate }}</th>
+                                <th>{{ ('label.heading.calculationtype') | translate }}</th>
+                                <th></th>
+                                <th>{{ ('label.heading.due') | translate }}</th>
+                                <th>{{ ('label.heading.paid') | translate }}</th>
+                                <th>{{ ('label.heading.waived') | translate }}</th>
+                                <th>{{ ('label.heading.outstanding') | translate }}</th>
+                                <th></th>
+                                <th>{{ ('label.heading.actions') | translate }}</th>
+                                <th></th>
+                            </tr>
+                            <tr *ngFor="let charge of (s.charges) | ngjs:'filter':{isActive:s.showActiveCharges}; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">{{ charge?.name }}</td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null" [class.ng-hide]="!($any('charge.penalty')==true)">{{ "penalty" }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null" [class.ng-hide]="$any('charge.penalty')==true">{{ "fee" }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null"></td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">
+                                    {{ charge?.chargeTimeType?.value }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null"></td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">{{ (charge?.dueDate) | ngjs:'DateFormat' }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">{{ (charge?.feeOnMonthDay) | ngjs:'DayMonthFormat' }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">
+                                    {{ charge?.chargeCalculationType?.value }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null"></td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">
+                                    {{ charge?.currency?.displaySymbol }}{{ (charge?.amount) | ngjs:'number' }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">
+                                    {{ charge?.currency?.displaySymbol }}{{ (charge?.amountPaid) | ngjs:'number' }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">
+                                    {{ charge?.currency?.displaySymbol }}{{ (charge?.amountWaived) | ngjs:'number' }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null">
+                                    {{ charge?.currency?.displaySymbol }}{{ (charge?.amountOutstanding) | ngjs:'number' }}
+                                </td>
+                                <td class="pointer" (click)="s.viewCharge?.(charge.id); null"></td>
+                                <td>
+                                <span [class.ng-hide]="!(s.chargeAction)">
+                                    <a title="{{ ('label.edit') | translate }}" [mifosHasPermission]="'UPDATE_SAVINGSACCOUNTCHARGE'" href="#/savingaccountcharge/{{ s.savingaccountdetails?.id }}/editsavingcharge/{{ charge?.id }}"><i class="fa fa-pencil "></i></a>
+                                    <a title="{{ ('label.delete') | translate }}" [mifosHasPermission]="'DELETE_SAVINGSACCOUNTCHARGE'" href="#/savingaccountcharge/{{ s.savingaccountdetails?.id }}/deletesavingcharge/{{ charge?.id }}"><i class="fa fa-times-circle fa-2x"></i></a>
+                                </span>
+                                    <span [class.ng-hide]="!(s.chargePayAction)">
+                                    <span [class.ng-hide]="charge?.amountOutstanding == 0">
+                                        <a title="{{ ('label.button.paycharge') | translate }}" [mifosHasPermission]="'PAY_SAVINGSACCOUNTCHARGE'" href="#/savingaccountcharge/{{ s.savingaccountdetails?.id }}/paycharge/{{ charge?.id }}"><i class="fa fa-check "></i></a>
+                                        <a title="{{ ('label.button.waivecharge') | translate }}" [mifosHasPermission]="'WAIVE_SAVINGSACCOUNTCHARGE'" href="#/savingaccountcharge/{{ s.savingaccountdetails?.id }}/waive/{{ charge?.id }}"><i class="fa fa-flag "></i></a>
+                                        <span [class.ng-hide]="!(s.isRecurringCharge?.(charge))">
+                                            <a title="{{ ('label.button.inactivatecharge') | translate }}" [mifosHasPermission]="'INACTIVATE_SAVINGSACCOUNTCHARGE'" href="#/savingaccountcharge/{{ s.savingaccountdetails?.id }}/inactivate/{{ charge?.id }}"><i class="fa fa-ban-circle "></i></a>
+                                        </span>
+                                    </span>
+                                </span>
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tbody></table>
+                    </ng-template>
+                    <!-- <tab heading="{{ 'label.heading.notes' | translate }}" has-permission='READ_SAVINGNOTE'>
+                        <br/>
+
+                        <form>
+                            <div class="form-group">
+                                <div class="col-sm-12 col-md-12">
+                                    <textarea rows="1" class="form-control marginbottom0px" id="textarea"
+                                              placeholder="{{'label.input.enternote' | translate}}" ng-model="formData.note"></textarea>
+
+                                    <div class="notewrapper col-sm-12 col-md-12">
+                                            <span class="pull-right noteaddbuttonwrapper">
+                                                <button class="btn btn-primary" type="submit" ng-click="saveNote()" has-permission='CREATE_SAVINGNOTE'>{{'label.button.add' | translate}}
+                                                </button>
+                                            </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="col-md-12">
+                            <br/>
+                            <div ng-repeat="savingNote in savingNotes | orderBy:predicate:reverse">
+                                <blockquote>
+                                  <p>{{savingNote.note}}</p>
+                                  {{savingNote.id}}
+                                  <small>{{'label.createdby' | translate}} :&nbsp;{{savingNote.createdByUsername}}</small>
+                                  <small>{{'label.createdon' | translate}} :&nbsp;{{savingNote.createdOn  | DateFormat}}</small>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </tab> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template mifosModalTemplate="delInstruction.html" let-m>
+    <div class="modal-header silver">
+        <h3 class="bolder">{{ ('label.areyousure') | translate }}</h3>
+    </div>
+    <div class="modal-body">
+        <mifos-api-validate />
+        <br>
+        <button class="btn btn-warning" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+        <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
+    </div>
+</ng-template>

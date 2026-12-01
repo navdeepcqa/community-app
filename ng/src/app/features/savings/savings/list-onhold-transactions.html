@@ -1,0 +1,60 @@
+<div class="content-container" xmlns="http://www.w3.org/1999/html">
+    <ul class="breadcrumb">
+        <li><a href="#/{{ s.fromPath }}/{{ s.fromPathId }}">{{ ('label.heading.' +s.fromPath) | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.onholdtransaction') | translate }}</li>
+    </ul>
+    <mifos-api-validate />
+    <div class="card">
+        <div class="toolbar"></div>
+        <form *ngFor="let transaction of (s.transactions?.currentPageItems) | ngjs:'limitTo':1; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" name="onholdtransactionform" novalidate="" class="form-horizontal" #onholdtransactionform="ngForm">
+            <fieldset>
+                <label class="col-sm-2" [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')">{{ ('label.heading.clientname') | translate }}:</label>
+                <div class="col-sm-3" [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')">{{ transaction?.savingsClientName }}</div>
+                <label class="col-sm-2" [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')">{{ ('label.heading.savingsaccountno') | translate }}:</label>
+                <div class="col-sm-3" [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')">{{ transaction?.savingsAccountNo }}</div><br>
+                <label class="col-sm-2" [class.ng-hide]="!(s.fromPath === 'listguarantors')">{{ ('label.heading.clientname') | translate }}:</label>
+                <div class="col-sm-3" [class.ng-hide]="!(s.fromPath === 'listguarantors')">{{ transaction?.loanClientName }}</div>
+                <label class="col-sm-2" [class.ng-hide]="!(s.fromPath === 'listguarantors')">{{ ('label.heading.loanaccountnum') | translate }}:</label>
+                <div class="col-sm-3" [class.ng-hide]="!(s.fromPath === 'listguarantors')">{{ transaction?.loanAccountNo }}</div><br>
+            </fieldset>
+            <label class="col-sm-3">{{ ('label.heading.listonholdtransaction') | translate }}</label>
+
+            <div [class.ng-hide]="!(s.transactions)" class="marginbuttontop25px">
+                <table class="table">
+                    <thead>
+
+                    <tr class="graybg">
+                        <th>{{ ('label.heading.transactionid') | translate }}</th>
+                        <th [class.ng-hide]="!(s.fromPath === 'listguarantors')">{{ ('label.heading.savingsaccountno') | translate }}</th>
+                        <th [class.ng-hide]="!(s.fromPath === 'listguarantors')">{{ ('label.heading.clientname') | translate }}</th>
+                        <th [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')">{{ ('label.heading.loanaccountnum') | translate }}</th>
+                        <th [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')">{{ ('label.heading.clientname') | translate }}</th>
+                        <th>{{ ('label.heading.transactionType') | translate }}</th>
+                        <th>{{ ('label.heading.transactionDate') | translate }}</th>
+                        <th>{{ ('label.heading.amount') | translate }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let transaction of s.transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [ngClass]="{strikeoff : transaction?.reversed==true}">
+                        <td>{{ transaction?.id }}</td>
+                        <td [class.ng-hide]="!(s.fromPath === 'listguarantors')"><a href="#/viewsavingaccount/{{ transaction?.savingsId }}"> {{ transaction?.savingsAccountNo }}</a></td>
+                        <td [class.ng-hide]="!(s.fromPath === 'listguarantors')">{{ transaction?.savingsClientName }}</td>
+                        <td [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')"><a href="#/viewloanaccount/{{ transaction?.loanId }}"> {{ transaction?.loanAccountNo }}</a></td>
+                        <td [class.ng-hide]="!(s.fromPath === 'viewsavingaccount')">{{ transaction?.loanClientName }}</td>
+                        <td>{{ (transaction?.transactionType?.code) | translate }}</td>
+                        <td>{{ (transaction?.transactionDate) | ngjs:'DateFormat' }}</td>
+                        <td>{{ transaction?.amount }}</td>
+                    </tr>
+                    </tbody>
+
+                </table>
+                <ul class="pager">
+                    <li class="previous"><a id="prev" (click)="s.transactions.previous(); null" href="" [disabled]="!s.transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                    <li class="next"><a id="next" (click)="s.transactions.next(); null" href="" [disabled]="!s.transactions?.hasNext?.()">{{ ('label.button.next') | translate }}&rarr;</a></li>
+                </ul>
+            </div>
+        </form>
+       
+    </div>
+</div>
+

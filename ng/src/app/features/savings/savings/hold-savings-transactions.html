@@ -1,0 +1,44 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/viewsavingaccount/{{ s.savingsId }}">{{ ('label.anchor.viewsavingsaccount') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.holdaccount') | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ ('label.heading.hold') | translate }}</h4>
+            </div>
+            <br />
+            <table class="table">
+                <thead>
+                <tr class="graybg">
+                    <th>{{ ('label.heading.id') | translate }}</th>
+                    <th>{{ ('label.heading.accnum') | translate }}</th>
+                    <th>{{ ('label.heading.reasons') | translate }}</th>
+                    <th>{{ ('label.heading.date') | translate }}</th>
+                    <th>{{ ('label.heading.amount') | translate }}</th>
+                    <th>{{ ('label.heading.actions') | translate }}</th>
+                </tr>
+                </thead>
+                
+                <ng-container *ngFor="let transaction of s.savingaccountdetails?.transactions; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><tr *ngIf="transaction?.transactionType?.id===20 && transaction?.releaseTransactionId === 0">
+                    <td>{{ transaction?.id }}</td>
+                    <td>{{ transaction?.accountNo }}</td>
+                    <td>{{ (transaction?.reasonForBlock) | translate }}</td>
+                    <td>{{ (transaction?.date) | ngjs:'DateFormat' }}</td>
+                    <td>{{ transaction?.amount }}</td>
+                    
+
+                    <td>
+		                  <span>
+                              <a (click)="s.releasefund?.(transaction.id); null" class="btn btn-primary btn-offset" [mifosHasPermission]="'RELEASEAMOUNT_SAVINGSACCOUNT'">{{ ("label.button.releasefund") | translate }}</a>&nbsp;
+
+		                  </span>
+                    </td>
+                </tr></ng-container>
+                
+            </table>
+
+        </div>
+    </div>
+</div>

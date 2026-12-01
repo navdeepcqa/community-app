@@ -22,10 +22,10 @@ describe('S2 route table', () => {
     expect(ids).not.toContain('S2-R035');
   });
 
-  it('builds the AngularJS template for the lazy host', () => {
+  it("builds the AngularJS template for S1's lazy <mifos-route> host", () => {
     const t = routeTemplate({ id: 'x', path: '/viewemployee/:id', screen: 'employee-view', inputs: { staffId: 'id' } });
     expect(t).toBe(
-      `<mifos-screen [name]="'employee-view'" [params]="routeParams" [inputs]="{'staffId':'id'}" [statics]="{}"></mifos-screen>`,
+      `<mifos-route [screen]="'employee-view'" [params]="routeParams" [inputs]="{'staffId':'id'}" [statics]="{}"></mifos-route>`,
     );
   });
 

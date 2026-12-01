@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { patchIndex, versionJson } from './patch-legacy-index.mjs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { findBundles, patchIndex, versionJson } from './patch-legacy-index.mjs';
 
 const PAGE = `<!DOCTYPE html>
 <html>
@@ -42,4 +45,22 @@ test('writes version.json with the build identity', () => {
   assert.deepEqual(JSON.parse(versionJson('abc123', '22.3.0', '1.8.3')), {
     app: 'mifos-community-app', commit: 'abc123', angular: '22.3.0', angularjs: '1.8.3', build: 'angular-cli',
   });
+});
+
+test('references content-hashed bundles as-is (no ?v=), so lazy chunks share one main', () => {
+  const files = { 'polyfills.js': 'polyfills-AAA.js', 'scripts.js': 'scripts-BBB.js', 'main.js': 'main-CCC.js', 'styles.css': 'styles-DDD.css' };
+  const out = patchIndex(PAGE, 'abc123', files);
+  assert.match(out, /<script src="polyfills-AAA.js" type="module"><\/script>/);
+  assert.match(out, /<script src="scripts-BBB.js" defer><\/script>/);
+  assert.match(out, /<script src="main-CCC.js" type="module"><\/script>/);
+  assert.match(out, /<link href="styles-DDD.css" rel="stylesheet"\/>/);
+  assert.match(out, /<link rel="preload" as="script" href="scripts-BBB.js">/);
+  assert.doesNotMatch(out, /\?v=/);
+});
+
+test('finds hashed bundles in the site folder, falling back to plain names', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'mifos-bundles-'));
+  for (const f of ['main-CCC.js', 'polyfills.js', 'chunk-X.js']) writeFileSync(join(dir, f), '');
+  assert.deepEqual(findBundles(dir), { 'polyfills.js': 'polyfills.js', 'scripts.js': null, 'main.js': 'main-CCC.js', 'styles.css': null });
+  mkdirSync(join(dir, 'sub'));
 });

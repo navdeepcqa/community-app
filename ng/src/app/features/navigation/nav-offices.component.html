@@ -1,0 +1,315 @@
+<div class="content-container">
+  <ul class="breadcrumb">
+    <li [class.ng-hide]="!officeName()">{{ officeName() }}</li>
+    <li [class.ng-hide]="!loanOfficer()">/&nbsp;{{ loanOfficer() }}</li>
+    <li [class.ng-hide]="!centerName()">/&nbsp;{{ centerName() }}</li>
+    <li [class.ng-hide]="!groupName()">/&nbsp;{{ groupName() }}</li>
+    <li [class.ng-hide]="!clientName()">/&nbsp;{{ clientName() }}</li>
+  </ul>
+  <div class="card">
+    <div class="content">
+      <div class="toolbar">
+        <h4>Navigation</h4>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col-md-6">
+          <input [value]="filterText()" (input)="filterText.set($any($event.target).value)" type="text" class="form-control"
+            [attr.placeholder]="'label.input.filterbyname' | translate" [attr.aria-label]="'label.input.filterbyname' | translate" />
+        </div>
+      </div>
+      <hr />
+      <div class="row">
+        <div class="col-md-6 col-sm-6">
+          <div class="">
+            <button type="button" class="collapse-header-main" (click)="toggle('office')">
+              <strong>{{ 'label.button.offices' | translate }}&nbsp;&nbsp;({{ officeName() }})</strong>&nbsp;&nbsp;&nbsp;&nbsp;<span class="pull-right"
+                ><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().office"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().office"></i
+              ></span>
+            </button>
+          </div>
+          <div>
+            <div [mifosCollapse]="collapsed().office">
+              <table class="table table-striped tablesize">
+                @for (o of filtered(offices()); track $index) {
+                  <tr [class.graybg]="o['id'] == selectedOffice()">
+                    <td><a href="" (click)="$event.preventDefault(); officeSelected(o['id'], o['name'])">{{ o['name'] }}</a></td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </div>
+          <div>
+            <div>
+              <button type="button" class="collapse-header-main" (click)="toggle('officer')">
+                <strong>{{ 'label.button.loanofficers' | translate }}<span [class.ng-hide]="!loanOfficer()">&nbsp;&nbsp;&nbsp;({{ loanOfficer() }})</span></strong
+                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().officer"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().officer"></i></span>
+              </button>
+            </div>
+            <div [mifosCollapse]="collapsed().officer">
+              <table class="table table-striped tablesize">
+                @for (s of filtered(staffs()); track $index) {
+                  <tr [class.graybg]="s['id'] == selectedStaff()">
+                    <td><a href="" (click)="$event.preventDefault(); staffSelected(s['id'], s['displayName'])">{{ s['displayName'] }}</a></td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </div>
+          <div>
+            <div>
+              <button type="button" class="collapse-header-main" (click)="toggle('center')">
+                <strong>{{ 'label.button.centers' | translate }}<span [class.ng-hide]="!centerName()">&nbsp;&nbsp;&nbsp;({{ centerName() }})</span></strong
+                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().center"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().center"></i></span>
+              </button>
+            </div>
+            <div [mifosCollapse]="collapsed().center">
+              <table class="table table-striped tablesize">
+                @for (c of filtered(centers()); track $index) {
+                  <tr>
+                    <td><a href="" (click)="$event.preventDefault(); centerSelected(c['id'], c['name'])">{{ c['name'] }}</a></td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </div>
+          <div>
+            <div>
+              <button type="button" class="collapse-header-main" (click)="toggle('group')">
+                <strong>{{ 'label.button.groups' | translate }}<span [class.ng-hide]="!groupName()">&nbsp;&nbsp;&nbsp;({{ groupName() }})</span></strong
+                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().group"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().group"></i></span>
+              </button>
+            </div>
+            <div [mifosCollapse]="collapsed().group">
+              <table class="table table-striped tablesize">
+                @for (g of filtered(groups()); track $index) {
+                  <tr>
+                    <td><a href="" (click)="$event.preventDefault(); groupSelected(g['id'], g['name'])">{{ g['name'] }}</a></td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </div>
+          <div>
+            <div>
+              <button type="button" class="collapse-header-main" (click)="clientHeaderClicked()">
+                <strong>{{ 'label.button.clients' | translate }}<span [class.ng-hide]="!clientName()">&nbsp;&nbsp;&nbsp;({{ clientName() }})</span></strong
+                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().client"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().client"></i></span>
+              </button>
+            </div>
+            <div [mifosCollapse]="collapsed().client">
+              <table class="table table-striped tablesize">
+                @for (c of filtered(clients()); track $index) {
+                  <tr>
+                    <td><a href="" (click)="$event.preventDefault(); clientSelected(c['id'], c['displayName'])">{{ c['displayName'] }}</a></td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-sm-6">
+          <div class="">
+            @let of = r(office());
+            <div [class.ng-hide]="!office()">
+              <br />
+              <div class="black">
+                <span class="pull-left"><i class="fa fa-building fa fa-3x"></i></span>
+                <span class="pull-left"><h3 class="table-font-nav">&nbsp;{{ officeName() }}</h3></span>
+              </div>
+              <table class="table table-font-nav">
+                <tr [class.ng-hide]="!of.parentName">
+                  <td width="20%">{{ 'label.heading.parentoffice' | translate }}</td>
+                  <td width="70%">{{ of.parentName }}</td>
+                </tr>
+                <tr>
+                  <td>{{ 'label.heading.openedon' | translate }}</td>
+                  <td>{{ of.openingDate | dateFormat }}</td>
+                </tr>
+                <tr>
+                  <td>{{ 'label.heading.externalid' | translate }}</td>
+                  <td>{{ of.externalId }}</td>
+                </tr>
+                <tr>
+                  <td>{{ 'label.heading.staff' | translate }}</td>
+                  <td>{{ count(staffs()) }}</td>
+                </tr>
+              </table>
+            </div>
+
+            @let st = r(staff());
+            <div [class.ng-hide]="!staff()">
+              <br />
+              <div class="black">
+                <span class="pull-left"><i class="fa fa-user fa fa-3x"></i></span>
+                <span class="pull-left"><h3 class="table-font-nav">&nbsp; {{ loanOfficer() }}</h3></span>
+              </div>
+              <table class="table table-font-nav">
+                <tr [class.ng-hide]="!of.parentName">
+                  <td width="20%">{{ 'label.office.parentoffice' | translate }}</td>
+                  <td width="70%">{{ of.parentName }}</td>
+                </tr>
+                <tr>
+                  <td>{{ 'label.heading.office' | translate }}</td>
+                  <td>{{ st.officeName }}</td>
+                </tr>
+                <tr>
+                  <td>{{ 'label.heading.center' | translate }}</td>
+                  <td>{{ count(centers()) }}</td>
+                </tr>
+              </table>
+            </div>
+
+            @let ce = r(center());
+            @let sm = summary() || {};
+            <div [class.ng-hide]="!center()">
+              <br />
+              <div>
+                <a class="black" [attr.href]="'#/viewcenter/' + ce.id">
+                  <span class="pull-left"><i class="fa fa-map-marker fa fa-3x"></i></span>
+                  <span class="pull-left"
+                    ><h3 class="table-font-nav">&nbsp;{{ centerName() }}&nbsp; <i class="fa fa-circle {{ ce.status?.value | statusLookup }}"></i>&nbsp;</h3></span
+                  >
+                </a>
+              </div>
+              <br />
+              <table class="table table-font-nav">
+                <tr [class.ng-hide]="!ce.activationDate">
+                  <td>{{ 'label.heading.activationdate' | translate }}</td>
+                  <td valign="top">{{ ce.activationDate | dateFormat }}</td>
+                </tr>
+                <tr [class.ng-hide]="!ce.staffName">
+                  <td>{{ 'label.heading.staff' | translate }}</td>
+                  <td>{{ ce.staffName }}</td>
+                </tr>
+                <tr [class.ng-hide]="!list(groups()).length">
+                  <td>{{ 'label.heading.group' | translate }}</td>
+                  <td>{{ list(groups()).length }}</td>
+                </tr>
+                <tr [class.ng-hide]="!sm['activeClients']"><td>{{ 'label.numofactiveclient' | translate }}</td><td>{{ sm['activeClients'] }}</td></tr>
+                <tr [class.ng-hide]="!sm['activeClientLoans']"><td>{{ 'label.numofactiveclientloans' | translate }}</td><td>{{ sm['activeClientLoans'] }}</td></tr>
+                <tr [class.ng-hide]="!sm['activeClientBorrowers']"><td>{{ 'label.numofactiveclientborrowers' | translate }}</td><td>{{ sm['activeClientBorrowers'] }}</td></tr>
+                <tr [class.ng-hide]="!sm['overdueGroupLoans']"><td>{{ 'label.numofactiveoverduegrouploans' | translate }}</td><td>{{ sm['overdueGroupLoans'] }}</td></tr>
+                <tr [class.ng-hide]="!sm['overdueClientLoans']"><td>{{ 'label.numofactiveoverdueclientloans' | translate }}</td><td>{{ sm['overdueClientLoans'] }}</td></tr>
+                <tr [class.ng-hide]="!ce.collectionMeetingCalendar?.nextTenRecurringDates?.[0]">
+                  <td>{{ 'label.heading.nextmeetingon' | translate }}</td>
+                  <td>{{ ce.collectionMeetingCalendar?.nextTenRecurringDates?.[0] | dateFormat }}</td>
+                </tr>
+                <tr [class.ng-hide]="!ce.collectionMeetingCalendar?.humanReadable">
+                  <td>{{ 'label.heading.meetingfrequency' | translate }}</td>
+                  <td>{{ ce.collectionMeetingCalendar?.humanReadable }}</td>
+                </tr>
+              </table>
+              <br />
+              <ng-container *ngTemplateOutlet="accounts; context: { $implicit: centerAccounts() }" />
+            </div>
+
+            @let cl = r(client());
+            <div [class.ng-hide]="!client()">
+              <br />
+              <div>
+                <a class="black" [attr.href]="'#/viewclient/' + cl.id">
+                  <span class="pull-left"><i class="fa fa-user fa fa-3x"></i></span>
+                  <span class="pull-left"
+                    ><h3 class="table-font-nav">&nbsp;{{ clientName() }}&nbsp; <i class="fa fa-circle {{ cl.status?.value | statusLookup }}"></i>&nbsp;</h3></span
+                  >
+                </a>
+              </div>
+              <br />
+              <table class="table table-font-nav">
+                <tr [class.ng-hide]="!cl.firstname"><td width="35%">{{ 'label.heading.firstname' | translate }}</td><td width="65%">{{ cl.firstname }}</td></tr>
+                <tr [class.ng-hide]="!cl.lastname"><td>{{ 'label.heading.lastname' | translate }}</td><td>{{ cl.lastname }}</td></tr>
+                <tr [class.ng-hide]="!cl.accountNo"><td>{{ 'label.heading.accnum' | translate }}</td><td>{{ cl.accountNo }}</td></tr>
+                <tr [class.ng-hide]="!cl.activationDate"><td>{{ 'label.heading.activationdate' | translate }}</td><td valign="top">{{ cl.activationDate | dateFormat }}</td></tr>
+                <tr [class.ng-hide]="!cl.officeName"><td>{{ 'label.heading.office' | translate }}</td><td>{{ cl.officeName }}</td></tr>
+                <tr [class.ng-hide]="!cl.staffName"><td>{{ 'label.heading.staff' | translate }}</td><td>{{ cl.staffName }}</td></tr>
+              </table>
+              <hr />
+              <table>
+                <tr>
+                  <td class="table-font-nav">{{ 'label.heading.memberof' | translate }}</td>
+                  <td>
+                    @for (g of cl.groups ?? []; track $index; let last = $last) {
+                      <span>{{ g.name }}&nbsp;<span [class.ng-hide]="last">|</span></span>
+                    }
+                  </td>
+                </tr>
+              </table>
+              <hr />
+              <ng-container *ngTemplateOutlet="accounts; context: { $implicit: clientAccounts() }" />
+            </div>
+
+            @let gr = r(group());
+            <div [class.ng-hide]="!group()">
+              <br />
+              <div>
+                <a class="black" [attr.href]="'#/viewgroup/' + gr.id">
+                  <span class="pull-left"><i class="fa fa-group fa fa-3x"></i></span>
+                  <span class="pull-left"
+                    ><h3 class="table-font-nav">&nbsp;{{ groupName() }}&nbsp; <i class="fa fa-circle {{ gr.status?.value | statusLookup }}"></i>&nbsp;</h3></span
+                  >
+                </a>
+              </div>
+              <br />
+              <table class="table table-font-nav">
+                <tr [class.ng-hide]="!gr.activationDate"><td>{{ 'label.heading.activationdate' | translate }}</td><td valign="top">{{ gr.activationDate | dateFormat }}</td></tr>
+                <tr [class.ng-hide]="!gr.staffName"><td>{{ 'label.heading.staff' | translate }}</td><td>{{ gr.staffName }}</td></tr>
+                <tr [class.ng-hide]="!gr.collectionMeetingCalendar?.nextTenRecurringDates?.[0]">
+                  <td>{{ 'label.heading.nextmeetingon' | translate }}</td>
+                  <td>{{ gr.collectionMeetingCalendar?.nextTenRecurringDates?.[0] | dateFormat }}</td>
+                </tr>
+                <tr [class.ng-hide]="!gr.collectionMeetingCalendar?.humanReadable">
+                  <td>{{ 'label.heading.meetingfrequency' | translate }}</td>
+                  <td>{{ gr.collectionMeetingCalendar?.humanReadable }}</td>
+                </tr>
+              </table>
+              <br />
+              <ng-container *ngTemplateOutlet="accounts; context: { $implicit: groupAccounts() }" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #accounts let-acc>
+  <table width="100%" class="table">
+    <tr class="graybg">
+      <th>{{ 'label.heading.loanaccount' | translate }}</th>
+      <th></th>
+      <th>{{ 'label.heading.loantype' | translate }}</th>
+      <th>{{ 'label.heading.status' | translate }}</th>
+      <th></th>
+    </tr>
+    @for (loan of acc?.loanAccounts ?? []; track $index) {
+      <tr>
+        <td>{{ loan.productName }}</td>
+        <td>{{ loan.accountNo }}</td>
+        <td>{{ loan.loanType?.value }}</td>
+        <td>{{ loan.status?.value }}</td>
+        <td><i class="fa fa-stop {{ loan.status?.code | statusLookup }}"></i></td>
+      </tr>
+    }
+    <tr>
+      <td colspan="5">&nbsp;</td>
+    </tr>
+    <tr class="graybg">
+      <th>{{ 'label.heading.savingaccount' | translate }}</th>
+      <th></th>
+      <th>{{ 'label.heading.balance' | translate }}</th>
+      <th>{{ 'label.heading.status' | translate }}</th>
+      <th></th>
+    </tr>
+    @for (saving of acc?.savingsAccounts ?? []; track $index) {
+      <tr>
+        <td>{{ saving.productName }}</td>
+        <td>{{ saving.accountNo }}</td>
+        <td>{{ saving.accountBalance }}</td>
+        <td>{{ saving.status?.value }}</td>
+        <td><i class="fa fa-stop {{ saving.status?.code | statusLookup }}"></i></td>
+      </tr>
+    }
+  </table>
+</ng-template>

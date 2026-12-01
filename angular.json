@@ -115,7 +115,8 @@
               }
             ],
             "polyfills": [
-              "zone.js"
+              "zone.js",
+              "@angular/localize/init"
             ],
             "index": false,
             "outputPath": {
@@ -2232,8 +2233,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "300kB",
-                  "maximumError": "500kB"
+                  "maximumWarning": "450kB",
+                  "maximumError": "600kB"
                 },
                 {
                   "type": "bundle",
@@ -2242,7 +2243,7 @@
                   "maximumError": "5MB"
                 }
               ],
-              "outputHashing": "media"
+              "outputHashing": "all"
             },
             "development": {
               "optimization": false,

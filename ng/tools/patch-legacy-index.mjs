@@ -6,13 +6,32 @@
 //  - preloads scripts.js, the largest bundle, so it downloads while the page is parsed;
 //  - writes version.json next to the page: { app, commit, angular, angularjs, build: "angular-cli" }.
 // Since S0b app/index.html already references the Angular CLI bundles; RequireJS is gone.
+// Since S1 production builds use content-hashed names (outputHashing "all", e.g. main-3F2K7Q1A.js): the page then
+// references the hashed files as-is, without ?v=. Lazy chunks import `./main-<hash>.js`; any other URL for the
+// same file (such as main.js?v=…) would load and run Angular a second time.
 // Usage: node patch-legacy-index.mjs <index.html> <commit> <angularVersion> <angularjsVersion>
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 export const BUNDLES = ['polyfills.js', 'scripts.js', 'main.js', 'styles.css'];
 
-export function patchIndex(html, commit) {
+/**
+ * The built file for each logical bundle name in `siteDir`: `main.js` → `main-<HASH>.js` when the build hashed it,
+ * otherwise the logical name (null when neither exists).
+ */
+export function findBundles(siteDir) {
+  const files = existsSync(siteDir) ? readdirSync(siteDir) : [];
+  const out = {};
+  for (const bundle of BUNDLES) {
+    const [base, ext] = bundle.split('.');
+    const hashed = files.find((f) => new RegExp(`^${base}-[A-Za-z0-9_]+\\.${ext}$`).test(f));
+    out[bundle] = hashed ?? (files.includes(bundle) ? bundle : null);
+  }
+  return out;
+}
+
+/** `files` maps logical bundle names to built file names (see findBundles); hashed names get no ?v=. */
+export function patchIndex(html, commit, files = {}) {
   if (html.includes('<meta name="build"')) {
     throw new Error('index.html is already patched');
   }
@@ -23,14 +42,16 @@ export function patchIndex(html, commit) {
     if (!ref.test(out)) {
       throw new Error(`index.html does not reference ${bundle}`);
     }
-    out = out.replace(ref, `$1${bundle}?v=${v}$2`);
+    const built = files[bundle];
+    const target = built && built !== bundle ? built : `${bundle}?v=${v}`;
+    out = out.replace(ref, `$1${target}$2`);
   }
   if (!/<head[^>]*>/i.test(out)) {
     throw new Error('<head> not found in index.html');
   }
   const head =
     `\n    <meta name="build" content="${commit}">` +
-    `\n    <link rel="preload" as="script" href="scripts.js?v=${v}">`;
+    `\n    <link rel="preload" as="script" href="${files['scripts.js'] && files['scripts.js'] !== 'scripts.js' ? files['scripts.js'] : `scripts.js?v=${v}`}">`;
   return out.replace(/<head[^>]*>/i, (h) => h + head);
 }
 
@@ -45,7 +66,7 @@ if (isMain) {
     console.error('usage: patch-legacy-index.mjs <index.html> <commit> <angularVersion> <angularjsVersion>');
     process.exit(2);
   }
-  writeFileSync(indexPath, patchIndex(readFileSync(indexPath, 'utf8'), commit));
+  writeFileSync(indexPath, patchIndex(readFileSync(indexPath, 'utf8'), commit, findBundles(dirname(indexPath))));
   writeFileSync(join(dirname(indexPath), 'version.json'), versionJson(commit, angular, angularjs));
   console.log(`patched ${indexPath} (commit ${commit}, angular ${angular}, angularjs ${angularjs}, build angular-cli)`);
 }

@@ -76,6 +76,12 @@ export class LazyRouteComponent implements OnChanges, OnDestroy {
   readonly screen = input.required<string>();
   /** Route `:id`, passed to the screen as `officeId` when present. */
   readonly routeId = input<string | null>(null);
+  /** All route parameters (`$routeParams`), for screens that take more than an office id (slice S2 onwards). */
+  readonly params = input<Record<string, unknown> | null>(null);
+  /** Screen input name → route parameter name, e.g. `{tellerId: 'tellerId', cashierId: 'id'}`. */
+  readonly inputs = input<Record<string, string> | null>(null);
+  /** Fixed screen inputs, e.g. `{path: '/bulkimportclients'}` for a screen that serves several routes. */
+  readonly statics = input<Record<string, unknown> | null>(null);
 
   private readonly vcr = inject(ViewContainerRef);
   private readonly parentInjector = inject(EnvironmentInjector);
@@ -110,9 +116,19 @@ export class LazyRouteComponent implements OnChanges, OnDestroy {
   }
 
   private applyInputs(): void {
+    if (!this.ref) {
+      return;
+    }
     const id = this.routeId();
-    if (this.ref && id !== null && id !== undefined) {
+    if (id !== null && id !== undefined) {
       this.ref.setInput('officeId', id);
+    }
+    for (const [name, value] of Object.entries(this.statics() ?? {})) {
+      this.ref.setInput(name, value);
+    }
+    const params = this.params() ?? {};
+    for (const [name, param] of Object.entries(this.inputs() ?? {})) {
+      this.ref.setInput(name, params[param] ?? null);
     }
   }
 }

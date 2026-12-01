@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest';
+import { BULK_IMPORT_LINKS, BULK_IMPORT_SCREENS } from './bulkimport/bulk-import.config';
+import { sameDate } from './cashmgmt/cashiers.component';
+import { TELLER_STATUSES, objectMatches } from './cashmgmt/tellers.component';
+import { SPECIFIC_RESCHEDULE, buildHolidayTree } from './holidays/holiday-edit.component';
+import { orderByFromDate } from './holidays/holiday-list.component';
+import { DIGITS_PATTERN, NAME_PATTERN, cleanBody, fieldContains, statusLookup, yesOrNo } from './org-shared';
+import { orderByKey } from './provisioning/provisioning.component';
+import { S2_ROUTES, S2_SCREENS, routeTemplate } from './s2-routes';
+import { recurrenceOf } from './settings/org-settings.component';
+
+describe('S2 route table', () => {
+  it('migrates 52 of the 55 appendix A routes, each path once, each screen registered', () => {
+    expect(S2_ROUTES.length).toBe(52);
+    expect(new Set(S2_ROUTES.map((r) => r.path)).size).toBe(52);
+    for (const r of S2_ROUTES) {
+      expect(S2_SCREENS[r.screen], r.screen).toBeTypeOf('function');
+    }
+    const ids = S2_ROUTES.map((r) => r.id);
+    expect(ids).not.toContain('S2-R033');
+    expect(ids).not.toContain('S2-R034');
+    expect(ids).not.toContain('S2-R035');
+  });
+
+  it('builds the AngularJS template for the lazy host', () => {
+    const t = routeTemplate({ id: 'x', path: '/viewemployee/:id', screen: 'employee-view', inputs: { staffId: 'id' } });
+    expect(t).toBe(
+      `<mifos-screen [name]="'employee-view'" [params]="routeParams" [inputs]="{'staffId':'id'}" [statics]="{}"></mifos-screen>`,
+    );
+  });
+
+  it('has a bulk import screen for every bulk import route and link', () => {
+    const bulkRoutes = S2_ROUTES.filter((r) => r.screen === 'bulk-import');
+    expect(bulkRoutes.length).toBe(18);
+    for (const r of bulkRoutes) {
+      expect(BULK_IMPORT_SCREENS[r.statics!['path']], r.path).toBeDefined();
+    }
+    const linked = BULK_IMPORT_LINKS.flat().map((l) => l.href.replace('#', ''));
+    expect(linked.sort()).toEqual(Object.keys(BULK_IMPORT_SCREENS).sort());
+  });
+});
+
+describe('ported filters and helpers', () => {
+  it('StatusLookup and YesOrNo', () => {
+    expect(statusLookup('employees.StatusType.active.true')).toBe('statusactive');
+    expect(statusLookup('employees.StatusType.active.false')).toBe('');
+    expect(statusLookup(true)).toBe('statusactive');
+    expect(yesOrNo(true)).toBe('Yes');
+    expect(yesOrNo(1)).toBe('Yes');
+    expect(yesOrNo(undefined)).toBe('No');
+  });
+
+  it('cleanBody drops undefined and null like angular.toJson on untouched ng-model keys', () => {
+    expect(cleanBody({ a: 1, b: undefined, c: null, d: false, e: '' })).toEqual({ a: 1, d: false, e: '' });
+    expect(cleanBody({ c: null }, ['c'])).toEqual({ c: null });
+  });
+
+  it('name and digit patterns behave like the unanchored ng-pattern', () => {
+    expect(NAME_PATTERN.test('John')).toBe(true);
+    expect(NAME_PATTERN.test('1John')).toBe(false);
+    expect(NAME_PATTERN.test('J0hn')).toBe(true);
+    expect(DIGITS_PATTERN.test('0123')).toBe(true);
+    expect(DIGITS_PATTERN.test('12a')).toBe(false);
+  });
+
+  it('filters match like AngularJS filter (case-insensitive substring, nested objects)', () => {
+    expect(fieldContains('Head Office', 'head')).toBe(true);
+    expect(fieldContains(undefined, 'x')).toBe(false);
+    expect(fieldContains('a', '')).toBe(true);
+    expect(objectMatches({ a: { b: 'Teller Alpha' } }, 'alpha')).toBe(true);
+    expect(objectMatches({ $hash: 'zzz' }, 'zzz')).toBe(false);
+  });
+
+  it('orderBy on [y,m,d] arrays compares their string form, like AngularJS', () => {
+    const h = (id: number, fromDate: number[]) => ({ id, name: String(id), fromDate });
+    expect(orderByFromDate([h(1, [2026, 12, 1]), h(2, [2026, 2, 1]), h(3, [2025, 1, 1])]).map((x) => x.id)).toEqual([3, 1, 2]);
+    expect(orderByKey([{ k: 'b' }, { k: 'A' }, { k: 'a' }], 'k').map((x) => x.k)).toEqual(['A', 'a', 'b']);
+  });
+
+  it('holiday office tree nests children under parents', () => {
+    const roots = buildHolidayTree([
+      { id: 1, name: 'Head Office' },
+      { id: 2, name: 'Branch', parentId: 1 },
+      { id: 3, name: 'Sub', parentId: 2 },
+    ]);
+    expect(roots.map((r) => r.id)).toEqual([1]);
+    expect(roots[0].children[0].children[0].id).toBe(3);
+    expect(roots[0].collapsed).toBe(true);
+    expect(SPECIFIC_RESCHEDULE).toBe(2);
+  });
+
+  it('working days recurrence string', () => {
+    const days = [true, true, true, true, true, false, false].map((value) => ({ value }));
+    expect(recurrenceOf(days)).toBe('FREQ=WEEKLY;INTERVAL=1;BYDAY=MO,TU,WE,TH,FR');
+    expect(recurrenceOf(days.map(() => ({ value: false })))).toBe('FREQ=WEEKLY;INTERVAL=1;BYDAY=,');
+  });
+
+  it('cashier period shows one date when start equals end', () => {
+    expect(sameDate([2027, 1, 31], [2027, 1, 31])).toBe(true);
+    expect(sameDate([2027, 1, 1], [2027, 1, 31])).toBe(false);
+    expect(TELLER_STATUSES.map((s) => s.id)).toEqual([300, 400]);
+  });
+});

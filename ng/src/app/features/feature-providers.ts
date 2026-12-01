@@ -4,6 +4,7 @@ import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/
 import { apiInterceptor } from '../core/api.interceptor';
 import { LanguageSyncService, LegacyFilesTranslateLoader } from '../core/i18n';
 import { OfficesApi } from './offices/offices.api';
+import { S2_PROVIDERS } from './organization/s2-providers';
 
 /**
  * Providers for the migrated screens. They are created the first time a migrated screen opens (lazy-route.component.ts),
@@ -15,5 +16,6 @@ export function featureProviders(): (Provider | EnvironmentProviders)[] {
     provideTranslateService({ loader: provideTranslateLoader(LegacyFilesTranslateLoader), fallbackLang: 'en' }),
     LanguageSyncService,
     OfficesApi,
+    ...S2_PROVIDERS,
   ];
 }

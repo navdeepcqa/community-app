@@ -210,7 +210,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateGroupController', ['$q', '$scope', 'ResourceFactory', '$location', 'dateFilter', '$routeParams', 'WizardHandler', mifosX.controllers.CreateGroupController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateGroupController', ['$q', '$scope', 'ResourceFactory', '$location', 'dateFilter', '$routeParams', 'WizardHandler', mifosX.controllers.CreateGroupController]).run(["$log", function ($log) {
         $log.info("CreateGroupController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

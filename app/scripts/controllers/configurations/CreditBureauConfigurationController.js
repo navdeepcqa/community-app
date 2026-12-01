@@ -21,7 +21,7 @@
 
         }
     });
-    mifosX.ng.application.controller('CreditBureauConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location','$route', mifosX.controllers.CreditBureauConfigurationController]).run(function ($log) {
+    mifosX.ng.application.controller('CreditBureauConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location','$route', mifosX.controllers.CreditBureauConfigurationController]).run(["$log", function ($log) {
         $log.info("CreditBureauConfigurationController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

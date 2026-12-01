@@ -170,8 +170,8 @@
             };
         }
     });
-    mifosX.ng.application.controller('AddHolController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.AddHolController]).run(function ($log) {
+    mifosX.ng.application.controller('AddHolController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.AddHolController]).run(["$log", function ($log) {
         $log.info("AddHolController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

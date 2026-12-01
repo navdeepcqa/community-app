@@ -44,9 +44,9 @@
 
         }
     });
-    mifosX.ng.application.controller('CenterAttendanceController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.CenterAttendanceController]).run(function ($log) {
+    mifosX.ng.application.controller('CenterAttendanceController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.CenterAttendanceController]).run(["$log", function ($log) {
         $log.info("CenterAttendanceController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 
 

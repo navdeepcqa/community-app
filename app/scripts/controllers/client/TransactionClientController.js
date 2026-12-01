@@ -20,7 +20,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('TransactionClientController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.TransactionClientController]).run(function ($log) {
+    mifosX.ng.application.controller('TransactionClientController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.TransactionClientController]).run(["$log", function ($log) {
         $log.info("TransactionClientController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -20,7 +20,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('PreviewLoanRepaymentScheduleController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.PreviewLoanRepaymentScheduleController]).run(function ($log) {
+    mifosX.ng.application.controller('PreviewLoanRepaymentScheduleController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.PreviewLoanRepaymentScheduleController]).run(["$log", function ($log) {
         $log.info("PreviewLoanRepaymentScheduleController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

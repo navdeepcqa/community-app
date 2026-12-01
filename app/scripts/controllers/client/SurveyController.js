@@ -82,7 +82,7 @@
 
         }
     });
-    mifosX.ng.application.controller('SurveyController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'localStorageService','$uibModal', mifosX.controllers.SurveyController]).run(function ($log) {
+    mifosX.ng.application.controller('SurveyController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'localStorageService','$uibModal', mifosX.controllers.SurveyController]).run(["$log", function ($log) {
         $log.info("SurveyController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

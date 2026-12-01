@@ -442,7 +442,7 @@
         'UIConfigService',
         '$http',
         mifosX.controllers.MainController
-    ]).run(function ($log) {
+    ]).run(["$log", function ($log) {
         $log.info("MainController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -22,7 +22,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('DataTableController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.DataTableController]).run(function ($log) {
+    mifosX.ng.application.controller('DataTableController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.DataTableController]).run(["$log", function ($log) {
         $log.info("DataTableController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

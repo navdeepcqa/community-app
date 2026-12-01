@@ -19,6 +19,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("chosen", ['$compile', mifosX.directives.ChosenComboboxDirective]).run(function ($log) {
+mifosX.ng.application.directive("chosen", ['$compile', mifosX.directives.ChosenComboboxDirective]).run(["$log", function ($log) {
     $log.info("ChosenComboboxDirective initialized");
-});
+}]);

@@ -67,7 +67,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateDataTableController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.CreateDataTableController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateDataTableController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.CreateDataTableController]).run(["$log", function ($log) {
         $log.info("CreateDataTableController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

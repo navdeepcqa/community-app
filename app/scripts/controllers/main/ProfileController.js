@@ -33,9 +33,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            UpdatePasswordCtrl.$inject = ['$scope', '$uibModalInstance', 'userId'];
         }
     });
-    mifosX.ng.application.controller('ProfileController', ['$scope', 'localStorageService', 'ResourceFactory', '$uibModal', mifosX.controllers.ProfileController]).run(function ($log) {
+    mifosX.ng.application.controller('ProfileController', ['$scope', 'localStorageService', 'ResourceFactory', '$uibModal', mifosX.controllers.ProfileController]).run(["$log", function ($log) {
         $log.info("ProfileController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

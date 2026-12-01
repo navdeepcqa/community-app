@@ -44,6 +44,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("lateValidate", [mifosX.directives.LateValidateDirective]).run(function ($log) {
+mifosX.ng.application.directive("lateValidate", [mifosX.directives.LateValidateDirective]).run(["$log", function ($log) {
     $log.info("LateValidateDirective initialized");
-});
+}]);

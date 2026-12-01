@@ -15,10 +15,11 @@
             }
         }
     });
-    mifosX.ng.services.config(function ($provide, $httpProvider) {
+    mifosX.ng.services.config(["$provide", "$httpProvider", function ($provide, $httpProvider) {
+        mifosX.services.NotificationResponseHeaderProvider.$inject = ['$rootScope'];
         $provide.factory('NotificationResponseHeaderFactory', mifosX.services.NotificationResponseHeaderProvider);
         $httpProvider.interceptors.push(mifosX.services.NotificationResponseHeaderProvider);
-    }).run(function ($log) {
+    }]).run(["$log", function ($log) {
         $log.info("NotificationResponseHeaderFactory initialized");
-    })
+    }])
 }(mifosX.services || {}));

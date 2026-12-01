@@ -261,7 +261,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('EditSavingProductController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.EditSavingProductController]).run(function ($log) {
+    mifosX.ng.application.controller('EditSavingProductController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.EditSavingProductController]).run(["$log", function ($log) {
         $log.info("EditSavingProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

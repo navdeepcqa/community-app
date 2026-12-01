@@ -33,6 +33,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ApproveCtrl.$inject = ['$scope', '$uibModalInstance', 'action'];
 
 			scope.checkerReject = function (action) {
                 $uibModal.open({
@@ -56,6 +57,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+			RejectCtrl.$inject = ['$scope', '$uibModalInstance', 'action'];
             scope.checkerDelete = function () {
                 $uibModal.open({
                     templateUrl: 'delete.html',
@@ -73,9 +75,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
         }
     });
-    mifosX.ng.application.controller('ViewCheckerinboxController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewCheckerinboxController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewCheckerinboxController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewCheckerinboxController]).run(["$log", function ($log) {
         $log.info("ViewCheckerinboxController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

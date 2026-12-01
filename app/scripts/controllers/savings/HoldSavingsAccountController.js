@@ -136,8 +136,8 @@
 
         }
     });
-    mifosX.ng.application.controller('HoldSavingsAccountController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.HoldSavingsAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('HoldSavingsAccountController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.HoldSavingsAccountController]).run(["$log", function ($log) {
         $log.info("HoldSavingsAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

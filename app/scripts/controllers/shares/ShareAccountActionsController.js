@@ -255,7 +255,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ShareAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ShareAccountActionsController]).run(function ($log) {
+    mifosX.ng.application.controller('ShareAccountActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ShareAccountActionsController]).run(["$log", function ($log) {
         $log.info("ShareAccountActionsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

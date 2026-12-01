@@ -56,7 +56,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditAccountNumberPreferencesController', ['$scope', 'ResourceFactory', '$location','$routeParams',mifosX.controllers.EditAccountNumberPreferencesController]).run(function ($log) {
+    mifosX.ng.application.controller('EditAccountNumberPreferencesController', ['$scope', 'ResourceFactory', '$location','$routeParams',mifosX.controllers.EditAccountNumberPreferencesController]).run(["$log", function ($log) {
         $log.info("EditAccountNumberPreferencesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

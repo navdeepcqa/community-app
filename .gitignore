@@ -38,3 +38,8 @@ gems.locked
 .grunt/
 bin/
 *.cache
+
+# Angular CLI (slice S0b)
+/.angular/cache
+/out-tsc
+/coverage

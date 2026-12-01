@@ -16,7 +16,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('DateFormat', ['dateFilter', 'localStorageService', mifosX.filters.DateFormat]).run(function ($log) {
+    mifosX.ng.application.filter('DateFormat', ['dateFilter', 'localStorageService', mifosX.filters.DateFormat]).run(["$log", function ($log) {
         $log.info("DateFormat filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

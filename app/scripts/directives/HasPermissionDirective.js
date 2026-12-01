@@ -29,6 +29,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("hasPermission", ['$rootScope', mifosX.directives.HasPermissionDirective]).run(function ($log) {
+mifosX.ng.application.directive("hasPermission", ['$rootScope', mifosX.directives.HasPermissionDirective]).run(["$log", function ($log) {
     $log.info("HasPermissionDirective initialized");
-});
+}]);

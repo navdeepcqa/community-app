@@ -28,8 +28,8 @@
 
         }
     });
-    mifosX.ng.application.controller('UnAssignSavingsOfficerController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.UnAssignSavingsOfficerController]).run(function ($log) {
+    mifosX.ng.application.controller('UnAssignSavingsOfficerController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.UnAssignSavingsOfficerController]).run(["$log", function ($log) {
         $log.info("UnAssignSavingsOfficerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

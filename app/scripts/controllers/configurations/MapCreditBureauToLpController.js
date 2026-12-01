@@ -30,9 +30,9 @@
         }
 
     });
-    mifosX.ng.application.controller('MapCreditBureauToLpController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.MapCreditBureauToLpController]).run(function ($log) {
+    mifosX.ng.application.controller('MapCreditBureauToLpController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.MapCreditBureauToLpController]).run(["$log", function ($log) {
         $log.info("MapCreditBureauToLpController initialized");
-    });
+    }]);
 
 }
 (mifosX.controllers || {}));

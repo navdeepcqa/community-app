@@ -26,7 +26,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('ChargeController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('ChargeController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ChargeController]).run(["$log", function ($log) {
         $log.info("ChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

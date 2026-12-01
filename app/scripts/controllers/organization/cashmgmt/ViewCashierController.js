@@ -8,7 +8,7 @@
 
     });
 
-    mifosX.ng.application.controller('ViewCashierController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewCashierController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewCashierController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewCashierController]).run(["$log", function ($log) {
         $log.info("ViewCashierController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

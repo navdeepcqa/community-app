@@ -22,9 +22,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            AccRuleDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
         }
     });
-    mifosX.ng.application.controller('ViewFinancialActivityController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewFinancialActivityController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewFinancialActivityController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewFinancialActivityController]).run(["$log", function ($log) {
         $log.info("ViewFinancialActivityController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

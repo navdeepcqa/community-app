@@ -20,7 +20,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('LoanDocumentController', ['$scope', '$location', '$http', '$routeParams', 'API_VERSION', 'Upload', '$rootScope', mifosX.controllers.LoanDocumentController]).run(function ($log) {
+    mifosX.ng.application.controller('LoanDocumentController', ['$scope', '$location', '$http', '$routeParams', 'API_VERSION', 'Upload', '$rootScope', mifosX.controllers.LoanDocumentController]).run(["$log", function ($log) {
         $log.info("LoanDocumentController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

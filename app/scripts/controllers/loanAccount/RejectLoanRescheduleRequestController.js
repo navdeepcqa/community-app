@@ -19,7 +19,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('RejectLoanRescheduleRequestController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.RejectLoanRescheduleRequestController]).run(function ($log) {
+    mifosX.ng.application.controller('RejectLoanRescheduleRequestController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.RejectLoanRescheduleRequestController]).run(["$log", function ($log) {
         $log.info("RejectLoanRescheduleRequestController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

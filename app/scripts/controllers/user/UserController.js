@@ -10,7 +10,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('UserController', ['$scope', 'ResourceFactory', mifosX.controllers.UserController]).run(function ($log) {
+    mifosX.ng.application.controller('UserController', ['$scope', 'ResourceFactory', mifosX.controllers.UserController]).run(["$log", function ($log) {
         $log.info("UserController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

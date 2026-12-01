@@ -23,6 +23,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("apiValidate", ['$compile', mifosX.directives.ApiValidationDirective]).run(function ($log) {
+mifosX.ng.application.directive("apiValidate", ['$compile', mifosX.directives.ApiValidationDirective]).run(["$log", function ($log) {
     $log.info("ApiValidationDirective initialized");
-});
+}]);

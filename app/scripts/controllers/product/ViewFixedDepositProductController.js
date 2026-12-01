@@ -36,9 +36,10 @@
                 $uibModalInstance.dismiss('cancel');
             };
         };
+        IncentiveCtrl.$inject = ['$scope', '$uibModalInstance', 'chartSlab'];
     }
   });
-  mifosX.ng.application.controller('ViewFixedDepositProductController', ['$scope', '$routeParams', '$location', '$anchorScroll' , 'ResourceFactory','$uibModal', mifosX.controllers.ViewFixedDepositProductController]).run(function($log) {
+  mifosX.ng.application.controller('ViewFixedDepositProductController', ['$scope', '$routeParams', '$location', '$anchorScroll' , 'ResourceFactory','$uibModal', mifosX.controllers.ViewFixedDepositProductController]).run(["$log", function($log) {
     $log.info("ViewFixedDepositProductController initialized");
-  });
+  }]);
 }(mifosX.controllers || {}));

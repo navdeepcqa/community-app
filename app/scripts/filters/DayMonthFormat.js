@@ -50,7 +50,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('DayMonthFormat', ['dateFilter', mifosX.filters.DayMonthFormat]).run(function ($log) {
+    mifosX.ng.application.filter('DayMonthFormat', ['dateFilter', mifosX.filters.DayMonthFormat]).run(["$log", function ($log) {
         $log.info("DayMonthFormat filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

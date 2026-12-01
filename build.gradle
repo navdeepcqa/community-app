@@ -15,14 +15,17 @@ war {
 	exclude "app/WEB-INF/"
 	webInf { from 'app/WEB-INF' }  
 
-	// TODO Later, when the Grunt-based minification etc. works,
-	// this will instead have to package the result of that (and kick of Grunt, from Gradle):
-	//    from "dist"
+	// TODO Package the Angular CLI output instead:
+	//    from "dist/mifos-ng/browser"
 }
 
 war.doFirst {
     exec {
-        commandLine 'bower', 'install'
+        // Angular CLI build (slice S0b); Bower and Grunt are gone.
+        commandLine 'npm', 'ci'
+    }
+    exec {
+        commandLine 'npm', 'run', 'build'
     }
 }
 

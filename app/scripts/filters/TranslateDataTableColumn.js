@@ -27,7 +27,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('prettifyDataTableColumn', ['dateFilter', mifosX.filters.prettifyDataTableColumn]).run(function ($log) {
+    mifosX.ng.application.filter('prettifyDataTableColumn', ['dateFilter', mifosX.filters.prettifyDataTableColumn]).run(["$log", function ($log) {
         $log.info("PrettifyDataTableColumn filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

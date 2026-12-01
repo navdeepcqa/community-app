@@ -52,6 +52,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CenterDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             var CenterUnassignCtrl = function ($scope, $uibModalInstance) {
                 $scope.unassign = function () {
                     resourceFactory.groupResource.save({groupId: routeParams.id, command: 'unassignStaff'}, scope.staffData, function (data) {
@@ -63,6 +64,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CenterUnassignCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.saveNote = function () {
                 resourceFactory.groupNotesResource.save({groupId: routeParams.id}, this.formData, function (data) {
                     var today = new Date();
@@ -142,7 +144,7 @@
         }
     });
 
-    mifosX.ng.application.controller('ViewCenterController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.ViewCenterController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewCenterController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.ViewCenterController]).run(["$log", function ($log) {
         $log.info("ViewCenterController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

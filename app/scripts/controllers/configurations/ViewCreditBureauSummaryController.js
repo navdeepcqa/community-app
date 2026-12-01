@@ -72,8 +72,8 @@
         }
 
     });
-    mifosX.ng.application.controller('ViewCreditBureauSummaryController', ['$scope', 'ResourceFactory', '$routeParams', '$location','$route', mifosX.controllers.ViewCreditBureauSummaryController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewCreditBureauSummaryController', ['$scope', 'ResourceFactory', '$routeParams', '$location','$route', mifosX.controllers.ViewCreditBureauSummaryController]).run(["$log", function ($log) {
         $log.info("ViewCreditBureauSummaryController initialized");
-    });
+    }]);
 
 }(mifosX.controllers || {}));

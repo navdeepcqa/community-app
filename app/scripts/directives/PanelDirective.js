@@ -18,6 +18,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("panel", [mifosX.directives.PanelDirective]).run(function ($log) {
+mifosX.ng.application.directive("panel", [mifosX.directives.PanelDirective]).run(["$log", function ($log) {
     $log.info("PanelDirective initialized");
-});
+}]);

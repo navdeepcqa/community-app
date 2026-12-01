@@ -29,7 +29,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditFinancialActivityMappingController', ['$scope', 'ResourceFactory', '$location','$routeParams', mifosX.controllers.EditFinancialActivityMappingController]).run(function ($log) {
+    mifosX.ng.application.controller('EditFinancialActivityMappingController', ['$scope', 'ResourceFactory', '$location','$routeParams', mifosX.controllers.EditFinancialActivityMappingController]).run(["$log", function ($log) {
         $log.info("EditFinancialActivityMappingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

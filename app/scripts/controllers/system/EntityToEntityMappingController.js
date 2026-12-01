@@ -201,6 +201,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            mapDeleteCtrl.$inject = ['$scope', '$uibModalInstance', 'mapId'];
 
 
 
@@ -216,7 +217,7 @@
 
         }
     });
-    mifosX.ng.application.controller('EntityToEntityMappingController', ['$scope','dateFilter','$routeParams', '$route', '$location', 'ResourceFactory', '$uibModal', mifosX.controllers.EntityToEntityMappingController]).run(function ($log) {
+    mifosX.ng.application.controller('EntityToEntityMappingController', ['$scope','dateFilter','$routeParams', '$route', '$location', 'ResourceFactory', '$uibModal', mifosX.controllers.EntityToEntityMappingController]).run(["$log", function ($log) {
         $log.info("EntityToEntityMappingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

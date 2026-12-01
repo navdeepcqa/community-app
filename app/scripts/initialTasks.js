@@ -73,10 +73,11 @@
         $idleProvider.warningDuration(WARN_DURATION); //warning time(sec)
         $keepaliveProvider.interval(KEEPALIVE_INTERVAL); //keep-alive ping
     };
-    mifosX.ng.application.config(defineHeaders).run(function ($log, $idle) {
+    defineHeaders.$inject = ["$httpProvider", "$translateProvider", "ResourceFactoryProvider", "HttpServiceProvider", "$idleProvider", "$keepaliveProvider", "IDLE_DURATION", "WARN_DURATION", "KEEPALIVE_INTERVAL"];
+    mifosX.ng.application.config(defineHeaders).run(["$log", "$idle", function ($log, $idle) {
         $log.info("Initial tasks are done!");
         $idle.watch();
-    });
+    }]);
 }(mifosX || {}));
 
 getLocation = function (href) {

@@ -28,8 +28,8 @@
             };
         }
     });
-    mifosX.ng.application.controller('CloseCenterController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', mifosX.controllers.CloseCenterController]).run(function ($log) {
+    mifosX.ng.application.controller('CloseCenterController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', mifosX.controllers.CloseCenterController]).run(["$log", function ($log) {
         $log.info("CloseCenterController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

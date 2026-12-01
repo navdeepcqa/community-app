@@ -22,9 +22,9 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateAdHocQueryController', ['$scope', '$location', 'ResourceFactory', mifosX.controllers.CreateAdHocQueryController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateAdHocQueryController', ['$scope', '$location', 'ResourceFactory', mifosX.controllers.CreateAdHocQueryController]).run(["$log", function ($log) {
         $log.info("CreateAdHocQueryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 
 

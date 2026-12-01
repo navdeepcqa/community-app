@@ -68,9 +68,9 @@
 
 
     });
-    mifosX.ng.application.controller('EditFamilyMemberController', ['$scope','ResourceFactory', '$routeParams','dateFilter', '$location', mifosX.controllers.EditFamilyMemberController]).run(function ($log) {
+    mifosX.ng.application.controller('EditFamilyMemberController', ['$scope','ResourceFactory', '$routeParams','dateFilter', '$location', mifosX.controllers.EditFamilyMemberController]).run(["$log", function ($log) {
         $log.info("EditFamilyMemberController initialized");
-    });
+    }]);
 
 }
 (mifosX.controllers || {}));

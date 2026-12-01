@@ -32,7 +32,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('ViewAllProvisoningCriteriaController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.ViewAllProvisoningCriteriaController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewAllProvisoningCriteriaController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$translate', mifosX.controllers.ViewAllProvisoningCriteriaController]).run(["$log", function ($log) {
         $log.info("ViewAllProvisoningCriteriaController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

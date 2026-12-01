@@ -13,7 +13,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('FormatNumber', ['$filter', mifosX.filters.FormatNumber]).run(function ($log) {
+    mifosX.ng.application.filter('FormatNumber', ['$filter', mifosX.filters.FormatNumber]).run(["$log", function ($log) {
         $log.info("FormatNumber filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

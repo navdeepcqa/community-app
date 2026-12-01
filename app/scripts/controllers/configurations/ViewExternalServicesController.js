@@ -26,8 +26,8 @@
         }
 
     });
-    mifosX.ng.application.controller('ViewExternalServicesController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.ViewExternalServicesController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewExternalServicesController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.ViewExternalServicesController]).run(["$log", function ($log) {
         $log.info("ViewExternalServicesController initialized");
-    });
+    }]);
 
 }(mifosX.controllers || {}));

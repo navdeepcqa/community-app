@@ -23,7 +23,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewClientSurveyController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.ViewClientSurveyController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewClientSurveyController', ['$scope', 'ResourceFactory', '$location', '$routeParams', mifosX.controllers.ViewClientSurveyController]).run(["$log", function ($log) {
         $log.info("ViewClientSurveyController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

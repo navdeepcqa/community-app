@@ -74,6 +74,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            SmsCampaignActivationCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.closeSmsCampaign = function () {
                 $uibModal.open({
@@ -94,6 +95,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            SmsCampaignCloseCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.reActivateSmsCampaign = function () {
                 $uibModal.open({
@@ -114,6 +116,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            SmsCampaignReActivateCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.deleteSmsCampaign = function () {
                 $uibModal.open({
@@ -133,9 +136,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            SmsCampaignDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
         }
     });
-    mifosX.ng.application.controller('ViewSmsCampaignController', ['$scope', '$routeParams', '$location', 'ResourceFactory', '$uibModal', 'dateFilter', '$route', 'PaginatorService', mifosX.controllers.ViewSmsCampaignController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewSmsCampaignController', ['$scope', '$routeParams', '$location', 'ResourceFactory', '$uibModal', 'dateFilter', '$route', 'PaginatorService', mifosX.controllers.ViewSmsCampaignController]).run(["$log", function ($log) {
         $log.info("ViewSmsCampaignController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

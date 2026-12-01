@@ -33,8 +33,8 @@
 
         }
     });
-    mifosX.ng.application.controller('HoldSavingsTransactionController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$route', mifosX.controllers.HoldSavingsTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('HoldSavingsTransactionController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$route', mifosX.controllers.HoldSavingsTransactionController]).run(["$log", function ($log) {
         $log.info("HoldSavingsTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

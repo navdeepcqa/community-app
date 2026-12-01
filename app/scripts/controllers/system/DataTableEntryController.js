@@ -152,6 +152,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            DatatableDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             scope.cancel = function () {
                 if(routeParams.mode){
@@ -199,7 +200,7 @@
 
         }
     });
-    mifosX.ng.application.controller('DataTableEntryController', ['$scope', '$location', '$routeParams', '$route', 'ResourceFactory', '$uibModal', 'dateFilter', mifosX.controllers.DataTableEntryController]).run(function ($log) {
+    mifosX.ng.application.controller('DataTableEntryController', ['$scope', '$location', '$routeParams', '$route', 'ResourceFactory', '$uibModal', 'dateFilter', mifosX.controllers.DataTableEntryController]).run(["$log", function ($log) {
         $log.info("DataTableEntryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

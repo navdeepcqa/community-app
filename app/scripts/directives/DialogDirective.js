@@ -32,6 +32,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("mfDialog", [mifosX.directives.dialogDirective]).run(function ($log) {
+mifosX.ng.application.directive("mfDialog", [mifosX.directives.dialogDirective]).run(["$log", function ($log) {
     $log.info("dialogDirective initialized");
-});
+}]);

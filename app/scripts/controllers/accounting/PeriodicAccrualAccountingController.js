@@ -18,7 +18,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('PeriodicAccrualAccountingController', ['$scope', 'ResourceFactory', '$location', '$translate', '$routeParams', 'dateFilter', mifosX.controllers.PeriodicAccrualAccountingController]).run(function ($log) {
+    mifosX.ng.application.controller('PeriodicAccrualAccountingController', ['$scope', 'ResourceFactory', '$location', '$translate', '$routeParams', 'dateFilter', mifosX.controllers.PeriodicAccrualAccountingController]).run(["$log", function ($log) {
         $log.info("PeriodicAccrualAccountingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -84,7 +84,7 @@
         }
     });
     mifosX.ng.application.controller('TransferClientsController', ['$q', '$scope', '$routeParams', '$route', '$location', 'ResourceFactory',
-        mifosX.controllers.TransferClientsController]).run(function ($log) {
+        mifosX.controllers.TransferClientsController]).run(["$log", function ($log) {
         $log.info("TransferClientsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

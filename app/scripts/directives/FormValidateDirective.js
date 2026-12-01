@@ -23,6 +23,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("formValidate", ['$compile', mifosX.directives.FormValidateDirective]).run(function ($log) {
+mifosX.ng.application.directive("formValidate", ['$compile', mifosX.directives.FormValidateDirective]).run(["$log", function ($log) {
     $log.info("FormValidateDirective initialized");
-});
+}]);

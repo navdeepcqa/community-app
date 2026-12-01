@@ -13,6 +13,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("ngOnBlur", ['$parse', mifosX.directives.OnBlurDirective]).run(function ($log) {
+mifosX.ng.application.directive("ngOnBlur", ['$parse', mifosX.directives.OnBlurDirective]).run(["$log", function ($log) {
     $log.info("OnBlurDirective initialized");
-});
+}]);

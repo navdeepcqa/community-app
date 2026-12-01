@@ -9,7 +9,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('ViewLoanCollateralDataController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewLoanCollateralDataController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewLoanCollateralDataController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewLoanCollateralDataController]).run(["$log", function ($log) {
         $log.info("ViewLoanCollateralDataController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -207,7 +207,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AddNewMemberToGSIMController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewMemberToGSIMController]).run(function ($log) {
+    mifosX.ng.application.controller('AddNewMemberToGSIMController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AddNewMemberToGSIMController]).run(["$log", function ($log) {
         $log.info("AddNewMemberToGSIMController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

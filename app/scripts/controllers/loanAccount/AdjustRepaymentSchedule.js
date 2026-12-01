@@ -144,6 +144,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            patternController.$inject = ['$scope', '$uibModalInstance', 'periods', 'enablePrincipal', 'enableInstallment', 'months', 'days'];
 
             scope.addInstallment = function (index) {
                 var installment = {} ;
@@ -267,6 +268,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            resetToOriginalSchedule.$inject = ['$scope', '$uibModalInstance'];
 
             function validateBeforesendingdata() {
                 var emptyData = false ;
@@ -349,7 +351,7 @@
         }
     });
 
-    mifosX.ng.application.controller('AdjustRepaymentSchedule', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.AdjustRepaymentSchedule]).run(function ($log) {
+    mifosX.ng.application.controller('AdjustRepaymentSchedule', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.AdjustRepaymentSchedule]).run(["$log", function ($log) {
         $log.info("AdjustRepaymentSchedule initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -24,7 +24,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ViewProvisioningJournalEntriesController', ['$scope', '$routeParams', 'PaginatorService', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewProvisioningJournalEntriesController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewProvisioningJournalEntriesController', ['$scope', '$routeParams', 'PaginatorService', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewProvisioningJournalEntriesController]).run(["$log", function ($log) {
         $log.info("ViewProvisioningJournalEntriesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

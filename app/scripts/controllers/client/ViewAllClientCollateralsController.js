@@ -12,7 +12,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('ViewAllClientCollateralController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ViewAllClientCollateralController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewAllClientCollateralController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.ViewAllClientCollateralController]).run(["$log", function ($log) {
         $log.info("ViewAllClientCollateralController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

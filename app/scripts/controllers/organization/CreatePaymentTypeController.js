@@ -15,7 +15,7 @@
 
         }
     });
-    mifosX.ng.application.controller('CreatePaymentTypeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.CreatePaymentTypeController]).run(function ($log) {
+    mifosX.ng.application.controller('CreatePaymentTypeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.CreatePaymentTypeController]).run(["$log", function ($log) {
         $log.info("CreatePaymentTypeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

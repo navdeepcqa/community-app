@@ -1,13 +1,10 @@
 #!/bin/bash
-
-# Exit the script if any command returns a non-true return value (http://www.davidpashley.com/articles/writing-robust-shell-scripts/)
+# Builds the Mifos X community app with the Angular CLI (slice S0b: no Bower, Grunt, RequireJS, Compass or Ruby).
+# Exit the script if any command returns a non-true return value.
 set -e
 
-# sudo apt-get install npm nodejs-legacy
-# npm config set prefix ~
-
-npm install -g grunt-cli
-npm install -g bower
-bower install
-npm install
-grunt prod
+npm ci
+npm run build
+npm run test:tools
+node ng/tools/patch-legacy-index.mjs dist/mifos-ng/browser/index.html "$(git rev-parse --short=8 HEAD)" \
+  "$(node -p "require('@angular/core/package.json').version")" "$(node -p "require('angular/package.json').version")"

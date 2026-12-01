@@ -44,6 +44,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("persistentTab", ['localStorageService', mifosX.directives.TabsPersistenceDirective]).run(function ($log) {
+mifosX.ng.application.directive("persistentTab", ['localStorageService', mifosX.directives.TabsPersistenceDirective]).run(["$log", function ($log) {
     $log.info("tabsPersistenceDirective initialized");
-});
+}]);

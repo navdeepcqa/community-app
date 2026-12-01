@@ -62,7 +62,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditCashierController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditCashierController]).run(function ($log) {
+    mifosX.ng.application.controller('EditCashierController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditCashierController]).run(["$log", function ($log) {
         $log.info("EditCashierController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

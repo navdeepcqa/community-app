@@ -30,7 +30,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateEmployeeController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateEmployeeController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateEmployeeController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateEmployeeController]).run(["$log", function ($log) {
         $log.info("CreateEmployeeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

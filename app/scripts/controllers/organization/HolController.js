@@ -40,7 +40,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('HolController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.HolController]).run(function ($log) {
+    mifosX.ng.application.controller('HolController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.HolController]).run(["$log", function ($log) {
         $log.info("HolController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

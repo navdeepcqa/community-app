@@ -34,8 +34,8 @@
 
         }
     });
-    mifosX.ng.application.controller('AssignSavingsOfficerController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.AssignSavingsOfficerController]).run(function ($log) {
+    mifosX.ng.application.controller('AssignSavingsOfficerController', ['$scope', 'ResourceFactory', '$routeParams', '$location', 'dateFilter', mifosX.controllers.AssignSavingsOfficerController]).run(["$log", function ($log) {
         $log.info("AssignSavingsOfficerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

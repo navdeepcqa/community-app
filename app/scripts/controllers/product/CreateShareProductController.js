@@ -90,7 +90,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('CreateShareProductController', ['$scope', 'ResourceFactory', 'dateFilter', '$location','WizardHandler', mifosX.controllers.CreateShareProductController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateShareProductController', ['$scope', 'ResourceFactory', 'dateFilter', '$location','WizardHandler', mifosX.controllers.CreateShareProductController]).run(["$log", function ($log) {
         $log.info("CreateShareProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

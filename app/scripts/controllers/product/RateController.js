@@ -27,7 +27,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('RateController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.RateController]).run(function ($log) {
+    mifosX.ng.application.controller('RateController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.RateController]).run(["$log", function ($log) {
         $log.info("RateController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -60,9 +60,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            GroupDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
         }
     });
-    mifosX.ng.application.controller('ManageGroupMembersController', ['$q','$scope', 'ResourceFactory', '$location', '$routeParams', '$uibModal', mifosX.controllers.ManageGroupMembersController]).run(function ($log) {
+    mifosX.ng.application.controller('ManageGroupMembersController', ['$q','$scope', 'ResourceFactory', '$location', '$routeParams', '$uibModal', mifosX.controllers.ManageGroupMembersController]).run(["$log", function ($log) {
         $log.info("ManageGroupMembersController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

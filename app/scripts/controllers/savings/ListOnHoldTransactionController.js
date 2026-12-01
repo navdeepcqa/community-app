@@ -21,7 +21,7 @@
             scope.transactions = paginatorService.paginate(fetchFunction, 14);
         }
     });
-    mifosX.ng.application.controller('ListOnHoldTransactionController', ['$scope', 'ResourceFactory', 'PaginatorService', '$routeParams', 'dateFilter', mifosX.controllers.ListOnHoldTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('ListOnHoldTransactionController', ['$scope', 'ResourceFactory', 'PaginatorService', '$routeParams', 'dateFilter', mifosX.controllers.ListOnHoldTransactionController]).run(["$log", function ($log) {
         $log.info("ListOnHoldTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -52,9 +52,9 @@
 
 
     });
-    mifosX.ng.application.controller('AddFamilyMembersController', ['$scope','ResourceFactory', '$routeParams','dateFilter', '$location', mifosX.controllers.AddFamilyMembersController]).run(function ($log) {
+    mifosX.ng.application.controller('AddFamilyMembersController', ['$scope','ResourceFactory', '$routeParams','dateFilter', '$location', mifosX.controllers.AddFamilyMembersController]).run(["$log", function ($log) {
         $log.info("AddFamilyMemberController initialized");
-    });
+    }]);
 
 }
 (mifosX.controllers || {}));

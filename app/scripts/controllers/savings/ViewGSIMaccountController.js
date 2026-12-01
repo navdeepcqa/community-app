@@ -206,7 +206,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewGSIMaccountController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', '$uibModal', mifosX.controllers.ViewGSIMaccountController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewGSIMaccountController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', '$uibModal', mifosX.controllers.ViewGSIMaccountController]).run(["$log", function ($log) {
         $log.info("ViewGSIMaccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

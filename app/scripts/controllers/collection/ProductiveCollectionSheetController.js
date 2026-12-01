@@ -225,7 +225,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ProductiveCollectionSheetController', ['$scope', '$routeParams', 'ResourceFactory', 'dateFilter', '$location', mifosX.controllers.ProductiveCollectionSheetController]).run(function ($log) {
+    mifosX.ng.application.controller('ProductiveCollectionSheetController', ['$scope', '$routeParams', 'ResourceFactory', 'dateFilter', '$location', mifosX.controllers.ProductiveCollectionSheetController]).run(["$log", function ($log) {
         $log.info("ProductiveCollectionSheetController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

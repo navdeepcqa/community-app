@@ -18,7 +18,7 @@
             }
         }
         });
-    mifosX.ng.application.controller('EditPasswordPreferencesController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditPasswordPreferencesController]).run(function ($log) {
+    mifosX.ng.application.controller('EditPasswordPreferencesController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditPasswordPreferencesController]).run(["$log", function ($log) {
         $log.info("EditPasswordPreferencesController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

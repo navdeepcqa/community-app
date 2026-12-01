@@ -116,7 +116,7 @@
 
         }
     });
-    mifosX.ng.application.controller('MakeDataTableEntryController', ['$scope', '$location', '$routeParams', 'ResourceFactory', 'dateFilter', mifosX.controllers.MakeDataTableEntryController]).run(function ($log) {
+    mifosX.ng.application.controller('MakeDataTableEntryController', ['$scope', '$location', '$routeParams', 'ResourceFactory', 'dateFilter', mifosX.controllers.MakeDataTableEntryController]).run(["$log", function ($log) {
         $log.info("MakeDataTableEntryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

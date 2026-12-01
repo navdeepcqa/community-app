@@ -402,9 +402,10 @@
                     $scope.chartSlab.incentives.splice(index, 1);
                 }
             };
+            IncentiveCtrl.$inject = ['$scope', '$uibModalInstance', 'data', 'chartSlab'];
         }
     });
-    mifosX.ng.application.controller('CreateRecurringDepositProductController', ['$scope', 'ResourceFactory', '$location', 'dateFilter','$uibModal','WizardHandler', mifosX.controllers.CreateRecurringDepositProductController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateRecurringDepositProductController', ['$scope', 'ResourceFactory', '$location', 'dateFilter','$uibModal','WizardHandler', mifosX.controllers.CreateRecurringDepositProductController]).run(["$log", function ($log) {
         $log.info("CreateRecurringDepositProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

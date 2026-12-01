@@ -33,6 +33,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ModalInstanceCtrl.$inject = ['$scope', '$uibModalInstance'];
 
             var UserDeleteCtrl = function ($scope, $uibModalInstance) {
                 $scope.delete = function () {
@@ -47,10 +48,11 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            UserDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
         }
     });
-    mifosX.ng.application.controller('ViewUserController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', '$uibModal', mifosX.controllers.ViewUserController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewUserController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', '$uibModal', mifosX.controllers.ViewUserController]).run(["$log", function ($log) {
         $log.info("ViewUserController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

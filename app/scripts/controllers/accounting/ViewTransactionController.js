@@ -49,6 +49,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ConfirmationCtrl.$inject = ['$scope', '$uibModalInstance', 'id'];
 
             scope.showTransaction = function (transaction) {
                 scope.transaction = transaction;
@@ -69,6 +70,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ViewJournalEntryCtrl.$inject = ['$scope', '$uibModalInstance', 'transaction'];
 
             scope.reverseTransaction = function (transactionId) {
                 $uibModal.open({
@@ -102,10 +104,11 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ReverseJournalEntriesCtrl.$inject = ['$scope', '$uibModalInstance', 'transactionId'];
 
         }
     });
-    mifosX.ng.application.controller('ViewTransactionController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$uibModal', mifosX.controllers.ViewTransactionController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewTransactionController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$uibModal', mifosX.controllers.ViewTransactionController]).run(["$log", function ($log) {
         $log.info("ViewTransactionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

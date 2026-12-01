@@ -19,7 +19,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AddNewCreditBureauConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location','$route', mifosX.controllers.AddNewCreditBureauConfigurationController]).run(function ($log) {
+    mifosX.ng.application.controller('AddNewCreditBureauConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location','$route', mifosX.controllers.AddNewCreditBureauConfigurationController]).run(["$log", function ($log) {
         $log.info("AddNewCreditBureauConfigurationController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -13,7 +13,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ViewShareProductController', ['$scope', '$routeParams', '$location', '$anchorScroll' , 'ResourceFactory', mifosX.controllers.ViewShareProductController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewShareProductController', ['$scope', '$routeParams', '$location', '$anchorScroll' , 'ResourceFactory', mifosX.controllers.ViewShareProductController]).run(["$log", function ($log) {
         $log.info("ViewShareProductController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

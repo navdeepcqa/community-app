@@ -27,7 +27,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateTellerController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateTellerController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateTellerController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateTellerController]).run(["$log", function ($log) {
         $log.info("CreateTellerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -92,7 +92,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('JournalEntryController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.JournalEntryController]).run(function ($log) {
+    mifosX.ng.application.controller('JournalEntryController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.JournalEntryController]).run(["$log", function ($log) {
         $log.info("JournalEntryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

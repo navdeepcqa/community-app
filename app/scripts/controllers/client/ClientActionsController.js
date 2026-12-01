@@ -419,7 +419,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ClientActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ClientActionsController]).run(function ($log) {
+    mifosX.ng.application.controller('ClientActionsController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ClientActionsController]).run(["$log", function ($log) {
         $log.info("ClientActionsController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

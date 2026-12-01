@@ -18,8 +18,8 @@
 
         }
     });
-    mifosX.ng.application.controller('AddRoleController', ['$scope', '$routeParams', '$location', 'ResourceFactory', mifosX.controllers.AddRoleController]).run(function ($log) {
+    mifosX.ng.application.controller('AddRoleController', ['$scope', '$routeParams', '$location', 'ResourceFactory', mifosX.controllers.AddRoleController]).run(["$log", function ($log) {
         $log.info("AddRoleController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

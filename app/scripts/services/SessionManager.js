@@ -55,7 +55,7 @@
             'ResourceFactory',
             'localStorageService',
             mifosX.services.SessionManager
-        ]).run(function ($log) {
+        ]).run(["$log", function ($log) {
             $log.info("SessionManager initialized");
-        });
+        }]);
 }(mifosX.services || {}));

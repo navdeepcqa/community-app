@@ -62,7 +62,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('ViewProvisioningEntryController', ['$scope', '$routeParams', 'PaginatorService', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewProvisioningEntryController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewProvisioningEntryController', ['$scope', '$routeParams', 'PaginatorService', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewProvisioningEntryController]).run(["$log", function ($log) {
         $log.info("ViewProvisioningEntryController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

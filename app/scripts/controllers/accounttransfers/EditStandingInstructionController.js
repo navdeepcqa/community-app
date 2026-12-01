@@ -76,7 +76,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditStandingInstructionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditStandingInstructionController]).run(function ($log) {
+    mifosX.ng.application.controller('EditStandingInstructionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditStandingInstructionController]).run(["$log", function ($log) {
         $log.info("EditStandingInstructionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

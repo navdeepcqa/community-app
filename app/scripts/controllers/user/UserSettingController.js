@@ -34,7 +34,7 @@
         }
     });
 
-    mifosX.ng.application.controller('UserSettingController', ['$scope', '$translate', 'localStorageService', 'tmhDynamicLocale', mifosX.controllers.UserSettingController]).run(function ($log) {
+    mifosX.ng.application.controller('UserSettingController', ['$scope', '$translate', 'localStorageService', 'tmhDynamicLocale', mifosX.controllers.UserSettingController]).run(["$log", function ($log) {
         $log.info("UserSettingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

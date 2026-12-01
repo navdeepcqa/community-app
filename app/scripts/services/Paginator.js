@@ -40,7 +40,7 @@
 
         }
     });
-    mifosX.ng.services.service('PaginatorService', ['$rootScope', 'HttpService', mifosX.services.PaginatorService]).run(function ($log) {
+    mifosX.ng.services.service('PaginatorService', ['$rootScope', 'HttpService', mifosX.services.PaginatorService]).run(["$log", function ($log) {
         $log.info("PaginatorService initialized");
-    });
+    }]);
 }(mifosX.services || {}));

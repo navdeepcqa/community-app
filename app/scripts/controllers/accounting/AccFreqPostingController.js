@@ -130,7 +130,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('AccFreqPostingController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.AccFreqPostingController]).run(function ($log) {
+    mifosX.ng.application.controller('AccFreqPostingController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.AccFreqPostingController]).run(["$log", function ($log) {
         $log.info("AccFreqPostingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -7,7 +7,7 @@
             });
         }
     });
-    mifosX.ng.application.controller('ViewEmployeeController', ['$scope', '$routeParams', 'ResourceFactory', mifosX.controllers.ViewEmployeeController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewEmployeeController', ['$scope', '$routeParams', 'ResourceFactory', mifosX.controllers.ViewEmployeeController]).run(["$log", function ($log) {
         $log.info("ViewEmployeeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

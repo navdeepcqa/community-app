@@ -827,9 +827,9 @@
             }];
         }
     });
-    mifosX.ng.services.config(function ($provide) {
+    mifosX.ng.services.config(["$provide", function ($provide) {
         $provide.provider('ResourceFactory', mifosX.services.ResourceFactoryProvider);
-    }).run(function ($log) {
+    }]).run(["$log", function ($log) {
         $log.info("ResourceFactory initialized");
-    });
+    }]);
 }(mifosX.services || {}));

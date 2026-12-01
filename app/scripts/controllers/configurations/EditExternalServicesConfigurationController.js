@@ -39,8 +39,8 @@
         }
 
     });
-    mifosX.ng.application.controller('EditExternalServicesConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditExternalServicesConfigurationController]).run(function ($log) {
+    mifosX.ng.application.controller('EditExternalServicesConfigurationController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.EditExternalServicesConfigurationController]).run(["$log", function ($log) {
         $log.info("EditExternalServicesConfigurationController initialized");
-    });
+    }]);
 
 }(mifosX.controllers || {}));

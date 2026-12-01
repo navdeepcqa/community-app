@@ -86,7 +86,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditHookController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditHookController]).run(function ($log) {
+    mifosX.ng.application.controller('EditHookController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.EditHookController]).run(["$log", function ($log) {
         $log.info("EditHookController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

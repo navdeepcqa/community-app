@@ -24,7 +24,7 @@
 
         }
     });
-    mifosX.ng.application.controller('XBRLReportController', ['$scope', 'ResourceFactory', '$location', '$rootScope', mifosX.controllers.XBRLReportController]).run(function ($log) {
+    mifosX.ng.application.controller('XBRLReportController', ['$scope', 'ResourceFactory', '$location', '$rootScope', mifosX.controllers.XBRLReportController]).run(["$log", function ($log) {
         $log.info("XBRLReportController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

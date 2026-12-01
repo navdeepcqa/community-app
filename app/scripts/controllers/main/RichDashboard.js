@@ -463,7 +463,7 @@
 
         }
     });
-    mifosX.ng.application.controller('RichDashboard', ['$scope', 'ResourceFactory', 'localStorageService', '$rootScope', '$location', mifosX.controllers.RichDashboard]).run(function ($log) {
+    mifosX.ng.application.controller('RichDashboard', ['$scope', 'ResourceFactory', 'localStorageService', '$rootScope', '$location', mifosX.controllers.RichDashboard]).run(["$log", function ($log) {
         $log.info("RichDashboard initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

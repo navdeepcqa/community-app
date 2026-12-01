@@ -54,6 +54,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CodeDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             var EditCodeValueCtrl = function ($scope, $uibModalInstance, cid) {
                 $scope.edit = function () {
 
@@ -85,10 +86,11 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            CodeValueDeleteCtrl.$inject = ['$scope', '$uibModalInstance', 'cvid'];
 
         }
     });
-    mifosX.ng.application.controller('ViewCodeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.ViewCodeController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewCodeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.ViewCodeController]).run(["$log", function ($log) {
         $log.info("ViewCodeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

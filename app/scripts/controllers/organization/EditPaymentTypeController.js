@@ -20,7 +20,7 @@
 
         }
     });
-    mifosX.ng.application.controller('EditPaymentTypeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.EditPaymentTypeController]).run(function ($log) {
+    mifosX.ng.application.controller('EditPaymentTypeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', '$route', mifosX.controllers.EditPaymentTypeController]).run(["$log", function ($log) {
         $log.info("EditPaymentTypeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

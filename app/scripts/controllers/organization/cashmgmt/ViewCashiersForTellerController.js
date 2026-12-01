@@ -71,7 +71,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('ViewCashiersForTellerController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewCashiersForTellerController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewCashiersForTellerController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', mifosX.controllers.ViewCashiersForTellerController]).run(["$log", function ($log) {
         $log.info("ViewCashiersForTellerController initialized");
-    });
+    }]);
 } (mifosX.controllers || {}));

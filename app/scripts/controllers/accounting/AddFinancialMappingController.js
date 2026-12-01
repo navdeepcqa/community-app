@@ -28,7 +28,7 @@
 
         }
     });
-    mifosX.ng.application.controller('AddFinancialMappingController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.AddFinancialMappingController]).run(function ($log) {
+    mifosX.ng.application.controller('AddFinancialMappingController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.AddFinancialMappingController]).run(["$log", function ($log) {
         $log.info("AddFinancialMappingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

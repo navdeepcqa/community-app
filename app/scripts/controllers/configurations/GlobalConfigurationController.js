@@ -65,7 +65,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('GlobalConfigurationController', ['$scope', 'ResourceFactory', '$location', '$route', mifosX.controllers.GlobalConfigurationController]).run(function ($log) {
+    mifosX.ng.application.controller('GlobalConfigurationController', ['$scope', 'ResourceFactory', '$location', '$route', mifosX.controllers.GlobalConfigurationController]).run(["$log", function ($log) {
         $log.info("GlobalConfigurationController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

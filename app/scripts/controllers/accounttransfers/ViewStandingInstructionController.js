@@ -23,7 +23,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewStandingInstructionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ViewStandingInstructionController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewStandingInstructionController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.ViewStandingInstructionController]).run(["$log", function ($log) {
         $log.info("ViewStandingInstructionController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

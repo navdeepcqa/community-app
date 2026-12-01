@@ -127,7 +127,7 @@
         }
     });
     mifosX.ng.application.controller('XBRLController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', '$route', '$http', 'API_VERSION', '$rootScope',
-            'localStorageService', '$timeout', mifosX.controllers.XBRLController]).run(function ($log) {
+            'localStorageService', '$timeout', mifosX.controllers.XBRLController]).run(["$log", function ($log) {
             $log.info("XBRLController initialized");
-        });
+        }]);
 }(mifosX.controllers || {}));

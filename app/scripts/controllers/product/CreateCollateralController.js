@@ -22,7 +22,7 @@
 
         }
     });
-    mifosX.ng.application.controller('CreateCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.CreateCollateralController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateCollateralController', ['$scope', 'ResourceFactory', '$routeParams', '$location', mifosX.controllers.CreateCollateralController]).run(["$log", function ($log) {
         $log.info("CreateCollateralController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

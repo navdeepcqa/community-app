@@ -42,7 +42,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateCashierForTellerController', ['$scope', '$routeParams', '$route', '$location', 'dateFilter', 'ResourceFactory', mifosX.controllers.CreateCashierForTellerController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateCashierForTellerController', ['$scope', '$routeParams', '$route', '$location', 'dateFilter', 'ResourceFactory', mifosX.controllers.CreateCashierForTellerController]).run(["$log", function ($log) {
         $log.info("CreateCashierForTellerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -38,6 +38,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("decimals", ['$compile', mifosX.directives.DecimalDirective]).run(function($log) {
+mifosX.ng.application.directive("decimals", ['$compile', mifosX.directives.DecimalDirective]).run(["$log", function($log) {
     $log.info("DecimalDirective initialized");
-});
+}]);

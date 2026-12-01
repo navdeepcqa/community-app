@@ -51,7 +51,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('AccEditGLAccountController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.AccEditGLAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('AccEditGLAccountController', ['$scope', '$routeParams', 'ResourceFactory', '$location', mifosX.controllers.AccEditGLAccountController]).run(["$log", function ($log) {
         $log.info("AccEditGLAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

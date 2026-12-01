@@ -24,8 +24,8 @@
 
         }
     });
-    mifosX.ng.application.controller('ClientIdentifierController', ['$scope', '$routeParams', '$location', 'ResourceFactory', mifosX.controllers.ClientIdentifierController]).run(function ($log) {
+    mifosX.ng.application.controller('ClientIdentifierController', ['$scope', '$routeParams', '$location', 'ResourceFactory', mifosX.controllers.ClientIdentifierController]).run(["$log", function ($log) {
         $log.info("ClientIdentifierController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

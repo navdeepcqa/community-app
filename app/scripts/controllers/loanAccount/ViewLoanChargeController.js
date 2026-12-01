@@ -30,6 +30,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ChargeDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
             scope.waiveCharge = function () {
                 resourceFactory.loanResource.save({ resourceType: 'charges', loanId: scope.loanId, resourceId: scope.chargeId}, {}, function (data) {
                     location.path('/viewloanaccount/' + scope.loanId);
@@ -38,7 +39,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewLoanChargeController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewLoanChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewLoanChargeController', ['$scope', 'ResourceFactory', '$routeParams', '$location', '$uibModal', mifosX.controllers.ViewLoanChargeController]).run(["$log", function ($log) {
         $log.info("ViewLoanChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

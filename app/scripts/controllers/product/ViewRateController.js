@@ -13,7 +13,7 @@
 
         }
     });
-    mifosX.ng.application.controller('ViewRateController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewRateController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewRateController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewRateController]).run(["$log", function ($log) {
         $log.info("ViewRateController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

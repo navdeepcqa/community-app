@@ -28,8 +28,8 @@
             };
         }
     });
-    mifosX.ng.application.controller('CloseGroupController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', mifosX.controllers.CloseGroupController]).run(function ($log) {
+    mifosX.ng.application.controller('CloseGroupController', ['$scope', '$routeParams', '$route', '$location', 'ResourceFactory', 'dateFilter', mifosX.controllers.CloseGroupController]).run(["$log", function ($log) {
         $log.info("CloseGroupController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

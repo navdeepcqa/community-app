@@ -40,9 +40,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            ChDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
         }
     });
-    mifosX.ng.application.controller('ViewChargeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewChargeController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewChargeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewChargeController]).run(["$log", function ($log) {
         $log.info("ViewChargeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

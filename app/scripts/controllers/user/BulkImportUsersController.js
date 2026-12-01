@@ -81,7 +81,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('BulkImportUsersController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportUsersController]).run(function ($log) {
+    mifosX.ng.application.controller('BulkImportUsersController', ['$scope', 'ResourceFactory', '$location', 'API_VERSION', '$rootScope', 'Upload', mifosX.controllers.BulkImportUsersController]).run(["$log", function ($log) {
         $log.info("BulkImportUsersController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

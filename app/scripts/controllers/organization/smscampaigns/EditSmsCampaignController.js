@@ -257,7 +257,7 @@
             }
         }
     });
-    mifosX.ng.application.controller('EditSmsCampaignController', ['$scope', 'WizardHandler', 'ResourceFactory', '$location', '$http', 'dateFilter', 'API_VERSION', 'Upload', '$rootScope', '$routeParams', '$uibModal', mifosX.controllers.EditSmsCampaignController]).run(function ($log) {
+    mifosX.ng.application.controller('EditSmsCampaignController', ['$scope', 'WizardHandler', 'ResourceFactory', '$location', '$http', 'dateFilter', 'API_VERSION', 'Upload', '$rootScope', '$routeParams', '$uibModal', mifosX.controllers.EditSmsCampaignController]).run(["$log", function ($log) {
         $log.info("EditSmsCampaignController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -325,8 +325,8 @@
             }
         }
     });
-    mifosX.ng.application.controller('CreateGSIMAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', 'WizardHandler', mifosX.controllers.CreateGSIMAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateGSIMAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', 'WizardHandler', mifosX.controllers.CreateGSIMAccountController]).run(["$log", function ($log) {
         $log.info("CreateGSIMAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

@@ -39,10 +39,11 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            criteriaDeleteCtrl.$inject = ['$scope', '$uibModalInstance'];
 
         }
     });
-    mifosX.ng.application.controller('ViewProvisioningCriteriaController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewProvisioningCriteriaController]).run(function ($log) {
+    mifosX.ng.application.controller('ViewProvisioningCriteriaController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$uibModal', mifosX.controllers.ViewProvisioningCriteriaController]).run(["$log", function ($log) {
         $log.info("ViewProvisioningCriteriaController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

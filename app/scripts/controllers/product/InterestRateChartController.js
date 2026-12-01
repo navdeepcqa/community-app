@@ -48,11 +48,12 @@
                 $uibModalInstance.dismiss('cancel');
             };
         };
+        IncentiveCtrl.$inject = ['$scope', '$uibModalInstance', 'chartSlab'];
 
 
     }
   });
-  mifosX.ng.application.controller('InterestRateChartController', ['$scope', '$routeParams', 'ResourceFactory','$location','$uibModal', mifosX.controllers.InterestRateChartController]).run(function($log) {
+  mifosX.ng.application.controller('InterestRateChartController', ['$scope', '$routeParams', 'ResourceFactory','$location','$uibModal', mifosX.controllers.InterestRateChartController]).run(["$log", function($log) {
     $log.info("InterestRateChartController initialized");
-  });
+  }]);
 }(mifosX.controllers || {}));

@@ -48,10 +48,11 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            SuccessModalCtrl.$inject = ['$scope', '$uibModalInstance'];
 
         }
     });
-    mifosX.ng.application.controller('CreateSelfServiceUserController', ['$scope', 'ResourceFactory', '$routeParams','$uibModal', mifosX.controllers.CreateSelfServiceUserController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateSelfServiceUserController', ['$scope', 'ResourceFactory', '$routeParams','$uibModal', mifosX.controllers.CreateSelfServiceUserController]).run(["$log", function ($log) {
         $log.info("CreateSelfServiceUserController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

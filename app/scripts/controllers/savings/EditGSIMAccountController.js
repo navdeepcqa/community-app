@@ -157,7 +157,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditGSIMAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditGSIMAccountController]).run(function ($log) {
+    mifosX.ng.application.controller('EditGSIMAccountController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.EditGSIMAccountController]).run(["$log", function ($log) {
         $log.info("EditGSIMAccountController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

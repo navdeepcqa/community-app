@@ -61,7 +61,7 @@
         }
     });
 
-    mifosX.ng.application.controller('EditSurveyController', ['$scope', 'ResourceFactory', '$routeParams', '$location','WizardHandler', mifosX.controllers.EditSurveyController]).run(function ($log) {
+    mifosX.ng.application.controller('EditSurveyController', ['$scope', 'ResourceFactory', '$routeParams', '$location','WizardHandler', mifosX.controllers.EditSurveyController]).run(["$log", function ($log) {
         $log.info("EditSurveyController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

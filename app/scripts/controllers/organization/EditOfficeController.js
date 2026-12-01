@@ -33,7 +33,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('EditOfficeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditOfficeController]).run(function ($log) {
+    mifosX.ng.application.controller('EditOfficeController', ['$scope', '$routeParams', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.EditOfficeController]).run(["$log", function ($log) {
         $log.info("EditOfficeController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

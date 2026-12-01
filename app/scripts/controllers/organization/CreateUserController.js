@@ -76,7 +76,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateUserController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.CreateUserController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateUserController', ['$scope', 'ResourceFactory', '$location', mifosX.controllers.CreateUserController]).run(["$log", function ($log) {
         $log.info("CreateUserController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

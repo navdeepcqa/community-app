@@ -74,8 +74,8 @@
             };
         }
     });
-    mifosX.ng.application.controller('AttachMeetingController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AttachMeetingController]).run(function ($log) {
+    mifosX.ng.application.controller('AttachMeetingController', ['$scope', 'ResourceFactory', '$location', '$routeParams', 'dateFilter', mifosX.controllers.AttachMeetingController]).run(["$log", function ($log) {
         $log.info("AttachMeetingController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));
 

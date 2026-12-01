@@ -17,7 +17,7 @@
             }
         }
     });
-    mifosX.ng.application.filter('SearchFilter', [mifosX.filters.SearchFilter]).run(function ($log) {
+    mifosX.ng.application.filter('SearchFilter', [mifosX.filters.SearchFilter]).run(["$log", function ($log) {
         $log.info("SearchFilter filter initialized");
-    });
+    }]);
 }(mifosX.filters || {}));

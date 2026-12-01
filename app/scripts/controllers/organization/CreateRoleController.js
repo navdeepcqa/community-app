@@ -9,7 +9,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateRoleController', ['$scope', '$location', 'ResourceFactory', mifosX.controllers.CreateRoleController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateRoleController', ['$scope', '$location', 'ResourceFactory', mifosX.controllers.CreateRoleController]).run(["$log", function ($log) {
         $log.info("CreateRoleController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

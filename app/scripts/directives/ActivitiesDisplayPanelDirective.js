@@ -18,6 +18,6 @@
     });
 }(mifosX.directives || {}));
 
-mifosX.ng.application.directive("ngDisplaypanel", [mifosX.directives.ActivitiesDisplayPanelDirective]).run(function ($log) {
+mifosX.ng.application.directive("ngDisplaypanel", [mifosX.directives.ActivitiesDisplayPanelDirective]).run(["$log", function ($log) {
     $log.info("ActivitiesDisplayPanelDirective initialized");
-});
+}]);

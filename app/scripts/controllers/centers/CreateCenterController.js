@@ -88,7 +88,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('CreateCenterController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateCenterController]).run(function ($log) {
+    mifosX.ng.application.controller('CreateCenterController', ['$scope', 'ResourceFactory', '$location', 'dateFilter', mifosX.controllers.CreateCenterController]).run(["$log", function ($log) {
         $log.info("CreateCenterController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

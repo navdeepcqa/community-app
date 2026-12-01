@@ -33,9 +33,9 @@
 
     });
 
-    mifosX.ng.services.service('UIConfigService', ['$q','$http','$templateCache',mifosX.services.UIConfigService]).run(function ($log) {
+    mifosX.ng.services.service('UIConfigService', ['$q','$http','$templateCache',mifosX.services.UIConfigService]).run(["$log", function ($log) {
         $log.info("UIConfigService initialized");
 
-    });
+    }]);
 
 }(mifosX.services || {}));

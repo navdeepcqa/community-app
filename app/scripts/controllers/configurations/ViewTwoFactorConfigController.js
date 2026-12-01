@@ -36,8 +36,8 @@
 
     });
     mifosX.ng.application.controller('ViewTwoFactorConfigController', ['$scope', 'ResourceFactory',
-        mifosX.controllers.ViewTwoFactorConfigController]).run(function ($log) {
+        mifosX.controllers.ViewTwoFactorConfigController]).run(["$log", function ($log) {
         $log.info("ViewTwoFactorConfigController initialized");
-    });
+    }]);
 
 }(mifosX.controllers || {}));

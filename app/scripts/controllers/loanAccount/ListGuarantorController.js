@@ -48,6 +48,7 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            GuarantorViewCtrl.$inject = ['$scope', '$uibModalInstance', 'guarantorData', 'guarantorFundDetail'];
 
 
             scope.deleteGuarantor = function (id,fundId) {
@@ -77,9 +78,10 @@
                     $uibModalInstance.dismiss('cancel');
                 };
             };
+            GuarantorDeleteCtrl.$inject = ['$scope', '$uibModalInstance', 'id', 'fundId'];
         }
     });
-    mifosX.ng.application.controller('ListGuarantorController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.ListGuarantorController]).run(function ($log) {
+    mifosX.ng.application.controller('ListGuarantorController', ['$scope', '$routeParams', 'ResourceFactory', '$location', '$route', '$http', '$uibModal', 'dateFilter', 'API_VERSION', '$sce', '$rootScope', mifosX.controllers.ListGuarantorController]).run(["$log", function ($log) {
         $log.info("ListGuarantorController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -75,7 +75,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('MakerCheckerController', ['$scope', '$route', 'ResourceFactory', mifosX.controllers.MakerCheckerController]).run(function ($log) {
+    mifosX.ng.application.controller('MakerCheckerController', ['$scope', '$route', 'ResourceFactory', mifosX.controllers.MakerCheckerController]).run(["$log", function ($log) {
         $log.info("MakerCheckerController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -53,7 +53,7 @@
             };
         }
     });
-    mifosX.ng.application.controller('UserFormController', ['$scope', 'ResourceFactory', mifosX.controllers.UserFormController]).run(function ($log) {
+    mifosX.ng.application.controller('UserFormController', ['$scope', 'ResourceFactory', mifosX.controllers.UserFormController]).run(["$log", function ($log) {
         $log.info("UserFormController initialized");
-    });
+    }]);
 }(mifosX.controllers || {}));

@@ -158,7 +158,7 @@ export class WorkingDaysComponent implements OnInit {
                     type="radio"
                     name="validationPolicyId"
                     [value]="'' + data.id"
-                    [checked]="'' + validationPolicyId === '' + data.id"
+                    [checked]="validationPolicyId === '' + data.id"
                     (change)="validationPolicyId = '' + data.id"
                     [attr.aria-label]="'label.' + data.key | translate"
                   />
@@ -184,7 +184,11 @@ export class PasswordPreferencesComponent implements OnInit {
   private readonly api = inject(SettingsApi);
   private readonly bridge = inject(LegacyBridgeService);
   readonly dataOptions = signal<PasswordPolicy[]>([]);
-  /** A number from the template; a string once a radio is clicked (`value={{data.id}}`), as in the baseline body. */
+  /**
+   * A number from the template; a string once a radio is clicked (`value={{data.id}}`), as in the baseline body.
+   * AngularJS checks a radio only when the model strictly equals its string value, so the active policy (a number)
+   * shows no radio selected until the user picks one — the baseline does the same.
+   */
   validationPolicyId: number | string | undefined;
 
   ngOnInit(): void {

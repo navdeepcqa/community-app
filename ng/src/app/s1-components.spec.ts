@@ -220,7 +220,7 @@ describe('registerS1', () => {
       }),
     };
     registerS1({ module: () => module }, 'MifosX_Application', () => undefined);
-    expect(calls).toEqual(['mifosRoute', 'ngLocalStorage', 'ngPermissions', 'ngSession']);
+    expect(calls).toEqual(['mifosRoute', 'mifosLoginForm', 'mifosLoginResetPassword', 'ngLocalStorage', 'ngPermissions', 'ngSession']);
     expect(module.run).toHaveBeenCalled();
     expect(when.mock.calls.map((c) => c[0])).toEqual(S1_ROUTES.map((r) => r.path));
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

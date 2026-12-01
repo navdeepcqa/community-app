@@ -80,7 +80,7 @@ export const OFFICES_PER_PAGE = 15;
           </div>
           <br />
           <div class="clear"></div>
-          <div [hidden]="isTreeView()">
+          <div [class.ng-hide]="isTreeView()">
             <input
               #filterInput
               [ngModel]="filterText()"
@@ -118,7 +118,7 @@ export const OFFICES_PER_PAGE = 15;
               (pageChange)="page.set($event)"
             />
           </div>
-          <div [hidden]="!isTreeView()">
+          <div [class.ng-hide]="!isTreeView()">
             <mifos-office-tree [nodes]="tree()" [root]="true" />
           </div>
         </div>

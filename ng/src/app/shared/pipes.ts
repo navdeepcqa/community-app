@@ -75,3 +75,91 @@ export class PrettifyDataTableColumnPipe implements PipeTransform {
     return prettifyDataTableColumn(input);
   }
 }
+
+const STATUS_CLASSES: Record<string, string> = {
+  true: 'statusactive',
+  false: 'statusdeleted',
+  Active: 'statusactive',
+  'loanStatusType.submitted.and.pending.approval': 'statuspending',
+  'loanStatusType.approved': 'statusApproved',
+  'loanStatusType.active': 'statusactive',
+  'loanStatusType.overpaid': 'statusoverpaid',
+  'savingsAccountStatusType.submitted.and.pending.approval': 'statuspending',
+  'savingsAccountStatusType.approved': 'statusApproved',
+  'savingsAccountStatusType.active': 'statusactive',
+  'savingsAccountStatusType.activeInactive': 'statusactiveoverdue',
+  'savingsAccountStatusType.activeDormant': 'statusactiveoverdue',
+  'savingsAccountStatusType.matured': 'statusmatured',
+  'loanProduct.active': 'statusactive',
+  'clientStatusType.pending': 'statuspending',
+  'clientStatusType.closed': 'statusclosed',
+  'clientStatusType.rejected': 'statusrejected',
+  'clientStatusType.withdraw': 'statuswithdraw',
+  'clientStatusType.active': 'statusactive',
+  'clientStatusType.submitted.and.pending.approval': 'statuspending',
+  'clientStatusTYpe.approved': 'statusApproved',
+  'clientStatusType.transfer.in.progress': 'statustransferprogress',
+  'clientStatusType.transfer.on.hold': 'statustransferonhold',
+  'groupingStatusType.active': 'statusactive',
+  'groupingStatusType.pending': 'statuspending',
+  'groupingStatusType.submitted.and.pending.approval': 'statuspending',
+  'groupingStatusType.approved': 'statusApproved',
+  'shareAccountStatusType.submitted.and.pending.approval': 'statuspending',
+  'shareAccountStatusType.approved': 'statusApproved',
+  'shareAccountStatusType.active': 'statusactive',
+  'shareAccountStatusType.rejected': 'statusrejected',
+  'purchasedSharesStatusType.applied': 'statuspending',
+  'purchasedSharesStatusType.approved': 'statusApproved',
+  'purchasedSharesStatusType.rejected': 'statusrejected',
+  'charges.StatusType.active.true': 'statusactive',
+  'employees.StatusType.active.true': 'statusactive',
+};
+
+/** Port of app/scripts/filters/StatusLookup.js: status code/value → CSS class (`''` when unknown). */
+export function statusLookup(input: unknown): string {
+  return STATUS_CLASSES[String(input)] ?? '';
+}
+
+@Pipe({ name: 'statusLookup', standalone: true })
+export class StatusLookupPipe implements PipeTransform {
+  transform(input: unknown): string {
+    return statusLookup(input);
+  }
+}
+
+/** Port of app/scripts/filters/UrlToString.js: keeps characters between 'A' and 'z' (`/viewclient/2` → `viewclient`). */
+export function urlToString(input: string): string {
+  let out = '';
+  for (const ch of input) {
+    if (ch >= 'A' && ch <= 'z') {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+@Pipe({ name: 'urlToString', standalone: true })
+export class UrlToStringPipe implements PipeTransform {
+  transform(input: string): string {
+    return urlToString(input ?? '');
+  }
+}
+
+/** AngularJS `number` filter (default fraction size: up to 3 decimals, grouping with commas). */
+export function angularNumber(value: unknown): string {
+  if (value === null || value === undefined || value === '' || isNaN(Number(value))) {
+    return '';
+  }
+  return Number(value).toLocaleString('en-US', { maximumFractionDigits: 3 });
+}
+
+/** Uses the legacy `number` filter during the hybrid (locale-aware like the baseline), else `angularNumber`. */
+@Pipe({ name: 'ngNumber', standalone: true, pure: false })
+export class AngularNumberPipe implements PipeTransform {
+  private readonly bridge = inject(LegacyBridgeService);
+  transform(value: unknown): string {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const legacy = this.bridge.get<any>('$filter');
+    return legacy ? legacy('number')(value) : angularNumber(value);
+  }
+}

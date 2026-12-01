@@ -68,7 +68,7 @@ class TreeState {
           } @else {
             <span [class]="node.selected || ''" (click)="selectNodeLabel(node)">{{ node.name }}</span>
           }
-          <div [hidden]="!!node.collapsed">
+          <div [class.ng-hide]="!!node.collapsed">
             <mifos-office-tree [nodes]="node.children" [root]="false" [state]="state()" />
           </div>
         </li>

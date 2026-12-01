@@ -78,7 +78,7 @@ import { Office, OfficesApi } from './offices.api';
                 </div>
               </div>
 
-              <div class="form-group" [hidden]="isEdit() && isHeadOffice()">
+              <div class="form-group" [class.ng-hide]="isEdit() && isHeadOffice()">
                 <label class="control-label col-sm-2" for="parentId"
                   >{{ 'label.input.parentoffice' | translate }}<span class="required">*</span></label
                 >

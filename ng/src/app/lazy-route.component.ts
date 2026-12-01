@@ -24,6 +24,14 @@ export const SCREENS: Record<string, () => Promise<Type<unknown>>> = {
   'office-list': () => import('./features/offices/office-list.component').then((m) => m.OfficeListComponent),
   'office-edit': () => import('./features/offices/office-edit.component').then((m) => m.OfficeEditComponent),
   'office-view': () => import('./features/offices/office-view.component').then((m) => m.OfficeViewComponent),
+  home: () => import('./features/home/home.component').then((m) => m.HomeComponent),
+  'rich-dashboard': () => import('./features/dashboard/rich-dashboard.component').then((m) => m.RichDashboardComponent),
+  tasks: () => import('./features/tasks/tasks.component').then((m) => m.TasksComponent),
+  'nav-offices': () => import('./features/navigation/nav-offices.component').then((m) => m.NavOfficesComponent),
+  profile: () => import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+  help: () => import('./features/help/help.component').then((m) => m.HelpComponent),
+  notifications: () => import('./features/notifications/notifications.component').then((m) => m.NotificationsComponent),
+  login: () => import('./features/login/login-route.component').then((m) => m.LoginRouteComponent),
 };
 
 let featureInjector: Promise<EnvironmentInjector> | null = null;

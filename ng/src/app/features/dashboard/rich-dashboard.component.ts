@@ -164,7 +164,7 @@ export const BAR_MARKUP =
           <strong>{{ 'label.heading.dashboard' | translate }}</strong>
           <div class="btn-group pull-right">
             <label class="btn btn-primary" (click)="switchToHome()"><i class="fa fa-home"></i>&nbsp;&nbsp;{{ 'label.heading.home' | translate }}</label>
-            <label class="btn btn-primary active"><i class="fa fa-tachometer"></i>&nbsp;&nbsp;{{ 'label.heading.dashboard' | translate }}</label>
+            <label class="btn btn-primary"><i class="fa fa-tachometer"></i>&nbsp;&nbsp;{{ 'label.heading.dashboard' | translate }}</label>
           </div>
         </h3>
         <hr />

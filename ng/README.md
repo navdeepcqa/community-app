@@ -25,7 +25,8 @@ npm run test:tools  # node --test for the index.html patch tool
 | `src/app/features/feature-providers.ts` | HttpClient + API interceptor, ngx-translate, screen services (lazy, own environment injector). |
 | `src/app/core/` | Shared services: API config (BR-1), session/auth header (BR-2), permissions (BR-3), translations (BR-5), API errors + interceptor (BR-7, BR-8), local storage with baseline keys (BR-9), legacy bridge. |
 | `src/app/shared/` | Shared pipes/directives/components ported from the legacy ones: `dateFormat`, `dotRemove`, `prettifyDataTableColumn`, `[mifosHasPermission]`, `<mifos-form-validate>`, `<mifos-api-validate>`, `select[mifosChosen]`, `input[mifosDatePop]`, `<mifos-pagination>`. |
-| `src/app/features/offices/` | Slice S1 screens: Offices list/tree, create, edit, view. |
+| `src/app/login/` | Sign-in forms rendered at start-up (index.html), legacy translate filter, HTTP loaded on submit. |
+| `src/app/features/` | Slice S1 screens: offices, home, rich dashboard, tasks, navigation, profile, help, notifications, `#/login`. |
 
 ## How a migrated route works (S1 onward)
 
@@ -54,12 +55,25 @@ the legacy `$http` defaults (sign-in itself is still AngularJS), the legacy erro
    legacy Bootstrap 3 markup and classes (same look), ng-bootstrap components are used where a widget is needed (the date
    picker), and the few popup rules they need are injected scoped (`ngb-datepicker.mifos-date-pop`). Bootstrap 5 global
    CSS is switched on in S10.
-2. **Sign-in, home, navigation and the top menu stay in AngularJS for now.** They live in `index.html`/MainController,
-   not in route views, and every legacy screen depends on them. The shared Angular services read the same session and
-   storage, so both sides stay consistent. They move with S10 (or an S1b follow-up).
+2. **The application shell stays AngularJS until S10.** The top navigation (hover menus BR-6, user menu, language
+   switch, global search, notifications bell, idle logout BR-4) lives in `index.html`/MainController and every legacy
+   screen depends on its scope (`currentSession`, `optlang`, `searchCriteria`, `logout()`, ...). Moving it now would
+   destabilise all ~340 legacy screens, so it moves when they are gone (S10). Sign-in itself is Angular
+   (`login/login.components.ts`, `core/auth.service.ts`) and hands the session to the shell through the same
+   `$rootScope` events and storage keys as the legacy AuthenticationService.
 3. **Exact locale formatting during the hybrid.** `dateFormat` uses the legacy `dateFilter` when AngularJS is present,
    so dates follow the user's language exactly like the baseline (tmhDynamicLocale); it falls back to Angular `formatDate`.
 4. **jQuery Chosen is kept for parent-office selects** (`select[mifosChosen]`), so the searchable combobox and its DOM
    (`#parentId_chosen`) stay identical for users and existing tests. Replaced in S10.
-5. **Bundle budget** raised to 450 kB warning / 600 kB error (initial, raw): ng-bootstrap, ngx-translate and forms add
+5. **`#/expertsearch` stays on the legacy router.** In the baseline it points to `views/expertsearch.html`, which does
+   not exist (404), so the previous screen stays on display. There is no screen to migrate; leaving the route
+   untouched keeps that behaviour identical. (The activity search lives on the home page and is migrated there.)
+6. **nvd3 charts** (rich dashboard) are drawn by the legacy `angularjs-nvd3-directives`, compiled into an isolated
+   AngularJS scope by `LegacyChartComponent`, so the SVG is identical; a maintained Angular chart library replaces them
+   in S10.
+7. **ui-bootstrap look-alikes.** Tabs, collapse, modal and typeahead are small Angular components that emit the exact
+   ui-bootstrap 1.3.2 Bootstrap 3 markup (`shared/ui-bootstrap.ts`), and hidden parts use AngularJS's `ng-hide` class,
+   so the legacy stylesheet renders them exactly as before. Templates keep whitespace (`preserveWhitespaces`) like
+   AngularJS, so inline buttons keep their spacing.
+8. **Bundle budget** raised to 450 kB warning / 600 kB error (initial, raw): ng-bootstrap, ngx-translate and forms add
    ~105 kB gzip on top of ~4 MB of legacy scripts (spec §17 allows hybrid slices +15 %).

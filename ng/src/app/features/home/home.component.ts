@@ -11,6 +11,8 @@ import { SEARCH_PARAMS, searchRoute } from './expert-search';
  * - signed in: the role's home page from `currentSession.user.getHomePageIdentifier()` (MainController, roleMap):
  *   `superuser` (welcome, Home/Dashboard switch, activity search, navigation guide, logo), `default` (same without the
  *   switch), `branchmanager` and `funder` (empty pages in the baseline).
+ *   The Home/Dashboard labels are not highlighted: the baseline uses `btn-radio`, which ui-bootstrap 1.3 no longer
+ *   recognises (only `uib-btn-radio`), so neither label gets the `active` class.
  */
 @Component({
   selector: 'mifos-home',
@@ -30,7 +32,7 @@ import { SEARCH_PARAMS, searchRoute } from './expert-search';
             <h3 class="paddedleft">
               <strong>{{ 'label.heading.welcome' | translate }}, {{ userName() }}</strong>
               <div class="btn-group pull-right">
-                <label class="btn btn-primary active"><i class="fa fa-home"></i>&nbsp;&nbsp;{{ 'label.heading.home' | translate }}</label>
+                <label class="btn btn-primary"><i class="fa fa-home"></i>&nbsp;&nbsp;{{ 'label.heading.home' | translate }}</label>
                 <label class="btn btn-primary" (click)="switchToDashboard()"><i class="fa fa-tachometer"></i>&nbsp;&nbsp;{{ 'label.heading.dashboard' | translate }}</label>
               </div>
             </h3>

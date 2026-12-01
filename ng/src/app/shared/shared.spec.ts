@@ -124,3 +124,24 @@ describe('ApiValidateComponent.argsOf (translation params parity — ContextQA c
     expect(args['0']).toBe(100);
   });
 });
+
+describe('recoverFromStaleChunk (deploy while a page is open — ContextQA run 953)', () => {
+  it('reloads once per served build on a chunk-load failure, then rethrows', async () => {
+    const { recoverFromStaleChunk, isChunkLoadError, STALE_CHUNK_RELOAD_KEY } = await import('../core/stale-chunk');
+    const store: Record<string, string> = {};
+    const win = {
+      location: { reload: vi.fn() } as unknown as Location,
+      sessionStorage: { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => (store[k] = v) } as unknown as Storage,
+    };
+    const doc = document.implementation.createHTMLDocument('t');
+    const meta = doc.createElement('meta'); meta.name = 'build'; meta.content = 'abc12345'; doc.head.appendChild(meta);
+    const err = new TypeError('Failed to fetch dynamically imported module: https://x/chunk-AAA.js');
+    expect(isChunkLoadError(err)).toBe(true);
+    expect(recoverFromStaleChunk(err, win, doc)).toBe(true);
+    expect(win.location.reload).toHaveBeenCalledTimes(1);
+    expect(store[STALE_CHUNK_RELOAD_KEY]).toBe('abc12345');
+    expect(() => recoverFromStaleChunk(err, win, doc)).toThrow(err);
+    expect(win.location.reload).toHaveBeenCalledTimes(1);
+    expect(() => recoverFromStaleChunk(new Error('boom'), win, doc)).toThrow('boom');
+  });
+});

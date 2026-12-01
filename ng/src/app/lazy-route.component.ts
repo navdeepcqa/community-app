@@ -1,3 +1,4 @@
+import { recoverFromStaleChunk } from './core/stale-chunk';
 import {
   Component,
   ComponentRef,
@@ -43,6 +44,11 @@ export function loadFeatureInjector(parent: EnvironmentInjector): Promise<Enviro
       const injector = createEnvironmentInjector(featureProviders(), parent, 'mifos-features');
       injector.get(LanguageSyncService).start();
       return injector;
+    },
+    (error: unknown) => {
+      // Do not cache a failed load: a later attempt (after recovery) must be able to retry.
+      featureInjector = null;
+      throw error;
     },
   );
   return featureInjector;
@@ -102,15 +108,24 @@ export class LazyRouteComponent implements OnChanges, OnDestroy {
       console.error('[mifos-ng] unknown screen', screen);
       return;
     }
-    Promise.all([loadFeatureInjector(this.parentInjector), load()]).then(([environmentInjector, type]) => {
-      if (this.loadedFor !== screen) {
-        return;
-      }
-      this.vcr.clear();
-      this.ref = this.vcr.createComponent(type, { environmentInjector });
-      this.applyInputs();
-      this.ref.changeDetectorRef.detectChanges();
-    });
+    Promise.all([loadFeatureInjector(this.parentInjector), load()])
+      .then(([environmentInjector, type]) => {
+        if (this.loadedFor !== screen) {
+          return;
+        }
+        this.vcr.clear();
+        this.ref = this.vcr.createComponent(type, { environmentInjector });
+        this.applyInputs();
+        this.ref.changeDetectorRef.detectChanges();
+      })
+      .catch((error: unknown) => {
+        this.loadedFor = null;
+        try {
+          recoverFromStaleChunk(error);
+        } catch (unrecovered) {
+          console.error('[mifos-ng] could not load screen', screen, unrecovered);
+        }
+      });
   }
 
   ngOnDestroy(): void {

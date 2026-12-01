@@ -1,4 +1,5 @@
 import { LowerCasePipe, UpperCasePipe } from '@angular/common';
+import { recoverFromStaleChunk } from '../core/stale-chunk';
 import { Component, ElementRef, EnvironmentInjector, Injectable, OnInit, inject, signal } from '@angular/core';
 import { LegacyBridgeService } from '../core/legacy-bridge.service';
 import { loadFeatureInjector } from '../lazy-route.component';
@@ -41,9 +42,17 @@ export class LoginState {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async services(): Promise<{ auth: any; api: any }> {
-    const injector = await loadFeatureInjector(this.env);
-    const [{ AuthService }, { ApiService }] = await Promise.all([import('../core/auth.service'), import('../core/api.service')]);
-    return { auth: injector.get(AuthService), api: injector.get(ApiService) };
+    try {
+      const injector = await loadFeatureInjector(this.env);
+      const [{ AuthService }, { ApiService }] = await Promise.all([import('../core/auth.service'), import('../core/api.service')]);
+      return { auth: injector.get(AuthService), api: injector.get(ApiService) };
+    } catch (error) {
+      // A page opened on the previous release asks for chunks that are gone after a deploy (ContextQA run 953:
+      // Sign In stuck on "loading…"). Reload once onto the new build; otherwise surface the error.
+      this.load.set(false);
+      recoverFromStaleChunk(error);
+      throw error;
+    }
   }
 
   listen(): void {

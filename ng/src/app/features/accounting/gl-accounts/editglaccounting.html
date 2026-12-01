@@ -1,0 +1,77 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li><a href="#/accounting_coa">{{ ('label.anchor.coa') | translate }}</a></li>
+        <li><a href="#/viewglaccount/{{ s.glAccountId }}">{{ s.formData?.name }}</a></li>
+        <li class="active">{{ ('label.anchor.editglaccount') | translate }}</li>
+    </ul>
+    <mifos-api-validate />
+    <form name="editglaccountingform" novalidate="" class="card form-horizontal well" #editglaccountingform="ngForm" (ngSubmit)="attempted['editglaccountingform'] = true; editglaccountingform.valid && (s.submit?.())">
+        <fieldset>
+            <legend>{{ ('label.heading.editglaccount') | translate }}</legend>
+			<div class="form-group">
+				<label class="control-label col-sm-2 " for="type">{{ ('label.input.accounttype') | translate }}
+				</label>
+				<div class="col-sm-2">
+					<select id="type" class="form-control" required="required" [ngModel]="(s.formData?.type) ?? null" (ngModelChange)="s.$set?.('formData.type', $event); s.changeType?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let accountType of s.accountTypes" [ngValue]="accountType?.id">{{ (accountType?.code) | translate }}</option>
+					</select>
+				</div>
+				<label class="control-label col-sm-4" for="parentId">{{ ('label.input.parent') | translate }}</label>
+				<div class="col-sm-2">
+					<select id="parentId" class="form-control" [ngModel]="(s.formData?.parentId) ?? null" (ngModelChange)="s.$set?.('formData.parentId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectparent') | translate }}</option><option *ngFor="let headerType of s.headerTypes" [ngValue]="headerType?.id">{{ headerType?.name }}</option>
+						
+					</select>
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="control-label col-sm-2 ">{{ ('label.input.glcode') | translate }}<span class="required">*</span></label>
+				<div class="col-sm-2">
+					<input type="text" id="glCode" name="glCode" [mifosAutofocus]="true" class="form-control" required late-Validate [ngModel]="s.formData?.glCode" (ngModelChange)="s.$set?.('formData.glCode', $event)" />
+				</div>
+				<div class="col-sm-2 ">
+					<mifos-form-validate [control]="null" />
+				</div>
+				<label class="control-label col-sm-2">{{ ('label.input.accountname') | translate }}<span class="required">*</span></label>
+				<div class="col-sm-2">
+					<input id="name" type="text" name="name" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+				</div>
+				<div class="col-sm-2">
+					<mifos-form-validate [control]="null" />
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="control-label col-sm-2 " for="usage">{{ ('label.input.accountusage') | translate }}</label>
+
+				<div class="col-sm-2">
+					<select id="usage" class="form-control" required="required" [ngModel]="(s.formData?.usage) ?? null" (ngModelChange)="s.$set?.('formData.usage', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let usageType of s.usageTypes" [ngValue]="usageType?.id">{{ (usageType?.code) | translate }}</option>
+					</select>
+				</div>
+				<label class="control-label col-sm-4 " for="tagId">{{ ('label.input.tag') | translate }}</label>
+				<div class="col-sm-2">
+					<select id="tagId" class="form-control" [ngModel]="(s.formData?.tagId) ?? null" (ngModelChange)="s.$set?.('formData.tagId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selecttag') | translate }}</option><option *ngFor="let type of s.types" [ngValue]="type?.id">{{ type?.name }}</option>
+						
+					</select>          </div>
+			</div>
+			<div class="form-group">
+				<label class="control-label col-sm-2" for="manualEntriesAllowed">{{ ('label.input.manualentriesallowed') | translate }}</label>
+
+				<div class="col-sm-3">
+					<label class="checkbox">
+						<input id="manualEntriesAllowed" type="checkbox" [ngModel]="s.formData?.manualEntriesAllowed" (ngModelChange)="s.$set?.('formData.manualEntriesAllowed', $event)" [ngModelOptions]="{ standalone: true }">
+					</label>
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="control-label col-sm-2" for="description">{{ ('label.input.description') | translate }}</label>
+			
+			    <div class="col-sm-8">
+			        <textarea id="description" name="description" rows="8" class="form-control" cols="" [ngModel]="s.formData?.description" (ngModelChange)="s.$set?.('formData.description', $event)"></textarea>
+			    </div>
+			</div>
+            <div class="col-md-offset-5">
+                <a id="cancel" href="#/viewglaccount/{{ s.glAccountId }}" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+                <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_GLACCOUNT'">{{ ('label.button.save') | translate }}</button>
+            </div>
+        </fieldset>
+    </form>
+</div>

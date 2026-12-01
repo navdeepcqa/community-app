@@ -1,0 +1,49 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li><a href="#/accounts_closure">{{ ('label.anchor.accountsclosure') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.createclosure') | translate }}</li>
+    </ul>
+    <div class="card">
+    	<div class="content">
+    		<div class="toolbar">
+    			<h4>{{ ('label.heading.createclosure') | translate }}</h4>
+    		</div>
+    		<br />
+    		<form name="createclosureform" novalidate="" class="form-horizontal" #createclosureform="ngForm" (ngSubmit)="s.submit?.()">
+    		    <mifos-api-validate />
+    		    <div class="form-group">
+    		        <label class="control-label col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
+    		
+    		        <div class="col-sm-3">
+    		            <select [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event); s.updateLastClosed?.(s.formData.officeId)" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+    		                
+    		            </select>
+                        <mifos-form-validate [control]="createclosureform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['createclosureform'] || createclosureform?.submitted)" />
+    		            <span [class.ng-hide]="!(s.lastClosed)">{{ ('label.input.previouslyclosedon') | translate }} - {{ (s.lastClosed) | ngjs:'DateFormat' }}</span>
+    		        </div>
+    		    </div>
+    		
+    		    <div class="form-group">
+    		        <label class="control-label col-sm-2">{{ ('label.input.closingdate') | translate }}<span class="required">*</span></label>
+    		
+    		        <div class="col-sm-3">
+    		            <input class="form-control" id="closingDate" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" [ngModel]="s.first?.date" (ngModelChange)="s.$set?.('first.date', $event)" [ngModelOptions]="{ standalone: true }" />
+    		        </div>
+    		    </div>
+    		
+    		    <div class="form-group">
+    		        <label class="control-label col-sm-2">{{ ('label.input.comments') | translate }}</label>
+    		
+    		        <div class="col-sm-3">
+    		            <textarea rows="2" class="form-control" [ngModel]="s.formData?.comments" (ngModelChange)="s.$set?.('formData.comments', $event)" [ngModelOptions]="{ standalone: true }"></textarea>
+    		        </div>
+    		    </div>
+    		    <div class="col-md-offset-3">
+    		        <a id="cancel" href="#/accounts_closure" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+    		        <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_GLCLOSURE'">{{ ('label.button.save') | translate }}</button>
+    		    </div>
+    		</form>
+    	</div>
+    </div>
+</div>

@@ -1,0 +1,196 @@
+<div class="content-container">
+        <ul *ngIf="s.productName == null" class="breadcrumb">
+            <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+            <li class="active">{{ ('label.anchor.viewtransaction') | translate }}</li>
+        </ul>
+        <ul *ngIf="s.productName != null" class="breadcrumb">
+            <li *ngIf="s.groupId != null"><a href="#/viewgroup/{{ s.groupId }}">{{ s.groupName }}</a></li>
+            <li *ngIf="s.clientId != null"><a href="#/viewclient/{{ s.clientId }}">{{ s.clientName }}</a></li>
+            <li class="active">{{ s.productName }}({{ s.accountNo }})</li>
+            <li class="active">{{ ('label.anchor.journalentries') | translate }}</li>
+        </ul>
+         <ng-template mifosModalTemplate="confirmation.html" let-m>
+            <div class="modal-header silver">
+                <h3 class="bolder">{{ ('label.transactionreverse') | translate }}</h3>
+                <h4><strong class="required">{{ ('label.heading.transactionnumber') | translate }}&nbsp;:&nbsp;&nbsp;<b>{{ m.transactionnumber }}</b></strong>
+                </h4>
+            </div>
+            <div class="modal-footer">
+                <mifos-api-validate />
+                <br>
+                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-primary" (click)="m.redirect?.(); null">{{ ('label.button.redirecttonewtrx') | translate }}
+                </button>
+            </div>
+        </ng-template>
+        <ng-template mifosModalTemplate="viewjournalentry.html" let-m>
+            <div class="modal-header silver">
+                <h3 class="bolder">{{ ('label.heading.viewjournalentry') | translate }}</h3>
+                <legend></legend>
+                <table class="modalwidth600">
+                    <tbody><tr>
+                        <td class="width31">{{ ('label.input.office') | translate }}</td>
+                        <td>{{ m.transaction?.officeName }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.entryid') | translate }}</td>
+                        <td>{{ m.transaction?.id }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.transactionid') | translate }}</td>
+                        <td>{{ m.transaction?.transactionId }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.transactiondate') | translate }}</td>
+                        <td>{{ (m.transaction?.transactionDate) | ngjs:'DateFormat' }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.type') | translate }}</td>
+                        <td>{{ m.transaction?.glAccountType?.value }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.account') | translate }}</td>
+                        <td>{{ m.transaction?.glAccountName }}({{ m.transaction?.glAccountCode }})</td>
+                    </tr>
+                    <tr>
+                        <td>{{ (m.transaction?.entryType?.code) | translate }}</td>
+                        <td>{{ m.transaction?.currency?.displaySymbol }}&nbsp;{{ (m.transaction?.amount) | ngjs:'number' }}</td>
+                    </tr>
+                    <tr [class.ng-hide]="!(m.transaction?.referenceNumber)">
+                        <td>{{ ('label.input.referencenumber') | translate }}</td>
+                        <td>{{ m.transaction?.referenceNumber }}</td>
+                    </tr>
+                    <tr [class.ng-hide]="!(m.transaction?.comments)">
+                        <td>{{ ('label.input.comments') | translate }}</td>
+                        <td>{{ m.transaction?.comments }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.heading.paymentdetails') | translate }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.paymentypeid') | translate }}</td>
+                        <td> {{ m.transaction?.transactionDetails?.paymentDetails?.paymentType?.name }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.accnum') | translate }}</td>
+                        <td>{{ m.transaction?.transactionDetails?.paymentDetails?.accountNumber }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.checknumber') | translate }}</td>
+                        <td>{{ m.transaction?.transactionDetails?.paymentDetails?.checkNumber }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.routingcode') | translate }}</td>
+                        <td>{{ m.transaction?.transactionDetails?.paymentDetails?.routingCode }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.receiptnumber') | translate }}</td>
+                        <td>{{ m.transaction?.transactionDetails?.paymentDetails?.receiptNumber }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.input.banknumber') | translate }}</td>
+                        <td>{{ m.transaction?.transactionDetails?.paymentDetails?.bankNumber }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.createdby') | translate }}</td>
+                        <td>{{ m.transaction?.createdByUserName }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.createdon') | translate }}</td>
+                        <td>{{ (m.transaction?.createdDate) | ngjs:'DateFormat' }}</td>
+                    </tr>
+                </tbody></table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+            </div>
+        </ng-template>
+        <ng-template mifosModalTemplate="reverseTransaction.html" let-m>
+            <div class="modal-header silver">
+                <h3 class="bolder">{{ ('label.heading.reverse') | translate }}</h3>
+            </div>
+            <div class="modal-body">
+                <mifos-api-validate />
+                <br>
+                <div class="form-group">
+                    <label class="control-label col-sm-2">{{ ('label.input.comments') | translate }}</label>
+                    <textarea rows="4" [ngModel]="m.data?.reverseComments" (ngModelChange)="m.data.reverseComments = $event" [ngModelOptions]="{ standalone: true }"></textarea>
+                </div>
+                <br>
+                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-primary" (click)="m.reverse?.(); null">{{ ('label.button.reverse') | translate }}</button>
+            </div>
+        </ng-template>
+        <div class="card">
+            <div class="content">
+                <div *ngIf="s.clientId != null" class="alert alert-success" role="alert">These journal entries were created by the portfolio  transaction with the following details: <br> Client Loan transaction with Id : {{ s.journalEntryTransactionId }} </div>
+                <div *ngIf="s.groupId != null" class="alert alert-success" role="alert">These journal entries were created by the portfolio  transaction with the following details: <br> Group Loan transaction with Id : {{ s.journalEntryTransactionId }} </div>
+               <div class="toolbar">
+                    <div class="col-md-11">
+                        <span>
+                            <strong class="h4">{{ ('label.heading.transactionnumber') | translate }}&nbsp;-&nbsp;{{ s.transactionNumber }}</strong>
+                            <div class="pull-right" [class.ng-hide]="!(s.manualEntry)">
+                                <span class="required" [class.ng-hide]="!(!s.flag)"><strong>{{ ('label.transactionisreversedonce') | translate }}</strong></span>
+                                <div class="btn-group">
+                                    <a [class.ng-hide]="!(s.flag)" (click)="s.reverseTransaction?.(s.transactionNumber); null" class="btn btn-primary" [mifosHasPermission]="'REVERSE_JOURNALENTRY'"><i class="fa fa-undo "></i>&nbsp;&nbsp;{{ ('label.button.reverse') | translate }}</a>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <table class="table">
+                            <tbody><tr>
+                                <td class="width14"><label>{{ ('label.input.office') | translate }}</label></td>
+                                <td class="width36">{{ s.transactions?.[0]?.officeName }}</td>
+                                <td class="width19"><label>{{ ('label.input.transactiondate') | translate }}</label></td>
+                                <td class="width31">{{ (s.transactions?.[0]?.transactionDate) | ngjs:'DateFormat' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="width14"><label>{{ ('label.createdby') | translate }}</label></td>
+                                <td class="width36">{{ s.transactions?.[0]?.createdByUserName }}</td>
+                                <td class="width19"><label>{{ ('label.createdon') | translate }}</label></td>
+                                <td class="width31">{{ (s.transactions?.[0]?.createdDate) | ngjs:'DateFormat' }}</td>
+                            </tr>
+                        </tbody></table>
+                    </div>
+                    <div class="col-md-12">
+                        <table class="table">
+                            <thead>
+                            <tr class="graybg">
+                                <th>{{ ('label.heading.entryid') | translate }}</th>
+                                <th>{{ ('label.heading.type') | translate }}</th>
+                                <th>{{ ('label.heading.account') | translate }}</th>
+                                <th>{{ ('label.heading.debit') | translate }}</th>
+                                <th>{{ ('label.heading.credit') | translate }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngFor="let transaction of s.transactions; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                                <td class="pointer" (click)="s.showTransaction?.(transaction); null">{{ transaction?.id }}</td>
+                                <td class="pointer" (click)="s.showTransaction?.(transaction); null">{{ transaction?.glAccountType?.value }}</td>
+                                <td class="pointer" (click)="s.showTransaction?.(transaction); null">{{ transaction?.glAccountName }}({{ transaction?.glAccountCode }})</td>
+                                <td class="pointer" (click)="s.showTransaction?.(transaction); null">
+                                    <div [class.ng-hide]="!(transaction?.entryType?.value == 'DEBIT')">
+                                        {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
+                                    </div>
+                                </td>
+                                <td class="pointer" (click)="s.showTransaction?.(transaction); null">
+                                    <div [class.ng-hide]="!(transaction?.entryType?.value == 'CREDIT')">
+                                        {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div *ngIf="s.productName != null" class="center">
+                        <a href="#/viewloanaccount/{{ s.loanId }}" class="btn btn-primary center"><i class=""></i>{{ ('label.button.back') | translate }}</a></div>
+                </div>
+            </div>
+        </div>
+</div>
+

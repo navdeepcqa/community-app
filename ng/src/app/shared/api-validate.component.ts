@@ -46,7 +46,13 @@ export class ApiValidateComponent {
 
   argsOf(error: { args?: { params: { value: unknown }[] } }): Record<string, unknown> {
     const out: Record<string, unknown> = {};
-    (error.args?.params ?? []).forEach((p, i) => (out[String(i)] = p.value));
+    (error.args?.params ?? []).forEach((p, i) => {
+      out[String(i)] = p.value;
+      // Translations use AngularJS expressions such as {{params[0].value}}. ngx-translate's parser resolves dotted
+      // paths and treats `params[0]` as one key, so expose each param under that literal key as well
+      // (ContextQA case 120: "cannot be over {{params[0].value}} characters" was shown un-interpolated).
+      out[`params[${i}]`] = p;
+    });
     return { ...out, params: error.args?.params ?? [] };
   }
 }

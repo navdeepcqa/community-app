@@ -115,3 +115,12 @@ describe('trimmedUsername (ngTrim parity — ContextQA case 245)', () => {
     expect(trimmedUsername(undefined)).toBeUndefined();
   });
 });
+
+describe('ApiValidateComponent.argsOf (translation params parity — ContextQA case 120)', () => {
+  it('exposes params[i] so {{params[0].value}} interpolates in ngx-translate', async () => {
+    const { ApiValidateComponent } = await import('./api-validate.component');
+    const args = ApiValidateComponent.prototype.argsOf.call({}, { args: { params: [{ value: 100 }] } });
+    expect((args['params[0]'] as { value: number }).value).toBe(100);
+    expect(args['0']).toBe(100);
+  });
+});

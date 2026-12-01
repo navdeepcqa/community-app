@@ -1,0 +1,89 @@
+<div class="content-container">
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ 'label.heading.guarantor' | translate }}</h4>
+            </div>
+            <br />
+            <form class="form-horizontal" name="editguaratorform" novalidate="" (ngSubmit)="editguaratorform.valid && (submit())" #editguaratorform="ngForm">
+                <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                <fieldset>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.relationship' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <select id="relationshipType" [ngModel]="(formData?.relationshipType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.relationshipType = $event" [compareWith]="ngjsEq">
+                                <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
+                            <option *ngFor="let type of template?.allowedClientRelationshipTypes" [ngValue]="type.id">{{ type?.name }}</option></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2" for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
+
+                        <div class="col-sm-3">
+                            <input type="text" id="firstname" name="firstname" [ngModel]="formData?.firstname" (ngModelChange)="formData.firstname = $event" required late-Validate />
+                            <mifos-form-validate [control]="editguaratorform?.controls?.['firstname']" [submitted]="editguaratorform?.submitted"></mifos-form-validate>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.lastname' | translate }}<span class="required">*</span></label>
+
+                        <div class="col-sm-3">
+                            <input id="lastname" name="lastname" type="text" [ngModel]="formData?.lastname" (ngModelChange)="formData.lastname = $event" required late-Validate />
+                            <mifos-form-validate [control]="editguaratorform?.controls?.['lastname']" [submitted]="editguaratorform?.submitted"></mifos-form-validate>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.dob' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input mifosDatePop id="dob" type="text" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.address' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input id="addressline1" type="text" placeholder="Line 1" [ngModel]="formData?.addressLine1" (ngModelChange)="formData.addressLine1 = $event" [ngModelOptions]="{standalone: true}"><br />
+                            <input id="addressline2" type="text" placeholder="Line 2" [ngModel]="formData?.addressLine2" (ngModelChange)="formData.addressLine2 = $event" [ngModelOptions]="{standalone: true}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.city' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input id="city" type="text" [ngModel]="formData?.city" (ngModelChange)="formData.city = $event" [ngModelOptions]="{standalone: true}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.zip' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input id="zip" type="text" [ngModel]="formData?.zip" (ngModelChange)="formData.zip = $event" [ngModelOptions]="{standalone: true}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.mobile' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input id="mobile" type="text" [ngModel]="formData?.mobile" (ngModelChange)="formData.mobile = $event" [ngModelOptions]="{standalone: true}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-sm-2">{{ 'label.input.residence' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input id="residence" type="text" [ngModel]="formData?.residence" (ngModelChange)="formData.residence = $event" [ngModelOptions]="{standalone: true}">
+                        </div>
+                    </div>
+                    <div class="col-md-offset-2 paddedleft120">
+                        <a id="cancel" href="#/listguarantors/{{ template?.loanId }}" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                        <button id="save" type="submit" [mifosHasPermission]="'UPDATE_GUARANTOR'" class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>
+
+

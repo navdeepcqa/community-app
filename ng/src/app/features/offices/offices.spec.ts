@@ -142,3 +142,18 @@ describe('offices components', () => {
     expect(navigate).toHaveBeenCalledWith('/viewoffice/2');
   });
 });
+
+describe('office form ngTrim parity', () => {
+  it('trims name/externalId in the command and treats whitespace-only name as missing', async () => {
+    const { createOfficeForm, officeCommand } = await import('./office-form');
+    const form = createOfficeForm();
+    form.controls.name.setValue('   ');
+    expect(form.controls.name.hasError('required')).toBe(true);
+    form.controls.name.setValue('  S1 Trim  ');
+    form.controls.externalId.setValue('  EXT-1 ');
+    expect(form.controls.name.valid).toBe(true);
+    const cmd = officeCommand(form, { locale: 'en', dateFormat: 'dd MMMM yyyy', formatDate: () => '01 December 2026', includeParent: false });
+    expect(cmd.name).toBe('S1 Trim');
+    expect(cmd.externalId).toBe('EXT-1');
+  });
+});

@@ -139,7 +139,7 @@ export class OfficeListComponent implements OnInit {
   readonly filterText = signal('');
   readonly page = signal(1);
 
-  readonly filtered = computed(() => orderByName(this.offices()).filter((o) => matchesFilter(o, this.filterText())));
+  readonly filtered = computed(() => orderByName(this.offices()).filter((o) => matchesFilter(o, this.filterText().trim())));
   readonly pageRows = computed(() => {
     const start = (this.page() - 1) * this.perPage;
     return this.filtered().slice(start, start + this.perPage);

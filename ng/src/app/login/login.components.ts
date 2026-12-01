@@ -11,6 +11,13 @@ import { LegacyTranslatePipe } from '../shared/legacy-translate.pipe';
  * bundle and use the legacy translate filter; the HTTP part (AuthService, HttpClient) is loaded on the first submit,
  * so the login form appears exactly as early as on the baseline.
  */
+
+/** The username as the legacy AngularJS form sent it: trimmed (ngTrim), and absent when blank. */
+export function trimmedUsername(value: string | null | undefined): string | undefined {
+  const trimmed = (value ?? '').trim();
+  return trimmed || undefined;
+}
+
 @Injectable({ providedIn: 'root' })
 export class LoginState {
   readonly username = signal('');
@@ -78,7 +85,9 @@ export class LoginState {
   login(): void {
     this.authenticationFailed.set(false);
     this.load.set(true);
-    const credentials = { username: this.username() || undefined, password: this.password() || undefined };
+    // Baseline parity: AngularJS ng-model trims text inputs (ngTrim), so the legacy form sent the username trimmed;
+    // passwords were never trimmed (ngTrim is ignored for input[type=password]). ContextQA case 245.
+    const credentials = { username: trimmedUsername(this.username()), password: this.password() || undefined };
     this.services().then(({ auth }) => auth.authenticate(credentials));
   }
 
@@ -274,7 +283,7 @@ export class LoginResetPasswordComponent {
           this.bridge.get<any>('HttpService')?.cancelAuthorization();
           this.s.authenticationFailed.set(false);
           this.s.password.set(this.password());
-          auth.authenticate({ username: this.s.username() || undefined, password: this.password() || undefined });
+          auth.authenticate({ username: trimmedUsername(this.s.username()), password: this.password() || undefined });
         },
         error: () => undefined,
       }),

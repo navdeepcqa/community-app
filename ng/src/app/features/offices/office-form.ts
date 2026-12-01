@@ -1,4 +1,4 @@
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ValidationErrors } from '@angular/forms';
 import { OfficeCommand } from './offices.api';
 
 export type OfficeForm = FormGroup<{
@@ -8,9 +8,20 @@ export type OfficeForm = FormGroup<{
   externalId: FormControl<string | null>;
 }>;
 
+/** AngularJS ngTrim: text inputs reach the model trimmed (passwords excepted). */
+export function ngTrim(value: string | null | undefined): string | null | undefined {
+  return typeof value === 'string' ? value.trim() : value;
+}
+
+/** `required` as AngularJS evaluated it on a trimmed ng-model: blank or whitespace-only is missing. */
+export function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
+  const v = control.value;
+  return v === null || v === undefined || (typeof v === 'string' && v.trim() === '') ? { required: true } : null;
+}
+
 export function createOfficeForm(): OfficeForm {
   return new FormGroup({
-    name: new FormControl<string | null>(null, Validators.required),
+    name: new FormControl<string | null>(null, requiredTrimmed),
     parentId: new FormControl<number | null>(null),
     openingDate: new FormControl<Date | string | null>(new Date()),
     externalId: new FormControl<string | null>(null),
@@ -32,10 +43,10 @@ export function officeCommand(
     command.parentId = v.parentId;
   }
   if (v.name !== null && v.name !== undefined) {
-    command.name = v.name;
+    command.name = ngTrim(v.name) as string;
   }
   if (v.externalId !== null && v.externalId !== undefined) {
-    command.externalId = v.externalId;
+    command.externalId = ngTrim(v.externalId) as string;
   }
   command.locale = opts.locale;
   command.dateFormat = opts.dateFormat;

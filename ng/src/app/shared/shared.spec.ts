@@ -106,3 +106,12 @@ describe('LegacyTranslatePipe (raw key until the table loads — S1 regression, 
     expect(Object.keys(handlers)).toEqual([]);
   });
 });
+
+describe('trimmedUsername (ngTrim parity — ContextQA case 245)', () => {
+  it('trims the username like AngularJS ng-model and drops blanks', async () => {
+    const { trimmedUsername } = await import('../login/login.components');
+    expect(trimmedUsername('  mifos  ')).toBe('mifos');
+    expect(trimmedUsername('   ')).toBeUndefined();
+    expect(trimmedUsername(undefined)).toBeUndefined();
+  });
+});

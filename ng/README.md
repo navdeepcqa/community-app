@@ -114,3 +114,43 @@ the legacy `$http` defaults (sign-in itself is still AngularJS), the legacy erro
    AngularJS, so inline buttons keep their spacing.
 8. **Bundle budget** raised to 450 kB warning / 600 kB error (initial, raw): ng-bootstrap, ngx-translate and forms add
    ~105 kB gzip on top of ~4 MB of legacy scripts (spec §17 allows hybrid slices +15 %).
+
+## Slice S3 (Admin & System, 60 routes) — how the screens were ported
+
+All 60 S3 routes (Appendix A S3-R001..R060) are Angular components in `src/app/features/admin-system/`, registered by
+`s3-registration.ts` like S2 (`routeTemplate` with per-route `inputs`: every route parameter, and the query parameters a
+screen reads, go to the screen input of the same name). The port is deliberately close to the legacy code so behaviour, markup
+and requests stay identical:
+
+- **Templates** were produced by `tools/ngjs-template-convert.mjs` (reusable for S4–S9) from the legacy
+  `app/views/**` files, then finished by hand. It keeps the legacy markup (ids, names, classes, labels), and maps
+  `ng-repeat`/`dir-paginate`/`ng-options`/`ng-switch`/`ng-show`/`rc-submit`/`has-permission`/`datepicker-pop`/
+  `chosen`/filters to Angular equivalents, with undefined-safe reads (AngularJS expressions never throw on
+  `undefined`), `ng-hide` class toggling, empty-option select semantics (`?? null` + `ngjsEq`), `href=""` links that do
+  not navigate, interpolated `has-permission`, and nested `<form>`s dropped exactly as the browser parser does.
+  `tools/ngjs-template-postfix.mjs` applies the shared findings of S7/S8/S9 (click handlers never cancel the click,
+  implicit `<tbody>` like the browser parser, one `ng-hide` binding for ng-show + ng-hide). Tests: `npm run test:tools`.
+- **Controllers → `LegacyScreen` subclasses** (`legacy-screen.ts`): `resourceFactory.<resource>.<action>(params, body)`
+  is a port of AngularJS `$resource` + `$http` (`core/resource-factory.service.ts`) over the legacy resource
+  definitions, generated from `app/scripts/services/ResourceFactoryProvider.js` by `tools/gen-legacy-resources.cjs`
+  (`core/legacy-resources.ts`, all ~200 resources). Note the legacy call shape: a single object passed to a body action
+  (POST/PUT) is the **body** (`roleResource.disableRoles({roleId, command})` sends both in the body and `@` defaults
+  put them in the URL) — pass it as `(params?, body)`.
+  Calls without an error callback do not raise unhandled errors (the interceptor already shows `<mifos-api-validate>`),
+  like `$resource` callbacks. `location.path()`, `searchCriteria/saveSC()`, `mainScope()` (MainController) mirror the
+  legacy scope helpers.
+- **Change detection:** Angular 22 components are OnPush by default; ported screens use `ChangeDetectionStrategy.Eager`
+  (mutable scope-style state) and `preserveWhitespaces`, inside the Eager `<mifos-route>` host.
+- **Dialogs** (`$uibModal`): `features/admin-system/legacy-modal.ts` opens the screen's `<ng-template>` in the shared
+  Bootstrap-3 dialog (`shared/legacy-modal.ts`); the dialog's own functions are passed as the template context (`let-m`,
+  `m.delete()`).
+- **Validation messages** set by controllers on their scope (`scope.errorDetails = [...]`) are shown by
+  `<mifos-api-validate [details]="errorDetails">`, shadowing API errors exactly like the legacy scope chain.
+- Smaller ports: AngularJS `filter`/`orderBy`/`limitTo`/`number`/`date` pipes (`shared/ngjs-pipes.ts`, delegating to the
+  legacy `$filter` during the hybrid), `ng-maxlength`/`ng-minlength` (`shared/ngjs-validators.ts`, validation only —
+  Angular's `maxlength` would block typing), PaginatorService (`legacy-paginator.ts`), ng-csv export; two-factor tabs on the shared
+  `mifos-tabset` (with the legacy `tabPersistence` key), audit user search on the shared `mifosTypeahead`.
+
+Known, intentional differences (no user-visible effect): the legacy maker-checker page renders one extra invisible,
+zero-width grouping link (its `for…in` walked `$resource`'s `$promise`/`$resolved` keys); radios get a stable generated
+`name` instead of AngularJS's random uid; HTTP errors in the console say "fetch" instead of "XMLHttpRequest".

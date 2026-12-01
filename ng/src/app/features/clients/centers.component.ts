@@ -834,7 +834,7 @@ export class CenterCreateComponent implements OnInit {
                 <div class="form-group">
                   <label class="control-label col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <input class="form-control" type="text" mifosDatePop name="activationDate" [(ngModel)]="first.date" [minDate]="mindate()" [maxDate]="restrictDate" />
+                    <input class="form-control" type="text" mifosDatePop [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="mindate()" [maxDate]="restrictDate" />
                   </div>
                 </div>
                 <div class="form-group">

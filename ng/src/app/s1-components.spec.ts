@@ -250,8 +250,14 @@ describe('LazyRouteComponent', () => {
     fixture.componentRef.setInput('screen', 'dummy');
     fixture.componentRef.setInput('routeId', '3');
     fixture.detectChanges();
-    await new Promise((r) => setTimeout(r, 100));
+    // wait for the lazy screen to load and render (no fixed sleep: poll until it is there, bounded)
     const host: HTMLElement = fixture.nativeElement.parentElement ?? fixture.nativeElement;
+    const rendered = () => (document.querySelector('p.dummy')?.textContent ?? host.textContent ?? '').includes('3');
+    for (let i = 0; i < 200 && !rendered(); i++) {
+      await fixture.whenStable();
+      fixture.detectChanges();
+      await new Promise((r) => setTimeout(r, 10));
+    }
     expect(document.querySelector('p.dummy')?.textContent ?? host.textContent).toContain('3');
     const injector = await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector));
     expect(await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector))).toBe(injector);

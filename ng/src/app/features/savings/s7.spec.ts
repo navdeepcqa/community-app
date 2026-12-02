@@ -6,6 +6,10 @@ import { S7_DEAD_ROUTES, S7_ROUTES, S7_SCREENS } from './s7-routes';
 import { TabDirective, TabsetComponent } from './legacy-tabs';
 import { DropdownDirective, DropdownToggleDirective } from './legacy-dropdown';
 import { CollapseDirective, TypeaheadDirective, ngjsFilterMatch } from './legacy-widgets';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { SAVINGS_IMPORTS } from './savings-imports';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 
 describe('S7 route table', () => {
   it('covers all 49 appendix A routes, each on a registered lazy screen with all route params', () => {
@@ -150,5 +154,40 @@ describe('UI Bootstrap ports', () => {
     expect(f.componentInstance.picked).toEqual({ id: 12, displayName: 'Alina' });
     expect(input.value).toBe('12 Alina');
     expect(el.querySelector('ul.dropdown-menu[role=listbox]')).toBeNull();
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [CommonModule, FormsModule, LEGACY_SELECT],
+  template: `<select id="sel" [ngModel]="v ?? null" (ngModelChange)="v = $event" [ngModelOptions]="{ standalone: true }">
+    <option [ngValue]="null">Select one</option><option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option></select>`,
+})
+class SelHostComponent {
+  v: unknown = undefined;
+  opts = [
+    { id: 1, name: 'Head Office' },
+    { id: 'x', name: 'Text' },
+  ];
+}
+
+describe('S7 screens use AngularJS-format select option values', () => {
+  it('SAVINGS_IMPORTS carries LEGACY_SELECT', () => {
+    for (const d of LEGACY_SELECT) {
+      expect(SAVINGS_IMPORTS).toContain(d);
+    }
+  });
+
+  it('a ported select renders number:/string: values, the empty option as "", and keeps typed model values', async () => {
+    TestBed.configureTestingModule({ imports: [SelHostComponent], providers: [provideZonelessChangeDetection()] });
+    const f = TestBed.createComponent(SelHostComponent);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const sel = (f.nativeElement as HTMLElement).querySelector('#sel') as HTMLSelectElement;
+    expect([...sel.options].map((o) => o.value)).toEqual(['', 'number:1', 'string:x']);
+    sel.value = 'number:1';
+    sel.dispatchEvent(new Event('change'));
+    expect(f.componentInstance.v).toBe(1);
   });
 });

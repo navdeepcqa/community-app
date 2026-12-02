@@ -155,7 +155,7 @@
                         <label class="control-label col-sm-2" for="paymentTypeId">{{ 'label.input.paymenttype' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <select legacyNgOptions id="paymentTypeId" [ngModel]="(formData?.paymentTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.paymentTypeId = $event" [compareWith]="ngjsEq"><option *ngFor="let paymentType of paymentTypes" [ngValue]="paymentType.id">{{ paymentType?.name }}</option></select>
+                            <select mifosNgOptions id="paymentTypeId" [ngModel]="(formData?.paymentTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.paymentTypeId = $event" [compareWith]="ngjsEq"><option *ngFor="let paymentType of paymentTypes" [ngValue]="paymentType.id">{{ paymentType?.name }}</option></select>
                         </div>
                     </div>
                     <div class="form-group">
@@ -218,7 +218,7 @@
                 <label class="control-label col-sm-2" for="note">{{ 'label.input.installment' | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select legacyNgOptions id="installmentNumber" [ngModel]="(formData?.installmentNumber) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.installmentNumber = $event" [compareWith]="ngjsEq"><option *ngFor="let installmentCharge of installmentCharges" [ngValue]="installmentCharge.installmentNumber">{{ installmentCharge?.installmentNumber }}</option></select>
+                    <select mifosNgOptions id="installmentNumber" [ngModel]="(formData?.installmentNumber) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.installmentNumber = $event" [compareWith]="ngjsEq"><option *ngFor="let installmentCharge of installmentCharges" [ngValue]="installmentCharge.installmentNumber">{{ installmentCharge?.installmentNumber }}</option></select>
                 </div>
             </div>
             <div class="form-group" [class.ng-hide]="!(paymentDatefield)">
@@ -357,10 +357,10 @@
                                     </label>
                                 </div>
                                 <span [ngSwitch]="'' + (columnHeader?.columnDisplayType)">
-		                  <select legacyNgOptions [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODELOOKUP'" [ngModel]="entityformData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="entityformData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq">
+		                  <select mifosNgOptions [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODELOOKUP'" [ngModel]="entityformData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="entityformData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq">
 		                     <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
 		                  <option *ngFor="let columnValue of columnHeader?.columnValues" [ngValue]="columnValue.id">{{ columnValue?.value }}</option></select>
-		                  <select legacyNgOptions [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODEVALUE'" [ngModel]="entityformData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="entityformData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq">
+		                  <select mifosNgOptions [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODEVALUE'" [ngModel]="entityformData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="entityformData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq">
 		                     <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
 		                  <option *ngFor="let columnValue of columnHeader?.columnValues" [ngValue]="columnValue.value">{{ columnValue?.value }}</option></select>
 		               </span>

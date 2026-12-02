@@ -12,7 +12,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.relationship' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <select legacyNgOptions id="relationshipType" [ngModel]="(formData?.relationshipType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.relationshipType = $event" [compareWith]="ngjsEq">
+                            <select mifosNgOptions id="relationshipType" [ngModel]="(formData?.relationshipType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.relationshipType = $event" [compareWith]="ngjsEq">
                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                             <option *ngFor="let type of template?.allowedClientRelationshipTypes" [ngValue]="type.id">{{ type?.name }}</option></select>
                         </div>

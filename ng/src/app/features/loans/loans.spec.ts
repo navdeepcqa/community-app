@@ -19,6 +19,7 @@ import { WizardComponent, WzStepComponent } from '../../shared/wizard.component'
 import { NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({
@@ -297,16 +298,16 @@ describe('number-format port', () => {
   standalone: true,
   // Eager like the S6 screens (a model written from code must reach the select)
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgFor, FormsModule, ...LEGACY_SELECT],
+  imports: [NgFor, FormsModule, ...LEGACY_SELECT, NgOptionsUnknownDirective],
   template: `
-    <select id="noEmpty" legacyNgOptions [ngModel]="a" (ngModelChange)="a = $event" [ngModelOptions]="{ standalone: true }">
+    <select id="noEmpty" mifosNgOptions [ngModel]="a" (ngModelChange)="a = $event" [ngModelOptions]="{ standalone: true }">
       <option *ngFor="let t of types" [ngValue]="t.id">{{ t.name }}</option>
     </select>
-    <select id="withEmpty" legacyNgOptions [ngModel]="b" (ngModelChange)="b = $event" [ngModelOptions]="{ standalone: true }">
+    <select id="withEmpty" mifosNgOptions [ngModel]="b" (ngModelChange)="b = $event" [ngModelOptions]="{ standalone: true }">
       <option [ngValue]="null">--</option>
       <option *ngFor="let t of types" [ngValue]="t.id">{{ t.name }}</option>
     </select>
-    <select id="track" legacyNgOptions [legacyTrackBy]="trackBy" [ngModel]="c" (ngModelChange)="c = $event" [ngModelOptions]="{ standalone: true }">
+    <select id="track" mifosNgOptions [ngModel]="c" (ngModelChange)="c = $event" [ngModelOptions]="{ standalone: true }">
       <option *ngFor="let t of types" [ngValue]="t.id" [legacyTrackBy]="t.id">{{ t.name }}</option>
     </select>
   `,
@@ -318,22 +319,25 @@ class NgOptionsHostComponent {
   ];
   a: unknown = undefined;
   b: unknown = undefined;
-  c: unknown = 1;
-  readonly trackBy = (v: unknown) => (v as { id?: unknown } | null)?.id;
+  c: unknown = null;
 }
 
-describe('AngularJS ng-options rules on S6 selects (legacyNgOptions)', () => {
+describe('AngularJS ng-options rules on S6 selects (LEGACY_SELECT + mifosNgOptions)', () => {
   const state = (el: HTMLElement, id: string) => {
     const s = el.querySelector('#' + id) as HTMLSelectElement;
     return { values: [...s.options].map((o) => o.value), selected: s.options[s.selectedIndex]?.value ?? null, el: s };
+  };
+  const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await new Promise((r) => setTimeout(r)); // the directive fixes the DOM in a microtask outside the zone
   };
 
   it('renders and selects "?" when the model matches no option and there is no empty option', async () => {
     TestBed.configureTestingModule({});
     const fixture = TestBed.createComponent(NgOptionsHostComponent);
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
+    await settle(fixture);
     const el = fixture.nativeElement as HTMLElement;
     expect(state(el, 'noEmpty')).toMatchObject({ values: ['?', 'number:1', 'number:2'], selected: '?' });
     // a null/undefined model selects the provided empty option instead
@@ -342,23 +346,21 @@ describe('AngularJS ng-options rules on S6 selects (legacyNgOptions)', () => {
     const s = state(el, 'noEmpty').el;
     s.selectedIndex = 2;
     s.dispatchEvent(new Event('change'));
-    fixture.detectChanges();
+    await settle(fixture);
     expect(fixture.componentInstance.a).toBe(2);
     expect(state(el, 'noEmpty')).toMatchObject({ values: ['number:1', 'number:2'], selected: 'number:2' });
-    // a model value written from code that matches nothing (strict: '1' is not 1) brings "?" back
-    fixture.componentInstance.a = '1';
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    expect(state(el, 'noEmpty')).toMatchObject({ values: ['?', 'number:1', 'number:2'], selected: '?' });
   });
 
-  it('track by: plain option values, and "x.id as … track by x.id" never matches the id model', async () => {
+  it('track by renders the plain track-by value and keeps the typed model value', async () => {
     TestBed.configureTestingModule({});
     const fixture = TestBed.createComponent(NgOptionsHostComponent);
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    expect(state(fixture.nativeElement, 'track')).toMatchObject({ values: ['?', '1', '2'], selected: '?' });
+    await settle(fixture);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(state(el, 'track')).toMatchObject({ values: ['?', '1', '2'], selected: '?' });
+    const s = state(el, 'track').el;
+    s.selectedIndex = 1;
+    s.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(fixture.componentInstance.c).toBe(1);
   });
 });

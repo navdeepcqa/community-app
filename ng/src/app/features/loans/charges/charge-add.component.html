@@ -14,7 +14,7 @@
                         <label class="control-label col-sm-2" for="chargeId">{{ 'label.input.charge' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select legacyNgOptions id="chargeId" [ngModel]="(formData?.chargeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.chargeId = $event; selectCharge(formData.chargeId)" [compareWith]="ngjsEq">
+                            <select mifosNgOptions id="chargeId" [ngModel]="(formData?.chargeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.chargeId = $event; selectCharge(formData.chargeId)" [compareWith]="ngjsEq">
                                 <option [ngValue]="null">{{ 'label.selectcharge' | translate }}</option>
                             <option *ngFor="let charge of charges" [ngValue]="charge.id">{{ (charge?.name+' '+'('+charge?.currency?.name+')') }}</option></select>
                         </div>

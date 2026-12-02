@@ -8,7 +8,6 @@ import {
   OnDestroy,
   Optional,
   Host,
-  booleanAttribute,
   forwardRef,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -73,28 +72,7 @@ function sameValue(a: unknown, b: unknown): boolean {
 export class LegacySelectValueAccessor implements ControlValueAccessor, AfterViewChecked {
   /** Model value per rendered option element (raw `value` strings are used for options without ngValue). */
   readonly options = new Map<HTMLOptionElement, unknown>();
-  /** `track by` value per option element (see `legacyTrackBy`). */
-  readonly trackKeys = new Map<HTMLOptionElement, unknown>();
   value: unknown;
-
-  /**
-   * Opt-in AngularJS `ng-options` selection rules (off by default, so existing screens are unchanged): a model value
-   * that matches no option selects the provided empty option when it is null/undefined, otherwise AngularJS prepends
-   * and selects an "unknown" `<option value="?">`, removed again once a real option is selected. Matching is strict
-   * (`number:1` never matches `'1'`), like AngularJS's hashKey lookup. A selection made by the user is left as it is
-   * until the model is written again (ngModel does not re-render view-originated changes).
-   */
-  @Input({ transform: booleanAttribute }) legacyNgOptions = false;
-
-  /**
-   * `ng-options="… track by expr"`: the expression applied to the model value. AngularJS evaluates it on the selected
-   * value itself, so with `x.id as x.name … track by x.id` the model (an id) never matches and `?` stays selected.
-   * Options give their key with `[legacyTrackBy]` (rendered as the plain option value, e.g. `1`).
-   */
-  @Input() legacyTrackBy: ((value: unknown) => unknown) | null = null;
-
-  private unknownEl: HTMLOptionElement | null = null;
-  private viewOwned = false;
   private onChange: (v: unknown) => void = () => {};
   private onTouched: () => void = () => {};
 
@@ -103,17 +81,6 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
   @HostListener('change')
   handleChange(): void {
     const opt = this.el.nativeElement.selectedOptions[0];
-    if (this.legacyNgOptions) {
-      // readValue: the unknown option reads as null; a real option removes the unknown one
-      if (opt && opt !== this.unknownEl) {
-        this.removeUnknown();
-      }
-      this.viewOwned = true;
-      const lv = !opt || opt === this.unknownEl ? null : this.options.has(opt) ? this.options.get(opt) : opt.value;
-      this.value = lv;
-      this.onChange(lv);
-      return;
-    }
     const v = opt ? (this.options.has(opt) ? this.options.get(opt) : opt.value) : null;
     this.value = v;
     this.onChange(v);
@@ -126,7 +93,6 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
 
   writeValue(v: unknown): void {
     this.value = v;
-    this.viewOwned = false;
     this.sync();
   }
 
@@ -154,69 +120,15 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
 
   unregister(opt: HTMLOptionElement): void {
     this.options.delete(opt);
-    this.trackKeys.delete(opt);
-  }
-
-  registerTrack(opt: HTMLOptionElement, key: unknown): void {
-    this.trackKeys.set(opt, key);
   }
 
   sync(): void {
-    if (this.legacyNgOptions) {
-      this.syncNgOptions();
-      return;
-    }
     const sel = this.el.nativeElement;
     const opts = Array.from(sel.options);
     const idx = opts.findIndex((o) => sameValue(this.options.has(o) ? this.options.get(o) : o.value, this.value));
     if (sel.selectedIndex !== idx) {
       sel.selectedIndex = idx;
     }
-  }
-
-  /** AngularJS `writeNgOptionsValue` + `selectUnknownOrEmptyOption`. */
-  private syncNgOptions(): void {
-    if (this.viewOwned) {
-      return;
-    }
-    const sel = this.el.nativeElement;
-    const opts = Array.from(sel.options).filter((o) => o !== this.unknownEl);
-    const key = (o: HTMLOptionElement) => (this.options.has(o) ? this.options.get(o) : o.value);
-    const isEmpty = (o: HTMLOptionElement) => {
-      const k = key(o);
-      return k === null || k === undefined || k === '';
-    };
-    let match: HTMLOptionElement | undefined;
-    if (this.legacyTrackBy) {
-      const t = this.legacyTrackBy(this.value);
-      match = t === undefined ? undefined : opts.find((o) => this.trackKeys.has(o) && this.trackKeys.get(o) === t);
-    } else {
-      match = opts.find((o) => !isEmpty(o) && key(o) === this.value);
-    }
-    if (!match && (this.value === null || this.value === undefined)) {
-      match = opts.find(isEmpty);
-    }
-    if (match) {
-      this.removeUnknown();
-      if (sel.options[sel.selectedIndex] !== match) {
-        match.selected = true;
-      }
-      return;
-    }
-    if (!this.unknownEl) {
-      this.unknownEl = sel.ownerDocument.createElement('option');
-      this.unknownEl.value = '?';
-    }
-    if (this.unknownEl.parentNode !== sel) {
-      sel.insertBefore(this.unknownEl, sel.firstChild);
-    }
-    if (sel.options[sel.selectedIndex] !== this.unknownEl) {
-      this.unknownEl.selected = true;
-    }
-  }
-
-  private removeUnknown(): void {
-    this.unknownEl?.remove();
   }
 }
 
@@ -249,12 +161,14 @@ export class LegacyOption implements DoCheck, OnDestroy {
     this.apply();
   }
 
-  /** `track by` key of this option (AngularJS renders it as the plain option value, e.g. `1`). */
+  /**
+   * `ng-options="… track by expr"`: AngularJS renders the track-by value itself as the option value (`1`, not
+   * `number:1`). Only the rendered value changes; the model value still comes from ngValue.
+   */
   @Input()
   set legacyTrackBy(v: unknown) {
     this.hasTrack = true;
     this.track = v;
-    this.select?.registerTrack(this.el.nativeElement, v);
     this.apply();
   }
 

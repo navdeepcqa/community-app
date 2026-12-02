@@ -8,6 +8,7 @@ import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe } from '../../shared/pipes';
 import { Office, OfficesApi } from './offices.api';
 import { OfficeTreeComponent, OfficeNode, buildOfficeTree } from './office-tree.component';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 
 /** AngularJS `filter:text` semantics: case-insensitive substring match on any primitive value, nested values too. */
 export function matchesFilter(value: unknown, text: string): boolean {
@@ -50,7 +51,7 @@ export const OFFICES_PER_PAGE = 15;
   selector: 'mifos-office-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent, DateFormatPipe, OfficeTreeComponent],
+  imports: [FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent, DateFormatPipe, OfficeTreeComponent, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

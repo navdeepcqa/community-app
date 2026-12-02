@@ -4,7 +4,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Port of the legacy `<form-validate valattributeform=… valattribute=…>` element (FormValidateDirective.js):
- * while the field is invalid, shows `label.requirefield` once the form was submitted (rc-submit "attempted"),
+ * while the field is invalid for any reason (the legacy template tests `$invalid`, not only `required`, so a pattern
+ * error also shows it), shows `label.requirefield` once the form was submitted (rc-submit "attempted"),
  * and `label.mustbenumeric` for a numeric-format error. Same markup and classes as the baseline.
  * Default change detection on purpose: it must re-check the control's validity as the user types.
  * `aria-live` lets screen readers announce the message (§16); `id` lets the field reference it via aria-describedby.
@@ -16,7 +17,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   template: `
     @if (control()?.invalid) {
       <span [attr.id]="messageId()" aria-live="polite">
-        @if (control()?.errors?.['required'] && submitted()) {
+        @if (submitted()) {
           <small class="error">{{ 'label.requirefield' | translate }}</small>
         }
         @if (control()?.errors?.['nval']) {

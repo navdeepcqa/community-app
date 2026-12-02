@@ -13,6 +13,7 @@ import { AngularNumberPipe, DateFormatPipe, formatFineractDate } from '../../sha
 import { ActiveModal, CollapseDirective, ModalService, TabDirective, TabsetComponent, TypeaheadDirective } from '../../shared/ui-bootstrap';
 import { PermissionService } from '../../core/permission.service';
 import { matchesFilter } from '../offices/office-list.component';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -97,7 +98,7 @@ export class TaskConfirmComponent {
 @Component({
   selector: 'mifos-task-approve-client',
   standalone: true,
-  imports: [TranslatePipe, ApiValidateComponent, DatePopDirective, ReactiveFormsModule],
+  imports: [TranslatePipe, ApiValidateComponent, DatePopDirective, ReactiveFormsModule, ...LEGACY_SELECT],
   template: `
     <div class="modal-header silver">
       <h3 class="bolder">{{ 'label.heading.enterclientsactivationdate' | translate }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h3>
@@ -141,7 +142,7 @@ export class TaskApproveClientComponent {
     TabsetComponent,
     TabDirective,
     CollapseDirective,
-    TypeaheadDirective,
+    TypeaheadDirective, ...LEGACY_SELECT
   ],
   templateUrl: './tasks.component.html',
 })

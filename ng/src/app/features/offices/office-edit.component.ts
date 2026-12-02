@@ -11,6 +11,7 @@ import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { formatFineractDate } from '../../shared/pipes';
 import { createOfficeForm, officeCommand } from './office-form';
 import { Office, OfficesApi } from './offices.api';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 
 /**
  * Routes `#/createoffice` (S1-R006) and `#/editoffice/:id` (S1-R008). Port of views/organization/createoffice.html,
@@ -28,8 +29,7 @@ import { Office, OfficesApi } from './offices.api';
     ChosenDirective,
     DatePopDirective,
     FormValidateComponent,
-    HasPermissionDirective,
-  ],
+    HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

@@ -4,6 +4,7 @@ import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/
 import { apiInterceptor } from '../core/api.interceptor';
 import { LanguageSyncService, LegacyFilesTranslateLoader } from '../core/i18n';
 import { OfficesApi } from './offices/offices.api';
+import { S2_PROVIDERS } from './organization/s2-providers';
 import { ApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 
@@ -19,5 +20,6 @@ export function featureProviders(): (Provider | EnvironmentProviders)[] {
     OfficesApi,
     ApiService,
     AuthService,
+    ...S2_PROVIDERS,
   ];
 }

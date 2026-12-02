@@ -74,7 +74,7 @@
                                   </span>
                                 </td>
                                 <td>
-                                    <select id="clientsAttendance[{{ $index }}][attendanceType]" class="input-smaller" [ngModel]="client?.attendanceType?.id" (ngModelChange)="client.attendanceType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let attendance of s.collectionsheetdata?.attendanceTypeOptions" [ngValue]="attendance?.id">{{ attendance?.value }}</option>
+                                    <select id="clientsAttendance[{{ $index }}][attendanceType]" class="input-smaller" [ngModel]="client?.attendanceType?.id" (ngModelChange)="client.attendanceType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let attendance of s.collectionsheetdata?.attendanceTypeOptions" [ngValue]="attendance?.id">{{ attendance?.value }}</option>
                                     </select>
                                 </td>
                             </tr>

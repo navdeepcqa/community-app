@@ -84,6 +84,17 @@ edit('reports/run-reports.ctrl.ts', (s) => s.replace(
                                 var params = {};
                                 params[paramData.inputName] = String(parentParamValue);`));
 
+// plain <select ng-model> (no ngOptions): AngularJS unknown option `? hashKey ?` (shared SelectUnknownDirective, as S8)
+function tagPlainSelects() {
+  for (const dir of fs.readdirSync(R)) {
+    const d = path.join(R, dir);
+    if (!fs.statSync(d).isDirectory()) continue;
+    for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.html'))) {
+      edit(path.join(dir, f), (s) => s.replace(/<select\b(?![^>]*mifosNgOptions)(?![^>]*mifosSelectUnknown)([^>]*\[ngModel\][^>]*)>/g, '<select mifosSelectUnknown$1>'));
+    }
+  }
+}
+
 // individualcollectionsheet: ng-repeat-start/-end pairs become one repeated <ng-container>; $parent.$index = client index
 {
   let h = fs.readFileSync(path.join(APP, 'views/collection/individualcollectionsheet.html'), 'utf8');
@@ -97,3 +108,6 @@ edit('reports/run-reports.ctrl.ts', (s) => s.replace(
   fs.writeFileSync(path.join(R, 'collection/individualcollectionsheet.html'), t);
   console.log('fixed collection/individualcollectionsheet.html (repeat groups)');
 }
+
+// after every template is final (incl. the regenerated collection sheet)
+tagPlainSelects();

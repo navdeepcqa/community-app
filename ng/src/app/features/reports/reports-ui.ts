@@ -22,6 +22,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Pipe, PipeTransform } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Editor, NgxEditorComponent, NgxEditorMenuComponent } from 'ngx-editor';
+import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { CollapseDirective, TabDirective, TabsetComponent, TypeaheadDirective } from '../../shared/ui-bootstrap';
 import { LegacyChartComponent } from '../dashboard/legacy-chart.component';
 import { PRODUCT_IMPORTS } from '../products/product-imports';
@@ -316,6 +317,7 @@ export const REPORT_IMPORTS = [
   CollapseDirective,
   TypeaheadDirective,
   LegacyChartComponent,
+  SelectUnknownDirective,
   // S9 only
   UibAccordionComponent,
   UibAccordionGroupComponent,

@@ -49,7 +49,7 @@
         <i class="fa fa-question-sign" ngbTooltip="{{ ('label.tooltip.reportrunfrequncy') | translate }}" container="body"></i>
 	    </label>
 	    <div class="col-sm-2">
-        <select id="reportRunFrequency" class="form-control" [ngModel]="(s.formData?.reportRunFrequency) ?? null" (ngModelChange)="s.$set?.('formData.reportRunFrequency', $event); s.reportRunFrequencySelected?.(s.formData.reportRunFrequency)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let reportRunFrequency of s.template?.reportRunFrequencies" [ngValue]="reportRunFrequency?.id">{{ (reportRunFrequency?.value) | translate }}</option>
+        <select id="reportRunFrequency" class="form-control" [ngModel]="(s.formData?.reportRunFrequency) ?? null" (ngModelChange)="s.$set?.('formData.reportRunFrequency', $event); s.reportRunFrequencySelected?.(s.formData.reportRunFrequency)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let reportRunFrequency of s.template?.reportRunFrequencies" [ngValue]="reportRunFrequency?.id">{{ (reportRunFrequency?.value) | translate }}</option>
 	        
         </select>
 	    </div>

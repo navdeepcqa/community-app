@@ -31,13 +31,13 @@
 				        <div class="form-group">
 				            <label class="col-sm-2 control-label">{{ ('label.input.product') | translate }}</label>
 				            <div class="col-sm-3">
-				                <select multiple="" class="form-control" [ngModel]="s.formData?.loanProducts" (ngModelChange)="s.$set?.('formData.loanProducts', $event)" [ngModelOptions]="{ standalone: true }">
+				                <select mifosSelectUnknown multiple="" class="form-control" [ngModel]="s.formData?.loanProducts" (ngModelChange)="s.$set?.('formData.loanProducts', $event)" [ngModelOptions]="{ standalone: true }">
 									<option *ngFor="let product of s.searchTemplate?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ product?.id }}">{{ product?.name }}</option>
 								</select>
 				            </div>
 				            <label class="col-sm-1 control-label">{{ ('label.office') | translate }}</label>
 				            <div class="col-sm-3">
-				                <select multiple="" class="form-control" [ngModel]="s.formData?.offices" (ngModelChange)="s.$set?.('formData.offices', $event)" [ngModelOptions]="{ standalone: true }">
+				                <select mifosSelectUnknown multiple="" class="form-control" [ngModel]="s.formData?.offices" (ngModelChange)="s.$set?.('formData.offices', $event)" [ngModelOptions]="{ standalone: true }">
 									<option *ngFor="let office of s.searchTemplate?.offices; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ office?.id }}">{{ office?.name }}</option>
 								</select>
 				            </div>
@@ -45,7 +45,7 @@
 				        <div class="form-group">
 				            <label class="col-sm-2 control-label">{{ ('label.input.date.filter') | translate }}</label>
 				            <div class="col-sm-3">
-				                <select class="form-control" id="loandatetype" [ngModel]="s.formData?.loandatetype" (ngModelChange)="s.$set?.('formData.loandatetype', $event); s.updateLoanDateType?.()" [ngModelOptions]="{ standalone: true }">
+				                <select mifosSelectUnknown class="form-control" id="loandatetype" [ngModel]="s.formData?.loandatetype" (ngModelChange)="s.$set?.('formData.loandatetype', $event); s.updateLoanDateType?.()" [ngModelOptions]="{ standalone: true }">
 									<option value=""> --{{ ('label.selectone') | translate }}--</option>
 									<option value="approvalDate">{{ ('label.input.loan.approvaldate') | translate }}</option>
 									<option value="createdDate">{{ ('label.input.loan.createdondate') | translate }}</option>
@@ -71,7 +71,7 @@
 				                <input id="percentage" type="checkbox" class="pull-right" [ngModel]="s.formData?.includeOutStandingAmountPercentage" (ngModelChange)="s.$set?.('formData.includeOutStandingAmountPercentage', $event)" [ngModelOptions]="{ standalone: true }">
 				            </div>
 				            <div class="col-sm-3" [class.ng-hide]="!(s.formData?.includeOutStandingAmountPercentage)">
-				                <select id="percentagetype" class="form-control" [ngModel]="s.formData?.outStandingAmountPercentageCondition" (ngModelChange)="s.$set?.('formData.outStandingAmountPercentageCondition', $event); s.updatePercentageType?.()" [ngModelOptions]="{ standalone: true }">
+				                <select mifosSelectUnknown id="percentagetype" class="form-control" [ngModel]="s.formData?.outStandingAmountPercentageCondition" (ngModelChange)="s.$set?.('formData.outStandingAmountPercentageCondition', $event); s.updatePercentageType?.()" [ngModelOptions]="{ standalone: true }">
 									<option value="between">{{ ("label.input.between") | translate }}</option>
 									<option value="&lt;=">&lt;=</option>
 									<option value="&gt;=">&gt;=</option>
@@ -104,7 +104,7 @@
 				                <input id="outstandingamount" type="checkbox" class="pull-right" [ngModel]="s.formData?.includeOutstandingAmount" (ngModelChange)="s.$set?.('formData.includeOutstandingAmount', $event)" [ngModelOptions]="{ standalone: true }">
 				            </div>
 				            <div class="col-sm-3" [class.ng-hide]="!(s.formData?.includeOutstandingAmount)">
-				                <select id="loandatetype" [class.ng-hide]="!(s.formData?.includeOutstandingAmount)" class="form-control" [ngModel]="s.formData?.outstandingAmountCondition" (ngModelChange)="s.$set?.('formData.outstandingAmountCondition', $event); s.updateOutstandingType?.()" [ngModelOptions]="{ standalone: true }">
+				                <select mifosSelectUnknown id="loandatetype" [class.ng-hide]="!(s.formData?.includeOutstandingAmount)" class="form-control" [ngModel]="s.formData?.outstandingAmountCondition" (ngModelChange)="s.$set?.('formData.outstandingAmountCondition', $event); s.updateOutstandingType?.()" [ngModelOptions]="{ standalone: true }">
 									<option value="between">{{ ("label.input.between") | translate }}</option>
 									<option value="&lt;=">&lt;=</option>
 									<option value="&gt;=">&gt;=</option>

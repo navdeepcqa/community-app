@@ -13,7 +13,7 @@
                 <div class="form-group">
                     <label class="control-label col-sm-2">{{ ('label.input.branchoffice') | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
-                    <select [mifosChosen]="s.offices" id="officeId" name="office" class="chzn-select-deselect form-control" required [ngModel]="(s.officeId) ?? null" (ngModelChange)="s.$set?.('officeId', $event); s.officeSelected?.(s.officeId)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                    <select [mifosChosen]="s.offices" id="officeId" name="office" class="chzn-select-deselect form-control" required [ngModel]="(s.officeId) ?? null" (ngModelChange)="s.$set?.('officeId', $event); s.officeSelected?.(s.officeId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                         
                     </select>
                     </div>
@@ -34,7 +34,7 @@
                     <label class="control-label col-sm-2">{{ ('label.input.staff') | translate }}</label>
 
                     <div class="col-sm-3">
-                        <select [mifosChosen]="s.loanOfficers" id="loanOfficerId" class="form-control" required [ngModel]="(s.loanOfficerId) ?? null" (ngModelChange)="s.$set?.('loanOfficerId', $event); s.loanOfficerSelected?.(  s.loanOfficerId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectloanofficer') | translate }}</option><option *ngFor="let loanOfficer of s.loanOfficers" [ngValue]="loanOfficer?.id">{{ loanOfficer?.displayName }}</option>
+                        <select [mifosChosen]="s.loanOfficers" id="loanOfficerId" class="form-control" required [ngModel]="(s.loanOfficerId) ?? null" (ngModelChange)="s.$set?.('loanOfficerId', $event); s.loanOfficerSelected?.(  s.loanOfficerId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectloanofficer') | translate }}</option><option *ngFor="let loanOfficer of s.loanOfficers" [ngValue]="loanOfficer?.id">{{ loanOfficer?.displayName }}</option>
                             
                         </select>
                     </div>
@@ -99,7 +99,7 @@
                                     </thead>
                                     <tbody>
                                     <tr>
-                                        <td><select class="form-control" [ngModel]="loan?.paymentTypeId" (ngModelChange)="loan.paymentTypeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let paymentType of s.collectionsheetdata?.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option></select></td>
+                                        <td><select class="form-control" [ngModel]="loan?.paymentTypeId" (ngModelChange)="loan.paymentTypeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let paymentType of s.collectionsheetdata?.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option></select></td>
                                         <td><input type="text" class="form-control" [ngModel]="loan?.accountNumber" (ngModelChange)="loan.accountNumber = $event" [ngModelOptions]="{ standalone: true }"></td>
                                         <td><input class="form-control" type="text" [ngModel]="loan?.checkNumber" (ngModelChange)="loan.checkNumber = $event" [ngModelOptions]="{ standalone: true }"></td>
                                         <td><input class="form-control" type="text" [ngModel]="loan?.routingCode" (ngModelChange)="loan.routingCode = $event" [ngModelOptions]="{ standalone: true }"></td>
@@ -158,7 +158,7 @@
                                     </thead>
                                     <tbody>
                                     <tr>
-                                        <td><select class="form-control" [ngModel]="saving?.paymentTypeId" (ngModelChange)="saving.paymentTypeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let paymentType of s.collectionsheetdata?.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option></select></td>
+                                        <td><select class="form-control" [ngModel]="saving?.paymentTypeId" (ngModelChange)="saving.paymentTypeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let paymentType of s.collectionsheetdata?.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option></select></td>
                                         <td><input type="text" class="form-control" [ngModel]="saving?.accountNumber" (ngModelChange)="saving.accountNumber = $event" [ngModelOptions]="{ standalone: true }"></td>
                                         <td><input class="form-control" type="text" [ngModel]="saving?.checkNumber" (ngModelChange)="saving.checkNumber = $event" [ngModelOptions]="{ standalone: true }"></td>
                                         <td><input class="form-control" type="text" [ngModel]="saving?.routingCode" (ngModelChange)="saving.routingCode = $event" [ngModelOptions]="{ standalone: true }"></td>

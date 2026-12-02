@@ -25,7 +25,7 @@
 	            <label class="control-label col-sm-2" for="{{ reportParam?.variable }}">{{ (reportParam?.label) | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select [mifosChosen]="reportParam?.selectOptions" id="{{ reportParam?.inputName }}" class="form-control input-xlarge" required [ngModel]="(s.formData?.[reportParam?.inputName]) ?? null" (ngModelChange)="s.$set?.('formData[reportParam.inputName]', $event, { reportParam: reportParam }); s.getDependencies?.(reportParam)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">--{{ ("label.menu.selectone") | translate }}--</option><option *ngFor="let selectOption of reportParam?.selectOptions" [ngValue]="selectOption?.id">{{ selectOption?.name }}</option>
+                    <select [mifosChosen]="reportParam?.selectOptions" id="{{ reportParam?.inputName }}" class="form-control input-xlarge" required [ngModel]="(s.formData?.[reportParam?.inputName]) ?? null" (ngModelChange)="s.$set?.('formData[reportParam.inputName]', $event, { reportParam: reportParam }); s.getDependencies?.(reportParam)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">--{{ ("label.menu.selectone") | translate }}--</option><option *ngFor="let selectOption of reportParam?.selectOptions" [ngValue]="selectOption?.id">{{ selectOption?.name }}</option>
 	                    
 	                </select>
 	            </div>
@@ -48,7 +48,7 @@
 	            <label class="control-label col-sm-2" for="outputType">{{ ('label.input.outputtype') | translate }}</label>
 
 	            <div class="col-sm-3">
-	                <select class="form-control input-xlarge" [ngModel]="s.formData?.outputType" (ngModelChange)="s.$set?.('formData.outputType', $event)" [ngModelOptions]="{ standalone: true }">
+	                <select mifosSelectUnknown class="form-control input-xlarge" [ngModel]="s.formData?.outputType" (ngModelChange)="s.$set?.('formData.outputType', $event)" [ngModelOptions]="{ standalone: true }">
 	                    <option value="HTML">{{ ('label.input.showreport') | translate }}</option>
 	                    <option value="XLS">{{ ('label.input.exportexcel') | translate }}</option>
 	                    <option value="XLSX">{{ ('label.input.exportexcel2') | translate }}</option>
@@ -60,7 +60,7 @@
 	        <div class="form-group info">
 	            <label class="control-label col-sm-2" for="decimalsChoice">{{ ('label.input.decimalplace') | translate }}</label>
 				<div class="col-sm-3">
-					<select id="decimalsChoice" class="form-control input-xlarge" [ngModel]="s.decimalsChoice" (ngModelChange)="s.$set?.('decimalsChoice', $event)" [ngModelOptions]="{ standalone: true }">
+					<select mifosSelectUnknown id="decimalsChoice" class="form-control input-xlarge" [ngModel]="s.decimalsChoice" (ngModelChange)="s.$set?.('decimalsChoice', $event)" [ngModelOptions]="{ standalone: true }">
 			            <option value="">{{ ('label.input.no.decimalplaces') | translate }}</option>
 			            <option value="4">4</option>
 			            <option value="3">3</option>

@@ -1,0 +1,70 @@
+<div class="col-md-12">
+    <ul class="breadcrumb">
+        <li><a href="#/viewloanaccount/{{ accountId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+        <li class="active">Foreclosure</li>
+    </ul>
+    <form class="form-horizontal well" novalidate="" name="foreclosureform" (ngSubmit)="foreclosureform.valid && (submit())" #foreclosureform="ngForm">
+        <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+        <fieldset>
+            <legend>{{ 'label.heading.loan.foreclosure' | translate }}</legend>
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ 'label.input.transactiondate' | translate }}<span class="required">*</span></label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.transactionDate" mifosDatePop id="transactionDate" name="transactionDate" class="form-control" type="text" [ngModel]="formData?.transactionDate" (ngModelChange)="formData.transactionDate = $event; retrieveLoanForeclosureTemplate()" [maxDate]="restrictDate" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">Principle<span class="required"></span></label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.outstandingPrincipalPortion" type="text" id="outstandingPrincipalPortion" name="outstandingPrincipalPortion" [ngModel]="formData?.outstandingPrincipalPortion" (ngModelChange)="formData.outstandingPrincipalPortion = $event" class="form-control" mifosNumberFormat readonly />
+                </div>
+                <div class="col-sm-3">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">Interest<span class="required"></span></label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.outstandingInterestPortion" type="text" id="outstandingInterestPortion" name="outstandingInterestPortion" [ngModel]="formData?.outstandingInterestPortion" (ngModelChange)="formData.outstandingInterestPortion = $event" class="form-control" mifosNumberFormat readonly />
+                </div>
+                <div class="col-sm-3">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">Fee Amount<span class="required"></span></label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.outstandingFeeChargesPortion" type="text" id="outstandingFeeChargesPortion" name="outstandingFeeChargesPortion" [ngModel]="formData?.outstandingFeeChargesPortion" (ngModelChange)="formData.outstandingFeeChargesPortion = $event" class="form-control" mifosNumberFormat readonly />
+                </div>
+                <div class="col-sm-3">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">Penalty amount<span class="required"></span></label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.outstandingPenaltyChargesPortion" type="text" id="outstandingPenaltyChargesPortion" name="outstandingPenaltyChargesPortion" [ngModel]="formData?.outstandingPenaltyChargesPortion" (ngModelChange)="formData.outstandingPenaltyChargesPortion = $event" class="form-control" mifosNumberFormat readonly />
+                </div>
+                <div class="col-sm-3">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2">Transaction Amount<span class="required"></span></label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.transactionAmount" type="text" [ngModel]="formData?.transactionAmount" (ngModelChange)="formData.transactionAmount = $event" [ngModelOptions]="{standalone: true}" class="form-control" mifosNumberFormat readonly />
+                </div>
+                <div class="col-sm-3">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2">Note</label>
+                <div class="col-sm-3">
+                    <textarea ng-model="formData.note" id="note" type="text" rows="2" name="note" [ngModel]="formData?.note" (ngModelChange)="formData.note = $event" class="form-control"></textarea>
+                </div>
+            </div>
+            <br />
+            <div class="col-md-offset-3">
+                <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+                <button id="save" type="submit" [mifosHasPermission]="'FORECLOSURE_LOAN'" class="btn btn-primary">Foreclosure</button>
+            </div>
+        </fieldset>
+    </form>
+</div>

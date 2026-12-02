@@ -1,0 +1,114 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/viewgroup/{{ group?.id }}"><strong>{{ group?.name }}</strong></a></li>
+        <li class="active">{{ 'label.anchor.bulkjlgloanapplication' | translate }}</li>
+    </ul>
+
+    <div class="card">
+        <div class="content">
+                <form name="newjlgloanform" novalidate="" class="form-inline" #newjlgloanform="ngForm">
+                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                    <div class="">
+                        <label>{{ 'label.input.product' | translate }}<span class="required">*</span>:&nbsp;</label>
+                        <i class="fa fa-question-circle" title="{{ 'label.tooltip.product' | translate }}"></i>
+
+                        <select ng-model="selectedProduct.id" mifosNgOptions id="productId" [ngModel]="(selectedProduct?.id) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="selectedProduct.id = $event; loanProductChange(selectedProduct.id)" class="form-control" required="required" [compareWith]="ngjsEq">
+                            <option style="display:none" [ngValue]="null">{{ 'label.selectloanproduct' | translate }}</option>
+                        <option *ngFor="let product of products | ngjsFilter:{multiDisburseLoan:false}" [ngValue]="product.id">{{ product?.name }}</option></select>
+                        <p></p>
+                        <div [class.ng-hide]="!(caledars)">
+                                        <table class="table">
+                                            <tbody><tr *ngFor="let calendar of caledars; let $index = index; let $first = first; let $last = last">
+                                                <td>
+                                                    <label><i class="fa fa-calendar "></i>&nbsp;<strong>{{ 'label.heading.meetingdetails' | translate }}</strong></label>
+                                                </td>
+                                                <td class="width14"><label>{{ 'label.heading.repeatson' | translate }}:</label>{{ calendar?.humanReadable }}</td>
+                                                <td><input ng-model="loanApplicationCommonData.syncDisbursementWithMeeting" type="checkbox" [ngModel]="loanApplicationCommonData?.syncDisbursementWithMeeting" (ngModelChange)="loanApplicationCommonData.syncDisbursementWithMeeting = $event" [ngModelOptions]="{standalone: true}"></td>
+                                                <td><label>{{ 'label.input.syncdisbursementdatewithmeeting' | translate }}</label></td>
+                                            </tr>
+                                        </tbody></table>
+                        </div>
+                    </div>
+
+                    <div class="">
+                        <div [class.ng-hide]="!(productDetails)" class="well">
+                            <table class="table">
+                                <tbody><tr>
+                                    <td class="width14">
+                                        <label>{{ 'label.input.loanofficer' | translate }}:&nbsp;</label>
+                                    </td>
+                                    <td class="width36 paddedbottom10">
+                                        <select ng-model="loanApplicationCommonData.loanOfficerId" mifosNgOptions id="loanOfficerId" [ngModel]="(loanApplicationCommonData?.loanOfficerId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="loanApplicationCommonData.loanOfficerId = $event" [compareWith]="ngjsEq">
+                                            <option [ngValue]="null">{{ 'label.selectloanofficer' | translate }}</option>
+                                        <option *ngFor="let loanOfficer of loanOfficers | ngjsOrderBy:'displayName':reverse" [ngValue]="loanOfficer.id">{{ loanOfficer?.displayName }}</option></select>
+                                    </td>
+                                    <td><label>{{ 'label.input.fund' | translate }}:&nbsp;</label></td>
+                                    <td class="paddedbottom10">
+                                        <select ng-model="loanApplicationCommonData.fundId" mifosNgOptions id="fundId" [ngModel]="(loanApplicationCommonData?.fundId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="loanApplicationCommonData.fundId = $event" [compareWith]="ngjsEq">
+                                            <option [ngValue]="null">{{ 'label.selectfund' | translate }}</option>
+                                        <option *ngFor="let fund of funds" [ngValue]="fund.id">{{ fund?.name }}</option></select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><label>{{ 'label.input.submittedon' | translate }}<span class="required">*</span>:&nbsp;</label></td>
+                                    <td class="paddedbottom10">
+                                        <input ng-model="loanApplicationCommonData.submittedOnDate" mifosDatePop type="text" id="submittedOnDate" name="submittedon" [ngModel]="loanApplicationCommonData?.submittedOnDate" (ngModelChange)="loanApplicationCommonData.submittedOnDate = $event" class="form-control" />
+                                    </td>
+                                    <td>
+                                        <label title="{{ 'label.input.expecteddisbursementon' | translate }}">{{ 'label.input.disbursementon' | translate }}<span class="required">*</span>:&nbsp;</label>
+                                    </td>
+                                    <td class="paddedbottom10">
+                                        <input ng-model="loanApplicationCommonData.expectedDisbursementDate" mifosDatePop id="expectedDisbursementDate" type="text" name="expecteddisbursementon" [ngModel]="loanApplicationCommonData?.expectedDisbursementDate" (ngModelChange)="loanApplicationCommonData.expectedDisbursementDate = $event" class="form-control" />
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+
+                    <div class="" [class.ng-hide]="!(productDetails)">
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr class="active">
+                                    <th><input type="checkbox" (click)="checkerInboxAllCheckBoxesClicked(); null" [checked]="checkerInboxAllCheckBoxesMet()" /></th>
+                                    <th>{{ 'label.heading.clientid' | translate }}</th>
+                                    <th>{{ 'label.heading.clientname' | translate }}</th>
+                                    <th>{{ 'label.heading.loanpurpose' | translate }}</th>
+                                    <th>{{ 'label.heading.loanamount' | translate }}</th>
+                                    <th>{{ 'label.heading.charges' | translate }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let client of group?.clients; let $index = index; let outerIndex = index">
+                                    <td>
+                                        <input ng-model="group.clients[outerIndex].isSelected" type="checkbox" [ngModel]="group?.clients?.[outerIndex]?.isSelected" (ngModelChange)="group.clients[outerIndex].isSelected = $event" [ngModelOptions]="{standalone: true}" (click)="checkerInboxAllCheckBoxesMet(); null">
+                                    </td>
+                                    <td>{{ client?.id }}</td>
+                                    <td>{{ client?.displayName }}</td>
+                                    <td><select ng-model="group.clients[outerIndex].loanPurposeId" mifosNgOptions [ngModel]="group?.clients?.[outerIndex]?.loanPurposeId" (ngModelChange)="group.clients[outerIndex].loanPurposeId = $event" [ngModelOptions]="{standalone: true}" class="loanPurposeId form-control width170px" [compareWith]="ngjsEq">
+                                                <option [ngValue]="null">{{ 'label.selectpurpose' | translate }}</option>
+                                        <option *ngFor="let loanPurpose of loanPurposes | ngjsOrderBy:'name':reverse" [ngValue]="loanPurpose.id">{{ loanPurpose?.name }}</option></select>
+                                    </td>
+                                    <td>
+                                        <input ng-model="group.clients[outerIndex].principal" type="text" class="form-control principal" name="principal" [ngModel]="group?.clients?.[outerIndex]?.principal" (ngModelChange)="group.clients[outerIndex].principal = $event" required mifosNumberFormat late-Validate />&nbsp;{{ productDetails?.currency?.displaySymbol }}
+                                        <mifos-form-validate [control]="newjlgloanaccountform?.controls?.['principal']" [submitted]="newjlgloanaccountform?.submitted"></mifos-form-validate>
+                                    </td>
+                                    <td>
+                                        <span [ngClass]="{'label':true,'label-primary':charge?.isDeleted==false, 'label-default':charge?.isDeleted}" *ngFor="let charge of client?.charges; let $index = index; let innerIndex = index">
+                                            {{ charge?.name }}
+                                            <i (click)="toggleCharge(outerIndex, innerIndex); null" [ngClass]="{'fa fa-times':charge?.isDeleted==false,'fa fa-plus-sign':charge?.isDeleted}"></i>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody><tbody><!-- the legacy view opens a second (empty) tbody here --></tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-md-offset-6" [class.ng-hide]="!(productDetails)">
+                        <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+                        <button id="save" type="submit" [mifosHasPermission]="'CREATE_LOAN'" class="btn btn-primary" (click)="submit(); null">{{ 'label.button.save' | translate }}
+                        </button>
+                    </div>
+                </form>
+        </div>
+    </div>
+</div>

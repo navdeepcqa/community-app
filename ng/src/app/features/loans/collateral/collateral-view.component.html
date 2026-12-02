@@ -1,0 +1,51 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.viewcollateral' | translate }}</li>
+    </ul>
+<!-- <ng-template #tpl_deletecollateral let-m>
+    <div class="modal-header silver">
+        <h3 class="bolder">{{ 'label.heading.delete' | translate }}</h3>
+    </div>
+    <div class="modal-body">
+        <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+        <br>
+        <button class="btn btn-warning" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+        <button class="btn btn-primary" (click)="delete(); null">{{ 'label.button.confirm' | translate }}</button>
+    </div>
+</ng-template> -->
+<div class="card">
+    <div class="content">
+        <div class="toolbar">
+            <h4>{{ 'label.heading.viewcollateral' | translate }}</h4>
+            <!-- <div class="pull-right" [class.ng-hide]="!(showEditButtons)">
+                <div class="btn-group">
+                    <a href="#/loan/{{ loanId }}/editloancollateral/{{ collateralId }}" class="btn btn-primary btn-sm" [mifosHasPermission]="'UPDATE_COLLATERAL'"><i class="fa fa-edit "></i> {{ 'label.button.edit' | translate }}</a>
+                    <button type="button" (click)="deleteCollateral(); null" class="btn btn-danger btn-sm" [mifosHasPermission]="'DELETE_COLLATERAL'"><i class="fa fa-trash "></i>{{ 'label.button.delete' | translate }}
+                    </button>
+                </div>
+            </div> -->
+        </div>
+        <div class="table-responsive">
+            <table class="table">
+                <tbody><tr>
+                    <td class="width20">{{ 'label.heading.id' | translate }}</td>
+                    <td class="width80">{{ collateral?.collateralId }}</td>
+                </tr>
+                <tr>
+                    <td>{{ 'label.heading.quantity' | translate }}</td>
+                    <td>{{ collateral?.quantity }}</td>
+                </tr>
+                <tr>
+                    <td>{{ 'label.heading.totalValue' | translate }}</td>
+                    <td>{{ collateral?.total }}</td>
+                </tr>
+                <tr>
+                    <td>{{ 'label.heading.totalCollateralValue' | translate }}</td>
+                    <td>{{ collateral?.totalCollateral }}</td>
+                </tr>
+            </tbody></table>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,1141 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li [class.ng-hide]="!(groupName)">
+            <a href="#/viewgroup/{{ groupId }}">
+                <strong>'{{ groupName }}'</strong>
+            </a>
+        </li>
+        <li [class.ng-hide]="!(clientName)">
+            <a href="#/viewclient/{{ clientId }}">
+                <strong>'{{ clientName }}'</strong>
+            </a>
+        </li>
+        <li class="active">{{ 'label.anchor.loanapplication' | translate }}</li>
+    </ul>
+    <div mifosWizard #wz="mifosWizard" class="card well" current-step="step" (finish)="submit()">
+        <div mifosWzStep [wzTitle]="'label.heading.details' | translate" [attr.wz-title]="'label.heading.details' | translate" icon="fa fa-circle-o">
+            <form name="Details" novalidate="" (ngSubmit)="wz.checkValid(Details)" class="form-inline" #Details="ngForm">
+                <fieldset>
+                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                    <!--<h3>{{ 'label.heading.details' | translate }}</h3>-->
+                    <hr>
+                    <table class="" style="border-spacing: 10px; border-collapse: separate">
+                        <tbody><tr>
+                            <td class="width14">
+                                <label>{{ 'label.input.product' | translate }}
+                                    <span class="required">*</span>:&nbsp;
+                                </label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.product' | translate }}"></i>
+                            </td>
+                            <td class="width36 paddedbottom20">
+                                <select ng-model="formData.productId" mifosNgOptions id="productId" [ngModel]="(formData?.productId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.productId = $event; loanProductChange(formData.productId)" required="required" [compareWith]="ngjsEq">
+                                    <option style="display:none" [ngValue]="null">{{ 'label.selectloanproduct' | translate }}
+                                    </option>
+                                <option *ngFor="let product of products" [ngValue]="product.id">{{ product?.name }}</option></select>
+                            </td>
+                            <td class="width14">
+                                <label [class.ng-hide]="!(formData?.productId)">{{ 'label.input.loanofficer' | translate }}:&nbsp;
+                                </label>
+                                <i [class.ng-hide]="!(formData?.productId)" class="fa fa-question-circle" title="{{ 'label.tooltip.loanofficer' | translate }}"></i>
+                            </td>
+                            <td class="width36 paddedbottom20">
+                                <select ng-model="formData.loanOfficerId" mifosNgOptions [class.ng-hide]="!(formData?.productId)" id="loanOfficerId" [ngModel]="(formData?.loanOfficerId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.loanOfficerId = $event; loandetails.loanOfficerName = formValue(loanaccountinfo.loanOfficerOptions,formData.loanOfficerId,'id','displayName')" class="form-control width170px" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.selectloanofficer' | translate }}</option>
+                                <option *ngFor="let loanOfficer of loanaccountinfo?.loanOfficerOptions | ngjsOrderBy:'displayName':reverse" [ngValue]="loanOfficer.id">{{ loanOfficer?.displayName }}</option></select>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(formData?.productId)">
+                            <td class="width14">
+                                <label>{{ 'label.input.loanpurpose' | translate }}:&nbsp;</label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.loanpurpose' | translate }}"></i>
+                            </td>
+                            <td class="width36 paddedbottom20">
+                                <select ng-model="formData.loanPurposeId" mifosNgOptions [mifosChosen]="loanaccountinfo?.loanPurposeOptions" id="loanPurposeId" [ngModel]="(formData?.loanPurposeId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.loanPurposeId = $event; loandetails.loanPurposeName = formValue(loanaccountinfo.loanPurposeOptions,formData.loanPurposeId,'id','name')" class="form-control width170px" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.selectpurpose' | translate }}</option>
+                                <option *ngFor="let loanPurpose of loanaccountinfo?.loanPurposeOptions | ngjsOrderBy:'name':reverse" [ngValue]="loanPurpose.id">{{ loanPurpose?.name }}</option></select>
+                            </td>
+                            <td class="width14" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.fundId == true">
+                                <label>{{ 'label.input.fund' | translate }}:&nbsp;</label>
+                            </td>
+                            <td class="paddedbottom20 width36" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.fundId == true">
+                                <select ng-model="formData.fundId" mifosNgOptions id="fundId" [ngModel]="(formData?.fundId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.fundId = $event; loandetails.fundName = formValue(loanaccountinfo.fundOptions,formData.fundId,'id','name')" style="max-width:100px;left:0;" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null" style="left:0;">{{ 'label.selectfund' | translate }}</option>
+                                <option *ngFor="let fund of loanaccountinfo?.fundOptions" [ngValue]="fund.id">{{ fund?.name }}</option></select>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(formData?.productId)">
+                            <td class="width14">
+                                <label>{{ 'label.input.submittedon' | translate }}
+                                    <span class="required">*</span>:&nbsp;
+                                </label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.submittedon' | translate }}"></i>
+                            </td>
+                            <td class="paddedbottom20 width36">
+                                <input ng-model="date.first" mifosDatePop type="text" id="submittedOnDate" name="submittedon" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" class="form-control" />
+                            </td>
+                            <td class="width14">
+                                <label title="{{ 'label.input.expecteddisbursementon' | translate }}">{{ 'label.input.disbursementon' | translate }}
+                                    <span class="required">*</span>:&nbsp;
+                                </label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.disbursementon' | translate }}"></i>
+                            </td>
+                            <td class="paddedbottom20 width36">
+                                <input ng-model="date.second" mifosDatePop id="expectedDisbursementDate" type="text" name="expecteddisbursementon" [ngModel]="date?.second" (ngModelChange)="date.second = $event" [minDate]="minDate" class="form-control" required />
+                                <mifos-form-validate [control]="Details?.controls?.['expecteddisbursementon']" [submitted]="Details?.submitted"></mifos-form-validate>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(formData?.productId)">
+                            <td class="width14">
+                                <label>{{ 'label.input.externalid' | translate }}</label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.externalid' | translate }}"></i>
+                            </td>
+                            <td class="paddedbottom20 width36">
+                                <input ng-model="formData.externalId" type="text" id="externalId" name="externalId" [ngModel]="formData?.externalId" (ngModelChange)="formData.externalId = $event" class="form-control" />
+                            </td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody></table>
+                    <div [class.ng-hide]="loanaccountinfo?.calendarOptions == undefined">
+                        <hr [class.ng-hide]="!(loanaccountinfo)" />
+                    </div>
+                    <label [class.ng-hide]="!(loanaccountinfo?.calendarOptions)">
+                        <i class="fa fa-calendar "></i>&nbsp;
+                        <strong>{{ 'label.heading.meetingdetails' | translate }}</strong>
+                    </label>
+                    <table [class.ng-hide]="!(loanaccountinfo?.calendarOptions)" class=" width100">
+                        <tbody><tr *ngFor="let calendar of loanaccountinfo?.calendarOptions; let $index = index; let $first = first; let $last = last">
+                            <td class="width14">
+                                <label>{{ 'label.heading.startdate' | translate }}:</label>
+                            </td>
+                            <td class="width36">{{ calendar?.startDate | dateFormat }}</td>
+                            <td class="width14">
+                                <label>{{ 'label.heading.repeatson' | translate }}:</label>
+                            </td>
+                            <td class="width36">{{ calendar?.humanReadable }}</td>
+                        </tr>
+                        <tr *ngFor="let calendar of loanaccountinfo?.calendarOptions; let $index = index; let $first = first; let $last = last">
+                            <td align="center">
+                                <input ng-model="formData.syncRepaymentsWithMeeting" type="checkbox" [ngModel]="formData?.syncRepaymentsWithMeeting" (ngModelChange)="formData.syncRepaymentsWithMeeting = $event; syncRepaymentsWithMeetingchange()" [ngModelOptions]="{standalone: true}">
+                            </td>
+                            <td>
+                                <label>{{ 'label.input.syncrepaymentswithmeeting' | translate }}</label>
+                            </td>
+                            <td align="center">
+                                <input ng-model="formData.syncDisbursementWithMeeting" type="checkbox" [ngModel]="formData?.syncDisbursementWithMeeting" (ngModelChange)="formData.syncDisbursementWithMeeting = $event; syncDisbursementWithMeetingchange()" [ngModelOptions]="{standalone: true}">
+                            </td>
+                            <td>
+                                <label>{{ 'label.input.syncdisbursementdatewithmeeting' | translate }}</label>
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <div [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.linkAccountId == true && response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.createStandingInstruction == true">
+                        <h3 [class.ng-hide]="!(loanaccountinfo)">{{ 'label.heading.savingsLinkage' | translate }}</h3>
+                        <hr [class.ng-hide]="!(loanaccountinfo)">
+                    </div>
+                    <table [class.ng-hide]="!(loanaccountinfo && !previewRepayment)" class=" width100">
+                        <tbody><tr>
+                            <td class="width19" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.linkAccountId == true">
+                                <label>{{ 'label.input.linksavings' | translate }}:</label>
+                            </td>
+                            <td class="width31 paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.linkAccountId == true">
+                                <select ng-model="formData.linkAccountId" mifosNgOptions id="linkAccountId" [ngModel]="(formData?.linkAccountId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.linkAccountId = $event; loandetails.linkAccountName = formValue(loanaccountinfo.accountLinkingOptions,formData.linkAccountId,'id','productName')" class="form-control width170px" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.menu.selectone' | translate }}</option>
+                                <option *ngFor="let savingaccount of loanaccountinfo?.accountLinkingOptions" [ngValue]="savingaccount.id">{{ savingaccount?.productName }}</option></select>
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.createStandingInstruction == true">
+                                <label>{{ 'label.input.createStandingInstruction' | translate }}:</label>
+                            </td>
+                            <td class="width31" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.createStandingInstruction == true">
+                                <input ng-model="formData.createStandingInstructionAtDisbursement" id="createStandingInstruction" class="input-mini-small" type="checkbox" [ngModel]="formData?.createStandingInstructionAtDisbursement" (ngModelChange)="formData.createStandingInstructionAtDisbursement = $event" [ngModelOptions]="{standalone: true}">
+                            </td>
+                        </tr>
+                    </tbody></table>
+                    <hr>
+                    <button class="btn btn-default pull-left" (click)="$event.preventDefault(); wz.previous(); null" disabled [class.ng-hide]="disabled"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    </button>
+                    <button class="btn btn-default pull-right" type="submit" [class.ng-hide]="disabled">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    </button>
+                    <div class="col-sm-offset-6">
+                    <button class="btn btn-warning" [class.ng-hide]="!disabled" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+        <div mifosWzStep [wzTitle]="'label.heading.terms' | translate" [attr.wz-title]="'label.heading.terms' | translate" [wzDisabled]="disabled">
+            <form name="Terms" (ngSubmit)="wz.checkValid(Terms)" class="form-inline" #Terms="ngForm">
+                <fieldset>
+                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                    <!--<h3>{{ 'label.heading.terms' | translate }}</h3>-->
+                    <hr>
+                    <table [mifosShowHide]="[!!(loanaccountinfo), !!(previewRepayment)]" class=" width100">
+                        <tbody><tr>
+                            <td class="width19">
+                                <label>{{ 'label.input.principal' | translate }}&nbsp;
+                                    <span class="required">*</span>:</label>
+                            </td>
+                            <td class="width31 paddedbottom20">
+                                <input ng-model="formData.principal" type="text" class="form-control" id="principal" name="principal" [ngModel]="formData?.principal" (ngModelChange)="formData.principal = $event" mifosNumberFormat required late-Validate />&nbsp;{{ loanaccountinfo?.currency?.displaySymbol }}
+                                <mifos-form-validate [control]="Terms?.controls?.['principal']" [submitted]="Terms?.submitted"></mifos-form-validate>
+                            </td>
+                            <td class="width14">
+                                <label>{{ 'label.input.loanterm' | translate }}&nbsp;
+                                    <span class="required">*</span>:</label>
+                            </td>
+                            <td class="width36 paddedbottom20">
+                                <input ng-model="formData.loanTermFrequency" id="loanTermFrequency" class="form-control" name="loanterm" type="text" [ngModel]="formData?.loanTermFrequency" (ngModelChange)="formData.loanTermFrequency = $event" required late-Validate />
+                                <select ng-model="formData.loanTermFrequencyType" mifosNgOptions [disabled]="response?.uiDisplayConfigurations?.loanAccount?.isReadOnlyField?.loanTermFrequencyType == true" id="loanTermFrequencyType" class="form-control" [ngModel]="(formData?.loanTermFrequencyType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.loanTermFrequencyType = $event; loandetails.loanTermFrequencyValue = formValue(loanaccountinfo.termFrequencyTypeOptions,formData.loanTermFrequencyType)" [compareWith]="ngjsEq"><option *ngFor="let termFrequencyType of loanaccountinfo?.termFrequencyTypeOptions" [ngValue]="termFrequencyType.id">{{ termFrequencyType?.value }}</option></select>
+                                <mifos-form-validate [control]="Terms?.controls?.['loanterm']" [submitted]="Terms?.submitted"></mifos-form-validate>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.numberOfRepayments == true">
+                                <label>{{ 'label.input.numofrepayments' | translate }}&nbsp;
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.numberOfRepayments == true">
+                                <input ng-model="formData.numberOfRepayments" id="numberOfRepayments" class="form-control" name="numofrepayments" type="text" [ngModel]="formData?.numberOfRepayments" (ngModelChange)="formData.numberOfRepayments = $event" required late-Validate>&nbsp;
+                                <mifos-form-validate [control]="Terms?.controls?.['numofrepayments']" [submitted]="Terms?.submitted"></mifos-form-validate>
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.repaymentEvery == true">
+                                <label>{{ 'label.input.repaidevery' | translate }}&nbsp;
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20 width500px" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.repaymentEvery == true">
+
+                                <input ng-model="formData.repaymentEvery" id="repaymentEvery" class="form-control" type="text" name="repaidevery" [ngModel]="formData?.repaymentEvery" (ngModelChange)="formData.repaymentEvery = $event" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.repaymentEvery" required late-Validate />
+                                <select ng-model="formData.repaymentFrequencyType" mifosNgOptions id="repaymentFrequencyType" class="form-control" [ngModel]="(formData?.repaymentFrequencyType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.repaymentFrequencyType = $event; loandetails.repaymentFrequencyValue = formValue(loanaccountinfo.termFrequencyTypeOptions,formData.repaymentFrequencyType)" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.repaymentEvery" [compareWith]="ngjsEq"><option *ngFor="let repaymentFrequencyType of loanaccountinfo?.termFrequencyTypeOptions" [ngValue]="repaymentFrequencyType.id">{{ repaymentFrequencyType?.value }}</option></select>&nbsp;
+                                <span [class.ng-hide]="!(formData?.repaymentFrequencyType == 2)">on</span>
+                                <select ng-model="formData.repaymentFrequencyNthDayType" mifosNgOptions id="repaymentFrequencyNthDayType" class="form-control" [ngModel]="(formData?.repaymentFrequencyNthDayType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.repaymentFrequencyNthDayType = $event; loandetails.repaymentFrequencyNthDayValue = formValue(loanaccountinfo.repaymentFrequencyNthDayTypeOptions,formData.repaymentFrequencyNthDayType)" [class.ng-hide]="!(formData?.repaymentFrequencyType == 2)" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.selecton' | translate }}</option>
+                                <option *ngFor="let repaymentFrequencyNthDayType of loanaccountinfo?.repaymentFrequencyNthDayTypeOptions" [ngValue]="repaymentFrequencyNthDayType.id">{{ repaymentFrequencyNthDayType?.value }}</option></select>&nbsp;
+                                <select ng-model="formData.repaymentFrequencyDayOfWeekType" mifosNgOptions id="repaymentFrequencyDayOfWeekType" class="form-control" [ngModel]="(formData?.repaymentFrequencyDayOfWeekType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.repaymentFrequencyDayOfWeekType = $event; loandetails.repaymentFrequencyDayOfWeekValue = formValue(loanaccountinfo.repaymentFrequencyDaysOfWeekTypeOptions,formData.repaymentFrequencyDayOfWeekType)" [class.ng-hide]="!(formData?.repaymentFrequencyType == 2)" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.selectday' | translate }}</option>
+                                <option *ngFor="let repaymentFrequencyDayOfWeekType of loanaccountinfo?.repaymentFrequencyDaysOfWeekTypeOptions" [ngValue]="repaymentFrequencyDayOfWeekType.id">{{ repaymentFrequencyDayOfWeekType?.value }}</option></select>&nbsp;
+
+                                <mifos-form-validate [control]="Terms?.controls?.['repaidevery']" [submitted]="Terms?.submitted"></mifos-form-validate>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.repaymentsStartingFromDate == true">
+                                <label>{{ 'label.input.firstrepaymenton' | translate }}</label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.firstrepaymenton' | translate }}"></i>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.repaymentsStartingFromDate == true">
+                                <input ng-model="date.fourth" mifosDatePop id="repaymentsStartingFromDate" type="text" [ngModel]="date?.fourth" (ngModelChange)="date.fourth = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" class="form-control" />
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestChargedFromDate == true">
+                                <label class="control-label">{{ 'label.input.interestchargedfrom' | translate }}:
+                                </label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.interestchargedfrom' | translate }}"></i>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestChargedFromDate == true">
+                                <input ng-model="date.third" mifosDatePop id="interestChargedFromDate" type="text" [ngModel]="date?.third" (ngModelChange)="date.third = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" class="form-control" />
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(!loanaccountinfo?.isLoanProductLinkedToFloatingRate)">
+                            <td>
+                                <label>{{ 'label.input.nominalinterestrate' | translate }}&nbsp;
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20">
+                                <input ng-model="formData.interestRatePerPeriod" id="interestRatePerPeriod" class="form-control" type="text" name="nominalinterestrate" [ngModel]="formData?.interestRatePerPeriod" (ngModelChange)="formData.interestRatePerPeriod = $event" [disabled]="ratesEnabled&&rateFlag" />&nbsp;&nbsp;{{ loanaccountinfo?.interestRateFrequencyType?.value }}
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestType == true">
+                                <label>{{ 'label.input.interestmethod' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestType == true">
+                                <div class="width170px">
+                                    <select ng-model="formData.interestType" mifosNgOptions id="interestType" [ngModel]="(formData?.interestType) ?? null" [ngModelOptions]="{standalone: true}" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.interestType" (ngModelChange)="formData.interestType = $event; loandetails.interestValue = formValue(loanaccountinfo.interestTypeOptions,formData.interestType)" class="form-control width170px" [compareWith]="ngjsEq"><option *ngFor="let interestType of loanaccountinfo?.interestTypeOptions" [ngValue]="interestType.id">{{ interestType?.value }}</option></select>
+                                    <label class="col-sm-offset-1">{{ 'label.input.isequalamortization' | translate }}</label>
+                                    <input ng-model="formData.isEqualAmortization" type="checkbox" [ngModel]="formData?.isEqualAmortization" (ngModelChange)="formData.isEqualAmortization = $event" [ngModelOptions]="{standalone: true}">
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isLoanProductLinkedToFloatingRate)">
+                            <td>
+                                <label>{{ 'label.heading.floatinginterestratedifferential' | translate }}&nbsp;
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20">
+                                <input ng-model="formData.interestRateDifferential" id="interestratedifferential" class="form-control" type="text" name="interestratedifferential" [ngModel]="formData?.interestRateDifferential" (ngModelChange)="formData.interestRateDifferential = $event" />
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestType == true">
+                                <label>{{ 'label.input.interestmethod' | translate }}</label>
+                            </td>
+                            <td class="width36 paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestType == true">
+                                <select ng-model="formData.interestType" mifosNgOptions id="interestType1" [ngModel]="(formData?.interestType) ?? null" [ngModelOptions]="{standalone: true}" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.interestType" class="form-control width170px" (ngModelChange)="formData.interestType = $event" [compareWith]="ngjsEq"><option *ngFor="let interestType of loanaccountinfo?.interestTypeOptions" [ngValue]="interestType.id">{{ interestType?.value }}</option></select>
+                                <label>{{ 'label.input.isfloatingrate' | translate }}</label>
+                                <input ng-model="formData.isFloatingInterestRate" id="isfloatingrate" class="input-mini-small" type="checkbox" [ngModel]="formData?.isFloatingInterestRate" (ngModelChange)="formData.isFloatingInterestRate = $event" [ngModelOptions]="{standalone: true}" />
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.amortizationType == true">
+                                <label>{{ 'label.input.amortization' | translate }}&nbsp;
+                                    <span class="required">*</span>:</label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.amortizationType == true">
+                                <select ng-model="formData.amortizationType" mifosNgOptions id="amortizationType" [ngModel]="(formData?.amortizationType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.amortizationType = $event; loandetails.amortizationValue = formValue(loanaccountinfo.amortizationTypeOptions,formData.amortizationType)" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.amortizationType" [compareWith]="ngjsEq"><option *ngFor="let amortizationType of loanaccountinfo?.amortizationTypeOptions" [ngValue]="amortizationType.id">{{ amortizationType?.value }}</option></select>
+                            </td>
+                            <td class="form-group" [class.ng-hide]="!(formData?.amortizationType == 0)">
+                                <label class="control-label">{{ 'label.input.fixed.pricipal.percentage.per.installment' | translate }}
+                                    <i class="fa fa-question-circle" title="{{ 'label.tooltip.fixed.pricipal.percentage.per.installment' | translate }}"></i>
+                                </label>
+                            </td>
+                            <td>
+                                <input ng-model="formData.fixedPrincipalPercentagePerInstallment" id="fixedPrincipalPercentagePerInstallment" type="text" name="fixedPrincipalPercentagePerInstallment" class="form-control" [ngModel]="formData?.fixedPrincipalPercentagePerInstallment" (ngModelChange)="formData.fixedPrincipalPercentagePerInstallment = $event" mifosLateValidate number>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestCalculationPeriodType == true">
+                                <label>{{ 'label.input.interestcalculationperiod' | translate }}&nbsp;
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestCalculationPeriodType == true">
+                                <select ng-model="formData.interestCalculationPeriodType" mifosNgOptions id="interestCalculationPeriodType" [ngModel]="(formData?.interestCalculationPeriodType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.interestCalculationPeriodType = $event; loandetails.interestCalculationPeriodValue = formValue(loanaccountinfo.interestCalculationPeriodTypeOptions,formData.interestCalculationPeriodType)" class="form-control width170px" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.interestCalculationPeriodType" [compareWith]="ngjsEq"><option *ngFor="let interestCalculationPeriodType of loanaccountinfo?.interestCalculationPeriodTypeOptions" [ngValue]="interestCalculationPeriodType.id">{{ interestCalculationPeriodType?.value }}</option></select>
+                            </td>
+                            <td colspan="2" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestCalculationPeriodType == true || formData?.interestCalculationPeriodType == 0">
+                                <label>{{ 'label.input.allowpartialperiodinterestcalcualtion' | translate }}&nbsp;</label>
+                                <label class="checkbox control-label">
+                                    <input ng-model="formData.allowPartialPeriodInterestCalcualtion" id="allowPartialPeriodInterestCalcualtion" type="checkbox" [ngModel]="formData?.allowPartialPeriodInterestCalcualtion" (ngModelChange)="formData.allowPartialPeriodInterestCalcualtion = $event" [ngModelOptions]="{standalone: true}" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.interestCalculationPeriodType">
+                                </label>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.inArrearsTolerance == true">
+                                <label>{{ 'label.input.arearstolerance' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.inArrearsTolerance == true">
+                                <input ng-model="formData.inArrearsTolerance" id="inArrearsTolerance" type="text" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.inArrearsTolerance" [ngModel]="formData?.inArrearsTolerance" (ngModelChange)="formData.inArrearsTolerance = $event" [ngModelOptions]="{standalone: true}" class="form-control" mifosNumberFormat />&nbsp;{{ loanaccountinfo?.currency?.displaySymbol }}
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnInterestCharged == true">
+                                <label>{{ 'label.input.interestfreeperiod' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnInterestCharged == true">
+                                <input ng-model="formData.graceOnInterestCharged" id="graceOnInterestCharged" type="text" [ngModel]="formData?.graceOnInterestCharged" (ngModelChange)="formData.graceOnInterestCharged = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.transactionProcessingStrategyId == true">
+                                <label>{{ 'label.input.repaymentstrategy' | translate }}&nbsp;
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.transactionProcessingStrategyId == true">
+                                <select ng-model="formData.transactionProcessingStrategyId" mifosNgOptions id="transactionProcessingStrategyId" [ngModel]="(formData?.transactionProcessingStrategyId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.transactionProcessingStrategyId = $event; loandetails.transactionProcessingStrategyValue = formValue(loanaccountinfo.transactionProcessingStrategyOptions,formData.transactionProcessingStrategyId,'id','name')" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.transactionProcessingStrategyId" class="form-control width170px" [compareWith]="ngjsEq"><option *ngFor="let transactionProcessingStrategy of loanaccountinfo?.transactionProcessingStrategyOptions" [ngValue]="transactionProcessingStrategy.id">{{ transactionProcessingStrategy?.name }}</option></select>
+                            </td>
+                            <td colspan="2">
+                                <lable>{{ 'label.input.grace' | translate }}:</lable>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.moratorium' | translate }}"></i>
+                                <label>{{ 'label.input.onprincipalpayment' | translate }}</label>
+                                <input ng-model="formData.graceOnPrincipalPayment" id="graceOnPrincipalPayment" type="text" class="input-mini-medium" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.graceOnPrincipalAndInterestPayment" [ngModel]="formData?.graceOnPrincipalPayment" (ngModelChange)="formData.graceOnPrincipalPayment = $event" [ngModelOptions]="{standalone: true}">
+                                <label [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnInterestPayment == true">{{ 'label.input.oninterestpayment' | translate }}</label>
+                                <input ng-model="formData.graceOnInterestPayment" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnInterestPayment == true" id="graceOnInterestPayment" type="text" class="input-mini-medium" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.graceOnPrincipalAndInterestPayment" [ngModel]="formData?.graceOnInterestPayment" (ngModelChange)="formData.graceOnInterestPayment = $event" [ngModelOptions]="{standalone: true}">
+                                <label [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnArrearsAgeing == true">{{ 'label.input.onduedate' | translate }}</label>
+                                <input ng-model="formData.graceOnArrearsAgeing" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnArrearsAgeing == true" id="graceOnArrearsAgeing" type="text" class="input-mini-medium" [disabled]="!loanaccountinfo?.product?.allowAttributeOverrides?.graceOnArrearsAgeing" [ngModel]="formData?.graceOnArrearsAgeing" (ngModelChange)="formData.graceOnArrearsAgeing = $event" [ngModelOptions]="{standalone: true}">
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.canDefineInstallmentAmount)">
+                            <td colspan="2">
+                                <label>{{ 'label.input.fixedemiamount' | translate }}:</label>&nbsp;
+                                <input ng-model="formData.fixedEmiAmount" id="fixedEmiAmount" type="text" [ngModel]="formData?.fixedEmiAmount" (ngModelChange)="formData.fixedEmiAmount = $event" [ngModelOptions]="{standalone: true}" class="form-control" mifosNumberFormat />&nbsp;
+
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.canUseForTopup)">
+                            <td>
+                                <label>{{ 'label.heading.isTopup' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20">
+                                <input ng-model="formData.isTopup" type="checkbox" name="isTopup" [ngModel]="formData?.isTopup" (ngModelChange)="formData.isTopup = $event" />
+                            </td>
+                            <td [class.ng-hide]="!(formData?.isTopup == true)">
+                                <label>{{ 'label.input.loanIdToClose' | translate }}
+                                </label>
+                            </td>
+                            <td class="width36 paddedbottom20" [class.ng-hide]="!(formData?.isTopup == true)">
+                                <select ng-model="formData.loanIdToClose" mifosNgOptions id="loanIdToClose" [ngModel]="(formData?.loanIdToClose) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.loanIdToClose = $event; loandetails.loanAccountToClose= formValue(loanaccountinfo.clientActiveLoanOptions,formData.loanIdToClose,'id','accountNo')" class="form-control width170px" [compareWith]="ngjsEq"><option *ngFor="let loanSummary of loanaccountinfo?.clientActiveLoanOptions" [ngValue]="loanSummary.id">{{ loanSummary?.accountNo }}</option></select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <hr>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                            <td>
+                                <label class="control-label">{{ 'label.input.recalculateinterest' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20">
+                                <label class="control-label">{{ loanaccountinfo?.isInterestRecalculationEnabled | ngjsYesOrNo }}
+                                </label>
+                            </td>
+                            <td [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled)">
+                                <label>{{ 'label.input.daysinyears' | translate }}</label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.days' | translate }}"></i>
+                            </td>
+                            <td class="paddedbottom20">
+                                <label>{{ loanaccountinfo?.daysInYearType?.value }}</label>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled)">
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ 'label.input.interest.recalculation.reschdule.strategy' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.rescheduleStrategyType?.value }}
+                                </label>
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ 'label.input.daysinmonth' | translate }}</label>
+                                <i class="fa fa-question-circle" title="{{ 'label.tooltip.days' | translate }}"></i>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.daysInMonthType?.value }}</label>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled)">
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label class="control-label">{{ 'label.input.interest.recalculation.compounding.method' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.interestRecalculationCompoundingType?.value }}
+                                </label>
+                            </td>
+
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label class="control-label">{{ 'label.input.frequency.for.recalculte.outstanding.principal' | translate }}
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.value }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id == 3 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyWeekday != null)">
+                                    on {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyWeekday?.value }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyOnDay != null)">on day {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyOnDay }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyOnDay == null &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyNthDay != null)">on {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyNthDay?.value }}
+                                    {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyWeekday?.value }}
+                                </label>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled && loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id != 1)">
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label class="control-label">{{ 'label.input.frequenc.interval.for.recalculte.outstanding.principal' | translate }}
+                                </label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyInterval }}
+                                </label>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled  && loanaccountinfo?.interestRecalculationData?.interestRecalculationCompoundingType?.id != 0)">
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label class="control-label">{{ 'label.input.frequency.for.compounding' | translate }}
+                                    <span class="required">*</span>
+                                </label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.value }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id == 3 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyWeekday != null)">
+                                    on {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyWeekday?.value }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyOnDay != null)">on day {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyOnDay }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyOnDay == null &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyNthDay != null)">on {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyNthDay?.value }}
+                                    {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyWeekday?.value }}
+                                </label>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled && loanaccountinfo?.interestRecalculationData?.interestRecalculationCompoundingType?.id != 0 && loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id != 1)">
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label class="control-label">{{ 'label.input.frequenc.interval.for.compounding' | translate }}</label>
+                            </td>
+                            <td class="paddedbottom20" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyInterval }}
+                                </label>
+                            </td>
+                        </tr>
+
+                    </tbody></table>
+
+
+                    <div [mifosShowHide]="[!!(loanaccountinfo), !!(previewRepayment)]">
+                        <div [class.ng-hide]="!(multiDisburseLoan)">
+                            <hr />
+                            <label>
+                                <strong>{{ 'label.heading.tranchedetails' | translate }}</strong>
+                            </label>
+                            <table class=" width100">
+                                <tbody><tr>
+                                    <td class="width14">
+                                        <label>{{ 'label.input.outstandingloanbalance' | translate }}:
+                                        </label>
+                                    </td>
+                                    <td class="width36 paddedbottom20">
+                                        <input ng-model="formData.maxOutstandingLoanBalance" id="maxOutstandingLoanBalance" type="text" [ngModel]="formData?.maxOutstandingLoanBalance" (ngModelChange)="formData.maxOutstandingLoanBalance = $event" [ngModelOptions]="{standalone: true}" class="form-control" mifosNumberFormat />&nbsp;
+                                        <a title="{{ 'label.button.addtranch' | translate }}" (click)="addTranches(); null">
+                                            <i class="fa fa-plus "></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                            <table class=" width100" [class.ng-hide]="!(formData?.disbursementData?.length>0)">
+                                <thead>
+                                    <tr class="graybg">
+                                        <th>{{ 'label.input.expecteddisbursementon' | translate }}</th>
+                                        <th>{{ 'label.input.principal' | translate }}</th>
+                                        <th>&nbsp;</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let disbursementDetail of formData?.disbursementData; let $index = index; let $first = first; let $last = last">
+                                        <td>
+                                            <input ng-model="disbursementDetail.expectedDisbursementDate" mifosDatePop id="disbursementDetail[{{ $index }}].expectedDisbursementDate" type="text" placeholder="{{ 'label.input.expecteddisbursementon' | translate }}" [ngModel]="disbursementDetail?.expectedDisbursementDate" (ngModelChange)="disbursementDetail.expectedDisbursementDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" class="form-control" />
+                                        </td>
+                                        <td>
+                                            <input ng-model="disbursementDetail.principal" id="{{ disbursementDetail[$index]?.principal }}" class="input-sm form-control" mifosNumberFormat type="text" [ngModel]="disbursementDetail?.principal" (ngModelChange)="disbursementDetail.principal = $event" [ngModelOptions]="{standalone: true}" placeholder="{{ 'label.input.principal' | translate }}">
+                                        </td>
+                                        <td>
+                                            <a (click)="deleteTranches($index); null">
+                                                <i class="fa fa-times-circle fa-2x"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                      <!--Rate Module-->
+                        <div [class.ng-hide]="!(ratesEnabled)">
+                            <hr />
+                            <h3>{{ 'label.heading.rates' | translate }}</h3>
+                            <hr>
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <select ng-model="currentRate" mifosNgOptions id="currentRate" [ngModel]="(currentRate) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="currentRate = $event" [compareWith]="ngjsEq">
+                                        <option class="displaynone" [ngValue]="null">{{ 'label.selectrate' | translate }}</option>
+                                    <option *ngFor="let rate of rateOptions" [ngValue]="rate">{{ rate?.name }}</option></select>
+
+                                    <button type="button" class="btn btn-primary" (click)="rateSelected(currentRate); null">{{ 'label.button.add' | translate }}
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-12">
+                                <table class="table width100">
+                                    <tbody><tr class="graybg">
+                                        <th>{{ 'label.heading.name' | translate }}</th>
+                                        <th>{{ 'label.heading.percentage' | translate }}</th>
+                                        <th></th>
+                                        <th>{{ 'label.heading.actions' | translate }}</th>
+
+                                    </tr>
+                                    <tr *ngFor="let rate of formData?.rates; let $index = index; let $first = first; let $last = last">
+                                        <td>{{ rate?.name }}</td>
+                                        <td>{{ rate?.percentage | ngjsNumber }}</td>
+                                        <td></td>
+                                        <td><a (click)="deleteRate($index); null"><i class="fa fa-times icon-white"></i></a></td>
+                                    </tr>
+                                </tbody></table>
+                             </div>
+                            <!-- End -->
+                        </div>
+                    </div>
+                    <hr>
+                    <button class="btn btn-default pull-left" (click)="$event.preventDefault(); wz.previous(); null">
+                        <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    </button>
+                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;
+                        <i class="fa fa-arrow-right"></i>
+                    </button>
+                </fieldset>
+            </form>
+        </div>
+        <div mifosWzStep [wzTitle]="'label.heading.charges' | translate" [attr.wz-title]="'label.heading.charges' | translate" [wzDisabled]="disabled">
+            <form name="Charges" (ngSubmit)="wz.checkValid(Charges)" class="form-horizontal" #Charges="ngForm">
+                <fieldset>
+                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                    <!--<h3>{{ 'label.heading.charges' | translate }}</h3>-->
+                    <hr>
+                    <div [mifosShowHide]="[!!(loanaccountinfo), !!(previewRepayment)]">
+                        <div class="form-group">
+                            <div class="col-sm-3">
+                                <select ng-model="chargeFormData.chargeId" mifosNgOptions [ngModel]="(chargeFormData?.chargeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="chargeFormData.chargeId = $event" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.selectcharge' | translate }}</option>
+                                <option *ngFor="let charge of loanaccountinfo?.chargeOptions | ngjsFilter:loanaccountinfo?.currency?.code:strict" [ngValue]="charge.id">{{ (charge?.name + ',' + charge?.currency?.displaySymbol) }}</option></select>
+                            </div>
+                            <div class="col-sm-1">
+                                <a class="btn btn-primary" (click)="addCharge(); null">
+                                    <i class="fa fa-plus "></i>&nbsp;Add</a>
+                            </div>
+                        </div>
+                        <table class="table width100" [class.ng-hide]="!(charges?.length>0)">
+                            <tbody><tr class="graybg">
+                                <th>{{ 'label.heading.name' | translate }}</th>
+                                <th>{{ 'label.heading.type' | translate }}</th>
+                                <th>{{ 'label.heading.amount' | translate }}</th>
+                                <th>{{ 'label.heading.collectedon' | translate }}</th>
+                                <th>{{ 'label.heading.date' | translate }}</th>
+                                <th>{{ 'label.heading.actions' | translate }}</th>
+                            </tr>
+                            <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last">
+                                <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
+                                <td>{{ charge?.chargeCalculationType?.value }}</td>
+                                <td>
+                                    <input ng-model="charge.amount" id="{{ charges[$index]?.amount }}" class="form-control" type="text" [ngModel]="charge?.amount" (ngModelChange)="charge.amount = $event" [ngModelOptions]="{standalone: true}" placeholder="{{ 'label.input.amount' | translate }}" mifosNumberFormat>
+                                </td>
+                                <td>{{ charge?.chargeTimeType?.value }}</td>
+                                <td>
+                                    <input ng-model="charge.dueDate" mifosDatePop id="charges[{{ $index }}].duedate" type="text" class="form-control" placeholder="{{ 'label.input.duedate' | translate }}" [ngModel]="charge?.dueDate" (ngModelChange)="charge.dueDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" />
+                                </td>
+                                <td>
+                                    <a (click)="deleteCharge($index); null">
+                                        <i class="fa fa-times-circle fa-2x"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                        <div [class.ng-hide]="!(loanaccountinfo?.overdueCharges?.length>0)">
+                            <label>
+                                <strong>{{ 'label.heading.overduepenalitycharge' | translate }}</strong>
+                            </label>
+                            <table class="width100">
+                                <tbody><tr class="graybg">
+                                    <th>{{ 'label.heading.name' | translate }}</th>
+                                    <th>{{ 'label.heading.type' | translate }}</th>
+                                    <th>{{ 'label.heading.amount' | translate }}</th>
+                                    <th>{{ 'label.heading.collectedon' | translate }}</th>
+                                </tr>
+                                <tr *ngFor="let charge of loanaccountinfo?.overdueCharges; let $index = index; let $first = first; let $last = last">
+                                    <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
+                                    <td>{{ charge?.chargeCalculationType?.value }}</td>
+                                    <td>{{ charge?.amount | ngjsNumber }}</td>
+                                    <td>{{ charge?.chargeTimeType?.value }}</td>
+                                </tr>
+                            </tbody></table>
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <label class="control-label col-sm-1">
+                                <strong>{{ 'label.heading.collaterals' | translate }}</strong>
+                            </label>
+                            <select ng-model="collateralFormData.collateralId" mifosNgOptions [ngModel]="(collateralFormData?.collateralId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px col-sm-2" (ngModelChange)="collateralFormData.collateralId = $event" [compareWith]="ngjsEq">
+                            <option *ngFor="let collateral of collateralsData" [ngValue]="collateral.collateralId">{{ collateral?.name }}</option></select>&nbsp;&nbsp;
+                            <div class="col-sm-2">
+                                <input ng-model="collateralFormData.quantity" class="form-control" type="text" [ngModel]="collateralFormData?.quantity" (ngModelChange)="collateralFormData.quantity = $event; updateValues()" [ngModelOptions]="{standalone: true}" placeholder="{{ 'label.input.quantity' | translate }}" mifosNumberFormat>
+                            </div>
+                            <div class="col-sm-2">
+                                <input ng-model="collateralFormData.total" class="form-control" type="text" [ngModel]="collateralFormData?.total" (ngModelChange)="collateralFormData.total = $event" [ngModelOptions]="{standalone: true}" mifosNumberFormat readonly>
+                            </div>
+                            <div class="col-sm-2">
+                                <input ng-model="collateralFormData.totalCollateral" class="form-control" type="text" [ngModel]="collateralFormData?.totalCollateral" (ngModelChange)="collateralFormData.totalCollateral = $event" [ngModelOptions]="{standalone: true}" mifosNumberFormat readonly>
+                            </div>
+                            <div class="col-sm-1">
+                                <a class="btn btn-primary" (click)="addCollateral(); null">&nbsp;
+                                    <i class="fa fa-plus "></i>&nbsp;Add</a>
+                            </div>
+                        </div>
+                        <br>
+                        <div>
+                            <table class="" [class.ng-hide]="!(collaterals?.length>0)">
+                                <tbody><tr class="graybg">
+                                    <th>{{ 'label.heading.id' | translate }}</th>
+                                    <th>{{ 'label.heading.quantity' | translate }}</th>
+                                    <th>{{ 'label.heading.totalValue' | translate }}</th>
+                                    <th>{{ 'label.heading.totalCollateralValue' | translate }}</th>
+                                </tr>
+                                <tr *ngFor="let collateral of collaterals; let $index = index; let $first = first; let $last = last">
+                                    <td>
+                                        <input ng-model="collateral.collateralId" type="text" class="input-sm form-control" [ngModel]="collateral?.collateralId" (ngModelChange)="collateral.collateralId = $event" [ngModelOptions]="{standalone: true}" readonly>
+                                    </td>
+                                    <td>
+                                        <input ng-model="collateral.quantity" id="{{ collaterals[$index]?.quantity }}" type="text" class="form-control" [ngModel]="collateral?.quantity" (ngModelChange)="collateral.quantity = $event" [ngModelOptions]="{standalone: true}" readonly>
+                                    </td>
+                                    <td>
+                                        <input ng-model="collateral.total" id="total" type="text" class="form-control" [ngModel]="collateral?.total" (ngModelChange)="collateral.total = $event" [ngModelOptions]="{standalone: true}">
+                                    </td>
+                                    <td>
+                                        <input ng-model="collateral.totalCollateral" id="totalCollateral" type="text" class="form-control" [ngModel]="collateral?.totalCollateral" (ngModelChange)="collateral.totalCollateral = $event" [ngModelOptions]="{standalone: true}">
+                                    </td>
+                                    <td>
+                                        <a (click)="deleteCollateral($index); null">
+                                            <i class="fa fa-times-circle fa-2x"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+                    <br>
+
+
+                    <div [class.ng-hide]="!(loanaccountinfo)">
+                        <span>
+                            <a [class.ng-hide]="previewRepayment" (click)="previewRepayments(); null">{{ 'label.anchor.repaymentinfo' | translate }}
+                                <i class="fa fa-arrow-circle-right"></i>
+                            </a>
+                        </span>
+                        <span>
+                            <a [class.ng-hide]="!(previewRepayment)" (click)="previewRepayment=!previewRepayment; null">
+                                <i class="fa fa-circle-arrow-left">{{ 'label.anchor.backtoloaninfo' | translate }}</i>
+                            </a>
+                            <br>
+                            <br>
+                        </span>
+                    </div>
+
+                    <div>
+                        <table class=" width100" [class.ng-hide]="!(previewRepayment)">
+                            <thead>
+                                <th colspan="3" scope="col"></th>
+                                <th colspan="3" scope="col">{{ 'label.heading.loanamountandbalance' | translate }}</th>
+                                <th colspan="2" scope="col">{{ 'label.heading.totalcostofloan' | translate }}</th>
+                                <th colspan="2" scope="col"></th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#</td>
+                                    <td>{{ 'label.heading.date' | translate }}</td>
+                                    <td>{{ 'label.heading.days' | translate }}</td>
+                                    <td>{{ 'label.heading.disbursement' | translate }}</td>
+                                    <td>{{ 'label.heading.principaldue' | translate }}</td>
+                                    <td>{{ 'label.heading.principalbalance' | translate }}</td>
+                                    <td>{{ 'label.heading.interestdue' | translate }}</td>
+                                    <td>{{ 'label.heading.fees' | translate }}</td>
+                                    <td>{{ 'label.heading.penalty' | translate }}</td>
+                                    <td>{{ 'label.heading.due' | translate }}</td>
+                                </tr>
+                                <tr *ngFor="let period of repaymentscheduleinfo?.periods; let $index = index; let $first = first; let $last = last">
+                                    <td>{{ period?.period }}</td>
+                                    <td>{{ period?.dueDate | dateFormat }}</td>
+                                    <td>{{ period?.daysInPeriod }}</td>
+                                    <td>{{ period?.principalDisbursed | ngjsNumber }}</td>
+                                    <td>{{ period?.principalDue | ngjsNumber }}</td>
+                                    <td>{{ period?.principalLoanBalanceOutstanding | ngjsNumber }}</td>
+                                    <td>{{ period?.interestDue | ngjsNumber }}</td>
+                                    <td>{{ period?.feeChargesDue | ngjsNumber }}</td>
+                                    <td>{{ period?.penaltyChargesDue | ngjsNumber }}</td>
+                                    <td>{{ period?.totalDueForPeriod | ngjsNumber }}</td>
+                                </tr>
+                            </tbody>
+                                <tfoot class="ui-widget-header">
+                                    <tr>
+                                        <td colspan="2">{{ 'label.heading.total' | translate }}</td>
+                                        <td>{{ repaymentscheduleinfo?.loanTermInDays }}</td>
+                                        <td>{{ repaymentscheduleinfo?.totalPrincipalDisbursed | ngjsNumber }}</td>
+                                        <td>{{ repaymentscheduleinfo?.totalPrincipalExpected | ngjsNumber }}</td>
+                                        <td></td>
+                                        <td>{{ repaymentscheduleinfo?.totalInterestCharged | ngjsNumber }}</td>
+                                        <td>{{ repaymentscheduleinfo?.totalFeeChargesCharged | ngjsNumber }}</td>
+                                        <td>{{ repaymentscheduleinfo?.totalPenaltyChargesCharged | ngjsNumber }}</td>
+                                        <td>{{ repaymentscheduleinfo?.totalRepaymentExpected | ngjsNumber }}</td>
+                                    </tr>
+                                </tfoot>
+                        </table>
+                    </div>
+                    <br>
+                    <hr>
+                    <button class="btn btn-default pull-left" (click)="$event.preventDefault(); wz.previous(); null">
+                        <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    </button>
+                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;
+                        <i class="fa fa-arrow-right"></i>
+                    </button>
+                </fieldset>
+            </form>
+        </div>
+        <ng-container *ngFor="let datatable of datatables; let $index = index; let $first = first; let $last = last"><div mifosWzStep [wzTitle]="datatable?.registeredTableName" [attr.wz-title]="datatable?.registeredTableName" [wzDisabled]="disabled" icon="fa fa-circle-o">
+            <form name="Datatables" class="form-horizontal" (ngSubmit)="submit()" #Datatables="ngForm">
+                <fieldset>
+                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                    <!--<h3><strong>{{ datatable?.registeredTableName }}</strong></h3>-->
+                    <hr />
+                    <div class="form-group" *ngFor="let columnHeader of datatable?.columnHeaderData; let $index = index; let $first = first; let $last = last">
+                        <label class="control-label col-sm-3">{{ columnHeader?.columnName | prettifyDataTableColumn }}
+                            <span [class.ng-hide]="!(!columnHeader?.isColumnNullable)" class="required">*</span>
+                        </label>
+
+                        <div class="col-sm-3">
+                            <input ng-model="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName]" [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'TEXT')" type="text" [ngModel]="formData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                            <input ng-model="formDat.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName]" mifosDatePop [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATE')" type="text" [ngModel]="formDat?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="formDat.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                            <div [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATETIME')" class="form-inline">
+                                <div class="form-group">
+                                    <input ng-model="formDat.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName].date" mifosDatePop type="text" [ngModel]="formDat?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]?.date" (ngModelChange)="formDat.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName].date = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <input ng-model="formDat.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName].time" type="time" placeholder="HH:MM:SS" [ngModel]="formDat?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]?.time" (ngModelChange)="formDat.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName].time = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                                </div>
+                            </div>
+                            <div [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'BOOLEAN')">
+                                <label class="radio-inline">
+                                    <input ng-model="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName]" type="radio" [ngModel]="formData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" value="true" /> {{ 'label.input.true' | translate }}
+                                </label>
+                                <label class="radio-inline">
+                                    <input ng-model="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName]" type="radio" [ngModel]="formData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" value="false" /> {{ 'label.input.false' | translate }}
+                                </label>
+                            </div>
+                            <span [ngSwitch]="'' + (columnHeader?.columnDisplayType)">
+                                <select ng-model="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName]" mifosNgOptions [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODELOOKUP'" [ngModel]="formData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
+                                <option *ngFor="let columnValue of columnHeader?.columnValues" [ngValue]="columnValue.id">{{ columnValue?.value }}</option></select>
+                                <select ng-model="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName]" mifosNgOptions [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODEVALUE'" [ngModel]="formData?.datatables?.[datatables?.indexOf(datatable)]?.data?.[columnHeader?.columnName]" (ngModelChange)="formData.datatables[datatables.indexOf(datatable)].data[columnHeader.columnName] = $event" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq">
+                                    <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
+                                <option *ngFor="let columnValue of columnHeader?.columnValues" [ngValue]="columnValue.value">{{ columnValue?.value }}</option></select>
+                            </span>
+                        </div>
+                    </div>
+                    <!--<div class="col-md-offset-5" *ngIf="$last">-->
+                    <!--<button id="cancel3" type="reset" class="btn btn-default" (click)="cancel(); null">-->
+                    <!--{{ 'label.button.cancel' | translate }}-->
+                    <!--</button>-->
+                    <!--<button id="save3" type="submit" [mifosHasPermission]="'CREATE_LOAN'" class="btn btn-primary" -->
+                    <!--ng-show="loanaccountinfo">{{ 'label.button.save' | -->
+                    <!--translate }}-->
+                    <!--</button>-->
+                    <!--</div>-->
+                    <hr>
+                    <button class="btn btn-default pull-left" (click)="$event.preventDefault(); wz.previous(); null">
+                        <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    </button>
+                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;
+                        <i class="fa fa-arrow-right"></i>
+                    </button>
+                </fieldset>
+            </form>
+        </div></ng-container>
+        <ng-container *ngIf="!disabled"><div mifosWzStep wzTitle="Review" wz-title="Review" wzIgnoreForm>
+            <form name="review" class="form-horizontal" #review="ngForm">
+                <fieldset>
+                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                    <!--<h3>Review</h3>-->
+                    <table width="100%">
+                        <tbody><tr class="bottomborder">
+                            <td colspan="7">
+                                <strong>{{ 'label.heading.details' | translate }}</strong>
+                            </td>
+                        </tr>
+                        <tr class="toppadding">
+                            <td colspan="6">{{ 'label.input.product' | translate }}</td>
+                            <td>{{ loandetails?.productName }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" [class.ng-hide]="!(formData?.productId)">{{ 'label.input.loanofficer' | translate }}:&nbsp;
+                            </td>
+                            <td>{{ loandetails?.loanOfficerName }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6">{{ 'label.input.loanpurpose' | translate }}:&nbsp</td>
+                            <td>{{ loandetails?.loanPurposeName }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.fundId == true">
+                                {{ 'label.input.fund' | translate }}:</td>
+                            <td>{{ loandetails?.fundName }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6">{{ 'label.input.submittedon' | translate }}</td>
+                            <td>{{ date?.first | dateFormat }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6">{{ 'label.input.disbursementon' | translate }}</td>&nbsp;
+                            <td>{{ date?.second | dateFormat }} </td>
+                        </tr>
+                        <tr>
+                            <td colspan="6">{{ 'label.input.externalid' | translate }}</td>
+                            <td class="">{{ loandetails?.externalId }}</td>
+                        </tr>
+                        <tr class="bottomborder toppadding">
+                            <td colspan="7">
+                                <strong>{{ 'label.heading.terms' | translate }}</strong>
+                            </td>
+                        </tr>
+                        <tr class="toppadding">
+                            <td colspan="6">{{ 'label.input.principal' | translate }}</td>
+                            <td>{{ loandetails?.principal }} {{ loanaccountinfo?.currency?.DisplaySymbol }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6">{{ 'label.input.loanterm' | translate }}</td>
+                            <td>{{ loandetails?.loanTermFrequency }} {{ loandetails?.loanTermFrequencyValue }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.numberOfRepayments">
+                            <td colspan="6">
+                                {{ 'label.input.numofrepayments' | translate }}&nbsp;
+                            </td>
+                            <td>{{ loandetails?.numberOfRepayments }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.repaymentEvery">
+                            <td colspan="6">{{ 'label.input.repaidevery' | translate }}</td>
+                            <td>{{ loandetails?.repaymentEvery }} {{ loandetails?.repaymentFrequencyValue }} {{ loandetails?.repaymentFrequencyNthDayValue }}
+                                {{ loandetails?.repaymentFrequencyDayOfWeekValue }}
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.repaymentsStartingFromDate">
+                            <td colspan="6">{{ 'label.input.firstrepaymenton' | translate }}</td>
+                            <td>{{ date?.fourth | dateFormat }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestChargedFromDate">
+                            <td colspan="6">{{ 'label.input.interestchargedfrom' | translate }}
+                                </td><td>{{ date?.third | dateFormat }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(!loanaccountinfo?.isLoanProductLinkedToFloatingRate)">
+                            <td colspan="6">{{ 'label.input.nominalinterestrate' | translate }}</td>
+                            <td>{{ loandetails?.interestRatePerPeriod }}&nbsp;&nbsp;{{ loanaccountinfo?.interestRateFrequencyType?.value }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isLoanProductLinkedToFloatingRate)">
+                            <td colspan="6">{{ 'label.heading.floatinginterestratedifferential' | translate }}</td>
+                            <td>{{ formData?.interestRateDifferential }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestType">
+                            <td colspan="6">{{ 'label.input.interestmethod' | translate }}</td>
+                            <td>{{ loandetails?.interestValue }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isLoanProductLinkedToFloatingRate)">
+                            <td colspan="6">{{ 'label.input.isfloatingrate' | translate }}</td>
+                            <td>{{ loandetails?.isFloatingInterestRate }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestType">
+                            <td colspan="6">{{ 'label.input.isequalamortization' | translate }}</td>
+                            <td>{{ loandetails?.isEqualAmortization }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.amortizationType">
+                            <td colspan="6">{{ 'label.input.amortization' | translate }}&nbsp;</td>
+                            <td>{{ loandetails?.amortizationValue }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(formData?.amortizationType == 0)">
+                            <td colspan="6">{{ 'label.input.fixed.pricipal.percentage.per.installment' | translate }}&nbsp;</td>
+                            <td>{{ formData?.fixedPrincipalPercentagePerInstallment }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestCalculationPeriodType">
+                            <td colspan="6">{{ 'label.input.interestcalculationperiod' | translate }}&nbsp;</td>
+                            <td>{{ loandetails?.interestCalculationPeriodValue }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.interestCalculationPeriodType || formData?.interestCalculationPeriodType == 0">
+                            <td colspan="6">{{ 'label.input.allowpartialperiodinterestcalcualtion' | translate }}&nbsp;</td>
+                            <td>{{ loandetails?.allowPartialPeriodInterestCalcualtion }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.inArrearsTolerance">
+                            <td colspan="6">{{ 'label.input.arearstolerance' | translate }}</td>
+                            <td>{{ loandetails?.inArrearsTolerance }}&nbsp;{{ loanaccountinfo?.currency?.displaySymbol }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnInterestCharged">
+                            <td colspan="6">{{ 'label.input.interestfreeperiod' | translate }}</td>
+                            <td>{{ loandetails?.graceOnInterestCharged }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.transactionProcessingStrategyId">
+                            <td colspan="6">{{ 'label.input.repaymentstrategy' | translate }}&nbsp;</td>
+                            <td>{{ loandetails?.transactionProcessingStrategyValue }}</td>
+                        </tr>
+                        <tr class="bottomborder toppadding">
+                            <td colspan="7">
+                                <strong>{{ 'label.input.grace' | translate }}</strong>
+                            </td>
+                        </tr>
+                        <tr class="toppadding">
+                            <td colspan="6">{{ 'label.input.onprincipalpayment' | translate }}</td>
+                            <td>{{ formData?.graceOnPrincipalPayment }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnInterestPayment">
+                            <td colspan="6">{{ 'label.input.oninterestpayment' | translate }}</td>
+                            <td>{{ formData?.graceOnInterestPayment }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenField?.graceOnArrearsAgeing">
+                            <td colspan="6">{{ 'label.input.onduedate' | translate }}</td>
+                            <td>{{ formData?.graceOnArrearsAgeing }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.canDefineInstallmentAmount)">
+                            <td colspan="6">{{ 'label.input.fixedemiamount' | translate }}:</td>
+                            <td>{{ formData?.fixedEmiAmount }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.canUseForTopup)">
+                            <td colspan="6">{{ 'label.heading.isTopup' | translate }}</td>
+                            <td>{{ formData?.isTopup }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(formData?.isTopup)">
+                            <td colspan="6">{{ 'label.input.loanIdToClose' | translate }}</td>
+                            <td>{{ loandetails?.loanAccountToClose }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection">
+                            <td colspan="6">{{ 'label.input.recalculateinterest' | translate }}</td>
+                            <td>{{ loanaccountinfo?.isInterestRecalculationEnabled | ngjsYesOrNo }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled)">
+                            <td colspan="6">{{ 'label.input.daysinyears' | translate }}</td>
+                            <td>{{ loanaccountinfo?.daysInYearType?.value }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled)">
+                            <td colspan="6" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                {{ 'label.input.interest.recalculation.reschdule.strategy' | translate }}
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                {{ loanaccountinfo?.interestRecalculationData?.rescheduleStrategyType?.value }}
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection">
+                            <td colspan="6">{{ 'label.input.daysinmonth' | translate }}</td>
+                            <td>{{ loanaccountinfo?.daysInMonthType?.value }}</td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled)">
+                            <td colspan="6" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                {{ 'label.input.interest.recalculation.compounding.method' | translate }}
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                {{ loanaccountinfo?.interestRecalculationData?.interestRecalculationCompoundingType?.value }}
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection">
+                            <td colspan="6">{{ 'label.input.frequency.for.recalculte.outstanding.principal' | translate }}</td>
+                            <td>
+                                {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.value }}<!-- stray </label> (ignored by the browser) -->
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id == 3 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyWeekday != null)">
+                                    on {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyWeekday?.value }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyOnDay != null)">on day {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyOnDay }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyOnDay == null &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyNthDay != null)">on {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyNthDay?.value }}
+                                    {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyWeekday?.value }}
+                                </label>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled && loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyType?.id != 1)">
+                            <td colspan="6" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                {{ 'label.input.frequenc.interval.for.recalculte.outstanding.principal' | translate }}
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                {{ loanaccountinfo?.interestRecalculationData?.recalculationRestFrequencyInterval }}
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled  && loanaccountinfo?.interestRecalculationData?.interestRecalculationCompoundingType?.id != 0)">
+                            <td colspan="6" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label class="control-label">{{ 'label.input.frequency.for.compounding' | translate }}</label>
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.value }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id == 3 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyWeekday != null)">
+                                    on {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyWeekday?.value }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyOnDay != null)">on day {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyOnDay }}
+                                </label>
+                                <label [class.ng-hide]="!(loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id == 4 &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyOnDay == null &&
+                                            loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyNthDay != null)">on {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyNthDay?.value }}
+                                    {{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyWeekday?.value }}
+                                </label>
+                            </td>
+                        </tr>
+                        <tr [class.ng-hide]="!(loanaccountinfo?.isInterestRecalculationEnabled && loanaccountinfo?.interestRecalculationData?.interestRecalculationCompoundingType?.id != 0 && loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyType?.id != 1)">
+                            <td colspan="6" [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label class="control-label">{{ 'label.input.frequenc.interval.for.compounding' | translate }}</label>
+                            </td>
+                            <td [class.ng-hide]="response?.uiDisplayConfigurations?.loanAccount?.isHiddenSection?.interestRecalculationSection == true">
+                                <label>{{ loanaccountinfo?.interestRecalculationData?.recalculationCompoundingFrequencyInterval }}</label>
+                            </td>
+                        </tr>
+                        <tr class="bottomborder toppadding">
+                            <td colspan="7">
+                                <strong>{{ 'label.heading.tranchedetails' | translate }}</strong>
+                            </td>
+                        </tr>
+                        <tr class="graybg toppadding">
+                            <th colspan="4">{{ 'label.input.expecteddisbursementon' | translate }}</th>
+                            <th colspan="3">{{ 'label.input.principal' | translate }}</th>
+                        </tr>
+                        <tr class="toppadding" *ngFor="let disbursementDetail of formData?.disbursementData; let $index = index; let $first = first; let $last = last">
+                            <td colspan="4">{{ disbursementDetail?.expectedDisbursementDate | dateFormat }}</td>
+                            <td colspan="3">{{ disbursementDetail?.principal }}</td>
+                        </tr>
+                        <tr class="bottomborder toppadding">
+                            <td colspan="7">
+                                <strong>{{ 'label.heading.charges' | translate }}</strong>
+                            </td>
+                        </tr>
+                        <tr class="graybg" [class.ng-hide]="!(charges?.length > 0)">
+                            <th colspan="2">{{ 'label.heading.name' | translate }}</th>
+                            <th>{{ 'label.heading.type' | translate }}</th>
+                            <th colspan="2">{{ 'label.heading.amount' | translate }}</th>
+                            <th>{{ 'label.heading.collectedon' | translate }}</th>
+                            <th>{{ 'label.heading.date' | translate }}</th>
+                        </tr>
+                        <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last" [class.ng-hide]="!(charges?.length>0)">
+                            <td colspan="2">{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
+                            <td>{{ charge?.chargeCalculationType?.value }}</td>
+                            <td colspan="2">{{ charge?.amount }}</td>
+                            <td>{{ charge?.chargeTimeType?.value }}</td>
+                            <td>{{ charge?.dueDate | dateFormat }}</td>
+                        </tr>
+                        <tr class="graybg" [class.ng-hide]="!(loanaccountinfo?.overdueCharges?.length>0)">
+                            <th colspan="2">{{ 'label.heading.name' | translate }}</th>
+                            <th>{{ 'label.heading.type' | translate }}</th>
+                            <th colspan="2">{{ 'label.heading.amount' | translate }}</th>
+                            <th colspan="2">{{ 'label.heading.collectedon' | translate }}</th>
+                        </tr>
+                        <tr *ngFor="let charge of loanaccountinfo?.overdueCharges; let $index = index; let $first = first; let $last = last">
+                            <td colspan="2">{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
+                            <td>{{ charge?.chargeCalculationType?.value }}</td>
+                            <td colspan="2">{{ charge?.amount | ngjsNumber }}</td>
+                            <td>{{ charge?.chargeTimeType?.value }}</td>
+                        </tr>
+                    </tbody></table>
+                    <br>
+                    <table width="100%" *ngFor="let datatable of datatables; let $index = index; let $first = first; let $last = last">
+                        <tbody><tr class="bottomborder toppadding">
+                            <td colspan="7">
+                                <strong>{{ datatable?.registeredTableName }}</strong>
+                            </td>
+                        </tr>
+                        <tr *ngFor="let columnHeader of datatable?.columnHeaderData; let $index = index; let $first = first; let $last = last">
+                            <td colspan="6">{{ columnHeader?.columnName | prettifyDataTableColumn }}</td>
+                            <td [class.ng-hide]="fieldType(columnHeader?.columnDisplayType) == 'DATETIME' || fieldType(columnHeader?.columnDisplayType) == 'DATE'">{{ formData?.datatables[datatables?.indexOf(datatable)]?.data[columnHeader?.columnName] }}</td>
+                            <td [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATETIME')">{{ formData?.datatables[datatables?.indexOf(datatable)]?.data[columnHeader?.columnName]?.date | dateFormat }}
+                                {{ formData?.datatables[datatables?.indexOf(datatable)]?.data[columnHeader?.columnName]?.time }}</td>
+                            <td [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATE')">{{ formData?.datatables[datatables?.indexOf(datatable)]?.data[columnHeader?.columnName] | dateFormat }}</td>
+                        </tr>
+                    </tbody></table>
+                    <br>
+                    <br>
+                    <div class="col-md-offset-5">
+                        <button id="cancel3" type="reset" class="btn btn-default" (click)="cancel(); null">
+                            {{ 'label.button.cancel' | translate }}
+                        </button>
+                        <button id="save" type="submit" [mifosHasPermission]="'CREATE_LOAN'" class="btn btn-primary" [class.ng-hide]="!(loanaccountinfo)" (click)="$event.preventDefault(); wz.next(); null">{{ 'label.button.save' | translate }}
+                        </button>
+                    </div>
+                    <hr>
+                    <button class="btn btn-default pull-left" (click)="$event.preventDefault(); wz.previous(); null">
+                        <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    </button>
+                    <button class="btn btn-default pull-right" disabled>Next&nbsp;&nbsp;
+                        <i class="fa fa-arrow-right"></i>
+                    </button>
+                </fieldset>
+            </form>
+        </div></ng-container>
+    </div>
+</div>
+<!-- stray </div> of the legacy view (ignored by the browser) -->

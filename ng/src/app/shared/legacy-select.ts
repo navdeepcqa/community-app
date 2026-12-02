@@ -143,6 +143,8 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
 export class LegacyOption implements DoCheck, OnDestroy {
   private hasNgValue = false;
   private model: unknown;
+  private hasTrack = false;
+  private track: unknown;
   private raw: string | null = null;
   private unknown = false;
 
@@ -163,6 +165,17 @@ export class LegacyOption implements DoCheck, OnDestroy {
     this.hasNgValue = true;
     this.model = v;
     this.select?.register(this.el.nativeElement, v, true);
+    this.apply();
+  }
+
+  /**
+   * `ng-options="… track by expr"`: AngularJS renders the track-by value itself as the option value (`1`, not
+   * `number:1`). Only the rendered value changes; the model value still comes from ngValue.
+   */
+  @Input()
+  set legacyTrackBy(v: unknown) {
+    this.hasTrack = true;
+    this.track = v;
     this.apply();
   }
 
@@ -196,7 +209,15 @@ export class LegacyOption implements DoCheck, OnDestroy {
   }
 
   private apply(): void {
-    const want = this.unknown ? '?' : this.hasNgValue ? this.typedValue() : this.raw;
+    const want = this.unknown
+      ? '?'
+      : this.hasTrack
+        ? this.track === null || this.track === undefined
+          ? ''
+          : String(this.track)
+        : this.hasNgValue
+          ? this.typedValue()
+          : this.raw;
     if (want !== null && this.el.nativeElement.value !== want) {
       this.el.nativeElement.value = want;
     }

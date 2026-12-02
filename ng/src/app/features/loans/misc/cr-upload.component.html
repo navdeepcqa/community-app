@@ -1,0 +1,41 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li *ngIf="!groupid"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="active"><a href="#/viewclient/{{ clientId }}">{{ displayName }}</a></li>
+        <li class="active">{{ 'label.anchor.uploaddocument' | translate }}</li>
+    </ul>
+    <!-- angular-wizard `<wizard>`/`<wz-step>` (replace: true) as rendered by the baseline for one step -->
+    <div class="wiz-container card well" current-step="step">
+    <div class="row ">
+    <div class="col-md-12 ">
+<h3 class="">{{ 'label.heading.uploaddocument' | translate }}</h3> <ul class="progress-indicator ng-hide">        <li class="progress-current"><span class="bubble"></span><i class="fa fa-check ng-hide"></i><i class="fa fa-repeat"></i><i class="fa fa-times ng-hide"></i>{{ 'label.heading.uploaddocument' | translate }}        </li></ul>    </div>
+    </div>
+    <div class="row ">
+    <div class="steps col-md-12">
+        <div class="step current" icon="fa fa-circle-o" [attr.wz-title]="'label.heading.uploaddocument' | translate">
+          <div class="card">
+            <div class="content">
+              <div class="toolbar">
+                <form class="form">
+                  <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                   <div class="form-group">
+                       <label class="control-label col-sm-2" for="file">{{ 'label.input.uploadcreditreport' | translate }}<span class="required">*</span>
+                       </label>
+                         <div class="col-sm-5">
+                           <input type="file" id="file" accept=".csv" class="form-control btn btn-default" (change)="onFileSelect($any($event.target).files)">
+                         </div>
+                     <div class="col-sm-2">
+                          <button style="margin-left:10px;" type="button" class="form-control btn btn-primary col-sm-2" (click)="upload(); null">
+                             {{ 'label.button.upload' | translate }}
+                          </button>
+                     </div>
+                   </div>
+                </form>
+             </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    </div>
+</div>
+</div>

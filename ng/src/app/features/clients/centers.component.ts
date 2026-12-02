@@ -15,10 +15,11 @@ import { DataTableView, toDataTableView } from '../offices/office-view.component
 import { StatusLookupPipe, useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
-import { DropdownDirective, DropdownToggleDirective, TypeaheadComponent, LegacyUnknownOptionDirective } from './s5-ui';
+import { DropdownDirective, DropdownToggleDirective, TypeaheadComponent } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -545,7 +546,7 @@ export class CenterViewComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -573,7 +574,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-control">
+                  <select mifosNgOptions [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-control">
                     @for (o of offices(); track o.id) {
                       <option [ngValue]="o.id">{{ o.name }}</option>
                     }
@@ -583,7 +584,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
                 <div class="col-sm-3">
-                  <select [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                  <select mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                     <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                     @for (s of staffs(); track s.id) {
                       <option [ngValue]="s.id">{{ s.displayName }}</option>
@@ -624,7 +625,7 @@ export class CenterViewComponent implements OnInit {
                 <div class="col-sm-9 col-md-9">
                   <div class="row">
                     <div class="col-sm-4 col-md-4">
-                      <select [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
+                      <select mifosNgOptions [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
                         <option class="displaynone" [ngValue]="null">{{ 'label.menu.selectgroup' | translate }}</option>
                         @for (g of groups(); track g.id) {
                           <option [ngValue]="g">{{ g.name }}</option>
@@ -772,7 +773,7 @@ export class CenterCreateComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -802,7 +803,7 @@ export class CenterCreateComponent implements OnInit {
                   <div class="form-group info">
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                      <select mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                         <option [ngValue]="null">{{ 'label.selectstaff' | translate }}</option>
                         @for (s of staffs(); track s.id) {
                           <option [ngValue]="s.id">{{ s.displayName }}</option>

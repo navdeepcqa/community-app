@@ -11,8 +11,8 @@ import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { NumberFormatDirective } from '../organization/number-format.directive';
 import { useLegacyFormat } from '../organization/org-shared';
-import { EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
@@ -32,7 +32,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -47,7 +47,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
           <div class="form-group">
             <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" id="name" [name]="'name'" [(ngModel)]="formData.name" required="required" class="form-control">
+              <select mifosNgOptions [compareWith]="eq" id="name" [name]="'name'" [(ngModel)]="formData.name" required="required" class="form-control">
                 <option style="display:none" [ngValue]="undefined">{{ 'label.menu.selectone' | translate }}</option>
                 @for (documenttype of documenttypes(); track $index) {
                   <option [ngValue]="documenttype.name">{{ documenttype.name }}</option>
@@ -120,7 +120,7 @@ export class ClientDocumentAddComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -135,7 +135,7 @@ export class ClientDocumentAddComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2" for="documentTypeId">{{ 'label.input.documenttype' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" id="documentTypeId" [name]="'documentTypeId'" [(ngModel)]="formData.documentTypeId" required="required" class="form-control">
+              <select mifosNgOptions [compareWith]="eq" id="documentTypeId" [name]="'documentTypeId'" [(ngModel)]="formData.documentTypeId" required="required" class="form-control">
                 @for (documenttype of documenttypes(); track documenttype.id) {
                   <option [ngValue]="documenttype.id">{{ documenttype.name }}</option>
                 }
@@ -145,7 +145,7 @@ export class ClientDocumentAddComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2" for="status">{{ 'label.input.status' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" id="status" [name]="'status'" [(ngModel)]="formData.status" required="required" class="form-control">
+              <select mifosNgOptions [compareWith]="eq" id="status" [name]="'status'" [(ngModel)]="formData.status" required="required" class="form-control">
                 @for (status of statusTypes; track status.id) {
                   <option [ngValue]="status.label">{{ status.label }}</option>
                 }
@@ -303,7 +303,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -319,7 +319,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.surveyName' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select id="surveyname" [name]="'survey'" [ngModel]="survey()" (ngModelChange)="surveySelected($event)" class="form-control">
+              <select mifosNgOptions id="surveyname" [name]="'survey'" [ngModel]="survey()" (ngModelChange)="surveySelected($event)" class="form-control">
                 @if (survey() === unset) {
                   <option [ngValue]="unset" legacyUnknown></option>
                 }
@@ -455,7 +455,7 @@ export class ClientSurveyComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective, NumberFormatDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective, NumberFormatDirective],
   template: `
     <div class="content-container">
       <div class="card">
@@ -471,7 +471,7 @@ export class ClientSurveyComponent implements OnInit {
                 <div class="form-group">
                   <label class="control-label col-sm-2" for="collateralId">{{ 'label.input.collateralSelection' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select [compareWith]="eq" id="collateralId" [name]="'collateralId'" [(ngModel)]="formData.collateralId" class="form-control"
+                    <select mifosNgOptions [compareWith]="eq" id="collateralId" [name]="'collateralId'" [(ngModel)]="formData.collateralId" class="form-control"
                       (ngModelChange)="collateralProductChange($event)">
                       @for (c of collaterals(); track c.id) {
                         <option [ngValue]="c.id">{{ c.name }}</option>
@@ -843,7 +843,7 @@ export class ClientCollateralsComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule,TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule,TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective],
   template: `
     <div>
       <form name="familymemberInfo" novalidate="" class="form-horizontal well" (submit)="$event.preventDefault()">
@@ -869,7 +869,7 @@ export class ClientCollateralsComponent implements OnInit {
                 <label>{{ sel.label | translate }}</label>
               </div>
               <div class="col-sm-3">
-                <select [compareWith]="eq" [mifosChosen]="options()[sel.options]" [id]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-control">
+                <select mifosNgOptions [compareWith]="eq" [mifosChosen]="options()[sel.options]" [id]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-control">
                   @for (o of options()[sel.options] ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.name }}</option>
                   }

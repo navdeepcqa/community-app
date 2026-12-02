@@ -9,8 +9,8 @@ import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { DIGITS_PATTERN, useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
-import { EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 
@@ -26,7 +26,7 @@ import { quiet } from './s5-shared';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
   template: `
     <form #f="ngForm" name="editclientform" novalidate="" class="content-container form-horizontal" (ngSubmit)="rcSubmit(f)">
       <ul class="breadcrumb">
@@ -42,7 +42,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.heading.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [ngModel]="officeId()" class="form-control" disabled="disabled">
+              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [ngModel]="officeId()" class="form-control" disabled="disabled">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }
@@ -51,7 +51,7 @@ import { quiet } from './s5-shared';
 
             <label class="control-label col-sm-2">{{ 'label.heading.staff' | translate }}:</label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                 <option [ngValue]="null">{{ 'label.menu.selectloanofficer' | translate }}</option>
                 @for (staff of staffs(); track staff.id) {
                   <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -63,7 +63,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.legalForm' | translate }}</label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" id="legalFormId" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
+              <select mifosNgOptions [compareWith]="eq" id="legalFormId" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
                 (ngModelChange)="displayPersonOrNonPersonOptions($event)">
                 <option [ngValue]="null">--{{ 'label.menu.legalForm' | translate }}--</option>
                 @for (legalForm of t().clientLegalFormOptions ?? []; track legalForm.id) {
@@ -151,7 +151,7 @@ import { quiet } from './s5-shared';
             @if (!showNonPersonOptions()) {
               <label class="control-label col-sm-2">{{ 'label.input.gender' | translate }}</label>
               <div class="col-sm-3">
-                <select [compareWith]="eq" id="genderId" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
+                <select mifosNgOptions [compareWith]="eq" id="genderId" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
                   <option [ngValue]="null">--{{ 'label.menu.gender' | translate }}--</option>
                   @for (gender of t().genderOptions ?? []; track gender.id) {
                     <option [ngValue]="gender.id">{{ gender.name }}</option>
@@ -171,7 +171,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.clienttype' | translate }}</label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" id="clientTypeId" [name]="'clientTypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
+              <select mifosNgOptions [compareWith]="eq" id="clientTypeId" [name]="'clientTypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
                 <option [ngValue]="null">--{{ 'label.menu.clienttype' | translate }}--</option>
                 @for (c of t().clientTypeOptions ?? []; track c.id) {
                   <option [ngValue]="c.id">{{ c.name }}</option>
@@ -180,7 +180,7 @@ import { quiet } from './s5-shared';
             </div>
             <label class="control-label col-sm-2">{{ 'label.input.clientclassification' | translate }}</label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" id="clientClassificationId" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
+              <select mifosNgOptions [compareWith]="eq" id="clientClassificationId" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
                 <option [ngValue]="null">--{{ 'label.menu.clientclassification' | translate }}--</option>
                 @for (c of t().clientClassificationOptions ?? []; track c.id) {
                   <option [ngValue]="c.id">{{ c.name }}</option>
@@ -197,7 +197,7 @@ import { quiet } from './s5-shared';
               </div>
               <label class="control-label col-sm-2">{{ 'label.input.mainBusinessLine' | translate }}</label>
               <div class="col-sm-3">
-                <select [compareWith]="eq" id="mainBusinessLineId" name="mainBusinessLineId" [(ngModel)]="formData.clientNonPersonDetails.mainBusinessLineId" class="form-control">
+                <select mifosNgOptions [compareWith]="eq" id="mainBusinessLineId" name="mainBusinessLineId" [(ngModel)]="formData.clientNonPersonDetails.mainBusinessLineId" class="form-control">
                   <option [ngValue]="null">--{{ 'label.menu.mainBusinessLine' | translate }}--</option>
                   @for (m of t().clientNonPersonMainBusinessLineOptions ?? []; track m.id) {
                     <option [ngValue]="m.id">{{ m.name }}</option>
@@ -208,7 +208,7 @@ import { quiet } from './s5-shared';
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.constitution' | translate }}<span class="required"></span></label>
               <div class="col-sm-3">
-                <select [compareWith]="eq" id="constitutionId" name="constitution" [(ngModel)]="formData.clientNonPersonDetails.constitutionId" class="form-control">
+                <select mifosNgOptions [compareWith]="eq" id="constitutionId" name="constitution" [(ngModel)]="formData.clientNonPersonDetails.constitutionId" class="form-control">
                   <option [ngValue]="null">--{{ 'label.menu.constitution' | translate }}--</option>
                   @for (c of t().clientNonPersonConstitutionOptions ?? []; track c.id) {
                     <option [ngValue]="c.id">{{ c.name }}</option>

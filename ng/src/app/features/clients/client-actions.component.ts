@@ -13,10 +13,10 @@ import { PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api, toParams } from './s5.api';
 import { quiet } from './s5-shared';
 import { fieldType, updateColumnHeaders } from './s5-forms';
-import { EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -188,7 +188,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -243,7 +243,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!cfg().reasonField">
                   <label class="control-label col-sm-2">{{ (cfg().labelNamereason ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select [compareWith]="eq" [id]="cfg().reasonmodelName ?? ''" [name]="'reason'" [(ngModel)]="reasonValue" class="form-control">
+                    <select mifosNgOptions [compareWith]="eq" [id]="cfg().reasonmodelName ?? ''" [name]="'reason'" [(ngModel)]="reasonValue" class="form-control">
                       @for (reason of reasons(); track reason.id) {
                         <option [ngValue]="reason.id">{{ reason.name }}</option>
                       }
@@ -254,7 +254,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!cfg().staffField">
                   <label class="control-label col-sm-2">{{ (cfg().labelName ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select [compareWith]="eq" [mifosChosen]="staffOptions()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                    <select mifosNgOptions [compareWith]="eq" [mifosChosen]="staffOptions()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                       @for (staff of staffOptions(); track staff.id) {
                         <option [ngValue]="staff.id">{{ staff.displayName }}</option>
                       }
@@ -265,7 +265,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!savingsField()">
                   <label class="control-label col-sm-2">{{ (cfg().labelName ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select [compareWith]="eq" id="savingsAccountId" [name]="'savingsAccountId'" [(ngModel)]="formData.savingsAccountId" class="form-control">
+                    <select mifosNgOptions [compareWith]="eq" id="savingsAccountId" [name]="'savingsAccountId'" [(ngModel)]="formData.savingsAccountId" class="form-control">
                       @for (s of savingAccountOptions(); track s.id) {
                         <option [ngValue]="s.id">{{ s.accountNo + '-' + s.savingsProductName }}</option>
                       }
@@ -343,7 +343,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                             </div>
                             <span>
                               @if (columnHeader.columnDisplayType === 'CODELOOKUP') {
-                                <select [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
+                                <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
                                   [(ngModel)]="entityData[di].data[columnHeader.columnName]" class="form-control">
                                   <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                   @for (v of columnHeader.columnValues; track $index) {
@@ -352,7 +352,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                                 </select>
                               }
                               @if (columnHeader.columnDisplayType === 'CODEVALUE') {
-                                <select [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
+                                <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
                                   [(ngModel)]="entityData[di].data[columnHeader.columnName]" class="form-control">
                                   <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                   @for (v of columnHeader.columnValues; track $index) {
@@ -594,7 +594,7 @@ export class ClientActionsComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -609,7 +609,7 @@ export class ClientActionsComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" id="destinationOfficeId" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-control">
+              <select mifosNgOptions [compareWith]="eq" id="destinationOfficeId" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-control">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }

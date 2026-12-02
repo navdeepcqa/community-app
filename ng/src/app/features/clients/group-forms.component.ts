@@ -13,10 +13,11 @@ import { PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { DatatableEntry, buildDatatablesPayload, fieldType, initDatatableModels, updateColumnHeaders } from './s5-forms';
-import { TypeaheadComponent, EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
+import { TypeaheadComponent } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -42,9 +43,8 @@ interface WizardStep {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, 
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, 
     FormsModule,
-    EmptyOptionDirective,
     TranslatePipe,
     NgbTooltip,
     ApiValidateComponent,
@@ -100,7 +100,7 @@ interface WizardStep {
                     </label>
                     <div class="col-sm-3">
                       <div [class.ng-hide]="forceOffice() !== null">
-                        <select [compareWith]="eq" [mifosChosen]="offices()" name="office" id="officeId" [(ngModel)]="formData.officeId"
+                        <select mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" name="office" id="officeId" [(ngModel)]="formData.officeId"
                           (ngModelChange)="changeOffice($event)" class="form-control" [required]="forceOffice() === null">
                           <option [ngValue]="null">{{ 'label.menu.selectoffice' | translate }}</option>
                           @for (office of offices(); track office.id) {
@@ -137,7 +137,7 @@ interface WizardStep {
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                      <select mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                         <option [ngValue]="null">{{ 'label.menu.selectone' | translate }}</option>
                         @for (staff of staffs(); track staff.id) {
                           <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -259,7 +259,7 @@ interface WizardStep {
                           </div>
                           <span>
                             @if (columnHeader.columnDisplayType === 'CODELOOKUP') {
-                              <select [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
+                              <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
                                 [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" class="form-control">
                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                 @for (v of columnHeader.columnValues; track $index) {
@@ -268,7 +268,7 @@ interface WizardStep {
                               </select>
                             }
                             @if (columnHeader.columnDisplayType === 'CODEVALUE') {
-                              <select [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
+                              <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
                                 [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" class="form-control">
                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                 @for (v of columnHeader.columnValues; track $index) {
@@ -624,7 +624,7 @@ export class GroupMembersComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective, PrettifyDataTableColumnPipe],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective, PrettifyDataTableColumnPipe],
   template: `
     <div class="content-container">
       <div class="content-container">
@@ -673,7 +673,7 @@ export class GroupMembersComponent implements OnInit {
                         <div class="form-group info">
                           <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                           <div class="col-sm-3">
-                            <select [compareWith]="eq" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                            <select mifosNgOptions [compareWith]="eq" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                               <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                               @for (staff of editGroup()?.staffOptions ?? []; track staff.id) {
                                 <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -776,7 +776,7 @@ export class GroupMembersComponent implements OnInit {
                                 </div>
                                 <span>
                                   @if (columnHeader.columnDisplayType === 'CODELOOKUP') {
-                                    <select [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
+                                    <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
                                       [(ngModel)]="entityData[di].data[columnHeader.columnName]" class="form-control">
                                       <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                       @for (v of columnHeader.columnValues; track $index) {
@@ -785,7 +785,7 @@ export class GroupMembersComponent implements OnInit {
                                     </select>
                                   }
                                   @if (columnHeader.columnDisplayType === 'CODEVALUE') {
-                                    <select [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
+                                    <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
                                       [(ngModel)]="entityData[di].data[columnHeader.columnName]" class="form-control">
                                       <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                       @for (v of columnHeader.columnValues; track $index) {

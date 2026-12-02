@@ -12,10 +12,11 @@ import { DateFormatPipe, PrettifyDataTableColumnPipe } from '../../shared/pipes'
 import { toDataTableView, DataTableView } from '../offices/office-view.component';
 import { StatusLookupPipe } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
-import { DropdownDirective, DropdownToggleDirective, NgNumberPipe, useTabPersistence, LegacyUnknownOptionDirective } from './s5-ui';
+import { DropdownDirective, DropdownToggleDirective, NgNumberPipe, useTabPersistence } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -120,7 +121,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
   standalone: true,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, 
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, 
     FormsModule,
     NgTemplateOutlet,
     TranslatePipe,
@@ -1228,7 +1229,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                 <form class="form">
                   <div class="form-group">
                     <label>{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>: </label>
-                    <select [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-control">
+                    <select mifosNgOptions [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-control">
                       @for (cb of creditbureaus(); track $index) {
                         <option [ngValue]="cb.creditBureauId">{{ cb.creditBureauSummary }}</option>
                       }

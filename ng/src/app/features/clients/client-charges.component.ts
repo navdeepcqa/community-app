@@ -12,9 +12,10 @@ import { DateFormatPipe } from '../../shared/pipes';
 import { NumberFormatDirective } from '../organization/number-format.directive';
 import { StatusLookupPipe, useLegacyFormat } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
-import { NgNumberPipe, EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
+import { NgNumberPipe } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -28,7 +29,7 @@ import { NgNumberPipe, EmptyOptionDirective, LegacyUnknownOptionDirective } from
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent, HasPermissionDirective, NumberFormatDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent, HasPermissionDirective, NumberFormatDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -42,7 +43,7 @@ import { NgNumberPipe, EmptyOptionDirective, LegacyUnknownOptionDirective } from
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.charges' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" [(ngModel)]="formData.chargeId" id="chargeId" name="charge" (ngModelChange)="chargeSelected($event)" class="form-control" required>
+              <select mifosNgOptions [compareWith]="eq" [(ngModel)]="formData.chargeId" id="chargeId" name="charge" (ngModelChange)="chargeSelected($event)" class="form-control" required>
                 <option style="display:none" [ngValue]="undefined">{{ 'label.selectcharge' | translate }}</option>
                 @for (charge of chargeOptions(); track charge.id) {
                   <option [ngValue]="charge.id">{{ charge.name + '(' + charge.currency?.name + ')' }}</option>
@@ -63,7 +64,7 @@ import { NgNumberPipe, EmptyOptionDirective, LegacyUnknownOptionDirective } from
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.chargecalculation' | translate }}</label>
               <div class="col-sm-3">
-                <select [compareWith]="eq" id="chargeCalculationType" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-control">
+                <select mifosNgOptions [compareWith]="eq" id="chargeCalculationType" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-control">
                   @for (o of chargeDetails()?.chargeCalculationTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
@@ -73,7 +74,7 @@ import { NgNumberPipe, EmptyOptionDirective, LegacyUnknownOptionDirective } from
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.chargetimetype' | translate }}</label>
               <div class="col-sm-3">
-                <select [compareWith]="eq" id="chargeTimeType" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-control">
+                <select mifosNgOptions [compareWith]="eq" id="chargeTimeType" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-control">
                   @for (o of chargeDetails()?.chargeTimeTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }

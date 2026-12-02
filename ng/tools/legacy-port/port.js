@@ -25,7 +25,7 @@ const out = ["// @ts-nocheck", "/* eslint-disable */",
   "// dialog controllers are annotated (names survive minification). It runs with the screen component as `$scope`",
   "// (see legacy-screen.ts).",
   `import { annotate } from '${rel}';`, ''];
-const re = /(\w+Controller)\s*:\s*function\s*\(([^)]*)\)\s*\{/g;
+const re = /(\w+Cont(?:r)?oller)\s*:\s*function\s*\(([^)]*)\)\s*\{/g;
 let m;
 while ((m = re.exec(src))) {
   const name = m[1];

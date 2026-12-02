@@ -11,6 +11,7 @@ import { registerS4 } from './s4-registration';
 import { registerS5 } from './s5-registration';
 import { registerS6 } from './s6-registration';
 import { registerS7 } from './s7-registration';
+import { registerS8 } from './s8-registration';
 
 /**
  * Hybrid root module (spec MIFOS-NG-MIGRATION §5, phase P1).
@@ -43,6 +44,7 @@ export class AppModule implements DoBootstrap {
         registerS5(angularjs, LEGACY_ANGULARJS_MODULE);
         registerS6(angularjs, LEGACY_ANGULARJS_MODULE);
         registerS7(angularjs, LEGACY_ANGULARJS_MODULE);
+        registerS8(angularjs, LEGACY_ANGULARJS_MODULE);
         // Same root and options as the legacy `angular.bootstrap(document, ['MifosX_Application'])`
         // (document element so bindings in <head>, such as the page title, keep working).
         this.upgrade.bootstrap(document.documentElement, [LEGACY_ANGULARJS_MODULE], { strictDi: false });

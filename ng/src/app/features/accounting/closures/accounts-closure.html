@@ -1,0 +1,55 @@
+<div id="viewlptop"></div>
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.accountsclosure') | translate }}</li>
+    </ul>
+<div class="card">
+    <div class="toolbar paddedtop paddedbottom">
+        <h4 class="col-md-8">{{ ('label.heading.accountingclosures') | translate }}</h4>
+        <div class="col-md-4">
+              <a href="#/createclosure" class="pull-right btn btn-primary" [mifosHasPermission]="'CREATE_GLCLOSURE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createclosure') | translate }}</a>
+        </div>
+    </div>
+    <div class="content">
+        <div class="form-group">
+            <b>{{ ('label.input.filterclosuresbyoffice') | translate }}</b>
+            <div class="row">
+            	<div class="col-md-6">
+                    <select [mifosChosen]="s.offices" id="officeId" class="form-control" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.alloffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                        
+                    </select>
+                </div>
+            	<div class="col-md-6">
+                    <button class="btn btn-primary" (click)="s.closedAccountingDetails?.(s.formData.officeId); null">{{ ('label.button.save') | translate }}</button>
+                </div>
+            </div>
+        </div>
+
+        <table class="table">
+        <thead>
+        <tr class="graybg">
+            <th>{{ ('label.heading.office') | translate }}</th>
+            <th>{{ ('label.heading.accountingclosuredate') | translate }}</th>
+            <th>{{ ('label.heading.comments') | translate }}</th>
+            <th>{{ ('label.heading.closeaccountingcreatedby') | translate }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let accountClosure of s.accountClosures; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <td class="pointer" (click)="s.routeTo?.(accountClosure.id); null">{{ accountClosure?.officeName }}</td>
+            <td class="pointer" (click)="s.routeTo?.(accountClosure.id); null">{{ (accountClosure?.closingDate) | ngjs:'DateFormat' }}</td>
+            <td class="pointer" (click)="s.routeTo?.(accountClosure.id); null">{{ accountClosure?.comments }}</td>
+            <td class="pointer" (click)="s.routeTo?.(accountClosure.id); null">{{ accountClosure?.createdByUsername }}</td>
+        </tr>
+        </tbody>
+        <tbody><tr>
+            <td colspan="3">
+            </td>
+            <td class="pull-right">
+                <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+            </td>
+        </tr>   
+        </tbody></table>
+    </div>
+</div>

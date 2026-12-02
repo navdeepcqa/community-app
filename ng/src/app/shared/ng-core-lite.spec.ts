@@ -67,7 +67,7 @@ describe('native legacy services (S10)', () => {
     expect(ticks).toBeGreaterThan(0);
   });
 
-  it('$location reads and writes the #/ hash URL', () => {
+  it('$location reads and writes the #/ hash URL', async () => {
     const loc = createNativeLocation();
     loc.url('/viewclient/2?tab=loans');
     expect(loc.path()).toBe('/viewclient/2');
@@ -75,6 +75,7 @@ describe('native legacy services (S10)', () => {
     loc.search('tab', null);
     expect(loc.url()).toBe('/viewclient/2');
     loc.path('/offices');
+    await Promise.resolve(); // written once per turn, like the AngularJS digest
     expect(window.location.hash).toBe('#/offices');
   });
 });

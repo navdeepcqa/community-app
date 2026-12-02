@@ -65,17 +65,35 @@ export function createNativeRootScope(onAsync: () => void): Any {
 
 /** `$location` over the hash URL (`#/path?query`), the same addresses ngRoute used. */
 export function createNativeLocation(): Any {
+  // AngularJS applied $location changes once, at the end of the digest, so `path(a).search(b)` produced ONE address
+  // change (`#/a?b`). Writing window.location.hash on every call lets the router start (and cancel) a navigation to the
+  // intermediate URL, which lost the query (`/run_report/X` without `?reportId=…&type=…`). Keep the pending URL here
+  // and write it once in a microtask; reads see the pending URL, like $location did.
+  let pending: string | null = null;
   const parse = () => {
-    const hash = window.location.hash.replace(/^#!?/, '') || '/';
+    const hash = pending ?? (window.location.hash.replace(/^#!?/, '') || '/');
     const [path, query = ''] = hash.split('?');
     return { path: path || '/', query };
+  };
+  const write = (url: string) => {
+    const first = pending === null;
+    pending = url;
+    if (first) {
+      queueMicrotask(() => {
+        const next = pending;
+        pending = null;
+        if (next !== null && window.location.hash.replace(/^#!?/, '') !== next) {
+          window.location.hash = '#' + next;
+        }
+      });
+    }
   };
   const loc: Any = {
     path(p?: string) {
       if (p === undefined) {
         return parse().path;
       }
-      window.location.hash = '#' + (p.startsWith('/') ? p : '/' + p);
+      write(p.startsWith('/') ? p : '/' + p);
       return loc;
     },
     url(u?: string) {
@@ -83,7 +101,7 @@ export function createNativeLocation(): Any {
         const { path, query } = parse();
         return query ? `${path}?${query}` : path;
       }
-      window.location.hash = '#' + u;
+      write(u);
       return loc;
     },
     search(key?: Any, value?: Any) {
@@ -97,12 +115,12 @@ export function createNativeLocation(): Any {
         for (const [k, v] of Object.entries(key)) {
           if (v !== null && v !== undefined) next.set(k, String(v));
         }
-        window.location.hash = '#' + path + (next.toString() ? '?' + next.toString() : '');
+        write(path + (next.toString() ? '?' + next.toString() : ''));
         return loc;
       }
       if (value === null) params.delete(key);
       else params.set(key, String(value));
-      window.location.hash = '#' + path + (params.toString() ? '?' + params.toString() : '');
+      write(path + (params.toString() ? '?' + params.toString() : ''));
       return loc;
     },
     replace() {

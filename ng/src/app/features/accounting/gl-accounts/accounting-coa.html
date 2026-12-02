@@ -17,7 +17,7 @@
             </div>
             <div [class.ng-hide]="s.isTreeView">
                 <div class="">
-                    <input type="text" (keyup)="s.onFilter?.()" class="form-control " placeholder="{{ ('label.input.filterbyAccountGlcodeAccounttype') | translate }}" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                    <input type="text" (keyup)="s.onFilter?.()" class="form-control " placeholder="{{ ('label.input.filterbyAccountGlcodeAccounttype') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <br>
                 <table class="table">

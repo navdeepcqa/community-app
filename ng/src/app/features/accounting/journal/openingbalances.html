@@ -15,14 +15,14 @@
                     <label class="control-label col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" mifosLateValidate [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                        <select [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" mifosLateValidate ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             
                         </select>
                     </div>
                     <mifos-form-validate [control]="openingbalancesform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['openingbalancesform'] || openingbalancesform?.submitted)" />
                     <label class="control-label col-sm-2">{{ ('label.input.currency') | translate }}&nbsp;<span class="required">*</span></label>
                     <div class="col-sm-3">
-                        <select id="currencyCode" name="currency" class="form-control" required [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
+                        <select id="currencyCode" name="currency" class="form-control" required ng-model="formData.currencyCode" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
                         </select>
                     </div>
                     <div class="col-md-offset-3 center">
@@ -42,7 +42,7 @@
                     <label class="control-label col-sm-2">{{ ('label.input.date.of.opening.balances') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input class="date-disable form-control" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" [ngModel]="s.first?.date" (ngModelChange)="s.$set?.('first.date', $event)" [ngModelOptions]="{ standalone: true }" />
+                        <input class="date-disable form-control" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" ng-model="first.date" [ngModel]="s.first?.date" (ngModelChange)="s.$set?.('first.date', $event)" [ngModelOptions]="{ standalone: true }" />
                     </div>
                 </div>
 
@@ -67,8 +67,8 @@
                         </td>
                         <td>{{ gl?.glAccountCode }}</td>
                         <td>{{ gl?.glAccountName }}</td>
-                        <td><input type="text" [name]="'debits{{ $index }}_' + $index" mifosNumberFormat class="form-control" [ngModel]="gl?.debit" (ngModelChange)="gl.debit = $event; s.keyPress?.()" /></td>
-                        <td><input type="text" [name]="'credits{{ $index }}_' + $index" mifosNumberFormat class="form-control" [ngModel]="gl?.credit" (ngModelChange)="gl.credit = $event; s.keyPress?.()" /></td>
+                        <td><input type="text" [name]="'debits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.debit" [ngModel]="gl?.debit" (ngModelChange)="gl.debit = $event; s.keyPress?.()" /></td>
+                        <td><input type="text" [name]="'credits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.credit" [ngModel]="gl?.credit" (ngModelChange)="gl.credit = $event; s.keyPress?.()" /></td>
                     </tr>
                     </tbody>
                 </table>

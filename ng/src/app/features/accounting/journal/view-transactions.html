@@ -114,7 +114,7 @@
                 <br>
                 <div class="form-group">
                     <label class="control-label col-sm-2">{{ ('label.input.comments') | translate }}</label>
-                    <textarea rows="4" [ngModel]="m.data?.reverseComments" (ngModelChange)="m.data.reverseComments = $event" [ngModelOptions]="{ standalone: true }"></textarea>
+                    <textarea rows="4" ng-model="data.reverseComments" [ngModel]="m.data?.reverseComments" (ngModelChange)="m.data.reverseComments = $event" [ngModelOptions]="{ standalone: true }"></textarea>
                 </div>
                 <br>
                 <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>

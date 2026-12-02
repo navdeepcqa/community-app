@@ -10,17 +10,17 @@
             <div class="form-inline" [class.ng-hide]="!(s.isCollapsed)">
                 <div class="form-group">
                     <div class="form-group">
-                        <select id="glAccounts" [mifosChosen]="s.glAccounts" [mifosAutofocus]="true" class="form-control" [ngModel]="(s.formData?.glAccount) ?? null" (ngModelChange)="s.$set?.('formData.glAccount', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.input.selectaccountnameorcode') | translate }}</option><option *ngFor="let glAccount of s.glAccounts" [ngValue]="glAccount?.id">{{ glAccount?.name + ' ' + glAccount?.glCode }}</option>
+                        <select id="glAccounts" [mifosChosen]="s.glAccounts" [mifosAutofocus]="true" class="form-control" ng-model="formData.glAccount" [ngModel]="(s.formData?.glAccount) ?? null" (ngModelChange)="s.$set?.('formData.glAccount', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.input.selectaccountnameorcode') | translate }}</option><option *ngFor="let glAccount of s.glAccounts" [ngValue]="glAccount?.id">{{ glAccount?.name + ' ' + glAccount?.glCode }}</option>
                             
                         </select>
                     </div>
                     <div class="form-group">
-                        <select id="offices" [mifosChosen]="s.offices" class="form-control" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                        <select id="offices" [mifosChosen]="s.offices" class="form-control" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             
                         </select>
                     </div>
                     <div class="form-group">
-                        <select id="filters" [mifosChosen]="s.filters" class="form-control" [ngModel]="(s.formData?.manualEntriesOnly) ?? null" (ngModelChange)="s.$set?.('formData.manualEntriesOnly', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectfilter') | translate }}</option><option *ngFor="let filter of s.filters" [ngValue]="filter?.value">{{ filter?.option }}</option>
+                        <select id="filters" [mifosChosen]="s.filters" class="form-control" ng-model="formData.manualEntriesOnly" [ngModel]="(s.formData?.manualEntriesOnly) ?? null" (ngModelChange)="s.$set?.('formData.manualEntriesOnly', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectfilter') | translate }}</option><option *ngFor="let filter of s.filters" [ngValue]="filter?.value">{{ filter?.option }}</option>
                             
                         </select>
                     </div>
@@ -33,10 +33,10 @@
                     <h4 class="control-label ng-binding">{{ ('label.heading.daterange') | translate }}</h4>
                     <br>
                     <div class="form-group">
-                        <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" style="width: 155px;" [ngModel]="s.date?.first" (ngModelChange)="s.$set?.('date.first', $event)" [ngModelOptions]="{ standalone: true }" />
+                        <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" style="width: 155px;" ng-model="date.first" [ngModel]="s.date?.first" (ngModelChange)="s.$set?.('date.first', $event)" [ngModelOptions]="{ standalone: true }" />
                     </div>
                     <div class="form-group">
-                        <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" style="width: 155px;" [ngModel]="s.date?.second" (ngModelChange)="s.$set?.('date.second', $event)" [ngModelOptions]="{ standalone: true }" />
+                        <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" style="width: 155px;" ng-model="date.second" [ngModel]="s.date?.second" (ngModelChange)="s.$set?.('date.second', $event)" [ngModelOptions]="{ standalone: true }" />
                     </div>
                 </div>
                 <br>
@@ -44,7 +44,7 @@
                     <h4 class="control-label ng-binding">{{ ('label.heading.transactionid') | translate }}</h4>
                         <br>
                         <div class="form-group">
-                            <input type="text" placeholder="{{ ('label.input.searchbytransaction') | translate }}" class="form-control" [ngModel]="s.formData?.transactionId" (ngModelChange)="s.$set?.('formData.transactionId', $event)" [ngModelOptions]="{ standalone: true }" />
+                            <input type="text" placeholder="{{ ('label.input.searchbytransaction') | translate }}" class="form-control" ng-model="formData.transactionId" [ngModel]="s.formData?.transactionId" (ngModelChange)="s.$set?.('formData.transactionId', $event)" [ngModelOptions]="{ standalone: true }" />
                         </div>&nbsp;&nbsp;
                         <div class="form-group">
                             <a (click)="s.searchTransaction?.(); null" class="btn btn-primary btn-space pull-left btn-toolbar" [mifosHasPermission]="'READ_JOURNALENTRY'"> Search <i class="fa fa-search "></i></a>

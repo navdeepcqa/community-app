@@ -53,6 +53,10 @@ for row, lst in (('dbAccount', 'debitAccounts'), ('crAccount', 'creditAccounts')
     a = '<select class="input-sm form-control" [ngModel]="%s?.select"' % row
     if a in s:
         s = s.replace(a, '<select (mifosInit)="%s.select = s.rule?.%s?.[0]" class="input-sm form-control" [ngModel]="%s?.select"' % (row, lst, row))
+    # same, when the converter kept the legacy ng-model attribute (shared conv.js keeps it for existing test locators)
+    a2 = '<select class="input-sm form-control" ng-model="%s.select" [ngModel]="%s?.select"' % (row, row)
+    if a2 in s:
+        s = s.replace(a2, '<select (mifosInit)="%s.select = s.rule?.%s?.[0]" class="input-sm form-control" ng-model="%s.select" [ngModel]="%s?.select"' % (row, lst, row, row))
 open(p, 'w').write(s)
 
 # 4./5. row-local select models and pager clicks

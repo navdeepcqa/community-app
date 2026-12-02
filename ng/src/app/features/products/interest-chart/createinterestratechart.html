@@ -106,7 +106,7 @@
                                     </tbody></table>
                                 </td>
                                 <td class="width15">
-                                    <select class="form-control width170px" id="periodType" [ngModel]="chartSlab?.periodType?.id" (ngModelChange)="chartSlab.periodType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(chartSlab?.periodType?.id) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.chart?.periodTypes" [ngValue]="type?.id">{{ type?.value }}</option>
+                                    <select class="form-control width170px" id="periodType" [ngModel]="chartSlab?.periodType?.id" (ngModelChange)="chartSlab.periodType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let type of s.chart?.periodTypes" [ngValue]="type?.id">{{ type?.value }}</option>
                                     </select>
                                 </td>
                                 <td>
@@ -178,24 +178,24 @@
                     </tr>
                     <tr *ngFor="let incentiveData of m.chartSlab?.incentives; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>
-                            <select class="form-control" id="attributename" [ngModel]="incentiveData?.attributeName?.id" (ngModelChange)="incentiveData.attributeName.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(incentiveData?.attributeName?.id) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of m.data?.attributeNameOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                            <select class="form-control" id="attributename" [ngModel]="incentiveData?.attributeName?.id" (ngModelChange)="incentiveData.attributeName.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let type of m.data?.attributeNameOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                             </select>
                         </td>
                         <td>
-                            <select class="form-control" id="conditionType" [ngModel]="incentiveData?.conditionType?.id" (ngModelChange)="incentiveData.conditionType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(incentiveData?.conditionType?.id) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of m.data?.conditionTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                            <select class="form-control" id="conditionType" [ngModel]="incentiveData?.conditionType?.id" (ngModelChange)="incentiveData.conditionType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let type of m.data?.conditionTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                             </select>
                         </td>
                         <td>
-                            <select class="form-control" [class.ng-hide]="!(incentiveData?.attributeName?.id == 2)" id="attributeValuegender" [ngModel]="incentiveData?.attributeValue" (ngModelChange)="incentiveData.attributeValue = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(incentiveData?.attributeValue) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of m.data?.genderOptions" [ngValue]="type?.id">{{ type?.name }}</option>
+                            <select class="form-control" [class.ng-hide]="!(incentiveData?.attributeName?.id == 2)" id="attributeValuegender" [ngModel]="incentiveData?.attributeValue" (ngModelChange)="incentiveData.attributeValue = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let type of m.data?.genderOptions" [ngValue]="type?.id">{{ type?.name }}</option>
                             </select>
-                            <select class="form-control" [class.ng-hide]="!(incentiveData?.attributeName?.id == 4)" id="attributeValueclienttype" [ngModel]="incentiveData?.attributeValue" (ngModelChange)="incentiveData.attributeValue = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(incentiveData?.attributeValue) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of m.data?.clientTypeOptions" [ngValue]="type?.id">{{ type?.name }}</option>
+                            <select class="form-control" [class.ng-hide]="!(incentiveData?.attributeName?.id == 4)" id="attributeValueclienttype" [ngModel]="incentiveData?.attributeValue" (ngModelChange)="incentiveData.attributeValue = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let type of m.data?.clientTypeOptions" [ngValue]="type?.id">{{ type?.name }}</option>
                             </select>
-                            <select class="form-control" [class.ng-hide]="!(incentiveData?.attributeName?.id == 5)" id="attributeValueclientclassification" [ngModel]="incentiveData?.attributeValue" (ngModelChange)="incentiveData.attributeValue = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(incentiveData?.attributeValue) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of m.data?.clientClassificationOptions" [ngValue]="type?.id">{{ type?.name }}</option>
+                            <select class="form-control" [class.ng-hide]="!(incentiveData?.attributeName?.id == 5)" id="attributeValueclientclassification" [ngModel]="incentiveData?.attributeValue" (ngModelChange)="incentiveData.attributeValue = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let type of m.data?.clientClassificationOptions" [ngValue]="type?.id">{{ type?.name }}</option>
                             </select>
                             <input id="attributeValue" [class.ng-hide]="!(incentiveData?.attributeName?.id == 3)" [name]="'attributeValueclientage_' + $index" type="text" class="form-control" [ngModel]="incentiveData?.attributeValue" (ngModelChange)="incentiveData.attributeValue = $event" />
                         </td>
                         <td>
-                            <select class="form-control" id="incentiveType" [ngModel]="incentiveData?.incentiveType?.id" (ngModelChange)="incentiveData.incentiveType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(incentiveData?.incentiveType?.id) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of m.data?.incentiveTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                            <select class="form-control" id="incentiveType" [ngModel]="incentiveData?.incentiveType?.id" (ngModelChange)="incentiveData.incentiveType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let type of m.data?.incentiveTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                             </select>
                         </td>
 

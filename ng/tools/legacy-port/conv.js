@@ -417,6 +417,7 @@ function convert(html0, isModal) {
             if (o[3]) todos.push('ng-options group by ' + options);
             if (o[9]) { todos.push('ng-options track by ' + options); newAttrs.push(`[compareWith]="trackBy('${o[9].replace(new RegExp('^' + item + '\\.'), '')}')"`); }
             else newAttrs.push('[compareWith]="$cmp"');
+            newAttrs.push('mifosNgOptions'); // AngularJS "unknown" option (value `?`) when the model matches no option
             const values = convFilters(o[8]);
             const savedL = LOCALS; LOCALS = new Set([...LOCALS, item]);
             pendingAfterOpen = `<option *ngFor="let ${item} of ${values}" [ngValue]="${safeNav(select)}">{{ ${convFilters(label)} }}</option>`;
@@ -453,9 +454,14 @@ function convert(html0, isModal) {
             const rest = (emptyOpt[1] + ' ' + emptyOpt[2]).trim();
             out += `<option [ngValue]="null"${rest ? ' ' + rest : ''}>${convInterp(emptyOpt[3])}</option>`;
             html = html.slice(0, i + emptyOpt.index) + html.slice(i + emptyOpt.index + emptyOpt[0].length);
-          } else if (ngModel) {
-            // without an empty option, ngOptions shows an "unknown" option (value `?`) while the model is null/undefined
-            out += `<option *ngIf="(${safeNav(ngModel)}) == null" [ngValue]="null" legacyUnknown></option>`;
+          }
+          // ngOptions keeps only the empty option: other static <option>s inside the select are removed by AngularJS
+          {
+            const tagRe2 = /<\/?([a-zA-Z][\w-]*)/g; tagRe2.lastIndex = i; let end2 = html.length, t2;
+            while ((t2 = tagRe2.exec(html))) { if (!/^(option|optgroup)$/i.test(t2[1])) { end2 = t2.index; break; } }
+            const region = html.slice(i, end2);
+            const stripped = region.replace(/<option\b[^>]*>[\s\S]*?<\/option>/gi, (m) => { todos.push('static option dropped (ngOptions): ' + m.replace(/\s+/g, ' ').slice(0, 60)); return ''; });
+            html = html.slice(0, i) + stripped + html.slice(end2);
           }
           out += pendingAfterOpen; pendingAfterOpen = '';
         }

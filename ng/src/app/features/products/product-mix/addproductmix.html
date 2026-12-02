@@ -12,7 +12,7 @@
 	            <label class="control-label col-sm-2">{{ ('label.input.selectproduct') | translate }}</label>
 	
 	            <div class="col-sm-3">
-	                <select id="productId" name="product" class="form-control" required [ngModel]="(s.formData?.productId) ?? null" (ngModelChange)="s.$set?.('formData.productId', $event); s.productInfo?.(s.formData.productId)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectproduct') | translate }}</option><option *ngFor="let product of s.products" [ngValue]="product?.id">{{ product?.name }}</option>
+	                <select id="productId" name="product" class="form-control" required [ngModel]="(s.formData?.productId) ?? null" (ngModelChange)="s.$set?.('formData.productId', $event); s.productInfo?.(s.formData.productId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectproduct') | translate }}</option><option *ngFor="let product of s.products" [ngValue]="product?.id">{{ product?.name }}</option>
 	                    
 	                </select>
 	                <mifos-form-validate [control]="addproductmixform?.controls?.['product'] ?? null" [submitted]="!!(attempted['addproductmixform'] || addproductmixform?.submitted)" />

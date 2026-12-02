@@ -36,7 +36,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.debitaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="debitAccountType" class="form-control" [ngModel]="(s.formData?.debitAccountType) ?? null" (ngModelChange)="s.$set?.('formData.debitAccountType', $event); s.populateDebitAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.debitAccountType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option></select>
+                    <select id="debitAccountType" class="form-control" [ngModel]="(s.formData?.debitAccountType) ?? null" (ngModelChange)="s.$set?.('formData.debitAccountType', $event); s.populateDebitAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option></select>
                 </div>
             </div>
 
@@ -44,7 +44,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.debitaccount') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="debitAcountId" class="form-control" [mifosChosen]="s.debitaccounts" [ngModel]="(s.formData?.debitAcountId) ?? null" (ngModelChange)="s.$set?.('formData.debitAcountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of s.debitaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
+                    <select id="debitAcountId" class="form-control" [mifosChosen]="s.debitaccounts" [ngModel]="(s.formData?.debitAcountId) ?? null" (ngModelChange)="s.$set?.('formData.debitAcountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of s.debitaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
                         
                     </select>
                 </div>
@@ -54,7 +54,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.creditaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="creditAccountType" class="form-control" [ngModel]="(s.formData?.creditAccountType) ?? null" (ngModelChange)="s.$set?.('formData.creditAccountType', $event); s.populateCreditAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.creditAccountType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option>
+                    <select id="creditAccountType" class="form-control" [ngModel]="(s.formData?.creditAccountType) ?? null" (ngModelChange)="s.$set?.('formData.creditAccountType', $event); s.populateCreditAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option>
                     </select>
                 </div>
             </div>
@@ -63,7 +63,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.creditaccount') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="creditAcountId" class="form-control" [mifosChosen]="s.creditaccounts" [ngModel]="(s.formData?.creditAcountId) ?? null" (ngModelChange)="s.$set?.('formData.creditAcountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of s.creditaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
+                    <select id="creditAcountId" class="form-control" [mifosChosen]="s.creditaccounts" [ngModel]="(s.formData?.creditAcountId) ?? null" (ngModelChange)="s.$set?.('formData.creditAcountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of s.creditaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
                         
                     </select>
                 </div>

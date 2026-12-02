@@ -158,8 +158,7 @@ describe('ng-show + ng-hide on one element (S9 backport)', () => {
 @Component({
   standalone: true,
   imports: [PRODUCT_IMPORTS],
-  template: `<select id="sel" [ngModel]="model" (ngModelChange)="model = $event" [ngModelOptions]="{ standalone: true }">
-    <option *ngIf="model == null" [ngValue]="null" legacyUnknown></option>
+  template: `<select id="sel" mifosNgOptions [ngModel]="model" (ngModelChange)="model = $event" [ngModelOptions]="{ standalone: true }">
     <option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option>
   </select>`,
 })
@@ -172,13 +171,17 @@ class ProductSelectHostComponent {
 }
 
 describe('S4 selects use AngularJS option values (shared LEGACY_SELECT)', () => {
-  it('renders `?` for the unknown option and `number:<id>` for ngOptions values, model stays typed', () => {
+  it('renders `?` for the unknown option and `number:<id>` for ngOptions values, model stays typed', async () => {
     const f = TestBed.createComponent(ProductSelectHostComponent);
     f.detectChanges();
+    await Promise.resolve();
     const sel = f.nativeElement.querySelector('#sel') as HTMLSelectElement;
     expect([...sel.options].map((o) => o.value)).toEqual(['?', 'number:1', 'number:2']);
     sel.value = 'number:2';
     sel.dispatchEvent(new Event('change'));
     expect(f.componentInstance.model).toBe(2);
+    f.detectChanges();
+    await Promise.resolve();
+    expect([...sel.options].map((o) => o.value)).toEqual(['number:1', 'number:2']); // unknown option removed once matched
   });
 });

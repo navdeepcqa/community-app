@@ -28,7 +28,7 @@
             </div>
             <div *ngFor="let taxcomponent of s.taxComponents; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group col-sm-12">
                 <div class="col-sm-4">
-                    <select id="taxComponents[{{ $index }}].taxcomponent" [mifosChosen]="s.data?.taxComponents" class="form-control" [ngModel]="taxcomponent?.taxComponentId" (ngModelChange)="taxcomponent.taxComponentId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let component of s.data?.taxComponents" [ngValue]="component?.id">{{ component?.name }}</option>
+                    <select id="taxComponents[{{ $index }}].taxcomponent" [mifosChosen]="s.data?.taxComponents" class="form-control" [ngModel]="taxcomponent?.taxComponentId" (ngModelChange)="taxcomponent.taxComponentId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let component of s.data?.taxComponents" [ngValue]="component?.id">{{ component?.name }}</option>
                         
                     </select>
                 </div>

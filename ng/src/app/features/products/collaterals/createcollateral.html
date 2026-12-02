@@ -71,7 +71,7 @@
                     <label class="control-label col-sm-2" for="currency">{{ ('label.input.currency') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select id="currency" name="currency" class="form-control" [ngModel]="(s.formData?.currency) ?? null" (ngModelChange)="s.$set?.('formData.currency', $event)" [compareWith]="$cmp"><option *ngIf="(s.formData?.currency) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
+                        <select id="currency" name="currency" class="form-control" [ngModel]="(s.formData?.currency) ?? null" (ngModelChange)="s.$set?.('formData.currency', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
                     </div>
                 </div>
                 <div class="col-md-offset-3">

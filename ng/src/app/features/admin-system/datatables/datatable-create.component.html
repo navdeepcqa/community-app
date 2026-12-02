@@ -16,7 +16,7 @@
     		            <label class="control-label col-sm-2" for="datatableName">{{ 'label.input.datatablename' | translate }}<span class="required">*</span></label>
 
     		            <div class="col-sm-3">
-    		                <input id="datatableName" type="text" name="datatableName" [ngModel]="formData?.datatableName" (ngModelChange)="formData.datatableName = $event" class="form-control" required late-Validate />
+    		                <input ng-model="formData.datatableName" id="datatableName" type="text" name="datatableName" [ngModel]="formData?.datatableName" (ngModelChange)="formData.datatableName = $event" class="form-control" required late-Validate />
     		            </div>
     		            <div class="col-sm-3">
     		                <mifos-form-validate [control]="createdatatableform?.controls?.['datatableName']" [submitted]="createdatatableform?.submitted"></mifos-form-validate>
@@ -26,7 +26,7 @@
     		            <label class="control-label col-sm-2" for="apptableName">{{ 'label.input.apptablename' | translate }}<span class="required">*</span></label>
 
     		            <div class="col-sm-3">
-    		                <select id="apptableName" [ngModel]="(formData?.apptableName) ?? ''" name="apptable" class="form-control" (ngModelChange)="formData.apptableName = $event; legalFormChange(formData.apptableName)" required>
+    		                <select ng-model="formData.apptableName" id="apptableName" [ngModel]="(formData?.apptableName) ?? ''" name="apptable" class="form-control" (ngModelChange)="formData.apptableName = $event; legalFormChange(formData.apptableName)" required>
                                 <option class="displaynone" value="">{{ 'label.selectone' | translate }}</option>
                                 <option value="m_client">{{ 'label.client' | translate }}</option>
                                 <option value="m_group">{{ 'label.group' | translate }}</option>
@@ -39,7 +39,7 @@
 						<div class="col-sm-5" [class.ng-hide]="!(showLegalForm)">
 						      <label class="control-label col-sm-2" for="entitySubType">{{ 'label.input.legalForm' | translate }}<span class="required">*</span></label>
 						      <div class="col-sm-7">
-						         <select id="entitySubType" [ngModel]="(formData?.entitySubType) ?? ''" name="entitySubType" class="form-control" required (ngModelChange)="formData.entitySubType = $event">
+						         <select ng-model="formData.entitySubType" id="entitySubType" [ngModel]="(formData?.entitySubType) ?? ''" name="entitySubType" class="form-control" required (ngModelChange)="formData.entitySubType = $event">
                                   <option class="width100" value="">{{ 'label.selectone' | translate }}</option>
 							       <option value="ENTITY">{{ 'label.entity' | translate }}</option>
                                   <option value="PERSON">{{ 'label.person' | translate }}</option>
@@ -52,17 +52,17 @@
     		        </div>
     		        <div class="form-group">
     		            <label class="control-label col-sm-2">{{ 'label.input.multirow' | translate }}</label>
-    		            <div class="form-inline col-sm-3"><input type="checkbox" [ngModel]="formData?.multiRow" (ngModelChange)="formData.multiRow = $event" [ngModelOptions]="{standalone: true}" /></div>
+    		            <div class="form-inline col-sm-3"><input ng-model="formData.multiRow" type="checkbox" [ngModel]="formData?.multiRow" (ngModelChange)="formData.multiRow = $event" [ngModelOptions]="{standalone: true}" /></div>
     		        </div>
     		        <div class="form-group">
     		            <label class="control-label col-sm-2">{{ 'label.input.addcolumns' | translate }}<span class="required">*</span></label>
 
     		            <div class="row">
     						<div class="col-sm-3">
-    				            <input [ngModel]="datatableTemplate?.columnName" (ngModelChange)="datatableTemplate.columnName = $event" name="columnname" type="text" placeholder="{{ 'label.input.columnname' | translate }}" class="form-control">
+    				            <input ng-model="datatableTemplate.columnName" [ngModel]="datatableTemplate?.columnName" (ngModelChange)="datatableTemplate.columnName = $event" name="columnname" type="text" placeholder="{{ 'label.input.columnname' | translate }}" class="form-control">
     						</div>
     						<div class="col-sm-3">
-    				            <select name="columnType" [ngModel]="(datatableTemplate?.columnType) ?? ''" class="form-control" (ngModelChange)="datatableTemplate.columnType = $event">&nbsp;&nbsp;
+    				            <select ng-model="datatableTemplate.columnType" name="columnType" [ngModel]="(datatableTemplate?.columnType) ?? ''" class="form-control" (ngModelChange)="datatableTemplate.columnType = $event">&nbsp;&nbsp;
     				                <option class="displaynone" value="">{{ 'label.selectcolumntype' | translate }}</option>
     				                <option value="String">{{ 'label.string' | translate }}</option>
     				                <option value="Number">{{ 'label.number' | translate }}</option>
@@ -104,9 +104,9 @@
     		                        </thead>
     		                        <tbody>
     		                        <tr *ngFor="let column of columns; let $index = index; let $first = first; let $last = last">
-    		                            <td><input [ngModel]="column?.name" (ngModelChange)="column.name = $event" [ngModelOptions]="{standalone: true}" type="text" class="input-sm form-control" placeholder="{{ 'label.input.columnname' | translate }}" /></td>
+    		                            <td><input ng-model="column.name" [ngModel]="column?.name" (ngModelChange)="column.name = $event" [ngModelOptions]="{standalone: true}" type="text" class="input-sm form-control" placeholder="{{ 'label.input.columnname' | translate }}" /></td>
     		                            <td>
-    		                                <select [ngModel]="(column?.type) ?? ''" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.type = $event; updateDepenedencies($index)">
+    		                                <select ng-model="column.type" [ngModel]="(column?.type) ?? ''" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.type = $event; updateDepenedencies($index)">
     		                                    <option class="displaynone" value="">{{ 'label.selectcolumntype' | translate }}
     		                                    </option>
     		                                    <option value="String">{{ 'label.string' | translate }}</option>
@@ -120,13 +120,13 @@
     		                                </select>
     		                            </td>
     		                            <td align="center">
-    		                                <input [ngModel]="column?.mandatory" (ngModelChange)="column.mandatory = $event" [ngModelOptions]="{standalone: true}" type="checkbox" />
+    		                                <input ng-model="column.mandatory" [ngModel]="column?.mandatory" (ngModelChange)="column.mandatory = $event" [ngModelOptions]="{standalone: true}" type="checkbox" />
     		                            </td>
     		                            <td>
-    		                                <input [class.ng-hide]="!(column?.type == 'String')" [ngModel]="column?.length" (ngModelChange)="column.length = $event" [ngModelOptions]="{standalone: true}" type="text" class="input-sm form-control" />
+    		                                <input ng-model="column.length" [class.ng-hide]="!(column?.type == 'String')" [ngModel]="column?.length" (ngModelChange)="column.length = $event" [ngModelOptions]="{standalone: true}" type="text" class="input-sm form-control" />
     		                            </td>
     		                            <td>
-    		                                <select [class.ng-hide]="!(column?.type == 'Dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.code = $event" [compareWith]="ngjsEq"><option *ngIf="(column?.code) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
+    		                                <select ng-model="column.code" [class.ng-hide]="!(column?.type == 'Dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.code = $event" [compareWith]="ngjsEq"><option *ngIf="(column?.code) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
     		                            </td>
     		                            <td align="center"><a (click)="removeColumn($index); null"><i class="fa fa-times-circle fa-2x"></i></a>
     		                            </td>

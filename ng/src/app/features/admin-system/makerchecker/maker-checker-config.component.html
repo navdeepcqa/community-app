@@ -35,7 +35,7 @@
                     <td class="left-border" valign="top">
                         <table width="100%">
                             <tbody><tr *ngFor="let permission of permissions?.permissions; let $index = index; let $first = first; let $last = last">
-                                <td><input id="{{ permission?.code }}" type="checkbox" [ngModel]="formData?.[permission?.code]" (ngModelChange)="formData[permission.code] = $event" [ngModelOptions]="{standalone: true}" [disabled]="isDisabled">
+                                <td><input ng-model="formData[permission.code]" id="{{ permission?.code }}" type="checkbox" [ngModel]="formData?.[permission?.code]" (ngModelChange)="formData[permission.code] = $event" [ngModelOptions]="{standalone: true}" [disabled]="isDisabled">
                                 &nbsp;&nbsp;<label for="{{ permission?.code }}">{{ permissionName(permission?.code) }}</label>
                                 </td>
                             </tr>

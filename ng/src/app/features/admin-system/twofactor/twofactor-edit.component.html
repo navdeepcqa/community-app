@@ -10,20 +10,20 @@
             <div class="form-group" *ngFor="let config of configs; let $index = index; let $first = first; let $last = last">
                 <label class="control-label col-sm-3" for="{{ config?.name }}">{{ config?.name }}</label>
                 <div [class.ng-hide]="!(config?.type == 'TEXT')" class="col-sm-9">
-                    <input type="text" id="{{ config?.name }}" name="{{ config?.name }}" [attr.name]="config?.name" [ngModel]="config?.value" (ngModelChange)="config.value = $event" class="form-control" />
+                    <input ng-model="config.value" type="text" id="{{ config?.name }}" name="{{ config?.name }}" [attr.name]="config?.name" [ngModel]="config?.value" (ngModelChange)="config.value = $event" class="form-control" />
                 </div>
                 <div [class.ng-hide]="!(config?.type == 'BOOLEAN')" class="col-sm-9">
                     <label class="radio-inline">
-                        <input type="radio" [ngModel]="config?.value" (ngModelChange)="config.value = $event" [ngModelOptions]="{standalone: true}" [name]="'ngjs_radio_' + config?.name" [attr.name]="'ngjs_radio_' + config?.name" value="true" />
+                        <input ng-model="config.value" type="radio" [ngModel]="config?.value" (ngModelChange)="config.value = $event" [ngModelOptions]="{standalone: true}" [name]="'ngjs_radio_' + config?.name" [attr.name]="'ngjs_radio_' + config?.name" value="true" />
                         {{ 'label.input.true' | translate }}
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" [ngModel]="config?.value" (ngModelChange)="config.value = $event" [ngModelOptions]="{standalone: true}" [name]="'ngjs_radio_' + config?.name" [attr.name]="'ngjs_radio_' + config?.name" value="false" />
+                        <input ng-model="config.value" type="radio" [ngModel]="config?.value" (ngModelChange)="config.value = $event" [ngModelOptions]="{standalone: true}" [name]="'ngjs_radio_' + config?.name" [attr.name]="'ngjs_radio_' + config?.name" value="false" />
                         {{ 'label.input.false' | translate }}
                     </label>
                 </div>
                 <div [class.ng-hide]="!(config?.type == 'MULTILINE')" class="col-sm-9">
-                        <textarea id="{{ config?.name }}" name="{{ config?.name }}" [attr.name]="config?.name" [ngModel]="config?.value" (ngModelChange)="config.value = $event" class="form-control"></textarea>
+                        <textarea ng-model="config.value" id="{{ config?.name }}" name="{{ config?.name }}" [attr.name]="config?.name" [ngModel]="config?.value" (ngModelChange)="config.value = $event" class="form-control"></textarea>
                 </div>
             </div>
             <div class="col-md-offset-3">

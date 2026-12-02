@@ -7,7 +7,7 @@
         <div class="content">
             <div class="row">
                 <div class="col-md-6">
-                    <input autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                    <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
                 </div>
                 <div class="col-md-6">
                     <a href="#/addhook" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_HOOK'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addhook' | translate }}</a>

@@ -20,7 +20,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
-                            <select [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" required class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="ngjsEq"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
+                            <select ng-model="creditBureauId" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" required class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="ngjsEq"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
@@ -33,7 +33,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.configkey' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
-                             <input type="text" id="configkey" [ngModel]="formdata?.configkey" (ngModelChange)="formdata.configkey = $event" name="configkey" class="form-control" required late-Validate />
+                             <input ng-model="formdata.configkey" type="text" id="configkey" [ngModel]="formdata?.configkey" (ngModelChange)="formdata.configkey = $event" name="configkey" class="form-control" required late-Validate />
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
@@ -44,7 +44,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.value' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
-                            <input type="text" id="value" [ngModel]="formdata?.value" (ngModelChange)="formdata.value = $event" name="value" class="form-control" required late-Validate />
+                            <input ng-model="formdata.value" type="text" id="value" [ngModel]="formdata?.value" (ngModelChange)="formdata.value = $event" name="value" class="form-control" required late-Validate />
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
@@ -56,7 +56,7 @@
 
                         <div class="col-sm-3">
 
-                            <input type="text" id="description" [ngModel]="formdata?.description" (ngModelChange)="formdata.description = $event" name="description" class="form-control" required late-Validate />
+                            <input ng-model="formdata.description" type="text" id="description" [ngModel]="formdata?.description" (ngModelChange)="formdata.description = $event" name="description" class="form-control" required late-Validate />
 
                         </div>
                         <div class="col-sm-3">

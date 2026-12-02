@@ -9,7 +9,7 @@
             <br>
             <div class="row">
                 <div class="col-md-6">
-                    <input autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                    <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
                 </div>
                 <div class="col-md-6">
                     <a href="#/addaccountnumberpreferences" class="btn btn-primary pull-right" [mifosHasPermission]="'ADD_PREFERENCES'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addpreferences' | translate }}</a>

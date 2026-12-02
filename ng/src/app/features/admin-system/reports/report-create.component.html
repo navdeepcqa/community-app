@@ -23,18 +23,18 @@
                                             <label class="control-label">{{ 'label.input.reportname' | translate }}&nbsp;<span class="required">*</span></label>
 
                                             <div class="form-inline">
-                                                <input id="reportName" type="text" name="reportName" [ngModel]="formData?.reportName" (ngModelChange)="formData.reportName = $event" class="form-control" required late-Validate />
+                                                <input ng-model="formData.reportName" id="reportName" type="text" name="reportName" [ngModel]="formData?.reportName" (ngModelChange)="formData.reportName = $event" class="form-control" required late-Validate />
                                                 <mifos-form-validate [control]="createreportrform?.controls?.['reportName']" [submitted]="createreportrform?.submitted"></mifos-form-validate>
                                             </div>
                                         </td>
                                         <td class="width20 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.reporttype' | translate }}&nbsp;<span class="required">*</span></label>
-                                            <select id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.reportType) == null" [ngValue]="null" legacyUnknown></option>
+                                            <select ng-model="formData.reportType" id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.reportType) == null" [ngValue]="null" legacyUnknown></option>
                                             <option *ngFor="let reportType of reportdetail?.allowedReportTypes" [ngValue]="reportType">{{ reportType }}</option></select>
                                         </td>
                                         <td class="width20 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.reportsubtype' | translate }}&nbsp;</label>
-                                            <select id="reportSubType" [ngModel]="(formData?.reportSubType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportSubType = $event" [compareWith]="ngjsEq">
+                                            <select ng-model="formData.reportSubType" id="reportSubType" [ngModel]="(formData?.reportSubType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportSubType = $event" [compareWith]="ngjsEq">
                                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                             <option *ngFor="let reportSubType of reportdetail?.allowedReportSubTypes" [ngValue]="reportSubType">{{ reportSubType }}</option></select>
                                         </td>
@@ -44,7 +44,7 @@
                                             <label class="control-label">{{ 'label.input.reportcategory' | translate }}&nbsp;</label>
 
                                             <div class="form-inline">
-                                                <input id="reportCategory" type="text" class="form-control" [ngModel]="formData?.reportCategory" (ngModelChange)="formData.reportCategory = $event" [ngModelOptions]="{standalone: true}">
+                                                <input ng-model="formData.reportCategory" id="reportCategory" type="text" class="form-control" [ngModel]="formData?.reportCategory" (ngModelChange)="formData.reportCategory = $event" [ngModelOptions]="{standalone: true}">
                                             </div>
                                         </td>
                                         <td class="width20">
@@ -52,7 +52,7 @@
                                         <td class="width20 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.userreportui' | translate }}</label>
                                             <label class="checkbox margintopminustenpx">
-                                                <input type="checkbox" [ngModel]="formData?.useReport" (ngModelChange)="formData.useReport = $event" [ngModelOptions]="{standalone: true}">
+                                                <input ng-model="formData.useReport" type="checkbox" [ngModel]="formData?.useReport" (ngModelChange)="formData.useReport = $event" [ngModelOptions]="{standalone: true}">
                                             </label>
                                         </td>
                                     </tr>
@@ -60,7 +60,7 @@
                                         <td class="width30 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.description' | translate }}</label>
                                             <div class="form-inline">
-                                            <textarea id="description" class="form-control" rows="2" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" [ngModelOptions]="{standalone: true}"></textarea>
+                                            <textarea ng-model="formData.description" id="description" class="form-control" rows="2" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" [ngModelOptions]="{standalone: true}"></textarea>
                                             </div>
                                         </td>
                                     </tr>
@@ -90,7 +90,7 @@
                                                 <tbody><tr>
                                                     <td>
                                                         <label class="control-label">{{ 'label.input.sql' | translate }}<span class="required">*</span></label>
-                                                        <textarea class="form-control width100" id="reportSql" rows="4" name="sql" [ngModel]="formData?.reportSql" (ngModelChange)="formData.reportSql = $event" required></textarea>
+                                                        <textarea ng-model="formData.reportSql" class="form-control width100" id="reportSql" rows="4" name="sql" [ngModel]="formData?.reportSql" (ngModelChange)="formData.reportSql = $event" required></textarea>
                                                         <mifos-form-validate [control]="createreportrform?.controls?.['sql']" [submitted]="createreportrform?.submitted"></mifos-form-validate>
                                                     </td>
                                                 </tr>
@@ -109,7 +109,7 @@
                             </td>
                             <td class="blockquoteresult width86">
                                 <!-- legacy nested <form> (dropped by the browser HTML parser, so it never existed on the baseline): form class="form-inline" --><ng-container>
-                                    <select [ngModel]="(allowedParameterId) ?? ''" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="allowedParameterId = $event">
+                                    <select ng-model="allowedParameterId" [ngModel]="(allowedParameterId) ?? ''" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="allowedParameterId = $event">
                                         <option value="">{{ 'label.selectallowedparameter' | translate }}</option>
                                         <option *ngFor="let allowedParameter of reportdetail?.allowedParameters; let $index = index; let $first = first; let $last = last" value="{{ allowedParameter?.id }}">{{ allowedParameter?.parameterName | translate }}
                                         </option>
@@ -127,7 +127,7 @@
                                     <tr *ngFor="let reportParameter of reportParameters; let $index = index; let $first = first; let $last = last">
                                         <td>{{ reportParameter?.allowedParameterName | translate }}</td>
                                         <td class="width30">
-                                            <input type="text" class="form-control" [ngModel]="reportParameter?.reportParameterName" (ngModelChange)="reportParameter.reportParameterName = $event" [ngModelOptions]="{standalone: true}">
+                                            <input ng-model="reportParameter.reportParameterName" type="text" class="form-control" [ngModel]="reportParameter?.reportParameterName" (ngModelChange)="reportParameter.reportParameterName = $event" [ngModelOptions]="{standalone: true}">
                                         </td>
                                         <td><a (click)="deleteParameter($index); null"><i class="fa fa-times-circle fa-2x"></i></a></td>
                                     </tr>

@@ -10,7 +10,7 @@
             <br>
             <div class="row">
                 <div class="col-md-6">
-                    <input autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" class="form-control" placeholder="{{ 'label.input.filterbyversion' | translate }}">
+                    <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" class="form-control" placeholder="{{ 'label.input.filterbyversion' | translate }}">
                 </div>
                 <div class="col-md-6"></div>
             </div>

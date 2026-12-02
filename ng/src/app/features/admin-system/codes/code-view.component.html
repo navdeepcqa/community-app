@@ -28,7 +28,7 @@
                 <div [class.ng-hide]="!(newcode?.edit)">
                     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                     <div class="col-sm-3">
-                        <input type="text" [ngModel]="codename?.name" (ngModelChange)="codename.name = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                        <input data-ng-model="codename.name" type="text" [ngModel]="codename?.name" (ngModelChange)="codename.name = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
                     </div>
                     <button type="button" class="btn btn-default" (click)="showEditCode(1); null">{{ 'label.button.cancel' | translate }}
                     </button>
@@ -51,19 +51,19 @@
                         <tr *ngFor="let codevalue of codevalues; let $index = index; let $first = first; let $last = last">
                             <td>
                                 <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.name }}</span>
-                                <input [class.ng-hide]="!(codevalue?.edit)" name="codevalue" [ngModel]="formData?.[codevalue?.id]?.name" (ngModelChange)="formData[codevalue.id].name = $event" type="text" class="form-control" required />
+                                <input ng-model="formData[codevalue.id].name" [class.ng-hide]="!(codevalue?.edit)" name="codevalue" [ngModel]="formData?.[codevalue?.id]?.name" (ngModelChange)="formData[codevalue.id].name = $event" type="text" class="form-control" required />
                             </td>
                             <td>
                                 <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.description }}</span>
-                                <textarea [class.ng-hide]="!(codevalue?.edit)" name="description" [ngModel]="formData?.[codevalue?.id]?.description" (ngModelChange)="formData[codevalue.id].description = $event" type="text" class="form-control"></textarea>
+                                <textarea ng-model="formData[codevalue.id].description" [class.ng-hide]="!(codevalue?.edit)" name="description" [ngModel]="formData?.[codevalue?.id]?.description" (ngModelChange)="formData[codevalue.id].description = $event" type="text" class="form-control"></textarea>
                             </td>
                             <td>
                                 <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.position }}</span>
-                                <input [class.ng-hide]="!(codevalue?.edit)" name="position" [ngModel]="formData?.[codevalue?.id]?.position" (ngModelChange)="formData[codevalue.id].position = $event" type="text" class="form-control" />
+                                <input ng-model="formData[codevalue.id].position" [class.ng-hide]="!(codevalue?.edit)" name="position" [ngModel]="formData?.[codevalue?.id]?.position" (ngModelChange)="formData[codevalue.id].position = $event" type="text" class="form-control" />
                             </td>
                             <td>
                                 <span [class.ng-hide]="codevalue?.edit">{{ codevalue?.active }}</span>
-                                <input [class.ng-hide]="!(codevalue?.edit)" id="activeCheckbox" name="isActive" [ngModel]="formData?.[codevalue?.id]?.isActive" (ngModelChange)="formData[codevalue.id].isActive = $event" type="checkbox" class="form-control" />
+                                <input ng-model="formData[codevalue.id].isActive" [class.ng-hide]="!(codevalue?.edit)" id="activeCheckbox" name="isActive" [ngModel]="formData?.[codevalue?.id]?.isActive" (ngModelChange)="formData[codevalue.id].isActive = $event" type="checkbox" class="form-control" />
                             </td>
                             <td>
                                 <button [class.ng-hide]="codevalue?.edit" class="btn btn-primary" type="button" [mifosHasPermission]="'UPDATE_CODEVALUE'" (click)="showEdit(codevalue.id,codevalue.name,codevalue.description,codevalue.position,codevalue,codevalue.active); null"><i class="fa fa-edit "></i></button>

@@ -13,7 +13,7 @@
                 <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="name" type="text" name="name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" class="form-control" required late-Validate />
+                    <input ng-model="formData.name" id="name" type="text" name="name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" class="form-control" required late-Validate />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="addroleform?.controls?.['name']" [submitted]="addroleform?.submitted"></mifos-form-validate>
@@ -24,7 +24,7 @@
                 <label class="control-label col-sm-2" name="" for="description">{{ 'label.input.description' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <textarea id="description" type="text" rows="2" name="description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" class="form-control" required late-Validate></textarea>
+                    <textarea ng-model="formData.description" id="description" type="text" rows="2" name="description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" class="form-control" required late-Validate></textarea>
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="addroleform?.controls?.['description']" [submitted]="addroleform?.submitted"></mifos-form-validate>

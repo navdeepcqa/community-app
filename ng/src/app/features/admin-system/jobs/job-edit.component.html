@@ -16,7 +16,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.jobname' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="displayName" type="text" [ngModel]="formData?.displayName" (ngModelChange)="formData.displayName = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                            <input ng-model="formData.displayName" id="displayName" type="text" [ngModel]="formData?.displayName" (ngModelChange)="formData.displayName = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
                         </div>
                     </div>
 
@@ -24,7 +24,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.cornexpression' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="cronExpression" type="text" [ngModel]="formData?.cronExpression" (ngModelChange)="formData.cronExpression = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
+                            <input ng-model="formData.cronExpression" id="cronExpression" type="text" [ngModel]="formData?.cronExpression" (ngModelChange)="formData.cronExpression = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
                         </div>
                     </div>
 
@@ -33,7 +33,7 @@
 
                         <div class="col-sm-3">
                             <label class="checkbox">
-                                <input type="checkbox" [ngModel]="formData?.active" (ngModelChange)="formData.active = $event" [ngModelOptions]="{standalone: true}">
+                                <input ng-model="formData.active" type="checkbox" [ngModel]="formData?.active" (ngModelChange)="formData.active = $event" [ngModelOptions]="{standalone: true}">
                             </label>
                         </div>
                     </div>

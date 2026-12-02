@@ -13,7 +13,7 @@
                 <label class="control-label col-sm-2" for="username">{{ 'label.input.username' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input type="text" id="username" name="username" [ngModel]="formData?.username" (ngModelChange)="formData.username = $event" class="form-control" required late-Validate />
+                    <input ng-model="formData.username" type="text" id="username" name="username" [ngModel]="formData?.username" (ngModelChange)="formData.username = $event" class="form-control" required late-Validate />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="edituserform?.controls?.['username']" [submitted]="edituserform?.submitted"></mifos-form-validate>
@@ -24,7 +24,7 @@
                 <label class="control-label col-sm-2" for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input type="text" id="firstname" name="firstname" [ngModel]="formData?.firstname" (ngModelChange)="formData.firstname = $event" class="form-control" required late-Validate />
+                    <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" [ngModel]="formData?.firstname" (ngModelChange)="formData.firstname = $event" class="form-control" required late-Validate />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="edituserform?.controls?.['firstname']" [submitted]="edituserform?.submitted"></mifos-form-validate>
@@ -35,7 +35,7 @@
                 <label class="control-label col-sm-2" for="lastname">{{ 'label.input.lastname' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input type="text" id="lastname" name="lastname" [ngModel]="formData?.lastname" (ngModelChange)="formData.lastname = $event" class="form-control" required late-Validate />
+                    <input ng-model="formData.lastname" type="text" id="lastname" name="lastname" [ngModel]="formData?.lastname" (ngModelChange)="formData.lastname = $event" class="form-control" required late-Validate />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="edituserform?.controls?.['lastname']" [submitted]="edituserform?.submitted"></mifos-form-validate>
@@ -46,7 +46,7 @@
                 <label class="control-label col-sm-2" for="email">{{ 'label.input.email' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input type="email" id="email" name="email" [ngModel]="formData?.email" (ngModelChange)="formData.email = $event" class="form-control" required late-Validate />
+                    <input ng-model="formData.email" type="email" id="email" name="email" [ngModel]="formData?.email" (ngModelChange)="formData.email = $event" class="form-control" required late-Validate />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="edituserform?.controls?.['email']" [submitted]="edituserform?.submitted"></mifos-form-validate>
@@ -57,7 +57,7 @@
 
                 <div class="col-sm-3">
                     <label class="checkbox">
-                        <input type="checkbox" [ngModel]="formData?.passwordNeverExpires" (ngModelChange)="formData.passwordNeverExpires = $event" [ngModelOptions]="{standalone: true}">
+                        <input ng-model="formData.passwordNeverExpires" type="checkbox" [ngModel]="formData?.passwordNeverExpires" (ngModelChange)="formData.passwordNeverExpires = $event" [ngModelOptions]="{standalone: true}">
                     </label>
                 </div>
             </div>
@@ -66,7 +66,7 @@
                 <label class="control-label col-sm-2" for="officeId">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <select [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.officeId = $event; getOfficeStaff()" [compareWith]="ngjsEq">
+                    <select ng-model="formData.officeId" [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.officeId = $event; getOfficeStaff()" [compareWith]="ngjsEq">
                         <option [ngValue]="null">--{{ 'label.menu.selectoffice' | translate }}--</option>
                     <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                 </div>
@@ -76,7 +76,7 @@
                 <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select [mifosChosen]="staffs" id="staffId" [ngModel]="(formData?.staffId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.staffId = $event" [compareWith]="ngjsEq">
+                    <select ng-model="formData.staffId" [mifosChosen]="staffs" id="staffId" [ngModel]="(formData?.staffId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.staffId = $event" [compareWith]="ngjsEq">
                         <option [ngValue]="null">--{{ 'label.menu.selectstaff' | translate }}--</option>
                     <option *ngFor="let staff of staffs" [ngValue]="staff.id">{{ staff?.displayName }}</option></select>
                 </div>
@@ -85,7 +85,7 @@
             <div class="form-group">
                 <div class="col-sm-3 col-md-3 col-md-offset-1">
                     <label class="control-label col-sm-9">{{ 'label.input.availableroles' | translate }}</label>
-                    <select id="availableroles" [(ngModel)]="available" name="availableroles" class="form-control multiselectmin" multiple>
+                    <select ng-model="available" id="availableroles" [(ngModel)]="available" name="availableroles" class="form-control multiselectmin" multiple>
                         <option *ngFor="let availablerole of availableRoles; let $index = index; let $first = first; let $last = last" value="{{ availablerole?.id }}">
                             {{ availablerole?.name }}
                         </option>
@@ -98,7 +98,7 @@
                 </div>
                 <div class="col-sm-3 col-md-3">
                   <label class="control-label col-sm-9">{{ 'label.input.selectedroles' | translate }}<span + class="required">*</span></label>
-                    <select id="roles" [(ngModel)]="selected" name="role" class="form-control multiselectmin" multiple>
+                    <select ng-model="selected" id="roles" [(ngModel)]="selected" name="role" class="form-control multiselectmin" multiple>
                         <option *ngFor="let availablerole of selectedRoles; let $index = index; let $first = first; let $last = last" value="{{ availablerole?.id }}">
                             {{ availablerole?.name }}
                         </option>

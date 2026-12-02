@@ -30,7 +30,7 @@
     		    <table class="table">
     		        <thead>
     		            <tr class="graybg">
-    		                <th><input type="checkbox" [(ngModel)]="activeall" [ngModelOptions]="{standalone: true}" (ngModelChange)="selectAll(activeall)" /></th>
+    		                <th><input ng-model="activeall" type="checkbox" [(ngModel)]="activeall" [ngModelOptions]="{standalone: true}" (ngModelChange)="selectAll(activeall)" /></th>
     		                <th>{{ 'label.heading.name' | translate }}</th>
     		                <th>{{ 'label.heading.nextrun' | translate }}</th>
     		                <th>{{ 'label.heading.previousrun' | translate }}</th>
@@ -41,7 +41,7 @@
     		        </thead>
     		        <tbody>
     		            <tr *ngFor="let job of jobs | ngjsOrderBy:'displayName':reverse; let $index = index; let $first = first; let $last = last" class="pointer-main">
-    		                <td><input type="checkbox" [ngModel]="job?.checkbox" (ngModelChange)="job.checkbox = $event" [ngModelOptions]="{standalone: true}" (ngModelChange)="runJobSelected(job.jobId, job.checkbox)" /></td>
+    		                <td><input ng-model="job.checkbox" type="checkbox" [ngModel]="job?.checkbox" (ngModelChange)="job.checkbox = $event" [ngModelOptions]="{standalone: true}" (ngModelChange)="runJobSelected(job.jobId, job.checkbox)" /></td>
     		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.displayName }}</td>
     		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.nextRunTime }}</td>
     		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.lastRunHistory?.jobRunStartTime }}</td>

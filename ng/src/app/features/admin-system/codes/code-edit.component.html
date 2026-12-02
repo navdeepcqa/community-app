@@ -15,18 +15,18 @@
             <!-- legacy nested <form> (dropped by the browser HTML parser, so it never existed on the baseline): form --><ng-container>
                 <div class="row">
                     <div class="col-sm-3">
-                        <input name="codevalue" [ngModel]="newEle?.name" (ngModelChange)="newEle.name = $event" placeholder="{{ 'label.input.codevalue' | translate }}" type="text" class="form-control" />
+                        <input ng-model="newEle.name" name="codevalue" [ngModel]="newEle?.name" (ngModelChange)="newEle.name = $event" placeholder="{{ 'label.input.codevalue' | translate }}" type="text" class="form-control" />
                     </div>
                     <div class="col-sm-3">
-                        <textarea name="description" [ngModel]="newEle?.description" (ngModelChange)="newEle.description = $event" placeholder="{{ 'label.input.description' | translate }}" type="text" class="form-control"></textarea>
+                        <textarea ng-model="newEle.description" name="description" [ngModel]="newEle?.description" (ngModelChange)="newEle.description = $event" placeholder="{{ 'label.input.description' | translate }}" type="text" class="form-control"></textarea>
                     </div>
                     <div class="col-sm-3">
-                        <input name="position" [ngModel]="newEle?.position" (ngModelChange)="newEle.position = $event" placeholder="{{ 'label.input.position' | translate }}" type="text" class="form-control" />
+                        <input ng-model="newEle.position" name="position" [ngModel]="newEle?.position" (ngModelChange)="newEle.position = $event" placeholder="{{ 'label.input.position' | translate }}" type="text" class="form-control" />
                     </div>
                     <div class="col-sm-3">
                         <label class="control-label col-sm-2">{{ 'label.input.active' | translate }}</label>
                         <div class="col-sm-3">
-                            <input id="activeCheckbox" type="checkbox" [ngModel]="newEle?.isActive" (ngModelChange)="newEle.isActive = $event" [ngModelOptions]="{standalone: true}">
+                            <input ng-model="newEle.isActive" id="activeCheckbox" type="checkbox" [ngModel]="newEle?.isActive" (ngModelChange)="newEle.isActive = $event" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
                     <div class="col-sm-3">

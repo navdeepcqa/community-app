@@ -43,7 +43,7 @@
                         <label class="col-sm-2">{{ 'label.input.addPrefix' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="activeCheckbox" type="checkbox" [(ngModel)]="addPrefix" [ngModelOptions]="{standalone: true}" [disabled]="true">
+                            <input ng-model="addPrefix" id="activeCheckbox" type="checkbox" [(ngModel)]="addPrefix" [ngModelOptions]="{standalone: true}" [disabled]="true">
                         </div>
                     </div>
                     <div class="form-group" [class.ng-hide]="!(addPrefix)">

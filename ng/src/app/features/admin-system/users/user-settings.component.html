@@ -14,14 +14,14 @@
                     <label class="control-label col-sm-2">{{ 'label.input.language' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select [(ngModel)]="optlang" [ngModelOptions]="{standalone: true}" (ngModelChange)="changeLang(optlang)" class="form-control" [compareWith]="sameLang"><option *ngFor="let lang of langs" [ngValue]="lang">{{ lang?.name }}</option></select>
+                        <select ng-model="optlang" [(ngModel)]="optlang" [ngModelOptions]="{standalone: true}" (ngModelChange)="changeLang(optlang)" class="form-control" [compareWith]="sameLang"><option *ngFor="let lang of langs" [ngValue]="lang">{{ lang?.name }}</option></select>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-sm-2">{{ 'label.input.dateformat' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select [(ngModel)]="selectedDf" [ngModelOptions]="{standalone: true}" (ngModelChange)="updateDf(selectedDf)" class="form-control" [compareWith]="ngjsEq"><option *ngFor="let format of dates" [ngValue]="format">{{ format }}</option></select>
+                        <select ng-model="df" [(ngModel)]="selectedDf" [ngModelOptions]="{standalone: true}" (ngModelChange)="updateDf(selectedDf)" class="form-control" [compareWith]="ngjsEq"><option *ngFor="let format of dates" [ngValue]="format">{{ format }}</option></select>
                     </div>
                 </div>
             </div>

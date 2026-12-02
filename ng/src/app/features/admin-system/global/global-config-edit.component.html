@@ -11,7 +11,7 @@
             <label class="control-label col-sm-2" for="amount">{{ 'label.input.value' | translate }}<span class="required">*</span></label>
 
             <div class="col-sm-3">
-                <input id="amount" autofocus type="text" name="value" [ngModel]="formData?.value" (ngModelChange)="formData.value = $event" class="form-control" required late-Validate />
+                <input ng-model="formData.value" id="amount" autofocus type="text" name="value" [ngModel]="formData?.value" (ngModelChange)="formData.value = $event" class="form-control" required late-Validate />
                 <mifos-form-validate [control]="editconfigurationform?.controls?.['value']" [submitted]="editconfigurationform?.submitted"></mifos-form-validate>
             </div>
         </div>
@@ -19,7 +19,7 @@
         <div class="form-group">
             <label class="control-label col-sm-2" for="amount">{{ 'label.input.stringValue' | translate }}</label>
                     <div class="col-sm-3">
-                        <input id="amount" autofocus type="text" name="stringValue" [ngModel]="formData?.stringValue" (ngModelChange)="formData.stringValue = $event" class="form-control" late-Validate />
+                        <input ng-model="formData.stringValue" id="amount" autofocus type="text" name="stringValue" [ngModel]="formData?.stringValue" (ngModelChange)="formData.stringValue = $event" class="form-control" late-Validate />
                         <mifos-form-validate [control]="editconfigurationform?.controls?.['stringValue']" [submitted]="editconfigurationform?.submitted"></mifos-form-validate>
                     </div>
                 </div>

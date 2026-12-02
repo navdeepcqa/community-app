@@ -23,7 +23,7 @@
 
                         <div class="col-sm-3">
 
-                            <select [mifosChosen]="creditBureauConfigurations" name="creditBureauConfiguration" id="creditBureauConfigurationId" [ngModel]="(creditBureauConfiguration?.creditBureauConfigurationId) ?? null" class="form-control" required late-validate (ngModelChange)="creditBureauConfiguration.creditBureauConfigurationId = $event" [compareWith]="ngjsEq">
+                            <select ng-model="creditBureauConfiguration.creditBureauConfigurationId" [mifosChosen]="creditBureauConfigurations" name="creditBureauConfiguration" id="creditBureauConfigurationId" [ngModel]="(creditBureauConfiguration?.creditBureauConfigurationId) ?? null" class="form-control" required late-validate (ngModelChange)="creditBureauConfiguration.creditBureauConfigurationId = $event" [compareWith]="ngjsEq">
                                 <option [ngValue]="null">{{ 'label.menu.selectconfiguration' | translate }}</option>
                             <option *ngFor="let creditBureauConfiguration of creditBureauConfigurations" [ngValue]="creditBureauConfiguration.creditBureauConfigurationId">{{ creditBureauConfiguration?.configurationKey }}</option></select>
 
@@ -35,7 +35,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.value' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
-                            <input type="text" id="value" [ngModel]="formData?.value" (ngModelChange)="formData.value = $event" name="value" class="form-control" required late-Validate />
+                            <input ng-model="formData.value" type="text" id="value" [ngModel]="formData?.value" (ngModelChange)="formData.value = $event" name="value" class="form-control" required late-Validate />
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
@@ -47,7 +47,7 @@
 
                         <div class="col-sm-3">
 
-                            <input type="text" id="description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" name="description" class="form-control" required late-Validate />
+                            <input ng-model="formData.description" type="text" id="description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" name="description" class="form-control" required late-Validate />
 
                         </div>
                         <div class="col-sm-3">

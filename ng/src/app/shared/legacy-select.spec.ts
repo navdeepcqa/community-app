@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { LEGACY_SELECT, legacyOptionValue } from './legacy-select';
+import { NgOptionsUnknownDirective } from './ng-options-unknown.directive';
+import { SelectUnknownDirective, legacyHashKey } from './select-unknown.directive';
 
 describe('legacyOptionValue (AngularJS option value format)', () => {
   it('formats primitives like AngularJS hashKey', () => {
@@ -92,5 +94,74 @@ describe('LegacySelectValueAccessor', () => {
     sel.value = 'a';
     sel.dispatchEvent(new Event('change'));
     expect(f.componentInstance.plain).toBe('a');
+  });
+});
+
+@Component({
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, ...LEGACY_SELECT, NgOptionsUnknownDirective, SelectUnknownDirective],
+  template: `
+    <select id="filters" name="filters" mifosNgOptions [(ngModel)]="filter">
+      <option [ngValue]="null">Select filter</option>
+      @for (f of filters; track f.label) {
+        <option [ngValue]="f.value">{{ f.label }}</option>
+      }
+    </select>
+    <select id="usage" name="usage" mifosSelectUnknown [(ngModel)]="usage">
+      @for (u of usages; track u) {
+        <option value="{{ u }}">U{{ u }}</option>
+      }
+    </select>
+  `,
+})
+class AngularJsEdgeHostComponent {
+  filters = [
+    { label: 'All', value: '' },
+    { label: 'Manual', value: true },
+  ];
+  filter: unknown = undefined;
+  usages = [1, 2];
+  usage: unknown = 1;
+}
+
+describe('AngularJS select edge cases (S8)', () => {
+  async function setup() {
+    await TestBed.configureTestingModule({ imports: [AngularJsEdgeHostComponent] }).compileComponents();
+    const f = TestBed.createComponent(AngularJsEdgeHostComponent);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    await new Promise((r) => setTimeout(r));
+    return f;
+  }
+
+  it("ngOptions item with value '' renders as string: and is not the empty option", async () => {
+    const f = await setup();
+    const sel: HTMLSelectElement = f.nativeElement.querySelector('#filters');
+    expect(Array.from(sel.options).map((o) => o.value)).toEqual(['', 'string:', 'boolean:true']);
+    expect(sel.selectedIndex).toBe(0);
+    f.componentInstance.filter = '';
+    f.detectChanges();
+    await new Promise((r) => setTimeout(r));
+    expect(sel.value).toBe('string:');
+  });
+
+  it('plain select: a number model does not match string option values -> "? number:1 ?" unknown option', async () => {
+    const f = await setup();
+    const sel: HTMLSelectElement = f.nativeElement.querySelector('#usage');
+    expect(Array.from(sel.options).map((o) => o.value)).toEqual(['? number:1 ?', '1', '2']);
+    expect(sel.selectedIndex).toBe(0);
+    f.componentInstance.usage = '2';
+    f.detectChanges();
+    await new Promise((r) => setTimeout(r));
+    expect(Array.from(sel.options).map((o) => o.value)).toEqual(['1', '2']);
+    expect(sel.value).toBe('2');
+  });
+
+  it('legacyHashKey matches AngularJS hashKey for empty models', () => {
+    expect(legacyHashKey(undefined)).toBe('undefined:undefined');
+    expect(legacyHashKey(null)).toBe('object:null');
+    expect(legacyHashKey(1)).toBe('number:1');
   });
 });

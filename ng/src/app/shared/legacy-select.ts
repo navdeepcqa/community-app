@@ -72,6 +72,8 @@ function sameValue(a: unknown, b: unknown): boolean {
 export class LegacySelectValueAccessor implements ControlValueAccessor, AfterViewChecked {
   /** Model value per rendered option element (raw `value` strings are used for options without ngValue). */
   readonly options = new Map<HTMLOptionElement, unknown>();
+  /** Options whose model value comes from `[ngValue]` (the rest use their raw `value` attribute). */
+  readonly typedOptions = new WeakSet<HTMLOptionElement>();
   value: unknown;
   private onChange: (v: unknown) => void = () => {};
   private onTouched: () => void = () => {};
@@ -114,8 +116,13 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
     this.sync();
   }
 
-  register(opt: HTMLOptionElement, v: unknown): void {
+  register(opt: HTMLOptionElement, v: unknown, typed = false): void {
     this.options.set(opt, v);
+    if (typed) {
+      this.typedOptions.add(opt);
+    } else {
+      this.typedOptions.delete(opt);
+    }
   }
 
   unregister(opt: HTMLOptionElement): void {
@@ -157,7 +164,7 @@ export class LegacyOption implements DoCheck, OnDestroy {
   set ngValue(v: unknown) {
     this.hasNgValue = true;
     this.model = v;
-    this.select?.register(this.el.nativeElement, v);
+    this.select?.register(this.el.nativeElement, v, true);
     this.apply();
   }
 
@@ -190,6 +197,17 @@ export class LegacyOption implements DoCheck, OnDestroy {
     this.select?.unregister(this.el.nativeElement);
   }
 
+  /**
+   * AngularJS ngOptions renders every list item with its hashKey, so an item whose value is `''` is `string:`; only
+   * the static empty option (`[ngValue]="null"` here) renders as `''`.
+   */
+  private typedValue(): string {
+    if (this.model === '' && this.el.nativeElement.closest('select')?.hasAttribute('mifosngoptions')) {
+      return 'string:';
+    }
+    return legacyOptionValue(this.model);
+  }
+
   private apply(): void {
     const want = this.unknown
       ? '?'
@@ -198,7 +216,7 @@ export class LegacyOption implements DoCheck, OnDestroy {
           ? ''
           : String(this.track)
         : this.hasNgValue
-          ? legacyOptionValue(this.model)
+          ? this.typedValue()
           : this.raw;
     if (want !== null && this.el.nativeElement.value !== want) {
       this.el.nativeElement.value = want;

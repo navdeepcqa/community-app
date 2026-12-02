@@ -139,7 +139,7 @@
                 <img src="./images/mifos-logo-flat.png" alt="Mifos X">
             </a>
         </div>
-        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <div class="navbar-collapse collapse" id="bs-example-navbar-collapse-1" uib-collapse="!isNavCollapsed" [class.in]="!!s.isNavCollapsed" [attr.aria-expanded]="s.isNavCollapsed ? 'true' : 'false'" [attr.aria-hidden]="s.isNavCollapsed ? 'false' : 'true'" [style.height]="s.isNavCollapsed ? null : '0px'">
             <ul class="nav navbar-nav" id="main-menu-left">
                 <li class="dropdown"  uib-dropdown [class.open]="s.li?.client?.status?.isopen" (mouseenter)="s.$set('li.client.status.isopen', true)" (mouseleave)="s.$set('li.client.status.isopen', false)">
                     <a class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: s.isActive?.('clients') }" href>
@@ -233,7 +233,7 @@
 </div>
 
             <div id="mifos-reskin-body-container" style="background-color: #ebeff1">
-                <nav id="mifos-reskin-side-nav">
+                <div id="mifos-reskin-side-nav" ng-scrollbar><div class="ngsb-wrap" style="height: 100%;"><div class="ngsb-container" ng-transclude style="position:relative;top:0">
                     <div class="left-nav">
                         <ul>
                             <li>
@@ -331,7 +331,7 @@
 
                         </ul>
                     </div>
-                </nav>
+                </div></div></div>
             </div>
             <div id="mifos-reskin-body-view">
                 <div class="" ng-view><router-outlet></router-outlet></div>

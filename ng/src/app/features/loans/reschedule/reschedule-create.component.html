@@ -20,7 +20,7 @@
                 <label class="control-label col-sm-2 width20" style="text-align: left;">{{ 'label.input.rescheduleReasonId' | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3 paddedbottom10 paddedtop">
-                    <select [mifosChosen]="codes" class="form-control ng-pristine ng-valid" [ngModel]="(formData?.rescheduleReasonId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.rescheduleReasonId = $event" [compareWith]="ngjsEq">
+                    <select legacyNgOptions [mifosChosen]="codes" class="form-control ng-pristine ng-valid" [ngModel]="(formData?.rescheduleReasonId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.rescheduleReasonId = $event" [compareWith]="ngjsEq">
                         <option style="display:none" [ngValue]="null">{{ 'label.menu.rescheduleReason' | translate }}</option>
                     <option *ngFor="let rescheduleReasonCode of codes" [ngValue]="rescheduleReasonCode.id">{{ rescheduleReasonCode?.name }}</option></select>
                 </div>

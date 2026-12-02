@@ -33,6 +33,8 @@ export class GlimCreateComponent extends LegacyScreen implements OnInit {
   tempDataTables: Any = [];
   isAllClientSelected = false;
   gsimAccounts: Any = [];
+  /** `track by gsimAccount.gsimId`, which AngularJS evaluates on the selected value (an id): never matches. */
+  readonly gsimTrackBy = (value: Any): Any => value?.gsimId;
   gsimAccountId = 0;
   date: Any = {};
   chargeFormData: Any = {};

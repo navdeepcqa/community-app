@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { Component, Type } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ResourceFactory } from '../../core/resource-factory.service';
@@ -16,7 +16,9 @@ import { S6_SCREENS } from './screens';
 import { LOAN_ACTION_ROUTES, loanButtons } from './view/loan-buttons';
 import { LoanViewComponent } from './view/loan-view.component';
 import { WizardComponent, WzStepComponent } from '../../shared/wizard.component';
+import { NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({
@@ -288,5 +290,75 @@ describe('number-format port', () => {
     input.value = '';
     input.dispatchEvent(new Event('input'));
     expect(fixture.componentInstance.amount).toBeUndefined();
+  });
+});
+
+@Component({
+  standalone: true,
+  // Eager like the S6 screens (a model written from code must reach the select)
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgFor, FormsModule, ...LEGACY_SELECT],
+  template: `
+    <select id="noEmpty" legacyNgOptions [ngModel]="a" (ngModelChange)="a = $event" [ngModelOptions]="{ standalone: true }">
+      <option *ngFor="let t of types" [ngValue]="t.id">{{ t.name }}</option>
+    </select>
+    <select id="withEmpty" legacyNgOptions [ngModel]="b" (ngModelChange)="b = $event" [ngModelOptions]="{ standalone: true }">
+      <option [ngValue]="null">--</option>
+      <option *ngFor="let t of types" [ngValue]="t.id">{{ t.name }}</option>
+    </select>
+    <select id="track" legacyNgOptions [legacyTrackBy]="trackBy" [ngModel]="c" (ngModelChange)="c = $event" [ngModelOptions]="{ standalone: true }">
+      <option *ngFor="let t of types" [ngValue]="t.id" [legacyTrackBy]="t.id">{{ t.name }}</option>
+    </select>
+  `,
+})
+class NgOptionsHostComponent {
+  types = [
+    { id: 1, name: 'One' },
+    { id: 2, name: 'Two' },
+  ];
+  a: unknown = undefined;
+  b: unknown = undefined;
+  c: unknown = 1;
+  readonly trackBy = (v: unknown) => (v as { id?: unknown } | null)?.id;
+}
+
+describe('AngularJS ng-options rules on S6 selects (legacyNgOptions)', () => {
+  const state = (el: HTMLElement, id: string) => {
+    const s = el.querySelector('#' + id) as HTMLSelectElement;
+    return { values: [...s.options].map((o) => o.value), selected: s.options[s.selectedIndex]?.value ?? null, el: s };
+  };
+
+  it('renders and selects "?" when the model matches no option and there is no empty option', async () => {
+    TestBed.configureTestingModule({});
+    const fixture = TestBed.createComponent(NgOptionsHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(state(el, 'noEmpty')).toMatchObject({ values: ['?', 'number:1', 'number:2'], selected: '?' });
+    // a null/undefined model selects the provided empty option instead
+    expect(state(el, 'withEmpty')).toMatchObject({ values: ['', 'number:1', 'number:2'], selected: '' });
+    // picking a real option removes "?" and writes the typed value
+    const s = state(el, 'noEmpty').el;
+    s.selectedIndex = 2;
+    s.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.a).toBe(2);
+    expect(state(el, 'noEmpty')).toMatchObject({ values: ['number:1', 'number:2'], selected: 'number:2' });
+    // a model value written from code that matches nothing (strict: '1' is not 1) brings "?" back
+    fixture.componentInstance.a = '1';
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(state(el, 'noEmpty')).toMatchObject({ values: ['?', 'number:1', 'number:2'], selected: '?' });
+  });
+
+  it('track by: plain option values, and "x.id as … track by x.id" never matches the id model', async () => {
+    TestBed.configureTestingModule({});
+    const fixture = TestBed.createComponent(NgOptionsHostComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(state(fixture.nativeElement, 'track')).toMatchObject({ values: ['?', '1', '2'], selected: '?' });
   });
 });

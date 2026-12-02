@@ -114,7 +114,7 @@ const ADDRESS_FIELDS = [
                       </label>
                       <div class="col-sm-3">
                         <div [class.ng-hide]="forceOffice() !== null">
-                          <select mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [(ngModel)]="formData.officeId" class="form-control"
+                          <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [(ngModel)]="formData.officeId" class="form-control"
                             (ngModelChange)="changeOffice($event)">
                             @for (office of offices(); track office.id) {
                               <option [ngValue]="office.id">{{ office.name }}</option>
@@ -127,7 +127,7 @@ const ADDRESS_FIELDS = [
                       </div>
                       <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
                       <div class="col-sm-3">
-                        <select mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                        <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                           <option [ngValue]="null">--{{ 'label.menu.selectloanofficer' | translate }}--</option>
                           @for (staff of staffs(); track staff.id) {
                             <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -138,7 +138,7 @@ const ADDRESS_FIELDS = [
                     <div class="form-group">
                       <label class="control-label col-sm-2">{{ 'label.input.legalForm' | translate }}<span class="required">*</span></label>
                       <div class="col-sm-3">
-                        <select mifosNgOptions [compareWith]="eq" id="legalFormId" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
+                        <select ng-model="formData.legalFormId" mifosNgOptions [compareWith]="eq" id="legalFormId" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
                           (ngModelChange)="displayPersonOrNonPersonOptions($event)">
                           <option [ngValue]="null">--{{ 'label.menu.legalForm' | translate }}--</option>
                           @for (legalForm of t().clientLegalFormOptions ?? []; track legalForm.id) {
@@ -151,7 +151,7 @@ const ADDRESS_FIELDS = [
                       <div class="form-group">
                         <label class="control-label col-sm-2" for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-3">
-                          <input type="text" id="firstname" name="firstname" [(ngModel)]="formData.firstname" class="form-control" required
+                          <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" [(ngModel)]="formData.firstname" class="form-control" required
                             [pattern]="namePattern" />
                         </div>
                         <div class="col-sm-2">
@@ -166,7 +166,7 @@ const ADDRESS_FIELDS = [
                       <div class="form-group">
                         <label class="control-label col-sm-2" for="middlename">{{ 'label.input.middlename' | translate }}</label>
                         <div class="col-sm-3">
-                          <input type="text" id="middlename" name="middlename" [(ngModel)]="formData.middlename" class="form-control"
+                          <input ng-model="formData.middlename" type="text" id="middlename" name="middlename" [(ngModel)]="formData.middlename" class="form-control"
                             [pattern]="namePattern" />
                         </div>
                         <div class="col-sm-2">
@@ -179,7 +179,7 @@ const ADDRESS_FIELDS = [
                         <label class="control-label col-sm-2" for="isStaff">{{ 'label.input.isStaff' | translate }}</label>
                         <div class="col-sm-3">
                           <label class="checkbox">
-                            <input type="checkbox" id="isStaff" [name]="'isStaff'" [(ngModel)]="formData.isStaff" />
+                            <input ng-model="formData.isStaff" type="checkbox" id="isStaff" [name]="'isStaff'" [(ngModel)]="formData.isStaff" />
                           </label>
                         </div>
                       </div>
@@ -188,7 +188,7 @@ const ADDRESS_FIELDS = [
                           <span class="required">*</span>
                         </label>
                         <div class="col-sm-3">
-                          <input type="text" id="lastname" name="lastname" [(ngModel)]="formData.lastname" class="form-control"
+                          <input ng-model="formData.lastname" type="text" id="lastname" name="lastname" [(ngModel)]="formData.lastname" class="form-control"
                             [pattern]="namePattern" required />
                         </div>
                         <div class="col-sm-2">
@@ -216,7 +216,7 @@ const ADDRESS_FIELDS = [
                     <div class="form-group">
                       <label class="control-label col-sm-2" for="mobileNo">{{ 'label.input.mobilenumber' | translate }}</label>
                       <div class="col-sm-3">
-                        <input type="text" id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [pattern]="digitsPattern" class="form-control" />
+                        <input ng-model="formData.mobileNo" type="text" id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [pattern]="digitsPattern" class="form-control" />
                       </div>
                       <div class="col-sm-2">
                         <span [class.ng-hide]="!(f.controls['mobileNo']?.invalid && f.controls['mobileNo']?.dirty)">
@@ -230,13 +230,13 @@ const ADDRESS_FIELDS = [
                       <label class="control-label col-sm-2" [class.ng-hide]="showNonPersonOptions()">{{ 'label.input.dateofbirth' | translate }}</label>
                       <label class="control-label col-sm-2" [class.ng-hide]="!showNonPersonOptions()">{{ 'label.input.incorporationdate' | translate }}</label>
                       <div class="col-sm-3">
-                        <input id="dateofbirth" type="text" name="dateofbirth" mifosDatePop [(ngModel)]="first.dateOfBirth"
+                        <input ng-model="first.dateOfBirth" id="dateofbirth" type="text" name="dateofbirth" mifosDatePop [(ngModel)]="first.dateOfBirth"
                           [maxDate]="restrictDate" class="form-control" />
                       </div>
                       @if (!showNonPersonOptions()) {
                         <label class="control-label col-sm-2">{{ 'label.input.gender' | translate }}</label>
                         <div class="col-sm-3">
-                          <select mifosNgOptions [compareWith]="eq" id="genderId" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
+                          <select ng-model="formData.genderId" mifosNgOptions [compareWith]="eq" id="genderId" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
                             <option [ngValue]="null">--{{ 'label.menu.gender' | translate }}--</option>
                             @for (gender of t().genderOptions ?? []; track gender.id) {
                               <option [ngValue]="gender.id">{{ gender.name }}</option>
@@ -255,7 +255,7 @@ const ADDRESS_FIELDS = [
                     <div class="form-group">
                       <label class="control-label col-sm-2">{{ 'label.input.clienttype' | translate }}</label>
                       <div class="col-sm-3">
-                        <select mifosNgOptions [compareWith]="eq" id="clienttypeId" [name]="'clienttypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
+                        <select ng-model="formData.clientTypeId" mifosNgOptions [compareWith]="eq" id="clienttypeId" [name]="'clienttypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
                           <option [ngValue]="null">--{{ 'label.menu.clienttype' | translate }}--</option>
                           @for (clienttype of t().clientTypeOptions ?? []; track clienttype.id) {
                             <option [ngValue]="clienttype.id">{{ clienttype.name }}</option>
@@ -264,7 +264,7 @@ const ADDRESS_FIELDS = [
                       </div>
                       <label class="control-label col-sm-2">{{ 'label.input.clientclassification' | translate }}</label>
                       <div class="col-sm-3">
-                        <select mifosNgOptions [compareWith]="eq" id="clientClassificationId" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
+                        <select ng-model="formData.clientClassificationId" mifosNgOptions [compareWith]="eq" id="clientClassificationId" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
                           <option [ngValue]="null">--{{ 'label.menu.clientclassification' | translate }}--</option>
                           @for (c of t().clientClassificationOptions ?? []; track c.id) {
                             <option [ngValue]="c.id">{{ c.name }}</option>
@@ -310,13 +310,13 @@ const ADDRESS_FIELDS = [
                     <div class="form-group">
                       <label class="control-label col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
                       <div class="col-sm-3">
-                        <input type="text" id="externalId" name="externalId" [(ngModel)]="formData.externalId" class="form-control" />
+                        <input ng-model="formData.externalId" type="text" id="externalId" name="externalId" [(ngModel)]="formData.externalId" class="form-control" />
                       </div>
                     </div>
                     <div class="form-group" [mifosHasPermission]="'ACTIVATE_CLIENT'">
                       <label class="control-label col-sm-2">{{ 'label.input.active' | translate }}</label>
                       <div class="col-sm-3">
-                        <input id="activeCheckbox" type="checkbox" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="setChoice()" />
+                        <input ng-model="formData.active" id="activeCheckbox" type="checkbox" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="setChoice()" />
                       </div>
                       @if (choice() === 1) {
                         <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
@@ -329,19 +329,19 @@ const ADDRESS_FIELDS = [
                     <div class="form-group">
                       <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}</label>
                       <div class="col-sm-3">
-                        <input id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate"
+                        <input ng-model="first.submitondate" id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate"
                           [minDate]="min2000" [maxDate]="restrictDate" class="form-control" />
                       </div>
                     </div>
                     <div class="form-group" [class.ng-hide]="!showSavingOptions()">
                       <label class="control-label col-sm-2">{{ 'label.input.opensavingsproduct' | translate }}&nbsp;</label>
                       <div class="col-sm-3">
-                        <input id="opensavingsproduct" type="checkbox" [name]="'opensavingsproduct'" [(ngModel)]="openSavings" />
+                        <input ng-model="savings.opensavingsproduct" id="opensavingsproduct" type="checkbox" [name]="'opensavingsproduct'" [(ngModel)]="openSavings" />
                       </div>
                       <div [class.ng-hide]="!openSavings">
                         <label class="control-label col-sm-2">{{ 'label.input.savingproduct' | translate }}</label>
                         <div class="col-sm-3">
-                          <select mifosNgOptions [compareWith]="eq" id="savingsProductId" [name]="'savingsProductId'" [(ngModel)]="formData.savingsProductId" class="form-control">
+                          <select ng-model="formData.savingsProductId" mifosNgOptions [compareWith]="eq" id="savingsProductId" [name]="'savingsProductId'" [(ngModel)]="formData.savingsProductId" class="form-control">
                             <option [ngValue]="null">--{{ 'label.menu.selectsavingproduct' | translate }}--</option>
                             @for (p of savingproducts(); track p.id) {
                               <option [ngValue]="p.id">{{ p.name }}</option>

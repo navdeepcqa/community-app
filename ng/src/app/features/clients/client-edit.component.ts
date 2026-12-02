@@ -42,7 +42,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.heading.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [ngModel]="officeId()" class="form-control" disabled="disabled">
+              <select ng-model="officeId" mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [ngModel]="officeId()" class="form-control" disabled="disabled">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }
@@ -51,7 +51,7 @@ import { quiet } from './s5-shared';
 
             <label class="control-label col-sm-2">{{ 'label.heading.staff' | translate }}:</label>
             <div class="col-sm-3">
-              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+              <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                 <option [ngValue]="null">{{ 'label.menu.selectloanofficer' | translate }}</option>
                 @for (staff of staffs(); track staff.id) {
                   <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -63,7 +63,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.legalForm' | translate }}</label>
             <div class="col-sm-3">
-              <select mifosNgOptions [compareWith]="eq" id="legalFormId" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
+              <select ng-model="formData.legalFormId" mifosNgOptions [compareWith]="eq" id="legalFormId" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
                 (ngModelChange)="displayPersonOrNonPersonOptions($event)">
                 <option [ngValue]="null">--{{ 'label.menu.legalForm' | translate }}--</option>
                 @for (legalForm of t().clientLegalFormOptions ?? []; track legalForm.id) {
@@ -77,7 +77,7 @@ import { quiet } from './s5-shared';
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.firstname' | translate }}:<span class="required">*</span></label>
               <div class="col-sm-3">
-                <input type="text" id="firstname" name="firstname" [(ngModel)]="formData.firstname" class="form-control" required />
+                <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" [(ngModel)]="formData.firstname" class="form-control" required />
               </div>
               <div class="col-sm-3">
                 <mifos-form-validate [control]="f.controls['firstname']" [submitted]="attempted()" />
@@ -86,19 +86,19 @@ import { quiet } from './s5-shared';
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.middlename' | translate }}:</label>
               <div class="col-sm-3">
-                <input id="middlename" type="text" [name]="'middlename'" [(ngModel)]="formData.middlename" class="form-control" />
+                <input ng-model="formData.middlename" id="middlename" type="text" [name]="'middlename'" [(ngModel)]="formData.middlename" class="form-control" />
               </div>
               <label class="control-label col-sm-2" for="isStaff">{{ 'label.input.isStaff' | translate }}</label>
               <div class="col-sm-3">
                 <label class="checkbox">
-                  <input type="checkbox" id="isStaff" [name]="'isStaff'" [(ngModel)]="formData.isStaff" />
+                  <input ng-model="formData.isStaff" type="checkbox" id="isStaff" [name]="'isStaff'" [(ngModel)]="formData.isStaff" />
                 </label>
               </div>
             </div>
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.lastname' | translate }}:<span class="required">*</span></label>
               <div class="col-sm-3">
-                <input type="text" id="lastname" name="lastname" [(ngModel)]="formData.lastname" class="form-control" required />
+                <input ng-model="formData.lastname" type="text" id="lastname" name="lastname" [(ngModel)]="formData.lastname" class="form-control" required />
               </div>
               <div class="col-sm-3">
                 <mifos-form-validate [control]="f.controls['lastname']" [submitted]="attempted()" />
@@ -119,19 +119,19 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.accno' | translate }}:</label>
             <div class="col-sm-3">
-              <input id="accountNo" type="text" [name]="'accountNo'" [(ngModel)]="formData.accountNo" class="form-control" disabled="disabled" />
+              <input ng-model="formData.accountNo" id="accountNo" type="text" [name]="'accountNo'" [(ngModel)]="formData.accountNo" class="form-control" disabled="disabled" />
             </div>
           </div>
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.externalid' | translate }}:</label>
             <div class="col-sm-3">
-              <input id="externalId" type="text" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
+              <input ng-model="formData.externalId" id="externalId" type="text" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
             </div>
           </div>
           <div class="form-group">
             <label class="control-label col-sm-2" for="mobileNo">{{ 'label.input.mobilenumber' | translate }}</label>
             <div class="col-sm-3">
-              <input id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [pattern]="digitsPattern" class="form-control" />
+              <input ng-model="formData.mobileNo" id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [pattern]="digitsPattern" class="form-control" />
             </div>
             <div class="col-sm-2">
               <span [class.ng-hide]="!(f.controls['mobileNo']?.invalid && f.controls['mobileNo']?.dirty)">
@@ -145,13 +145,13 @@ import { quiet } from './s5-shared';
             <label class="control-label col-sm-2" [class.ng-hide]="showNonPersonOptions()">{{ 'label.input.dateofbirth' | translate }}</label>
             <label class="control-label col-sm-2" [class.ng-hide]="!showNonPersonOptions()">{{ 'label.input.incorporationdate' | translate }}</label>
             <div class="col-sm-3">
-              <input id="dateofbirth" type="text" name="dateofbirth" mifosDatePop [(ngModel)]="date.dateOfBirth" [maxDate]="restrictDate"
+              <input ng-model="date.dateOfBirth" id="dateofbirth" type="text" name="dateofbirth" mifosDatePop [(ngModel)]="date.dateOfBirth" [maxDate]="restrictDate"
                 class="form-control" />
             </div>
             @if (!showNonPersonOptions()) {
               <label class="control-label col-sm-2">{{ 'label.input.gender' | translate }}</label>
               <div class="col-sm-3">
-                <select mifosNgOptions [compareWith]="eq" id="genderId" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
+                <select ng-model="formData.genderId" mifosNgOptions [compareWith]="eq" id="genderId" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
                   <option [ngValue]="null">--{{ 'label.menu.gender' | translate }}--</option>
                   @for (gender of t().genderOptions ?? []; track gender.id) {
                     <option [ngValue]="gender.id">{{ gender.name }}</option>
@@ -171,7 +171,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.clienttype' | translate }}</label>
             <div class="col-sm-3">
-              <select mifosNgOptions [compareWith]="eq" id="clientTypeId" [name]="'clientTypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
+              <select ng-model="formData.clientTypeId" mifosNgOptions [compareWith]="eq" id="clientTypeId" [name]="'clientTypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
                 <option [ngValue]="null">--{{ 'label.menu.clienttype' | translate }}--</option>
                 @for (c of t().clientTypeOptions ?? []; track c.id) {
                   <option [ngValue]="c.id">{{ c.name }}</option>
@@ -180,7 +180,7 @@ import { quiet } from './s5-shared';
             </div>
             <label class="control-label col-sm-2">{{ 'label.input.clientclassification' | translate }}</label>
             <div class="col-sm-3">
-              <select mifosNgOptions [compareWith]="eq" id="clientClassificationId" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
+              <select ng-model="formData.clientClassificationId" mifosNgOptions [compareWith]="eq" id="clientClassificationId" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
                 <option [ngValue]="null">--{{ 'label.menu.clientclassification' | translate }}--</option>
                 @for (c of t().clientClassificationOptions ?? []; track c.id) {
                   <option [ngValue]="c.id">{{ c.name }}</option>
@@ -228,7 +228,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
             <div class="col-sm-3">
-              <input id="submittedOnDate" type="text" name="submittedOnDate" mifosDatePop [(ngModel)]="date.submittedOnDate" [maxDate]="restrictDate"
+              <input ng-model="date.submittedOnDate" id="submittedOnDate" type="text" name="submittedOnDate" mifosDatePop [(ngModel)]="date.submittedOnDate" [maxDate]="restrictDate"
                 class="form-control" />
             </div>
           </div>
@@ -237,7 +237,7 @@ import { quiet } from './s5-shared';
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}:<span class="required">*</span></label>
               <div class="col-sm-3">
-                <input id="activationDate" type="text" [name]="'activationDate'" mifosDatePop [(ngModel)]="date.activationDate" [minDate]="min2000"
+                <input ng-model="date.activationDate" id="activationDate" type="text" [name]="'activationDate'" mifosDatePop [(ngModel)]="date.activationDate" [minDate]="min2000"
                   [maxDate]="restrictDate" class="form-control" />
               </div>
             </div>

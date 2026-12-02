@@ -321,7 +321,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                 <form (submit)="$event.preventDefault()">
                   <div class="form-group">
                     <div class="">
-                      <textarea rows="1" class="form-control marginbottom0px" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
+                      <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
                         [(ngModel)]="note"></textarea>
                       <div class="notewrapper col-md-12">
                         <span class="pull-right noteaddbuttonwrapper">
@@ -565,7 +565,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <input type="text" id="name" name="name" [(ngModel)]="formData.name" class="form-control" required />
+                  <input ng-model="formData.name" type="text" id="name" name="name" [(ngModel)]="formData.name" class="form-control" required />
                 </div>
                 <div class="col-sm-3">
                   <mifos-form-validate [control]="f.controls['name']" [submitted]="attempted()" />
@@ -574,7 +574,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select mifosNgOptions [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-control">
+                  <select ng-model="formData.officeId" mifosNgOptions [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-control">
                     @for (o of offices(); track o.id) {
                       <option [ngValue]="o.id">{{ o.name }}</option>
                     }
@@ -584,7 +584,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
                 <div class="col-sm-3">
-                  <select mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                  <select ng-model="formData.staffId" mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                     <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                     @for (s of staffs(); track s.id) {
                       <option [ngValue]="s.id">{{ s.displayName }}</option>
@@ -595,7 +595,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
                 <div class="col-sm-3">
-                  <input type="checkbox" id="active" [name]="'active'" (ngModelChange)="choice.set($event ? 1 : 0)" [(ngModel)]="formData.active" />
+                  <input ng-model="formData.active" type="checkbox" id="active" [name]="'active'" (ngModelChange)="choice.set($event ? 1 : 0)" [(ngModel)]="formData.active" />
                 </div>
                 @if (choice() === 1) {
                   <div class="form-group">
@@ -610,13 +610,13 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
                 <div class="col-sm-3">
-                  <input type="text" id="externalId" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
+                  <input ng-model="formData.externalId" type="text" id="externalId" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
                 </div>
               </div>
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
                 <div class="col-sm-3">
-                  <input id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000" [maxDate]="restrictDate"
+                  <input ng-model="first.submitondate" id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000" [maxDate]="restrictDate"
                     class="form-control" />
                 </div>
               </div>
@@ -625,7 +625,7 @@ export class CenterViewComponent implements OnInit {
                 <div class="col-sm-9 col-md-9">
                   <div class="row">
                     <div class="col-sm-4 col-md-4">
-                      <select mifosNgOptions [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
+                      <select ng-model="available" mifosNgOptions [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
                         <option class="displaynone" [ngValue]="null">{{ 'label.menu.selectgroup' | translate }}</option>
                         @for (g of groups(); track g.id) {
                           <option [ngValue]="g">{{ g.name }}</option>
@@ -794,7 +794,7 @@ export class CenterCreateComponent implements OnInit {
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
-                      <input type="text" id="name" name="name" [attr.placeholder]="edit()?.name" [(ngModel)]="formData.name" class="form-control" required />
+                      <input ng-model="formData.name" type="text" id="name" name="name" [attr.placeholder]="edit()?.name" [(ngModel)]="formData.name" class="form-control" required />
                     </div>
                     <div class="col-sm-3">
                       <mifos-form-validate [control]="f.controls['name']" [submitted]="false" />
@@ -803,7 +803,7 @@ export class CenterCreateComponent implements OnInit {
                   <div class="form-group info">
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                      <select ng-model="formData.staffId" mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                         <option [ngValue]="null">{{ 'label.selectstaff' | translate }}</option>
                         @for (s of staffs(); track s.id) {
                           <option [ngValue]="s.id">{{ s.displayName }}</option>
@@ -814,13 +814,13 @@ export class CenterCreateComponent implements OnInit {
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
                     <div class="col-sm-3">
-                      <input type="text" id="externalId" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
+                      <input ng-model="formData.externalId" type="text" id="externalId" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
                     </div>
                   </div>
                   <div [class.ng-hide]="edit()?.status?.value === 'Pending'" class="form-group">
                     <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
-                      <input id="activationDate" type="text" mifosDatePop [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="min2000" [maxDate]="restrictDate"
+                      <input ng-model="first.date" id="activationDate" type="text" mifosDatePop [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="min2000" [maxDate]="restrictDate"
                         class="form-control" readonly />
                     </div>
                   </div>
@@ -836,7 +836,7 @@ export class CenterCreateComponent implements OnInit {
                 <div class="form-group">
                   <label class="control-label col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <input class="form-control" type="text" mifosDatePop [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="mindate()" [maxDate]="restrictDate" />
+                    <input ng-model="first.date" class="form-control" type="text" mifosDatePop [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="mindate()" [maxDate]="restrictDate" />
                   </div>
                 </div>
                 <div class="form-group">

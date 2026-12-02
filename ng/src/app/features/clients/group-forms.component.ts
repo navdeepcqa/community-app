@@ -100,7 +100,7 @@ interface WizardStep {
                     </label>
                     <div class="col-sm-3">
                       <div [class.ng-hide]="forceOffice() !== null">
-                        <select mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" name="office" id="officeId" [(ngModel)]="formData.officeId"
+                        <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" name="office" id="officeId" [(ngModel)]="formData.officeId"
                           (ngModelChange)="changeOffice($event)" class="form-control" [required]="forceOffice() === null">
                           <option [ngValue]="null">{{ 'label.menu.selectoffice' | translate }}</option>
                           @for (office of offices(); track office.id) {
@@ -117,27 +117,27 @@ interface WizardStep {
                     </div>
                     <label class="control-label col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
                     <div class="col-sm-3">
-                      <input type="text" name="externalid" id="externalId" [(ngModel)]="formData.externalId" class="form-control" />
+                      <input ng-model="formData.externalId" type="text" name="externalid" id="externalId" [(ngModel)]="formData.externalId" class="form-control" />
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
-                      <input type="text" id="name" name="name" [(ngModel)]="formData.name" class="form-control" required />
+                      <input ng-model="formData.name" type="text" id="name" name="name" [(ngModel)]="formData.name" class="form-control" required />
                     </div>
                     <div class="col-sm-2">
                       <mifos-form-validate [control]="f.controls['name']" [submitted]="attempted()" />
                     </div>
                     <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
                     <div class="col-sm-3">
-                      <input id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000"
+                      <input ng-model="first.submitondate" id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000"
                         [maxDate]="restrictDate" class="form-control" />
                     </div>
                   </div>
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                      <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                         <option [ngValue]="null">{{ 'label.menu.selectone' | translate }}</option>
                         @for (staff of staffs(); track staff.id) {
                           <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -148,7 +148,7 @@ interface WizardStep {
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
                     <div class="col-sm-1">
-                      <input type="checkbox" id="active" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="choice.set($event ? 1 : 0)" />
+                      <input ng-model="formData.active" type="checkbox" id="active" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="choice.set($event ? 1 : 0)" />
                     </div>
                     @if (choice() === 1) {
                       <label class="control-label col-sm-2 col-md-offset-4">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
@@ -664,7 +664,7 @@ export class GroupMembersComponent implements OnInit {
                         <div class="form-group">
                           <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                           <div class="col-sm-3">
-                            <input type="text" id="name" name="name" [attr.placeholder]="editGroup()?.name" [(ngModel)]="formData.name" class="form-control" required />
+                            <input ng-model="formData.name" type="text" id="name" name="name" [attr.placeholder]="editGroup()?.name" [(ngModel)]="formData.name" class="form-control" required />
                           </div>
                           <div class="col-sm-3">
                             <mifos-form-validate [control]="f.controls['name']" [submitted]="f.submitted" />
@@ -673,7 +673,7 @@ export class GroupMembersComponent implements OnInit {
                         <div class="form-group info">
                           <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                           <div class="col-sm-3">
-                            <select mifosNgOptions [compareWith]="eq" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                            <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                               <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                               @for (staff of editGroup()?.staffOptions ?? []; track staff.id) {
                                 <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -684,13 +684,13 @@ export class GroupMembersComponent implements OnInit {
                         <div class="form-group">
                           <label class="control-label col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
                           <div class="col-sm-3">
-                            <input type="text" id="externalId" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
+                            <input ng-model="formData.externalId" type="text" id="externalId" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
                           </div>
                         </div>
                         <div class="form-group">
                           <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
                           <div class="col-sm-3">
-                            <input id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000"
+                            <input ng-model="first.submitondate" id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000"
                               [maxDate]="restrictDate" class="form-control" />
                           </div>
                         </div>
@@ -698,7 +698,7 @@ export class GroupMembersComponent implements OnInit {
                           <div class="form-group">
                             <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
                             <div class="col-sm-3">
-                              <input type="text" mifosDatePop name="activation" [(ngModel)]="first.date" [minDate]="min2000" [maxDate]="restrictDate" class="form-control"
+                              <input ng-model="first.date" type="text" mifosDatePop name="activation" [(ngModel)]="first.date" [minDate]="min2000" [maxDate]="restrictDate" class="form-control"
                                 readonly />
                             </div>
                           </div>
@@ -716,7 +716,7 @@ export class GroupMembersComponent implements OnInit {
                       <div class="form-group">
                         <label class="control-label col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-3">
-                          <input id="activationDate" type="text" mifosDatePop [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="mindate()"
+                          <input ng-model="first.date" id="activationDate" type="text" mifosDatePop [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="mindate()"
                             [maxDate]="restrictDate" required class="form-control" />
                         </div>
                       </div>

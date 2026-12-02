@@ -130,12 +130,12 @@ const IMPORTS = [FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective,
   <form (submit)="search($event)" class="form-horizontal">
     <div class="form-group">
       <div class="col-md-4">
-        <input [ngModel]="filterText()" (ngModelChange)="filterText.set($event)" [name]="'filterText'" (keyup)="onFilter()" type="text"
+        <input ng-model="filterText" [ngModel]="filterText()" (ngModelChange)="filterText.set($event)" [name]="'filterText'" (keyup)="onFilter()" type="text"
           class="form-control unstyled" [attr.placeholder]="'label.input.filterbynameaccno' | translate" />
       </div>
       <div class="col-md-8">
         <div class="input-group">
-          <input [(ngModel)]="searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameAccNo' | translate"
+          <input data-ng-model="searchText" [(ngModel)]="searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameAccNo' | translate"
             class="form-control unstyled" />
           <span class="input-group-btn">
             <button class="btn btn-primary form-control">
@@ -144,7 +144,7 @@ const IMPORTS = [FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective,
           </span>
           <div class="checkbox form-control">
             <label for="showAll">
-              <input type="checkbox" id="showAll" name="showAll" [ngModel]="showClosed()" (ngModelChange)="showClosed.set($event)" />
+              <input ng-model="showClosed" type="checkbox" id="showAll" name="showAll" [ngModel]="showClosed()" (ngModelChange)="showClosed.set($event)" />
               &nbsp;{{ 'label.button.showall' | translate }}
             </label>
           </div>
@@ -308,12 +308,12 @@ abstract class GroupingList extends EntityList {
   <form (submit)="search($event)" class="form-horizontal">
     <div class="form-group">
       <div class="col-md-4">
-        <input [ngModel]="filterText()" (ngModelChange)="filterText.set($event)" [name]="'filterText'" (keyup)="onFilter()" type="text"
+        <input ng-model="filterText" [ngModel]="filterText()" (ngModelChange)="filterText.set($event)" [name]="'filterText'" (keyup)="onFilter()" type="text"
           class="span form-control" [attr.placeholder]="'label.input.filterbynameorstatusoroffice' | translate" />
       </div>
       <div class="col-md-6">
         <div class="input-group">
-          <input [(ngModel)]="searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameExternalId' | translate"
+          <input data-ng-model="searchText" [(ngModel)]="searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameExternalId' | translate"
             class="form-control" />
           <span class="input-group-btn">
             <button class="btn btn-primary form-control">
@@ -322,7 +322,7 @@ abstract class GroupingList extends EntityList {
           </span>
           <div class="checkbox form-control">
             <label for="showAll">
-              <input type="checkbox" id="showAll" name="showAll" [ngModel]="showClosed()" (ngModelChange)="showClosed.set($event)" />
+              <input ng-model="showClosed" type="checkbox" id="showAll" name="showAll" [ngModel]="showClosed()" (ngModelChange)="showClosed.set($event)" />
               &nbsp;{{ 'label.button.showall' | translate }}
             </label>
           </div>
@@ -404,12 +404,12 @@ export class GroupListComponent extends GroupingList {
   <form (submit)="search($event)" class="form-horizontal">
     <div class="form-group">
       <div class="col-md-4">
-        <input [ngModel]="filterText()" (ngModelChange)="filterText.set($event)" [name]="'filterText'" (keyup)="onFilter()" type="text"
+        <input ng-model="filterText" [ngModel]="filterText()" (ngModelChange)="filterText.set($event)" [name]="'filterText'" (keyup)="onFilter()" type="text"
           class="span form-control" [attr.placeholder]="'label.input.filterbynameorstatusoroffice' | translate" />
       </div>
       <div class="col-md-8">
         <div class="input-group">
-          <input [(ngModel)]="searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameExternalId' | translate"
+          <input data-ng-model="searchText" [(ngModel)]="searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameExternalId' | translate"
             class="form-control" />
           <span class="input-group-btn">
             <button class="btn btn-primary form-control">
@@ -418,7 +418,7 @@ export class GroupListComponent extends GroupingList {
           </span>
           <div class="checkbox form-control">
             <label for="showAll">
-              <input type="checkbox" id="showAll" name="showAll" [ngModel]="showClosed()" (ngModelChange)="showClosed.set($event)" />
+              <input ng-model="showClosed" type="checkbox" id="showAll" name="showAll" [ngModel]="showClosed()" (ngModelChange)="showClosed.set($event)" />
               &nbsp;{{ 'label.button.showall' | translate }}
             </label>
           </div>

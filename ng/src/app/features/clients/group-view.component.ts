@@ -565,7 +565,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                 <form (submit)="$event.preventDefault()">
                   <div class="form-group row">
                     <div class="col-sm-8 col-md-8">
-                      <textarea rows="1" class="form-control" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate" [(ngModel)]="note"></textarea>
+                      <textarea ng-model="formData.note" rows="1" class="form-control" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate" [(ngModel)]="note"></textarea>
                     </div>
                     <div class="col-sm-1 col-md-1"></div>
                     <div class="col-sm-3 col-md-3">

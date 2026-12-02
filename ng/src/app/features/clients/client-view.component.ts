@@ -1193,7 +1193,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                 <br />
                 <form class="form">
                   <div class="form-group">
-                    <textarea rows="1" class="form-control marginbottom0px" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
+                    <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
                       [(ngModel)]="note"></textarea>
                     <div class="notewrapper col-sm-12 col-md-12">
                       <span class="pull-right noteaddbuttonwrapper">
@@ -1229,7 +1229,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                 <form class="form">
                   <div class="form-group">
                     <label>{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>: </label>
-                    <select mifosNgOptions [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-control">
+                    <select ng-model="creditBureauId" mifosNgOptions [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-control">
                       @for (cb of creditbureaus(); track $index) {
                         <option [ngValue]="cb.creditBureauId">{{ cb.creditBureauSummary }}</option>
                       }

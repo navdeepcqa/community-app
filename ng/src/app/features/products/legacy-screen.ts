@@ -207,14 +207,18 @@ export abstract class LegacyScreen implements OnInit, DoCheck, OnDestroy {
         if (p === undefined) {
           return $location()?.path() ?? '';
         }
-        this.bridge.navigate(p);
+        // Synchronous, so a chained `.search({...})` applies to the new path (`path(a).search(b)` = `#/a?b`); the native
+        // $location writes the address once per turn, like the AngularJS digest did.
+        const loc = $location();
+        if (loc) loc.path(p);
+        else this.bridge.navigate(p);
         return shim;
       },
       url: (u?: string) => {
         if (u === undefined) {
           return $location()?.url();
         }
-        this.bridge.withRootScope(() => $location()?.url(u));
+        $location()?.url(u);
         return shim;
       },
       search: (...a: any[]) => {

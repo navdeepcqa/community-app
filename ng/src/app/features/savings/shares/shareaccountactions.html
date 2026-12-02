@@ -33,7 +33,7 @@
                                 <td><i placement="right" ngbTooltip="{{ purchasedShare?.status?.code }}" class="fa fa-stop {{ (purchasedShare?.status?.code) | ngjs:'StatusLookup' }}"></i>
                                 </td>
                                 <td></td>
-                                <td> <input id="approverequest" type="checkbox" [name]="'approverequest_' + $index" [ngModel]="purchasedShare?.isApproved" (ngModelChange)="purchasedShare.isApproved = $event" /></td>
+                                <td> <input id="approverequest" type="checkbox" [name]="'approverequest_' + $index" ng-model="purchasedShare.isApproved" [ngModel]="purchasedShare?.isApproved" (ngModelChange)="purchasedShare.isApproved = $event" /></td>
                             </tr>
                         </tbody></table>
                     </div>
@@ -43,7 +43,7 @@
                         <label class="control-label col-sm-2" for="modelName">{{ (s.labelName) | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="{{ s.modelName }}" type="text" name="DateField" sort mifosDatePop min="minDate" max="restrictDate" class="form-control" required mifosLateValidate [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)">
+                            <input id="{{ s.modelName }}" type="text" name="DateField" sort mifosDatePop min="minDate" max="restrictDate" class="form-control" required mifosLateValidate ng-model="formData[modelName]" [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)">
                         </div>
                         <div class="col-sm-3">
                                 <mifos-form-validate [control]="shareccountactionform?.controls?.['DateField'] ?? null" [submitted]="!!(attempted['shareccountactionform'] || shareccountactionform?.submitted)" />
@@ -55,7 +55,7 @@
                             <label class="control-label col-sm-2" for="requestedShares">{{ ('label.input.totalnumberofshares') | translate }}<span class="required">*</span></label>
 
                             <div class="col-sm-3">
-                                <input id="requestedShares" type="text" name="requestedShares" class="form-control" mifosNumberFormat required late-Validate [ngModel]="s.formData?.requestedShares" (ngModelChange)="s.$set?.('formData.requestedShares', $event)" />
+                                <input id="requestedShares" type="text" name="requestedShares" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.requestedShares" [ngModel]="s.formData?.requestedShares" (ngModelChange)="s.$set?.('formData.requestedShares', $event)" />
                             </div>
                             <div class="col-sm-3">
                                 <mifos-form-validate [control]="shareccountactionform?.controls?.['requestedShares'] ?? null" [submitted]="!!(attempted['shareccountactionform'] || shareccountactionform?.submitted)" />
@@ -65,7 +65,7 @@
                             <label class="control-label col-sm-2" for="unitprice">{{ ('label.input.todaysprice') | translate }}<span class="required">*</span>({{ s.shareaccountdetails?.currency?.displaySymbol }})</label>
 
                             <div class="col-sm-3">
-                                <input id="unitprice" type="text" name="unitprice" disabled class="form-control" mifosNumberFormat required late-Validate [ngModel]="s.formData?.unitPrice" (ngModelChange)="s.$set?.('formData.unitPrice', $event)" />
+                                <input id="unitprice" type="text" name="unitprice" disabled class="form-control" mifosNumberFormat required late-Validate ng-model="formData.unitPrice" [ngModel]="s.formData?.unitPrice" (ngModelChange)="s.$set?.('formData.unitPrice', $event)" />
                             </div>
                             <div class="col-sm-3">
                                 <mifos-form-validate [control]="shareccountactionform?.controls?.['unitprice'] ?? null" [submitted]="!!(attempted['shareccountactionform'] || shareccountactionform?.submitted)" />
@@ -76,7 +76,7 @@
                         <label class="control-label col-sm-2" for="note">{{ ('label.input.note') | translate }}</label>
 
                         <div class="col-sm-3">
-                            <textarea rows="2" id="note" class="form-control" [ngModel]="s.formData?.note" (ngModelChange)="s.$set?.('formData.note', $event)" [ngModelOptions]="{ standalone: true }"></textarea>
+                            <textarea rows="2" id="note" class="form-control" ng-model="formData.note" [ngModel]="s.formData?.note" (ngModelChange)="s.$set?.('formData.note', $event)" [ngModelOptions]="{ standalone: true }"></textarea>
                         </div>
                     </div>
 
@@ -84,7 +84,7 @@
                         <label class="control-label col-sm-2">{{ (s.labelName) | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input type="text" id="amount" class="form-control" [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" [ngModelOptions]="{ standalone: true }" />
+                            <input type="text" id="amount" class="form-control" ng-model="formData.amount" [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
 
@@ -92,7 +92,7 @@
                         <label class="control-label col-sm-2" for="modelName">{{ ('label.input.paymentdate') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="{{ s.modelName }}" type="text" sort mifosDatePop class="form-control" [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)" [ngModelOptions]="{ standalone: true }" />
+                            <input id="{{ s.modelName }}" type="text" sort mifosDatePop class="form-control" ng-model="formData[modelName]" [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
 

@@ -8,29 +8,29 @@
         <div class="content">
             <div class="form-inline" [class.ng-hide]="!(s.isCollapsed)">
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientName') | translate }}" [ngModel]="s.formData?.clientName" (ngModelChange)="s.$set?.('formData.clientName', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientName') | translate }}" ng-model="formData.clientName" [ngModel]="s.formData?.clientName" (ngModelChange)="s.$set?.('formData.clientName', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientId') | translate }}" [ngModel]="s.formData?.clientId" (ngModelChange)="s.$set?.('formData.clientId', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientId') | translate }}" ng-model="formData.clientId" [ngModel]="s.formData?.clientId" (ngModelChange)="s.$set?.('formData.clientId', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <select id="transferType" name="transferType" class="form-control" [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.transfertype') | translate }}</option><option *ngFor="let transferType of s.template?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                    <select id="transferType" name="transferType" class="form-control" ng-model="formData.transferType" [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.transfertype') | translate }}</option><option *ngFor="let transferType of s.template?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
                         
                     </select>
                 </div>
                 <div class="form-group">
-                    <select id="fromAccountType" name="fromAccountType" class="form-control" [ngModel]="(s.formData?.fromAccountType) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.accounttype') | translate }}</option><option *ngFor="let fromAccountType of s.template?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
+                    <select id="fromAccountType" name="fromAccountType" class="form-control" ng-model="formData.fromAccountType" [ngModel]="(s.formData?.fromAccountType) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.accounttype') | translate }}</option><option *ngFor="let fromAccountType of s.template?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
                         
                     </select>
                 </div>
                 <div class="form-group" [class.ng-hide]="!(s.formData?.fromAccountType)">
-                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.fromAccountId') | translate }}" [ngModel]="s.formData?.fromAccountId" (ngModelChange)="s.$set?.('formData.fromAccountId', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.fromAccountId') | translate }}" ng-model="formData.fromAccountId" [ngModel]="s.formData?.fromAccountId" (ngModelChange)="s.$set?.('formData.fromAccountId', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" [ngModel]="s.date?.first" (ngModelChange)="s.$set?.('date.first', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" ng-model="date.first" [ngModel]="s.date?.first" (ngModelChange)="s.$set?.('date.first', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" [ngModel]="s.date?.second" (ngModelChange)="s.$set?.('date.second', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" ng-model="date.second" [ngModel]="s.date?.second" (ngModelChange)="s.$set?.('date.second', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group clear">
                     <a (click)="s.getTransactions?.(); null" class="btn btn-primary control" [mifosHasPermission]="'READ_STANDINGINSTRUCTION '"><i class="fa fa-search "></i></a>

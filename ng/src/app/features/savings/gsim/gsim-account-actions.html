@@ -12,7 +12,7 @@
                 <label class="control-label col-sm-2" for="modelName">{{ (s.labelName) | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="{{ s.modelName }}" type="text" sort mifosDatePop min="minDate" max="restrictDate" class="form-control" [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input id="{{ s.modelName }}" type="text" sort mifosDatePop min="minDate" max="restrictDate" class="form-control" ng-model="formData[modelName]" [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
 
@@ -20,7 +20,7 @@
                 <label class="control-label col-sm-2" for="voucherNumber">{{ ('label.input.voucherNumber') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input type="text" id="voucherNumber" name="voucherNumber" class="form-control" required late-Validate [ngModel]="s.formData?.voucherNumber" (ngModelChange)="s.$set?.('formData.voucherNumber', $event)" />
+                    <input type="text" id="voucherNumber" name="voucherNumber" class="form-control" required late-Validate ng-model="formData.voucherNumber" [ngModel]="s.formData?.voucherNumber" (ngModelChange)="s.$set?.('formData.voucherNumber', $event)" />
                 </div>
 
                 <div class="col-sm-3">
@@ -32,7 +32,7 @@
                 <label class="control-label col-sm-2" for="paymentDescription">{{ ('label.input.paymentDescription') | translate }}</label>
 
                 <div class="col-sm-6">
-                    <input id="paymentDescription" type="text" name="paymentDescription" class="form-control" [ngModel]="s.formData?.paymentDescription" (ngModelChange)="s.$set?.('formData.paymentDescription', $event)" />
+                    <input id="paymentDescription" type="text" name="paymentDescription" class="form-control" ng-model="formData.paymentDescription" [ngModel]="s.formData?.paymentDescription" (ngModelChange)="s.$set?.('formData.paymentDescription', $event)" />
                 </div>
                 <div class="col-sm-6">
                     <mifos-form-validate [control]="savingccountactionform?.controls?.['paymentDescription'] ?? null" [submitted]="!!(attempted['savingccountactionform'] || savingccountactionform?.submitted)" />
@@ -43,7 +43,7 @@
                 <label class="control-label col-sm-2" for="withdrawBalance">{{ ('label.input.withdrawBalance') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="withdrawBalance" type="checkbox" name="withdrawBalance" [ngModel]="s.formData?.withdrawBalance" (ngModelChange)="s.$set?.('formData.withdrawBalance', $event); s.isTransaction=s.formData.withdrawBalance" />
+                    <input id="withdrawBalance" type="checkbox" name="withdrawBalance" ng-model="formData.withdrawBalance" [ngModel]="s.formData?.withdrawBalance" (ngModelChange)="s.$set?.('formData.withdrawBalance', $event); s.isTransaction=s.formData.withdrawBalance" />
                 </div>
             </div>
 
@@ -51,7 +51,7 @@
                 <label class="control-label col-sm-2" for="checkValidate">{{ ('label.input.postInterestValidationOnClosure') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="checkValidate" type="checkbox" name="Validation" [checked]="true" [ngModel]="s.formData?.postInterestValidationOnClosure" (ngModelChange)="s.$set?.('formData.postInterestValidationOnClosure', $event)" />
+                    <input id="checkValidate" type="checkbox" name="Validation" [checked]="true" ng-model="formData.postInterestValidationOnClosure" [ngModel]="s.formData?.postInterestValidationOnClosure" (ngModelChange)="s.$set?.('formData.postInterestValidationOnClosure', $event)" />
                 </div>
             </div>
 
@@ -59,7 +59,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.transactionamount') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input type="text" class="form-control" readonly [ngModel]="s.accountBalance" (ngModelChange)="s.$set?.('accountBalance', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input type="text" class="form-control" readonly ng-model="accountBalance" [ngModel]="s.accountBalance" (ngModelChange)="s.$set?.('accountBalance', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
 
@@ -100,16 +100,16 @@
                     
                     <tr *ngFor="let childAccounts of s.gsimAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>
-                            <input type="text" [name]="'displayName_' + $index" class="form-control" readonly [ngModel]="childAccounts?.displayName" (ngModelChange)="childAccounts.displayName = $event">
+                            <input type="text" [name]="'displayName_' + $index" class="form-control" readonly ng-model="childAccounts.displayName" [ngModel]="childAccounts?.displayName" (ngModelChange)="childAccounts.displayName = $event">
                         </td>
                         <td>
-                            <input type="text" [name]="'accountNo_' + $index" class="form-control" readonly [ngModel]="s.depositArray?.[$index]?.accountNo" (ngModelChange)="s.$set?.('depositArray[$index].accountNo', $event, { $index: $index })">
+                            <input type="text" [name]="'accountNo_' + $index" class="form-control" readonly ng-model="depositArray[$index].accountNo" [ngModel]="s.depositArray?.[$index]?.accountNo" (ngModelChange)="s.$set?.('depositArray[$index].accountNo', $event, { $index: $index })">
                         </td>
                         <td>
-                            <input type="text" [name]="'accountBalance_' + $index" class="form-control" readonly [ngModel]="s.depositArray?.[$index]?.accountBalance" (ngModelChange)="s.$set?.('depositArray[$index].accountBalance', $event, { $index: $index })">
+                            <input type="text" [name]="'accountBalance_' + $index" class="form-control" readonly ng-model="depositArray[$index].accountBalance" [ngModel]="s.depositArray?.[$index]?.accountBalance" (ngModelChange)="s.$set?.('depositArray[$index].accountBalance', $event, { $index: $index })">
                         </td>
                         <td>
-                            <input id="transactionAmount" type="text" [name]="'transactionAmount_' + $index" placeholder="0" class="form-control" mifosNumberFormat [ngModel]="s.depositArray?.[$index]?.transactionAmount" (ngModelChange)="s.$set?.('depositArray[$index].transactionAmount', $event, { $index: $index })" />
+                            <input id="transactionAmount" type="text" [name]="'transactionAmount_' + $index" placeholder="0" class="form-control" mifosNumberFormat ng-model="depositArray[$index].transactionAmount" [ngModel]="s.depositArray?.[$index]?.transactionAmount" (ngModelChange)="s.$set?.('depositArray[$index].transactionAmount', $event, { $index: $index })" />
                         </td>
                        <!-- <td>
                             <input type="text"  ng-model="depositArray[$index].voucherNumber" class="form-control" />
@@ -118,7 +118,7 @@
                             <input  type="text" name="paymentDescription" ng-model="depositArray[$index].paymentDescription" class="form-control"/>
                         </td>-->
                         <td>
-                            <select id="paymentTypeId" class="form-control" [ngModel]="(s.depositArray?.[$index]?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('depositArray[$index].paymentTypeId', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
+                            <select id="paymentTypeId" class="form-control" ng-model="depositArray[$index].paymentTypeId" [ngModel]="(s.depositArray?.[$index]?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('depositArray[$index].paymentTypeId', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
                                 
                             </select>
                         </td>
@@ -133,35 +133,35 @@
                                     <label class="control-label col-sm-2" for="accountNumber">{{ ('label.input.accnum') | translate }}</label>
 
                                     <div class="col-sm-4">
-                                        <input id="accountNumber" type="text" class="form-control" [ngModel]="s.depositArray?.[$index]?.accountNumber" (ngModelChange)="s.$set?.('depositArray[$index].accountNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
+                                        <input id="accountNumber" type="text" class="form-control" ng-model="depositArray[$index].accountNumber" [ngModel]="s.depositArray?.[$index]?.accountNumber" (ngModelChange)="s.$set?.('depositArray[$index].accountNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label col-sm-2" for="checkNumber">{{ ('label.input.checknumber') | translate }}</label>
 
                                     <div class="col-sm-4">
-                                        <input id="checkNumber" type="text" class="form-control" [ngModel]="s.depositArray?.[$index]?.checkNumber" (ngModelChange)="s.$set?.('depositArray[$index].checkNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
+                                        <input id="checkNumber" type="text" class="form-control" ng-model="depositArray[$index].checkNumber" [ngModel]="s.depositArray?.[$index]?.checkNumber" (ngModelChange)="s.$set?.('depositArray[$index].checkNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label col-sm-2" for="routingCode">{{ ('label.input.routingcode') | translate }}</label>
 
                                     <div class="col-sm-4">
-                                        <input id="routingCode" type="text" class="form-control" [ngModel]="s.depositArray?.[$index]?.routingCode" (ngModelChange)="s.$set?.('depositArray[$index].routingCode', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
+                                        <input id="routingCode" type="text" class="form-control" ng-model="depositArray[$index].routingCode" [ngModel]="s.depositArray?.[$index]?.routingCode" (ngModelChange)="s.$set?.('depositArray[$index].routingCode', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label col-sm-2" for="receiptNumber">{{ ('label.input.receiptnumber') | translate }}</label>
 
                                     <div class="col-sm-4">
-                                        <input id="receiptNumber" type="text" class="form-control" [ngModel]="s.depositArray?.[$index]?.receiptNumber" (ngModelChange)="s.$set?.('depositArray[$index].receiptNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
+                                        <input id="receiptNumber" type="text" class="form-control" ng-model="depositArray[$index].receiptNumber" [ngModel]="s.depositArray?.[$index]?.receiptNumber" (ngModelChange)="s.$set?.('depositArray[$index].receiptNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label col-sm-2" for="bankNumber">{{ ('label.input.banknumber') | translate }}</label>
 
                                     <div class="col-sm-4">
-                                        <input id="bankNumber" type="text" class="form-control" [ngModel]="s.depositArray?.[$index]?.bankNumber" (ngModelChange)="s.$set?.('depositArray[$index].bankNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
+                                        <input id="bankNumber" type="text" class="form-control" ng-model="depositArray[$index].bankNumber" [ngModel]="s.depositArray?.[$index]?.bankNumber" (ngModelChange)="s.$set?.('depositArray[$index].bankNumber', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" />
                                     </div>
                                 </div>
                             </div>
@@ -175,7 +175,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.amount') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="amoun" type="text" name="amount" required late-Validate [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" />
+                    <input id="amoun" type="text" name="amount" required late-Validate ng-model="formData.amount" [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" />
                     <span [class.ng-hide]="!(savingccountactionform?.controls?.['amoun']?.invalid)">
             <small class="error">
                 {{ ('label.requiredfield') | translate }}
@@ -187,7 +187,7 @@
                 <label class="control-label col-sm-2" for="note">{{ ('label.input.note') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <textarea rows="2" id="note" class="form-control" [ngModel]="s.formData?.note" (ngModelChange)="s.$set?.('formData.note', $event)" [ngModelOptions]="{ standalone: true }"></textarea>
+                    <textarea rows="2" id="note" class="form-control" ng-model="formData.note" [ngModel]="s.formData?.note" (ngModelChange)="s.$set?.('formData.note', $event)" [ngModelOptions]="{ standalone: true }"></textarea>
                 </div>
             </div>
 
@@ -195,7 +195,7 @@
                 <label class="control-label col-sm-2">{{ (s.labelName) | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input type="text" id="amount" class="form-control" [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input type="text" id="amount" class="form-control" ng-model="formData.amount" [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
 
@@ -203,7 +203,7 @@
                 <label class="control-label col-sm-2" for="modelName">{{ ('label.input.paymentdate') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="{{ s.modelName }}" type="text" sort mifosDatePop class="form-control" [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input id="{{ s.modelName }}" type="text" sort mifosDatePop class="form-control" ng-model="formData[modelName]" [ngModel]="s.formData?.[s.modelName]" (ngModelChange)="s.$set?.('formData[modelName]', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
 

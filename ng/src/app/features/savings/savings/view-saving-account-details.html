@@ -23,7 +23,7 @@
             <h3 class="bolder">{{ ('label.heading.assignstaff') | translate }}</h3>
         </div>
         <div class="modal-body">
-            <select [mifosChosen]="m.fieldOfficers" id="fieldOfficerId" class="form-control" [ngModel]="m.formData?.fieldOfficerId" (ngModelChange)="m.formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null"></option><option *ngFor="let fieldOfficer of m.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
+            <select [mifosChosen]="m.fieldOfficers" id="fieldOfficerId" class="form-control" ng-model="formData.fieldOfficerId" [ngModel]="m.formData?.fieldOfficerId" (ngModelChange)="m.formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null"></option><option *ngFor="let fieldOfficer of m.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
                 
             </select>
             <mifos-api-validate />
@@ -42,12 +42,12 @@
                 <label class="control-label col-sm-2">{{ ('label.input.fromdate') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="fromDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" [ngModel]="s.date?.fromDate" (ngModelChange)="s.$set?.('date.fromDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input id="fromDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.fromDate" [ngModel]="s.date?.fromDate" (ngModelChange)="s.$set?.('date.fromDate', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <label class="control-label col-sm-2">{{ ('label.input.todate') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="toDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" [ngModel]="s.date?.toDate" (ngModelChange)="s.$set?.('date.toDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input id="toDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.toDate" [ngModel]="s.date?.toDate" (ngModelChange)="s.$set?.('date.toDate', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
             <div class="center" [class.ng-hide]="!(s.viewSavingReport)">

@@ -111,7 +111,8 @@ export const EMPTY_PATHS = [
 
 export function buildRoutes(): Routes {
   const routes: Route[] = allRouteDefs().map((def) => ({
-    path: def.path.replace(/^\//, ''),
+    // ngRoute redirects `/users` ↔ `/users/`; Angular matches both against the path without the trailing slash.
+    path: def.path.replace(/^\//, '').replace(/\/$/, ''),
     pathMatch: 'full',
     component: RouteHostComponent,
     data: { def },
@@ -119,6 +120,8 @@ export function buildRoutes(): Routes {
   for (const p of EMPTY_PATHS) {
     routes.push({ path: p.replace(/^\//, ''), pathMatch: 'full', component: EmptyRouteComponent });
   }
+  // `$route.reload()` (native): a transient hop so the current screen is re-created.
+  routes.push({ path: '__reload', component: EmptyRouteComponent });
   routes.push({ path: '**', component: NotFoundComponent });
   return routes;
 }

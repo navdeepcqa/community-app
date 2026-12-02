@@ -26,6 +26,38 @@ export class LegacyBridgeService {
   nativeFallback = false;
   /** S10: how native `$rootScope.$apply` refreshes the views (the standalone bootstrap passes `ApplicationRef.tick`). */
   nativeTick: () => void = () => undefined;
+  /** S10: resolves the remaining legacy service names (SessionManager, $http, $translate, …) natively. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  nativeInjector: { get(name: string): any } | null = null;
+  /** S10: the shell's scope (MainController), the parent scope of every screen once ng-view is gone. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  shellScope: any = null;
+
+  /** The native `$rootScope` / `$location` (created on first use, shared with the native injector). */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  nativeRootScope(): any {
+    this.ensureNative();
+    return this.nativeRoot;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  nativeLocation(): any {
+    this.ensureNative();
+    return this.nativeLoc;
+  }
+  private ensureNative(): void {
+    if (!this.nativeRoot) {
+      this.nativeRoot = createNativeRootScope(() =>
+        queueMicrotask(() => {
+          try {
+            this.nativeTick();
+          } catch {
+            /* already ticking */
+          }
+        }),
+      );
+      this.nativeLoc = createNativeLocation();
+    }
+  }
 
   attach(injector: AngularJsInjector): void {
     this.injector = injector;
@@ -43,19 +75,12 @@ export class LegacyBridgeService {
     if (!this.nativeFallback) {
       return null;
     }
-    if (!this.nativeRoot) {
-      this.nativeRoot = createNativeRootScope(() =>
-        queueMicrotask(() => {
-          try {
-            this.nativeTick();
-          } catch {
-            /* already ticking */
-          }
-        }),
-      );
-      this.nativeLoc = createNativeLocation();
+    this.ensureNative();
+    const builtin = nativeLegacyService(name, this.nativeRoot, this.nativeLoc);
+    if (builtin !== null) {
+      return builtin as T;
     }
-    return nativeLegacyService(name, this.nativeRoot, this.nativeLoc) as T;
+    return (this.nativeInjector?.get(name) ?? null) as T;
   }
 
   /** Runs `fn` against `$rootScope` inside an AngularJS digest. */
@@ -116,7 +141,8 @@ export class LegacyBridgeService {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ng = (window as any).angular;
     if (!this.injector || !ng?.element) {
-      return null;
+      // S10: no AngularJS — every screen's parent scope is the shell (MainController).
+      return this.shellScope;
     }
     const scope = ng.element(element).scope?.();
     return scope ?? null;

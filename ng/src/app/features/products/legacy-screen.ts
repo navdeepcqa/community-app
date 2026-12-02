@@ -172,7 +172,9 @@ export abstract class LegacyScreen implements OnInit, DoCheck, OnDestroy {
   }
 
   private parentScope(): any {
-    return this.bridge.scopeOf?.(this.host.nativeElement) ?? null;
+    // Hybrid: the AngularJS ng-view scope (inherits MainController); S10: the Angular shell (ShellComponent).
+    const parent = this.bridge.scopeOf?.(this.host.nativeElement) ?? null;
+    return parent === this ? null : parent;
   }
 
   private resolve(name: string): any {
@@ -200,19 +202,31 @@ export abstract class LegacyScreen implements OnInit, DoCheck, OnDestroy {
 
   private locationShim(): any {
     const $location = () => this.bridge.get<any>('$location');
-    return {
+    const shim: any = {
       path: (p?: string) => {
         if (p === undefined) {
           return $location()?.path() ?? '';
         }
         this.bridge.navigate(p);
-        return this;
+        return shim;
       },
-      url: (u?: string) => (u === undefined ? $location()?.url() : this.bridge.withRootScope(() => $location()?.url(u))),
-      search: (...a: any[]) => $location()?.search(...a),
+      url: (u?: string) => {
+        if (u === undefined) {
+          return $location()?.url();
+        }
+        this.bridge.withRootScope(() => $location()?.url(u));
+        return shim;
+      },
+      search: (...a: any[]) => {
+        const out = $location()?.search(...a);
+        return a.length ? shim : out;
+      },
+      // `$location.path(p).replace()`: the navigation already happened; nothing else to do (no history entry tweak).
+      replace: () => shim,
       absUrl: () => $location()?.absUrl(),
       hash: (...a: any[]) => $location()?.hash(...a),
     };
+    return shim;
   }
 
   // ----- $scope API -----
@@ -229,7 +243,12 @@ export abstract class LegacyScreen implements OnInit, DoCheck, OnDestroy {
 
   $on(event: string, fn: (...a: any[]) => void): () => void {
     (this.listeners[event] ??= []).push(fn);
-    return () => this.listeners[event].splice(this.listeners[event].indexOf(fn), 1);
+    // Like an AngularJS child scope, also receive `$rootScope.$broadcast` (login events, permissionsChanged, …).
+    const offRoot = event === '$destroy' ? () => undefined : this.bridge.on(event, fn);
+    return () => {
+      offRoot();
+      this.listeners[event].splice(this.listeners[event].indexOf(fn), 1);
+    };
   }
 
   $broadcast(event: string, ...args: any[]): void {

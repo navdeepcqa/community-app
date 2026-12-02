@@ -39,7 +39,16 @@ export const SCREENS: Record<string, () => Promise<Type<unknown>>> = {
 let featureInjector: Promise<EnvironmentInjector> | null = null;
 
 /** The shared injector for all migrated screens, created once. */
+/** S10: the feature providers live in the root injector (standalone bootstrap), so screens use it directly. */
+let rootHasFeatures = false;
+export function useRootFeatureInjector(): void {
+  rootHasFeatures = true;
+}
+
 export function loadFeatureInjector(parent: EnvironmentInjector): Promise<EnvironmentInjector> {
+  if (rootHasFeatures) {
+    return Promise.resolve(parent);
+  }
   featureInjector ??= Promise.all([import('./features/feature-providers'), import('./core/i18n')]).then(
     ([{ featureProviders }, { LanguageSyncService }]) => {
       const injector = createEnvironmentInjector(featureProviders(), parent, 'mifos-features');

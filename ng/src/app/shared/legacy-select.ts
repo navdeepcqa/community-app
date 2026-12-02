@@ -137,6 +137,14 @@ export class LegacyOption implements DoCheck, OnDestroy {
   private hasNgValue = false;
   private model: unknown;
   private raw: string | null = null;
+  private unknown = false;
+
+  /** Marks the emulated AngularJS "unknown value" option, which AngularJS renders with value `?`. */
+  @Input({ transform: (v: unknown) => v !== false && v !== 'false' })
+  set legacyUnknown(v: boolean) {
+    this.unknown = v;
+    this.apply();
+  }
 
   constructor(
     private readonly el: ElementRef<HTMLOptionElement>,
@@ -170,7 +178,7 @@ export class LegacyOption implements DoCheck, OnDestroy {
   }
 
   private apply(): void {
-    const want = this.hasNgValue ? legacyOptionValue(this.model) : this.raw;
+    const want = this.unknown ? '?' : this.hasNgValue ? legacyOptionValue(this.model) : this.raw;
     if (want !== null && this.el.nativeElement.value !== want) {
       this.el.nativeElement.value = want;
     }

@@ -44,7 +44,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 <div class="col-sm-3">
                   <select name="office" id="office" class="form-control" [mifosChosen]="offices()" [(ngModel)]="officeIdTemp" (ngModelChange)="getOfficers($event)">
                     @if (officeIdTemp === unset) {
-                      <option [ngValue]="unset"></option>
+                      <option [ngValue]="unset" legacyUnknown></option>
                     }
                     <option [ngValue]="null">{{ 'label.selectoffice' | translate }}</option>
                     @for (o of offices(); track o.id) {

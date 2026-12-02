@@ -321,7 +321,7 @@ export class TellerViewComponent implements OnInit {
                 <div class="col-sm-3">
                   <select id="usage" name="usage" formControlName="status" class="form-control">
                     @if (form.controls.status.value === null) {
-                      <option [ngValue]="null"></option>
+                      <option [ngValue]="null" legacyUnknown></option>
                     }
                     @for (s of statuses; track s.id) {
                       <option [ngValue]="s.id">{{ s.value }}</option>

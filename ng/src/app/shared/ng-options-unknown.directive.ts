@@ -41,9 +41,11 @@ export class NgOptionsUnknownDirective implements AfterViewChecked, OnDestroy {
     const sel = this.el.nativeElement;
     const value = this.accessor.value;
     const opts = Array.from(sel.options).filter((o) => o !== this.unknown);
+    // The empty option is the static `<option value="">` (converted to `[ngValue]="null"`); a list item whose value is
+    // `''` is an ordinary option (AngularJS `string:`) that matches a `''` model.
     const isEmptyOption = (o: HTMLOptionElement) => {
       const v = this.optionValue(o);
-      return v === null || v === undefined || v === '';
+      return this.accessor?.typedOptions.has(o) ? v === null || v === undefined : v === null || v === undefined || v === '';
     };
     const idx = opts.findIndex((o) =>
       value === null || value === undefined ? isEmptyOption(o) : !isEmptyOption(o) && this.optionValue(o) === value,

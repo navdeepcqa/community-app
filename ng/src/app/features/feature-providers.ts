@@ -6,6 +6,7 @@ import { LanguageSyncService, LegacyFilesTranslateLoader } from '../core/i18n';
 import { OfficesApi } from './offices/offices.api';
 import { ResourceFactory } from '../core/resource-factory.service';
 import { S2_PROVIDERS } from './organization/s2-providers';
+import { S5_PROVIDERS } from './clients/s5-providers';
 import { ApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 
@@ -23,5 +24,6 @@ export function featureProviders(): (Provider | EnvironmentProviders)[] {
     ApiService,
     AuthService,
     ...S2_PROVIDERS,
+    ...S5_PROVIDERS,
   ];
 }

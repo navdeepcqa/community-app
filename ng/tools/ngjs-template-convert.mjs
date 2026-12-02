@@ -445,6 +445,9 @@ function dropNestedForms(html) {
 export function convertTemplate(html) {
   const todos = [];
   html = dropNestedForms(html);
+  // a <body>/</body> inside a view (legacy typo for <tbody>) is ignored by the HTML parser: it never opens an element,
+  // so the rows after it still get the implicit <tbody> (same rule as legacy-port/conv.js, found by S7)
+  html = html.replace(/<\/?body\b[^>]*>/gi, '');
   const forms = [...html.matchAll(/<form[^>]*\sname=["']([\w$]+)["']/g)].map((m) => m[1]);
   lastPaginate = null;
   // unquoted attribute interpolations (placeholder={{x}}) get quotes first

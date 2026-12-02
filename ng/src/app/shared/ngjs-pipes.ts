@@ -211,6 +211,20 @@ export class NgjsYesOrNoPipe implements PipeTransform {
   }
 }
 
+/**
+ * Any legacy AngularJS filter by name while the hybrid runs (`value | ngjs:'number':2` is the old `value | number:2`),
+ * through the very same `$filter`, so formatted output stays identical. Used by the converted legacy-port templates
+ * (slice S4 onward); falls back to the raw value when AngularJS is not attached.
+ */
+@Pipe({ name: 'ngjs', standalone: true, pure: false })
+export class NgjsPipe implements PipeTransform {
+  private readonly bridge = inject(LegacyBridgeService);
+  transform(value: Any, name: string, ...args: Any[]): Any {
+    const $filter = this.bridge.get<Any>('$filter');
+    return $filter ? $filter(name)(value, ...args) : value;
+  }
+}
+
 export const NGJS_PIPES = [
   NgjsFilterPipe,
   NgjsOrderByPipe,

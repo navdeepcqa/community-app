@@ -1,0 +1,31 @@
+<div class="content-container">
+        <ul class="breadcrumb">
+            <li><a href="#/viewloanaccount/{{ accountId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="active">{{ 'label.anchor.loanscreenreport' | translate }}</li>
+        </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ 'label.heading.loanscreenreport' | translate }}</h4>
+            </div>
+            <br />
+            <div class="span"></div>
+            <div class="span2">
+                <table class="table">
+                    <tbody><tr *ngFor="let templateData of loanTemplateData; let $index = index; let $first = first; let $last = last" [ngClass]="{graybg: templateData?.id == selectedTemplate}">
+                        <td>
+                            <a (click)="getLoanTemplate(templateData.id); null">{{ templateData?.name }}</a>
+                        </td>
+                    </tr>
+                </tbody></table>
+            </div>
+            <div class="span8" [class.ng-hide]="!(template)">
+                <span [innerHTML]="template"></span>
+            <span class="col-md-offset-3 paddedtop10">
+              <button type="button" (click)="print(template); null" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;&nbsp;{{ 'label.button.print' | translate }}
+              </button>
+            </span>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.floatingrates') | translate }}</li>
+    </ul>
+<div class="card well">
+    <div class="row">
+        <div class="col-md-9">
+            <input type="text" class="form-control" (keyup)="s.onFilter?.()" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+        </div>
+        <div class="col-md-3">
+            <a href="#/createfloatingrate" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_FLOATINGRATE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createfloatingrate') | translate }}</a>
+        </div>
+    </div>
+    <hr>
+    <table class="table">
+        <thead>
+        <tr class="graybg">
+            <th>{{ ('label.heading.name') | translate }}</th>
+            <th>{{ ('label.heading.createdby') | translate }}</th>
+            <th>{{ ('label.heading.isbaselendingrate') | translate }}</th>
+            <th>{{ ('label.heading.active') | translate }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let floatingrate of (s.floatingrates) | ngjs:'orderBy':'name' | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <td class="pointer" (click)="s.routeTo?.(floatingrate.id); null">{{ floatingrate?.name }}</td>
+            <td class="pointer" (click)="s.routeTo?.(floatingrate.id); null">{{ floatingrate?.createdBy }}</td>
+            <td class="pointer" (click)="s.routeTo?.(floatingrate.id); null">{{ floatingrate?.isBaseLendingRate }}</td>
+            <td class="pointer" (click)="s.routeTo?.(floatingrate.id); null">{{ floatingrate?.isActive }}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</div>

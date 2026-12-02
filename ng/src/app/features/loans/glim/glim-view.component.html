@@ -1,0 +1,67 @@
+<div class="col-md-12">
+    <div>
+        <ul class="breadcrumb">
+            <li><a href="#/viewgroup/{{ group?.id }}">{{ group?.name }}</a></li>
+            <li class="active">{{ productName }}({{ groupGLIMAccounts?.accountNumber }})</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <br>
+        <div class="col-sm-12 col-md-12 primarydiv">
+            <div class="pull-right">
+                              <span *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last">
+                                  <a [class.ng-hide]="!(button?.name)" (click)="clickEvent(button.name.replace('button.',''), groupGLIMAccounts.glimId); null" class="btn btn-primary" [mifosHasPermission]="(button?.taskPermissionName)"><i class="{{ button?.icon }} icon-white"></i>&nbsp;{{ 'label.' + button?.name | translate }}</a>
+                              </span>
+                <span [class.ng-hide]="!(buttons?.options)" class="btn-group dropdown">
+                                  <a class="btn btn-primary dropdown-toggle">
+                                      {{ 'label.button.more' | translate }}
+                                      <span class="caret"></span>
+                                  </a>
+                                  <ul style="margin-left:-95px;" class="dropdown dropdown-menu">
+                                      <li class="{{ button?.icon }}" *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last">
+                                          <a (click)="clickEvent(button.name.replace('button.',''), groupGLIMAccounts.glimId); null" [mifosHasPermission]="(button?.taskPermissionName)">{{ 'label.'+
+                                              button?.name | translate }}</a>
+                                      </li>
+                                  </ul>
+                                </span>
+            </div>
+        </div>
+        <hr />
+        <br />
+
+        <div class="row">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-9">
+                <!-- the legacy <span> sits inside <table>: the browser moves it in front of the table -->
+                <span class="span gray-head">
+								      <strong>{{ 'label.heading.glimloanaccoverview' | translate }}</strong>
+								</span><table class="table table-condensed">
+                    <tbody><tr class="graybg">
+                        <th>{{ 'label.heading.loanId' | translate }}</th>
+                        <th>{{ 'label.heading.clientid' | translate }}</th>
+                        <th>{{ 'label.heading.clientname' | translate }}</th>
+                        <th>{{ 'label.heading.loanaccountnum' | translate }}</th>
+                        <th>{{ 'label.heading.clientprincipalloan' | translate }}</th>
+                        <th>{{ 'label.heading.grouplprincipalloan' | translate }}</th>
+                    </tr>
+
+                   <tr class="pointer-main" *ngFor="let glimloanaccount of glimAccounts; let $index = index; let $first = first; let $last = last">
+                        <td class="pointer" (click)="routeToLoan(glimloanaccount.childLoanId); null">{{ glimloanaccount?.childLoanId }}</td>
+
+                        <td class="pointer" (click)="routeToLoan(glimloanaccount.childLoanId); null">{{ glimloanaccount?.clientId }}</td>
+
+                        <td class="pointer" (click)="routeToLoan(glimloanaccount.childLoanId); null">{{ glimloanaccount?.clientName }}</td>
+
+                        <td class="pointer" (click)="routeToLoan(glimloanaccount.childLoanId); null">{{ glimloanaccount?.childLoanAccountNo }}</td>
+
+                       <td class="pointer" (click)="routeToLoan(glimloanaccount.childLoanId); null">{{ glimloanaccount?.childPrincipalAmount }}</td>
+
+                       <td class="pointer" (click)="routeToLoan(glimloanaccount.childLoanId); null">{{ glimloanaccount?.parentPrincipalAmount }}</td>
+                    </tr>
+
+                </tbody></table>
+            </div>
+        </div>
+    </div>
+</div>

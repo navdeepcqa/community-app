@@ -110,6 +110,14 @@ export function serializeParams(params: Record<string, Any> | null | undefined):
   return parts.join('&');
 }
 
+/** `angular.toJson` semantics on a request body: `$$`-prefixed keys are left out (AngularJS internals). */
+export function toJsonValue(data: Any): Any {
+  if (data === undefined || data === null || typeof data !== 'object') {
+    return data;
+  }
+  return JSON.parse(JSON.stringify(data, (key, v) => (typeof key === 'string' && key.charAt(0) === '$' && key.charAt(1) === '$' ? undefined : v)));
+}
+
 function lookupDottedPath(obj: Any, path: string): Any {
   return path.split('.').reduce((o, key) => (o !== null && o !== undefined ? o[key] : undefined), obj);
 }
@@ -187,8 +195,10 @@ export class ResourceFactory {
   request(def: ResourceDefinition, action: ResourceAction, params: Record<string, Any>, data?: Any): { method: string; url: string; body: Any } {
     const method = action.method.toUpperCase();
     const hasBody = action.hasBody ?? /^(POST|PUT|PATCH)$/.test(method);
-    const body = hasBody ? data : undefined;
-    const all = { ...extractParams(def.paramDefaults, action.params ?? {}, body), ...params };
+    // `angular.toJson` body (keys starting with `$$`, e.g. `$$hashKey`, are dropped); `@field` defaults read the data
+    // argument even for GET/DELETE, like angular-resource (`getAll(params, {productId}, cb)`, slice S4 dividends).
+    const body = hasBody ? toJsonValue(data) : undefined;
+    const all = { ...extractParams(def.paramDefaults, action.params ?? {}, data), ...params };
     const { url, query } = buildUrl(def.url, all);
     const qs = serializeParams(query);
     return { method, url: qs ? url + (url.indexOf('?') >= 0 ? '&' : '?') + qs : url, body };

@@ -1,0 +1,43 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.charges') | translate }}</li>
+    </ul>
+    
+    <div class="card well">
+        <div class="toolbar">
+        <h4>List of Charges</h4>
+        </div>
+        <br>
+        <div class="row">
+        <div class="col-md-10 col-sm-9">
+                <input type="text" class="form-control" (keyup)="s.onFilter?.()" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+            </div>
+            <div class="col-md-2 col-sm-3 paddedbottom20">
+                <a href="#/createcharge" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CHARGE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcharge') | translate }}</a>
+            </div>
+        </div>
+        <table class="table">
+            <thead>
+            <tr class="graybg">
+                <th>{{ ('label.heading.name') | translate }}</th>
+                <th>{{ ('label.heading.chargeappliesto') | translate }}</th>
+                <th>{{ ('label.heading.ispenalty') | translate }}</th>
+                <th>{{ ('label.heading.status') | translate }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let charge of ((s.charges) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':{name:s.filterText}) | ngjsPage:__pg:(s.ChargesPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="s.routeTo?.(charge.id); null">{{ charge?.name }}</td>
+                <td class="pointer" (click)="s.routeTo?.(charge.id); null">{{ (charge?.chargeAppliesTo?.code) | translate }}</td>
+                <td class="pointer" (click)="s.routeTo?.(charge.id); null">{{ charge?.penalty }}</td>
+                <td class="pointer" (click)="s.routeTo?.(charge.id); null">
+                    <i class="fa fa-stop {{ ('charges.StatusType.active.' + charge?.active) | ngjs:'StatusLookup' }}" ngbTooltip="{{ ('label.tooltip.charges.active.' + charge?.active) | translate }}" placement="right"></i>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <mifos-pagination [page]="__pg" [totalItems]="((s.charges) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':{name:s.filterText})?.length || 0" [itemsPerPage]="s.ChargesPerPage" (pageChange)="__pg = $event" />
+    </div>
+    
+</div>

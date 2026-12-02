@@ -1,0 +1,1077 @@
+[
+ {
+  "id": "S4-R001",
+  "route": "/products",
+  "view": "views/products/products.html",
+  "ctrls": [],
+  "files": [],
+  "apis": [],
+  "perms": [
+   "READ_LOANPRODUCT",
+   "READ_SAVINGSPRODUCT",
+   "READ_SHAREPRODUCT",
+   "READ_CHARGE",
+   "READ_RATE",
+   "READ_COLLATERALS",
+   "READ_PRODUCTMIX",
+   "READ_FIXEDDEPOSITPRODUCT",
+   "READ_RECURRINGDEPOSITPRODUCT",
+   "READ_TAXGROUP",
+   "READ_FLOATINGRATE"
+  ],
+  "nkeys": 22
+ },
+ {
+  "id": "S4-R002",
+  "route": "/createloanproduct",
+  "view": "views/products/createloanproduct.html",
+  "ctrls": [
+   "CreateLoanProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateLoanProductController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "POST /loanproducts/:loanProductId/:resourceType (loanProductResource.save)"
+  ],
+  "perms": [
+   "CREATE_LOANPRODUCT"
+  ],
+  "nkeys": 225
+ },
+ {
+  "id": "S4-R003",
+  "route": "/editloanproduct/:id",
+  "view": "views/products/editloanproduct.html",
+  "ctrls": [
+   "EditLoanProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditLoanProductController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "PUT /loanproducts/:loanProductId/:resourceType (loanProductResource.put)"
+  ],
+  "perms": [
+   "UPDATE_LOANPRODUCT"
+  ],
+  "nkeys": 165
+ },
+ {
+  "id": "S4-R004",
+  "route": "/createsavingproduct",
+  "view": "views/products/createsavingproduct.html",
+  "ctrls": [
+   "CreateSavingProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateSavingProductController.js"
+  ],
+  "apis": [
+   "GET /savingsproducts/:savingProductId/:resourceType (savingProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "POST /savingsproducts/:savingProductId/:resourceType (savingProductResource.save)"
+  ],
+  "perms": [
+   "CREATE_SAVINGSPRODUCT"
+  ],
+  "nkeys": 150
+ },
+ {
+  "id": "S4-R005",
+  "route": "/editsavingproduct/:id",
+  "view": "views/products/editsavingproduct.html",
+  "ctrls": [
+   "EditSavingProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditSavingProductController.js"
+  ],
+  "apis": [
+   "GET /savingsproducts/:savingProductId/:resourceType (savingProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "PUT /savingsproducts/:savingProductId/:resourceType (savingProductResource.update)"
+  ],
+  "perms": [
+   "UPDATE_SAVINGSPRODUCT"
+  ],
+  "nkeys": 81
+ },
+ {
+  "id": "S4-R006",
+  "route": "/loanproducts",
+  "view": "views/products/loanproducts.html",
+  "ctrls": [
+   "LoanProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/LoanProductController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.getAllLoanProducts)"
+  ],
+  "perms": [
+   "CREATE_LOANPRODUCT"
+  ],
+  "nkeys": 9
+ },
+ {
+  "id": "S4-R007",
+  "route": "/charges",
+  "view": "views/products/charges.html",
+  "ctrls": [
+   "ChargeController"
+  ],
+  "files": [
+   "scripts/controllers/product/ChargeController.js"
+  ],
+  "apis": [
+   "GET /charges/:chargeId (chargeResource.getAllCharges)"
+  ],
+  "perms": [
+   "CREATE_CHARGE"
+  ],
+  "nkeys": 9
+ },
+ {
+  "id": "S4-R008",
+  "route": "/viewcharge/:id",
+  "view": "views/products/viewcharge.html",
+  "ctrls": [
+   "ViewChargeController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewChargeController.js"
+  ],
+  "apis": [
+   "GET /charges/:chargeId (chargeResource.get)",
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.get)",
+   "DELETE /charges/:chargeId (chargeResource.delete)"
+  ],
+  "perms": [
+   "UPDATE_CHARGE",
+   "DELETE_CHARGE"
+  ],
+  "nkeys": 27
+ },
+ {
+  "id": "S4-R009",
+  "route": "/collaterals",
+  "view": "views/products/collaterals.html",
+  "ctrls": [
+   "CollateralController"
+  ],
+  "files": [
+   "scripts/controllers/product/CollateralController.js"
+  ],
+  "apis": [
+   "GET /collateral-management/:collateralId (collateralResource.getAllCollaterals)"
+  ],
+  "perms": [
+   "CREATE_COLLATERAL"
+  ],
+  "nkeys": 8
+ },
+ {
+  "id": "S4-R010",
+  "route": "/viewcollateral/:id",
+  "view": "views/products/viewcollateral.html",
+  "ctrls": [
+   "ViewCollateralController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewCollateralController.js"
+  ],
+  "apis": [
+   "GET /collateral-management/:collateralId (collateralResource.get)",
+   "DELETE /collateral-management/:collateralId (collateralResource.delete)"
+  ],
+  "perms": [
+   "UPDATE_COLLATERAL_PRODUCT",
+   "DELETE_COLLATERAL_PRODUCT"
+  ],
+  "nkeys": 12
+ },
+ {
+  "id": "S4-R011",
+  "route": "/floatingrates",
+  "view": "views/products/floatingrates/FloatingRates.html",
+  "ctrls": [
+   "FloatingRatesController"
+  ],
+  "files": [
+   "scripts/controllers/product/floatingrates/FloatingRatesController.js"
+  ],
+  "apis": [
+   "GET /floatingrates/:floatingRateId (floatingrates.getAll)"
+  ],
+  "perms": [
+   "CREATE_FLOATINGRATE"
+  ],
+  "nkeys": 8
+ },
+ {
+  "id": "S4-R012",
+  "route": "/createfloatingrate",
+  "view": "views/products/floatingrates/CreateFloatingRate.html",
+  "ctrls": [
+   "CreateFloatingRateController"
+  ],
+  "files": [
+   "scripts/controllers/product/floatingrates/CreateFloatingRateController.js"
+  ],
+  "apis": [
+   "POST /floatingrates/:floatingRateId (floatingrates.save)"
+  ],
+  "perms": [
+   "CREATE_FLOATINGRATE"
+  ],
+  "nkeys": 22
+ },
+ {
+  "id": "S4-R013",
+  "route": "/viewfloatingrate/:floatingRateId",
+  "view": "views/products/floatingrates/ViewFloatingRate.html",
+  "ctrls": [
+   "ViewFloatingRateController"
+  ],
+  "files": [
+   "scripts/controllers/product/floatingrates/ViewFloatingRateController.js"
+  ],
+  "apis": [
+   "GET /floatingrates/:floatingRateId (floatingrates.get)"
+  ],
+  "perms": [
+   "UPDATE_FLOATINGRATE"
+  ],
+  "nkeys": 11
+ },
+ {
+  "id": "S4-R014",
+  "route": "/editfloatingrate/:floatingRateId",
+  "view": "views/products/floatingrates/EditFloatingRate.html",
+  "ctrls": [
+   "EditFloatingRateController"
+  ],
+  "files": [
+   "scripts/controllers/product/floatingrates/EditFloatingRateController.js"
+  ],
+  "apis": [
+   "GET /floatingrates/:floatingRateId (floatingrates.get)",
+   "PUT /floatingrates/:floatingRateId (floatingrates.put)"
+  ],
+  "perms": [
+   "UPDATE_FLOATINGRATE"
+  ],
+  "nkeys": 22
+ },
+ {
+  "id": "S4-R015",
+  "route": "/savingproducts",
+  "view": "views/products/savingproducts.html",
+  "ctrls": [
+   "SavingProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/SavingProductController.js"
+  ],
+  "apis": [
+   "GET /savingsproducts/:savingProductId/:resourceType (savingProductResource.getAllSavingProducts)"
+  ],
+  "perms": [
+   "CREATE_SAVINGSPRODUCT"
+  ],
+  "nkeys": 6
+ },
+ {
+  "id": "S4-R016",
+  "route": "/shareproducts",
+  "view": "views/products/shareproducts.html",
+  "ctrls": [
+   "ShareProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/ShareProductController.js"
+  ],
+  "apis": [
+   "GET /products/share/:shareProductId (shareProduct.getAll)"
+  ],
+  "perms": [
+   "CREATE_SHAREPRODUCT"
+  ],
+  "nkeys": 7
+ },
+ {
+  "id": "S4-R017",
+  "route": "/createshareproduct",
+  "view": "views/products/createshareproduct.html",
+  "ctrls": [
+   "CreateShareProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateShareProductController.js"
+  ],
+  "apis": [
+   "GET /products/:productType/:resourceType (productsResource.template)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "POST /products/share/:shareProductId (shareProduct.post)"
+  ],
+  "perms": [
+   "CREATE_SAVINGSPRODUCT"
+  ],
+  "nkeys": 88
+ },
+ {
+  "id": "S4-R018",
+  "route": "/editshareproduct/:id",
+  "view": "views/products/editshareproduct.html",
+  "ctrls": [
+   "EditShareProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditShareProductController.js"
+  ],
+  "apis": [
+   "GET /products/share/:shareProductId (shareProduct.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "PUT /products/share/:shareProductId (shareProduct.put)"
+  ],
+  "perms": [
+   "UPDATE_SHAREPRODUCT"
+  ],
+  "nkeys": 68
+ },
+ {
+  "id": "S4-R019",
+  "route": "/viewshareproduct/:id",
+  "view": "views/products/viewshareproduct.html",
+  "ctrls": [
+   "ViewShareProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewShareProductController.js"
+  ],
+  "apis": [
+   "GET /products/share/:shareProductId (shareProduct.get)"
+  ],
+  "perms": [
+   "UPDATE_SHAREPRODUCT"
+  ],
+  "nkeys": 37
+ },
+ {
+  "id": "S4-R020",
+  "route": "/viewsavingproduct/:id",
+  "view": "views/products/viewsavingproduct.html",
+  "ctrls": [
+   "ViewSavingProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewSavingProductController.js"
+  ],
+  "apis": [
+   "GET /savingsproducts/:savingProductId/:resourceType (savingProductResource.get)"
+  ],
+  "perms": [
+   "UPDATE_SAVINGSPRODUCT"
+  ],
+  "nkeys": 65
+ },
+ {
+  "id": "S4-R021",
+  "route": "/fixeddepositproducts",
+  "view": "views/products/fixeddepositproducts.html",
+  "ctrls": [
+   "FixedDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/FixedDepositProductController.js"
+  ],
+  "apis": [
+   "GET /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.getAllFixedDepositProducts)"
+  ],
+  "perms": [
+   "CREATE_FIXEDDEPOSITPRODUCT"
+  ],
+  "nkeys": 6
+ },
+ {
+  "id": "S4-R022",
+  "route": "/viewfixeddepositproduct/:productId",
+  "view": "views/products/viewfixeddepositproduct.html",
+  "ctrls": [
+   "ViewFixedDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewFixedDepositProductController.js"
+  ],
+  "apis": [
+   "GET /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.get)"
+  ],
+  "perms": [],
+  "nkeys": 71
+ },
+ {
+  "id": "S4-R023",
+  "route": "/createfixeddepositproduct",
+  "view": "views/products/createfixeddepositproduct.html",
+  "ctrls": [
+   "CreateFixedDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateFixedDepositProductController.js"
+  ],
+  "apis": [
+   "GET /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "POST /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.save)"
+  ],
+  "perms": [],
+  "nkeys": 135
+ },
+ {
+  "id": "S4-R024",
+  "route": "/editfixeddepositproduct/:productId",
+  "view": "views/products/editfixeddepositproduct.html",
+  "ctrls": [
+   "EditFixedDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditFixedDepositProductController.js"
+  ],
+  "apis": [
+   "GET /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "PUT /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.update)"
+  ],
+  "perms": [],
+  "nkeys": 99
+ },
+ {
+  "id": "S4-R025",
+  "route": "/recurringdepositproducts",
+  "view": "views/products/recurringdepositproducts.html",
+  "ctrls": [
+   "RecurringDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/RecurringDepositProductController.js"
+  ],
+  "apis": [
+   "GET /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.getAllRecurringDepositProducts)"
+  ],
+  "perms": [
+   "CREATE_RECURRINGDEPOSITPRODUCT"
+  ],
+  "nkeys": 6
+ },
+ {
+  "id": "S4-R026",
+  "route": "/viewrecurringdepositproduct/:productId",
+  "view": "views/products/viewrecurringdepositproduct.html",
+  "ctrls": [
+   "ViewRecurringDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewRecurringDepositProductController.js"
+  ],
+  "apis": [
+   "GET /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.get)"
+  ],
+  "perms": [],
+  "nkeys": 77
+ },
+ {
+  "id": "S4-R027",
+  "route": "/createrecurringdepositproduct",
+  "view": "views/products/createrecurringdepositproduct.html",
+  "ctrls": [
+   "CreateRecurringDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateRecurringDepositProductController.js"
+  ],
+  "apis": [
+   "GET /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "POST /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.save)"
+  ],
+  "perms": [],
+  "nkeys": 136
+ },
+ {
+  "id": "S4-R028",
+  "route": "/editrecurringdepositproduct/:productId",
+  "view": "views/products/editrecurringdepositproduct.html",
+  "ctrls": [
+   "EditRecurringDepositProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditRecurringDepositProductController.js"
+  ],
+  "apis": [
+   "GET /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.get)",
+   "GET /charges/:chargeId (chargeResource.get)",
+   "PUT /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.update)"
+  ],
+  "perms": [],
+  "nkeys": 96
+ },
+ {
+  "id": "S4-R029",
+  "route": "/createinterestratechart/:productId/:productName/:productType",
+  "view": "views/products/createinterestratechart.html",
+  "ctrls": [
+   "CreateInterestRateChartController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateInterestRateChartController.js"
+  ],
+  "apis": [
+   "GET /interestratecharts/:chartId/:resourceType (interestRateChartResource.get)",
+   "PUT /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.update)",
+   "PUT /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.update)",
+   "POST /interestratecharts/:chartId/:resourceType (interestRateChartResource.save)"
+  ],
+  "perms": [],
+  "nkeys": 28
+ },
+ {
+  "id": "S4-R030",
+  "route": "/interestratecharts/:productId/:productName/:productType",
+  "view": "views/products/interestratecharts.html",
+  "ctrls": [
+   "InterestRateChartController"
+  ],
+  "files": [
+   "scripts/controllers/product/InterestRateChartController.js"
+  ],
+  "apis": [
+   "GET /interestratecharts/:chartId/:resourceType (interestRateChartResource.getAllInterestRateCharts)"
+  ],
+  "perms": [],
+  "nkeys": 21
+ },
+ {
+  "id": "S4-R031",
+  "route": "/editinterestratecharts/:chartId/:productId/:productName/:productType",
+  "view": "views/products/editinterestratechart.html",
+  "ctrls": [
+   "EditInterestRateChartController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditInterestRateChartController.js"
+  ],
+  "apis": [
+   "GET /interestratecharts/:chartId/:resourceType (interestRateChartResource.get)",
+   "PUT /fixeddepositproducts/:productId/:resourceType (fixedDepositProductResource.update)",
+   "PUT /recurringdepositproducts/:productId/:resourceType (recurringDepositProductResource.update)",
+   "PUT /interestratecharts/:chartId/:resourceType (interestRateChartResource.update)"
+  ],
+  "perms": [],
+  "nkeys": 27
+ },
+ {
+  "id": "S4-R032",
+  "route": "/viewloanproduct/:id",
+  "view": "views/products/viewloanproduct.html",
+  "ctrls": [
+   "ViewLoanProductController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewLoanProductController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.get)"
+  ],
+  "perms": [
+   "UPDATE_LOANPRODUCT"
+  ],
+  "nkeys": 109
+ },
+ {
+  "id": "S4-R033",
+  "route": "/createcharge",
+  "view": "views/products/createcharge.html",
+  "ctrls": [
+   "CreateChargeController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateChargeController.js"
+  ],
+  "apis": [
+   "GET /charges/template (chargeTemplateResource.get)",
+   "GET /paymenttypes/:paymentTypeId (paymentTypeResource.getAll)",
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.get)",
+   "POST /charges/:chargeId (chargeResource.save)"
+  ],
+  "perms": [
+   "CREATE_CHARGE"
+  ],
+  "nkeys": 32
+ },
+ {
+  "id": "S4-R034",
+  "route": "/createcollateral",
+  "view": "views/products/createcollateral.html",
+  "ctrls": [
+   "CreateCollateralController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateCollateralController.js"
+  ],
+  "apis": [
+   "GET /collateral-management/template (collateralTemplateResource.getAllCurrency)",
+   "POST /collateral-management/:collateralId (collateralResource.save)"
+  ],
+  "perms": [
+   "CREATE_COLLATERAL_PRODUCT"
+  ],
+  "nkeys": 12
+ },
+ {
+  "id": "S4-R035",
+  "route": "/editcharge/:id",
+  "view": "views/products/editcharge.html",
+  "ctrls": [
+   "EditChargeController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditChargeController.js"
+  ],
+  "apis": [
+   "GET /charges/:chargeId (chargeResource.getCharge)",
+   "GET /paymenttypes/:paymentTypeId (paymentTypeResource.getAll)",
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.get)",
+   "PUT /charges/:chargeId (chargeResource.update)"
+  ],
+  "perms": [
+   "UPDATE_CHARGE"
+  ],
+  "nkeys": 33
+ },
+ {
+  "id": "S4-R036",
+  "route": "/editcollateral/:id",
+  "view": "views/products/editcollateral.html",
+  "ctrls": [
+   "EditCollateralController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditCollateralController.js"
+  ],
+  "apis": [
+   "GET /collateral-management/template (collateralTemplateResource.getAllCurrency)",
+   "GET /collateral-management/:collateralId (collateralResource.get)",
+   "PUT /collateral-management/:collateralId (collateralResource.update)"
+  ],
+  "perms": [
+   "UPDATE_COLLATERAL_PRODUCT"
+  ],
+  "nkeys": 12
+ },
+ {
+  "id": "S4-R037",
+  "route": "/loan/:id/viewcollateraldata/:collateralId",
+  "view": "views/products/viewcollateraldata.html",
+  "ctrls": [],
+  "files": [],
+  "apis": [],
+  "perms": [],
+  "nkeys": 0
+ },
+ {
+  "id": "S4-R038",
+  "route": "/productmix",
+  "view": "views/products/productmix/productmix.html",
+  "ctrls": [
+   "ProductMixController"
+  ],
+  "files": [
+   "scripts/controllers/product/productmix/ProductMixController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.getAllLoanProducts)"
+  ],
+  "perms": [
+   "CREATE_PRODUCTMIX"
+  ],
+  "nkeys": 4
+ },
+ {
+  "id": "S4-R039",
+  "route": "/viewproductmix/:id",
+  "view": "views/products/productmix/viewproductmix.html",
+  "ctrls": [
+   "ViewProductMixController"
+  ],
+  "files": [
+   "scripts/controllers/product/productmix/ViewProductMixController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.getProductmix)",
+   "DELETE /loanproducts/:loanProductId/:resourceType (loanProductResource.delete)",
+   "PUT /loanproducts/:loanProductId/:resourceType (loanProductResource.put)"
+  ],
+  "perms": [
+   "UPDATE_PRODUCTMIX",
+   "DELETE_PRODUCTMIX"
+  ],
+  "nkeys": 10
+ },
+ {
+  "id": "S4-R040",
+  "route": "/editproductmix/:id",
+  "view": "views/products/productmix/editproductmix.html",
+  "ctrls": [
+   "ViewProductMixController"
+  ],
+  "files": [
+   "scripts/controllers/product/productmix/ViewProductMixController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.getProductmix)",
+   "DELETE /loanproducts/:loanProductId/:resourceType (loanProductResource.delete)",
+   "PUT /loanproducts/:loanProductId/:resourceType (loanProductResource.put)"
+  ],
+  "perms": [
+   "UPDATE_PRODUCTMIX"
+  ],
+  "nkeys": 5
+ },
+ {
+  "id": "S4-R041",
+  "route": "/addproductmix",
+  "view": "views/products/productmix/addproductmix.html",
+  "ctrls": [
+   "AddProductMixController"
+  ],
+  "files": [
+   "scripts/controllers/product/productmix/AddProductMixController.js"
+  ],
+  "apis": [
+   "GET /loanproducts/template (loanProductTemplateResource.get)",
+   "GET /loanproducts/:loanProductId/:resourceType (loanProductResource.getProductmix)",
+   "POST /loanproducts/:loanProductId/:resourceType (loanProductResource.save)"
+  ],
+  "perms": [
+   "CREATE_PRODUCTMIX"
+  ],
+  "nkeys": 10
+ },
+ {
+  "id": "S4-R042",
+  "route": "/taxconfiguration",
+  "view": "views/products/tax/TaxConfigurations.html",
+  "ctrls": [],
+  "files": [],
+  "apis": [],
+  "perms": [
+   "READ_TAXCOMPONENT",
+   "READ_TAXGROUP"
+  ],
+  "nkeys": 6
+ },
+ {
+  "id": "S4-R043",
+  "route": "/createtaxcomponent",
+  "view": "views/products/tax/CreateTaxComponent.html",
+  "ctrls": [
+   "CreateTaxComponentController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/CreateTaxComponentController.js"
+  ],
+  "apis": [
+   "GET /taxes/component/template (taxcomponenttemplate.get)",
+   "POST /taxes/component/:taxComponentId (taxcomponent.save)"
+  ],
+  "perms": [
+   "CREATE_TAXCOMPONENT"
+  ],
+  "nkeys": 15
+ },
+ {
+  "id": "S4-R044",
+  "route": "/taxcomponents",
+  "view": "views/products/tax/TaxComponents.html",
+  "ctrls": [
+   "TaxComponentController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/TaxComponentController.js"
+  ],
+  "apis": [
+   "GET /taxes/component/:taxComponentId (taxcomponent.getAll)"
+  ],
+  "perms": [
+   "CREATE_TAXCOMPONENT"
+  ],
+  "nkeys": 6
+ },
+ {
+  "id": "S4-R045",
+  "route": "/viewtaxcomponent/:taxComponentId",
+  "view": "views/products/tax/ViewTaxComponent.html",
+  "ctrls": [
+   "ViewTaxComponentController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/ViewTaxComponentController.js"
+  ],
+  "apis": [
+   "GET /taxes/component/:taxComponentId (taxcomponent.get)"
+  ],
+  "perms": [
+   "UPDATE_TAXCOMPONENT"
+  ],
+  "nkeys": 14
+ },
+ {
+  "id": "S4-R046",
+  "route": "/edittaxcomponent/:taxComponentId",
+  "view": "views/products/tax/EditTaxComponent.html",
+  "ctrls": [
+   "EditTaxComponentController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/EditTaxComponentController.js"
+  ],
+  "apis": [
+   "GET /taxes/component/:taxComponentId (taxcomponent.get)",
+   "PUT /taxes/component/:taxComponentId (taxcomponent.put)"
+  ],
+  "perms": [
+   "UPDATE_TAXCOMPONENT"
+  ],
+  "nkeys": 14
+ },
+ {
+  "id": "S4-R047",
+  "route": "/createtaxgroup",
+  "view": "views/products/tax/CreateTaxGroup.html",
+  "ctrls": [
+   "CreateTaxGroupController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/CreateTaxGroupController.js"
+  ],
+  "apis": [
+   "GET /taxes/group/template (taxgrouptemplate.get)",
+   "POST /taxes/group/:taxGroupId (taxgroup.save)"
+  ],
+  "perms": [
+   "CREATE_TAXGROUP"
+  ],
+  "nkeys": 13
+ },
+ {
+  "id": "S4-R048",
+  "route": "/taxgroups",
+  "view": "views/products/tax/TaxGroups.html",
+  "ctrls": [
+   "TaxGroupController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/TaxGroupController.js"
+  ],
+  "apis": [
+   "GET /taxes/group/:taxGroupId (taxgroup.getAll)"
+  ],
+  "perms": [
+   "CREATE_TAXGROUP"
+  ],
+  "nkeys": 5
+ },
+ {
+  "id": "S4-R049",
+  "route": "/viewtaxgroup/:taxGroupId",
+  "view": "views/products/tax/ViewTaxGroup.html",
+  "ctrls": [
+   "ViewTaxGroupController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/ViewTaxGroupController.js"
+  ],
+  "apis": [
+   "GET /taxes/group/:taxGroupId (taxgroup.get)"
+  ],
+  "perms": [
+   "UPDATE_TAXGROUP"
+  ],
+  "nkeys": 11
+ },
+ {
+  "id": "S4-R050",
+  "route": "/edittaxgroup/:taxGroupId",
+  "view": "views/products/tax/EditTaxGroup.html",
+  "ctrls": [
+   "EditTaxGroupController"
+  ],
+  "files": [
+   "scripts/controllers/product/tax/EditTaxGroupController.js"
+  ],
+  "apis": [
+   "GET /taxes/group/:taxGroupId (taxgroup.get)",
+   "PUT /taxes/group/:taxGroupId (taxgroup.put)"
+  ],
+  "perms": [
+   "UPDATE_TAXGROUP"
+  ],
+  "nkeys": 13
+ },
+ {
+  "id": "S4-R051",
+  "route": "/dividends/:productId/",
+  "view": "views/products/dividendlisting.html",
+  "ctrls": [
+   "ShareProductDividendController"
+  ],
+  "files": [
+   "scripts/controllers/product/ShareProductDividendController.js"
+  ],
+  "apis": [
+   "GET /products/share/:shareProductId (shareProduct.get)",
+   "GET /shareproduct/:productId/dividend/:dividendId (shareproductdividendresource.getAll)"
+  ],
+  "perms": [
+   "CREATE_SHAREDIVIDEND"
+  ],
+  "nkeys": 12
+ },
+ {
+  "id": "S4-R052",
+  "route": "/dividends/:productId/dividend/:dividendId/:status",
+  "view": "views/products/viewdividends.html",
+  "ctrls": [
+   "ViewShareProductDividendController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewShareProductDividendController.js"
+  ],
+  "apis": [
+   "GET /products/share/:shareProductId (shareProduct.get)",
+   "PUT /shareproduct/:productId/dividend/:dividendId (shareproductdividendresource.approve)",
+   "GET /shareproduct/:productId/dividend/:dividendId (shareproductdividendresource.getAll)"
+  ],
+  "perms": [
+   "POST_DIVIDENDS"
+  ],
+  "nkeys": 11
+ },
+ {
+  "id": "S4-R053",
+  "route": "/shareproduct/:productId/:action",
+  "view": "views/products/shareproductactions.html",
+  "ctrls": [
+   "ShareProductActionsController"
+  ],
+  "files": [
+   "scripts/controllers/product/ShareProductActionsController.js"
+  ],
+  "apis": [
+   "GET /products/share/:shareProductId (shareProduct.get)",
+   "POST /shareproduct/:productId/dividend/:dividendId (shareproductdividendresource.save)"
+  ],
+  "perms": [
+   "{{taskPermissionName}}"
+  ],
+  "nkeys": 20
+ },
+ {
+  "id": "S4-R054",
+  "route": "/shareproduct/:productId/:dividendId/:action",
+  "view": "views/products/shareproductactions.html",
+  "ctrls": [
+   "ShareProductActionsController"
+  ],
+  "files": [
+   "scripts/controllers/product/ShareProductActionsController.js"
+  ],
+  "apis": [
+   "GET /products/share/:shareProductId (shareProduct.get)",
+   "POST /shareproduct/:productId/dividend/:dividendId (shareproductdividendresource.save)"
+  ],
+  "perms": [
+   "{{taskPermissionName}}"
+  ],
+  "nkeys": 20
+ },
+ {
+  "id": "S4-R055",
+  "route": "/rates",
+  "view": "views/products/rates.html",
+  "ctrls": [
+   "RateController"
+  ],
+  "files": [
+   "scripts/controllers/product/RateController.js"
+  ],
+  "apis": [
+   "GET /rates/:rateId (rateResource.getAllRates)"
+  ],
+  "perms": [
+   "CREATE_RATE"
+  ],
+  "nkeys": 7
+ },
+ {
+  "id": "S4-R056",
+  "route": "/createrate",
+  "view": "views/products/createrate.html",
+  "ctrls": [
+   "CreateRateController"
+  ],
+  "files": [
+   "scripts/controllers/product/CreateRateController.js"
+  ],
+  "apis": [
+   "POST /rates/:rateId (rateResource.save)"
+  ],
+  "perms": [
+   "CREATE_RATE"
+  ],
+  "nkeys": 11
+ },
+ {
+  "id": "S4-R057",
+  "route": "/viewrate/:rateId",
+  "view": "views/products/viewrate.html",
+  "ctrls": [
+   "ViewRateController"
+  ],
+  "files": [
+   "scripts/controllers/product/ViewRateController.js"
+  ],
+  "apis": [
+   "GET /rates/:rateId (rateResource.getRate)"
+  ],
+  "perms": [
+   "UPDATE_RATE"
+  ],
+  "nkeys": 6
+ },
+ {
+  "id": "S4-R058",
+  "route": "/editrate/:rateId",
+  "view": "views/products/editrate.html",
+  "ctrls": [
+   "EditRateController"
+  ],
+  "files": [
+   "scripts/controllers/product/EditRateController.js"
+  ],
+  "apis": [
+   "GET /rates/:rateId (rateResource.getRate)",
+   "PUT /rates/:rateId (rateResource.update)"
+  ],
+  "perms": [
+   "UPDATE_RATE"
+  ],
+  "nkeys": 10
+ }
+]

@@ -1,0 +1,91 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
+        <li><a href="#/taxcomponents">{{ ('label.anchor.managetaxcomponents') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.createtaxcomponent') | translate }}</li>
+    </ul>
+    <form name="createtaxcomponentform" novalidate="" class="card form-horizontal well" #createtaxcomponentform="ngForm" (ngSubmit)="attempted['createtaxcomponentform'] = true; createtaxcomponentform.valid && (s.submit?.())">
+        <mifos-api-validate />
+        <fieldset>
+            <legend>{{ ('label.heading.createtaxcomponent') | translate }}</legend>
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                </div>
+                <div class="col-sm-3">
+                    <mifos-form-validate [control]="createtaxcomponentform?.controls?.['name'] ?? null" [submitted]="!!(attempted['createtaxcomponentform'] || createtaxcomponentform?.submitted)" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.percentage') | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input id="percentage" type="text" name="percentage" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.percentage" [ngModel]="s.formData?.percentage" (ngModelChange)="s.$set?.('formData.percentage', $event)" />
+                </div>
+                <div class="col-sm-3">
+                    <mifos-form-validate [control]="createtaxcomponentform?.controls?.['percentage'] ?? null" [submitted]="!!(attempted['createtaxcomponentform'] || createtaxcomponentform?.submitted)" />
+                </div>
+            </div>
+
+
+            <div class="form-group" [class.ng-hide]="!(false)">
+                <label class="control-label col-sm-2">{{ ('label.input.debitaccounttype') | translate }}</label>
+
+                <div class="col-sm-3">
+                    <select id="debitAccountType" class="form-control" ng-model="formData.debitAccountType" [ngModel]="(s.formData?.debitAccountType) ?? null" (ngModelChange)="s.$set?.('formData.debitAccountType', $event); s.populateDebitAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option></select>
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(false)">
+                <label class="control-label col-sm-2">{{ ('label.input.debitaccount') | translate }}</label>
+
+                <div class="col-sm-3">
+                    <select id="debitAcountId" class="form-control" [mifosChosen]="s.debitaccounts" ng-model="formData.debitAcountId" [ngModel]="(s.formData?.debitAcountId) ?? null" (ngModelChange)="s.$set?.('formData.debitAcountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of s.debitaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
+                        
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.creditaccounttype') | translate }}</label>
+
+                <div class="col-sm-3">
+                    <select id="creditAccountType" class="form-control" ng-model="formData.creditAccountType" [ngModel]="(s.formData?.creditAccountType) ?? null" (ngModelChange)="s.$set?.('formData.creditAccountType', $event); s.populateCreditAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.creditaccount') | translate }}</label>
+
+                <div class="col-sm-3">
+                    <select id="creditAcountId" class="form-control" [mifosChosen]="s.creditaccounts" ng-model="formData.creditAcountId" [ngModel]="(s.formData?.creditAcountId) ?? null" (ngModelChange)="s.$set?.('formData.creditAcountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of s.creditaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
+                        
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2">{{ ('label.input.startdate') | translate }}</label>
+
+                <div class="col-sm-3">
+                    <input id="startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="start.date" [ngModel]="s.start?.date" (ngModelChange)="s.$set?.('start.date', $event)" [ngModelOptions]="{ standalone: true }" />
+                </div>
+            </div>
+
+
+            <div class="col-md-offset-3">
+                <a id="cancel" href="#/taxcomponents">
+                    <button type="reset" class="btn btn-default">{{ ('label.button.cancel') | translate }}</button>
+                </a>
+                <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_TAXCOMPONENT'">
+                    {{ ('label.button.save') | translate }}
+                </button>
+            </div>
+        </fieldset>
+    </form>
+</div>

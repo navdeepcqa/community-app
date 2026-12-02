@@ -14,7 +14,7 @@
                         <label class="control-label col-sm-2" for="chargeId">{{ 'label.input.charge' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select mifosNgOptions id="chargeId" [ngModel]="(formData?.chargeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.chargeId = $event; selectCharge(formData.chargeId)" [compareWith]="ngjsEq">
+                            <select ng-model="formData.chargeId" mifosNgOptions id="chargeId" [ngModel]="(formData?.chargeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.chargeId = $event; selectCharge(formData.chargeId)" [compareWith]="ngjsEq">
                                 <option [ngValue]="null">{{ 'label.selectcharge' | translate }}</option>
                             <option *ngFor="let charge of charges" [ngValue]="charge.id">{{ (charge?.name+' '+'('+charge?.currency?.name+')') }}</option></select>
                         </div>
@@ -24,7 +24,7 @@
                             <label class="control-label col-sm-2" for="amount">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
 
                             <div class="col-sm-3">
-                                <input id="amount" type="text" class="form-control" name="amount" [ngModel]="formData?.amount" (ngModelChange)="formData.amount = $event" required mifosNumberFormat ng-late-Validate="">
+                                <input ng-model="formData.amount" id="amount" type="text" class="form-control" name="amount" [ngModel]="formData?.amount" (ngModelChange)="formData.amount = $event" required mifosNumberFormat ng-late-Validate="">
                             </div>
                             <div class="col-sm-3">
                                 <span [class.ng-hide]="!(loanchargeform?.controls?.['amount']?.invalid)">
@@ -53,7 +53,7 @@
                             <label class="control-label col-sm-2">{{ 'label.input.dueon' | translate }}<span class="required">*</span></label>
 
                             <div class="col-sm-3">
-                                <input mifosDatePop id="dueDate" name="dueDate" type="text" class="form-control" placeholder="{{ 'label.input.duedate' | translate }}" [ngModel]="first?.date" (ngModelChange)="first.date = $event" [minDate]="minDate" readonly required late-Validate />
+                                <input ng-model="first.date" mifosDatePop id="dueDate" name="dueDate" type="text" class="form-control" placeholder="{{ 'label.input.duedate' | translate }}" [ngModel]="first?.date" (ngModelChange)="first.date = $event" [minDate]="minDate" readonly required late-Validate />
                             </div>
                             <div class="col-sm-2">
                                     <mifos-form-validate [control]="loanchargeform?.controls?.['dueDate']" [submitted]="loanchargeform?.submitted"></mifos-form-validate>

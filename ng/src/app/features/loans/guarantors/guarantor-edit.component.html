@@ -12,7 +12,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.relationship' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <select mifosNgOptions id="relationshipType" [ngModel]="(formData?.relationshipType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.relationshipType = $event" [compareWith]="ngjsEq">
+                            <select ng-model="formData.relationshipType" mifosNgOptions id="relationshipType" [ngModel]="(formData?.relationshipType) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.relationshipType = $event" [compareWith]="ngjsEq">
                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                             <option *ngFor="let type of template?.allowedClientRelationshipTypes" [ngValue]="type.id">{{ type?.name }}</option></select>
                         </div>
@@ -21,7 +21,7 @@
                         <label class="control-label col-sm-2" for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input type="text" id="firstname" name="firstname" [ngModel]="formData?.firstname" (ngModelChange)="formData.firstname = $event" required late-Validate />
+                            <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" [ngModel]="formData?.firstname" (ngModelChange)="formData.firstname = $event" required late-Validate />
                             <mifos-form-validate [control]="editguaratorform?.controls?.['firstname']" [submitted]="editguaratorform?.submitted"></mifos-form-validate>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.lastname' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="lastname" name="lastname" type="text" [ngModel]="formData?.lastname" (ngModelChange)="formData.lastname = $event" required late-Validate />
+                            <input ng-model="formData.lastname" id="lastname" name="lastname" type="text" [ngModel]="formData?.lastname" (ngModelChange)="formData.lastname = $event" required late-Validate />
                             <mifos-form-validate [control]="editguaratorform?.controls?.['lastname']" [submitted]="editguaratorform?.submitted"></mifos-form-validate>
                         </div>
                     </div>
@@ -37,43 +37,43 @@
                         <label class="control-label col-sm-2">{{ 'label.input.dob' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input mifosDatePop id="dob" type="text" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
+                            <input ng-model="date.first" mifosDatePop id="dob" type="text" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="control-label col-sm-2">{{ 'label.input.address' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="addressline1" type="text" placeholder="Line 1" [ngModel]="formData?.addressLine1" (ngModelChange)="formData.addressLine1 = $event" [ngModelOptions]="{standalone: true}"><br />
-                            <input id="addressline2" type="text" placeholder="Line 2" [ngModel]="formData?.addressLine2" (ngModelChange)="formData.addressLine2 = $event" [ngModelOptions]="{standalone: true}">
+                            <input ng-model="formData.addressLine1" id="addressline1" type="text" placeholder="Line 1" [ngModel]="formData?.addressLine1" (ngModelChange)="formData.addressLine1 = $event" [ngModelOptions]="{standalone: true}"><br />
+                            <input ng-model="formData.addressLine2" id="addressline2" type="text" placeholder="Line 2" [ngModel]="formData?.addressLine2" (ngModelChange)="formData.addressLine2 = $event" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="control-label col-sm-2">{{ 'label.input.city' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="city" type="text" [ngModel]="formData?.city" (ngModelChange)="formData.city = $event" [ngModelOptions]="{standalone: true}">
+                            <input ng-model="formData.city" id="city" type="text" [ngModel]="formData?.city" (ngModelChange)="formData.city = $event" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="control-label col-sm-2">{{ 'label.input.zip' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="zip" type="text" [ngModel]="formData?.zip" (ngModelChange)="formData.zip = $event" [ngModelOptions]="{standalone: true}">
+                            <input ng-model="formData.zip" id="zip" type="text" [ngModel]="formData?.zip" (ngModelChange)="formData.zip = $event" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="control-label col-sm-2">{{ 'label.input.mobile' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="mobile" type="text" [ngModel]="formData?.mobile" (ngModelChange)="formData.mobile = $event" [ngModelOptions]="{standalone: true}">
+                            <input ng-model="formData.mobile" id="mobile" type="text" [ngModel]="formData?.mobile" (ngModelChange)="formData.mobile = $event" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="control-label col-sm-2">{{ 'label.input.residence' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input id="residence" type="text" [ngModel]="formData?.residence" (ngModelChange)="formData.residence = $event" [ngModelOptions]="{standalone: true}">
+                            <input ng-model="formData.residence" id="residence" type="text" [ngModel]="formData?.residence" (ngModelChange)="formData.residence = $event" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
                     <div class="col-md-offset-2 paddedleft120">

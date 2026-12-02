@@ -16,7 +16,7 @@
                         <label class="control-label col-sm-2" for="amount">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="amount" autofocus class="form-control" type="text" name="amount" [ngModel]="formData?.amount" (ngModelChange)="formData.amount = $event" required late-Validate />
+                            <input ng-model="formData.amount" id="amount" autofocus class="form-control" type="text" name="amount" [ngModel]="formData?.amount" (ngModelChange)="formData.amount = $event" required late-Validate />
                             <mifos-form-validate [control]="loanchargeform?.controls?.['amount']" [submitted]="loanchargeform?.submitted"></mifos-form-validate>
                         </div>
                     </div>

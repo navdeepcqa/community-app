@@ -56,7 +56,7 @@
                 </tr>
                 <tr>
                     <td class="paddedtop">
-                        <input type="checkbox" [disabled]="true" [(ngModel)]="changeRepaymentDate" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label"><label>{{ 'label.input.changeRepaymentDate' | translate }}&nbsp;</label></span>
+                        <input ng-model="changeRepaymentDate" type="checkbox" [disabled]="true" [(ngModel)]="changeRepaymentDate" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label"><label>{{ 'label.input.changeRepaymentDate' | translate }}&nbsp;</label></span>
                     </td>
                     <td></td>
                 </tr>
@@ -69,7 +69,7 @@
                 </tr>
                 <tr>
                     <td class="paddedtop">
-                        <input type="checkbox" [disabled]="true" [(ngModel)]="introduceGracePeriods" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.introduceGracePeriods' | translate }}&nbsp;</span>
+                        <input ng-model="introduceGracePeriods" type="checkbox" [disabled]="true" [(ngModel)]="introduceGracePeriods" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.introduceGracePeriods' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>
@@ -89,7 +89,7 @@
                 </tr>
                 <tr>
                     <td class="paddedtop">
-                        <input type="checkbox" [disabled]="true" [(ngModel)]="extendRepaymentPeriod" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.extendRepaymentPeriod' | translate }}&nbsp;</span>
+                        <input ng-model="extendRepaymentPeriod" type="checkbox" [disabled]="true" [(ngModel)]="extendRepaymentPeriod" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.extendRepaymentPeriod' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>
@@ -103,7 +103,7 @@
 
                 <tr>
                     <td class="paddedtop">
-                        <input type="checkbox" [disabled]="true" [(ngModel)]="adjustinterestrates" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.adjustinterestrates' | translate }}&nbsp;</span>
+                        <input ng-model="adjustinterestrates" type="checkbox" [disabled]="true" [(ngModel)]="adjustinterestrates" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.adjustinterestrates' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>
@@ -116,21 +116,21 @@
                 </tr>
                 <tr *ngFor="let emi of loanRescheduleDetails?.emichange; let $index = index; let $first = first; let $last = last">
                     <td class="paddedtop">
-                        <input type="checkbox" [disabled]="true" [(ngModel)]="changeEMI" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.changeEMI' | translate }}&nbsp;</span>
+                        <input ng-model="changeEMI" type="checkbox" [disabled]="true" [(ngModel)]="changeEMI" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.changeEMI' | translate }}&nbsp;</span>
                     </td>
                     <td>{{ 'label.input.installment.date' | translate }} : {{ emi?.instDate | dateFormat }}, &nbsp;&nbsp;&nbsp;&nbsp;{{ 'label.input.new.emi' | translate }} : {{ emi?.emi }}</td>
                 </tr>  
                  
                 <!--<tr>
                     <td class="paddedtop">
-                        <input type="checkbox" [disabled]="true" [ngModel]="loanRescheduleDetails?.recalculateInterest" (ngModelChange)="loanRescheduleDetails.recalculateInterest = $event" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.recalculateInterest' +
+                        <input ng-model="loanRescheduleDetails.recalculateInterest" type="checkbox" [disabled]="true" [ngModel]="loanRescheduleDetails?.recalculateInterest" (ngModelChange)="loanRescheduleDetails.recalculateInterest = $event" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.recalculateInterest' +
                     '' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>-->
                 <tr>
                     <td class="paddedtop">
-                        <input type="checkbox" [disabled]="true" [(ngModel)]="changeFixedPrincipalPercentagePerInstallment" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}&nbsp;</span>
+                        <input ng-model="changeFixedPrincipalPercentagePerInstallment" type="checkbox" [disabled]="true" [(ngModel)]="changeFixedPrincipalPercentagePerInstallment" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>

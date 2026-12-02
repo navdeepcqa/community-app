@@ -22,12 +22,12 @@
                  <label class="control-label col-sm-2">{{ 'label.input.fromdate' | translate }}<span class="required">*</span></label>
 
                  <div class="col-sm-3">
-                 	<input mifosDatePop id="startDate" class="date-disable form-control" readonly type="text" [ngModel]="date?.fromDate" (ngModelChange)="date.fromDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
+                 	<input ng-model="date.fromDate" mifosDatePop id="startDate" class="date-disable form-control" readonly type="text" [ngModel]="date?.fromDate" (ngModelChange)="date.fromDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
                  </div>
                  <label class="control-label col-sm-2">{{ 'label.input.todate' | translate }}<span class="required">*</span></label>
 
                  <div class="col-sm-3">
-                 	<input mifosDatePop id="endDate" class="date-disable form-control" readonly type="text" [ngModel]="date?.toDate" (ngModelChange)="date.toDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
+                 	<input ng-model="date.toDate" mifosDatePop id="endDate" class="date-disable form-control" readonly type="text" [ngModel]="date?.toDate" (ngModelChange)="date.toDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
                  </div>
              </div>
              <div class="col-md-11 center" [class.ng-hide]="!(viewLoanReport)">
@@ -603,7 +603,7 @@
                         <button class="btn btn-primary pull-right" [class.ng-hide]="!(checkStatus())" (click)="export(); null">{{ 'label.button.export' | translate }}</button>
                         <button class="btn btn-primary pull-right" [class.ng-hide]="!(checkStatus())" (click)="viewJournalEntries(); null" style="margin-right: 8px;">{{ 'label.button.viewjournalentries' | translate }}</button>
                         <div class="pull-right">
-                            <input type="checkbox" [(ngModel)]="hideAccrualTransactions" [ngModelOptions]="{standalone: true}">&nbsp;
+                            <input data-ng-model="hideAccrualTransactions" type="checkbox" [(ngModel)]="hideAccrualTransactions" [ngModelOptions]="{standalone: true}">&nbsp;
                             <label class="control-label">{{ 'label.input.hide.accrual.transactions' | translate }}</label>&nbsp;&nbsp;
                         </div>
                         <br>
@@ -866,7 +866,7 @@
                         <form>
                             <div class="form-group">
                                 <div class="col-sm-12 col-md-12">
-                                    <textarea rows="1" class="form-control marginbottom0px" id="textarea" placeholder="{{ 'label.input.enternote' | translate }}" [ngModel]="formData?.note" (ngModelChange)="formData.note = $event" [ngModelOptions]="{standalone: true}" style="min-width: 1050px; max-width: 1050px; "></textarea>
+                                    <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px" id="textarea" placeholder="{{ 'label.input.enternote' | translate }}" [ngModel]="formData?.note" (ngModelChange)="formData.note = $event" [ngModelOptions]="{standalone: true}" style="min-width: 1050px; max-width: 1050px; "></textarea>
                                     <br>
                                     <div class="notewrapper col-sm-12 col-md-12">
                                         <span class="pull-right noteaddbuttonwrapper">

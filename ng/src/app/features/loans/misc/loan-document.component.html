@@ -15,7 +15,7 @@
                     <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input id="name" type="text" name="name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" class="form-control" required late-Validate />
+                        <input ng-model="formData.name" id="name" type="text" name="name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" class="form-control" required late-Validate />
                     </div>
                     <div class="col-sm-3">
                         <mifos-form-validate [control]="loandocumentform?.controls?.['name']" [submitted]="loandocumentform?.submitted"></mifos-form-validate>
@@ -26,7 +26,7 @@
                     <label class="control-label col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
 
                     <div class="col-sm-3">
-                        <textarea rows="2" id="description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" [ngModelOptions]="{standalone: true}" class="form-control"></textarea>
+                        <textarea ng-model="formData.description" rows="2" id="description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" [ngModelOptions]="{standalone: true}" class="form-control"></textarea>
                     </div>
                 </div>
 

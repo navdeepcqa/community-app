@@ -12,7 +12,7 @@
 
                     <label class="control-label col-sm-2">{{ 'label.input.rejectedOnDate' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
-                        <input mifosDatePop id="rejectedOnDate" type="text" name="rejectedOnDate" class="form-control paddedbottom10 paddedtop" [ngModel]="formData?.rejectedOnDate" (ngModelChange)="formData.rejectedOnDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
+                        <input ng-model="formData.rejectedOnDate" mifosDatePop id="rejectedOnDate" type="text" name="rejectedOnDate" class="form-control paddedbottom10 paddedtop" [ngModel]="formData?.rejectedOnDate" (ngModelChange)="formData.rejectedOnDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
                     </div>
                     <br>
                     <br>

@@ -128,7 +128,7 @@
 	            <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
 
 	            <div class="col-sm-3">
-	                <select ng-model="formData.officeId" [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" class="form-control" name="officeId" (ngModelChange)="formData.officeId = $event; getOfficeStaff()" required [compareWith]="ngjsEq">
+	                <select ng-model="formData.officeId" chosen="offices" [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" class="form-control" name="officeId" (ngModelChange)="formData.officeId = $event; getOfficeStaff()" required [compareWith]="ngjsEq">
 	                    <option [ngValue]="null">--{{ 'label.menu.selectoffice' | translate }}--</option>
 	                <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
 	            </div>
@@ -138,7 +138,7 @@
 	            <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
 
 	            <div class="col-sm-3">
-	                <select ng-model="formData.staffId" [mifosChosen]="staffs" id="staffId" [ngModel]="(formData?.staffId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.staffId = $event" [compareWith]="ngjsEq">
+	                <select ng-model="formData.staffId" chosen="staffs" [mifosChosen]="staffs" id="staffId" [ngModel]="(formData?.staffId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.staffId = $event" [compareWith]="ngjsEq">
 	                    <option [ngValue]="null">--{{ 'label.menu.selectstaff' | translate }}--</option>
 	                <option *ngFor="let staff of staffs" [ngValue]="staff.id">{{ staff?.displayName }}</option></select>
 	            </div>

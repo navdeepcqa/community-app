@@ -277,7 +277,7 @@ export class TellerViewComponent implements OnInit {
                   @if (isEdit()) {
                     {{ officeName() }}
                   } @else {
-                    <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" [mifosChosen]="offices()">
+                    <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" chosen="offices()" [mifosChosen]="offices()">
                       @for (office of offices(); track office.id) {
                         <option [ngValue]="office.id">{{ office.name }}</option>
                       }

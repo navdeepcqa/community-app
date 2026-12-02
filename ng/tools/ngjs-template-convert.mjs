@@ -299,7 +299,8 @@ function convertAttr(rawName, value, attrs) {
     case 'ng-minlength':
       return { out: `[ngjsMinlength]="${ro(val)}"`, todo };
     case 'chosen':
-      return { out: `[mifosChosen]="${ro(val)}"`, todo };
+      // keep the legacy `chosen` attribute too (plain HTML): test tools detect Chosen-enhanced selects by it
+      return { out: `chosen="${esc(val)}" [mifosChosen]="${ro(val)}"`, todo };
     case 'ng-switch': {
       const on = attrs.find((a) => a.name.toLowerCase() === 'on')?.value;
       const e = val || on || '';

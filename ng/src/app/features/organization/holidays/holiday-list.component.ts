@@ -59,7 +59,7 @@ export function orderByFromDate(list: Holiday[]): Holiday[] {
                 class="form-control input-sm"
                 [ngModel]="officeId()"
                 (ngModelChange)="getHolidays($event)"
-                [mifosChosen]="offices()"
+                chosen="offices()" [mifosChosen]="offices()"
                 required
                 [attr.aria-label]="'label.selectoffice' | translate"
               >

@@ -66,7 +66,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   >{{ 'label.input.office' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" [mifosChosen]="offices()">
+                  <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" chosen="offices()" [mifosChosen]="offices()">
                     @for (office of offices(); track office.id) {
                       <option [ngValue]="office.id">{{ office.name }}</option>
                     }

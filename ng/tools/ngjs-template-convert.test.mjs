@@ -60,3 +60,8 @@ test('the legacy ng-model / data-ng-model attribute is kept verbatim for existin
   assert.match(html, /<input data-ng-model="searchText" /);
   assert.match(html, /<input ng-model="formDat\[col\]\.date" \[ngModel\]=/);
 });
+
+test('the legacy chosen attribute is kept next to the Chosen directive', () => {
+  const { html } = convertTemplate(`<select chosen="offices" ng-model="formData.officeId" ng-options="o.id as o.name for o in offices"></select>`);
+  assert.match(html, /chosen="offices" \[mifosChosen\]=/);
+});

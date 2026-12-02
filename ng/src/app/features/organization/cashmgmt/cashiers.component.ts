@@ -327,7 +327,7 @@ export class CashierViewComponent implements OnInit {
                 >{{ 'label.heading.cashmgmt.tellerCashiers.cashierName' | translate }}@if (!isEdit()) {<span class="required">*</span>}</label
               >
               <div class="col-sm-3">
-                <select ng-model="formData.staffId" id="staffId" name="staffId" formControlName="staffId" class="form-control" [mifosChosen]="t?.staffOptions ?? []">
+                <select ng-model="formData.staffId" id="staffId" name="staffId" formControlName="staffId" class="form-control" chosen="t?.staffOptions ?? []" [mifosChosen]="t?.staffOptions ?? []">
                   @if (isEdit()) {
                     <option [ngValue]="null">{{ 'label.menu.selectloanofficer' | translate }}</option>
                   } @else if (form.controls.staffId.value === null) {

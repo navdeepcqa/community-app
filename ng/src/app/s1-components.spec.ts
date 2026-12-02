@@ -283,6 +283,9 @@ describe('prefetchScreens', () => {
     expect(loaded).not.toHaveBeenCalled();
     onLoad!();
     expect(loaded).toHaveBeenCalled();
+    // the shared feature injector is created during the idle prefetch too (not on the first screen visit)
+    const injector = await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector));
+    expect(await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector))).toBe(injector);
     delete lazy.SCREENS['prefetch-test'];
   });
 });

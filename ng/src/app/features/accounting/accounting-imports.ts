@@ -1,4 +1,5 @@
 import { Directive, OnInit, output } from '@angular/core';
+import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { CollapseDirective } from '../../shared/ui-bootstrap';
 import { PRODUCT_IMPORTS } from '../products/product-imports';
 import { AccTreeviewComponent } from './acc-treeview.component';
@@ -19,6 +20,7 @@ export class InitDirective implements OnInit {
 
 /**
  * Everything the ported accounting templates use: the shared product set (incl. empty-href no-op, ng-show/ng-hide,
- * Chosen) plus the shared `uib-collapse` port, the `ng-init` assignment and the chart-of-accounts tree.
+ * Chosen, AngularJS select values) plus the shared `uib-collapse` port, the plain-select unknown option, the `ng-init`
+ * assignment and the chart-of-accounts tree.
  */
-export const ACCOUNTING_IMPORTS = [...PRODUCT_IMPORTS, CollapseDirective, InitDirective, AccTreeviewComponent];
+export const ACCOUNTING_IMPORTS = [...PRODUCT_IMPORTS, CollapseDirective, SelectUnknownDirective, InitDirective, AccTreeviewComponent];

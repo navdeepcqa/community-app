@@ -7,8 +7,9 @@ Only what the shared converter does not cover for the accounting views:
 3. `ng-init="row.x = expr"` on the frequent-posting rows -> `(mifosInit)`;
 4. a <select> bound to an ng-repeat row model reads undefined as null, so its empty option is selected
    (the converter does this for scope models only);
-5. pager clicks on a list that is not paginated yet are no-ops (AngularJS calls on undefined do nothing);
-6. strict mode: `arguments.callee` in AccCoaController.deepCopy -> `scope.deepCopy`.
+5. plain selects get the AngularJS unknown option (shared SelectUnknownDirective);
+6. pager clicks on a list that is not paginated yet are no-ops (AngularJS calls on undefined do nothing);
+7. strict mode: `arguments.callee` in AccCoaController.deepCopy -> `scope.deepCopy`.
 """
 import glob
 import os
@@ -67,6 +68,8 @@ for p in glob.glob('*/*.html'):
         return re.sub(r'\[ngModel\]="([^"]+)"', r, m.group(0))
 
     s = re.sub(r'<select\b[^>]*>', fix_select, s)
+    # plain <select ng-model> (no ngOptions): AngularJS unknown option `? hashKey ?` (shared SelectUnknownDirective)
+    s = re.sub(r'<select\b(?![^>]*mifosNgOptions)(?![^>]*mifosSelectUnknown)([^>]*\[ngModel\][^>]*)>', r'<select mifosSelectUnknown\1>', s)
     s = re.sub(r'\(click\)="s\.([a-zA-Z]+)\.(previous|next)\(\); null"', r'(click)="s.\1?.\2?.(); null"', s)
     open(p, 'w').write(s)
 

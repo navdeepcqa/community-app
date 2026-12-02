@@ -16,6 +16,7 @@ import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.direc
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
+import { legacyModalOptions } from '../../shared/legacy-modal';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -754,7 +755,7 @@ export class ClientCollateralViewComponent implements OnInit {
   }
 
   openDelete(): void {
-    this.ref = this.modals.open(this.deleteTpl(), { injector: this.injector });
+    this.ref = this.modals.open(this.deleteTpl(), legacyModalOptions({ injector: this.injector }));
     this.ref.result.catch(() => undefined);
   }
 

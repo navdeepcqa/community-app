@@ -20,6 +20,7 @@ import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { DropdownDirective, DropdownToggleDirective, TypeaheadComponent } from './s5-ui';
+import { legacyModalOptions } from '../../shared/legacy-modal';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -469,7 +470,7 @@ export class CenterViewComponent implements OnInit {
   }
 
   openModal(tpl: TemplateRef<unknown>): void {
-    this.ref = this.modals.open(tpl, { injector: this.injector });
+    this.ref = this.modals.open(tpl, legacyModalOptions({ injector: this.injector }));
     this.ref.result.catch(() => undefined);
   }
 
@@ -1049,7 +1050,7 @@ export class CenterGroupsComponent implements OnInit {
 
   remove(index: number, id: unknown): void {
     this.target = { index, id };
-    this.ref = this.modals.open(this.deleteTpl(), { injector: this.injector });
+    this.ref = this.modals.open(this.deleteTpl(), legacyModalOptions({ injector: this.injector }));
     this.ref.result.catch(() => undefined);
   }
 

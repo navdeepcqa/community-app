@@ -17,6 +17,7 @@ import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { DropdownDirective, DropdownToggleDirective, NgNumberPipe, useTabPersistence } from './s5-ui';
+import { legacyModalOptions } from '../../shared/legacy-modal';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -1584,7 +1585,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   // --- modals ---
 
   openModal(tpl: TemplateRef<unknown>, options: { size?: string; windowClass?: string } = {}): void {
-    this.modalRef = this.modals.open(tpl, { injector: this.injector, ...options });
+    this.modalRef = this.modals.open(tpl, legacyModalOptions({ injector: this.injector, ...options }));
     this.modalRef.result.catch(() => undefined);
   }
 

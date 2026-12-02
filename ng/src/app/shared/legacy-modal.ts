@@ -31,6 +31,16 @@ export function addLegacyModalStyles(doc: Document = document): void {
   doc.head.appendChild(style);
 }
 
+/** The options that make an ng-bootstrap dialog (component or template) show like the Bootstrap 3 legacy one. */
+export function legacyModalOptions(options: NgbModalOptions = {}): NgbModalOptions {
+  addLegacyModalStyles();
+  return {
+    ...options,
+    windowClass: ['in', options.windowClass].filter(Boolean).join(' '),
+    backdropClass: ['in', options.backdropClass].filter(Boolean).join(' '),
+  };
+}
+
 /** `$uibModal.open(...)` look-alike: an ng-bootstrap dialog that Bootstrap 3 CSS shows exactly like the legacy one. */
 export function openLegacyModal<T>(modals: NgbModal, content: Type<T>, injector?: Injector, options: NgbModalOptions = {}): NgbModalRef {
   addLegacyModalStyles();

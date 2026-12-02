@@ -18,6 +18,7 @@ import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { DatatableEntry, buildDatatablesPayload, fieldType, initDatatableModels, updateColumnHeaders } from './s5-forms';
 import { TypeaheadComponent } from './s5-ui';
+import { legacyModalOptions } from '../../shared/legacy-modal';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -595,7 +596,7 @@ export class GroupMembersComponent implements OnInit {
 
   remove(index: number, id: unknown): void {
     this.target = { index, id };
-    this.ref = this.modals.open(this.deleteTpl(), { injector: this.injector });
+    this.ref = this.modals.open(this.deleteTpl(), legacyModalOptions({ injector: this.injector }));
     this.ref.result.catch(() => undefined);
   }
 

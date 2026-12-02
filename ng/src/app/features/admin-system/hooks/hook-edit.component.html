@@ -58,7 +58,7 @@
                     <div class="form-group" [class.ng-hide]="!(showUgdTemplatesDropdown)">
                         <label class="control-label col-sm-2">{{ 'label.input.ugdtemplate' | translate }}</label>
                         <div class="col-sm-3">
-                            <select [ngModel]="(ugdTemplate) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="ugdTemplate = $event" [compareWith]="ngjsEq">
+                            <select [ngModel]="(ugdTemplate) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="ugdTemplate = $event" [compareWith]="ngjsEq"><option *ngIf="(ugdTemplate) != null && !ugdTemplates.includes(ugdTemplate)" [ngValue]="ugdTemplate" legacyUnknown></option>
                                 <option style="display:none" value="">{{ 'label.selectugdtemplate' | translate }}</option>
                             <option *ngFor="let ugdTemplate of ugdTemplates | ngjsFilter:filterText" [ngValue]="ugdTemplate">{{ ugdTemplate?.name }}</option></select>
                         </div>
@@ -68,17 +68,17 @@
                     <div class="form-group">
                     <label class="control-label col-sm-2" for="events">{{ 'label.input.events' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-2">
-                            <select [ngModel]="(grouping) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="grouping = $event; resetActions()" class="form-control" [compareWith]="ngjsEq">
+                            <select [ngModel]="(grouping) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="grouping = $event; resetActions()" class="form-control" [compareWith]="ngjsEq"><option *ngIf="(grouping) == null" [ngValue]="null" legacyUnknown></option>
                                 <option style="display:none" value="">{{ 'label.selectgrouping' | translate }}</option>
                             <option *ngFor="let grouping of groupings" [ngValue]="grouping">{{ grouping?.name }}</option></select>
                         </div>
                         <div class="col-sm-2">
-                            <select [ngModel]="(entity) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="entity = $event; changeEntity(entity.name)" [compareWith]="ngjsEq">
+                            <select [ngModel]="(entity) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="entity = $event; changeEntity(entity.name)" [compareWith]="ngjsEq"><option *ngIf="(entity) == null" [ngValue]="null" legacyUnknown></option>
                                 <option style="display:none" value="">{{ 'label.selectentity' | translate }}</option>
                             <option *ngFor="let entity of grouping?.entities" [ngValue]="entity">{{ entity?.name }}</option></select>
                         </div>
                         <div class="col-sm-2">
-                            <select [ngModel]="(action) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="action = $event" [compareWith]="ngjsEq">
+                            <select [ngModel]="(action) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="action = $event" [compareWith]="ngjsEq"><option *ngIf="(action) == null" [ngValue]="null" legacyUnknown></option>
                                 <option style="display:none" value="">{{ 'label.selectaction' | translate }}</option>
                             <option *ngFor="let action of entity?.actions" [ngValue]="action">{{ action }}</option></select>
                         </div>

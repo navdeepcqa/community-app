@@ -30,7 +30,7 @@
                                         <td class="width20 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.reporttype' | translate }}&nbsp;<span class="required">*</span></label>
                                             <div class="form-inline">
-                                                <select id="reportType" [ngModel]="(reportdetail?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" [disabled]="disableFields" (ngModelChange)="reportdetail.reportType = $event" [compareWith]="ngjsEq">
+                                                <select id="reportType" [ngModel]="(reportdetail?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" [disabled]="disableFields" (ngModelChange)="reportdetail.reportType = $event" [compareWith]="ngjsEq"><option *ngIf="(reportdetail?.reportType) == null" [ngValue]="null" legacyUnknown></option>
                                                 <option *ngFor="let reportType of reportdetail?.allowedReportTypes" [ngValue]="reportType">{{ reportType }}</option></select>
                                             </div>
                                         </td>

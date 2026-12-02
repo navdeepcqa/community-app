@@ -126,7 +126,7 @@
     		                                <input [class.ng-hide]="!(column?.type == 'String')" [ngModel]="column?.length" (ngModelChange)="column.length = $event" [ngModelOptions]="{standalone: true}" type="text" class="input-sm form-control" />
     		                            </td>
     		                            <td>
-    		                                <select [class.ng-hide]="!(column?.type == 'Dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.code = $event" [compareWith]="ngjsEq"><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
+    		                                <select [class.ng-hide]="!(column?.type == 'Dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.code = $event" [compareWith]="ngjsEq"><option *ngIf="(column?.code) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
     		                            </td>
     		                            <td align="center"><a (click)="removeColumn($index); null"><i class="fa fa-times-circle fa-2x"></i></a>
     		                            </td>

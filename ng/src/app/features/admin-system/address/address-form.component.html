@@ -11,7 +11,7 @@
                     <label>{{ 'label.input.addressType' | translate }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <select [mifosChosen]="addressTypes" id="addressType" (ngModelChange)="addressTypeId = $event; isEditRequired(addressTypeId)" [ngModel]="(addressTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq"><option *ngFor="let addressType of addressTypes" [ngValue]="addressType.id">{{ addressType?.name }}</option></select>
+                    <select [mifosChosen]="addressTypes" id="addressType" (ngModelChange)="addressTypeId = $event; isEditRequired(addressTypeId)" [ngModel]="(addressTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq"><option *ngIf="(addressTypeId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let addressType of addressTypes" [ngValue]="addressType.id">{{ addressType?.name }}</option></select>
 
                 </div>
             </div>
@@ -91,7 +91,7 @@
                     <label>{{ 'label.input.state_province' | translate }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <select [mifosChosen]="stateOptions" id="stateOption" [ngModel]="(formData?.stateProvinceId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.stateProvinceId = $event" [compareWith]="ngjsEq"><option *ngFor="let stateOption of stateOptions" [ngValue]="stateOption.id">{{ stateOption?.name }}</option></select>
+                    <select [mifosChosen]="stateOptions" id="stateOption" [ngModel]="(formData?.stateProvinceId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.stateProvinceId = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.stateProvinceId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let stateOption of stateOptions" [ngValue]="stateOption.id">{{ stateOption?.name }}</option></select>
                 </div>
             </div>
             <div>
@@ -103,7 +103,7 @@
                     <label>{{ 'label.input.country' | translate }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <select [mifosChosen]="countryOptions" id="countryOption" [ngModel]="(formData?.countryId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.countryId = $event" [compareWith]="ngjsEq"><option *ngFor="let countryOption of countryOptions" [ngValue]="countryOption.id">{{ countryOption?.name }}</option></select>
+                    <select [mifosChosen]="countryOptions" id="countryOption" [ngModel]="(formData?.countryId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.countryId = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.countryId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let countryOption of countryOptions" [ngValue]="countryOption.id">{{ countryOption?.name }}</option></select>
                 </div>
             </div>
 

@@ -29,7 +29,7 @@
                                         </td>
                                         <td class="width20 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.reporttype' | translate }}&nbsp;<span class="required">*</span></label>
-                                            <select id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="ngjsEq">
+                                            <select id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.reportType) == null" [ngValue]="null" legacyUnknown></option>
                                             <option *ngFor="let reportType of reportdetail?.allowedReportTypes" [ngValue]="reportType">{{ reportType }}</option></select>
                                         </td>
                                         <td class="width20 paddedbottom10">

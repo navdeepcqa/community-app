@@ -122,10 +122,10 @@
                                                 <input [class.ng-hide]="!(column?.type == 'string')" [ngModel]="column?.length" (ngModelChange)="column.length = $event" [ngModelOptions]="{standalone: true}" type="text" class="input-sm form-control" />
                                             </td>
                                             <td class="paddedleft0">
-                                                <select [class.ng-hide]="!(column?.type == 'dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" [disabled]="column?.originalName" (ngModelChange)="column.code = $event" [compareWith]="ngjsEq"><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
+                                                <select [class.ng-hide]="!(column?.type == 'dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" [disabled]="column?.originalName" (ngModelChange)="column.code = $event" [compareWith]="ngjsEq"><option *ngIf="(column?.code) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
                                             </td>
                                             <td class="paddedleft0">
-                                                <select [class.ng-hide]="!(column?.type == 'dropdown')" [disabled]="!column?.originalName" [ngModel]="(column?.newCode) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.newCode = $event" [compareWith]="ngjsEq"><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
+                                                <select [class.ng-hide]="!(column?.type == 'dropdown')" [disabled]="!column?.originalName" [ngModel]="(column?.newCode) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.newCode = $event" [compareWith]="ngjsEq"><option *ngIf="(column?.newCode) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
                                             </td>
                                             <td class="paddedleft0" align="center"><a (click)="removeColumn($index); null"><i class="fa fa-times-circle fa-2x"></i></a></td>
                                         </tr>

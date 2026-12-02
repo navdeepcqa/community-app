@@ -68,8 +68,20 @@ export function implicitTbody(html) {
   return out + html.slice(i);
 }
 
+/**
+ * AngularJS ngOptions without an empty option renders an "unknown" option (`value="?"`, selected) while the model
+ * matches nothing; S2's LEGACY_SELECT renders it with `legacyUnknown`. Applies to converted ng-options selects
+ * (`[compareWith]="ngjsEq"`) that have no `[ngValue]="null"` placeholder.
+ */
+export function unknownOption(html) {
+  return html.replace(/<select([^>]*?)\[ngModel\]="\(([^"]+?)\) \?\? null"([^>]*?\[compareWith\]="ngjsEq"[^>]*)>([\s\S]*?)<\/select>/g, (m, pre, model, post, body) => {
+    if (/\[ngValue\]="null"/.test(body) || /legacyUnknown/.test(body)) return m;
+    return `<select${pre}[ngModel]="(${model}) ?? null"${post}><option *ngIf="(${model}) == null" [ngValue]="null" legacyUnknown></option>${body}</select>`;
+  });
+}
+
 export function postfix(html) {
-  return implicitTbody(mergeNgHide(neverCancelClicks(html)));
+  return unknownOption(implicitTbody(mergeNgHide(neverCancelClicks(html))));
 }
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;

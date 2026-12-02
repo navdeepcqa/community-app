@@ -514,7 +514,7 @@ export class EditMeetingDatesComponent implements OnInit {
                 <label class="control-label col-sm-2">{{ 'label.input.meetingdate' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
                   @if (isGroup()) {
-                    <input type="text" mifosDatePop [name]="'meetingDate'" [(ngModel)]="meetingDate" class="form-control" />{{ 'label.nextmettingon' | translate }}:{{
+                    <input ng-model="first.date" type="text" mifosDatePop [name]="'meetingDate'" [(ngModel)]="meetingDate" class="form-control" />{{ 'label.nextmettingon' | translate }}:{{
                       meeting()?.nextTenRecurringDates?.[0] | dateFormat
                     }}
                   } @else {

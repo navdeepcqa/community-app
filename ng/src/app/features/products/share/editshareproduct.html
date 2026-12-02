@@ -282,7 +282,7 @@
                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharereference') | translate }}" container="body"></i>
             </label>
             <div class="col-sm-3">
-                <select id="shareReferenceId" [mifosChosen]="s.assetAccountOptions" ng-model="formData.shareReferenceId" [ngModel]="(s.formData?.shareReferenceId) ?? null" (ngModelChange)="s.$set?.('formData.shareReferenceId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                <select id="shareReferenceId" chosen="assetAccountOptions" [mifosChosen]="s.assetAccountOptions" ng-model="formData.shareReferenceId" [ngModel]="(s.formData?.shareReferenceId) ?? null" (ngModelChange)="s.$set?.('formData.shareReferenceId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                 </select>
             </div>
         </div>
@@ -293,7 +293,7 @@
                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharecontrol') | translate }}" container="body"></i>
             </label>
             <div class="col-sm-3">
-                <select id="savingsControlAccountId" [mifosChosen]="s.liabilityAccountOptions" ng-model="formData.shareSuspenseId" [ngModel]="(s.formData?.shareSuspenseId) ?? null" (ngModelChange)="s.$set?.('formData.shareSuspenseId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let liabilityAccount of s.liabilityAccountOptions" [ngValue]="liabilityAccount?.id">{{ liabilityAccount?.name }}</option>
+                <select id="savingsControlAccountId" chosen="liabilityAccountOptions" [mifosChosen]="s.liabilityAccountOptions" ng-model="formData.shareSuspenseId" [ngModel]="(s.formData?.shareSuspenseId) ?? null" (ngModelChange)="s.$set?.('formData.shareSuspenseId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let liabilityAccount of s.liabilityAccountOptions" [ngValue]="liabilityAccount?.id">{{ liabilityAccount?.name }}</option>
                 </select>
             </div>
         </div>
@@ -304,7 +304,7 @@
                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.equityaccount') | translate }}" container="body"></i>
             </label>
             <div class="col-sm-3">
-                <select id="interestOnSavingsAccountId" [mifosChosen]="s.equityAccountOptions" ng-model="formData.shareEquityId" [ngModel]="(s.formData?.shareEquityId) ?? null" (ngModelChange)="s.$set?.('formData.shareEquityId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let expenseAccount of s.equityAccountOptions" [ngValue]="expenseAccount?.id">{{ expenseAccount?.name }}</option>
+                <select id="interestOnSavingsAccountId" chosen="equityAccountOptions" [mifosChosen]="s.equityAccountOptions" ng-model="formData.shareEquityId" [ngModel]="(s.formData?.shareEquityId) ?? null" (ngModelChange)="s.$set?.('formData.shareEquityId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let expenseAccount of s.equityAccountOptions" [ngValue]="expenseAccount?.id">{{ expenseAccount?.name }}</option>
                 </select>
             </div>
         </div>
@@ -315,7 +315,7 @@
                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.incomefromfees') | translate }}" container="body"></i>
             </label>
             <div class="col-sm-3">
-                <select id="incomeFromFeeAccountId" [mifosChosen]="s.incomeAccountOptions" ng-model="formData.incomeFromFeeAccountId" [ngModel]="(s.formData?.incomeFromFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromFeeAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
+                <select id="incomeFromFeeAccountId" chosen="incomeAccountOptions" [mifosChosen]="s.incomeAccountOptions" ng-model="formData.incomeFromFeeAccountId" [ngModel]="(s.formData?.incomeFromFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromFeeAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
                 </select>
             </div>
         </div>

@@ -31,7 +31,7 @@
                         </label>
 
                         <div class="col-sm-3">
-                            <select [mifosChosen]="s.offices" id="officeId" class="form-control" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                            <select chosen="offices" [mifosChosen]="s.offices" id="officeId" class="form-control" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             </select>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                                     <input type="radio" value="Account" ng-model="debitRuleType" [ngModel]="s.debitRuleType" (ngModelChange)="s.$set?.('debitRuleType', $event); s.resetDebits?.()" [ngModelOptions]="{ standalone: true }">&nbsp;{{ ('label.input.fixed') | translate }} &nbsp;&nbsp;&nbsp;
                                     <input type="radio" value="tags" ng-model="debitRuleType" [ngModel]="s.debitRuleType" (ngModelChange)="s.$set?.('debitRuleType', $event); s.resetDebits?.()" [ngModelOptions]="{ standalone: true }">&nbsp;{{ ('label.input.list') | translate }}
                                     <div [class.ng-hide]="!(s.debitRuleType=='Account')" class="marginbuttontop25px">
-                                        <select [mifosChosen]="s.glAccounts" class="form-control" ng-model="formData.accountToDebit" [ngModel]="(s.formData?.accountToDebit) ?? null" (ngModelChange)="s.$set?.('formData.accountToDebit', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let debitAccount of s.glAccounts" [ngValue]="debitAccount">{{ debitAccount?.name }}</option></select>
+                                        <select chosen="glAccounts" [mifosChosen]="s.glAccounts" class="form-control" ng-model="formData.accountToDebit" [ngModel]="(s.formData?.accountToDebit) ?? null" (ngModelChange)="s.$set?.('formData.accountToDebit', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let debitAccount of s.glAccounts" [ngValue]="debitAccount">{{ debitAccount?.name }}</option></select>
                                     </div>
                                     <div [class.ng-hide]="!(s.debitRuleType=='tags')" class="row">
                                         <div class="col-sm-5 col-md-5">
@@ -84,7 +84,7 @@
                                     <input type="radio" value="Account" ng-model="creditRuleType" [ngModel]="s.creditRuleType" (ngModelChange)="s.$set?.('creditRuleType', $event); s.resetCredits?.()" [ngModelOptions]="{ standalone: true }">{{ ('label.input.fixed') | translate }} &nbsp;&nbsp;&nbsp;
                                     <input type="radio" value="tags" ng-model="creditRuleType" [ngModel]="s.creditRuleType" (ngModelChange)="s.$set?.('creditRuleType', $event); s.resetCredits?.()" [ngModelOptions]="{ standalone: true }">{{ ('label.input.list') | translate }}
                                     <div [class.ng-hide]="!(s.creditRuleType=='Account')" class="marginbuttontop25px">
-                                        <select [mifosChosen]="s.glAccounts" class="form-control" ng-model="formData.accountToCredit" [ngModel]="(s.formData?.accountToCredit) ?? null" (ngModelChange)="s.$set?.('formData.accountToCredit', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let creditAccount of s.glAccounts" [ngValue]="creditAccount">{{ creditAccount?.name }}</option></select>
+                                        <select chosen="glAccounts" [mifosChosen]="s.glAccounts" class="form-control" ng-model="formData.accountToCredit" [ngModel]="(s.formData?.accountToCredit) ?? null" (ngModelChange)="s.$set?.('formData.accountToCredit', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let creditAccount of s.glAccounts" [ngValue]="creditAccount">{{ creditAccount?.name }}</option></select>
                                     </div>
                                     <div [class.ng-hide]="!(s.creditRuleType=='tags')" class="row">
                                         <div class="col-sm-5 col-md-5">

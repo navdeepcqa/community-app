@@ -221,14 +221,14 @@
                 <div class="form-group" [class.ng-hide]="!(s.showGLAccount)">
                     <label class="control-label col-sm-2">{{ ('label.input.incomefromcharges') | translate }}</label>
                     <div class="col-sm-3">
-                        <select id="incomeOrLiabilityAccountId" [mifosChosen]="s.accountMappingForCharge" ng-model="formData.incomeAccountId" [ngModel]="(s.formData?.incomeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountMappingForCharge of s.accountMappingForCharge" [ngValue]="accountMappingForCharge?.id">{{ accountMappingForCharge?.name }}</option>
+                        <select id="incomeOrLiabilityAccountId" chosen="accountMappingForCharge" [mifosChosen]="s.accountMappingForCharge" ng-model="formData.incomeAccountId" [ngModel]="(s.formData?.incomeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountMappingForCharge of s.accountMappingForCharge" [ngValue]="accountMappingForCharge?.id">{{ accountMappingForCharge?.name }}</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-sm-2">{{ ('label.input.taxgroup') | translate }}</label>
                     <div class="col-sm-3">
-                        <select id="taxGroupId" [mifosChosen]="s.template?.taxGroupOptions" ng-model="formData.taxGroupId" [ngModel]="(s.formData?.taxGroupId) ?? null" (ngModelChange)="s.$set?.('formData.taxGroupId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let taxGroup of s.template?.taxGroupOptions" [ngValue]="taxGroup?.id">{{ taxGroup?.name }}</option>
+                        <select id="taxGroupId" chosen="template.taxGroupOptions" [mifosChosen]="s.template?.taxGroupOptions" ng-model="formData.taxGroupId" [ngModel]="(s.formData?.taxGroupId) ?? null" (ngModelChange)="s.$set?.('formData.taxGroupId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let taxGroup of s.template?.taxGroupOptions" [ngValue]="taxGroup?.id">{{ taxGroup?.name }}</option>
                         </select>
                     </div>
                 </div>

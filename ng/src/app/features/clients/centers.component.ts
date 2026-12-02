@@ -574,7 +574,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select ng-model="formData.officeId" mifosNgOptions [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-control">
+                  <select ng-model="formData.officeId" mifosNgOptions chosen="offices" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-control">
                     @for (o of offices(); track o.id) {
                       <option [ngValue]="o.id">{{ o.name }}</option>
                     }
@@ -584,7 +584,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
                 <div class="col-sm-3">
-                  <select ng-model="formData.staffId" mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                  <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                     <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                     @for (s of staffs(); track s.id) {
                       <option [ngValue]="s.id">{{ s.displayName }}</option>
@@ -625,7 +625,7 @@ export class CenterViewComponent implements OnInit {
                 <div class="col-sm-9 col-md-9">
                   <div class="row">
                     <div class="col-sm-4 col-md-4">
-                      <select ng-model="available" mifosNgOptions [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
+                      <select ng-model="available" mifosNgOptions chosen="groups" [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
                         <option class="displaynone" [ngValue]="null">{{ 'label.menu.selectgroup' | translate }}</option>
                         @for (g of groups(); track g.id) {
                           <option [ngValue]="g">{{ g.name }}</option>
@@ -803,7 +803,7 @@ export class CenterCreateComponent implements OnInit {
                   <div class="form-group info">
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select ng-model="formData.staffId" mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                      <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                         <option [ngValue]="null">{{ 'label.selectstaff' | translate }}</option>
                         @for (s of staffs(); track s.id) {
                           <option [ngValue]="s.id">{{ s.displayName }}</option>

@@ -100,7 +100,7 @@ interface WizardStep {
                     </label>
                     <div class="col-sm-3">
                       <div [class.ng-hide]="forceOffice() !== null">
-                        <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" name="office" id="officeId" [(ngModel)]="formData.officeId"
+                        <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" chosen="offices" [mifosChosen]="offices()" name="office" id="officeId" [(ngModel)]="formData.officeId"
                           (ngModelChange)="changeOffice($event)" class="form-control" [required]="forceOffice() === null">
                           <option [ngValue]="null">{{ 'label.menu.selectoffice' | translate }}</option>
                           @for (office of offices(); track office.id) {
@@ -137,7 +137,7 @@ interface WizardStep {
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                      <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffs" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                         <option [ngValue]="null">{{ 'label.menu.selectone' | translate }}</option>
                         @for (staff of staffs(); track staff.id) {
                           <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -673,7 +673,7 @@ export class GroupMembersComponent implements OnInit {
                         <div class="form-group info">
                           <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                           <div class="col-sm-3">
-                            <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                            <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="editGroup().staffOptions" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                               <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                               @for (staff of editGroup()?.staffOptions ?? []; track staff.id) {
                                 <option [ngValue]="staff.id">{{ staff.displayName }}</option>

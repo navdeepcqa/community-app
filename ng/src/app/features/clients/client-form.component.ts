@@ -114,7 +114,7 @@ const ADDRESS_FIELDS = [
                       </label>
                       <div class="col-sm-3">
                         <div [class.ng-hide]="forceOffice() !== null">
-                          <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [(ngModel)]="formData.officeId" class="form-control"
+                          <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" chosen="offices" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [(ngModel)]="formData.officeId" class="form-control"
                             (ngModelChange)="changeOffice($event)">
                             @for (office of offices(); track office.id) {
                               <option [ngValue]="office.id">{{ office.name }}</option>
@@ -127,7 +127,7 @@ const ADDRESS_FIELDS = [
                       </div>
                       <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
                       <div class="col-sm-3">
-                        <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                        <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffs" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                           <option [ngValue]="null">--{{ 'label.menu.selectloanofficer' | translate }}--</option>
                           @for (staff of staffs(); track staff.id) {
                             <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -368,7 +368,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.relationship' | translate }}<span class="required">*</span></label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="fm().relationshipIdOptions" id="relationshipIdOption" [name]="'relationshipIdOption' + i"
+                              <select mifosNgOptions [compareWith]="eq" chosen="fm().relationshipIdOptions" [mifosChosen]="fm().relationshipIdOptions" id="relationshipIdOption" [name]="'relationshipIdOption' + i"
                                 [(ngModel)]="family.relationshipId" class="form-control">
                                 @for (o of fm().relationshipIdOptions ?? []; track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
@@ -400,7 +400,7 @@ const ADDRESS_FIELDS = [
                                 <label>{{ sel.label | translate }}</label>
                               </div>
                               <div class="col-sm-3">
-                                <select mifosNgOptions [compareWith]="eq" [mifosChosen]="fm()[sel.options]" [id]="sel.id" [name]="sel.id + i" [(ngModel)]="family[sel.key]" class="form-control">
+                                <select mifosNgOptions [compareWith]="eq" chosen="fm()[sel.options]" [mifosChosen]="fm()[sel.options]" [id]="sel.id" [name]="sel.id + i" [(ngModel)]="family[sel.key]" class="form-control">
                                   @for (o of fm()[sel.options] ?? []; track o.id) {
                                     <option [ngValue]="o.id">{{ o.name }}</option>
                                   }
@@ -436,7 +436,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.addressType' | translate }}<span class="required">*</span></label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="addressTypes()" [name]="'addressType' + (i || '')" [(ngModel)]="addr.addressTypeId" class="form-control" required>
+                              <select mifosNgOptions [compareWith]="eq" chosen="addressTypes" [mifosChosen]="addressTypes()" [name]="'addressType' + (i || '')" [(ngModel)]="addr.addressTypeId" class="form-control" required>
                                 @for (o of addressTypes(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
                                 }
@@ -471,7 +471,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.state_province' | translate }}</label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="stateOptions()" [name]="'stateProvinceId' + i" [(ngModel)]="addr.stateProvinceId" class="form-control">
+                              <select mifosNgOptions [compareWith]="eq" chosen="stateOptions" [mifosChosen]="stateOptions()" [name]="'stateProvinceId' + i" [(ngModel)]="addr.stateProvinceId" class="form-control">
                                 @for (o of stateOptions(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
                                 }
@@ -484,7 +484,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.country' | translate }}</label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" [mifosChosen]="countryOptions()" [name]="'countryId' + i" [(ngModel)]="addr.countryId" class="form-control">
+                              <select mifosNgOptions [compareWith]="eq" chosen="countryOptions" [mifosChosen]="countryOptions()" [name]="'countryId' + i" [(ngModel)]="addr.countryId" class="form-control">
                                 @for (o of countryOptions(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
                                 }

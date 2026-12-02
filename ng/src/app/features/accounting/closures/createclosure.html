@@ -16,7 +16,7 @@
     		        <label class="control-label col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
     		
     		        <div class="col-sm-3">
-    		            <select [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event); s.updateLastClosed?.(s.formData.officeId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+    		            <select chosen="offices" [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event); s.updateLastClosed?.(s.formData.officeId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
     		                
     		            </select>
                         <mifos-form-validate [control]="createclosureform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['createclosureform'] || createclosureform?.submitted)" />

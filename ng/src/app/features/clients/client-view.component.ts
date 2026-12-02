@@ -1229,7 +1229,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                 <form class="form">
                   <div class="form-group">
                     <label>{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>: </label>
-                    <select ng-model="creditBureauId" mifosNgOptions [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-control">
+                    <select ng-model="creditBureauId" mifosNgOptions chosen="creditbureaus" [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-control">
                       @for (cb of creditbureaus(); track $index) {
                         <option [ngValue]="cb.creditBureauId">{{ cb.creditBureauSummary }}</option>
                       }

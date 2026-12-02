@@ -254,7 +254,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!cfg().staffField">
                   <label class="control-label col-sm-2">{{ (cfg().labelName ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="staffOptions()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                    <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffOptions" [mifosChosen]="staffOptions()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                       @for (staff of staffOptions(); track staff.id) {
                         <option [ngValue]="staff.id">{{ staff.displayName }}</option>
                       }

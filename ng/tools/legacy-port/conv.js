@@ -370,7 +370,8 @@ function convert(html0, isModal) {
           if (n === 'is-open' || n === 'datepicker-options' || n === 'show-weeks') continue;
           if (n === 'min-date' || n === 'mindate') { newAttrs.push(`[minDate]="${safeNav(v)}"`); continue; }
           if (n === 'max-date' || n === 'maxdate') { newAttrs.push(`[maxDate]="${safeNav(v)}"`); continue; }
-          if (n === 'chosen') { newAttrs.push(v ? `[mifosChosen]="${safeNav(v)}"` : '[mifosChosen]="null"'); continue; }
+          // keep the legacy `chosen` attribute too (plain HTML): test tools detect Chosen-enhanced selects by it
+          if (n === 'chosen') { newAttrs.push(attrStr(a)); newAttrs.push(v ? `[mifosChosen]="${safeNav(v)}"` : '[mifosChosen]="null"'); continue; }
           if (n === 'wz-previous') { newAttrs.push('(click)="wiz.previous(); $event.preventDefault()"'); continue; }
           if (n === 'wz-next') { newAttrs.push(`(click)="${v ? stmt(v) + '; ' : ''}wiz.next(); $event.preventDefault()"`); continue; }
           if (n === 'boundary-links' || n === 'template-url') continue;

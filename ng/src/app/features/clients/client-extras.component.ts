@@ -869,7 +869,7 @@ export class ClientCollateralsComponent implements OnInit {
                 <label>{{ sel.label | translate }}</label>
               </div>
               <div class="col-sm-3">
-                <select [attr.ng-model]="'formData.' + sel.key" mifosNgOptions [compareWith]="eq" [mifosChosen]="options()[sel.options]" [id]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-control">
+                <select [attr.ng-model]="'formData.' + sel.key" mifosNgOptions [compareWith]="eq" chosen="options()[sel.options]" [mifosChosen]="options()[sel.options]" [id]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-control">
                   @for (o of options()[sel.options] ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.name }}</option>
                   }

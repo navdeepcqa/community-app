@@ -22,7 +22,7 @@
                         </label>
                         <div class="col-sm-3">
                             <div [class.ng-hide]="!(forceOffice == null)">
-                                <select ng-model="formData.officeId" mifosNgOptions [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.officeId = $event; changeOffice(formData.officeId)" [compareWith]="ngjsEq"><option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
+                                <select ng-model="formData.officeId" mifosNgOptions chosen="offices" [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.officeId = $event; changeOffice(formData.officeId)" [compareWith]="ngjsEq"><option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                             </div>
                             <div [class.ng-hide]="!(forceOffice != null)">
                                 <p class="form-control-static">{{ forceOffice?.name }}</p>

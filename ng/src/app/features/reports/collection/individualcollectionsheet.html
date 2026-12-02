@@ -13,7 +13,7 @@
                 <div class="form-group">
                     <label class="control-label col-sm-2">{{ ('label.input.branchoffice') | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
-                    <select [mifosChosen]="s.offices" id="officeId" name="office" class="chzn-select-deselect form-control" required ng-model="officeId" [ngModel]="(s.officeId) ?? null" (ngModelChange)="s.$set?.('officeId', $event); s.officeSelected?.(s.officeId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                    <select chosen="offices" [mifosChosen]="s.offices" id="officeId" name="office" class="chzn-select-deselect form-control" required ng-model="officeId" [ngModel]="(s.officeId) ?? null" (ngModelChange)="s.$set?.('officeId', $event); s.officeSelected?.(s.officeId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                         
                     </select>
                     </div>
@@ -34,7 +34,7 @@
                     <label class="control-label col-sm-2">{{ ('label.input.staff') | translate }}</label>
 
                     <div class="col-sm-3">
-                        <select [mifosChosen]="s.loanOfficers" id="loanOfficerId" class="form-control" required ng-model="loanOfficerId" [ngModel]="(s.loanOfficerId) ?? null" (ngModelChange)="s.$set?.('loanOfficerId', $event); s.loanOfficerSelected?.(  s.loanOfficerId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectloanofficer') | translate }}</option><option *ngFor="let loanOfficer of s.loanOfficers" [ngValue]="loanOfficer?.id">{{ loanOfficer?.displayName }}</option>
+                        <select chosen="loanOfficers" [mifosChosen]="s.loanOfficers" id="loanOfficerId" class="form-control" required ng-model="loanOfficerId" [ngModel]="(s.loanOfficerId) ?? null" (ngModelChange)="s.$set?.('loanOfficerId', $event); s.loanOfficerSelected?.(  s.loanOfficerId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectloanofficer') | translate }}</option><option *ngFor="let loanOfficer of s.loanOfficers" [ngValue]="loanOfficer?.id">{{ loanOfficer?.displayName }}</option>
                             
                         </select>
                     </div>

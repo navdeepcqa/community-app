@@ -50,7 +50,7 @@
                                 <i class="fa fa-question-circle" title="{{ 'label.tooltip.loanpurpose' | translate }}"></i>
                             </td>
                             <td class="width36 paddedbottom20">
-                                <select ng-model="formData.loanPurposeId" mifosNgOptions [mifosChosen]="loanaccountinfo?.loanPurposeOptions" id="loanPurposeId" [ngModel]="(formData?.loanPurposeId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.loanPurposeId = $event; loandetails.loanPurposeName = formValue(loanaccountinfo.loanPurposeOptions,formData.loanPurposeId,'id','name')" class="form-control width170px" [compareWith]="ngjsEq">
+                                <select ng-model="formData.loanPurposeId" mifosNgOptions chosen="loanaccountinfo.loanPurposeOptions" [mifosChosen]="loanaccountinfo?.loanPurposeOptions" id="loanPurposeId" [ngModel]="(formData?.loanPurposeId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.loanPurposeId = $event; loandetails.loanPurposeName = formValue(loanaccountinfo.loanPurposeOptions,formData.loanPurposeId,'id','name')" class="form-control width170px" [compareWith]="ngjsEq">
                                     <option [ngValue]="null">{{ 'label.selectpurpose' | translate }}</option>
                                 <option *ngFor="let loanPurpose of loanaccountinfo?.loanPurposeOptions | ngjsOrderBy:'name':reverse" [ngValue]="loanPurpose.id">{{ loanPurpose?.name }}</option></select>
                             </td>

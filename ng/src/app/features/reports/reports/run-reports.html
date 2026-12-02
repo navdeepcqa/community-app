@@ -25,7 +25,7 @@
 	            <label class="control-label col-sm-2" for="{{ reportParam?.variable }}">{{ (reportParam?.label) | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select [mifosChosen]="reportParam?.selectOptions" id="{{ reportParam?.inputName }}" class="form-control input-xlarge" required ng-model="formData[reportParam.inputName]" [ngModel]="(s.formData?.[reportParam?.inputName]) ?? null" (ngModelChange)="s.$set?.('formData[reportParam.inputName]', $event, { reportParam: reportParam }); s.getDependencies?.(reportParam)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">--{{ ("label.menu.selectone") | translate }}--</option><option *ngFor="let selectOption of reportParam?.selectOptions" [ngValue]="selectOption?.id">{{ selectOption?.name }}</option>
+                    <select chosen="reportParam.selectOptions" [mifosChosen]="reportParam?.selectOptions" id="{{ reportParam?.inputName }}" class="form-control input-xlarge" required ng-model="formData[reportParam.inputName]" [ngModel]="(s.formData?.[reportParam?.inputName]) ?? null" (ngModelChange)="s.$set?.('formData[reportParam.inputName]', $event, { reportParam: reportParam }); s.getDependencies?.(reportParam)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">--{{ ("label.menu.selectone") | translate }}--</option><option *ngFor="let selectOption of reportParam?.selectOptions" [ngValue]="selectOption?.id">{{ selectOption?.name }}</option>
 	                    
 	                </select>
 	            </div>

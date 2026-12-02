@@ -16,3 +16,9 @@ test('keeps data-ng-model with its original name', () => {
   const html = out('<select data-ng-model="optlang" ng-options="l as l.name for l in langs"></select>');
   assert.match(html, / data-ng-model="optlang"/);
 });
+
+test('keeps the legacy chosen attribute next to [mifosChosen] (test tools detect Chosen selects by it)', () => {
+  const html = out('<select id="officeId" chosen="offices" ng-model="formData.officeId" ng-options="o.id as o.name for o in offices"></select>');
+  assert.match(html, / chosen="offices"/);
+  assert.match(html, /\[mifosChosen\]="[^"]*offices"/);
+});

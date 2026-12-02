@@ -42,7 +42,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.heading.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="officeId" mifosNgOptions [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [ngModel]="officeId()" class="form-control" disabled="disabled">
+              <select ng-model="officeId" mifosNgOptions [compareWith]="eq" chosen="offices" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [ngModel]="officeId()" class="form-control" disabled="disabled">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }
@@ -51,7 +51,7 @@ import { quiet } from './s5-shared';
 
             <label class="control-label col-sm-2">{{ 'label.heading.staff' | translate }}:</label>
             <div class="col-sm-3">
-              <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+              <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffs" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                 <option [ngValue]="null">{{ 'label.menu.selectloanofficer' | translate }}</option>
                 @for (staff of staffs(); track staff.id) {
                   <option [ngValue]="staff.id">{{ staff.displayName }}</option>

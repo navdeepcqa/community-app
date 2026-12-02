@@ -214,7 +214,7 @@
                                             </div>
 
                                             <div>
-                                                <select ng-model="formData.gsimAccountId" mifosNgOptions [mifosChosen]="gsimAccounts" id="gsimAccountId" (ngModelChange)="formData.gsimAccountId = $event; change(gsimAccountId)" [ngModel]="(formData?.gsimAccountId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq"><option *ngFor="let gsimAccount of gsimAccounts" [ngValue]="gsimAccount.gsimId" [legacyTrackBy]="gsimAccount?.gsimId">{{ gsimAccount?.accountNumber }}</option></select>
+                                                <select ng-model="formData.gsimAccountId" mifosNgOptions chosen="gsimAccounts" [mifosChosen]="gsimAccounts" id="gsimAccountId" (ngModelChange)="formData.gsimAccountId = $event; change(gsimAccountId)" [ngModel]="(formData?.gsimAccountId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq"><option *ngFor="let gsimAccount of gsimAccounts" [ngValue]="gsimAccount.gsimId" [legacyTrackBy]="gsimAccount?.gsimId">{{ gsimAccount?.accountNumber }}</option></select>
                                             </div>
 
 

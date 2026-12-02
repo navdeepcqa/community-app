@@ -16,7 +16,7 @@
                         <label class="control-label col-sm-2" for="toSavingsOfficerId">{{ ('label.input.tosavingsofficer') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select [mifosChosen]="s.fieldOfficers" id="toSavingsOfficerId" class="form-control" ng-model="formData.toSavingsOfficerId" [ngModel]="(s.formData?.toSavingsOfficerId) ?? null" (ngModelChange)="s.$set?.('formData.toSavingsOfficerId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" style="display:none">{{ ('label.selectsavingsofficer') | translate }}</option><option *ngFor="let fieldOfficer of s.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
+                            <select chosen="fieldOfficers" [mifosChosen]="s.fieldOfficers" id="toSavingsOfficerId" class="form-control" ng-model="formData.toSavingsOfficerId" [ngModel]="(s.formData?.toSavingsOfficerId) ?? null" (ngModelChange)="s.$set?.('formData.toSavingsOfficerId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" style="display:none">{{ ('label.selectsavingsofficer') | translate }}</option><option *ngFor="let fieldOfficer of s.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
                                 
                             </select>
                         </div>

@@ -821,7 +821,7 @@ export class GroupAddRoleComponent implements OnInit {
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}<span class="required">*</span></label>
               <div class="col-sm-3">
-                <select ng-model="formData.staffId" mifosNgOptions [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                   @for (s of staffs(); track s.id) {
                     <option [ngValue]="s.id">{{ s.displayName }}</option>
                   }

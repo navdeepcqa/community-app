@@ -327,7 +327,7 @@ export class CashierViewComponent implements OnInit {
                 >{{ 'label.heading.cashmgmt.tellerCashiers.cashierName' | translate }}@if (!isEdit()) {<span class="required">*</span>}</label
               >
               <div class="col-sm-3">
-                <select id="staffId" name="staffId" formControlName="staffId" class="form-control" [mifosChosen]="t?.staffOptions ?? []">
+                <select ng-model="formData.staffId" id="staffId" name="staffId" formControlName="staffId" class="form-control" [mifosChosen]="t?.staffOptions ?? []">
                   @if (isEdit()) {
                     <option [ngValue]="null">{{ 'label.menu.selectloanofficer' | translate }}</option>
                   } @else if (form.controls.staffId.value === null) {
@@ -347,7 +347,7 @@ export class CashierViewComponent implements OnInit {
             <div class="form-group">
               <label class="control-label col-sm-2" for="description">{{ 'label.heading.cashmgmt.tellerCashiers.description' | translate }}</label>
               <div class="col-sm-3">
-                <input id="description" type="text" formControlName="description" class="form-control" />
+                <input ng-model="formData.description" id="description" type="text" formControlName="description" class="form-control" />
               </div>
             </div>
             <div class="form-group">
@@ -368,7 +368,7 @@ export class CashierViewComponent implements OnInit {
                 {{ 'label.input.teller.cashier.endDate' | translate }}<span class="required">*</span></label
               >
               <div class="col-sm-3">
-                <input id="endDate" name="endDate" type="text" mifosDatePop formControlName="endDate" class="form-control" />
+                <input ng-model="formData.endDate" id="endDate" name="endDate" type="text" mifosDatePop formControlName="endDate" class="form-control" />
               </div>
               @if (!isEdit()) {
                 <div class="col-sm-2">
@@ -379,7 +379,7 @@ export class CashierViewComponent implements OnInit {
             <div class="form-group">
               <label class="control-label col-sm-2" for="fullDayCheckbox">{{ 'label.input.teller.cashier.fullDay' | translate }}</label>
               <div class="checkbox-inline">
-                <input id="fullDayCheckbox" type="checkbox" formControlName="isFullDay" />
+                <input ng-model="formData.isFullDay" id="fullDayCheckbox" type="checkbox" formControlName="isFullDay" />
               </div>
             </div>
             <div [class.ng-hide]="form.controls.isFullDay.value !== false">
@@ -388,9 +388,9 @@ export class CashierViewComponent implements OnInit {
                 <table>
                   <tbody>
 <tr>
-                    <td><input id="hourStartTime" type="number" class="input-smaller" min="00" max="23" placeholder="HH" formControlName="hourStartTime" /></td>
+                    <td><input ng-model="formData.hourStartTime" id="hourStartTime" type="number" class="input-smaller" min="00" max="23" placeholder="HH" formControlName="hourStartTime" /></td>
                     <td><span>:</span></td>
-                    <td><input id="minStartTime" type="number" class="input-smaller" min="00" max="59" placeholder="mm" formControlName="minStartTime" aria-label="mm" /></td>
+                    <td><input ng-model="formData.minStartTime" id="minStartTime" type="number" class="input-smaller" min="00" max="59" placeholder="mm" formControlName="minStartTime" aria-label="mm" /></td>
                   </tr>
 </tbody>
                 </table>
@@ -400,9 +400,9 @@ export class CashierViewComponent implements OnInit {
                 <table>
                   <tbody>
 <tr>
-                    <td><input id="hourEndTime" type="number" class="input-smaller" min="0" max="24" placeholder="HH" formControlName="hourEndTime" /></td>
+                    <td><input ng-model="formData.hourEndTime" id="hourEndTime" type="number" class="input-smaller" min="0" max="24" placeholder="HH" formControlName="hourEndTime" /></td>
                     <td>:</td>
-                    <td><input id="minEndTime" type="number" class="input-smaller" min="0" max="60" placeholder="mm" formControlName="minEndTime" aria-label="mm" /></td>
+                    <td><input ng-model="formData.minEndTime" id="minEndTime" type="number" class="input-smaller" min="0" max="60" placeholder="mm" formControlName="minEndTime" aria-label="mm" /></td>
                   </tr>
 </tbody>
                 </table>
@@ -540,7 +540,7 @@ export class CashierEditComponent implements OnInit {
                   {{ 'label.heading.cashmgmt.cashierName' | translate }} : {{ s?.cashierName }}
                 </td>
                 <td class="col-md-2">
-                  <select id="currencyCode" name="currency" [(ngModel)]="currencyCode" class="form-control" required [attr.aria-label]="'label.selectcurrency' | translate">
+                  <select ng-model="formData.currencyCode" id="currencyCode" name="currency" [(ngModel)]="currencyCode" class="form-control" required [attr.aria-label]="'label.selectcurrency' | translate">
                     <option [ngValue]="null"> {{ 'label.selectcurrency' | translate }} </option>
                     @for (c of currencyOptions(); track c.code) {
                       <option [ngValue]="c.code">{{ c.name + ' (' + c['displaySymbol'] + ')' }}</option>
@@ -711,13 +711,13 @@ export class CashierTransactionsComponent implements OnInit {
                 <td>{{ 'label.input.teller.cashiertxn.txnDate' | translate }}<span class="required">*</span></td>
                 <td>
                   <div class="col-sm-8">
-                    <input id="txnDate" type="text" mifosDatePop formControlName="txnDate" class="form-control" [attr.aria-label]="'label.input.teller.cashiertxn.txnDate' | translate" />
+                    <input ng-model="formData.txnDate" id="txnDate" type="text" mifosDatePop formControlName="txnDate" class="form-control" [attr.aria-label]="'label.input.teller.cashiertxn.txnDate' | translate" />
                   </div>
                 </td>
                 <td>{{ 'label.input.currency' | translate }}<span class="required">*</span></td>
                 <td>
                   <div class="col-sm-2">
-                    <select id="currencyCode" formControlName="currencyCode" class="form-control" style="width: 250px;" [attr.aria-label]="'label.input.currency' | translate">
+                    <select ng-model="formData.currencyCode" id="currencyCode" formControlName="currencyCode" class="form-control" style="width: 250px;" [attr.aria-label]="'label.input.currency' | translate">
                       @for (c of t?.currencyOptions ?? []; track c.code) {
                         <option [ngValue]="c.code">{{ c.name }}</option>
                       }
@@ -729,13 +729,13 @@ export class CashierTransactionsComponent implements OnInit {
                 <td>{{ 'label.input.teller.cashiertxn.txnAmount' | translate }}<span class="required">*</span></td>
                 <td>
                   <div class="col-sm-8">
-                    <input id="txnAmount" type="text" name="txnAmount" mifosNumberFormat formControlName="txnAmount" class="form-control" required [attr.aria-label]="'label.input.teller.cashiertxn.txnAmount' | translate" />
+                    <input ng-model="formData.txnAmount" id="txnAmount" type="text" name="txnAmount" mifosNumberFormat formControlName="txnAmount" class="form-control" required [attr.aria-label]="'label.input.teller.cashiertxn.txnAmount' | translate" />
                   </div>
                 </td>
                 <td>{{ 'label.input.teller.cashiertxn.txnNote' | translate }}<span class="required">*</span></td>
                 <td>
                   <div class="col-sm-8">
-                    <input id="txnNote" type="text" formControlName="txnNote" class="form-control" [attr.aria-label]="'label.input.teller.cashiertxn.txnNote' | translate" />
+                    <input ng-model="formData.txnNote" id="txnNote" type="text" formControlName="txnNote" class="form-control" [attr.aria-label]="'label.input.teller.cashiertxn.txnNote' | translate" />
                   </div>
                 </td>
               </tr>

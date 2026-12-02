@@ -58,13 +58,13 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   {{ 'label.input.assignmentdate' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <input id="assignmentDate" name="assignmentDate" type="text" mifosDatePop [(ngModel)]="date" class="form-control" required />
+                  <input ng-model="first.date" id="assignmentDate" name="assignmentDate" type="text" mifosDatePop [(ngModel)]="date" class="form-control" required />
                 </div>
               </div>
               <div class="form-group" [class.ng-hide]="!officerChoice()">
                 <label class="control-label col-sm-2" for="fromLoanOfficerId">{{ 'label.input.fromloanofficer' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select id="fromLoanOfficerId" name="fromLoanOfficerId" class="form-control" [mifosChosen]="officers()" [(ngModel)]="fromLoanOfficerId" (ngModelChange)="getOfficerClients($event)">
+                  <select ng-model="formData.fromLoanOfficerId" id="fromLoanOfficerId" name="fromLoanOfficerId" class="form-control" [mifosChosen]="officers()" [(ngModel)]="fromLoanOfficerId" (ngModelChange)="getOfficerClients($event)">
                     <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                     @for (o of officers(); track o.id) {
                       <option [ngValue]="o.id">{{ o.displayName }}</option>
@@ -75,7 +75,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
               <div class="form-group">
                 <label class="control-label col-sm-2" for="toLoanOfficerId">{{ 'label.input.toloanofficer' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select id="toLoanOfficerId" name="toLoanOfficerId" class="form-control" [mifosChosen]="toOfficers()" [(ngModel)]="toLoanOfficerId">
+                  <select ng-model="formData.toLoanOfficerId" id="toLoanOfficerId" name="toLoanOfficerId" class="form-control" [mifosChosen]="toOfficers()" [(ngModel)]="toLoanOfficerId">
                     <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                     @for (o of toOfficers(); track o.id) {
                       <option [ngValue]="o.id">{{ o.displayName }}</option>

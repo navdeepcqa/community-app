@@ -66,7 +66,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   >{{ 'label.input.office' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select id="officeId" class="form-control" formControlName="officeId" [mifosChosen]="offices()">
+                  <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" [mifosChosen]="offices()">
                     @for (office of offices(); track office.id) {
                       <option [ngValue]="office.id">{{ office.name }}</option>
                     }
@@ -79,7 +79,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   >{{ 'label.input.firstname' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <input type="text" id="firstname" name="firstname" formControlName="firstname" class="form-control" required />
+                  <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" formControlName="firstname" class="form-control" required />
                 </div>
                 <div class="col-sm-3">
                   @if (!isEdit() && form.controls.firstname.invalid && form.controls.firstname.dirty) {
@@ -100,7 +100,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   >{{ 'label.input.lastname' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <input type="text" id="lastname" name="lastname" formControlName="lastname" class="form-control" required />
+                  <input ng-model="formData.lastname" type="text" id="lastname" name="lastname" formControlName="lastname" class="form-control" required />
                 </div>
                 <div class="col-sm-3">
                   @if (!isEdit() && form.controls.lastname.invalid && form.controls.lastname.dirty) {
@@ -120,7 +120,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 <label class="control-label col-sm-2" for="isLoanOfficer">{{ 'label.input.isLoanOfficer' | translate }}</label>
                 <div class="col-sm-3">
                   <label class="checkbox">
-                    <input type="checkbox" id="isLoanOfficer" formControlName="isLoanOfficer" />
+                    <input ng-model="formData.isLoanOfficer" type="checkbox" id="isLoanOfficer" formControlName="isLoanOfficer" />
                   </label>
                 </div>
               </div>
@@ -128,7 +128,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
               <div class="form-group">
                 <label class="control-label col-sm-2" for="mobileNo">{{ 'label.input.mobileNo' | translate }}</label>
                 <div class="col-sm-3">
-                  <input type="text" id="mobileNo" name="mobileNo" formControlName="mobileNo" class="form-control" />
+                  <input ng-model="formData.mobileNo" type="text" id="mobileNo" name="mobileNo" formControlName="mobileNo" class="form-control" />
                 </div>
                 <div class="col-sm-2">
                   @if (form.controls.mobileNo.invalid && form.controls.mobileNo.dirty) {
@@ -146,7 +146,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   <label class="control-label col-sm-2" for="isActive">{{ 'label.input.active' | translate }}</label>
                   <div class="col-sm-3">
                     <label class="checkbox">
-                      <input type="checkbox" id="isActive" formControlName="isActive" />
+                      <input ng-model="formData.isActive" type="checkbox" id="isActive" formControlName="isActive" />
                     </label>
                   </div>
                 </div>
@@ -156,7 +156,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 <label class="control-label col-sm-2"
                   >{{ 'label.input.joinedon' | translate }}@if (!isEdit()) {<span class="required">*</span>}</label>
                 <div class="col-sm-3">
-                  <input
+                  <input ng-model="formData.joiningDate"
                     id="joiningDate"
                     type="text"
                     mifosDatePop

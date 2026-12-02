@@ -161,7 +161,7 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
                       >{{ 'label.heading.repaymentscheduleing.rule' | translate }}<span class="required">*</span></label
                     >
                     <div class="col-sm-3">
-                      <select
+                      <select ng-model="reschedulingType"
                         id="repaymentSchedulingRuleType"
                         name="schedulingRule"
                         class="form-control"
@@ -203,7 +203,7 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
               <div class="form-group">
                 <label class="control-label col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
                 <div class="col-sm-3">
-                  <input id="description" type="text" formControlName="description" class="form-control" />
+                  <input ng-model="formData.description" id="description" type="text" formControlName="description" class="form-control" />
                 </div>
               </div>
               @if (!isEdit()) {

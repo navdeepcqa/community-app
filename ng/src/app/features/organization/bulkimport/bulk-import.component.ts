@@ -91,7 +91,7 @@ export class BulkImportHomeComponent {
                   <div class="form-group">
                     <label class="col-xs-1" style="margin-top: 9px;" for="officeId">{{ 'label.input.office' | translate }}</label>
                     <div class="col-xs-2">
-                      <select id="officeId" name="officeId" class="form-control" [mifosChosen]="offices()" [ngModel]="officeId" (ngModelChange)="officeId = $event; changeOffice()">
+                      <select ng-model="formData.officeId" id="officeId" name="officeId" class="form-control" [mifosChosen]="offices()" [ngModel]="officeId" (ngModelChange)="officeId = $event; changeOffice()">
                         <option [ngValue]="null">--{{ 'label.menu.selectoffice' | translate }}--</option>
                         @for (o of offices(); track o.id) {
                           <option [ngValue]="o.id">{{ o.name }}</option>
@@ -100,7 +100,7 @@ export class BulkImportHomeComponent {
                     </div>
                     <label class="col-xs-1" style="margin-top: 9px; margin-left:40px;" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-xs-2">
-                      <select id="staffId" name="staffId" class="form-control" [mifosChosen]="staffs()" [ngModel]="staffId" (ngModelChange)="staffId = $event; changeStaff()">
+                      <select ng-model="formData.staffId" id="staffId" name="staffId" class="form-control" [mifosChosen]="staffs()" [ngModel]="staffId" (ngModelChange)="staffId = $event; changeStaff()">
                         <option [ngValue]="null">--{{ 'label.menu.selectloanofficer' | translate }}--</option>
                         @for (s of staffs(); track s.id) {
                           <option [ngValue]="s.id">{{ s.displayName }}</option>
@@ -131,7 +131,7 @@ export class BulkImportHomeComponent {
                   </label>
                   <div class="col-sm-3">
                     <div>
-                      <select id="officeId" name="officeId" class="form-control" [mifosChosen]="offices()" [ngModel]="officeId" (ngModelChange)="officeId = $event; changeOffice()">
+                      <select ng-model="formData.officeId" id="officeId" name="officeId" class="form-control" [mifosChosen]="offices()" [ngModel]="officeId" (ngModelChange)="officeId = $event; changeOffice()">
                         <option [ngValue]="null">--{{ 'label.menu.selectoffice' | translate }}--</option>
                         @for (o of offices(); track o.id) {
                           <option [ngValue]="o.id">{{ o.name }}</option>
@@ -143,7 +143,7 @@ export class BulkImportHomeComponent {
                   @if (c.hasStaff) {
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select id="staffId" name="staffId" class="form-control" [mifosChosen]="staffs()" [ngModel]="staffId" (ngModelChange)="staffId = $event; changeStaff()">
+                      <select ng-model="formData.staffId" id="staffId" name="staffId" class="form-control" [mifosChosen]="staffs()" [ngModel]="staffId" (ngModelChange)="staffId = $event; changeStaff()">
                         <option [ngValue]="null">--{{ 'label.menu.selectloanofficer' | translate }}--</option>
                         @for (s of staffs(); track s.id) {
                           <option [ngValue]="s.id">{{ s.displayName }}</option>

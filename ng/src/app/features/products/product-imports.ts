@@ -12,6 +12,7 @@ import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { LateValidateDirective } from '../../shared/late-validate.directive';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgjsEntriesPipe, NgjsPagePipe, NgjsPipe } from '../../shared/ngjs-pipes';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { PaginationComponent } from '../../shared/pagination.component';
@@ -116,4 +117,6 @@ export const PRODUCT_IMPORTS = [
   PaginationComponent,
   EmptyHrefDirective,
   ShowHideDirective,
+  // AngularJS option values (`number:1`, `string:x`, `?`), which existing ContextQA cases select by (S2 fix).
+  ...LEGACY_SELECT,
 ];

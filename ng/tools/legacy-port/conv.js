@@ -453,6 +453,9 @@ function convert(html0, isModal) {
             const rest = (emptyOpt[1] + ' ' + emptyOpt[2]).trim();
             out += `<option [ngValue]="null"${rest ? ' ' + rest : ''}>${convInterp(emptyOpt[3])}</option>`;
             html = html.slice(0, i + emptyOpt.index) + html.slice(i + emptyOpt.index + emptyOpt[0].length);
+          } else if (ngModel) {
+            // without an empty option, ngOptions shows an "unknown" option (value `?`) while the model is null/undefined
+            out += `<option *ngIf="(${safeNav(ngModel)}) == null" [ngValue]="null" legacyUnknown></option>`;
           }
           out += pendingAfterOpen; pendingAfterOpen = '';
         }

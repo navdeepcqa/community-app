@@ -36,7 +36,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.debitaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="debitAccountType" class="form-control" [ngModel]="(s.formData?.debitAccountType) ?? null" (ngModelChange)="s.$set?.('formData.debitAccountType', $event); s.populateDebitAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option></select>
+                    <select id="debitAccountType" class="form-control" [ngModel]="(s.formData?.debitAccountType) ?? null" (ngModelChange)="s.$set?.('formData.debitAccountType', $event); s.populateDebitAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.debitAccountType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option></select>
                 </div>
             </div>
 
@@ -54,7 +54,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.creditaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="creditAccountType" class="form-control" [ngModel]="(s.formData?.creditAccountType) ?? null" (ngModelChange)="s.$set?.('formData.creditAccountType', $event); s.populateCreditAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option>
+                    <select id="creditAccountType" class="form-control" [ngModel]="(s.formData?.creditAccountType) ?? null" (ngModelChange)="s.$set?.('formData.creditAccountType', $event); s.populateCreditAccount?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.creditAccountType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let accountType of s.data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option>
                     </select>
                 </div>
             </div>

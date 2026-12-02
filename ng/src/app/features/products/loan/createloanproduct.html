@@ -97,7 +97,7 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="currencyCode" class="form-control" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event); s.loanproduct.currency.name = s.formValue?.(s.product.currencyOptions,s.formData.currencyCode,'code','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let currency of s.product?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
+                    <select id="currencyCode" class="form-control" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event); s.loanproduct.currency.name = s.formValue?.(s.product.currencyOptions,s.formData.currencyCode,'code','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.currencyCode) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let currency of s.product?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
                 </div>
                 <label class="control-label col-sm-2 col-sm-offset-2">{{ ('label.input.decimalplaces') | translate }}<span class="required">*</span>
                     <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.loanproduct.decimalplaces') | translate }}" container="body"></i>
@@ -194,7 +194,7 @@
                         </tr>
                         <tr *ngFor="let borrowerCycleVariation of s.formData?.principalVariationsForBorrowerCycle; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td class="col-sm-2">
-                                <select id="principalValueUsageCondition{{ $index }}" class="marginleftn19px form-control" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; s.loanproduct.principalVariationsForBorrowerCycle[$index].code = s.formValue?.(s.product.valueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let valueConditionType of s.product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
+                                <select id="principalValueUsageCondition{{ $index }}" class="marginleftn19px form-control" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; s.loanproduct.principalVariationsForBorrowerCycle[$index].code = s.formValue?.(s.product.valueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(borrowerCycleVariation?.valueConditionType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let valueConditionType of s.product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
                             </td>
                             <td><input id="principalCycleNumber{{ $index }}" type="text" class="form-control" [ngModel]="borrowerCycleVariation?.borrowerCycleNumber" (ngModelChange)="borrowerCycleVariation.borrowerCycleNumber = $event" [ngModelOptions]="{ standalone: true }" />
                             </td>
@@ -254,7 +254,7 @@
                         </tr>
                         <tr *ngFor="let borrowerCycleVariation of s.formData?.numberOfRepaymentVariationsForBorrowerCycle; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td class="col-sm-2">
-                                <select class="marginleftn19px form-control" id="repaymentValueUsageCondition{{ $index }}" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; s.loanproduct.numberOfRepaymentVariationsForBorrowerCycle[$index].code = s.formValue?.(s.product.valueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let valueConditionType of s.product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
+                                <select class="marginleftn19px form-control" id="repaymentValueUsageCondition{{ $index }}" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; s.loanproduct.numberOfRepaymentVariationsForBorrowerCycle[$index].code = s.formValue?.(s.product.valueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(borrowerCycleVariation?.valueConditionType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let valueConditionType of s.product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
                             </td>
                             <td><input id="repaymentCycleNumber{{ $index }}" type="text" class="form-control" [ngModel]="borrowerCycleVariation?.borrowerCycleNumber" (ngModelChange)="borrowerCycleVariation.borrowerCycleNumber = $event" [ngModelOptions]="{ standalone: true }" />
                             </td>
@@ -332,7 +332,7 @@
                     <input id="calculatedRatePerPeriod" readonly type="text" class="form-control" [ngModel]="s.calculatedRatePerPeriod" (ngModelChange)="s.$set?.('calculatedRatePerPeriod', $event)" [ngModelOptions]="{ standalone: true }">
                   </div>
                   <div class="col-sm-2">
-                    <select class="form-control" id="interestRateFrequencyTypeR" [ngModel]="(s.formData?.interestRateFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.interestRateFrequencyType', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let interestRateFrequencyType of s.product?.interestRateFrequencyTypeOptions" [ngValue]="interestRateFrequencyType?.id">{{ interestRateFrequencyType?.value }}</option></select>
+                    <select class="form-control" id="interestRateFrequencyTypeR" [ngModel]="(s.formData?.interestRateFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.interestRateFrequencyType', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.interestRateFrequencyType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let interestRateFrequencyType of s.product?.interestRateFrequencyTypeOptions" [ngValue]="interestRateFrequencyType?.id">{{ interestRateFrequencyType?.value }}</option></select>
                   </div>
                   <div class="col-sm-2">
                     <mifos-form-validate [control]="null" />
@@ -387,7 +387,7 @@
                     <input id="maxInterestRatePerPeriod" placeholder="{{ ('label.input.maximum') | translate }}" type="text" class="form-control" mifosNumberFormat [disabled]="s.rateFlag&&s.enableRates" [ngModel]="s.formData?.maxInterestRatePerPeriod" (ngModelChange)="s.$set?.('formData.maxInterestRatePerPeriod', $event)" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <div class="col-sm-2">
-                    <select class="form-control" id="interestRateFrequencyType" [ngModel]="(s.formData?.interestRateFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.interestRateFrequencyType', $event); s.loanproduct.interestRateFrequencyOption.value = s.formValue?.(s.product.interestRateFrequencyTypeOptions,s.formData.interestRateFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let interestRateFrequencyType of s.product?.interestRateFrequencyTypeOptions" [ngValue]="interestRateFrequencyType?.id">{{ interestRateFrequencyType?.value }}</option></select>
+                    <select class="form-control" id="interestRateFrequencyType" [ngModel]="(s.formData?.interestRateFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.interestRateFrequencyType', $event); s.loanproduct.interestRateFrequencyOption.value = s.formValue?.(s.product.interestRateFrequencyTypeOptions,s.formData.interestRateFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.interestRateFrequencyType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let interestRateFrequencyType of s.product?.interestRateFrequencyTypeOptions" [ngValue]="interestRateFrequencyType?.id">{{ interestRateFrequencyType?.value }}</option></select>
                 </div>
                 <div class="col-sm-2">
                     <mifos-form-validate [control]="Terms?.controls?.['interestRatePerPeriod'] ?? null" [submitted]="!!(attempted['Terms'] || Terms?.submitted)" />
@@ -413,7 +413,7 @@
                         </tr>
                         <tr *ngFor="let borrowerCycleVariation of s.formData?.interestRateVariationsForBorrowerCycle; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td class="col-sm-2">
-                                <select class="marginleftn19px form-control" id="interestRateValueUsageCondition{{ $index }}" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; s.loanproduct.interestRateVariationsForBorrowerCycle[$index].code = s.formValue?.(s.product.ValueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let valueConditionType of s.product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
+                                <select class="marginleftn19px form-control" id="interestRateValueUsageCondition{{ $index }}" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; s.loanproduct.interestRateVariationsForBorrowerCycle[$index].code = s.formValue?.(s.product.ValueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(borrowerCycleVariation?.valueConditionType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let valueConditionType of s.product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
                             </td>
                             <td><input id="interestRateCycleNumber{{ $index }}" type="text" class="form-control" [ngModel]="borrowerCycleVariation?.borrowerCycleNumber" (ngModelChange)="borrowerCycleVariation.borrowerCycleNumber = $event" [ngModelOptions]="{ standalone: true }" />
                             </td>
@@ -443,7 +443,7 @@
                     <input id="repaymentEvery" name="repaymentEvery" class="form-control" type="text" required mifosLateValidate [number]="true" [ngModel]="s.formData?.repaymentEvery" (ngModelChange)="s.$set?.('formData.repaymentEvery', $event)" />
                 </div>
                 <div class="col-sm-2">
-                    <select id="repaymentFrequencyType" class="form-control" [ngModel]="(s.formData?.repaymentFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.repaymentFrequencyType', $event); s.loanproduct.repaymentFrequencyOption.value = s.formValue?.(s.product.repaymentFrequencyTypeOptions,s.formData.repaymentFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let repaymentFrequencyType of s.product?.repaymentFrequencyTypeOptions" [ngValue]="repaymentFrequencyType?.id">{{ repaymentFrequencyType?.value }}</option></select>
+                    <select id="repaymentFrequencyType" class="form-control" [ngModel]="(s.formData?.repaymentFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.repaymentFrequencyType', $event); s.loanproduct.repaymentFrequencyOption.value = s.formValue?.(s.product.repaymentFrequencyTypeOptions,s.formData.repaymentFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.repaymentFrequencyType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let repaymentFrequencyType of s.product?.repaymentFrequencyTypeOptions" [ngValue]="repaymentFrequencyType?.id">{{ repaymentFrequencyType?.value }}</option></select>
                 </div>
                 <div class="col-sm-2">
                     <mifos-form-validate [control]="Terms?.controls?.['repaymentEvery'] ?? null" [submitted]="!!(attempted['Terms'] || Terms?.submitted)" />
@@ -474,14 +474,14 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="amortizationType" class="form-control" [ngModel]="(s.formData?.amortizationType) ?? null" (ngModelChange)="s.$set?.('formData.amortizationType', $event); s.loanproduct.amortizationOption.value = s.formValue?.(s.product.amortizationTypeOptions,s.formData.amortizationType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let amortizationType of s.product?.amortizationTypeOptions" [ngValue]="amortizationType?.id">{{ amortizationType?.value }}</option></select>
+                    <select id="amortizationType" class="form-control" [ngModel]="(s.formData?.amortizationType) ?? null" (ngModelChange)="s.$set?.('formData.amortizationType', $event); s.loanproduct.amortizationOption.value = s.formValue?.(s.product.amortizationTypeOptions,s.formData.amortizationType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.amortizationType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let amortizationType of s.product?.amortizationTypeOptions" [ngValue]="amortizationType?.id">{{ amortizationType?.value }}</option></select>
                 </div>
                 <label class="control-label col-sm-2">{{ ('label.input.interestmethod') | translate }}<span class="required">*</span>
                     <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.interest') | translate }}" container="body"></i>
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="interestType" class="form-control" [ngModel]="(s.formData?.interestType) ?? null" (ngModelChange)="s.$set?.('formData.interestType', $event); s.loanproduct.interestOption.value = s.formValue?.(s.product.interestTypeOptions,s.formData.interestType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let interestType of s.product?.interestTypeOptions" [ngValue]="interestType?.id">{{ interestType?.value }}</option></select>
+                    <select id="interestType" class="form-control" [ngModel]="(s.formData?.interestType) ?? null" (ngModelChange)="s.$set?.('formData.interestType', $event); s.loanproduct.interestOption.value = s.formValue?.(s.product.interestTypeOptions,s.formData.interestType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.interestType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let interestType of s.product?.interestTypeOptions" [ngValue]="interestType?.id">{{ interestType?.value }}</option></select>
                 </div>
                 <label class="control-label col-sm-2">{{ ('label.input.isequalamortization') | translate }}</label>
                 <div class="checkbox col-sm-1">
@@ -506,7 +506,7 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="interestCalculationPeriodType" class="form-control" [ngModel]="(s.formData?.interestCalculationPeriodType) ?? null" (ngModelChange)="s.$set?.('formData.interestCalculationPeriodType', $event); s.loanproduct.interestCalculationPeriodOption.value = s.formValue?.(s.product.interestCalculationPeriodTypeOptions,s.formData.interestCalculationPeriodType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let interestCalculationPeriodType of s.product?.interestCalculationPeriodTypeOptions" [ngValue]="interestCalculationPeriodType?.id">{{ interestCalculationPeriodType?.value }}</option></select>
+                    <select id="interestCalculationPeriodType" class="form-control" [ngModel]="(s.formData?.interestCalculationPeriodType) ?? null" (ngModelChange)="s.$set?.('formData.interestCalculationPeriodType', $event); s.loanproduct.interestCalculationPeriodOption.value = s.formValue?.(s.product.interestCalculationPeriodTypeOptions,s.formData.interestCalculationPeriodType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.interestCalculationPeriodType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let interestCalculationPeriodType of s.product?.interestCalculationPeriodTypeOptions" [ngValue]="interestCalculationPeriodType?.id">{{ interestCalculationPeriodType?.value }}</option></select>
                 </div>
                 <label class="control-label col-sm-3 col-sm-offset-1" [class.ng-hide]="!(s.formData?.interestCalculationPeriodType == 1)">{{ ('label.input.allowpartialperiodinterestcalcualtion') | translate }}
                     <i class="fa fa-question-circle " ngbTooltip="{{ ('label.tooltip.allowpartialperiodinterestcalcualtion') | translate }}" container="body"></i>
@@ -525,7 +525,7 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="transactionProcessingStrategyId" class="form-control" [ngModel]="(s.formData?.transactionProcessingStrategyId) ?? null" (ngModelChange)="s.$set?.('formData.transactionProcessingStrategyId', $event); s.loanproduct.transactionProcessingStrategy.name = s.formValue?.(s.product.transactionProcessingStrategyOptions,s.formData.transactionProcessingStrategyId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let transactionProcessingStrategy of s.product?.transactionProcessingStrategyOptions" [ngValue]="transactionProcessingStrategy?.id">{{ transactionProcessingStrategy?.name }}</option></select>
+                    <select id="transactionProcessingStrategyId" class="form-control" [ngModel]="(s.formData?.transactionProcessingStrategyId) ?? null" (ngModelChange)="s.$set?.('formData.transactionProcessingStrategyId', $event); s.loanproduct.transactionProcessingStrategy.name = s.formValue?.(s.product.transactionProcessingStrategyOptions,s.formData.transactionProcessingStrategyId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.transactionProcessingStrategyId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let transactionProcessingStrategy of s.product?.transactionProcessingStrategyOptions" [ngValue]="transactionProcessingStrategy?.id">{{ transactionProcessingStrategy?.name }}</option></select>
                 </div>
             </div>
             <div class="form-group">
@@ -567,14 +567,14 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="daysInYearType" class="form-control" [ngModel]="(s.formData?.daysInYearType) ?? null" (ngModelChange)="s.$set?.('formData.daysInYearType', $event); s.loanproduct.daysInYearOption.value = s.formValue?.(s.product.daysInYearTypeOptions,s.formData.daysInYearType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.product?.daysInYearTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
+                    <select id="daysInYearType" class="form-control" [ngModel]="(s.formData?.daysInYearType) ?? null" (ngModelChange)="s.$set?.('formData.daysInYearType', $event); s.loanproduct.daysInYearOption.value = s.formValue?.(s.product.daysInYearTypeOptions,s.formData.daysInYearType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.daysInYearType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.product?.daysInYearTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
                 </div>
                 <label class="control-label col-sm-2 col-sm-offset-2">{{ ('label.input.daysinmonth') | translate }}<span class="required">*</span>
                     <i class="fa fa-question-circle " ngbTooltip="{{ ('label.tooltip.daysinmonth') | translate }}" container="body"></i>
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="daysInMonthType" class="form-control" [ngModel]="(s.formData?.daysInMonthType) ?? null" (ngModelChange)="s.$set?.('formData.daysInMonthType', $event); s.loanproduct.daysInMonthOption.value = s.formValue?.(s.product.daysInMonthTypeOptions,s.formData.daysInMonthType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.product?.daysInMonthTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
+                    <select id="daysInMonthType" class="form-control" [ngModel]="(s.formData?.daysInMonthType) ?? null" (ngModelChange)="s.$set?.('formData.daysInMonthType', $event); s.loanproduct.daysInMonthOption.value = s.formValue?.(s.product.daysInMonthTypeOptions,s.formData.daysInMonthType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.daysInMonthType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.product?.daysInMonthTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
                 </div>
             </div>
 
@@ -680,14 +680,14 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="preClosureInterestCalculationStrategy" class="form-control" [ngModel]="(s.formData?.preClosureInterestCalculationStrategy) ?? null" (ngModelChange)="s.$set?.('formData.preClosureInterestCalculationStrategy', $event); s.loanproduct.interestRecalculationData.preClosureInterestCalculationStrategyCode.code = s.formValue?.(s.product.preClosureInterestCalculationStrategyOptions,s.formData.preClosureInterestCalculationStrategy,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.product?.preClosureInterestCalculationStrategyOptions" [ngValue]="type?.id">{{ (type?.code) | translate }}</option></select>
+                    <select id="preClosureInterestCalculationStrategy" class="form-control" [ngModel]="(s.formData?.preClosureInterestCalculationStrategy) ?? null" (ngModelChange)="s.$set?.('formData.preClosureInterestCalculationStrategy', $event); s.loanproduct.interestRecalculationData.preClosureInterestCalculationStrategyCode.code = s.formValue?.(s.product.preClosureInterestCalculationStrategyOptions,s.formData.preClosureInterestCalculationStrategy,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.preClosureInterestCalculationStrategy) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.product?.preClosureInterestCalculationStrategyOptions" [ngValue]="type?.id">{{ (type?.code) | translate }}</option></select>
                 </div>
                 <label class="control-label col-sm-2 col-sm-offset-2">{{ ('label.input.interest.recalculation.reschdule.strategy') | translate }}<span class="required">*</span>
                     <i class="fa fa-question-circle " ngbTooltip="{{ ('label.tooltip.advancepayments') | translate }}" container="body"></i>
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="rescheduleStrategyMethod" class="form-control" [ngModel]="(s.formData?.rescheduleStrategyMethod) ?? null" (ngModelChange)="s.$set?.('formData.rescheduleStrategyMethod', $event); s.loanproduct.interestRecalculationData.rescheduleStrategyType.value = s.formValue?.(s.product.rescheduleStrategyTypeOptions,s.formData.rescheduleStrategyMethod)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.product?.rescheduleStrategyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
+                    <select id="rescheduleStrategyMethod" class="form-control" [ngModel]="(s.formData?.rescheduleStrategyMethod) ?? null" (ngModelChange)="s.$set?.('formData.rescheduleStrategyMethod', $event); s.loanproduct.interestRecalculationData.rescheduleStrategyType.value = s.formValue?.(s.product.rescheduleStrategyTypeOptions,s.formData.rescheduleStrategyMethod)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.rescheduleStrategyMethod) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.product?.rescheduleStrategyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
                 </div>
             </div>
 
@@ -697,7 +697,7 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="interestRecalculationCompoundingMethod" class="form-control" [ngModel]="(s.formData?.interestRecalculationCompoundingMethod) ?? null" (ngModelChange)="s.$set?.('formData.interestRecalculationCompoundingMethod', $event); s.loanproduct.interestRecalculationData.interestRecalculationCompoundingType.value = s.formValue?.(s.product.interestRecalculationCompoundingTypeOptions,s.formData.interestRecalculationCompoundingMethod)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.product?.interestRecalculationCompoundingTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
+                    <select id="interestRecalculationCompoundingMethod" class="form-control" [ngModel]="(s.formData?.interestRecalculationCompoundingMethod) ?? null" (ngModelChange)="s.$set?.('formData.interestRecalculationCompoundingMethod', $event); s.loanproduct.interestRecalculationData.interestRecalculationCompoundingType.value = s.formValue?.(s.product.interestRecalculationCompoundingTypeOptions,s.formData.interestRecalculationCompoundingMethod)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.interestRecalculationCompoundingMethod) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.product?.interestRecalculationCompoundingTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
                 </div>
             </div>
 
@@ -707,7 +707,7 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="recalculationCompoundingFrequencyType" class="form-control" [ngModel]="(s.formData?.recalculationCompoundingFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationCompoundingFrequencyType', $event); s.loanproduct.interestRecalculationData.interestRecalculationFrequencyType.value = s.formValue?.(s.product.interestRecalculationFrequencyTypeOptions,s.formData.recalculationCompoundingFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.product?.interestRecalculationFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
+                    <select id="recalculationCompoundingFrequencyType" class="form-control" [ngModel]="(s.formData?.recalculationCompoundingFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationCompoundingFrequencyType', $event); s.loanproduct.interestRecalculationData.interestRecalculationFrequencyType.value = s.formValue?.(s.product.interestRecalculationFrequencyTypeOptions,s.formData.recalculationCompoundingFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.recalculationCompoundingFrequencyType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.product?.interestRecalculationFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
                 </div>
 
                 <div>
@@ -723,7 +723,7 @@
                         </select>&nbsp;
                     </div>
                     <div class="col-sm-2" [class.ng-hide]="!(s.formData?.recalculationCompoundingFrequencyType == 4 && s.formData?.recalculationCompoundingFrequencyNthDayType == -2)">
-                        <select id="recalculationCompoundingFrequencyOnDayType" class="form-control" [ngModel]="(s.formData?.recalculationCompoundingFrequencyOnDayType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationCompoundingFrequencyOnDayType', $event); s.loanproduct.interestRecalculationData.recalculationCompoundingFrequencyOnDay.value = s.formValue?.(s.interestRecalculationOnDayTypeOptions,s.formData.recalculationCompoundingFrequencyOnDayType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let recalculationCompoundingFrequencyOnDayType of s.interestRecalculationOnDayTypeOptions" [ngValue]="recalculationCompoundingFrequencyOnDayType">{{ recalculationCompoundingFrequencyOnDayType }}</option></select>&nbsp;
+                        <select id="recalculationCompoundingFrequencyOnDayType" class="form-control" [ngModel]="(s.formData?.recalculationCompoundingFrequencyOnDayType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationCompoundingFrequencyOnDayType', $event); s.loanproduct.interestRecalculationData.recalculationCompoundingFrequencyOnDay.value = s.formValue?.(s.interestRecalculationOnDayTypeOptions,s.formData.recalculationCompoundingFrequencyOnDayType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.recalculationCompoundingFrequencyOnDayType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let recalculationCompoundingFrequencyOnDayType of s.interestRecalculationOnDayTypeOptions" [ngValue]="recalculationCompoundingFrequencyOnDayType">{{ recalculationCompoundingFrequencyOnDayType }}</option></select>&nbsp;
                     </div>
                 </div>
             </div>
@@ -746,7 +746,7 @@
                 </label>
 
                 <div class="col-sm-2">
-                    <select id="recalculationRestFrequencyType" class="form-control" [ngModel]="(s.formData?.recalculationRestFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationRestFrequencyType', $event); s.loanproduct.interestRecalculationData.recalculationRestFrequencyType.value = s.formValue?.(s.product.interestRecalculationFrequencyTypeOptions,s.formData.recalculationRestFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let type of s.product?.interestRecalculationFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
+                    <select id="recalculationRestFrequencyType" class="form-control" [ngModel]="(s.formData?.recalculationRestFrequencyType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationRestFrequencyType', $event); s.loanproduct.interestRecalculationData.recalculationRestFrequencyType.value = s.formValue?.(s.product.interestRecalculationFrequencyTypeOptions,s.formData.recalculationRestFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.recalculationRestFrequencyType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let type of s.product?.interestRecalculationFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
                 </div>
                 <div>
                     <div class="col-sm-2" [class.ng-hide]="!(s.formData?.recalculationRestFrequencyType == 4)">
@@ -760,7 +760,7 @@
                         </select>&nbsp;
                     </div>
                     <div class="col-sm-2" [class.ng-hide]="!(s.formData?.recalculationRestFrequencyType == 4 && s.formData?.recalculationRestFrequencyNthDayType == -2)">
-                        <select id="recalculationRestFrequencyOnDayType" class="form-control" [ngModel]="(s.formData?.recalculationRestFrequencyOnDayType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationRestFrequencyOnDayType', $event); s.loanproduct.interestRecalculationData.recalculationRestFrequencyOnDay.value = s.formData.recalculationRestFrequencyOnDayType" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let recalculationRestFrequencyOnDayType of s.interestRecalculationOnDayTypeOptions" [ngValue]="recalculationRestFrequencyOnDayType">{{ recalculationRestFrequencyOnDayType }}</option></select>&nbsp;
+                        <select id="recalculationRestFrequencyOnDayType" class="form-control" [ngModel]="(s.formData?.recalculationRestFrequencyOnDayType) ?? null" (ngModelChange)="s.$set?.('formData.recalculationRestFrequencyOnDayType', $event); s.loanproduct.interestRecalculationData.recalculationRestFrequencyOnDay.value = s.formData.recalculationRestFrequencyOnDayType" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.recalculationRestFrequencyOnDayType) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let recalculationRestFrequencyOnDayType of s.interestRecalculationOnDayTypeOptions" [ngValue]="recalculationRestFrequencyOnDayType">{{ recalculationRestFrequencyOnDayType }}</option></select>&nbsp;
                     </div>
                 </div>
             </div>
@@ -1038,14 +1038,14 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.fundsource') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="fundSourceAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.fundSourceAccountId) ?? null" (ngModelChange)="s.$set?.('formData.fundSourceAccountId', $event); s.loanproduct.accountingMappings.fundSourceAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.fundSourceAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                        <select id="fundSourceAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.fundSourceAccountId) ?? null" (ngModelChange)="s.$set?.('formData.fundSourceAccountId', $event); s.loanproduct.accountingMappings.fundSourceAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.fundSourceAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.fundSourceAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                         </select>
                     </div>
                     <label class="control-label col-sm-2">{{ ('label.input.loanportfolio') | translate }}
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.loanportfolio') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="loanPortfolioAccountId" class="form-control" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.loanPortfolioAccountId) ?? null" (ngModelChange)="s.$set?.('formData.loanPortfolioAccountId', $event); s.loanproduct.accountingMappings.loanPortfolioAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.loanPortfolioAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                        <select id="loanPortfolioAccountId" class="form-control" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.loanPortfolioAccountId) ?? null" (ngModelChange)="s.$set?.('formData.loanPortfolioAccountId', $event); s.loanproduct.accountingMappings.loanPortfolioAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.loanPortfolioAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.loanPortfolioAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1054,14 +1054,14 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.receivableinterest') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="receivableInterestAccountId" class="form-control" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.receivableInterestAccountId) ?? null" (ngModelChange)="s.$set?.('formData.receivableInterestAccountId', $event); s.loanproduct.accountingMappings.receivableInterestAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.receivableInterestAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                        <select id="receivableInterestAccountId" class="form-control" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.receivableInterestAccountId) ?? null" (ngModelChange)="s.$set?.('formData.receivableInterestAccountId', $event); s.loanproduct.accountingMappings.receivableInterestAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.receivableInterestAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.receivableInterestAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                         </select>
                     </div>
                     <label class="control-label col-sm-2">{{ ('label.input.receivablefees') | translate }}
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.receivablefees') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="receivableFeeAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.receivableFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.receivableFeeAccountId', $event); s.loanproduct.accountingMappings.receivableFeeAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.receivableFeeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                        <select id="receivableFeeAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.receivableFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.receivableFeeAccountId', $event); s.loanproduct.accountingMappings.receivableFeeAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.receivableFeeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.receivableFeeAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1070,7 +1070,7 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.receivablepenalties') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="receivablePenaltyAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.receivablePenaltyAccountId) ?? null" (ngModelChange)="s.$set?.('formData.receivablePenaltyAccountId', $event); s.loanproduct.accountingMappings.receivablePenaltyAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.receivablePenaltyAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                        <select id="receivablePenaltyAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.receivablePenaltyAccountId) ?? null" (ngModelChange)="s.$set?.('formData.receivablePenaltyAccountId', $event); s.loanproduct.accountingMappings.receivablePenaltyAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.receivablePenaltyAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.receivablePenaltyAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1079,7 +1079,7 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.transfersinsuspense') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="transfersInSuspenseAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.transfersInSuspenseAccountId) ?? null" (ngModelChange)="s.$set?.('formData.transfersInSuspenseAccountId', $event); s.loanproduct.accountingMappings.transfersInSuspenseAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.transfersInSuspenseAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                        <select id="transfersInSuspenseAccountId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.transfersInSuspenseAccountId) ?? null" (ngModelChange)="s.$set?.('formData.transfersInSuspenseAccountId', $event); s.loanproduct.accountingMappings.transfersInSuspenseAccount.name = s.formValue?.(s.assetAccountOptions,s.formData.transfersInSuspenseAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.transfersInSuspenseAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1090,14 +1090,14 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.incomefrominterest') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="interestOnLoanAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.interestOnLoanAccountId) ?? null" (ngModelChange)="s.$set?.('formData.interestOnLoanAccountId', $event); s.loanproduct.accountingMappings.interestOnLoanAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.interestOnLoanAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
+                        <select id="interestOnLoanAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.interestOnLoanAccountId) ?? null" (ngModelChange)="s.$set?.('formData.interestOnLoanAccountId', $event); s.loanproduct.accountingMappings.interestOnLoanAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.interestOnLoanAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.interestOnLoanAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
                         </select>
                     </div>
                     <label class="control-label col-sm-2">{{ ('label.input.incomefromfees') | translate }}
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.incomefromfees') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="incomeFromFeeAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromFeeAccountId', $event); s.loanproduct.accountingMappings.incomeFromFeeAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromFeeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
+                        <select id="incomeFromFeeAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromFeeAccountId', $event); s.loanproduct.accountingMappings.incomeFromFeeAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromFeeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.incomeFromFeeAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1106,14 +1106,14 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.incomefrompenalties') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="incomeFromPenaltyAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromPenaltyAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromPenaltyAccountId', $event); s.loanproduct.accountingMappings.incomeFromPenaltyAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromPenaltyAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
+                        <select id="incomeFromPenaltyAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromPenaltyAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromPenaltyAccountId', $event); s.loanproduct.accountingMappings.incomeFromPenaltyAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromPenaltyAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.incomeFromPenaltyAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
                         </select>
                     </div>
                     <label class="control-label col-sm-2">{{ ('label.input.recoverypayments') | translate }}
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.recoverypayments') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="incomeFromRecoveryAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromRecoveryAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromRecoveryAccountId', $event); s.loanproduct.accountingMappings.incomeFromRecoveryAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromRecoveryAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
+                        <select id="incomeFromRecoveryAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromRecoveryAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromRecoveryAccountId', $event); s.loanproduct.accountingMappings.incomeFromRecoveryAccount.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromRecoveryAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.incomeFromRecoveryAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1124,7 +1124,7 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.loseswrittenoff') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="writeOffAccountId" [mifosChosen]="s.expenseAccountOptions" [ngModel]="(s.formData?.writeOffAccountId) ?? null" (ngModelChange)="s.$set?.('formData.writeOffAccountId', $event); s.loanproduct.accountingMappings.writeOffAccount.name = s.formValue?.(s.expenseAccountOptions,s.formData.writeOffAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let expenseAccount of s.expenseAccountOptions" [ngValue]="expenseAccount?.id">{{ expenseAccount?.name }}</option>
+                        <select id="writeOffAccountId" [mifosChosen]="s.expenseAccountOptions" [ngModel]="(s.formData?.writeOffAccountId) ?? null" (ngModelChange)="s.$set?.('formData.writeOffAccountId', $event); s.loanproduct.accountingMappings.writeOffAccount.name = s.formValue?.(s.expenseAccountOptions,s.formData.writeOffAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.writeOffAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let expenseAccount of s.expenseAccountOptions" [ngValue]="expenseAccount?.id">{{ expenseAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1135,7 +1135,7 @@
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.overpaymentliability') | translate }}" container="body"></i>
                     </label>
                     <div class="col-sm-3">
-                        <select id="overpaymentLiabilityAccountId" [mifosChosen]="s.liabilityAccountOptions" [ngModel]="(s.formData?.overpaymentLiabilityAccountId) ?? null" (ngModelChange)="s.$set?.('formData.overpaymentLiabilityAccountId', $event); s.loanproduct.accountingMappings.overpaymentLiabilityAccount.name = s.formValue?.(s.liabilityAccountOptions,s.formData.overpaymentLiabilityAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let liabilityAccount of s.liabilityAccountOptions" [ngValue]="liabilityAccount?.id">{{ liabilityAccount?.name }}</option>
+                        <select id="overpaymentLiabilityAccountId" [mifosChosen]="s.liabilityAccountOptions" [ngModel]="(s.formData?.overpaymentLiabilityAccountId) ?? null" (ngModelChange)="s.$set?.('formData.overpaymentLiabilityAccountId', $event); s.loanproduct.accountingMappings.overpaymentLiabilityAccount.name = s.formValue?.(s.liabilityAccountOptions,s.formData.overpaymentLiabilityAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.overpaymentLiabilityAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let liabilityAccount of s.liabilityAccountOptions" [ngValue]="liabilityAccount?.id">{{ liabilityAccount?.name }}</option>
                         </select>
                     </div>
                 </div>
@@ -1158,12 +1158,12 @@
                         </tr>
                         <tr *ngFor="let configureFundOption of s.configureFundOptions; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td class="width30">
-                                <select id="configureFundOptions[{{ $index }}].paymentTypeId" class="form-control" [ngModel]="configureFundOption?.paymentTypeId" (ngModelChange)="configureFundOption.paymentTypeId = $event; s.loanproduct.paymentChannelToFundSourceMappings[$index].paymentType.name = s.formValue?.(configureFundOption.paymentTypeOptions,configureFundOption.paymentTypeId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let paymentType of configureFundOption?.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
+                                <select id="configureFundOptions[{{ $index }}].paymentTypeId" class="form-control" [ngModel]="configureFundOption?.paymentTypeId" (ngModelChange)="configureFundOption.paymentTypeId = $event; s.loanproduct.paymentChannelToFundSourceMappings[$index].paymentType.name = s.formValue?.(configureFundOption.paymentTypeOptions,configureFundOption.paymentTypeId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(configureFundOption?.paymentTypeId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let paymentType of configureFundOption?.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
                                 </select>
                             </td>
                             <td></td>
                             <td class="width30">
-                                <select id="configureFundOptions[{{ $index }}].fundSourceAccountId" [mifosChosen]="configureFundOption?.assetAccountOptions" [ngModel]="configureFundOption?.fundSourceAccountId" (ngModelChange)="configureFundOption.fundSourceAccountId = $event; s.loanproduct.paymentChannelToFundSourceMappings[$index].fundSourceAccount.name = s.formValue?.(configureFundOption.assetAccountOptions,configureFundOption.fundSourceAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of configureFundOption?.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                                <select id="configureFundOptions[{{ $index }}].fundSourceAccountId" [mifosChosen]="configureFundOption?.assetAccountOptions" [ngModel]="configureFundOption?.fundSourceAccountId" (ngModelChange)="configureFundOption.fundSourceAccountId = $event; s.loanproduct.paymentChannelToFundSourceMappings[$index].fundSourceAccount.name = s.formValue?.(configureFundOption.assetAccountOptions,configureFundOption.fundSourceAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(configureFundOption?.fundSourceAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of configureFundOption?.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                                 </select>
                             </td>
                             <td></td>
@@ -1186,12 +1186,12 @@
                         </tr>
                         <tr *ngFor="let specificMapping of s.specificIncomeAccountMapping; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td class="width30">
-                                <select id="specificIncomeAccountMapping[{{ $index }}].chargeId" class="form-control" [ngModel]="specificMapping?.chargeId" (ngModelChange)="specificMapping.chargeId = $event; s.loanproduct.feeToIncomeAccountMappings[$index].charge.name = s.formValue?.(s.chargeOptions,specificMapping.chargeId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let charge of s.chargeOptions" [ngValue]="charge?.id">{{ charge?.name }}</option>
+                                <select id="specificIncomeAccountMapping[{{ $index }}].chargeId" class="form-control" [ngModel]="specificMapping?.chargeId" (ngModelChange)="specificMapping.chargeId = $event; s.loanproduct.feeToIncomeAccountMappings[$index].charge.name = s.formValue?.(s.chargeOptions,specificMapping.chargeId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(specificMapping?.chargeId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let charge of s.chargeOptions" [ngValue]="charge?.id">{{ charge?.name }}</option>
                                 </select>
                             </td>
                             <td></td>
                             <td class="width30">
-                                <select id="specificIncomeAccountMapping[{{ $index }}].incomeAccountId" [mifosChosen]="s.incomeAndLiabilityAccountOptions" [ngModel]="specificMapping?.incomeAccountId" (ngModelChange)="specificMapping.incomeAccountId = $event; s.loanproduct.feeToIncomeAccountMappings[$index].incomeAccount.name = s.formValue?.(s.incomeAndLiabilityAccountOptions,specificMapping.incomeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let account of s.incomeAndLiabilityAccountOptions" [ngValue]="account?.id">{{ account?.name }}</option>
+                                <select id="specificIncomeAccountMapping[{{ $index }}].incomeAccountId" [mifosChosen]="s.incomeAndLiabilityAccountOptions" [ngModel]="specificMapping?.incomeAccountId" (ngModelChange)="specificMapping.incomeAccountId = $event; s.loanproduct.feeToIncomeAccountMappings[$index].incomeAccount.name = s.formValue?.(s.incomeAndLiabilityAccountOptions,specificMapping.incomeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(specificMapping?.incomeAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let account of s.incomeAndLiabilityAccountOptions" [ngValue]="account?.id">{{ account?.name }}</option>
                                 </select>
                             </td>
                             <td></td>
@@ -1214,12 +1214,12 @@
                         </tr>
                         <tr *ngFor="let penaltySpecificIncomeaccount of s.penaltySpecificIncomeaccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td class="width30">
-                                <select id="penaltySpecificIncomeaccounts[{{ $index }}].chargeId" class="form-control" [ngModel]="penaltySpecificIncomeaccount?.chargeId" (ngModelChange)="penaltySpecificIncomeaccount.chargeId = $event; s.loanproduct.penaltyToIncomeAccountMappings[$index].charge.name = s.formValue?.(s.penaltyOptions,penaltySpecificIncomeaccount.chargeId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let charge of s.penaltyOptions" [ngValue]="charge?.id">{{ charge?.name }}</option>
+                                <select id="penaltySpecificIncomeaccounts[{{ $index }}].chargeId" class="form-control" [ngModel]="penaltySpecificIncomeaccount?.chargeId" (ngModelChange)="penaltySpecificIncomeaccount.chargeId = $event; s.loanproduct.penaltyToIncomeAccountMappings[$index].charge.name = s.formValue?.(s.penaltyOptions,penaltySpecificIncomeaccount.chargeId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(penaltySpecificIncomeaccount?.chargeId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let charge of s.penaltyOptions" [ngValue]="charge?.id">{{ charge?.name }}</option>
                                 </select>
                             </td>
                             <td></td>
                             <td class="width30">
-                                <select id="penaltySpecificIncomeaccounts[{{ $index }}].incomeAccountId" class="form-control" [ngModel]="penaltySpecificIncomeaccount?.incomeAccountId" (ngModelChange)="penaltySpecificIncomeaccount.incomeAccountId = $event; s.loanproduct.penaltyToIncomeAccountMappings[$index].incomeAccount.name = s.formValue?.(s.incomeAccountOptions,penaltySpecificIncomeaccount.incomeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let account of s.incomeAccountOptions" [ngValue]="account?.id">{{ account?.name }}</option>
+                                <select id="penaltySpecificIncomeaccounts[{{ $index }}].incomeAccountId" class="form-control" [ngModel]="penaltySpecificIncomeaccount?.incomeAccountId" (ngModelChange)="penaltySpecificIncomeaccount.incomeAccountId = $event; s.loanproduct.penaltyToIncomeAccountMappings[$index].incomeAccount.name = s.formValue?.(s.incomeAccountOptions,penaltySpecificIncomeaccount.incomeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(penaltySpecificIncomeaccount?.incomeAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let account of s.incomeAccountOptions" [ngValue]="account?.id">{{ account?.name }}</option>
                                 </select>
                             </td>
                             <td></td>

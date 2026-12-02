@@ -3,6 +3,7 @@ import { LEGACY_RESOURCES as RESOURCES, LegacyResourceFactory, buildUrl, encodeU
 import { lateValidity } from '../../shared/late-validate.directive';
 import { S4_DEAD_ROUTES, S4_ROUTES, S4_SCREENS } from './s4-routes';
 import { NgjsEntriesPipe, NgjsPagePipe } from '../../shared/ngjs-pipes';
+import { PRODUCT_IMPORTS } from './product-imports';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { EmptyHrefDirective } from '../../shared/empty-href.directive';
@@ -151,5 +152,33 @@ describe('ng-show + ng-hide on one element (S9 backport)', () => {
     f.detectChanges();
     TestBed.tick();
     expect(el()).toBe(true);
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [PRODUCT_IMPORTS],
+  template: `<select id="sel" [ngModel]="model" (ngModelChange)="model = $event" [ngModelOptions]="{ standalone: true }">
+    <option *ngIf="model == null" [ngValue]="null" legacyUnknown></option>
+    <option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option>
+  </select>`,
+})
+class ProductSelectHostComponent {
+  model: unknown = undefined;
+  opts = [
+    { id: 1, name: 'A' },
+    { id: 2, name: 'B' },
+  ];
+}
+
+describe('S4 selects use AngularJS option values (shared LEGACY_SELECT)', () => {
+  it('renders `?` for the unknown option and `number:<id>` for ngOptions values, model stays typed', () => {
+    const f = TestBed.createComponent(ProductSelectHostComponent);
+    f.detectChanges();
+    const sel = f.nativeElement.querySelector('#sel') as HTMLSelectElement;
+    expect([...sel.options].map((o) => o.value)).toEqual(['?', 'number:1', 'number:2']);
+    sel.value = 'number:2';
+    sel.dispatchEvent(new Event('change'));
+    expect(f.componentInstance.model).toBe(2);
   });
 });

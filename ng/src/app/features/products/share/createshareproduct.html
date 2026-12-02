@@ -68,7 +68,7 @@
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.currency') | translate }}" container="body"></i>
                         </label>
                         <div class="col-sm-2">
-                            <select id="currencyCode" class="form-control" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event); s.shareproduct.currency.name = s.formValue?.(s.product.currencyOptions,s.formData.currencyCode,'code','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let currency of s.product?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option>
+                            <select id="currencyCode" class="form-control" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event); s.shareproduct.currency.name = s.formValue?.(s.product.currencyOptions,s.formData.currencyCode,'code','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.currencyCode) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let currency of s.product?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option>
                             </select>
                         </div>
                         <label class="control-label col-sm-2 col-sm-offset-2">{{ ('label.input.decimalplaces') | translate }}
@@ -357,7 +357,7 @@
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharereference') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
-                                <select id="shareReferenceId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.shareReferenceId) ?? null" (ngModelChange)="s.$set?.('formData.shareReferenceId', $event); s.shareproduct.accountingMappings.shareReferenceId.name = s.formValue?.(s.assetAccountOptions,s.formData.shareReferenceId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
+                                <select id="shareReferenceId" [mifosChosen]="s.assetAccountOptions" [ngModel]="(s.formData?.shareReferenceId) ?? null" (ngModelChange)="s.$set?.('formData.shareReferenceId', $event); s.shareproduct.accountingMappings.shareReferenceId.name = s.formValue?.(s.assetAccountOptions,s.formData.shareReferenceId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.shareReferenceId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let assetAccount of s.assetAccountOptions" [ngValue]="assetAccount?.id">{{ assetAccount?.name }}</option>
                                 </select>
                             </div>
                         </div>
@@ -368,7 +368,7 @@
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharecontrol') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
-                                <select id="shareSuspenseId" [mifosChosen]="s.liabilityAccountOptions" [ngModel]="(s.formData?.shareSuspenseId) ?? null" (ngModelChange)="s.$set?.('formData.shareSuspenseId', $event); s.shareproduct.accountingMappings.shareSuspenseId.name = s.formValue?.(s.liabilityAccountOptions,s.formData.shareSuspenseId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let liabilityAccount of s.liabilityAccountOptions" [ngValue]="liabilityAccount?.id">{{ liabilityAccount?.name }}</option>
+                                <select id="shareSuspenseId" [mifosChosen]="s.liabilityAccountOptions" [ngModel]="(s.formData?.shareSuspenseId) ?? null" (ngModelChange)="s.$set?.('formData.shareSuspenseId', $event); s.shareproduct.accountingMappings.shareSuspenseId.name = s.formValue?.(s.liabilityAccountOptions,s.formData.shareSuspenseId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.shareSuspenseId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let liabilityAccount of s.liabilityAccountOptions" [ngValue]="liabilityAccount?.id">{{ liabilityAccount?.name }}</option>
                                 </select>
                             </div>
                         </div>
@@ -379,7 +379,7 @@
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.equityaccount') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
-                                <select id="shareEquityId" [mifosChosen]="s.equityAccountOptions" [ngModel]="(s.formData?.shareEquityId) ?? null" (ngModelChange)="s.$set?.('formData.shareEquityId', $event); s.shareproduct.accountingMappings.shareEquityId.name = s.formValue?.(s.equityAccountOptions,s.formData.shareEquityId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let expenseAccount of s.equityAccountOptions" [ngValue]="expenseAccount?.id">{{ expenseAccount?.name }}</option>
+                                <select id="shareEquityId" [mifosChosen]="s.equityAccountOptions" [ngModel]="(s.formData?.shareEquityId) ?? null" (ngModelChange)="s.$set?.('formData.shareEquityId', $event); s.shareproduct.accountingMappings.shareEquityId.name = s.formValue?.(s.equityAccountOptions,s.formData.shareEquityId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.shareEquityId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let expenseAccount of s.equityAccountOptions" [ngValue]="expenseAccount?.id">{{ expenseAccount?.name }}</option>
                                 </select>
                             </div>
                         </div>
@@ -390,7 +390,7 @@
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.incomefromfees') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
-                                <select id="incomeFromFeeAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromFeeAccountId', $event); s.shareproduct.accountingMappings.incomeFromFeeAccountId.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromFeeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
+                                <select id="incomeFromFeeAccountId" [mifosChosen]="s.incomeAccountOptions" [ngModel]="(s.formData?.incomeFromFeeAccountId) ?? null" (ngModelChange)="s.$set?.('formData.incomeFromFeeAccountId', $event); s.shareproduct.accountingMappings.incomeFromFeeAccountId.name = s.formValue?.(s.incomeAccountOptions,s.formData.incomeFromFeeAccountId,'id','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngIf="(s.formData?.incomeFromFeeAccountId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let incomeAccount of s.incomeAccountOptions" [ngValue]="incomeAccount?.id">{{ incomeAccount?.name }}</option>
                                 </select>
                             </div>
                         </div>

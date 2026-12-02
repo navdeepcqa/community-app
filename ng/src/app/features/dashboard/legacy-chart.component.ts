@@ -55,6 +55,10 @@ export class LegacyChartComponent implements OnInit, OnDestroy {
       return;
     }
     this.host.nativeElement.appendChild(element);
+    if (typeof (window as Any).nv === 'undefined' || typeof (window as Any).d3 === 'undefined') {
+      // d3/nvd3 come from the global scripts bundle; without them the markup stays as an empty chart.
+      return;
+    }
     const name = normalizeAttr(element.tagName.toLowerCase());
     const spec = NVD3_DIRECTIVES[name];
     if (!spec) {

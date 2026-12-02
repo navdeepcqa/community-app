@@ -496,32 +496,14 @@ describe('screens', () => {
     fixture.destroy();
   });
 
-  it('legacy chart wrapper compiles the directive into an isolated scope', () => {
-    const compiled: string[] = [];
-    const childScope = { $destroy: vi.fn() };
-    const bridge = TestBed.inject(LegacyBridgeService);
-    const services: Record<string, unknown> = {
-      $rootScope: { $$phase: '$digest', $new: () => childScope },
-      $compile: (el: unknown) => {
-        compiled.push(String(el));
-        return () => document.createElement('div');
-      },
-    };
-    bridge.attach({ get: (n: string) => services[n] });
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (window as any).angular = { element: (x: unknown) => (typeof x === 'string' ? x : { append: vi.fn() }) };
+  it('legacy chart wrapper runs the nvd3 directive natively with the markup bindings', () => {
     const fixture = TestBed.createComponent(LegacyChartComponent);
-    fixture.componentRef.setInput('markup', '<nvd3-pie-chart></nvd3-pie-chart>');
-    fixture.componentRef.setInput('scopeValues', { data: [1] });
+    fixture.componentRef.setInput('markup', '<nvd3-pie-chart data="data" id="pie-spec" height="300"><svg height="300"></svg></nvd3-pie-chart>');
+    fixture.componentRef.setInput('scopeValues', { data: [] });
     fixture.detectChanges();
-    expect(compiled[0]).toContain('nvd3-pie-chart');
-    expect((childScope as Record<string, unknown>)['data']).toEqual([1]);
-    fixture.componentRef.setInput('scopeValues', { data: [2] });
-    fixture.detectChanges();
-    fixture.destroy();
-    expect(childScope.$destroy).toHaveBeenCalled();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    delete (window as any).angular;
+    const el = (fixture.nativeElement as HTMLElement).querySelector('nvd3-pie-chart');
+    expect(el?.id).toBe('pie-spec');
+    expect(el?.querySelector('svg')?.getAttribute('height')).toBe('300');
   });
 
   it('change-password dialog without logout when another user', () => {

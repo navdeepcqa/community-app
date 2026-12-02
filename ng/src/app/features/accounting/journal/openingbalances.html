@@ -15,14 +15,14 @@
                     <label class="control-label col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" mifosLateValidate [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                        <select [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" mifosLateValidate [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             
                         </select>
                     </div>
                     <mifos-form-validate [control]="openingbalancesform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['openingbalancesform'] || openingbalancesform?.submitted)" />
                     <label class="control-label col-sm-2">{{ ('label.input.currency') | translate }}&nbsp;<span class="required">*</span></label>
                     <div class="col-sm-3">
-                        <select id="currencyCode" name="currency" class="form-control" required [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [compareWith]="$cmp"><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
+                        <select id="currencyCode" name="currency" class="form-control" required [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
                         </select>
                     </div>
                     <div class="col-md-offset-3 center">

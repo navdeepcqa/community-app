@@ -74,6 +74,7 @@ for p in glob.glob('*/*.html'):
 p = 'gl-accounts/acc-coa.ctrl.ts'
 s = open(p).read()
 s = s.replace('arguments.callee(', 'scope.deepCopy(')
-s = s.replace('// (see legacy-screen.ts).', '// (see legacy-screen.ts). Strict mode (ES module): `arguments.callee` in deepCopy is replaced by `scope.deepCopy`.', 1)
+if 'Strict mode (ES module)' not in s:
+    s = s.replace('// (see legacy-screen.ts).', '// (see legacy-screen.ts). Strict mode (ES module): `arguments.callee` in deepCopy is replaced by `scope.deepCopy`.', 1)
 open(p, 'w').write(s)
 print('fix-s8.py done')

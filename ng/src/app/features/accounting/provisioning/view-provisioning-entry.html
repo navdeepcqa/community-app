@@ -20,18 +20,18 @@
                     <hr>
                     <div class="form-group">
                         <div class="col-sm-3">
-                            <select id="offices" [mifosChosen]="s.offices" class="form-control" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                            <select id="offices" [mifosChosen]="s.offices" class="form-control" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                                 
                             </select>
                         </div>
                         <div class="col-sm-3">
-                            <select id="loanproducts" [mifosChosen]="s.loanproducts" class="form-control" [ngModel]="(s.formData?.loanproductId) ?? null" (ngModelChange)="s.$set?.('formData.loanproductId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectloanproduct') | translate }}</option><option *ngFor="let loanproduct of s.loanproducts" [ngValue]="loanproduct?.id">{{ loanproduct?.name }}</option>
+                            <select id="loanproducts" [mifosChosen]="s.loanproducts" class="form-control" [ngModel]="(s.formData?.loanproductId) ?? null" (ngModelChange)="s.$set?.('formData.loanproductId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectloanproduct') | translate }}</option><option *ngFor="let loanproduct of s.loanproducts" [ngValue]="loanproduct?.id">{{ loanproduct?.name }}</option>
                                 
                             </select>
                         </div>
 
                         <div class="col-sm-3">
-                            <select id="provisioningcategories" [mifosChosen]="s.provisioningcategories" class="form-control" [ngModel]="(s.formData?.categoryId) ?? null" (ngModelChange)="s.$set?.('formData.categoryId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectprovisioningcategory') | translate }}</option><option *ngFor="let category of s.provisioningcategories" [ngValue]="category?.id">{{ category?.categoryName }}</option>
+                            <select id="provisioningcategories" [mifosChosen]="s.provisioningcategories" class="form-control" [ngModel]="(s.formData?.categoryId) ?? null" (ngModelChange)="s.$set?.('formData.categoryId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectprovisioningcategory') | translate }}</option><option *ngFor="let category of s.provisioningcategories" [ngValue]="category?.id">{{ category?.categoryName }}</option>
                                 
                             </select>
                         </div>

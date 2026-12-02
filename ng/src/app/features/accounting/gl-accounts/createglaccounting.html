@@ -12,12 +12,12 @@
                 <label class="control-label col-sm-2 " for="type">{{ ('label.input.accounttype') | translate }}
                         </label>
                 <div class="col-sm-2">
-                    <select id="type" class="form-control" required="required" [ngModel]="(s.formData?.type) ?? null" (ngModelChange)="s.$set?.('formData.type', $event); s.changeType?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let accountType of s.accountTypes" [ngValue]="accountType?.id">{{ (accountType?.code) | translate }}</option>
+                    <select id="type" class="form-control" required="required" [ngModel]="(s.formData?.type) ?? null" (ngModelChange)="s.$set?.('formData.type', $event); s.changeType?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountType of s.accountTypes" [ngValue]="accountType?.id">{{ (accountType?.code) | translate }}</option>
                     </select>
                 </div>
                 <label class="control-label col-sm-4" for="parentId">{{ ('label.input.parent') | translate }}</label>
                 <div class="col-sm-2">
-                    <select id="parentId" class="form-control" [ngModel]="(s.formData?.parentId) ?? null" (ngModelChange)="s.$set?.('formData.parentId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectparent') | translate }}</option><option *ngFor="let headerType of s.headerTypes" [ngValue]="headerType?.id">{{ headerType?.name }}</option>
+                    <select id="parentId" class="form-control" [ngModel]="(s.formData?.parentId) ?? null" (ngModelChange)="s.$set?.('formData.parentId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectparent') | translate }}</option><option *ngFor="let headerType of s.headerTypes" [ngValue]="headerType?.id">{{ headerType?.name }}</option>
                         
                     </select>
                 </div>
@@ -48,7 +48,7 @@
                 </div>
                 <label class="control-label col-sm-4 " for="tagId">{{ ('label.input.tag') | translate }}</label>
                 <div class="col-sm-2">
-                    <select id="tagId" class="form-control" [ngModel]="(s.formData?.tagId) ?? null" (ngModelChange)="s.$set?.('formData.tagId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selecttag') | translate }}</option><option *ngFor="let type of s.types" [ngValue]="type?.id">{{ type?.name }}</option>
+                    <select id="tagId" class="form-control" [ngModel]="(s.formData?.tagId) ?? null" (ngModelChange)="s.$set?.('formData.tagId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selecttag') | translate }}</option><option *ngFor="let type of s.types" [ngValue]="type?.id">{{ type?.name }}</option>
                         
                     </select>          </div>
             </div>

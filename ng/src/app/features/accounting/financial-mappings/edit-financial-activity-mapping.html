@@ -18,7 +18,7 @@
                         <label class="control-label col-sm-2">{{ ('label.input.financial.activity.type') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="financialActivityId" class="form-control" [ngModel]="(s.formData?.financialActivityId) ?? null" (ngModelChange)="s.$set?.('formData.financialActivityId', $event); s.updateActivityOptions?.(s.formData.financialActivityId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let activityOption of s.financialActivityOptions" [ngValue]="activityOption?.id">{{ (activityOption?.name) | translate }}</option>
+                            <select id="financialActivityId" class="form-control" [ngModel]="(s.formData?.financialActivityId) ?? null" (ngModelChange)="s.$set?.('formData.financialActivityId', $event); s.updateActivityOptions?.(s.formData.financialActivityId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let activityOption of s.financialActivityOptions" [ngValue]="activityOption?.id">{{ (activityOption?.name) | translate }}</option>
                             </select>
                         </div>
                     </div>
@@ -26,7 +26,7 @@
                         <label class="control-label col-sm-2">{{ ('label.input.account') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select [mifosChosen]="s.accountOptions" id="glAccountId" class="form-control" [ngModel]="(s.formData?.glAccountId) ?? null" (ngModelChange)="s.$set?.('formData.glAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let account of s.accountOptions" [ngValue]="account?.id">{{ (account?.name +'('+ account?.glCode +')') }}</option>
+                            <select [mifosChosen]="s.accountOptions" id="glAccountId" class="form-control" [ngModel]="(s.formData?.glAccountId) ?? null" (ngModelChange)="s.$set?.('formData.glAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let account of s.accountOptions" [ngValue]="account?.id">{{ (account?.name +'('+ account?.glCode +')') }}</option>
                             </select>
                         </div>
                     </div>

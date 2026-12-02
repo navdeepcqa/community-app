@@ -16,13 +16,13 @@
                         <label class="control-label col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select [mifosChosen]="s.offices" id="officeId" class="form-control" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                            <select [mifosChosen]="s.offices" id="officeId" class="form-control" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             </select>
                         </div>
                         <label class="control-label col-sm-2">{{ ('label.input.accountingrules') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select [mifosChosen]="s.rules" id="rule" name="rule" class="form-control" required [ngModel]="(s.formData?.rule) ?? null" (ngModelChange)="s.$set?.('formData.rule', $event); s.resetCrAndDb?.(s.formData.rule)" [compareWith]="$cmp"><option [ngValue]="null" class="displaynone">{{ ('label.selectaccountingrule') | translate }}</option><option *ngFor="let rule of s.rules" [ngValue]="rule">{{ rule?.name }}</option>
+                            <select [mifosChosen]="s.rules" id="rule" name="rule" class="form-control" required [ngModel]="(s.formData?.rule) ?? null" (ngModelChange)="s.$set?.('formData.rule', $event); s.resetCrAndDb?.(s.formData.rule)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectaccountingrule') | translate }}</option><option *ngFor="let rule of s.rules" [ngValue]="rule">{{ rule?.name }}</option>
                                 
                             </select>
                         </div>
@@ -34,7 +34,7 @@
                         <label class="control-label col-sm-2">{{ ('label.input.currency') | translate }}&nbsp;<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="currencyCode" name="currency" class="form-control" required [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [compareWith]="$cmp"><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
+                            <select id="currencyCode" name="currency" class="form-control" required [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
                             </select>
                         </div>
                         <div class="col-sm-3">
@@ -48,7 +48,7 @@
                                 <a (click)="s.addDebitAccount?.(); null" [class.ng-hide]="!(s.allowDebitEntries)">&nbsp;<i class="fa fa-plus "></i></a>
                             </h4>
                             <div *ngFor="let dbAccount of s.formData?.dbAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-inline paddedbottom10">
-                                <select (mifosInit)="dbAccount.select = s.rule?.debitAccounts?.[0]" class="input-sm form-control" [ngModel]="(dbAccount?.select) ?? null" (ngModelChange)="dbAccount.select = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let debitAccount of s.rule?.debitAccounts" [ngValue]="debitAccount">{{ debitAccount?.name }}</option>
+                                <select (mifosInit)="dbAccount.select = s.rule?.debitAccounts?.[0]" class="input-sm form-control" [ngModel]="(dbAccount?.select) ?? null" (ngModelChange)="dbAccount.select = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let debitAccount of s.rule?.debitAccounts" [ngValue]="debitAccount">{{ debitAccount?.name }}</option>
                                 </select>
 
                                 <input id="debits[{{ $index }}]" type="text" [name]="'debits_' + $index" class="input-sm form-control" mifosNumberFormat required mifosLateValidate [ngModel]="dbAccount?.debitAmount" (ngModelChange)="dbAccount.debitAmount = $event">
@@ -60,7 +60,7 @@
                                 <a (click)="s.addCrAccount?.(); null" [class.ng-hide]="!(s.allowCreditEntries)">&nbsp;<i class="fa fa-plus "></i></a>
                             </h4>
                           <div *ngFor="let crAccount of s.formData?.crAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-inline paddedbottom10">
-                              <select (mifosInit)="crAccount.select = s.rule?.creditAccounts?.[0]" class="input-sm form-control" [ngModel]="(crAccount?.select) ?? null" (ngModelChange)="crAccount.select = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let creditAccount of s.formData?.rule?.creditAccounts" [ngValue]="creditAccount">{{ creditAccount?.name }}</option>
+                              <select (mifosInit)="crAccount.select = s.rule?.creditAccounts?.[0]" class="input-sm form-control" [ngModel]="(crAccount?.select) ?? null" (ngModelChange)="crAccount.select = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let creditAccount of s.formData?.rule?.creditAccounts" [ngValue]="creditAccount">{{ creditAccount?.name }}</option>
                               </select>
 
                               <input id="credits[{{ $index }}]" type="text" [name]="'credits_' + $index" class="input-sm form-control" mifosNumberFormat required mifosLateValidate [ngModel]="crAccount?.crAmount" (ngModelChange)="crAccount.crAmount = $event">
@@ -98,7 +98,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="paymentTypeId" class="form-control ng-pristine ng-valid" [ngModel]="(s.formData?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('formData.paymentTypeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
+                                <select id="paymentTypeId" class="form-control ng-pristine ng-valid" [ngModel]="(s.formData?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('formData.paymentTypeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
                                 </select>
                             </div>
                             <label class="control-label col-sm-2" for="accountNumber">{{ ('label.input.accnum') | translate }}</label>

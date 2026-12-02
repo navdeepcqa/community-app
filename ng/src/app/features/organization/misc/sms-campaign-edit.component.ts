@@ -366,7 +366,7 @@ interface WizardStep {
                             <div class="form-group info">
                               <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                               <div class="col-sm-3">
-                                <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [(ngModel)]="rp.formData[p.inputName]" class="form-control input-xlarge" required (ngModelChange)="getDependencies(p)">
+                                <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [attr.name]="p.inputName" [name]="p.inputName" [(ngModel)]="rp.formData[p.inputName]" class="form-control input-xlarge" required (ngModelChange)="getDependencies(p)">
                                   <option [ngValue]="undefined">--{{ 'label.menu.selectone' | translate }}--</option>
                                   @for (o of p.selectOptions ?? []; track $index) {
                                     <option [ngValue]="o.id">{{ o.name }}</option>
@@ -381,7 +381,7 @@ interface WizardStep {
                             <div class="form-group info">
                               <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                               <div class="col-sm-3">
-                                <input [id]="p.inputName" [name]="p.inputName" type="text" [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
+                                <input [id]="p.inputName" [attr.name]="p.inputName" [name]="p.inputName" type="text" [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
                               </div>
                               <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
                               <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
@@ -391,7 +391,7 @@ interface WizardStep {
                             <div class="form-group info">
                               <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                               <div class="col-sm-3">
-                                <input [id]="p.inputName" [name]="p.inputName" type="text" mifosDatePop [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
+                                <input [id]="p.inputName" [attr.name]="p.inputName" [name]="p.inputName" type="text" mifosDatePop [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
                               </div>
                               <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
                               <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
@@ -770,7 +770,7 @@ export class SmsCampaignCreateComponent implements OnInit {
                   <div class="form-group info">
                     <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                     <div class="col-sm-3">
-                      <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [ngModel]="rp.formData[p.inputName]" class="form-control input-xlarge" disabled>
+                      <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [attr.name]="p.inputName" [name]="p.inputName" [ngModel]="rp.formData[p.inputName]" class="form-control input-xlarge" disabled>
                         <option [ngValue]="undefined">--{{ 'label.menu.selectone' | translate }}--</option>
                         @for (o of p.selectOptions ?? []; track $index) {
                           <option [ngValue]="'' + o.id">{{ o.name }}</option>
@@ -785,7 +785,7 @@ export class SmsCampaignCreateComponent implements OnInit {
                   <div class="form-group info">
                     <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                     <div class="col-sm-3">
-                      <input [id]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
+                      <input [id]="p.inputName" [attr.name]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
                     </div>
                               <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
                               <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
@@ -795,7 +795,7 @@ export class SmsCampaignCreateComponent implements OnInit {
                   <div class="form-group info">
                     <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                     <div class="col-sm-3">
-                      <input [id]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
+                      <input [id]="p.inputName" [attr.name]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
                     </div>
                               <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
                               <span><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>

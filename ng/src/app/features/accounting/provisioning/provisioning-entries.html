@@ -28,7 +28,7 @@
                     <td>{{ entryObject?.createdUser }}</td>
                     <td>{{ (entryObject?.createdDate) | ngjs:'DateFormat' }}</td>
 
-                    <td><input type="checkbox" [name]="'name1_' + $index" disabled ng-model="entryObject.journalEntry" [ngModel]="entryObject?.journalEntry" (ngModelChange)="entryObject.journalEntry = $event" />&nbsp;</td>
+                    <td><input type="checkbox" [attr.name]="'name1'" [name]="'name1_' + $index" disabled ng-model="entryObject.journalEntry" [ngModel]="entryObject?.journalEntry" (ngModelChange)="entryObject.journalEntry = $event" />&nbsp;</td>
                     <td>
                         <button class="btn btn-info" id="viewreport" (click)="s.routeTo?.(entryObject.id); null" type="submit" name="viewreport">
                             <i class="fa fa-eye"></i>&nbsp;&nbsp;{{ ('label.button.view') | translate }}

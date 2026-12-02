@@ -67,8 +67,8 @@
                         </td>
                         <td>{{ gl?.glAccountCode }}</td>
                         <td>{{ gl?.glAccountName }}</td>
-                        <td><input type="text" [name]="'debits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.debit" [ngModel]="gl?.debit" (ngModelChange)="gl.debit = $event; s.keyPress?.()" /></td>
-                        <td><input type="text" [name]="'credits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.credit" [ngModel]="gl?.credit" (ngModelChange)="gl.credit = $event; s.keyPress?.()" /></td>
+                        <td><input type="text" [attr.name]="'debits' + $index" [name]="'debits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.debit" [ngModel]="gl?.debit" (ngModelChange)="gl.debit = $event; s.keyPress?.()" /></td>
+                        <td><input type="text" [attr.name]="'credits' + $index" [name]="'credits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.credit" [ngModel]="gl?.credit" (ngModelChange)="gl.credit = $event; s.keyPress?.()" /></td>
                     </tr>
                     </tbody>
                 </table>

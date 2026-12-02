@@ -236,7 +236,7 @@ export class ProvisioningViewComponent implements OnInit {
                   >{{ 'label.input.provisioningcriteria' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <input [name]="isEdit() ? 'criteriaName' : 'name'" type="text" [id]="isEdit() ? 'criteriaName' : 'name'" [(ngModel)]="criteriaName" #nameCtl="ngModel" class="form-control" required />
+                  <input [attr.name]="isEdit() ? 'criteriaName' : 'name'" [name]="isEdit() ? 'criteriaName' : 'name'" type="text" [id]="isEdit() ? 'criteriaName' : 'name'" [(ngModel)]="criteriaName" #nameCtl="ngModel" class="form-control" required />
                 </div>
                 <div class="col-sm-3">
                   <mifos-form-validate [control]="nameCtl.control" [submitted]="attempted()" />
@@ -283,19 +283,19 @@ export class ProvisioningViewComponent implements OnInit {
                   <tr>
                     <td>{{ c.categoryName }}</td>
                     <td>
-                      <input ng-model="provisioningcategory.minAge" id="minAge" [name]="'minAge' + i" class="form-control" type="text" [(ngModel)]="c.minAge" #minCtl="ngModel" [attr.placeholder]="'label.input.indays' | translate" [attr.aria-label]="'label.heading.minimumage' | translate" mifosNumberFormat required (focus)="doFocus(i)" />
+                      <input ng-model="provisioningcategory.minAge" id="minAge" [attr.name]="'minAge'" [name]="'minAge' + i" class="form-control" type="text" [(ngModel)]="c.minAge" #minCtl="ngModel" [attr.placeholder]="'label.input.indays' | translate" [attr.aria-label]="'label.heading.minimumage' | translate" mifosNumberFormat required (focus)="doFocus(i)" />
                       <span class="error" [class.ng-hide]="!(attempted() && minCtl.errors?.['required'])">{{ 'label.requirefield' | translate }}</span>
                     </td>
                     <td>
-                      <input ng-model="provisioningcategory.maxAge" id="maxAge" [name]="'maxAge' + i" class="form-control" type="text" [(ngModel)]="c.maxAge" #maxCtl="ngModel" [attr.placeholder]="'label.input.indays' | translate" [attr.aria-label]="'label.heading.maximumage' | translate" mifosNumberFormat required />
+                      <input ng-model="provisioningcategory.maxAge" id="maxAge" [attr.name]="'maxAge'" [name]="'maxAge' + i" class="form-control" type="text" [(ngModel)]="c.maxAge" #maxCtl="ngModel" [attr.placeholder]="'label.input.indays' | translate" [attr.aria-label]="'label.heading.maximumage' | translate" mifosNumberFormat required />
                       <span class="error" [class.ng-hide]="!(attempted() && maxCtl.errors?.['required'])">{{ 'label.requirefield' | translate }}</span>
                     </td>
                     <td>
-                      <input ng-model="provisioningcategory.provisioningPercentage" id="percentage" [name]="'percentage' + i" class="form-control" type="text" [(ngModel)]="c.provisioningPercentage" #pctCtl="ngModel" [attr.placeholder]="'label.input.amount' | translate" [attr.aria-label]="'label.heading.provisioningpercentage' | translate" mifosNumberFormat required />
+                      <input ng-model="provisioningcategory.provisioningPercentage" id="percentage" [attr.name]="'percentage'" [name]="'percentage' + i" class="form-control" type="text" [(ngModel)]="c.provisioningPercentage" #pctCtl="ngModel" [attr.placeholder]="'label.input.amount' | translate" [attr.aria-label]="'label.heading.provisioningpercentage' | translate" mifosNumberFormat required />
                       <span class="error" [class.ng-hide]="!(attempted() && pctCtl.errors?.['required'])">{{ 'label.requirefield' | translate }}</span>
                     </td>
                     <td>
-                      <select ng-model="provisioningcategory.liabilityAccount" id="liabilitaccont" [name]="'liabilitaccont' + i" [(ngModel)]="c.liabilityAccount" #liaCtl="ngModel" class="form-control" required [attr.aria-label]="'label.heading.provisioningliabilityaccount' | translate">
+                      <select ng-model="provisioningcategory.liabilityAccount" id="liabilitaccont" [attr.name]="'liabilitaccont'" [name]="'liabilitaccont' + i" [(ngModel)]="c.liabilityAccount" #liaCtl="ngModel" class="form-control" required [attr.aria-label]="'label.heading.provisioningliabilityaccount' | translate">
                         <option [ngValue]="undefined">{{ 'label.selectliabilitiaccount' | translate }}</option>
                         @for (a of liability(); track a.id) {
                           <option [ngValue]="a.id">{{ a.name }}</option>
@@ -304,7 +304,7 @@ export class ProvisioningViewComponent implements OnInit {
                       <span class="error" [class.ng-hide]="!(attempted() && liaCtl.errors?.['required'])">{{ 'label.requirefield' | translate }}</span>
                     </td>
                     <td>
-                      <select ng-model="provisioningcategory.expenseAccount" id="expenseaccount" [name]="'expenseaccount' + i" [(ngModel)]="c.expenseAccount" #expCtl="ngModel" class="form-control" required [attr.aria-label]="'label.heading.provisioningexpenseaccount' | translate">
+                      <select ng-model="provisioningcategory.expenseAccount" id="expenseaccount" [attr.name]="'expenseaccount'" [name]="'expenseaccount' + i" [(ngModel)]="c.expenseAccount" #expCtl="ngModel" class="form-control" required [attr.aria-label]="'label.heading.provisioningexpenseaccount' | translate">
                         <option [ngValue]="undefined">{{ 'label.selectexpenseaccount' | translate }}</option>
                         @for (a of expense(); track a.id) {
                           <option [ngValue]="a.id">{{ a.name }}</option>

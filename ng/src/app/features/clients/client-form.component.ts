@@ -114,7 +114,7 @@ const ADDRESS_FIELDS = [
                       </label>
                       <div class="col-sm-3">
                         <div [class.ng-hide]="forceOffice() !== null">
-                          <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" chosen="offices" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [(ngModel)]="formData.officeId" class="form-control"
+                          <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" chosen="offices" [mifosChosen]="offices()" id="officeId" [attr.name]="'officeId'" [name]="'officeId'" [(ngModel)]="formData.officeId" class="form-control"
                             (ngModelChange)="changeOffice($event)">
                             @for (office of offices(); track office.id) {
                               <option [ngValue]="office.id">{{ office.name }}</option>
@@ -127,7 +127,7 @@ const ADDRESS_FIELDS = [
                       </div>
                       <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
                       <div class="col-sm-3">
-                        <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffs" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                        <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                           <option [ngValue]="null">--{{ 'label.menu.selectloanofficer' | translate }}--</option>
                           @for (staff of staffs(); track staff.id) {
                             <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -138,7 +138,7 @@ const ADDRESS_FIELDS = [
                     <div class="form-group">
                       <label class="control-label col-sm-2">{{ 'label.input.legalForm' | translate }}<span class="required">*</span></label>
                       <div class="col-sm-3">
-                        <select ng-model="formData.legalFormId" mifosNgOptions [compareWith]="eq" id="legalFormId" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
+                        <select ng-model="formData.legalFormId" mifosNgOptions [compareWith]="eq" id="legalFormId" [attr.name]="'legalFormId'" [name]="'legalFormId'" [(ngModel)]="formData.legalFormId" class="form-control"
                           (ngModelChange)="displayPersonOrNonPersonOptions($event)">
                           <option [ngValue]="null">--{{ 'label.menu.legalForm' | translate }}--</option>
                           @for (legalForm of t().clientLegalFormOptions ?? []; track legalForm.id) {
@@ -179,7 +179,7 @@ const ADDRESS_FIELDS = [
                         <label class="control-label col-sm-2" for="isStaff">{{ 'label.input.isStaff' | translate }}</label>
                         <div class="col-sm-3">
                           <label class="checkbox">
-                            <input ng-model="formData.isStaff" type="checkbox" id="isStaff" [name]="'isStaff'" [(ngModel)]="formData.isStaff" />
+                            <input ng-model="formData.isStaff" type="checkbox" id="isStaff" [attr.name]="'isStaff'" [name]="'isStaff'" [(ngModel)]="formData.isStaff" />
                           </label>
                         </div>
                       </div>
@@ -236,7 +236,7 @@ const ADDRESS_FIELDS = [
                       @if (!showNonPersonOptions()) {
                         <label class="control-label col-sm-2">{{ 'label.input.gender' | translate }}</label>
                         <div class="col-sm-3">
-                          <select ng-model="formData.genderId" mifosNgOptions [compareWith]="eq" id="genderId" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
+                          <select ng-model="formData.genderId" mifosNgOptions [compareWith]="eq" id="genderId" [attr.name]="'genderId'" [name]="'genderId'" [(ngModel)]="formData.genderId" class="form-control">
                             <option [ngValue]="null">--{{ 'label.menu.gender' | translate }}--</option>
                             @for (gender of t().genderOptions ?? []; track gender.id) {
                               <option [ngValue]="gender.id">{{ gender.name }}</option>
@@ -255,7 +255,7 @@ const ADDRESS_FIELDS = [
                     <div class="form-group">
                       <label class="control-label col-sm-2">{{ 'label.input.clienttype' | translate }}</label>
                       <div class="col-sm-3">
-                        <select ng-model="formData.clientTypeId" mifosNgOptions [compareWith]="eq" id="clienttypeId" [name]="'clienttypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
+                        <select ng-model="formData.clientTypeId" mifosNgOptions [compareWith]="eq" id="clienttypeId" [attr.name]="'clienttypeId'" [name]="'clienttypeId'" [(ngModel)]="formData.clientTypeId" class="form-control">
                           <option [ngValue]="null">--{{ 'label.menu.clienttype' | translate }}--</option>
                           @for (clienttype of t().clientTypeOptions ?? []; track clienttype.id) {
                             <option [ngValue]="clienttype.id">{{ clienttype.name }}</option>
@@ -264,7 +264,7 @@ const ADDRESS_FIELDS = [
                       </div>
                       <label class="control-label col-sm-2">{{ 'label.input.clientclassification' | translate }}</label>
                       <div class="col-sm-3">
-                        <select ng-model="formData.clientClassificationId" mifosNgOptions [compareWith]="eq" id="clientClassificationId" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
+                        <select ng-model="formData.clientClassificationId" mifosNgOptions [compareWith]="eq" id="clientClassificationId" [attr.name]="'clientClassificationId'" [name]="'clientClassificationId'" [(ngModel)]="formData.clientClassificationId" class="form-control">
                           <option [ngValue]="null">--{{ 'label.menu.clientclassification' | translate }}--</option>
                           @for (c of t().clientClassificationOptions ?? []; track c.id) {
                             <option [ngValue]="c.id">{{ c.name }}</option>
@@ -316,7 +316,7 @@ const ADDRESS_FIELDS = [
                     <div class="form-group" [mifosHasPermission]="'ACTIVATE_CLIENT'">
                       <label class="control-label col-sm-2">{{ 'label.input.active' | translate }}</label>
                       <div class="col-sm-3">
-                        <input ng-model="formData.active" id="activeCheckbox" type="checkbox" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="setChoice()" />
+                        <input ng-model="formData.active" id="activeCheckbox" type="checkbox" [attr.name]="'active'" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="setChoice()" />
                       </div>
                       @if (choice() === 1) {
                         <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
@@ -336,12 +336,12 @@ const ADDRESS_FIELDS = [
                     <div class="form-group" [class.ng-hide]="!showSavingOptions()">
                       <label class="control-label col-sm-2">{{ 'label.input.opensavingsproduct' | translate }}&nbsp;</label>
                       <div class="col-sm-3">
-                        <input ng-model="savings.opensavingsproduct" id="opensavingsproduct" type="checkbox" [name]="'opensavingsproduct'" [(ngModel)]="openSavings" />
+                        <input ng-model="savings.opensavingsproduct" id="opensavingsproduct" type="checkbox" [attr.name]="'opensavingsproduct'" [name]="'opensavingsproduct'" [(ngModel)]="openSavings" />
                       </div>
                       <div [class.ng-hide]="!openSavings">
                         <label class="control-label col-sm-2">{{ 'label.input.savingproduct' | translate }}</label>
                         <div class="col-sm-3">
-                          <select ng-model="formData.savingsProductId" mifosNgOptions [compareWith]="eq" id="savingsProductId" [name]="'savingsProductId'" [(ngModel)]="formData.savingsProductId" class="form-control">
+                          <select ng-model="formData.savingsProductId" mifosNgOptions [compareWith]="eq" id="savingsProductId" [attr.name]="'savingsProductId'" [name]="'savingsProductId'" [(ngModel)]="formData.savingsProductId" class="form-control">
                             <option [ngValue]="null">--{{ 'label.menu.selectsavingproduct' | translate }}--</option>
                             @for (p of savingproducts(); track p.id) {
                               <option [ngValue]="p.id">{{ p.name }}</option>
@@ -368,7 +368,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.relationship' | translate }}<span class="required">*</span></label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" chosen="fm().relationshipIdOptions" [mifosChosen]="fm().relationshipIdOptions" id="relationshipIdOption" [name]="'relationshipIdOption' + i"
+                              <select mifosNgOptions [compareWith]="eq" chosen="fm().relationshipIdOptions" [mifosChosen]="fm().relationshipIdOptions" id="relationshipIdOption" [attr.name]="'relationshipIdOption'" [name]="'relationshipIdOption' + i"
                                 [(ngModel)]="family.relationshipId" class="form-control">
                                 @for (o of fm().relationshipIdOptions ?? []; track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
@@ -384,14 +384,14 @@ const ADDRESS_FIELDS = [
                             <div class="form-group">
                               <label class="control-label col-sm-2" [attr.for]="field.key">{{ field.label | translate }}</label>
                               <div class="col-sm-3">
-                                <input type="text" [id]="field.key" [name]="field.key + i" [(ngModel)]="family[field.key]" class="form-control" />
+                                <input type="text" [id]="field.key" [attr.name]="field.key + i" [name]="field.key + i" [(ngModel)]="family[field.key]" class="form-control" />
                               </div>
                             </div>
                           }
                           <div class="form-group">
                             <label class="control-label col-sm-2" for="isDependent">{{ 'label.input.isDependent' | translate }}</label>
                             <div class="col-sm-3">
-                              <input type="checkbox" class="input-mini-small" id="isDependent" [name]="'isDependent' + i" [(ngModel)]="family.isDependent" />
+                              <input type="checkbox" class="input-mini-small" id="isDependent" [attr.name]="'isDependent'" [name]="'isDependent' + i" [(ngModel)]="family.isDependent" />
                             </div>
                           </div>
                           @for (sel of familySelects; track sel.key) {
@@ -400,7 +400,7 @@ const ADDRESS_FIELDS = [
                                 <label>{{ sel.label | translate }}</label>
                               </div>
                               <div class="col-sm-3">
-                                <select mifosNgOptions [compareWith]="eq" chosen="fm()[sel.options]" [mifosChosen]="fm()[sel.options]" [id]="sel.id" [name]="sel.id + i" [(ngModel)]="family[sel.key]" class="form-control">
+                                <select mifosNgOptions [compareWith]="eq" chosen="fm()[sel.options]" [mifosChosen]="fm()[sel.options]" [id]="sel.id" [attr.name]="sel.id + i" [name]="sel.id + i" [(ngModel)]="family[sel.key]" class="form-control">
                                   @for (o of fm()[sel.options] ?? []; track o.id) {
                                     <option [ngValue]="o.id">{{ o.name }}</option>
                                   }
@@ -411,7 +411,7 @@ const ADDRESS_FIELDS = [
                           <div class="form-group">
                             <label class="control-label col-sm-2" for="dateofbirth">{{ 'label.input.dateofbirth' | translate }}</label>
                             <div class="col-sm-3">
-                              <input id="dateofbirth" type="text" [name]="'familydateofbirth' + i" mifosDatePop [(ngModel)]="family.dateOfBirth"
+                              <input id="dateofbirth" type="text" [attr.name]="'familydateofbirth'" [name]="'familydateofbirth' + i" mifosDatePop [(ngModel)]="family.dateOfBirth"
                                 [maxDate]="restrictDate" class="form-control" />
                             </div>
                           </div>
@@ -436,7 +436,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.addressType' | translate }}<span class="required">*</span></label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" chosen="addressTypes" [mifosChosen]="addressTypes()" [name]="'addressType' + (i || '')" [(ngModel)]="addr.addressTypeId" class="form-control" required>
+                              <select mifosNgOptions [compareWith]="eq" chosen="addressTypes" [mifosChosen]="addressTypes()" [attr.name]="'addressType' + (i || '')" [name]="'addressType' + (i || '')" [(ngModel)]="addr.addressTypeId" class="form-control" required>
                                 @for (o of addressTypes(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
                                 }
@@ -452,7 +452,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.street' | translate }}</label>
                             </div>
                             <div class="col-sm-3">
-                              <input type="text" [name]="'street' + i" [(ngModel)]="addr.street" class="form-control" />
+                              <input type="text" [attr.name]="'street'" [name]="'street' + i" [(ngModel)]="addr.street" class="form-control" />
                             </div>
                             <div class="col-sm-2">
                               <mifos-form-validate [control]="f.controls['street']" [submitted]="attempted()" />
@@ -462,7 +462,7 @@ const ADDRESS_FIELDS = [
                             <div class="form-group" [class.ng-hide]="!addressConfig()[field.key]">
                               <label class="control-label col-sm-2">{{ field.label | translate }}</label>
                               <div class="col-sm-3">
-                                <input type="text" [name]="field.name + i" [(ngModel)]="addr[field.key]" class="form-control" />
+                                <input type="text" [attr.name]="field.name + i" [name]="field.name + i" [(ngModel)]="addr[field.key]" class="form-control" />
                               </div>
                             </div>
                           }
@@ -471,7 +471,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.state_province' | translate }}</label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" chosen="stateOptions" [mifosChosen]="stateOptions()" [name]="'stateProvinceId' + i" [(ngModel)]="addr.stateProvinceId" class="form-control">
+                              <select mifosNgOptions [compareWith]="eq" chosen="stateOptions" [mifosChosen]="stateOptions()" [attr.name]="'stateProvinceId'" [name]="'stateProvinceId' + i" [(ngModel)]="addr.stateProvinceId" class="form-control">
                                 @for (o of stateOptions(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
                                 }
@@ -484,7 +484,7 @@ const ADDRESS_FIELDS = [
                               <label>{{ 'label.input.country' | translate }}</label>
                             </div>
                             <div class="col-sm-3">
-                              <select mifosNgOptions [compareWith]="eq" chosen="countryOptions" [mifosChosen]="countryOptions()" [name]="'countryId' + i" [(ngModel)]="addr.countryId" class="form-control">
+                              <select mifosNgOptions [compareWith]="eq" chosen="countryOptions" [mifosChosen]="countryOptions()" [attr.name]="'countryId'" [name]="'countryId' + i" [(ngModel)]="addr.countryId" class="form-control">
                                 @for (o of countryOptions(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.name }}</option>
                                 }
@@ -495,14 +495,14 @@ const ADDRESS_FIELDS = [
                             <div class="form-group" [class.ng-hide]="!addressConfig()[field.key]">
                               <label class="control-label col-sm-2">{{ field.label | translate }}</label>
                               <div class="col-sm-3">
-                                <input type="text" [name]="field.name + i" [(ngModel)]="addr[field.key]" class="form-control" />
+                                <input type="text" [attr.name]="field.name + i" [name]="field.name + i" [(ngModel)]="addr[field.key]" class="form-control" />
                               </div>
                             </div>
                           }
                           <div class="form-group" [class.ng-hide]="!addressConfig()['isActive']">
                             <label class="control-label col-sm-2">{{ 'label.input.is_active' | translate }} </label>
                             <div class="col-sm-3">
-                              <input class="input-mini-small" type="checkbox" [name]="'isActive' + i" [(ngModel)]="addr.isActive" />
+                              <input class="input-mini-small" type="checkbox" [attr.name]="'isActive'" [name]="'isActive' + i" [(ngModel)]="addr.isActive" />
                             </div>
                           </div>
                         </div>

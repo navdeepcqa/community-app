@@ -203,7 +203,7 @@
                                 <input type="text" id="minPrincipalPerCycle{{ $index }}" class="form-control" ng-model="borrowerCycleVariation.minValue" [ngModel]="borrowerCycleVariation?.minValue" (ngModelChange)="borrowerCycleVariation.minValue = $event" [ngModelOptions]="{ standalone: true }" />
                             </td>
                             <td>
-                                <input id="principalPerCycle{{ $index }}" type="text" class="form-control" [name]="'principalPerCycle{{ $index }}_' + $index" ng-model="borrowerCycleVariation.defaultValue" [ngModel]="borrowerCycleVariation?.defaultValue" (ngModelChange)="borrowerCycleVariation.defaultValue = $event" />
+                                <input id="principalPerCycle{{ $index }}" type="text" class="form-control" [attr.name]="'principalPerCycle' + $index" [name]="'principalPerCycle{{ $index }}_' + $index" ng-model="borrowerCycleVariation.defaultValue" [ngModel]="borrowerCycleVariation?.defaultValue" (ngModelChange)="borrowerCycleVariation.defaultValue = $event" />
 
                             </td>
                             <td><input type="text" id="maxPrincipalPerCycle{{ $index }}" class="form-control" ng-model="borrowerCycleVariation.maxValue" [ngModel]="borrowerCycleVariation?.maxValue" (ngModelChange)="borrowerCycleVariation.maxValue = $event" [ngModelOptions]="{ standalone: true }" /></td>
@@ -422,7 +422,7 @@
                                 <input type="text" id="mininterestRatePerCycle{{ $index }}" class="form-control" ng-model="borrowerCycleVariation.minValue" [ngModel]="borrowerCycleVariation?.minValue" (ngModelChange)="borrowerCycleVariation.minValue = $event" [ngModelOptions]="{ standalone: true }" />
                             </td>
                             <td>
-                                <input id="interestRatePerCycle{{ $index }}" type="text" class="form-control" [name]="'principalPerCycle{{ $index }}_' + $index" ng-model="borrowerCycleVariation.defaultValue" [ngModel]="borrowerCycleVariation?.defaultValue" (ngModelChange)="borrowerCycleVariation.defaultValue = $event" />
+                                <input id="interestRatePerCycle{{ $index }}" type="text" class="form-control" [attr.name]="'principalPerCycle' + $index" [name]="'principalPerCycle{{ $index }}_' + $index" ng-model="borrowerCycleVariation.defaultValue" [ngModel]="borrowerCycleVariation?.defaultValue" (ngModelChange)="borrowerCycleVariation.defaultValue = $event" />
 
                             </td>
                             <td><input type="text" id="maxInterestRatePerCycle{{ $index }}" class="form-control" ng-model="borrowerCycleVariation.maxValue" [ngModel]="borrowerCycleVariation?.maxValue" (ngModelChange)="borrowerCycleVariation.maxValue = $event" [ngModelOptions]="{ standalone: true }" /></td>

@@ -30,7 +30,7 @@
             </tr>
         </tbody></table>
         <div *ngFor="let report of s.reports; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="true">
-            <input type="hidden" id="locale_name_{{ $index }}" [name]="'locale_name_' + $index" value="{{ (report?.report_name) | translate }}" ng-model="report.report_locale_name" [ngModel]="report?.report_locale_name" (ngModelChange)="report.report_locale_name = $event" />
+            <input type="hidden" id="locale_name_{{ $index }}" [attr.name]="'locale_name'" [name]="'locale_name_' + $index" value="{{ (report?.report_name) | translate }}" ng-model="report.report_locale_name" [ngModel]="report?.report_locale_name" (ngModelChange)="report.report_locale_name = $event" />
         </div>
         <mifos-pagination [page]="__pg" [totalItems]="((s.reports) | ngjs:'orderBy':'report_name':s.reverse | ngjs:'filter':{report_name:s.filterText} | ngjs:'filter':s.filterByReportSubType)?.length || 0" [itemsPerPage]="s.ReportsPerPage" (pageChange)="__pg = $event" />
     </div>

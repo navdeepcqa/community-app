@@ -261,13 +261,13 @@
                         <tr *ngFor="let marketpriceperiod of s.formData?.marketPricePeriods; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td>
                                 <div>
-                                    <input type="text" id="fromDate1" [name]="'fromDate1_' + $index" mifosDatePop min="'2000-01-01'" max="restrictDate" class="form-control" required ng-model="marketpriceperiod.fromDate" #ngf_fromDate1="ngModel" [ngModel]="marketpriceperiod?.fromDate" (ngModelChange)="marketpriceperiod.fromDate = $event" />
+                                    <input type="text" id="fromDate1" [attr.name]="'fromDate1'" [name]="'fromDate1_' + $index" mifosDatePop min="'2000-01-01'" max="restrictDate" class="form-control" required ng-model="marketpriceperiod.fromDate" #ngf_fromDate1="ngModel" [ngModel]="marketpriceperiod?.fromDate" (ngModelChange)="marketpriceperiod.fromDate = $event" />
                                     <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_fromDate1?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
                                 </div>
                             </td>
                             <td>
                                 <div>
-                                    <input id="shareValue" [name]="'shareValue_' + $index" class="form-control" type="text" mifosNumberFormat required mifosLateValidate [number]="true" ng-model="marketpriceperiod.shareValue" #ngf_shareValue="ngModel" [ngModel]="marketpriceperiod?.shareValue" (ngModelChange)="marketpriceperiod.shareValue = $event" />
+                                    <input id="shareValue" [attr.name]="'shareValue'" [name]="'shareValue_' + $index" class="form-control" type="text" mifosNumberFormat required mifosLateValidate [number]="true" ng-model="marketpriceperiod.shareValue" #ngf_shareValue="ngModel" [ngModel]="marketpriceperiod?.shareValue" (ngModelChange)="marketpriceperiod.shareValue = $event" />
                                     <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_shareValue?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
                                 </div>
                             </td>

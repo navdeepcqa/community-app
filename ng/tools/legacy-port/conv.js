@@ -410,7 +410,8 @@ function convert(html0, isModal) {
           if (!assignable) todos.push('non-assignable ng-model ' + ngModel);
           const nmA = newAttrs.findIndex((x) => /^name=/.test(x));
           if (nmA < 0) newAttrs.push('[ngModelOptions]="{ standalone: true }"');
-          else if (inRepeat) { const nv = newAttrs[nmA].replace(/^name=["']|["']$/g, ''); newAttrs[nmA] = `[name]="'${nv}_' + $index"`; }
+          // keep the legacy name in the DOM ([attr.name]); the unique per-row [name] is only the form-control key
+          else if (inRepeat) { const nv = newAttrs[nmA].replace(/^name=["']|["']$/g, ''); newAttrs[nmA] = `[attr.name]="'${nv}'" [name]="'${nv}_' + $index"`; }
           if (!formStack.length && nmA >= 0) { /* outside form: fine */ }
         } else if (ngChange) todos.push('ng-change without ng-model');
         if (options) {

@@ -243,7 +243,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!cfg().reasonField">
                   <label class="control-label col-sm-2">{{ (cfg().labelNamereason ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select ng-model="formData[reasonmodelName]" mifosNgOptions [compareWith]="eq" [id]="cfg().reasonmodelName ?? ''" [name]="'reason'" [(ngModel)]="reasonValue" class="form-control">
+                    <select ng-model="formData[reasonmodelName]" mifosNgOptions [compareWith]="eq" [id]="cfg().reasonmodelName ?? ''" [attr.name]="'reason'" [name]="'reason'" [(ngModel)]="reasonValue" class="form-control">
                       @for (reason of reasons(); track reason.id) {
                         <option [ngValue]="reason.id">{{ reason.name }}</option>
                       }
@@ -254,7 +254,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!cfg().staffField">
                   <label class="control-label col-sm-2">{{ (cfg().labelName ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffOptions" [mifosChosen]="staffOptions()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                    <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffOptions" [mifosChosen]="staffOptions()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                       @for (staff of staffOptions(); track staff.id) {
                         <option [ngValue]="staff.id">{{ staff.displayName }}</option>
                       }
@@ -265,7 +265,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!savingsField()">
                   <label class="control-label col-sm-2">{{ (cfg().labelName ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select ng-model="formData.savingsAccountId" mifosNgOptions [compareWith]="eq" id="savingsAccountId" [name]="'savingsAccountId'" [(ngModel)]="formData.savingsAccountId" class="form-control">
+                    <select ng-model="formData.savingsAccountId" mifosNgOptions [compareWith]="eq" id="savingsAccountId" [attr.name]="'savingsAccountId'" [name]="'savingsAccountId'" [(ngModel)]="formData.savingsAccountId" class="form-control">
                       @for (s of savingAccountOptions(); track s.id) {
                         <option [ngValue]="s.id">{{ s.accountNo + '-' + s.savingsProductName }}</option>
                       }
@@ -282,7 +282,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!cfg().showNoteField">
                   <label class="control-label col-sm-2" for="note">{{ 'label.heading.notes' | translate }}</label>
                   <div class="col-sm-3">
-                    <textarea ng-model="formData.note" rows="2" id="note" [name]="'note'" [(ngModel)]="formData.note" class="form-control"></textarea>
+                    <textarea ng-model="formData.note" rows="2" id="note" [attr.name]="'note'" [name]="'note'" [(ngModel)]="formData.note" class="form-control"></textarea>
                   </div>
                 </div>
 
@@ -609,7 +609,7 @@ export class ClientActionsComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.destinationOfficeId" mifosNgOptions [compareWith]="eq" id="destinationOfficeId" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-control">
+              <select ng-model="formData.destinationOfficeId" mifosNgOptions [compareWith]="eq" id="destinationOfficeId" [attr.name]="'destinationOfficeId'" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-control">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }
@@ -626,7 +626,7 @@ export class ClientActionsComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.notes' | translate }}:</label>
             <div class="col-sm-3">
-              <textarea ng-model="formData.note" class="form-control" [name]="'note'" [(ngModel)]="formData.note"></textarea>
+              <textarea ng-model="formData.note" class="form-control" [attr.name]="'note'" [name]="'note'" [(ngModel)]="formData.note"></textarea>
             </div>
           </div>
           <div class="col-md-offset-3">

@@ -22,3 +22,9 @@ test('keeps the legacy chosen attribute next to [mifosChosen] (test tools detect
   assert.match(html, / chosen="offices"/);
   assert.match(html, /\[mifosChosen\]="[^"]*offices"/);
 });
+
+test('a repeated ng-model control keeps its legacy name attribute in the DOM', () => {
+  const html = out('<form><div ng-repeat="r in rows"><input name="fromPeriod" ng-model="r.fromPeriod"></div></form>');
+  assert.match(html, /\[attr\.name\]="'fromPeriod'"/);
+  assert.match(html, /\[name\]="'fromPeriod_' \+ \$index"/);
+});

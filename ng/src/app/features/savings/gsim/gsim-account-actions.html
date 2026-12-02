@@ -100,16 +100,16 @@
                     
                     <tr *ngFor="let childAccounts of s.gsimAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>
-                            <input type="text" [name]="'displayName_' + $index" class="form-control" readonly ng-model="childAccounts.displayName" [ngModel]="childAccounts?.displayName" (ngModelChange)="childAccounts.displayName = $event">
+                            <input type="text" [attr.name]="'displayName'" [name]="'displayName_' + $index" class="form-control" readonly ng-model="childAccounts.displayName" [ngModel]="childAccounts?.displayName" (ngModelChange)="childAccounts.displayName = $event">
                         </td>
                         <td>
-                            <input type="text" [name]="'accountNo_' + $index" class="form-control" readonly ng-model="depositArray[$index].accountNo" [ngModel]="s.depositArray?.[$index]?.accountNo" (ngModelChange)="s.$set?.('depositArray[$index].accountNo', $event, { $index: $index })">
+                            <input type="text" [attr.name]="'accountNo'" [name]="'accountNo_' + $index" class="form-control" readonly ng-model="depositArray[$index].accountNo" [ngModel]="s.depositArray?.[$index]?.accountNo" (ngModelChange)="s.$set?.('depositArray[$index].accountNo', $event, { $index: $index })">
                         </td>
                         <td>
-                            <input type="text" [name]="'accountBalance_' + $index" class="form-control" readonly ng-model="depositArray[$index].accountBalance" [ngModel]="s.depositArray?.[$index]?.accountBalance" (ngModelChange)="s.$set?.('depositArray[$index].accountBalance', $event, { $index: $index })">
+                            <input type="text" [attr.name]="'accountBalance'" [name]="'accountBalance_' + $index" class="form-control" readonly ng-model="depositArray[$index].accountBalance" [ngModel]="s.depositArray?.[$index]?.accountBalance" (ngModelChange)="s.$set?.('depositArray[$index].accountBalance', $event, { $index: $index })">
                         </td>
                         <td>
-                            <input id="transactionAmount" type="text" [name]="'transactionAmount_' + $index" placeholder="0" class="form-control" mifosNumberFormat ng-model="depositArray[$index].transactionAmount" [ngModel]="s.depositArray?.[$index]?.transactionAmount" (ngModelChange)="s.$set?.('depositArray[$index].transactionAmount', $event, { $index: $index })" />
+                            <input id="transactionAmount" type="text" [attr.name]="'transactionAmount'" [name]="'transactionAmount_' + $index" placeholder="0" class="form-control" mifosNumberFormat ng-model="depositArray[$index].transactionAmount" [ngModel]="s.depositArray?.[$index]?.transactionAmount" (ngModelChange)="s.$set?.('depositArray[$index].transactionAmount', $event, { $index: $index })" />
                         </td>
                        <!-- <td>
                             <input type="text"  ng-model="depositArray[$index].voucherNumber" class="form-control" />

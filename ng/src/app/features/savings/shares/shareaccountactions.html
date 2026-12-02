@@ -33,7 +33,7 @@
                                 <td><i placement="right" ngbTooltip="{{ purchasedShare?.status?.code }}" class="fa fa-stop {{ (purchasedShare?.status?.code) | ngjs:'StatusLookup' }}"></i>
                                 </td>
                                 <td></td>
-                                <td> <input id="approverequest" type="checkbox" [name]="'approverequest_' + $index" ng-model="purchasedShare.isApproved" [ngModel]="purchasedShare?.isApproved" (ngModelChange)="purchasedShare.isApproved = $event" /></td>
+                                <td> <input id="approverequest" type="checkbox" [attr.name]="'approverequest'" [name]="'approverequest_' + $index" ng-model="purchasedShare.isApproved" [ngModel]="purchasedShare?.isApproved" (ngModelChange)="purchasedShare.isApproved = $event" /></td>
                             </tr>
                         </tbody></table>
                     </div>

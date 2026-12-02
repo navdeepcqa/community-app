@@ -58,7 +58,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
                     class="control-label"
                     id="workingDay.value"
                     type="checkbox"
-                    [name]="'day' + $index"
+                    [attr.name]="'day'" [name]="'day' + $index"
                     [(ngModel)]="workingDay.value"
                     [attr.aria-label]="workingDay.code | translate"
                   />
@@ -430,7 +430,7 @@ export class CurrencyConfigComponent implements OnInit {
                         <input
                           [class.ng-hide]="!fund.edit"
                           class="form-control"
-                          [name]="'fund' + fund.id"
+                          [attr.name]="'fund' + fund.id" [name]="'fund' + fund.id"
                           [(ngModel)]="formData[fund.id]"
                           type="text"
                           required

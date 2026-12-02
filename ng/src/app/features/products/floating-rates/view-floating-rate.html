@@ -48,7 +48,7 @@
                         <label class="control-label">{{ (rateperiod?.interestRate) | ngjs:'FormatNumber' }}</label>
                     </td>
                     <td>
-                        <input id="isDifferentialToBaseLendingRate" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" disabled ng-model="rateperiod.isDifferentialToBaseLendingRate" [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />
+                        <input id="isDifferentialToBaseLendingRate" [attr.name]="'isDifferentialToBaseLendingRate'" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" disabled ng-model="rateperiod.isDifferentialToBaseLendingRate" [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />
                     </td>
                 </tr>
             </tbody></table>

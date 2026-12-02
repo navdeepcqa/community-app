@@ -51,7 +51,7 @@
                                 <select (mifosInit)="dbAccount.select = s.rule?.debitAccounts?.[0]" class="input-sm form-control" ng-model="dbAccount.select" [ngModel]="(dbAccount?.select) ?? null" (ngModelChange)="dbAccount.select = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let debitAccount of s.rule?.debitAccounts" [ngValue]="debitAccount">{{ debitAccount?.name }}</option>
                                 </select>
 
-                                <input id="debits[{{ $index }}]" type="text" [name]="'debits_' + $index" class="input-sm form-control" mifosNumberFormat required mifosLateValidate ng-model="dbAccount.debitAmount" [ngModel]="dbAccount?.debitAmount" (ngModelChange)="dbAccount.debitAmount = $event">
+                                <input id="debits[{{ $index }}]" type="text" [attr.name]="'debits'" [name]="'debits_' + $index" class="input-sm form-control" mifosNumberFormat required mifosLateValidate ng-model="dbAccount.debitAmount" [ngModel]="dbAccount?.debitAmount" (ngModelChange)="dbAccount.debitAmount = $event">
                                 <a (click)="s.removeDebitAccount?.($index); null">&nbsp;<i class="fa fa-times-circle fa-2x"></i></a>
                                 &nbsp;&nbsp;&nbsp;<mifos-form-validate [control]="freqpostingform?.controls?.['debits'] ?? null" [submitted]="!!(attempted['freqpostingform'] || freqpostingform?.submitted)" />
 
@@ -63,7 +63,7 @@
                               <select (mifosInit)="crAccount.select = s.rule?.creditAccounts?.[0]" class="input-sm form-control" ng-model="crAccount.select" [ngModel]="(crAccount?.select) ?? null" (ngModelChange)="crAccount.select = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let creditAccount of s.formData?.rule?.creditAccounts" [ngValue]="creditAccount">{{ creditAccount?.name }}</option>
                               </select>
 
-                              <input id="credits[{{ $index }}]" type="text" [name]="'credits_' + $index" class="input-sm form-control" mifosNumberFormat required mifosLateValidate ng-model="crAccount.crAmount" [ngModel]="crAccount?.crAmount" (ngModelChange)="crAccount.crAmount = $event">
+                              <input id="credits[{{ $index }}]" type="text" [attr.name]="'credits'" [name]="'credits_' + $index" class="input-sm form-control" mifosNumberFormat required mifosLateValidate ng-model="crAccount.crAmount" [ngModel]="crAccount?.crAmount" (ngModelChange)="crAccount.crAmount = $event">
                               <a (click)="s.removeCrAccount?.($index); null">&nbsp;<i class="fa fa-times "></i></a>
                               &nbsp;&nbsp;&nbsp;<mifos-form-validate [control]="freqpostingform?.controls?.['credits'] ?? null" [submitted]="!!(attempted['freqpostingform'] || freqpostingform?.submitted)" />
                           </div>

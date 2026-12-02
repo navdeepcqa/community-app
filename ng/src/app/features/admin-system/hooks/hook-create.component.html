@@ -16,7 +16,7 @@
                     <label class="control-label col-sm-2">{{ 'label.input.hooktemplate' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="templateName" [ngModel]="(template) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="template = $event; changeTemplate()" class="form-control width170px" required="required" [compareWith]="ngjsEq"><option *ngIf="(template) == null" [ngValue]="null" legacyUnknown></option>
+                            <select id="templateName" [ngModel]="(template) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="template = $event; changeTemplate()" class="form-control width170px" required="required" [compareWith]="ngjsEq">
                                 <option style="display:none" value="">{{ 'label.selecthooktemplate' | translate }}</option>
                             <option *ngFor="let template of templates" [ngValue]="template">{{ template?.name }}</option></select>
                         </div>
@@ -64,19 +64,19 @@
                     <div class="form-group" [class.ng-hide]="!(template)">
                     <label class="control-label col-sm-2" for="events">{{ 'label.input.events' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-2">
-                            <select [ngModel]="(grouping) ?? null" (ngModelChange)="grouping = $event; resetActions()" name="groups" class="form-control" required late-validate [compareWith]="ngjsEq"><option *ngIf="(grouping) == null" [ngValue]="null" legacyUnknown></option>
+                            <select [ngModel]="(grouping) ?? null" (ngModelChange)="grouping = $event; resetActions()" name="groups" class="form-control" required late-validate [compareWith]="ngjsEq">
                                 <option style="display:none" value="">{{ 'label.selectgrouping' | translate }}</option>
                             <option *ngFor="let grouping of groupings" [ngValue]="grouping">{{ grouping?.name }}</option></select>
                             <mifos-form-validate [control]="createhookform?.controls?.['groups']" [submitted]="createhookform?.submitted"></mifos-form-validate>
                         </div>
                         <div class="col-sm-2">
-                            <select [ngModel]="(entity) ?? null" class="form-control" name="entity" (ngModelChange)="entity = $event; changeEntity(entity.name)" required late-validate [compareWith]="ngjsEq"><option *ngIf="(entity) == null" [ngValue]="null" legacyUnknown></option>
+                            <select [ngModel]="(entity) ?? null" class="form-control" name="entity" (ngModelChange)="entity = $event; changeEntity(entity.name)" required late-validate [compareWith]="ngjsEq">
                                 <option style="display:none" value="">{{ 'label.selectentity' | translate }}</option>
                             <option *ngFor="let entity of grouping?.entities" [ngValue]="entity">{{ entity?.name }}</option></select>
                             <mifos-form-validate [control]="createhookform?.controls?.['entity']" [submitted]="createhookform?.submitted"></mifos-form-validate>
                         </div>
                         <div class="col-sm-2">
-                            <select [ngModel]="(action) ?? null" name="action" class="form-control" required late-validate (ngModelChange)="action = $event" [compareWith]="ngjsEq"><option *ngIf="(action) == null" [ngValue]="null" legacyUnknown></option>
+                            <select [ngModel]="(action) ?? null" name="action" class="form-control" required late-validate (ngModelChange)="action = $event" [compareWith]="ngjsEq">
                                 <option style="display:none" value="">{{ 'label.selectaction' | translate }}</option>
                             <option *ngFor="let action of entity?.actions" [ngValue]="action">{{ action }}</option></select>
                             <mifos-form-validate [control]="createhookform?.controls?.['action']" [submitted]="createhookform?.submitted"></mifos-form-validate>

@@ -75,7 +75,7 @@ export function implicitTbody(html) {
  */
 export function unknownOption(html) {
   return html.replace(/<select([^>]*?)\[ngModel\]="\(([^"]+?)\) \?\? null"([^>]*?\[compareWith\]="ngjsEq"[^>]*)>([\s\S]*?)<\/select>/g, (m, pre, model, post, body) => {
-    if (/\[ngValue\]="null"/.test(body) || /legacyUnknown/.test(body)) return m;
+    if (/\[ngValue\]="null"/.test(body) || /<option[^>]*\svalue=""/.test(body) || /legacyUnknown/.test(body)) return m;
     return `<select${pre}[ngModel]="(${model}) ?? null"${post}><option *ngIf="(${model}) == null" [ngValue]="null" legacyUnknown></option>${body}</select>`;
   });
 }

@@ -68,7 +68,7 @@ export function loadFeatureInjector(parent: EnvironmentInjector): Promise<Enviro
  * Fetches the screens' code once the page is idle after start-up, so the first visit to a
  * migrated route does not wait for downloads, while start-up downloads stay exactly as on the baseline.
  */
-export function prefetchScreens(parent: EnvironmentInjector, win: Window = window): void {
+export function prefetchScreens(parent: EnvironmentInjector, win: Window = window, signedIn: Promise<unknown> = Promise.resolve()): void {
   // After start-up (idle): fetch the screens' code and create the shared feature injector, so the first visit to
   // a migrated route renders as fast as the baseline (case 126: #officeId on #/createuser over the tunnel took
   // p50 1.4 s vs 0.6 s on the baseline when the injector was created on that first visit).
@@ -79,10 +79,24 @@ export function prefetchScreens(parent: EnvironmentInjector, win: Window = windo
   const idle = () =>
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (win as any).requestIdleCallback ? (win as any).requestIdleCallback(run, { timeout: 3000 }) : win.setTimeout(run, 500);
+  // S10: the sign-in services and the home screen come first (login → home within baseline + 10%). The bulk prefetch
+  // of every screen waits until a user is signed in (and those are in): before that it only competes with sign-in.
+  const priority = () =>
+    Promise.all([
+      import('./core/auth.service'),
+      import('./core/api.service'),
+      loadFeatureInjector(parent),
+      SCREENS['home']?.(),
+    ]).catch(() => undefined);
+  const start = () => {
+    priority()
+      .then(() => signedIn)
+      .then(() => win.setTimeout(idle, 1000));
+  };
   if (win.document.readyState === 'complete') {
-    idle();
+    start();
   } else {
-    win.addEventListener('load', idle, { once: true });
+    win.addEventListener('load', start, { once: true });
   }
 }
 

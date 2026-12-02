@@ -246,7 +246,7 @@ describe('LazyRouteComponent', () => {
 });
 
 describe('prefetchScreens', () => {
-  it('waits for page load and idle time, then fetches the screens', async () => {
+  it('waits for page load, the priority chunks and a signed-in user, then fetches the screens', async () => {
     const lazy = await import('./lazy-route.component');
     lazy.resetFeatureInjector();
     const loaded = vi.fn(async () => DummyScreenComponent);
@@ -258,10 +258,16 @@ describe('prefetchScreens', () => {
       setTimeout: (fn: () => void) => fn(),
     } as unknown as Window;
     TestBed.configureTestingModule({});
-    lazy.prefetchScreens(TestBed.inject(EnvironmentInjector), fakeWin);
+    let signIn!: () => void;
+    const signedIn = new Promise<void>((r) => (signIn = r));
+    lazy.prefetchScreens(TestBed.inject(EnvironmentInjector), fakeWin, signedIn);
     expect(loaded).not.toHaveBeenCalled();
     onLoad!();
-    expect(loaded).toHaveBeenCalled();
+    // priority set (sign-in services, home) first; the bulk prefetch waits for a signed-in user
+    await new Promise((r) => setTimeout(r, 50));
+    expect(loaded).not.toHaveBeenCalled();
+    signIn();
+    await vi.waitFor(() => expect(loaded).toHaveBeenCalled());
     // the shared feature injector is created during the idle prefetch too (not on the first screen visit)
     const injector = await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector));
     expect(await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector))).toBe(injector);

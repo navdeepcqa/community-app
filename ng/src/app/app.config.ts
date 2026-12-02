@@ -117,7 +117,16 @@ async function startNative(): Promise<void> {
   await loadNgLocale(lang);
   await firstValueFrom(translate.use(lang)).catch(() => undefined);
   languageSync.start();
-  prefetchScreens(env);
+  // Bulk screen prefetch once someone is signed in (restored session, or after sign-in), not while the login form waits.
+  const signedIn = storage.get('sessionData')
+    ? Promise.resolve()
+    : new Promise<void>((resolve) => {
+        const off = bridge.on('UserAuthenticationSuccessEvent', () => {
+          off();
+          resolve();
+        });
+      });
+  prefetchScreens(env, window, signedIn);
 }
 
 export const appConfig: ApplicationConfig = {

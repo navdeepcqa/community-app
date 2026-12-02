@@ -331,7 +331,7 @@ angular.module('LocalStorageModule', [])
                     thisCookie = cookies[i];
                     while (thisCookie.charAt(0) == ' ')
                         thisCookie = thisCookie.substring(1, thisCookie.length);
-                    key = thisCookie.substring(prefixLength, thisCookie.indexOf('='));
+                    var key = thisCookie.substring(prefixLength, thisCookie.indexOf('='));
                     this.removeFromCookies(key);
                 }
             }

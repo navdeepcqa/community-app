@@ -90,7 +90,7 @@ export function GSIMAccountActionsController(scope, resourceFactory, location, r
                             scope.depositArray=[];
 
                         }
-                        for(i=0;i<scope.gsimAccounts.length;i++)
+                        for(var i=0;i<scope.gsimAccounts.length;i++)
                         {
                             var temp={};
                             temp.childAccountId=scope.gsimAccounts[i].id;

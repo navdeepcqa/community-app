@@ -35,7 +35,7 @@ const mifosX: any = {
                     for (var i = 0; i < data.length; i++) {
                         if (data[i][key]) {
                             if (conditionfield) {
-                                condFields = conditionfield.split(".");
+                                var condFields = conditionfield.split(".");
                                 if (condFields.length == 1) {
                                     if (data[i][condFields[0]] == conditionvalue) {
                                         sum = sum + data[i][key];    
@@ -202,7 +202,7 @@ const mifosX: any = {
                     return list;
                 }
                 var result = [];
-                for (i = 0; i < list.length; i++) {
+                for (var i = 0; i < list.length; i++) {
                     if (list[i].name.search(searchRegx) != -1 || 
                         list[i].glCode.toString().search(searchRegx) != -1 || list[i].type.value.search(searchRegx) != -1 ) {
                         result.push(list[i]);

@@ -68,8 +68,8 @@ export function NotificationsController(scope, rootScope, resourceFactory, locat
                     if (readNotifications == null) {
                         scope.initNotificationsPage();
                     } else {
-                        for (j = 0; j < data.pageItems.length; j++) {
-                            for (i = 0; i < readNotifications.length; i++) {
+                        for (var j = 0; j < data.pageItems.length; j++) {
+                            for (var i = 0; i < readNotifications.length; i++) {
                                 if (JSON.stringify(readNotifications[i]) === JSON.stringify(data.pageItems[j])) {
                                     readNotifications.splice(i, 1);
                                 }

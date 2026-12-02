@@ -23,6 +23,7 @@ import { LegacyResourceFactory } from '../../shared/legacy-resource';
 import { LEGACY_RESOURCES as RESOURCES } from '../../core/legacy-resources';
 import { openLegacyModal } from '../../shared/legacy-modal';
 import { WizardComponent } from '../../shared/wizard.component';
+import { ngCopy, ngEquals } from '../../shared/ng-core-lite';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -165,9 +166,9 @@ export abstract class LegacyScreen implements OnInit, DoCheck, OnDestroy {
     this.destroyed = true;
   }
 
-  /** `angular.equals`/`copy` from the legacy runtime when present. */
+  /** `angular.equals`/`copy`: the vendored AngularJS 1.8.3 implementations (S10 — no AngularJS runtime needed). */
   private ng(): any {
-    return (window as any).angular;
+    return { equals: ngEquals, copy: ngCopy };
   }
 
   private parentScope(): any {

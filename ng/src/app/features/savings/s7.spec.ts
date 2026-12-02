@@ -10,7 +10,9 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { SAVINGS_IMPORTS } from './savings-imports';
 import { LegacyOption } from '../../shared/legacy-select';
-import { SAVINGS_SELECT, SavingsSelectValueAccessor } from './legacy-select-unknown';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
+import { SelectSameValueGuardDirective } from './legacy-select-guard';
 
 describe('S7 route table', () => {
   it('covers all 49 appendix A routes, each on a registered lazy screen with all route params', () => {
@@ -160,10 +162,10 @@ describe('UI Bootstrap ports', () => {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, SAVINGS_SELECT],
-  template: `<select id="sel" [ngModel]="v ?? null" (ngModelChange)="v = $event" [ngModelOptions]="{ standalone: true }">
+  imports: [CommonModule, FormsModule, LEGACY_SELECT, NgOptionsUnknownDirective, SelectSameValueGuardDirective],
+  template: `<select id="sel" mifosNgOptions [ngModel]="v ?? null" (ngModelChange)="v = $event" [ngModelOptions]="{ standalone: true }">
     <option [ngValue]="null">Select one</option><option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option></select>
-    <select id="noempty" [ngModel]="w" (ngModelChange)="w = $event" [ngModelOptions]="{ standalone: true }">
+    <select id="noempty" mifosNgOptions [ngModel]="w" (ngModelChange)="w = $event" [ngModelOptions]="{ standalone: true }">
     <option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option></select>`,
 })
 class SelHostComponent {
@@ -176,9 +178,10 @@ class SelHostComponent {
 }
 
 describe('S7 screens use AngularJS-format select option values', () => {
-  it('SAVINGS_IMPORTS carries the AngularJS-compatible select (S2 option directive + unknown-aware accessor)', () => {
+  it('SAVINGS_IMPORTS carries the shared AngularJS-compatible select, the ngOptions unknown option and the guard', () => {
     expect(SAVINGS_IMPORTS).toContain(LegacyOption);
-    expect(SAVINGS_IMPORTS).toContain(SavingsSelectValueAccessor);
+    expect(SAVINGS_IMPORTS).toContain(NgOptionsUnknownDirective);
+    expect(SAVINGS_IMPORTS).toContain(SelectSameValueGuardDirective);
   });
 
   it('a ported select renders number:/string: values, the empty option as "", and keeps typed model values', async () => {
@@ -200,6 +203,7 @@ describe('S7 screens use AngularJS-format select option values', () => {
     f.detectChanges();
     await f.whenStable();
     f.detectChanges();
+    await new Promise((r) => setTimeout(r)); // the shared ngOptions directive applies the unknown option in a microtask
     const el = f.nativeElement as HTMLElement;
     const sel = el.querySelector('#sel') as HTMLSelectElement;
     const noempty = el.querySelector('#noempty') as HTMLSelectElement;
@@ -228,6 +232,7 @@ describe('S7 screens use AngularJS-format select option values', () => {
     noempty.value = 'string:x';
     noempty.dispatchEvent(new Event('change'));
     f.detectChanges();
+    await new Promise((r) => setTimeout(r));
     expect(f.componentInstance.w).toBe('x');
     expect([...noempty.options].map((o) => o.value)).toEqual(['number:1', 'string:x']);
   });

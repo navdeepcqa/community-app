@@ -39,7 +39,7 @@
                     <label class="control-label col-sm-2" for="onAccountClosureId">{{ ('label.input.onAccountClosure') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select id="onAccountClosureId" class="form-control" [ngModel]="(s.formData?.onAccountClosureId) ?? null" (ngModelChange)="s.$set?.('formData.onAccountClosureId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let onAccountClosure of s.onAccountClosureOptions" [ngValue]="onAccountClosure?.id">{{ onAccountClosure?.value }}</option>
+                        <select id="onAccountClosureId" class="form-control" [ngModel]="(s.formData?.onAccountClosureId) ?? null" (ngModelChange)="s.$set?.('formData.onAccountClosureId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let onAccountClosure of s.onAccountClosureOptions" [ngValue]="onAccountClosure?.id">{{ onAccountClosure?.value }}</option>
                             
                         </select>
                     </div>
@@ -48,7 +48,7 @@
                     <label class="control-label col-sm-2" for="toSavingsAccountId">{{ ('label.input.transfer.to.savings') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select id="toSavingsAccountId" class="form-control" [ngModel]="(s.formData?.toSavingsAccountId) ?? null" (ngModelChange)="s.$set?.('formData.toSavingsAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let savingsAccount of s.savingsAccounts" [ngValue]="savingsAccount?.id">{{ savingsAccount?.accountNo }}</option>
+                        <select id="toSavingsAccountId" class="form-control" [ngModel]="(s.formData?.toSavingsAccountId) ?? null" (ngModelChange)="s.$set?.('formData.toSavingsAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let savingsAccount of s.savingsAccounts" [ngValue]="savingsAccount?.id">{{ savingsAccount?.accountNo }}</option>
                             
                         </select>
                     </div>
@@ -66,7 +66,7 @@
                     <label class="control-label col-sm-2" for="paymentTypeId">{{ ('label.input.paymentypeid') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select id="paymentTypeId" class="form-control" [ngModel]="(s.formData?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('formData.paymentTypeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
+                        <select id="paymentTypeId" class="form-control" [ngModel]="(s.formData?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('formData.paymentTypeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
                             
                         </select>
                     </div>

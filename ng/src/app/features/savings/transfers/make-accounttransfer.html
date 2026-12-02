@@ -39,7 +39,7 @@
                         <label class="control-label col-sm-2" for="toOfficeId">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="toOfficeId" name="office" class="form-control" required [ngModel]="(s.formData?.toOfficeId) ?? null" (ngModelChange)="s.$set?.('formData.toOfficeId', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toOffice of s.toOffices" [ngValue]="toOffice?.id">{{ toOffice?.name }}</option>
+                            <select id="toOfficeId" name="office" class="form-control" required [ngModel]="(s.formData?.toOfficeId) ?? null" (ngModelChange)="s.$set?.('formData.toOfficeId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toOffice of s.toOffices" [ngValue]="toOffice?.id">{{ toOffice?.name }}</option>
                                 
                             </select>
                             <mifos-form-validate [control]="accounttransferform?.controls?.['office'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
@@ -57,7 +57,7 @@
                         <label class="control-label col-sm-2" for="toAccountType">{{ ('label.input.accounttype') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="toAccountType" name="account" class="form-control" required [ngModel]="(s.formData?.toAccountType) ?? null" (ngModelChange)="s.$set?.('formData.toAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccountType of s.toAccountTypes" [ngValue]="toAccountType?.id">{{ toAccountType?.value }}</option>
+                            <select id="toAccountType" name="account" class="form-control" required [ngModel]="(s.formData?.toAccountType) ?? null" (ngModelChange)="s.$set?.('formData.toAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccountType of s.toAccountTypes" [ngValue]="toAccountType?.id">{{ toAccountType?.value }}</option>
                                 
                             </select>
                             <mifos-form-validate [control]="accounttransferform?.controls?.['account'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
@@ -67,7 +67,7 @@
                         <label class="control-label col-sm-2" for="toAccountId">{{ ('label.input.account') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="toAccountId" name="accountnumber" class="form-control" required [ngModel]="(s.formData?.toAccountId) ?? null" (ngModelChange)="s.$set?.('formData.toAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccount of s.toAccounts" [ngValue]="toAccount?.id">{{ (toAccount?.productName+' - '+toAccount?.accountNo) }}</option>
+                            <select id="toAccountId" name="accountnumber" class="form-control" required [ngModel]="(s.formData?.toAccountId) ?? null" (ngModelChange)="s.$set?.('formData.toAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccount of s.toAccounts" [ngValue]="toAccount?.id">{{ (toAccount?.productName+' - '+toAccount?.accountNo) }}</option>
                                 
                             </select>
                             <mifos-form-validate [control]="accounttransferform?.controls?.['accountnumber'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />

@@ -23,7 +23,7 @@
             <h3 class="bolder">{{ ('label.heading.assignstaff') | translate }}</h3>
         </div>
         <div class="modal-body">
-            <select [mifosChosen]="m.fieldOfficers" id="fieldOfficerId" class="form-control" [ngModel]="m.formData?.fieldOfficerId" (ngModelChange)="m.formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null"></option><option *ngFor="let fieldOfficer of m.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
+            <select [mifosChosen]="m.fieldOfficers" id="fieldOfficerId" class="form-control" [ngModel]="m.formData?.fieldOfficerId" (ngModelChange)="m.formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null"></option><option *ngFor="let fieldOfficer of m.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
                 
             </select>
             <mifos-api-validate />

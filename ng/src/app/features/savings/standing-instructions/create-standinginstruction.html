@@ -36,7 +36,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="transferType" name="transferType" class="form-control" required [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of s.standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                                <select id="transferType" name="transferType" class="form-control" required [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of s.standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
                                     
                                 </select>
                             </div>
@@ -51,7 +51,7 @@
                             
 
                             <div class="col-sm-3">
-                               <select id="priority" name="priority" class="form-control" required [ngModel]="(s.formData?.priority) ?? null" (ngModelChange)="s.$set?.('formData.priority', $event)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let priority of s.standinginstruction?.priorityOptions" [ngValue]="priority?.id">{{ priority?.value }}</option>
+                               <select id="priority" name="priority" class="form-control" required [ngModel]="(s.formData?.priority) ?? null" (ngModelChange)="s.$set?.('formData.priority', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let priority of s.standinginstruction?.priorityOptions" [ngValue]="priority?.id">{{ priority?.value }}</option>
                                     
                                 </select>
                             </div>
@@ -65,7 +65,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                               <select id="status" name="status" class="form-control" required [ngModel]="(s.formData?.status) ?? null" (ngModelChange)="s.$set?.('formData.status', $event)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let status of s.standinginstruction?.statusOptions" [ngValue]="status?.id">{{ status?.value }}</option>
+                               <select id="status" name="status" class="form-control" required [ngModel]="(s.formData?.status) ?? null" (ngModelChange)="s.$set?.('formData.status', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let status of s.standinginstruction?.statusOptions" [ngValue]="status?.id">{{ status?.value }}</option>
                                     
                                 </select>
                             </div>
@@ -79,7 +79,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="fromAccountType" name="fromAccountType" class="form-control" required [ngModel]="(s.formData?.fromAccountType) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let fromAccountType of s.standinginstruction?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
+                                <select id="fromAccountType" name="fromAccountType" class="form-control" required [ngModel]="(s.formData?.fromAccountType) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let fromAccountType of s.standinginstruction?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
                                     
                                 </select>
                             </div>
@@ -93,7 +93,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="fromAccountId" name="fromAccount" class="form-control" required [ngModel]="(s.formData?.fromAccountId) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let fromAccount of s.standinginstruction?.fromAccountOptions" [ngValue]="fromAccount?.id">{{ (fromAccount?.productName+' - '+fromAccount?.accountNo) }}</option>
+                                <select id="fromAccountId" name="fromAccount" class="form-control" required [ngModel]="(s.formData?.fromAccountId) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let fromAccount of s.standinginstruction?.fromAccountOptions" [ngValue]="fromAccount?.id">{{ (fromAccount?.productName+' - '+fromAccount?.accountNo) }}</option>
                                     
                                 </select>
                             </div>
@@ -107,7 +107,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="destination" name="destination" class="form-control" required mifosLateValidate [ngModel]="(s.destination) ?? null" (ngModelChange)="s.$set?.('destination', $event); s.changedestination?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let destination of s.destinationOptions" [ngValue]="destination?.id">{{ destination?.name }}</option>
+                                <select id="destination" name="destination" class="form-control" required mifosLateValidate [ngModel]="(s.destination) ?? null" (ngModelChange)="s.$set?.('destination', $event); s.changedestination?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let destination of s.destinationOptions" [ngValue]="destination?.id">{{ destination?.name }}</option>
                                             
                                         </select>
                             </div>
@@ -122,7 +122,7 @@
 
                             <div class="col-sm-3">
                                 <div [class.ng-hide]="!(s.allowclientedit)">
-                                    <select id="toOfficeId" name="toOfficeId" class="form-control" required mifosLateValidate [ngModel]="(s.formData?.toOfficeId) ?? null" (ngModelChange)="s.$set?.('formData.toOfficeId', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toOffice of s.standinginstruction?.toOfficeOptions" [ngValue]="toOffice?.id">{{ toOffice?.name }}</option>
+                                    <select id="toOfficeId" name="toOfficeId" class="form-control" required mifosLateValidate [ngModel]="(s.formData?.toOfficeId) ?? null" (ngModelChange)="s.$set?.('formData.toOfficeId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toOffice of s.standinginstruction?.toOfficeOptions" [ngValue]="toOffice?.id">{{ toOffice?.name }}</option>
                                         
                                     </select>
                                 </div>
@@ -142,7 +142,7 @@
 
                             <div class="col-sm-3">
                                 <div [class.ng-hide]="!(s.allowclientedit)">
-                                    <select id="toClientId" name="client" class="form-control" required [ngModel]="(s.formData?.toClientId) ?? null" (ngModelChange)="s.$set?.('formData.toClientId', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toClient of s.standinginstruction?.toClientOptions" [ngValue]="toClient?.id">{{ toClient?.displayName }}</option>
+                                    <select id="toClientId" name="client" class="form-control" required [ngModel]="(s.formData?.toClientId) ?? null" (ngModelChange)="s.$set?.('formData.toClientId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toClient of s.standinginstruction?.toClientOptions" [ngValue]="toClient?.id">{{ toClient?.displayName }}</option>
                                         
                                     </select>
                                 </div>
@@ -160,7 +160,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="toAccountType" name="account" class="form-control" required [ngModel]="(s.formData?.toAccountType) ?? null" (ngModelChange)="s.$set?.('formData.toAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccountType of s.standinginstruction?.toAccountTypeOptions" [ngValue]="toAccountType?.id">{{ toAccountType?.value }}</option>
+                                <select id="toAccountType" name="account" class="form-control" required [ngModel]="(s.formData?.toAccountType) ?? null" (ngModelChange)="s.$set?.('formData.toAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccountType of s.standinginstruction?.toAccountTypeOptions" [ngValue]="toAccountType?.id">{{ toAccountType?.value }}</option>
                                     
                                 </select>
                             </div>
@@ -174,7 +174,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="toAccountId" name="accountnumber" class="form-control" required [ngModel]="(s.formData?.toAccountId) ?? null" (ngModelChange)="s.$set?.('formData.toAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccount of s.standinginstruction?.toAccountOptions" [ngValue]="toAccount?.id">{{ (toAccount?.productName+' - '+toAccount?.accountNo) }}</option>
+                                <select id="toAccountId" name="accountnumber" class="form-control" required [ngModel]="(s.formData?.toAccountId) ?? null" (ngModelChange)="s.$set?.('formData.toAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccount of s.standinginstruction?.toAccountOptions" [ngValue]="toAccount?.id">{{ (toAccount?.productName+' - '+toAccount?.accountNo) }}</option>
                                     
                                 </select>
                             </div>
@@ -189,7 +189,7 @@
                             </label>
 
                             <div class="col-sm-3">
-                                <select id="instructionType" name="instructionType" class="form-control" required [ngModel]="(s.formData?.instructionType) ?? null" (ngModelChange)="s.$set?.('formData.instructionType', $event)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let instructionType of s.standinginstruction?.instructionTypeOptions" [ngValue]="instructionType?.id">{{ (instructionType?.value) }}</option>
+                                <select id="instructionType" name="instructionType" class="form-control" required [ngModel]="(s.formData?.instructionType) ?? null" (ngModelChange)="s.$set?.('formData.instructionType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let instructionType of s.standinginstruction?.instructionTypeOptions" [ngValue]="instructionType?.id">{{ (instructionType?.value) }}</option>
                                     
                                 </select>
                             </div>
@@ -225,7 +225,7 @@
                                 <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.recurrence-type') | translate }}"></i> 
                             </label>
                             <div class="col-sm-3">
-                                <select id="recurrenceType" name="recurrenceType" class="form-control" required [ngModel]="(s.formData?.recurrenceType) ?? null" (ngModelChange)="s.$set?.('formData.recurrenceType', $event)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let recurrenceType of s.standinginstruction?.recurrenceTypeOptions" [ngValue]="recurrenceType?.id">{{ (recurrenceType?.value) }}</option>
+                                <select id="recurrenceType" name="recurrenceType" class="form-control" required [ngModel]="(s.formData?.recurrenceType) ?? null" (ngModelChange)="s.$set?.('formData.recurrenceType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let recurrenceType of s.standinginstruction?.recurrenceTypeOptions" [ngValue]="recurrenceType?.id">{{ (recurrenceType?.value) }}</option>
                                     
                                 </select>
                             </div>
@@ -246,7 +246,7 @@
                                 <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.recurrence-frequency') | translate }}"></i>   
                             </label>
                             <div class="col-sm-3">
-                                <select id="recurrenceFrequency" name="recurrenceFrequency" class="form-control" [ngModel]="(s.formData?.recurrenceFrequency) ?? null" (ngModelChange)="s.$set?.('formData.recurrenceFrequency', $event)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let recurrenceFrequency of s.standinginstruction?.recurrenceFrequencyOptions" [ngValue]="recurrenceFrequency?.id">{{ (recurrenceFrequency?.value) }}</option>
+                                <select id="recurrenceFrequency" name="recurrenceFrequency" class="form-control" [ngModel]="(s.formData?.recurrenceFrequency) ?? null" (ngModelChange)="s.$set?.('formData.recurrenceFrequency', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let recurrenceFrequency of s.standinginstruction?.recurrenceFrequencyOptions" [ngValue]="recurrenceFrequency?.id">{{ (recurrenceFrequency?.value) }}</option>
                                     
                                 </select>
                             </div>

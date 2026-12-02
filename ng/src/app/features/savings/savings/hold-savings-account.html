@@ -56,7 +56,7 @@
                         <label class="control-label col-sm-2" for="reasons">{{ ('label.input.reasons') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="reasons" required="required" class="form-control" [ngModel]="(s.formData?.reasonForBlock) ?? null" (ngModelChange)="s.$set?.('formData.reasonForBlock', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option *ngFor="let reason of s.reasons" [ngValue]="reason?.name">{{ reason?.name }}</option>
+                            <select id="reasons" required="required" class="form-control" [ngModel]="(s.formData?.reasonForBlock) ?? null" (ngModelChange)="s.$set?.('formData.reasonForBlock', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let reason of s.reasons" [ngValue]="reason?.name">{{ reason?.name }}</option>
                                 <option style="display:none" value="">{{ ('label.menu.selectone') | translate }}
                             </option></select>
                         </div>

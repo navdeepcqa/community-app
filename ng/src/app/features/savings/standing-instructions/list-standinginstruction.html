@@ -14,7 +14,7 @@
                             <label class="control-label col-sm-2" for="transferType">{{ ('label.heading.type') | translate }}</label>
 
                             <div class="col-sm-3">
-                                <select class="form-control" id="transferType" name="transferType" [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event)" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of s.standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                                <select class="form-control" id="transferType" name="transferType" [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of s.standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
                                     
                                 </select>
                                 <mifos-form-validate [control]="standinginstructionform?.controls?.['transferType'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />

@@ -118,7 +118,7 @@
                             <input  type="text" name="paymentDescription" ng-model="depositArray[$index].paymentDescription" class="form-control"/>
                         </td>-->
                         <td>
-                            <select id="paymentTypeId" class="form-control" [ngModel]="(s.depositArray?.[$index]?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('depositArray[$index].paymentTypeId', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp"><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
+                            <select id="paymentTypeId" class="form-control" [ngModel]="(s.depositArray?.[$index]?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('depositArray[$index].paymentTypeId', $event, { $index: $index })" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let paymentType of s.paymentTypes" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option>
                                 
                             </select>
                         </td>

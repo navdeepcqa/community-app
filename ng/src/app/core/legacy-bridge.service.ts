@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { createNativeLocation, createNativeRootScope, nativeLegacyService } from './native-legacy';
 
 /**
  * Access to the AngularJS side of the hybrid while it exists (S1–S9).
@@ -17,6 +18,14 @@ export type AngularJsInjector = { get(name: string): any };
 @Injectable({ providedIn: 'root' })
 export class LegacyBridgeService {
   private injector: AngularJsInjector | null = null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private nativeRoot: any = null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private nativeLoc: any = null;
+  /** S10: serve Angular-native stand-ins when no AngularJS injector is attached (set by the standalone bootstrap). */
+  nativeFallback = false;
+  /** S10: how native `$rootScope.$apply` refreshes the views (the standalone bootstrap passes `ApplicationRef.tick`). */
+  nativeTick: () => void = () => undefined;
 
   attach(injector: AngularJsInjector): void {
     this.injector = injector;
@@ -28,7 +37,25 @@ export class LegacyBridgeService {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   get<T = any>(name: string): T | null {
-    return this.injector ? (this.injector.get(name) as T) : null;
+    if (this.injector) {
+      return this.injector.get(name) as T;
+    }
+    if (!this.nativeFallback) {
+      return null;
+    }
+    if (!this.nativeRoot) {
+      this.nativeRoot = createNativeRootScope(() =>
+        queueMicrotask(() => {
+          try {
+            this.nativeTick();
+          } catch {
+            /* already ticking */
+          }
+        }),
+      );
+      this.nativeLoc = createNativeLocation();
+    }
+    return nativeLegacyService(name, this.nativeRoot, this.nativeLoc) as T;
   }
 
   /** Runs `fn` against `$rootScope` inside an AngularJS digest. */

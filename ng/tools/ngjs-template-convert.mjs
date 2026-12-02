@@ -273,11 +273,14 @@ function convertAttr(rawName, value, attrs) {
       if (!/^(input|select|textarea)$/i.test(tagName)) return { out: '', todo };
       const standalone = !attrs.some((a) => a.name.toLowerCase() === 'name');
       const opts = standalone ? ` [ngModelOptions]="{standalone: true}"` : '';
+      // keep the original attribute (exact name and value) as plain HTML: existing UI tests locate fields by it,
+      // e.g. select[ng-model='optlang'] or input[data-ng-model='searchText']
+      const legacyAttr = `${rawName}="${esc(val)}" `;
       // deeper paths (`formDat[col].date`) may not exist yet: AngularJS reads them as undefined, Angular would throw
       if (accessDepth(val) >= 2) {
-        return { out: `[ngModel]="${esc(safeNav(val).replace(/\[/g, '?.['))}" (ngModelChange)="${esc(val)} = $event"` + opts, todo };
+        return { out: legacyAttr + `[ngModel]="${esc(safeNav(val).replace(/\[/g, '?.['))}" (ngModelChange)="${esc(val)} = $event"` + opts, todo };
       }
-      return { out: `[(ngModel)]="${esc(val)}"` + opts, todo };
+      return { out: legacyAttr + `[(ngModel)]="${esc(val)}"` + opts, todo };
     }
     case 'ng-options':
       return { out: `data-ngjs-options="${esc(val)}"`, todo };

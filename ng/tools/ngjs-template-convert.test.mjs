@@ -48,3 +48,15 @@ test('post-fixes: clicks never cancel, implicit tbody, one ng-hide binding', asy
   assert.match(html, /<\/thead><tbody><tr \*ngFor="let r of rows"><td \(click\)="go\(\); null">x<\/td><\/tr><\/tbody><\/table>/);
   assert.match(html, /<div \[class\.ng-hide\]="\(!\(a\)\) \|\| \(b\)"><\/div>/);
 });
+
+test('the legacy ng-model / data-ng-model attribute is kept verbatim for existing UI-test locators', () => {
+  const { html } = convertTemplate(
+    `<div id="systemUsers"><select ng-model="optlang" ng-options="l.name for l in langs"></select>` +
+      `<input type="checkbox" ng-model="formData.sendPasswordToEmail"/><input data-ng-model="searchText"/>` +
+      `<input ng-model="formDat[col].date"/></div>`,
+  );
+  assert.match(html, /<select ng-model="optlang" /);
+  assert.match(html, /<input type="checkbox" ng-model="formData\.sendPasswordToEmail" /);
+  assert.match(html, /<input data-ng-model="searchText" /);
+  assert.match(html, /<input ng-model="formDat\[col\]\.date" \[ngModel\]=/);
+});

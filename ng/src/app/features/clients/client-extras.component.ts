@@ -11,7 +11,8 @@ import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { NumberFormatDirective } from '../organization/number-format.directive';
 import { useLegacyFormat } from '../organization/org-shared';
-import { EmptyOptionDirective } from './s5-ui';
+import { EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
@@ -31,7 +32,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -119,7 +120,7 @@ export class ClientDocumentAddComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -302,7 +303,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -319,6 +320,9 @@ export class ClientIdentifierDocumentComponent implements OnInit {
             <label class="control-label col-sm-2">{{ 'label.surveyName' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <select id="surveyname" [name]="'survey'" [ngModel]="survey()" (ngModelChange)="surveySelected($event)" class="form-control">
+                @if (survey() === unset) {
+                  <option [ngValue]="unset" legacyUnknown></option>
+                }
                 <option [ngValue]="null">{{ 'label.selectsurvey' | translate }}</option>
                 @for (s of surveys(); track $index) {
                   <option [ngValue]="s">{{ s.name }}</option>
@@ -368,6 +372,11 @@ export class ClientSurveyComponent implements OnInit {
   private readonly bridge = inject(LegacyBridgeService);
   private readonly storage = inject(LocalStorageService);
   readonly surveys = signal<any[]>([]);
+  /**
+   * When `/surveys` fails, the legacy controller throws during the digest and the select is left on AngularJS's unknown
+   * option (`value="?"`) above "Select Survey"; reproduced with this sentinel.
+   */
+  readonly unset = {};
   readonly survey = signal<any>(null);
   readonly componentGroups = signal<any[][]>([]);
   readonly answers = signal(0);
@@ -380,10 +389,17 @@ export class ClientSurveyComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.api.get<any[]>(['surveys'], { isActive: true }).pipe(quiet()).subscribe((data) => this.surveys.set(data ?? []));
+    this.api.get<any[]>(['surveys'], { isActive: true }).subscribe({
+      next: (data) => this.surveys.set(data ?? []),
+      error: () => this.survey.set(this.unset),
+    });
   }
 
   surveySelected(survey: any): void {
+    // Picking AngularJS's unknown option sets the model to null.
+    if (survey === this.unset) {
+      survey = null;
+    }
     this.survey.set(survey);
     if (survey) {
       this.surveyData = survey;
@@ -439,7 +455,7 @@ export class ClientSurveyComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective, NumberFormatDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective, NumberFormatDirective],
   template: `
     <div class="content-container">
       <div class="card">
@@ -827,7 +843,7 @@ export class ClientCollateralsComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule,TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule,TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective],
   template: `
     <div>
       <form name="familymemberInfo" novalidate="" class="form-horizontal well" (submit)="$event.preventDefault()">

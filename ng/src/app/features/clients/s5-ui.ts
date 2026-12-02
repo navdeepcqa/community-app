@@ -1,6 +1,7 @@
-import { AfterViewInit, Component, Directive, ElementRef, HostListener, OnDestroy, Pipe, PipeTransform, computed, inject, input, output, signal } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, Directive, ElementRef, HostListener, OnDestroy, Pipe, PipeTransform, computed, inject, input, output, signal } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { selectNullOption } from '../../shared/chosen.directive';
+import { LegacySelectValueAccessor } from '../../shared/legacy-select';
 import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 
@@ -282,4 +283,51 @@ export class EmptyOptionDirective implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
   }
+}
+
+/**
+ * AngularJS's dynamic "unknown option": when a single select's model matches none of its options (including an empty
+ * option list), AngularJS inserts `<option value="?" selected>` at the top and removes it again once the model
+ * matches. Works with the shared `LegacySelectValueAccessor` (S2): the inserted option is registered with the model
+ * value, so the accessor selects it. Placeholder options (`''`/null) already match a null/undefined model.
+ */
+@Directive({ selector: 'select:not([multiple])[ngModel]', standalone: true })
+export class LegacyUnknownOptionDirective implements AfterViewChecked, OnDestroy {
+  private readonly el = inject<ElementRef<HTMLSelectElement>>(ElementRef);
+  private readonly accessor = inject(LegacySelectValueAccessor, { self: true, optional: true });
+  private unknown: HTMLOptionElement | null = null;
+
+  ngAfterViewChecked(): void {
+    const acc = this.accessor;
+    if (!acc) {
+      return;
+    }
+    const select = this.el.nativeElement;
+    const model = acc.value;
+    const matches = Array.from(select.options).some((o) => o !== this.unknown && legacySame(acc.options.has(o) ? acc.options.get(o) : o.value, model));
+    if (!matches && !this.unknown) {
+      this.unknown = document.createElement('option');
+      this.unknown.value = '?';
+      select.insertBefore(this.unknown, select.firstChild);
+    } else if (matches && this.unknown) {
+      acc.unregister(this.unknown);
+      this.unknown.remove();
+      this.unknown = null;
+    }
+    if (this.unknown) {
+      acc.register(this.unknown, model);
+    }
+    acc.sync();
+  }
+
+  ngOnDestroy(): void {
+    if (this.unknown) {
+      this.accessor?.unregister(this.unknown);
+    }
+  }
+}
+
+function legacySame(a: unknown, b: unknown): boolean {
+  const empty = (x: unknown) => x === null || x === undefined || x === '';
+  return a === b || (empty(a) && empty(b));
 }

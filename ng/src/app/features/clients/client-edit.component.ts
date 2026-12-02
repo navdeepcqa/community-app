@@ -9,7 +9,8 @@ import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { DIGITS_PATTERN, useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
-import { EmptyOptionDirective } from './s5-ui';
+import { EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 
@@ -25,7 +26,7 @@ import { quiet } from './s5-shared';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
   template: `
     <form #f="ngForm" name="editclientform" novalidate="" class="content-container form-horizontal" (ngSubmit)="rcSubmit(f)">
       <ul class="breadcrumb">
@@ -41,7 +42,7 @@ import { quiet } from './s5-shared';
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.heading.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" [mifosChosen]="offices()" id="officeId" name="officeId" [ngModel]="officeId()" class="form-control" disabled="disabled">
+              <select [compareWith]="eq" [mifosChosen]="offices()" id="officeId" [name]="'officeId'" [ngModel]="officeId()" class="form-control" disabled="disabled">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }
@@ -50,7 +51,7 @@ import { quiet } from './s5-shared';
 
             <label class="control-label col-sm-2">{{ 'label.heading.staff' | translate }}:</label>
             <div class="col-sm-3">
-              <select [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" name="staffId" [(ngModel)]="formData.staffId" class="form-control">
+              <select [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                 <option [ngValue]="null">{{ 'label.menu.selectloanofficer' | translate }}</option>
                 @for (staff of staffs(); track staff.id) {
                   <option [ngValue]="staff.id">{{ staff.displayName }}</option>

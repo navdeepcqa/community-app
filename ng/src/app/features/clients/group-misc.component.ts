@@ -11,9 +11,10 @@ import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { DateFormatPipe } from '../../shared/pipes';
 import { useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
-import { TypeaheadComponent, EmptyOptionDirective } from './s5-ui';
+import { TypeaheadComponent, EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -60,7 +61,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb" [class.ng-hide]="view().entityType !== 'groups'">
@@ -105,7 +106,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                   <td class="width30">
                     <label class="control-label">{{ 'label.input.repeats' | translate }} </label>
                     <select class="input-sm form-control" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
-                      @for (o of repeatsOptions; track o.id) {
+                      @for (o of repeatsOptions(); track o.id) {
                         <option [ngValue]="o.id">{{ o.value }}</option>
                       }
                     </select>
@@ -159,16 +160,20 @@ export class AttachMeetingComponent implements OnInit {
   readonly eq = eq;
   readonly min2000 = MIN_2000;
   readonly max2050 = new Date(2050, 0, 1);
-  readonly repeatsOptions = REPEATS_OPTIONS;
-  readonly repeatsEveryOptions = signal(['1', '2', '3']);
+  /** Set in the template callback, as in AttachMeetingController (empty selects if the template fails). */
+  readonly repeatsOptions = signal<typeof REPEATS_OPTIONS>([]);
+  readonly repeatsEveryOptions = signal<string[]>([]);
   readonly repeatsOnOptions = signal<typeof REPEATS_ON>([]);
-  readonly periodValue = signal('day(s)');
+  readonly periodValue = signal('');
   formData: any = {};
   startDate: unknown = undefined;
 
   ngOnInit(): void {
     this.api.get([this.entityType(), this.id(), 'calendars', 'template']).pipe(quiet()).subscribe(() => {
       this.view.set({ entityType: this.entityType(), id: this.id() });
+      this.repeatsOptions.set(REPEATS_OPTIONS);
+      this.repeatsEveryOptions.set(['1', '2', '3']);
+      this.periodValue.set('day(s)');
       this.formData = { repeating: 'true', frequency: REPEATS_OPTIONS[0].id, interval: '1' };
     });
   }
@@ -220,7 +225,7 @@ export class AttachMeetingComponent implements OnInit {
   standalone: true,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
   template: `
     <div class="col-md-12">
       <ul class="breadcrumb">
@@ -249,7 +254,7 @@ export class AttachMeetingComponent implements OnInit {
               <label class="control-label col-md-1">{{ 'label.input.repeats' | translate }}</label>
               <div class="col-sm-3">
                 <select class="input-sm form-control" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
-                  @for (o of repeatsOptions; track o.id) {
+                  @for (o of repeatsOptions(); track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
                 </select>
@@ -304,8 +309,9 @@ export class EditMeetingComponent implements OnInit {
   readonly eq = eq;
   readonly min2000 = MIN_2000;
   readonly restrictDate = new Date();
-  readonly repeatsOptions = REPEATS_OPTIONS;
-  readonly repeatsEveryOptions = signal<(string | number)[]>([1, 2, 3]);
+  /** Set in the calendar callback, as in EditMeetingController (empty selects if the calendar fails to load). */
+  readonly repeatsOptions = signal<typeof REPEATS_OPTIONS>([]);
+  readonly repeatsEveryOptions = signal<(string | number)[]>([]);
   readonly repeatsOnOptions = signal<typeof REPEATS_ON>([]);
   readonly periodValue = signal('');
   formData: any = {};
@@ -318,6 +324,8 @@ export class EditMeetingComponent implements OnInit {
       this.calendar = data;
       const d = new Date(String(data.startDate));
       this.startDate = isNaN(d.getTime()) ? null : d;
+      this.repeatsOptions.set(REPEATS_OPTIONS);
+      this.repeatsEveryOptions.set([1, 2, 3]);
       this.selectedPeriod(data.frequency?.id);
       this.formData = { repeating: data.repeating, frequency: data.frequency?.id, interval: Math.abs(data.interval) };
       for (const o of this.repeatsEveryOptions()) {
@@ -387,7 +395,7 @@ export class EditMeetingComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -472,7 +480,7 @@ export class EditMeetingDatesComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent, HasPermissionDirective, DateFormatPipe],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent, HasPermissionDirective, DateFormatPipe],
   template: `
     <div class="content-container">
       @if (isGroup()) {
@@ -632,7 +640,7 @@ export class AttendanceComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
   template: `
     <div class="content-container">
       <div class="card">
@@ -728,7 +736,7 @@ export class CloseGroupingComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, HasPermissionDirective],
   template: `
     <form class="form-horizontal" (submit)="$event.preventDefault()">
       <mifos-api-validate />
@@ -801,7 +809,7 @@ export class GroupAddRoleComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule,TranslatePipe, ApiValidateComponent, ChosenDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule,TranslatePipe, ApiValidateComponent, ChosenDirective, HasPermissionDirective],
   template: `
     <div class="content-container">
       <mifos-api-validate />
@@ -812,7 +820,7 @@ export class GroupAddRoleComponent implements OnInit {
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}<span class="required">*</span></label>
               <div class="col-sm-3">
-                <select [mifosChosen]="staffs()" id="staffId" name="staffId" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                <select [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
                   @for (s of staffs(); track s.id) {
                     <option [ngValue]="s.id">{{ s.displayName }}</option>
                   }
@@ -868,7 +876,7 @@ export class AssignStaffComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule,TranslatePipe, ApiValidateComponent, HasPermissionDirective, DateFormatPipe, TypeaheadComponent],
+  imports: [...LEGACY_SELECT, FormsModule,TranslatePipe, ApiValidateComponent, HasPermissionDirective, DateFormatPipe, TypeaheadComponent],
   template: `
     <div class="content-container">
       <mifos-api-validate />

@@ -12,10 +12,11 @@ import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { S5Api, toParams } from './s5.api';
 import { quiet } from './s5-shared';
 import { fieldType, updateColumnHeaders } from './s5-forms';
-import { EmptyOptionDirective } from './s5-ui';
+import { EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -187,7 +188,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -253,7 +254,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!cfg().staffField">
                   <label class="control-label col-sm-2">{{ (cfg().labelName ?? '') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select [compareWith]="eq" [mifosChosen]="staffOptions()" id="staffId" name="staffId" [(ngModel)]="formData.staffId" class="form-control">
+                    <select [compareWith]="eq" [mifosChosen]="staffOptions()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                       @for (staff of staffOptions(); track staff.id) {
                         <option [ngValue]="staff.id">{{ staff.displayName }}</option>
                       }
@@ -593,7 +594,7 @@ export class ClientActionsComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

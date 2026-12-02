@@ -12,10 +12,11 @@ import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { DatatableEntry, buildDatatablesPayload, fieldType, initDatatableModels, updateColumnHeaders } from './s5-forms';
-import { TypeaheadComponent, EmptyOptionDirective } from './s5-ui';
+import { TypeaheadComponent, EmptyOptionDirective, LegacyUnknownOptionDirective } from './s5-ui';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -41,7 +42,7 @@ interface WizardStep {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, 
     FormsModule,
     EmptyOptionDirective,
     TranslatePipe,
@@ -136,7 +137,7 @@ interface WizardStep {
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" name="staffId" [(ngModel)]="formData.staffId" class="form-control">
+                      <select [compareWith]="eq" [mifosChosen]="staffs()" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                         <option [ngValue]="null">{{ 'label.menu.selectone' | translate }}</option>
                         @for (staff of staffs(); track staff.id) {
                           <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -623,7 +624,7 @@ export class GroupMembersComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective, PrettifyDataTableColumnPipe],
+  imports: [...LEGACY_SELECT, LegacyUnknownOptionDirective, FormsModule, EmptyOptionDirective, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective, PrettifyDataTableColumnPipe],
   template: `
     <div class="content-container">
       <div class="content-container">
@@ -672,7 +673,7 @@ export class GroupMembersComponent implements OnInit {
                         <div class="form-group info">
                           <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                           <div class="col-sm-3">
-                            <select [compareWith]="eq" [mifosChosen]="editGroup()?.staffOptions" id="staffId" name="staffId" [(ngModel)]="formData.staffId" class="form-control">
+                            <select [compareWith]="eq" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
                               <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                               @for (staff of editGroup()?.staffOptions ?? []; track staff.id) {
                                 <option [ngValue]="staff.id">{{ staff.displayName }}</option>

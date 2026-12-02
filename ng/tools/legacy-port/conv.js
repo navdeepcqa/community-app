@@ -290,7 +290,7 @@ function convert(html0, isModal) {
 
         // attributes
         const newAttrs = [];
-        let ngModel = null, ngChange = null, options = null, isForm = name === 'form';
+        let ngModel = null, ngModelAttr = null, ngChange = null, options = null, isForm = name === 'form';
         // ng-show + ng-hide on one element: AngularJS's $animate cancels opposite class changes made in one digest
         const sh = attrs.find((a) => /^(data-)?ng-show$/.test(a.name)), hh = attrs.find((a) => /^(data-)?ng-hide$/.test(a.name));
         if (sh && hh) { attrs = attrs.filter((a) => a !== sh && a !== hh); extra.push(`[mifosShowHide]="[!!(${convFilters(sh.value)}), !!(${convFilters(hh.value)})]"`); }
@@ -298,7 +298,7 @@ function convert(html0, isModal) {
           let n = a.name.replace(/^data-/, ''); const v = a.value;
           if (/["'<]/.test(n)) { todos.push('malformed attribute dropped ' + n); continue; } // e.g. ng-hide"noData": the browser ignores it
           if (n === 'ng-controller') continue;
-          if (n === 'ng-model') { ngModel = v; continue; }
+          if (n === 'ng-model') { ngModel = v; ngModelAttr = a; continue; }
           if (n === 'ng-change') { ngChange = v; continue; }
           if (n === 'ng-options') { options = v; continue; }
           if (n === 'ng-show') { newAttrs.push(`[class.ng-hide]="!(${convFilters(v)})"`); continue; }
@@ -362,7 +362,7 @@ function convert(html0, isModal) {
           if (n === 'decimal-number') { newAttrs.push(`[decimalNumber]="${v === undefined ? 'true' : v}"`); continue; }
           if (n === 'number-format') { newAttrs.push('mifosNumberFormat'); continue; }
           if (n === 'decimals') { newAttrs.push('mifosDecimals'); continue; }
-          if (n === 'number-formatng-model') { ngModel = v; newAttrs.push('mifosNumberFormat'); continue; }
+          if (n === 'number-formatng-model') { ngModel = v; ngModelAttr = a; newAttrs.push('mifosNumberFormat'); continue; }
           if (n === 'datepicker-pop') { newAttrs.push('mifosDatePop'); continue; }
           if (n === 'is-open' || n === 'datepicker-options' || n === 'show-weeks') continue;
           if (n === 'min-date' || n === 'mindate') { newAttrs.push(`[minDate]="${safeNav(v)}"`); continue; }
@@ -387,6 +387,9 @@ function convert(html0, isModal) {
           formStack.push(fname);
         }
         if (ngModel) {
+          // keep the legacy attribute (name and value) as a plain HTML attribute: existing ContextQA cases locate
+          // fields by it (e.g. select[ng-model='optlang'], input[ng-model='filterText']); it has no behaviour in Angular
+          if (ngModelAttr && !/[{}]/.test(ngModelAttr.value || '')) newAttrs.push(attrStr(ngModelAttr));
           if (stack.some((x) => x.name === 'ng-form')) { const nmB = attrs.find((x) => x.name === 'name'); if (nmB && nmB.value) newAttrs.push(`#ngf_${nmB.value}="ngModel"`); }
           const assignable = /^[\w$.\[\]'"()]+$/.test(ngModel.replace(/\s+/g, '')) && !/^[^\[]*\(/.test(ngModel);
           const usedLocals = [...new Set([...ngModel.matchAll(/(?<![\w$.])([A-Za-z_$][\w$]*)/g)].map((x) => x[1]).filter((x) => LOCALS.has(x) || /^\$(index|first|last|odd|even)$/.test(x)))];

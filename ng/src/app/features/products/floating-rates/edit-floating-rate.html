@@ -16,21 +16,21 @@
                     </label>
                 </div>
                 <div class="col-sm-2">
-                    <input name="name" type="text" id="name" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <input name="name" type="text" id="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
                 </div>
                 <div class="col-sm-2">
                     <mifos-form-validate [control]="newfloatingrateform?.controls?.['name'] ?? null" [submitted]="!!(attempted['newfloatingrateform'] || newfloatingrateform?.submitted)" />
                 </div>
 
                 <div class="col-sm-3">
-                    <input type="checkbox" name="name1" [ngModel]="s.formData?.isBaseLendingRate" (ngModelChange)="s.$set?.('formData.isBaseLendingRate', $event)" />
+                    <input type="checkbox" name="name1" ng-model="formData.isBaseLendingRate" [ngModel]="s.formData?.isBaseLendingRate" (ngModelChange)="s.$set?.('formData.isBaseLendingRate', $event)" />
                     <label class="control-label">{{ ('label.input.isbaselendingrate') | translate }}
                         &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.isBaseLendingRate') | translate }}" container="body"></i>
                     </label>
                 </div>
 
                 <div class="col-sm-2">
-                    <input type="checkbox" name="name1" [ngModel]="s.formData?.isActive" (ngModelChange)="s.$set?.('formData.isActive', $event)" />
+                    <input type="checkbox" name="name1" ng-model="formData.isActive" [ngModel]="s.formData?.isActive" (ngModelChange)="s.$set?.('formData.isActive', $event)" />
                     <label class="control-label">{{ ('label.input.active') | translate }}
                         &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.isActive') | translate }}"></i>
                     </label>
@@ -66,19 +66,19 @@
                 <tr *ngFor="let rateperiod of s.formData?.ratePeriods; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                     <td>
                         <div>
-                            <input type="text" id="fromDate1{{ $index }}" [name]="'fromDate1_' + $index" mifosDatePop min="'2000-01-01'" max="restrictDate" class="form-control" required #ngf_fromDate1="ngModel" [ngModel]="rateperiod?.fromDate" (ngModelChange)="rateperiod.fromDate = $event" />
+                            <input type="text" id="fromDate1{{ $index }}" [name]="'fromDate1_' + $index" mifosDatePop min="'2000-01-01'" max="restrictDate" class="form-control" required ng-model="rateperiod.fromDate" #ngf_fromDate1="ngModel" [ngModel]="rateperiod?.fromDate" (ngModelChange)="rateperiod.fromDate = $event" />
                             <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_fromDate1?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
                         </div>
                     </td>
                     <td>
                         <div>
-                            <input id="interestRate1{{ $index }}" [name]="'interestRate1_' + $index" class="form-control" type="text" mifosNumberFormat required #ngf_interestRate1="ngModel" [ngModel]="rateperiod?.interestRate" (ngModelChange)="rateperiod.interestRate = $event" />
+                            <input id="interestRate1{{ $index }}" [name]="'interestRate1_' + $index" class="form-control" type="text" mifosNumberFormat required ng-model="rateperiod.interestRate" #ngf_interestRate1="ngModel" [ngModel]="rateperiod?.interestRate" (ngModelChange)="rateperiod.interestRate = $event" />
                             <span class="error" [class.ng-hide]="!(s.visitValidation&&ngf_interestRate1?.errors?.['required'])">{{ ('label.requirefield') | translate }}</span>
                         </div>
                     </td>
 
                     <td>
-                        <input id="isDifferentialToBaseLendingRate" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />
+                        <input id="isDifferentialToBaseLendingRate" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" ng-model="rateperiod.isDifferentialToBaseLendingRate" [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />
                     </td>
                     <td>
                         <a (click)="s.deleteRatePeriod?.($index); null"><i class="fa fa-times-circle fa-2x"></i></a>

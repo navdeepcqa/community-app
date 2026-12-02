@@ -8,7 +8,7 @@
     <div class="card well">
         <div class="row">
             <div class="col-md-10 col-sm-8">
-                <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
             </div>
             <div class="col-md-2 col-sm-2">
                 <a href="#/shareproduct/{{ s.shareproduct?.id }}/{{ 'createdividend' }}" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_SHAREDIVIDEND'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.initiatedividend') | translate }}</a>

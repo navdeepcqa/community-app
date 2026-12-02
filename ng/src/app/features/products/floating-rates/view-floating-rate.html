@@ -17,11 +17,11 @@
                     <label class="control-label">{{ s.name }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="checkbox" name="name1" disabled [ngModel]="s.isBaseLendingRate" (ngModelChange)="s.$set?.('isBaseLendingRate', $event)" />
+                    <input type="checkbox" name="name1" disabled ng-model="isBaseLendingRate" [ngModel]="s.isBaseLendingRate" (ngModelChange)="s.$set?.('isBaseLendingRate', $event)" />
                     <label class="control-label">{{ ('label.input.isbaselendingrate') | translate }}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="checkbox" name="name1" disabled [ngModel]="s.isActive" (ngModelChange)="s.$set?.('isActive', $event)" />
+                    <input type="checkbox" name="name1" disabled ng-model="isActive" [ngModel]="s.isActive" (ngModelChange)="s.$set?.('isActive', $event)" />
                     <label class="control-label">{{ ('label.input.active') | translate }}</label>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                         <label class="control-label">{{ (rateperiod?.interestRate) | ngjs:'FormatNumber' }}</label>
                     </td>
                     <td>
-                        <input id="isDifferentialToBaseLendingRate" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" disabled [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />
+                        <input id="isDifferentialToBaseLendingRate" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" disabled ng-model="rateperiod.isDifferentialToBaseLendingRate" [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />
                     </td>
                 </tr>
             </tbody></table>

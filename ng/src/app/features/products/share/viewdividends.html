@@ -6,7 +6,7 @@
         <li class="active">{{ ('label.anchor.dividendlisting') | translate }}</li>
     </ul>
     <div class="card well">
-        <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+        <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
         <div class="btn-group pull-right" [class.ng-hide]="!(!s.isdividendPosted)">
             <button type="button" (click)="s.postDividends?.(); null" class="btn btn-primary" [mifosHasPermission]="'POST_DIVIDENDS'"><i class="fa fa-briefcase "></i>&nbsp;&nbsp;{{ ('label.button.postdividends') | translate }}
             </button>

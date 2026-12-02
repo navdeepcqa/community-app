@@ -12,7 +12,7 @@
                 <label class="control-label col-sm-2" for="name">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input name="name" [mifosAutofocus]="true" type="text" id="name" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <input name="name" [mifosAutofocus]="true" type="text" id="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
                     <mifos-form-validate [control]="editcollateralform?.controls?.['name'] ?? null" [submitted]="!!(attempted['editcollateralform'] || editcollateralform?.submitted)" />
                 </div>
             </div>
@@ -20,7 +20,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.type') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="type" name="type" type="text" class="form-control" required mifosLateValidate [ngModel]="s.formData?.type" (ngModelChange)="s.$set?.('formData.type', $event)">
+                    <input id="type" name="type" type="text" class="form-control" required mifosLateValidate ng-model="formData.type" [ngModel]="s.formData?.type" (ngModelChange)="s.$set?.('formData.type', $event)">
                 </div>
                 
                 <div class="col-sm-2">
@@ -32,7 +32,7 @@
                 <label class="control-label col-sm-2" for="unitType">{{ ('label.input.unittype') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="unitType" class="form-control" required mifosLateValidate [ngModel]="s.formData?.unitType" (ngModelChange)="s.$set?.('formData.unitType', $event)" [ngModelOptions]="{ standalone: true }">
+                    <input id="unitType" class="form-control" required mifosLateValidate ng-model="formData.unitType" [ngModel]="s.formData?.unitType" (ngModelChange)="s.$set?.('formData.unitType', $event)" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="editcollateralform?.controls?.['unitType'] ?? null" [submitted]="!!(attempted['editcollateralform'] || editcollateralform?.submitted)" />
@@ -42,7 +42,7 @@
                 <label class="control-label col-sm-2" for="basePrice">{{ ('label.input.baseprice') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="basePrice" name="basePrice" type="text" class="form-control" mifosNumberFormat required late-Validate [ngModel]="s.formData?.basePrice" (ngModelChange)="s.$set?.('formData.basePrice', $event)" />
+                    <input id="basePrice" name="basePrice" type="text" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.basePrice" [ngModel]="s.formData?.basePrice" (ngModelChange)="s.$set?.('formData.basePrice', $event)" />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="editcollateralform?.controls?.['basePrice'] ?? null" [submitted]="!!(attempted['editcollateralform'] || editcollateralform?.submitted)" />
@@ -52,7 +52,7 @@
                 <label class="control-label col-sm-2" for="currency">{{ ('label.input.currency') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <select id="currency" name="currency" class="form-control" [ngModel]="(s.formData?.currency) ?? null" (ngModelChange)="s.$set?.('formData.currency', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
+                    <select id="currency" name="currency" class="form-control" ng-model="formData.currency" [ngModel]="(s.formData?.currency) ?? null" (ngModelChange)="s.$set?.('formData.currency', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="editcollateralform?.controls?.['currency'] ?? null" [submitted]="!!(attempted['editcollateralform'] || editcollateralform?.submitted)" />
@@ -62,7 +62,7 @@
                 <label class="control-label col-sm-2" for="pctToBase">{{ ('label.input.pcttobase') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="pctToBase" name="pctToBase" type="text" class="form-control" mifosNumberFormat required late-Validate [ngModel]="s.formData?.pctToBase" (ngModelChange)="s.$set?.('formData.pctToBase', $event)" />
+                    <input id="pctToBase" name="pctToBase" type="text" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.pctToBase" [ngModel]="s.formData?.pctToBase" (ngModelChange)="s.$set?.('formData.pctToBase', $event)" />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="editcollateralform?.controls?.['pctToBase'] ?? null" [submitted]="!!(attempted['editcollateralform'] || editcollateralform?.submitted)" />

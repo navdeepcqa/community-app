@@ -8,7 +8,7 @@
   <div class="card well">
     <div class="row">
       <div class="col-m-9 col-sm-9">
-        <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+        <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
       </div>
       <div class="col-m-3 col-sm-3">
         <a href="#/createrate" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_RATE'"><i class="fa fa-plus "></i>{{ ('label.button.createrate') | translate }}</a>

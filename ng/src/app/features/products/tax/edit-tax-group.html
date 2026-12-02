@@ -13,7 +13,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="edittaxgroupform?.controls?.['name'] ?? null" [submitted]="!!(attempted['edittaxgroupform'] || edittaxgroupform?.submitted)" />
@@ -28,7 +28,7 @@
             </div>
             <div *ngFor="let taxcomponent of s.taxComponents; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group col-sm-12">
                 <div class="col-sm-4" [class.ng-hide]="!(taxcomponent?.new)">
-                    <select id="taxComponents[{{ $index }}].taxcomponent" [mifosChosen]="s.data?.taxComponents" class="form-control" [ngModel]="taxcomponent?.taxComponentId" (ngModelChange)="taxcomponent.taxComponentId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let component of s.data?.taxComponents" [ngValue]="component?.id">{{ component?.name }}</option>
+                    <select id="taxComponents[{{ $index }}].taxcomponent" [mifosChosen]="s.data?.taxComponents" class="form-control" ng-model="taxcomponent.taxComponentId" [ngModel]="taxcomponent?.taxComponentId" (ngModelChange)="taxcomponent.taxComponentId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let component of s.data?.taxComponents" [ngValue]="component?.id">{{ component?.name }}</option>
                         
                     </select>
                 </div>
@@ -36,13 +36,13 @@
                     {{ taxcomponent?.name }}
                 </div>
                 <div class="col-sm-3" [class.ng-hide]="!(taxcomponent?.new)">
-                    <input id="taxComponents[{{ $index }}].startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" [ngModel]="taxcomponent?.date" (ngModelChange)="taxcomponent.date = $event" [ngModelOptions]="{ standalone: true }" />
+                    <input id="taxComponents[{{ $index }}].startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="taxcomponent.date" [ngModel]="taxcomponent?.date" (ngModelChange)="taxcomponent.date = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="col-sm-3" [class.ng-hide]="taxcomponent?.new">
                     {{ (taxcomponent?.date) | ngjs:'DateFormat' }}
                 </div>
                 <div class="col-sm-3" [class.ng-hide]="!(taxcomponent?.canModify)">
-                    <input id="taxComponents[{{ $index }}].endDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" [ngModel]="taxcomponent?.endDate" (ngModelChange)="taxcomponent.endDate = $event" [ngModelOptions]="{ standalone: true }" />
+                    <input id="taxComponents[{{ $index }}].endDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="taxcomponent.endDate" [ngModel]="taxcomponent?.endDate" (ngModelChange)="taxcomponent.endDate = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="col-sm-3" [class.ng-hide]="taxcomponent?.canModify">
                     {{ (taxcomponent?.endDate) | ngjs:'DateFormat' }}

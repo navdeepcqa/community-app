@@ -12,7 +12,7 @@
                 <label class="control-label col-sm-2">{{ ('label.heading.rateappliesto') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <input type="text" id="productApply" value="{{ (s.formData?.productApply) | translate }}" [disabled]="true" class="form-control" [ngModel]="s.formData?.productApply" (ngModelChange)="s.$set?.('formData.productApply', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input type="text" id="productApply" value="{{ (s.formData?.productApply) | translate }}" [disabled]="true" class="form-control" ng-model="formData.productApply" [ngModel]="s.formData?.productApply" (ngModelChange)="s.$set?.('formData.productApply', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
             <hr />
@@ -20,14 +20,14 @@
                 <label class="control-label col-sm-2" for="name">{{ ('label.input.name') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <input name="name" [mifosAutofocus]="true" type="text" id="name" class="form-control" [disabled]="true" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <input name="name" [mifosAutofocus]="true" type="text" id="name" class="form-control" [disabled]="true" ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
                 </div>
             </div>
             <div class="form-group">
                 <label class="control-label col-sm-2">{{ ('label.input.percentage') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input name="percentage" [mifosAutofocus]="true" type="text" id="percentage" mifosNumberFormat class="form-control" required late-Validate [ngModel]="s.formData?.percentage" (ngModelChange)="s.$set?.('formData.percentage', $event)" />
+                    <input name="percentage" [mifosAutofocus]="true" type="text" id="percentage" mifosNumberFormat class="form-control" required late-Validate ng-model="formData.percentage" [ngModel]="s.formData?.percentage" (ngModelChange)="s.$set?.('formData.percentage', $event)" />
                     <mifos-form-validate [control]="editrateform?.controls?.['percentage'] ?? null" [submitted]="!!(attempted['editrateform'] || editrateform?.submitted)" />
 
                 </div>
@@ -38,7 +38,7 @@
 
                 <div class="col-sm-3">
                     <label class="checkbox">
-                        <input id="active" type="checkbox" [ngModel]="s.formData?.active" (ngModelChange)="s.$set?.('formData.active', $event)" [ngModelOptions]="{ standalone: true }">
+                        <input id="active" type="checkbox" ng-model="formData.active" [ngModel]="s.formData?.active" (ngModelChange)="s.$set?.('formData.active', $event)" [ngModelOptions]="{ standalone: true }">
                     </label>
                 </div>
             </div>

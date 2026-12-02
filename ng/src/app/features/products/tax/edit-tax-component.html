@@ -13,7 +13,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="edittaxcomponentform?.controls?.['name'] ?? null" [submitted]="!!(attempted['edittaxcomponentform'] || edittaxcomponentform?.submitted)" />
@@ -24,7 +24,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.percentage') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="percentage" type="text" name="percentage" class="form-control" mifosNumberFormat required late-Validate [ngModel]="s.formData?.percentage" (ngModelChange)="s.$set?.('formData.percentage', $event)" />
+                    <input id="percentage" type="text" name="percentage" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.percentage" [ngModel]="s.formData?.percentage" (ngModelChange)="s.$set?.('formData.percentage', $event)" />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="edittaxcomponentform?.controls?.['percentage'] ?? null" [submitted]="!!(attempted['edittaxcomponentform'] || edittaxcomponentform?.submitted)" />
@@ -68,7 +68,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.startdate') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <input id="startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" [ngModel]="s.start?.date" (ngModelChange)="s.$set?.('start.date', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input id="startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="start.date" [ngModel]="s.start?.date" (ngModelChange)="s.$set?.('start.date', $event)" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
 

@@ -11,7 +11,7 @@
         <br>
         <div class="row">
         <div class="col-md-10 col-sm-9">
-                <input type="text" class="form-control" (keyup)="s.onFilter?.()" placeholder="{{ ('label.input.filterbyname') | translate }}" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                <input type="text" class="form-control" (keyup)="s.onFilter?.()" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
             </div>
             <div class="col-md-2 col-sm-3 paddedbottom20">
                 <a href="#/createcharge" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CHARGE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcharge') | translate }}</a>

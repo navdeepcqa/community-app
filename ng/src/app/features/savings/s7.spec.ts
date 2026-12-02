@@ -218,6 +218,12 @@ describe('S7 screens use AngularJS-format select option values', () => {
     const sel99 = (g.nativeElement as HTMLElement).querySelector('#sel') as HTMLSelectElement;
     expect([...sel99.options].map((o) => o.value)).toEqual(['?', '', 'number:1', 'string:x']);
     expect(sel99.selectedIndex).toBe(0);
+    // a change event for the already-selected option updates nothing (no ng-change), like ngModel
+    let writes = 0;
+    const orig = f.componentInstance;
+    Object.defineProperty(orig, 'v', { configurable: true, get: () => undefined, set: () => { writes++; } });
+    sel.dispatchEvent(new Event('change'));
+    expect(writes).toBe(0);
     // the user picks a real option → unknown option removed, typed model
     noempty.value = 'string:x';
     noempty.dispatchEvent(new Event('change'));

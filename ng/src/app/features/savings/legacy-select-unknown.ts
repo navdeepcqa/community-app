@@ -19,6 +19,8 @@ function isEmpty(v: unknown): boolean {
  * - otherwise (no match, or an empty model without an empty option, e.g. an empty option list) → AngularJS renders and
  *   selects `<option value="?">` as the first option (`selectCtrl.renderUnknownOption`).
  *
+ * Re-selecting the selected option (a `change` event without a new value) updates nothing, like ngModel.
+ *
  * Existing ContextQA cases see the same `value` attributes as on the original app (including the `?` option).
  * Provided under the `LegacySelectValueAccessor` token too, so S2's `LegacyOption` registers with it.
  */
@@ -79,6 +81,12 @@ export class SavingsSelectValueAccessor extends LegacySelectValueAccessor {
     const opt = this.host.nativeElement.selectedOptions[0];
     if (opt && opt.hasAttribute(UNKNOWN_ATTR)) {
       return; // AngularJS ignores re-selecting the unknown option
+    }
+    // ngModel's $setViewValue does nothing (no model write, no ng-change) when the selected value is unchanged, e.g.
+    // a 'change' event dispatched for the option that is already selected (Playwright's selectOption does this)
+    const v = opt ? this.modelOf(opt) : null;
+    if (v === this.value || (isEmpty(v) && isEmpty(this.value))) {
+      return;
     }
     super.handleChange();
   }

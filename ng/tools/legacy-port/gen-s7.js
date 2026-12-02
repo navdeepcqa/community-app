@@ -50,6 +50,8 @@ for (const s of Object.values(screens)) {
       // uib-collapse, and the account-transfer client uib-typeahead
       .replace(/<iframe([^>]*?) src="\{\{ ([^}]*?) \}\}"/g, '<iframe$1 [attr.src]="($2) | ngjsResourceUrl"')
       .replace(/uib-collapse="!showPaymentDetails"/g, '[mifosCollapse]="!s.showPaymentDetails"')
+      // plain <select ng-model> (no ngOptions): AngularJS unknown option "? hashKey ?" (shared SelectUnknownDirective, S8)
+      .replace(/<select\b(?![^>]*mifosNgOptions)(?![^>]*mifosSelectUnknown)([^>]*\[ngModel\][^>]*)>/g, '<select mifosSelectUnknown$1>')
       .replace(/uib-typeahead="\(toClient\.id \+ ' ' \+ toClient\.displayName\) as \(toClient\.id \+ ' ' \+ toClient\.displayName\) for toClient in toClients \| filter:\$viewValue \| limitTo:8" typeahead-on-select="changeClient\(\$item\)"/g,
         `[mifosTypeahead]="s.toClients" [typeaheadFields]="['id', 'displayName']" [typeaheadLimit]="8" (typeaheadSelect)="s.changeClient($event)" autocomplete="off"`);
     if (r.todos.length) todosAll[s.key] = [...new Set(r.todos)];

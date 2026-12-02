@@ -16,7 +16,7 @@
                         <label class="control-label col-sm-2" for="holdOption">{{ ('label.input.hold') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="holdOption" name="holdOption" class="form-control" [ngModel]="s.holdOption" (ngModelChange)="s.$set?.('holdOption', $event); s.holdChange?.(s.holdOption)">
+                            <select mifosSelectUnknown id="holdOption" name="holdOption" class="form-control" [ngModel]="s.holdOption" (ngModelChange)="s.$set?.('holdOption', $event); s.holdChange?.(s.holdOption)">
                                 <option class="displaynone" value="">{{ ('label.selectone') | translate }}</option>
                                 <option value="savingsAccountBlock">{{ ('label.savingsaccountblock') | translate }}</option>
                                 <option value="savingsAccountUnBlock">{{ ('label.savingsaccountunblock') | translate }}</option>

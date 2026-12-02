@@ -1,0 +1,264 @@
+<div class="content-container">
+<div class="card">
+    <div class="content">
+        <div class="row-fluid">
+        <label [class.ng-hide]="!(s.showMsg)" class="error"><strong>{{ ('label.search.query.matched.results.exceeds.max.length') | translate }}</strong></label>
+
+        <div class="span5">
+            <div *ngFor="let result of s.searchResults; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                <div class="blockquoteresult" [ngClass]="{grbgcolor: result?.entityId == s.selected}">
+                    <span [class.ng-hide]="!(result?.entityType  == 'LOAN' || result?.entityType  == 'SAVING' || result?.entityType  == 'SHARE')">
+
+                        <div [ngSwitch]="'' + (result?.subEntityType )">
+                            <div *ngSwitchCase="'depositAccountType.savingsDeposit'">
+                                <a href="#/viewsavingaccount/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}&nbsp;|&nbsp;Savings Deposit
+
+                            </div>
+                            <div *ngSwitchCase="'depositAccountType.fixedDeposit'">
+                                <a href="#/viewfixeddepositaccount/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}&nbsp;|&nbsp;Fixed Deposit
+
+                            </div>
+                            <div *ngSwitchCase="'depositAccountType.recurringDeposit'">
+                                <a href="#/viewrecurringdepositaccount/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}&nbsp;|&nbsp;Recurring Deposit
+
+                            </div>
+                            <div *ngSwitchDefault>
+                                <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}account/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}
+                            </div>
+                          </div>                        
+
+                    </span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'CLIENT')">
+                        <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}
+                    </span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'GROUP')">
+                        <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;
+                    </span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'CENTER')">
+                        <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;
+                    </span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'CLIENTIDENTIFIER')">
+                        <a href="#/viewclient/{{ result?.parentId }}">{{ result?.entityName }}</a>&nbsp;
+                    </span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'CLIENT')">
+                      <a (click)="s.getClientDetails?.(result.entityId); null" title="{{ ('label.input.additionalinformation') | translate }}"><i class="fa fa-zoom-in"></i></a>
+                    </span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'GROUP')">
+                      <a (click)="s.getGroupDetails?.(result.entityId); null" title="{{ ('label.input.additionalinformation') | translate }}"><i class="fa fa-zoom-in"></i></a>
+                    </span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'CENTER')">
+                      <a (click)="s.getCenterDetails?.(result.entityId); null" title="{{ ('label.input.additionalinformation') | translate }}"><i class="fa fa-zoom-in"></i></a>
+                    </span>
+                    <br>
+                    <span [class.ng-hide]="!(result?.entityType  == 'CLIENT' ||result?.entityType  == 'GROUP' || result?.entityType  == 'CENTER')"><strong>{{ ('label.heading.entity') | translate }}</strong>:{{ result?.entityType }}&nbsp;|&nbsp;<strong>{{ ('label.heading.office') | translate }}</strong>:{{ result?.parentName }}</span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'CLIENTIDENTIFIER')"><strong>{{ ('label.heading.entity') | translate }}</strong>:{{ ('label.heading.clientid') | translate }}&nbsp;|&nbsp;<strong>{{ ('label.heading.client') | translate }}</strong>:{{ result?.parentName }}</span>
+                    <span [class.ng-hide]="!(result?.entityType  == 'LOAN' || result?.entityType  == 'SAVING' || result?.entityType  == 'SHARE')"><strong>{{ ('label.heading.entity') | translate }}</strong>:{{ result?.entityType }}&nbsp;|&nbsp;<strong>{{ ('label.heading.' + result?.parentType) | translate }}</strong>:{{ result?.parentName }}</span>
+                    <span><br /></span>
+                </div>
+            </div>
+        </div>
+        <h3 [class.ng-hide]="!(s.flag)" style="position: absolute;top: 40%;left: 30%;"><strong>{{ ('label.nodatafound') | translate }}</strong></h3>
+
+        <div class="span7">
+            <div [class.ng-hide]="!(s.client)">
+                <br />
+                <div>
+                    <span class="pull-left">
+                        <i class="fa fa-user fa fa-3x"></i>
+                    </span>
+                    <span class="pull-left">
+                    <h3>
+                    &nbsp;{{ s.client?.displayName }}&nbsp;
+                    <i class="fa fa-circle {{ (s.client?.status?.value) | ngjs:'StatusLookup' }}"></i>
+                    &nbsp;</h3>
+                    </span>
+                </div>
+                <br />
+                <table width="100%" class="table">
+                    <tbody><tr class="graybg">
+                        <th>{{ ('label.heading.loanaccount') | translate }}</th>
+                        <th></th>
+                        <th>{{ ('label.heading.loantype') | translate }}</th>
+                        <th>{{ ('label.heading.status') | translate }}</th>
+                        <th></th>
+                    </tr>
+                    <tr *ngFor="let loanaccount of (s.clientAccounts?.loanAccounts) | ngjs:'filter':s.isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>
+                            {{ loanaccount?.productName }}
+                        </td>
+                        <td>
+                            {{ loanaccount?.accountNo }}
+                        </td>
+                        <td>{{ loanaccount?.loanType?.value }}</td>
+                        <td>{{ loanaccount?.status?.value }}</td>
+                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | ngjs:'StatusLookup' }}"></i></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5">&nbsp;</td>
+                    </tr>
+                    <tr class="graybg">
+                        <th>{{ ('label.heading.savingaccount') | translate }}</th>
+                        <th></th>
+                        <th>{{ ('label.heading.balance') | translate }}</th>
+                        <th>{{ ('label.heading.status') | translate }}</th>
+                        <th></th>
+                    </tr>
+                    <tr *ngFor="let savingaccount of s.clientAccounts?.savingsAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>
+                            {{ savingaccount?.productName }}
+                        </td>
+                        <td>{{ savingaccount?.accountNo }}</td>
+                        <td>{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                        <td>{{ savingaccount?.status?.value }}</td>
+                        <td>
+                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                        </td>
+                    </tr>
+                </tbody></table>
+            </div>
+            <div [class.ng-hide]="!(s.center)">
+                <br />
+
+                <div>
+                        <span class="pull-left">
+                          <i class="fa fa-map-marker fa fa-3x"></i>
+                        </span>
+                        <span class="pull-left">
+                          <h3 class="table-font-nav">
+                              &nbsp;
+                              {{ s.center?.name }}
+                              &nbsp;
+                              <i class="fa fa-circle {{ (s.center?.status?.value) | ngjs:'StatusLookup' }}"></i>
+                              &nbsp;
+                          </h3>
+                        </span>
+                </div>
+                <br />
+                <table width="100%" class="table">
+                    <tbody><tr class="graybg">
+                        <th>{{ ('label.heading.loanaccount') | translate }}</th>
+                        <th></th>
+                        <th>{{ ('label.heading.loantype') | translate }}</th>
+                        <th>{{ ('label.heading.status') | translate }}</th>
+                        <th></th>
+                    </tr>
+                    <tr *ngFor="let loanaccount of (s.centerAccounts?.loanAccounts) | ngjs:'filter':s.isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>
+                            {{ loanaccount?.productName }}
+                        </td>
+                        <td>
+                            {{ loanaccount?.accountNo }}
+                        </td>
+                        <td>{{ loanaccount?.loanType?.value }}</td>
+                        <td>{{ loanaccount?.status?.value }}</td>
+                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | ngjs:'StatusLookup' }}"></i></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5">&nbsp;</td>
+                    </tr>
+                    <tr class="graybg">
+                        <th>{{ ('label.heading.savingaccount') | translate }}</th>
+                        <th></th>
+                        <th>{{ ('label.heading.balance') | translate }}</th>
+                        <th>{{ ('label.heading.status') | translate }}</th>
+                        <th></th>
+                    </tr>
+                    <tr *ngFor="let savingaccount of s.centerAccounts?.savingsAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>
+                            {{ savingaccount?.productName }}
+                        </td>
+                        <td>{{ savingaccount?.accountNo }}</td>
+                        <td>{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                        <td>{{ savingaccount?.status?.value }}</td>
+                        <td>
+                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="5">&nbsp;</td>
+                    </tr>
+                    <tr class="graybg">
+                        <th>{{ ('label.heading.shareaccount') | translate }}</th>
+                        <th></th>
+                        <th>{{ ('label.heading.approvedshares') | translate }}</th>
+                        <th>{{ ('label.heading.status') | translate }}</th>
+                        <th></th>
+                    </tr>
+                    <tr *ngFor="let shareaccount of s.clientAccounts?.shareAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>
+                            {{ shareaccount?.productName }}
+                        </td>
+                        <td>{{ shareaccount?.accountNo }}</td>
+                        <td>{{ (shareaccount?.totalApprovedShares) | ngjs:'number' }}</td>
+                        <td>{{ shareaccount?.status?.value }}</td>
+                        <td>
+                            <i class="icon-stop {{ (shareaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                        </td>
+                    </tr>
+                </tbody></table>
+            </div>
+            <div [class.ng-hide]="!(s.group)">
+                <br />
+
+                <div>
+                            <span class="pull-left">
+                              <i class="fa fa-group fa fa-3x"></i>
+                            </span>
+                            <span class="pull-left">
+                              <h3>
+                                  &nbsp;
+                                  {{ s.group?.name }}
+                                  &nbsp;
+                                  <i class="fa fa-circle {{ (s.group?.status?.value) | ngjs:'StatusLookup' }}"></i>
+                                  &nbsp;
+                              </h3>
+                            </span>
+                </div>
+                <br />
+                <table width="100%" class="table">
+                    <tbody><tr class="graybg">
+                        <th>{{ ('label.heading.loanaccount') | translate }}</th>
+                        <th></th>
+                        <th>{{ ('label.heading.loantype') | translate }}</th>
+                        <th>{{ ('label.heading.status') | translate }}</th>
+                        <th></th>
+                    </tr>
+                    <tr *ngFor="let loanaccount of (s.groupAccounts?.loanAccounts) | ngjs:'filter':s.isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>
+                            {{ loanaccount?.productName }}
+                        </td>
+                        <td>
+                            {{ loanaccount?.accountNo }}
+                        </td>
+                        <td>{{ loanaccount?.loanType?.value }}</td>
+                        <td>{{ loanaccount?.status?.value }}</td>
+                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | ngjs:'StatusLookup' }}"></i></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5">&nbsp;</td>
+                    </tr>
+                    <tr class="graybg">
+                        <th>{{ ('label.heading.savingaccount') | translate }}</th>
+                        <th></th>
+                        <th>{{ ('label.heading.balance') | translate }}</th>
+                        <th>{{ ('label.heading.status') | translate }}</th>
+                        <th></th>
+                    </tr>
+                    <tr *ngFor="let savingaccount of s.groupAccounts?.savingsAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                        <td>
+                            {{ savingaccount?.productName }}
+                        </td>
+                        <td>{{ savingaccount?.accountNo }}</td>
+                        <td>{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                        <td>{{ savingaccount?.status?.value }}</td>
+                        <td>
+                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                        </td>
+                    </tr>
+                </tbody></table>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</div>

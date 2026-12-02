@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { createNativeLocation, createNativeRootScope, nativeLegacyService } from './native-legacy';
 
 /**
  * Access to the AngularJS side of the hybrid while it exists (S1–S9).
@@ -17,18 +18,70 @@ export type AngularJsInjector = { get(name: string): any };
 @Injectable({ providedIn: 'root' })
 export class LegacyBridgeService {
   private injector: AngularJsInjector | null = null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private nativeRoot: any = null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private nativeLoc: any = null;
+  /** S10: serve Angular-native stand-ins when no AngularJS injector is attached (set by the standalone bootstrap). */
+  nativeFallback = false;
+  /** S10: how native `$rootScope.$apply` refreshes the views (the standalone bootstrap passes `ApplicationRef.tick`). */
+  nativeTick: () => void = () => undefined;
+  /** S10: resolves the remaining legacy service names (SessionManager, $http, $translate, …) natively. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  nativeInjector: { get(name: string): any } | null = null;
+  /** S10: the shell's scope (MainController), the parent scope of every screen once ng-view is gone. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  shellScope: any = null;
+
+  /** The native `$rootScope` / `$location` (created on first use, shared with the native injector). */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  nativeRootScope(): any {
+    this.ensureNative();
+    return this.nativeRoot;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  nativeLocation(): any {
+    this.ensureNative();
+    return this.nativeLoc;
+  }
+  private ensureNative(): void {
+    if (!this.nativeRoot) {
+      this.nativeRoot = createNativeRootScope(() =>
+        queueMicrotask(() => {
+          try {
+            this.nativeTick();
+          } catch {
+            /* already ticking */
+          }
+        }),
+      );
+      this.nativeLoc = createNativeLocation();
+    }
+  }
 
   attach(injector: AngularJsInjector): void {
     this.injector = injector;
   }
 
+  /** True once services can be resolved: the AngularJS injector (hybrid) or the native layer (S10). */
   get attached(): boolean {
-    return this.injector !== null;
+    return this.injector !== null || this.nativeFallback;
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   get<T = any>(name: string): T | null {
-    return this.injector ? (this.injector.get(name) as T) : null;
+    if (this.injector) {
+      return this.injector.get(name) as T;
+    }
+    if (!this.nativeFallback) {
+      return null;
+    }
+    this.ensureNative();
+    const builtin = nativeLegacyService(name, this.nativeRoot, this.nativeLoc);
+    if (builtin !== null) {
+      return builtin as T;
+    }
+    return (this.nativeInjector?.get(name) ?? null) as T;
   }
 
   /** Runs `fn` against `$rootScope` inside an AngularJS digest. */
@@ -89,7 +142,8 @@ export class LegacyBridgeService {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ng = (window as any).angular;
     if (!this.injector || !ng?.element) {
-      return null;
+      // S10: no AngularJS — every screen's parent scope is the shell (MainController).
+      return this.shellScope;
     }
     const scope = ng.element(element).scope?.();
     return scope ?? null;

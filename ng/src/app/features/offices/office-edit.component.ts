@@ -83,7 +83,7 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
                   >{{ 'label.input.parentoffice' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select id="parentId" class="form-control" formControlName="parentId" [mifosChosen]="parents()">
+                  <select id="parentId" class="form-control" formControlName="parentId" chosen="parents()" [mifosChosen]="parents()">
                     @for (office of parents(); track office.id) {
                       <option [ngValue]="office.id">{{ office.name }}</option>
                     }

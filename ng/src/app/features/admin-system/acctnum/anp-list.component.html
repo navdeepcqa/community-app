@@ -1,0 +1,36 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.accountNumberPreferences' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar"></div>
+            <br>
+            <div class="row">
+                <div class="col-md-6">
+                    <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                </div>
+                <div class="col-md-6">
+                    <a href="#/addaccountnumberpreferences" class="btn btn-primary pull-right" [mifosHasPermission]="'ADD_PREFERENCES'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addpreferences' | translate }}</a>
+                </div>
+            </div>
+            <br />
+            <hr />
+            <table class="table">
+                <thead>
+                   <tr class="graybg">
+                      <th>{{ 'label.heading.accountNumberPreferences' | translate }}</th>
+                      <th>{{ 'label.heading.prefix' | translate }}</th>
+                   </tr>
+                </thead>
+                <tbody>
+                   <tr class="pointer-main" *ngFor="let preference of preferences | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                      <td class="pointer" (click)="routeTo(preference.id); null">{{ preference['accountType']?.value }}</td>
+                      <td class="pointer" (click)="routeTo(preference.id); null">{{ preference['prefixType']?.value }}</td>
+                   </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

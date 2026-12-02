@@ -10,7 +10,6 @@ import { LegacyBridgeService } from './core/legacy-bridge.service';
 import { OfficeTreeComponent, buildOfficeTree } from './features/offices/office-tree.component';
 import { OfficeViewComponent } from './features/offices/office-view.component';
 import { OfficesApi } from './features/offices/offices.api';
-import { S1_ROUTES, registerS1 } from './s1-registration';
 import { ApiValidateComponent } from './shared/api-validate.component';
 import { ChosenDirective } from './shared/chosen.directive';
 import { DatePopDirective } from './shared/date-pop.directive';
@@ -205,32 +204,6 @@ describe('LegacyBridgeService', () => {
   });
 });
 
-describe('registerS1', () => {
-  it('downgrades the components, registers the injector hook and overrides the S1 routes', () => {
-    const when = vi.fn();
-    const calls: string[] = [];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const module: any = {
-      run: vi.fn(() => module),
-      directive: vi.fn((name: string) => (calls.push(name), module)),
-      factory: vi.fn((name: string) => (calls.push(name), module)),
-      config: vi.fn((deps: unknown[]) => {
-        (deps[1] as (p: unknown) => void)({ when });
-        return module;
-      }),
-    };
-    registerS1({ module: () => module }, 'MifosX_Application', () => undefined);
-    expect(calls).toEqual(['mifosRoute', 'mifosLoginForm', 'mifosLoginResetPassword', 'ngLocalStorage', 'ngPermissions', 'ngSession']);
-    expect(module.run).toHaveBeenCalled();
-    expect(when.mock.calls.map((c) => c[0])).toEqual(S1_ROUTES.map((r) => r.path));
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const edit = when.mock.calls.find((c) => c[0] === '/editoffice/:id')![1] as any;
-    const scope: Record<string, unknown> = {};
-    new edit.controller[2](scope, { id: '5' });
-    expect(scope['routeId']).toBe('5');
-  });
-});
-
 @Component({ selector: 'mifos-dummy', standalone: true, template: '<p class="dummy">{{ officeId() }}</p>' })
 class DummyScreenComponent {
   readonly officeId = input<string | null>(null);
@@ -250,8 +223,14 @@ describe('LazyRouteComponent', () => {
     fixture.componentRef.setInput('screen', 'dummy');
     fixture.componentRef.setInput('routeId', '3');
     fixture.detectChanges();
-    await new Promise((r) => setTimeout(r, 100));
+    // wait for the lazy screen to load and render (no fixed sleep: poll until it is there, bounded)
     const host: HTMLElement = fixture.nativeElement.parentElement ?? fixture.nativeElement;
+    const rendered = () => (document.querySelector('p.dummy')?.textContent ?? host.textContent ?? '').includes('3');
+    for (let i = 0; i < 200 && !rendered(); i++) {
+      await fixture.whenStable();
+      fixture.detectChanges();
+      await new Promise((r) => setTimeout(r, 10));
+    }
     expect(document.querySelector('p.dummy')?.textContent ?? host.textContent).toContain('3');
     const injector = await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector));
     expect(await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector))).toBe(injector);
@@ -267,7 +246,7 @@ describe('LazyRouteComponent', () => {
 });
 
 describe('prefetchScreens', () => {
-  it('waits for page load and idle time, then fetches the screens', async () => {
+  it('waits for page load, the priority chunks and a signed-in user, then fetches the screens', async () => {
     const lazy = await import('./lazy-route.component');
     lazy.resetFeatureInjector();
     const loaded = vi.fn(async () => DummyScreenComponent);
@@ -279,10 +258,19 @@ describe('prefetchScreens', () => {
       setTimeout: (fn: () => void) => fn(),
     } as unknown as Window;
     TestBed.configureTestingModule({});
-    lazy.prefetchScreens(TestBed.inject(EnvironmentInjector), fakeWin);
+    let signIn!: () => void;
+    const signedIn = new Promise<void>((r) => (signIn = r));
+    lazy.prefetchScreens(TestBed.inject(EnvironmentInjector), fakeWin, signedIn);
     expect(loaded).not.toHaveBeenCalled();
     onLoad!();
-    expect(loaded).toHaveBeenCalled();
+    // priority set (sign-in services, home) first; the bulk prefetch waits for a signed-in user
+    await new Promise((r) => setTimeout(r, 50));
+    expect(loaded).not.toHaveBeenCalled();
+    signIn();
+    await vi.waitFor(() => expect(loaded).toHaveBeenCalled());
+    // the shared feature injector is created during the idle prefetch too (not on the first screen visit)
+    const injector = await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector));
+    expect(await lazy.loadFeatureInjector(TestBed.inject(EnvironmentInjector))).toBe(injector);
     delete lazy.SCREENS['prefetch-test'];
   });
 });

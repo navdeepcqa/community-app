@@ -1,0 +1,76 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li><a href="#/viewprovisioningentries">{{ ('label.anchor.viewprovisioningeentries') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.provisionigetriespreview') | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4></h4>
+            </div>
+            <form name="createprovisioningcriteriaform" novalidate="" class="form-horizontal" #createprovisioningcriteriaform="ngForm" (ngSubmit)="attempted['createprovisioningcriteriaform'] = true; createprovisioningcriteriaform.valid && (s.submit?.())">
+                <mifos-api-validate />
+                <fieldset>
+                    <h3 class="bolder">{{ ('label.heading.createdby') | translate }} {{ ':  ' }} {{ s.createdby }} &nbsp;&nbsp;&nbsp;&nbsp;
+                        {{ ('label.heading.createdon') | translate }} {{ ':  ' }} {{ (s.createdDate) | ngjs:'DateFormat' }}&nbsp;&nbsp;&nbsp;&nbsp;
+                        {{ ('label.heading.amounttobereserved') | translate }} {{ ':  ' }} {{ (s.totalReservedAmount) | ngjs:'number' }}
+
+                    </h3>
+                    <hr>
+                    <div class="form-group">
+                        <div class="col-sm-3">
+                            <select id="offices" chosen="offices" [mifosChosen]="s.offices" class="form-control" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-sm-3">
+                            <select id="loanproducts" chosen="loanproducts" [mifosChosen]="s.loanproducts" class="form-control" ng-model="formData.loanproductId" [ngModel]="(s.formData?.loanproductId) ?? null" (ngModelChange)="s.$set?.('formData.loanproductId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectloanproduct') | translate }}</option><option *ngFor="let loanproduct of s.loanproducts" [ngValue]="loanproduct?.id">{{ loanproduct?.name }}</option>
+                                
+                            </select>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <select id="provisioningcategories" chosen="provisioningcategories" [mifosChosen]="s.provisioningcategories" class="form-control" ng-model="formData.categoryId" [ngModel]="(s.formData?.categoryId) ?? null" (ngModelChange)="s.$set?.('formData.categoryId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectprovisioningcategory') | translate }}</option><option *ngFor="let category of s.provisioningcategories" [ngValue]="category?.id">{{ category?.categoryName }}</option>
+                                
+                            </select>
+                        </div>
+
+                        <div class="col-sm-1 center">
+                            <a (click)="s.searchTransaction?.(); null" class="btn btn-primary" [mifosHasPermission]="'READ_JOURNALENTRY'"><i class="fa fa-search "></i></a>
+                        </div>
+                    </div>
+
+                    <table class="table" class="width100">
+                        <tbody><tr class="graybg">
+                            <th>{{ ('label.heading.officeName') | translate }}</th>
+                            <th>{{ ('label.heading.productname') | translate }}</th>
+                            <th>{{ ('label.heading.currencycode') | translate }}</th>
+                            <th>{{ ('label.heading.categoryname') | translate }}</th>
+                            <th>{{ ('label.heading.provisioningamount') | translate }}</th>
+                            <th>{{ ('label.input.liabilityaccount') | translate }}</th>
+                            <th>{{ ('label.input.expenseaccount') | translate }}</th>
+                        </tr>
+                        <tr *ngFor="let provisioningentry of s.transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <td>{{ provisioningentry?.officeName }}</td>
+                            <td>{{ provisioningentry?.productName }}</td>
+                            <td>{{ provisioningentry?.currencyCode }}</td>
+                            <td>{{ provisioningentry?.categoryName }}</td>
+                            <td>{{ (provisioningentry?.amountreserved) | ngjs:'number' }}</td>
+                            <td>{{ provisioningentry?.liabilityAccountName }}</td>
+                            <td>{{ provisioningentry?.expenseAccountName }}</td>
+                        </tr>
+                    </tbody></table>
+                    <ul class="pager">
+                        <li class="previous"><a id="prev" (click)="s.transactions?.previous?.(); null" href="" [disabled]="!s.transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                        <li class="next"><a id="next" (click)="s.transactions?.next?.(); null" href="" [disabled]="!s.transactions?.hasNext?.()">{{ ('label.button.next') | translate }} </a></li>
+                    </ul>
+
+                    <div class="col-md-offset-3">
+                        <button [class.ng-hide]="!(s.isjournalEntriesCreated)" id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_JOURNAL_ENTRY'">{{ ('label.button.addjournalentry') | translate }}</button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>

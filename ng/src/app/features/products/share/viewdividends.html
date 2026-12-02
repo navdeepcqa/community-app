@@ -1,0 +1,39 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/shareproducts">{{ ('label.anchor.shareproducts') | translate }}</a></li>
+        <li><a href="#/viewshareproduct/{{ s.shareproduct?.id }}">{{ s.shareproduct?.name }}</a></li>
+        <li><a href="#/dividends/{{ s.shareproduct?.id }}">{{ ('label.anchor.dividends') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.dividendlisting') | translate }}</li>
+    </ul>
+    <div class="card well">
+        <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+        <div class="btn-group pull-right" [class.ng-hide]="!(!s.isdividendPosted)">
+            <button type="button" (click)="s.postDividends?.(); null" class="btn btn-primary" [mifosHasPermission]="'POST_DIVIDENDS'"><i class="fa fa-briefcase "></i>&nbsp;&nbsp;{{ ('label.button.postdividends') | translate }}
+            </button>
+        </div>
+
+        <table class="table">
+            <thead>
+            <tr class="graybg">
+                <th>{{ ('label.heading.clientname') | translate }}</th>
+                <th>{{ ('label.heading.shareaccount') | translate }}</th>
+                <th>{{ ('label.heading.dividendamount') | translate }}</th>
+                <th>{{ ('label.heading.status') | translate }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let dividend of (s.dividendTransactions?.currentPageItems) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer">{{ dividend?.accountData?.clientName }}</td>
+                <td class="pointer">{{ dividend?.accountData?.accountNo }}</td>
+                <td class="pointer">{{ (dividend?.amount) | ngjs:'number' }}</td>
+                <td class="pointer">{{ dividend?.status?.value }}</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <ul class="pager">
+            <li class="previous"><a id="prev" (click)="s.entries.previous(); null" href="" [disabled]="!s.entries?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
+            <li class="next"><a id="next" (click)="s.entries.next(); null" href="" [disabled]="!s.entries?.hasNext?.()">{{ ('label.button.next') | translate }} </a></li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,110 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li><a href="#/charges">{{ ('label.anchor.charges') | translate }}</a></li>
+        <li class="active">{{ s.charge?.name }}</li>
+    </ul>
+    <div class="card well">
+        <h3 class="bolder">{{ s.charge?.name }}
+        	<div class="form-group pull-right">
+             <a href="#/editcharge/{{ s.charge?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_CHARGE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+             <button type="button" (click)="s.deleteCharge?.(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_CHARGE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
+             </button>
+         </div>
+        </h3>
+        <hr>
+        <ng-template mifosModalTemplate="deletech.html" let-m>
+            <div class="modal-header silver">
+                <h3 class="bolder">{{ ('label.heading.delete') | translate }}</h3>
+            </div>
+            <div class="modal-body ">
+                <mifos-api-validate />
+                <br>
+                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
+            </div>
+        </ng-template>
+        <div class="row">
+        	<div class="col-md-6">
+	            <table class="table table-bordered table-striped">
+	                <tbody><tr>
+	                    <td>{{ ('label.heading.chargetype') | translate }}</td>
+	                    <td>
+	                        <div [ngSwitch]="'' + (s.charge?.penalty)">
+	                            <div *ngSwitchCase="'false'">{{ ('label.heading.charge') | translate }}</div>
+	                            <div *ngSwitchCase="'true'">{{ ('label.heading.penalty') | translate }}</div>
+	                        </div>
+	                    </td>
+	                </tr><tr>
+	                    <td>{{ ('label.heading.currency') | translate }}</td>
+	                    <td>{{ s.charge?.currency?.name }}</td>
+	                </tr>
+	                <tr>
+	                    <td>{{ ('label.heading.amount') | translate }}</td>
+	                    <td>{{ (s.charge?.amount) | ngjs:'number' }}</td>
+	                </tr>
+	                <tr>
+	                    <td>{{ ('label.heading.chargetimetype') | translate }}</td>
+	                    <td>{{ s.charge?.chargeTimeType?.value }}</td>
+	                </tr>
+	                <tr>
+	                    <td>{{ ('label.heading.chargeappliesto') | translate }}</td>
+	                    <td>{{ s.charge?.chargeAppliesTo?.value }}</td>
+	                </tr>
+	                <tr>
+	                    <td>{{ ('label.heading.chargecalculationtype') | translate }}</td>
+	                    <td>{{ s.charge?.chargeCalculationType?.value }}</td>
+	                </tr>
+					<tr>
+						<td>{{ ('label.heading.enablepaymenttype') | translate }}</td>
+						<td>{{ s.charge?.isPaymentType }}</td>
+					</tr>
+					<tr [class.ng-hide]="!(s.charge?.isPaymentType == true)">
+						<td>{{ ('label.heading.paymenttype') | translate }}</td>
+						<td>{{ s.charge?.paymentTypeOptions	?.name }}</td>
+					</tr>
+					<tr>
+						<td>{{ ('label.heading.enablewithdrawtype') | translate }}</td>
+						<td>{{ s.charge?.freeWithdrawal }}</td>
+					</tr>
+					<tr [class.ng-hide]="!(s.charge?.freeWithdrawal == true)">
+						<td>{{ ('label.heading.freewithdrawalfrequency') | translate }}</td>
+						<td>{{ s.charge?.freeWithdrawalChargeFrequency }}</td>
+					</tr>
+					<tr [class.ng-hide]="!(s.charge?.freeWithdrawal == true)">
+						<td>{{ ('label.heading.restartcount') | translate }}</td>
+						<td>{{ s.charge?.restartFrequency }}</td>
+					</tr>
+					<tr [class.ng-hide]="!(s.charge?.freeWithdrawal == true)">
+						<td>{{ ('label.heading.frequencyType') | translate }}</td>
+						<td>{{ s.frequencyType }}</td>
+					</tr>
+	                <tr>
+	                    <td>{{ ('label.heading.active') | translate }}</td>
+	                    <td>{{ (s.charge?.active) | ngjs:'YesOrNo' }}</td>
+	                </tr>
+	                <tr>
+	                    <td>{{ ('label.heading.chargepaymentmode') | translate }}</td>
+	                    <td>{{ s.charge?.chargePaymentMode?.value }}</td>
+	                </tr>
+	                <tr [class.ng-hide]="!(s.charge?.chargeTimeType?.id == 9)">
+	                    <td>{{ ('label.input.feefrequency') | translate }}:</td>
+	                    <td>{{ s.charge?.feeFrequency?.value }}</td>
+	                </tr>
+	                <tr [class.ng-hide]="!(s.charge?.chargeTimeType?.id == 9)">
+	                    <td>{{ ('label.input.frequencyInterval') | translate }}</td>
+	                    <td>{{ s.charge?.feeInterval }}</td>
+	                </tr>
+					<tr [class.ng-hide]="!(s.charge?.incomeOrLiabilityAccount)">
+						<td>{{ ('label.input.incomefromcharges') | translate }}</td>
+						<td>{{ s.charge?.incomeOrLiabilityAccount?.name }} ({{ s.charge?.incomeOrLiabilityAccount?.glCode }})</td>
+					</tr>
+                    <tr [class.ng-hide]="!(s.charge?.taxGroup)">
+                        <td>{{ ('label.input.taxgroup') | translate }}</td>
+                        <td>{{ s.charge?.taxGroup?.name }}</td>
+                    </tr>
+	            </tbody></table>
+	    	</div>
+        </div>
+    </div>
+</div>

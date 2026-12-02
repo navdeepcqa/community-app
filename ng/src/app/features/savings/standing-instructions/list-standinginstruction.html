@@ -1,0 +1,112 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/viewclient/{{ s.standinginstruction?.fromClient?.id }}" [class.ng-hide]="!(s.fromClient)">{{ s.standinginstruction?.fromClient?.displayName }}</a></li>
+        <li class="active">{{ ('label.anchor.standinginstruction') | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+                <mifos-api-validate />
+                <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true; standinginstructionform.valid && (s.submit?.())">
+                    <fieldset>
+                        <legend>{{ ('label.heading.liststandinginstruction') | translate }}</legend>
+                         <div [class.ng-hide]="s.isCollapsed" width="100%">
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="transferType">{{ ('label.heading.type') | translate }}</label>
+
+                            <div class="col-sm-3">
+                                <select class="form-control" id="transferType" name="transferType" ng-model="formData.transferType" [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of s.standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                                    
+                                </select>
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['transferType'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group" [class.ng-hide]="s.fromClient">
+                            <label class="control-label col-sm-2" for="clientname">{{ ('label.heading.clientname') | translate }}</label>
+                            <div class="col-sm-3">
+                                <input class="form-control" type="text" id="clientname" name="clientname" ng-model="formData.clientName" [ngModel]="s.formData?.clientName" (ngModelChange)="s.$set?.('formData.clientName', $event)" />
+                            </div>
+                            <label class="control-label col-sm-2">{{ ('label.heading.or') | translate }}</label>
+                            <label class="control-label col-sm-2" for="clientid">{{ ('label.heading.clientid') | translate }}</label>
+                            <div class="col-sm-3">
+                                <input class="form-control" type="text" id="clientid" name="clientid" ng-model="formData.fromClientId" [ngModel]="s.formData?.fromClientId" (ngModelChange)="s.$set?.('formData.fromClientId', $event)" />
+                            </div>
+                        </div>
+                        <div class="form-group" [class.ng-hide]="!(s.fromClient)">
+                            <label class="control-label col-sm-2" for="clientname1">{{ ('label.heading.clientname') | translate }}</label>
+                            <div class="col-sm-3">
+                                {{ s.formData?.clientName }}
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="fromAccountId">{{ ('label.heading.fromaccountid') | translate }}</label>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" id="fromAccountId" name="fromAccountId" ng-model="formData.fromAccountId" [ngModel]="s.formData?.fromAccountId" (ngModelChange)="s.$set?.('formData.fromAccountId', $event)" />
+                            </div>
+                        </div>
+                        <div class="col-md-offset-3">
+                              <a (click)="s.searchTransaction?.(); null" class="btn btn-primary control" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'">{{ ('label.button.filter') | translate }}</a>
+                        </div>
+                    </div>
+                    <div [class.ng-hide]="!(s.displayResults)" class="marginbuttontop25px">
+                        <table class="table">
+                            <thead>
+                            <tr class="graybg">
+                                <th>{{ ('label.heading.client') | translate }}</th>
+                                <th>{{ ('label.heading.fromaccount') | translate }}</th>
+                                <th>{{ ('label.heading.toclient') | translate }}</th>
+                                <th>{{ ('label.heading.toaccount') | translate }}</th>
+                                <th>{{ ('label.heading.amount') | translate }}</th>
+                                <th>{{ ('label.heading.validity') | translate }}</th>
+                                <th>&nbsp;</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngFor="let instruction of s.instructions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                                <td>{{ instruction?.fromClient?.displayName }}-{{ instruction?.fromClient?.id }}</td>
+                                <td>{{ instruction?.fromAccount?.accountNo }}({{ instruction?.fromAccountType?.value }})</td>
+                                <td>
+                                    <div [class.ng-hide]="!(instruction?.fromClient?.id != instruction?.toClient?.id)">{{ instruction?.toClient?.displayName }}</div>
+                                    <div [class.ng-hide]="!(instruction?.fromClient?.id == instruction?.toClient?.id)">{{ ('label.heading.ownaccount') | translate }}</div>
+
+                                </td>
+                                <td>{{ instruction?.toAccount?.accountNo }}({{ instruction?.toAccountType?.value }})</td>
+                                <td>{{ instruction?.instructionType?.value }}/{{ (instruction?.amount) | ngjs:'number' }}</td>
+                                <td>{{ (instruction?.validFrom) | ngjs:'DateFormat' }} to {{ (instruction?.validTill) | ngjs:'DateFormat' }}</td>
+                                <td class="select-row:selection">
+                                    <a type="button" class="btn btn-primary" [mifosHasPermission]="'UPDATE_STANDINGINSTRUCTION'" [class.ng-hide]="!(instruction?.status?.value!='Deleted')" href="#/editstandinginstruction/{{ instruction?.id }}/list">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <a type="button" class="btn btn-danger" [mifosHasPermission]="'DELETE_STANDINGINSTRUCTION'" [class.ng-hide]="!(instruction?.status?.value!='Deleted')" (click)="s.deletestandinginstruction?.(instruction.id); null">
+                                        <i class="fa fa-times"></i>
+                                    </a>
+                                    <a type="button" class="btn btn-warning" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'" href="#/viewstandinginstruction/{{ instruction?.id }}">
+                                        <i class="fa fa-eye-slash"></i>
+                                    </a>
+
+                                </td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+                        <ul class="pager">
+                            <li class="previous"><a id="prev" (click)="s.instructions.previous(); null" href="" [class.ng-hide]="!(s.instructions?.hasPrevious?.())">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                            <li class="next"><a id="next" (click)="s.instructions.next(); null" href="" [class.ng-hide]="!(s.instructions?.hasNext?.())">{{ ('label.button.next') | translate }} &rarr;</a></li>
+                        </ul>
+                    </div>
+                    </fieldset>
+                    <ng-template mifosModalTemplate="delInstruction.html" let-m>
+                        <div class="modal-header silver">
+                            <h3 class="bolder">{{ ('label.areyousure') | translate }}</h3>
+                        </div>
+                        <div class="modal-body">
+                            <mifos-api-validate />
+                            <br>
+                            <button class="btn btn-warning" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                            <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
+                        </div>
+                    </ng-template>
+                </form>
+        </div>
+    </div>
+</div>

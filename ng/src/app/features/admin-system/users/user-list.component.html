@@ -1,0 +1,41 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li class="active">{{ 'label.anchor.users' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="toolbar">
+            <h4>List of Users</h4>
+        </div>
+        <br>
+        <div class="content">
+            <div class="row">
+                <div class="col-sm-10 col-md-10">
+                    <input ng-model="filterText" [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="span marginbottom0px form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                </div>
+                <div class="col-sm-2 col-md-2">
+                    <a href="#/createuser" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_USER'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createuser' | translate }}</a>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <table class="table">
+            <thead>
+            <tr class="graybg">
+                <th>{{ 'label.heading.firstname' | translate }}</th>
+                <th>{{ 'label.heading.lastname' | translate }}</th>
+                <th>{{ 'label.heading.email' | translate }}</th>
+                <th>{{ 'label.heading.office' | translate }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="pointer-main" *ngFor="let user of ((users | ngjsOrderBy:'firstname':reverse) | ngjsFilter:filterText | ngjsPage:pager.page:UsersPerPage); let $index = index">
+                <td class="pointer" (click)="routeTo(user.id); null">{{ user?.firstname }}</td>
+                <td class="pointer" (click)="routeTo(user.id); null">{{ user?.lastname }}</td>
+                <td class="pointer" (click)="routeTo(user.id); null">{{ user?.email }}</td>
+                <td class="pointer" (click)="routeTo(user.id); null">{{ user?.officeName }}</td>
+            </tr>
+            </tbody>
+        </table>
+        <mifos-pagination [page]="pager.page" [totalItems]="((users | ngjsOrderBy:'firstname':reverse) | ngjsFilter:filterText)?.length || 0" [itemsPerPage]="UsersPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+    </div>
+</div>

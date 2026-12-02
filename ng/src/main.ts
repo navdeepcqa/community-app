@@ -1,6 +1,6 @@
-import { platformBrowser } from '@angular/platform-browser';
-import { AppModule } from './app/app-module';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { ShellComponent } from './app/shell/shell.component';
 
-platformBrowser()
-  .bootstrapModule(AppModule)
-  .catch((err) => console.error(err));
+// S10: standard Angular application (no AngularJS, no UpgradeModule).
+bootstrapApplication(ShellComponent, appConfig).catch((err) => console.error(err));

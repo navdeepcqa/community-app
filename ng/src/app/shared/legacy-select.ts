@@ -72,6 +72,8 @@ function sameValue(a: unknown, b: unknown): boolean {
 export class LegacySelectValueAccessor implements ControlValueAccessor, AfterViewChecked {
   /** Model value per rendered option element (raw `value` strings are used for options without ngValue). */
   readonly options = new Map<HTMLOptionElement, unknown>();
+  /** Options whose model value comes from `[ngValue]` (the rest use their raw `value` attribute). */
+  readonly typedOptions = new WeakSet<HTMLOptionElement>();
   value: unknown;
   private onChange: (v: unknown) => void = () => {};
   private onTouched: () => void = () => {};
@@ -114,8 +116,13 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
     this.sync();
   }
 
-  register(opt: HTMLOptionElement, v: unknown): void {
+  register(opt: HTMLOptionElement, v: unknown, typed = false): void {
     this.options.set(opt, v);
+    if (typed) {
+      this.typedOptions.add(opt);
+    } else {
+      this.typedOptions.delete(opt);
+    }
   }
 
   unregister(opt: HTMLOptionElement): void {
@@ -132,10 +139,86 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
   }
 }
 
+/**
+ * `<select multiple>` with AngularJS option values. Angular's built-in SelectMultipleControlValueAccessor reads the
+ * selection back by parsing its own `"<id>: <value>"` option values; once the options carry the AngularJS value (`5`,
+ * `number:5`), that parse returns the wrong option (e.g. value `5` was read as Angular option id 5, the sixth option).
+ * This accessor keeps the AngularJS values and maps the selection through the registered option models instead.
+ */
+@Directive({
+  selector: 'select[multiple][ngModel],select[multiple][formControlName],select[multiple][formControl]',
+  standalone: true,
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => LegacySelectMultipleValueAccessor), multi: true }],
+})
+export class LegacySelectMultipleValueAccessor implements ControlValueAccessor, AfterViewChecked {
+  readonly options = new Map<HTMLOptionElement, unknown>();
+  value: unknown[] = [];
+  private onChange: (v: unknown) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  constructor(private readonly el: ElementRef<HTMLSelectElement>) {}
+
+  private modelOf(opt: HTMLOptionElement): unknown {
+    return this.options.has(opt) ? this.options.get(opt) : opt.value;
+  }
+
+  @HostListener('change')
+  handleChange(): void {
+    const v = Array.from(this.el.nativeElement.selectedOptions).map((o) => this.modelOf(o));
+    this.value = v;
+    this.onChange(v);
+  }
+
+  @HostListener('blur')
+  handleBlur(): void {
+    this.onTouched();
+  }
+
+  writeValue(v: unknown): void {
+    this.value = Array.isArray(v) ? v : v === null || v === undefined ? [] : [v];
+    this.sync();
+  }
+
+  registerOnChange(fn: (v: unknown) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.el.nativeElement.disabled = disabled;
+  }
+
+  ngAfterViewChecked(): void {
+    this.sync();
+  }
+
+  register(opt: HTMLOptionElement, v: unknown, _typed = false): void {
+    this.options.set(opt, v);
+  }
+
+  unregister(opt: HTMLOptionElement): void {
+    this.options.delete(opt);
+  }
+
+  sync(): void {
+    for (const o of Array.from(this.el.nativeElement.options)) {
+      const want = this.value.some((x) => sameValue(this.modelOf(o), x) || String(this.modelOf(o)) === String(x));
+      if (o.selected !== want) {
+        o.selected = want;
+      }
+    }
+  }
+}
+
 @Directive({ selector: 'option', standalone: true })
 export class LegacyOption implements DoCheck, OnDestroy {
   private hasNgValue = false;
   private model: unknown;
+  private hasTrack = false;
+  private track: unknown;
   private raw: string | null = null;
   private unknown = false;
 
@@ -146,16 +229,32 @@ export class LegacyOption implements DoCheck, OnDestroy {
     this.apply();
   }
 
+  private readonly select: LegacySelectValueAccessor | LegacySelectMultipleValueAccessor | null;
+
   constructor(
     private readonly el: ElementRef<HTMLOptionElement>,
-    @Optional() @Host() private readonly select: LegacySelectValueAccessor | null,
-  ) {}
+    @Optional() @Host() single: LegacySelectValueAccessor | null,
+    @Optional() @Host() multi: LegacySelectMultipleValueAccessor | null,
+  ) {
+    this.select = single ?? multi;
+  }
 
   @Input()
   set ngValue(v: unknown) {
     this.hasNgValue = true;
     this.model = v;
-    this.select?.register(this.el.nativeElement, v);
+    this.select?.register(this.el.nativeElement, v, true);
+    this.apply();
+  }
+
+  /**
+   * `ng-options="… track by expr"`: AngularJS renders the track-by value itself as the option value (`1`, not
+   * `number:1`). Only the rendered value changes; the model value still comes from ngValue.
+   */
+  @Input()
+  set legacyTrackBy(v: unknown) {
+    this.hasTrack = true;
+    this.track = v;
     this.apply();
   }
 
@@ -177,8 +276,27 @@ export class LegacyOption implements DoCheck, OnDestroy {
     this.select?.unregister(this.el.nativeElement);
   }
 
+  /**
+   * AngularJS ngOptions renders every list item with its hashKey, so an item whose value is `''` is `string:`; only
+   * the static empty option (`[ngValue]="null"` here) renders as `''`.
+   */
+  private typedValue(): string {
+    if (this.model === '' && this.el.nativeElement.closest('select')?.hasAttribute('mifosngoptions')) {
+      return 'string:';
+    }
+    return legacyOptionValue(this.model);
+  }
+
   private apply(): void {
-    const want = this.unknown ? '?' : this.hasNgValue ? legacyOptionValue(this.model) : this.raw;
+    const want = this.unknown
+      ? '?'
+      : this.hasTrack
+        ? this.track === null || this.track === undefined
+          ? ''
+          : String(this.track)
+        : this.hasNgValue
+          ? this.typedValue()
+          : this.raw;
     if (want !== null && this.el.nativeElement.value !== want) {
       this.el.nativeElement.value = want;
     }
@@ -186,4 +304,4 @@ export class LegacyOption implements DoCheck, OnDestroy {
 }
 
 /** Import next to FormsModule / ReactiveFormsModule in migrated screens. */
-export const LEGACY_SELECT = [LegacySelectValueAccessor, LegacyOption] as const;
+export const LEGACY_SELECT = [LegacySelectValueAccessor, LegacySelectMultipleValueAccessor, LegacyOption] as const;

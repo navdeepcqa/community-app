@@ -37,3 +37,12 @@ $icon-font-path: "../../node_modules/bootstrap-sass/assets/fonts/bootstrap/";
 @import "./main/components/report";
 @import "./main/components/nv.d3";
 @import "./main/components/loader";
+
+// S10: ngbTooltip renders Bootstrap 5 classes (`show`, `bs-tooltip-<side>`). Bootstrap 3 only shows `.tooltip` with
+// `.in` and places it and its arrow by `.top/.bottom/.left/.right`, so the tooltips were in the DOM but invisible
+// (opacity 0). Map the classes so they show like the legacy uib-tooltip.
+.tooltip.show { opacity: .9; filter: alpha(opacity=90); }
+.tooltip.bs-tooltip-top { @extend .top; }
+.tooltip.bs-tooltip-bottom { @extend .bottom; }
+.tooltip.bs-tooltip-start, .tooltip.bs-tooltip-left { @extend .left; }
+.tooltip.bs-tooltip-end, .tooltip.bs-tooltip-right { @extend .right; }

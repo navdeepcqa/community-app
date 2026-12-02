@@ -1,0 +1,115 @@
+<div class="content-container" xmlns="http://www.w3.org/1999/html">
+    <ul class="breadcrumb">
+        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.searchjournalentries') | translate }}</li>
+    </ul>
+
+    <div class="card">
+        <div class="content">
+          <br>
+            <div class="form-inline" [class.ng-hide]="!(s.isCollapsed)">
+                <div class="form-group">
+                    <div class="form-group">
+                        <select id="glAccounts" chosen="glAccounts" [mifosChosen]="s.glAccounts" [mifosAutofocus]="true" class="form-control" ng-model="formData.glAccount" [ngModel]="(s.formData?.glAccount) ?? null" (ngModelChange)="s.$set?.('formData.glAccount', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.input.selectaccountnameorcode') | translate }}</option><option *ngFor="let glAccount of s.glAccounts" [ngValue]="glAccount?.id">{{ glAccount?.name + ' ' + glAccount?.glCode }}</option>
+                            
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select id="offices" chosen="offices" [mifosChosen]="s.offices" class="form-control" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                            
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select id="filters" chosen="filters" [mifosChosen]="s.filters" class="form-control" ng-model="formData.manualEntriesOnly" [ngModel]="(s.formData?.manualEntriesOnly) ?? null" (ngModelChange)="s.$set?.('formData.manualEntriesOnly', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectfilter') | translate }}</option><option *ngFor="let filter of s.filters" [ngValue]="filter?.value">{{ filter?.option }}</option>
+                            
+                        </select>
+                    </div>
+                    <div class="form-group clear">
+                        <a (click)="s.clearFilters?.(); null" class="btn btn-primary control"><i class="fa fa-undo"></i></a>
+                    </div>
+                </div>
+                <br>
+                <div class="form-group">
+                    <h4 class="control-label ng-binding">{{ ('label.heading.daterange') | translate }}</h4>
+                    <br>
+                    <div class="form-group">
+                        <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" style="width: 155px;" ng-model="date.first" [ngModel]="s.date?.first" (ngModelChange)="s.$set?.('date.first', $event)" [ngModelOptions]="{ standalone: true }" />
+                    </div>
+                    <div class="form-group">
+                        <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" style="width: 155px;" ng-model="date.second" [ngModel]="s.date?.second" (ngModelChange)="s.$set?.('date.second', $event)" [ngModelOptions]="{ standalone: true }" />
+                    </div>
+                </div>
+                <br>
+                <div class="form-group">
+                    <h4 class="control-label ng-binding">{{ ('label.heading.transactionid') | translate }}</h4>
+                        <br>
+                        <div class="form-group">
+                            <input type="text" placeholder="{{ ('label.input.searchbytransaction') | translate }}" class="form-control" ng-model="formData.transactionId" [ngModel]="s.formData?.transactionId" (ngModelChange)="s.$set?.('formData.transactionId', $event)" [ngModelOptions]="{ standalone: true }" />
+                        </div>&nbsp;&nbsp;
+                        <div class="form-group">
+                            <a (click)="s.searchTransaction?.(); null" class="btn btn-primary btn-space pull-left btn-toolbar" [mifosHasPermission]="'READ_JOURNALENTRY'"> Search <i class="fa fa-search "></i></a>
+                        </div>
+                </div>
+            </div>
+
+            <div class="pull-right" [class.ng-hide]="!(!s.isCollapsed)">
+                <button (click)="s.isCollapsed = !s.isCollapsed; null" class="btn btn-primary"><i class="fa fa-chevron-down "></i>&nbsp;&nbsp;
+                    {{ ('label.button.parameters') | translate }}
+                </button>
+            </div>
+            <div class="clear"></div>
+            <div [class.ng-hide]="!(s.displayResults)">
+                <table class="table">
+                    <thead>
+                    <tr class="graybg">
+                        <th>{{ ('label.heading.entryid') | translate }}</th>
+                        <th>{{ ('label.heading.office') | translate }}</th>
+                        <th>{{ ('label.heading.transactiondate') | translate }}</th>
+                        <th>{{ ('label.heading.transactionid') | translate }}</th>
+                        <th>{{ ('label.heading.type') | translate }}</th>
+                        <th>{{ ('label.heading.createdby') | translate }}</th>
+                        <th>{{ ('label.heading.account') | translate }}</th>
+                        <th>{{ ('label.heading.debit') | translate }}</th>
+                        <th>{{ ('label.heading.credit') | translate }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let transaction of s.transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ transaction?.id }}</td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ transaction?.officeName }}</td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ (transaction?.transactionDate) | ngjs:'DateFormat' }}
+                        </td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ transaction?.transactionId }}
+                        </td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                            {{ transaction?.glAccountType?.value }}
+                        </td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                            {{ transaction?.createdByUserName }}
+                        </td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                            {{ transaction?.glAccountName }}({{ transaction?.glAccountCode }})
+                        </td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                            <div [class.ng-hide]="!(transaction?.entryType?.value == 'DEBIT')">
+                                {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
+                            </div>
+                        </td>
+                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                            <div [class.ng-hide]="!(transaction?.entryType?.value == 'CREDIT')">
+                                {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="center" [class.ng-hide]="!((s.formData?.loanaccountId != null && s.isValid == true) || (s.formData?.savingsaccountId != null && s.isValid == true))">
+                    <a href="{{ s.path }}" class="btn btn-default center"><i class=""></i>{{ ('label.button.back') | translate }}</a></div>
+                <ul class="pager">
+                    <li class="previous"><a id="prev" (click)="s.transactions?.previous?.(); null" href="" [disabled]="!s.transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                    <li class="next"><a id="next" (click)="s.transactions?.next?.(); null" href="" [disabled]="!s.transactions?.hasNext?.()">{{ ('label.button.next') | translate }} &rarr;</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

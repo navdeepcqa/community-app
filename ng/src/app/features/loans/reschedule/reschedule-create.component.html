@@ -1,0 +1,138 @@
+    <div>
+    <div>
+        <ul class="breadcrumb">
+            <li><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="active">{{ 'label.anchor.rescheduleLoan' | translate }}</li>
+        </ul>
+    </div>
+    <form name="createloanrescheduleform" novalidate="" class="form-horizontal well" (ngSubmit)="createloanrescheduleform.valid && (submit())" #createloanrescheduleform="ngForm">
+        <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+        <fieldset>
+            <legend>{{ 'label.heading.rescheduleloan' | translate }}</legend>
+            <div class="form-group">
+                <label class="control-label col-sm-2 width20" style="text-align: left;">{{ 'label.input.installmentOn' | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3">
+                    <input ng-model="formData.rescheduleFromDate" mifosDatePop id="rescheduleFromDate" type="text" name="rescheduleFromDate" class="form-control paddedbottom10 paddedtop" [ngModel]="formData?.rescheduleFromDate" (ngModelChange)="formData.rescheduleFromDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-sm-2 width20" style="text-align: left;">{{ 'label.input.rescheduleReasonId' | translate }}<span class="required">*</span></label>
+
+                <div class="col-sm-3 paddedbottom10 paddedtop">
+                    <select ng-model="formData.rescheduleReasonId" mifosNgOptions chosen="codes" [mifosChosen]="codes" class="form-control ng-pristine ng-valid" [ngModel]="(formData?.rescheduleReasonId) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="formData.rescheduleReasonId = $event" [compareWith]="ngjsEq">
+                        <option style="display:none" [ngValue]="null">{{ 'label.menu.rescheduleReason' | translate }}</option>
+                    <option *ngFor="let rescheduleReasonCode of codes" [ngValue]="rescheduleReasonCode.id">{{ rescheduleReasonCode?.name }}</option></select>
+                </div>
+            </div>
+            <div class="form-group">
+
+                <label class="control-label col-sm-2 width20" style="text-align: left;">{{ 'label.input.submittedOnDate' | translate }}<span class="required">*</span></label>
+                <div class="col-sm-3 paddedbottom10 paddedtop">
+
+                    <input ng-model="formData.submittedOnDate" mifosDatePop id="submittedOnDate" type="text" name="submittedOnDate" class="form-control" [ngModel]="formData?.submittedOnDate" (ngModelChange)="formData.submittedOnDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
+                </div>
+            </div>
+            <div class="form-group">
+
+                <label class="control-label col-sm-2 width20" style="text-align: left;">{{ 'label.input.comments' | translate }}</label>
+                <div class="col-sm-3 paddedbottom10 paddedtop">
+
+                    <textarea ng-model="comments" rows="2" style="width: 402px; height: 76px;" class="form-control" [(ngModel)]="comments" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+            </div>
+
+            <input ng-model="changeRepaymentDate" type="checkbox" [(ngModel)]="changeRepaymentDate" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label"><label>{{ 'label.input.changeRepaymentDate' | translate }}&nbsp;</label></span>
+            <div class="form-group">
+
+                <label class="control-label col-sm-2 width20" [class.ng-hide]="!(changeRepaymentDate)" style="padding-left: 32px;text-align: left;">{{ 'label.input.installemtrescheduledto' | translate }}&nbsp;</label>
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.adjustedDueDate" mifosDatePop id="adjustedDueDate" [class.ng-hide]="!(changeRepaymentDate)" type="text" name="adjustedDueDate" class="form-control " [ngModel]="formData?.adjustedDueDate" (ngModelChange)="formData.adjustedDueDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
+                </div>
+            </div>
+
+            <input ng-model="introduceGracePeriods" type="checkbox" [(ngModel)]="introduceGracePeriods" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.introduceGracePeriods' | translate }}&nbsp;</span>
+
+            <div class="form-group" [class.ng-hide]="!(introduceGracePeriods)">
+
+                <label class="control-label col-sm-2 width20" style="padding-left: 32px;text-align: left;">{{ 'label.input.graceOnPrincipal' | translate }}&nbsp;</label>
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.graceOnPrincipal" id="principalgrace" type="text" [class.ng-hide]="!(introduceGracePeriods)" class="form-control" [ngModel]="formData?.graceOnPrincipal" (ngModelChange)="formData.graceOnPrincipal = $event" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(introduceGracePeriods)">
+                <label class="control-label col-sm-2 width20" style="padding-left: 32px;text-align: left;">{{ 'label.input.graceOnInterest' | translate }}&nbsp;</label>
+
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.graceOnInterest" id="interestgrace" class="form-control" [class.ng-hide]="!(introduceGracePeriods)" type="text" [ngModel]="formData?.graceOnInterest" (ngModelChange)="formData.graceOnInterest = $event" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+            <div class="form-group" [class.ng-hide]="introduceGracePeriods"></div>
+            <div class="form-group" [class.ng-hide]="introduceGracePeriods"></div>
+
+            <input ng-model="extendRepaymentPeriod" type="checkbox" [(ngModel)]="extendRepaymentPeriod" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.extendRepaymentPeriod' | translate }}&nbsp;</span>
+
+            <div class="form-group">
+
+                <label class="control-label col-sm-2 width20" style="padding-left: 32px;text-align: left;" [class.ng-hide]="!(extendRepaymentPeriod)">{{ 'label.input.noofnewrepayments' | translate }}&nbsp;</label>
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.extraTerms" id="newrepayments" type="text" [class.ng-hide]="!(extendRepaymentPeriod)" class="form-control" [ngModel]="formData?.extraTerms" (ngModelChange)="formData.extraTerms = $event" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+
+            <input ng-model="adjustinterestrates" type="checkbox" [(ngModel)]="adjustinterestrates" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.adjustinterestrates' | translate }}&nbsp;</span>
+            <div class="form-group">
+
+                <label class="control-label col-sm-2 width20" style="padding-left: 32px;text-align: left;" [class.ng-hide]="!(adjustinterestrates)">{{ 'label.input.newinterestrate' | translate }}&nbsp;</label>
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.newInterestRate" id="newinterestrate" type="text" [class.ng-hide]="!(adjustinterestrates)" class="form-control paddedbottom10" [ngModel]="formData?.newInterestRate" (ngModelChange)="formData.newInterestRate = $event" [ngModelOptions]="{standalone: true}"></div>
+            </div>
+
+            <input ng-model="changeEMI" type="checkbox" [(ngModel)]="changeEMI" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label"><label>{{ 'label.input.changeEMI' | translate }}&nbsp;</label></span>
+            <div class="form-group" [class.ng-hide]="!(changeEMI)">
+
+                <label class="control-label col-sm-2 width20" style="padding-left: 32px;text-align: left;">{{ 'label.input.emi.change.upto' | translate }}&nbsp;</label>
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.endDate" mifosDatePop id="adjustedDueDate" type="text" [class.ng-hide]="!(changeEMI)" name="adjustedDueDate" class="form-control " [ngModel]="formData?.endDate" (ngModelChange)="formData.endDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
+                </div>
+            </div>
+
+            <div class="form-group" [class.ng-hide]="!(changeEMI)">
+                <label class="control-label col-sm-2 width20" style="padding-left: 32px;text-align: left;">{{ 'label.input.new.emi' | translate }}&nbsp;</label>
+
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.emi" id="interestgrace" class="form-control" [class.ng-hide]="!(changeEMI)" type="text" [ngModel]="formData?.emi" (ngModelChange)="formData.emi = $event" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+            <br>
+            <br>
+            <input ng-model="changeFixedPrincipalPercentagePerInstallment" type="checkbox" [(ngModel)]="changeFixedPrincipalPercentagePerInstallment" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}&nbsp;</span>
+            <div class="form-group">
+
+                <label class="control-label col-sm-2 width20" style="padding-left: 32px;text-align: left;" [class.ng-hide]="!(changeFixedPrincipalPercentagePerInstallment)">{{ 'label.input.new.fixed.principal.percentage.per.installment' | translate }}&nbsp;</label>
+                <div class="col-sm-3 paddedbottom10">
+                    <input ng-model="formData.newFixedPrincipalPercentagePerInstallment" id="newFixedPrincipalPercentagePerInstallment" type="text" [class.ng-hide]="!(changeFixedPrincipalPercentagePerInstallment)" class="form-control paddedbottom10" [ngModel]="formData?.newFixedPrincipalPercentagePerInstallment" (ngModelChange)="formData.newFixedPrincipalPercentagePerInstallment = $event" [ngModelOptions]="{standalone: true}"></div>
+            </div>
+            <!--<input ng-model="formData.recalculateInterest" type="checkbox" [ngModel]="formData?.recalculateInterest" (ngModelChange)="formData.recalculateInterest = $event" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.recalculateInterest' +
+                    '' | translate }}&nbsp;</span>
+
+            <br>
+            <br>-->
+            <div align="center">
+
+                <button type="button" (click)="cancel(); null" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+
+                <button type="button" (click)="submit(); null" class="btn btn-primary" [mifosHasPermission]="'APPROVE_RESCHEDULELOAN'">
+                    {{ 'label.button.save' | translate }}
+
+                </button>
+            </div>
+
+        </fieldset>
+    </form>
+</div>
+
+
+
+

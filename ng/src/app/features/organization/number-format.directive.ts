@@ -15,7 +15,7 @@ import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 export class NumberFormatDirective implements ControlValueAccessor {
   private readonly el = inject<ElementRef<HTMLInputElement>>(ElementRef);
   private readonly bridge = inject(LegacyBridgeService);
-  private onChange: (v: string | null) => void = () => undefined;
+  private onChange: (v: string | null | undefined) => void = () => undefined;
   private onTouched: () => void = () => undefined;
 
   private decimalSep(): string {
@@ -33,7 +33,11 @@ export class NumberFormatDirective implements ControlValueAccessor {
     return value.toLocaleString('en-US', fractionLength === undefined ? {} : { minimumFractionDigits: fractionLength, maximumFractionDigits: fractionLength });
   }
 
+  /** The model value as the legacy parser last set it (`modelCtrl.$modelValue`). */
+  private model: unknown = undefined;
+
   writeValue(value: unknown): void {
+    this.model = value;
     if (value === null || value === undefined || value === '') {
       this.el.nativeElement.value = '';
       return;
@@ -43,7 +47,7 @@ export class NumberFormatDirective implements ControlValueAccessor {
     this.el.nativeElement.value = this.format(Number(text), fraction);
   }
 
-  registerOnChange(fn: (v: string | null) => void): void {
+  registerOnChange(fn: (v: string | null | undefined) => void): void {
     this.onChange = fn;
   }
 
@@ -51,12 +55,22 @@ export class NumberFormatDirective implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
+  setDisabledState(disabled: boolean): void {
+    this.el.nativeElement.disabled = disabled;
+  }
+
+  /**
+   * The legacy `$parsers` function: an empty text parses to `undefined` (the key is then left out of the request body);
+   * otherwise digits plus the locale separator. The text is re-shown through the `number` filter only when the parsed
+   * value changed (`result !== $modelValue`), so a trailing separator or a rejected character stays visible until then.
+   */
   @HostListener('input')
   onInput(): void {
     const sep = this.decimalSep();
     const raw = this.el.nativeElement.value;
     if (!raw) {
-      this.onChange(null);
+      this.model = undefined;
+      this.onChange(undefined);
       return;
     }
     const index = raw.indexOf(sep);
@@ -71,11 +85,14 @@ export class NumberFormatDirective implements ControlValueAccessor {
     decimal = decimal.replace(/[^0-9]/g, '');
     fraction = fraction.replace(/[^0-9]/g, '');
     const result = fraction.length > 0 ? decimal + sep + fraction : decimal;
+    if (result !== this.model) {
+      const shown = this.format(+(decimal + '.' + fraction), fractionLength);
+      queueMicrotask(() => {
+        this.el.nativeElement.value = shown;
+      });
+    }
+    this.model = result;
     this.onChange(result);
-    const shown = this.format(+(decimal + '.' + fraction), fractionLength);
-    queueMicrotask(() => {
-      this.el.nativeElement.value = index === raw.length - 1 ? shown + sep : shown;
-    });
   }
 
   @HostListener('blur')

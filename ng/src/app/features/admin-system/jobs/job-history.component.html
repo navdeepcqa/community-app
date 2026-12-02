@@ -1,0 +1,61 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li><a href="#/jobs">{{ 'label.anchor.manageschedulerjobs' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.schedularjobhistory' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar"></div>
+            <br>
+            <div class="row">
+                <div class="col-md-6">
+                    <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" class="form-control" placeholder="{{ 'label.input.filterbyversion' | translate }}">
+                </div>
+                <div class="col-md-6"></div>
+            </div>
+            <hr>
+            <table class="table">
+                <thead>
+                <tr class="graybg">
+                    <th>{{ 'label.heading.version' | translate }}</th>
+                    <th>{{ 'label.heading.runstarttime' | translate }}</th>
+                    <th>{{ 'label.heading.status' | translate }}</th>
+                    <th>{{ 'label.heading.runtype' | translate }}</th>
+                    <th>{{ 'label.heading.errorlog' | translate }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let history of jobhistory?.currentPageItems | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                    <td>{{ history?.version }}</td>
+                    <td>{{ history?.jobRunStartTime }}</td>
+                    <td>{{ history?.status }}</td>
+                    <td>{{ history?.triggerType }}</td>
+                    <td><button [class.ng-hide]="!(history?.jobRunErrorLog)" class="btn btn-warning" (click)="errorLog(history); null"><i class="fa fa-exclamation"></i></button></td>
+                </tr>
+                </tbody>
+            </table>
+            <ul class="pager">
+                <li class="previous">
+                    <a id="prev" (click)="$event.preventDefault(); jobhistory.previous(); null" href="" [attr.disabled]="(!jobhistory?.hasPrevious()) ? 'disabled' : null">&larr;{{ 'label.button.previous' | translate }}</a>
+                </li>
+                <li class="next">
+                    <a id="next" (click)="$event.preventDefault(); jobhistory.next(); null" href="" [attr.disabled]="(!jobhistory?.hasNext()) ? 'disabled' : null">{{ 'label.button.next' | translate }} &rarr;</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <ng-template #tpl_errorlog let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.errorlog' | translate }}</h3>
+        </div>
+        <div class="modal-body">
+            <pre class="pre-wrap">{{ m.error }}</pre>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.close' | translate }}</button>
+        </div>
+    </ng-template>
+    
+</div>

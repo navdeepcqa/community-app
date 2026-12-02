@@ -4,12 +4,13 @@
 //  - appends ?v=<SHA> to the CLI bundles referenced by app/index.html (polyfills.js, scripts.js, main.js,
 //    styles.css), because the build keeps their file names stable (outputHashing "media");
 //  - preloads scripts.js, the largest bundle, so it downloads while the page is parsed;
-//  - writes version.json next to the page: { app, commit, angular, angularjs, build: "angular-cli" }.
+//  - writes version.json next to the page: { app, commit, angular, hybrid: false, build: "angular-cli" }
+//    (S10: AngularJS is gone, so the `angularjs` field was dropped and `hybrid: false` added).
 // Since S0b app/index.html already references the Angular CLI bundles; RequireJS is gone.
 // Since S1 production builds use content-hashed names (outputHashing "all", e.g. main-3F2K7Q1A.js): the page then
 // references the hashed files as-is, without ?v=. Lazy chunks import `./main-<hash>.js`; any other URL for the
 // same file (such as main.js?v=…) would load and run Angular a second time.
-// Usage: node patch-legacy-index.mjs <index.html> <commit> <angularVersion> <angularjsVersion>
+// Usage: node patch-legacy-index.mjs <index.html> <commit> <angularVersion>
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
@@ -55,18 +56,18 @@ export function patchIndex(html, commit, files = {}) {
   return out.replace(/<head[^>]*>/i, (h) => h + head);
 }
 
-export function versionJson(commit, angular, angularjs) {
-  return JSON.stringify({ app: 'mifos-community-app', commit, angular, angularjs, build: 'angular-cli' }, null, 2) + '\n';
+export function versionJson(commit, angular) {
+  return JSON.stringify({ app: 'mifos-community-app', commit, angular, hybrid: false, build: 'angular-cli' }, null, 2) + '\n';
 }
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
 if (isMain) {
-  const [indexPath, commit, angular, angularjs] = process.argv.slice(2);
-  if (!indexPath || !commit || !angular || !angularjs) {
-    console.error('usage: patch-legacy-index.mjs <index.html> <commit> <angularVersion> <angularjsVersion>');
+  const [indexPath, commit, angular] = process.argv.slice(2);
+  if (!indexPath || !commit || !angular) {
+    console.error('usage: patch-legacy-index.mjs <index.html> <commit> <angularVersion>');
     process.exit(2);
   }
   writeFileSync(indexPath, patchIndex(readFileSync(indexPath, 'utf8'), commit, findBundles(dirname(indexPath))));
-  writeFileSync(join(dirname(indexPath), 'version.json'), versionJson(commit, angular, angularjs));
-  console.log(`patched ${indexPath} (commit ${commit}, angular ${angular}, angularjs ${angularjs}, build angular-cli)`);
+  writeFileSync(join(dirname(indexPath), 'version.json'), versionJson(commit, angular));
+  console.log(`patched ${indexPath} (commit ${commit}, angular ${angular}, build angular-cli)`);
 }

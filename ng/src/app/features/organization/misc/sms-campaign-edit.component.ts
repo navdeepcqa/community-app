@@ -262,21 +262,21 @@ interface WizardStep {
                         <div class="form-group">
                           <label class="control-label col-sm-2" for="campaignName">{{ 'label.input.campaignName' | translate }}<span class="required">*</span></label>
                           <div class="col-sm-3">
-                            <input type="text" id="campaignName" name="campaignName" [(ngModel)]="c.campaignName" #cn="ngModel" class="form-control" required />
+                            <input ng-model="campaignData.campaignName" type="text" id="campaignName" name="campaignName" [(ngModel)]="c.campaignName" #cn="ngModel" class="form-control" required />
                           </div>
                           <div class="col-sm-3"><mifos-form-validate [control]="cn.control" [submitted]="attempted()[0]" /></div>
                         </div>
                         <div class="form-group">
                           <label class="control-label col-sm-2" for="activeCheckbox">{{ 'label.input.isnotification' | translate }}</label>
                           <div class="col-sm-3">
-                            <input id="activeCheckbox" name="isNotification" type="checkbox" [(ngModel)]="c.isNotification" />
+                            <input ng-model="campaignData.isNotification" id="activeCheckbox" name="isNotification" type="checkbox" [(ngModel)]="c.isNotification" />
                           </div>
                         </div>
                         <div class="form-group">
                           @if (!c.isNotification) {
                             <label class="control-label col-sm-2" for="smsProvider">{{ 'label.input.smsprovider' | translate }} <span class="required">*</span> </label>
                             <div class="col-sm-3">
-                              <select id="smsProvider" name="smsProvider" [mifosChosen]="providerOptions()" [(ngModel)]="c.smsProvider" #sp="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.smsProvider' | translate">
+                              <select ng-model="campaignData.smsProvider" id="smsProvider" name="smsProvider" chosen="providerOptions()" [mifosChosen]="providerOptions()" [(ngModel)]="c.smsProvider" #sp="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.smsProvider' | translate">
                                 <option [ngValue]="undefined"></option>
                                 @for (o of providerOptions(); track $index) {
                                   <option [ngValue]="o">{{ o.providerName }}</option>
@@ -289,7 +289,7 @@ interface WizardStep {
                         <div class="form-group">
                           <label class="control-label col-sm-2" for="triggerType">{{ 'label.input.triggerType' | translate }} <span class="required">*</span> </label>
                           <div class="col-sm-3">
-                            <select id="triggerType" name="triggerType" [mifosChosen]="triggerTypeOptions()" [(ngModel)]="c.triggerType" #tt="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.triggerType' | translate" (ngModelChange)="getBusinessRule()">
+                            <select ng-model="campaignData.triggerType" id="triggerType" name="triggerType" chosen="triggerTypeOptions()" [mifosChosen]="triggerTypeOptions()" [(ngModel)]="c.triggerType" #tt="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.triggerType' | translate" (ngModelChange)="getBusinessRule()">
                               <option [ngValue]="undefined"></option>
                               @for (o of triggerTypeOptions(); track $index) {
                                 <option [ngValue]="o">{{ o.value }}</option>
@@ -302,7 +302,7 @@ interface WizardStep {
                           <div class="form-group">
                             <label class="control-label col-sm-2" for="scheduleDate">{{ 'label.input.scheduledate' | translate }}<span class="required">*</span></label>
                             <div class="col-sm-3">
-                              <input id="scheduleDate" name="scheduleDate" type="text" mifosDatePop [(ngModel)]="c.recurrenceStartDate" #sd="ngModel" [minDate]="today" class="form-control" required readonly />
+                              <input ng-model="campaignData.recurrenceStartDate" id="scheduleDate" name="scheduleDate" type="text" mifosDatePop [(ngModel)]="c.recurrenceStartDate" #sd="ngModel" [minDate]="today" class="form-control" required readonly />
                             </div>
                             <div class="col-sm-3"><mifos-form-validate [control]="sd.control" [submitted]="attempted()[0]" /></div>
                           </div>
@@ -315,7 +315,7 @@ interface WizardStep {
                           <div class="form-group">
                             <label class="control-label col-sm-2" for="repeats">{{ 'label.input.repeats' | translate }}<span class="required">*</span></label>
                             <div class="col-sm-3">
-                              <select id="repeats" name="repeats" [mifosChosen]="frequencyTypeOptions()" [(ngModel)]="c.frequency" class="form-control" required [attr.data-placeholder]="'label.menu.repeats' | translate" (ngModelChange)="selectedPeriod($event)">
+                              <select ng-model="campaignData.frequency" id="repeats" name="repeats" chosen="frequencyTypeOptions()" [mifosChosen]="frequencyTypeOptions()" [(ngModel)]="c.frequency" class="form-control" required [attr.data-placeholder]="'label.menu.repeats' | translate" (ngModelChange)="selectedPeriod($event)">
                                 <option [ngValue]="undefined"></option>
                                 @for (o of frequencyTypeOptions(); track $index) {
                                   <option [ngValue]="o.id">{{ o.value }}</option>
@@ -324,7 +324,7 @@ interface WizardStep {
                             </div>
                             <label class="control-label col-sm-2" for="repeatsevery">{{ 'label.input.repeatsevery' | translate }}<span class="required">*</span></label>
                             <div class="col-sm-3">
-                              <select id="repeatsevery" name="repeatsevery" [mifosChosen]="repeatsEveryOptions()" [(ngModel)]="c.repeatsEvery" class="form-control" required [attr.data-placeholder]="'label.menu.selectone' | translate">
+                              <select ng-model="campaignData.repeatsEvery" id="repeatsevery" name="repeatsevery" chosen="repeatsEveryOptions()" [mifosChosen]="repeatsEveryOptions()" [(ngModel)]="c.repeatsEvery" class="form-control" required [attr.data-placeholder]="'label.menu.selectone' | translate">
                                 <option [ngValue]="undefined"></option>
                                 @for (o of repeatsEveryOptions(); track o) {
                                   <option [ngValue]="o">{{ o }}</option>
@@ -349,7 +349,7 @@ interface WizardStep {
                         <div class="form-group">
                           <label class="control-label col-sm-2" for="businessRule">{{ 'label.input.businessRule' | translate }} <span class="required">*</span></label>
                           <div class="col-sm-4">
-                            <select id="businessRule" name="businessRule" [mifosChosen]="filteredBusinessRules()" [(ngModel)]="c.report" #br="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.businessRule' | translate" (ngModelChange)="rp.reportSelected($event?.reportName)">
+                            <select ng-model="campaignData.report" id="businessRule" name="businessRule" chosen="filteredBusinessRules()" [mifosChosen]="filteredBusinessRules()" [(ngModel)]="c.report" #br="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.businessRule' | translate" (ngModelChange)="rp.reportSelected($event?.reportName)">
                               <option [ngValue]="undefined"></option>
                               @for (o of filteredBusinessRules(); track $index) {
                                 <option [ngValue]="o">{{ o.reportName }}</option>
@@ -366,7 +366,7 @@ interface WizardStep {
                             <div class="form-group info">
                               <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                               <div class="col-sm-3">
-                                <select [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [(ngModel)]="rp.formData[p.inputName]" class="form-control input-xlarge" required (ngModelChange)="getDependencies(p)">
+                                <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [(ngModel)]="rp.formData[p.inputName]" class="form-control input-xlarge" required (ngModelChange)="getDependencies(p)">
                                   <option [ngValue]="undefined">--{{ 'label.menu.selectone' | translate }}--</option>
                                   @for (o of p.selectOptions ?? []; track $index) {
                                     <option [ngValue]="o.id">{{ o.name }}</option>
@@ -422,7 +422,7 @@ interface WizardStep {
                         <div class="form-group">
                           <label class="control-label col-sm-2" for="campaignMessage">{{ 'label.input.campaignMessage' | translate }} <span class="required">*</span> </label>
                           <div class="col-sm-8">
-                            <textarea placeholder="Type message here maximum length is 480" maxLength="480" rows="5" name="campaignMessage" id="campaignMessage" [(ngModel)]="c.campaignMessage" #cm="ngModel" class="form-control" required></textarea>
+                            <textarea ng-model="campaignData.campaignMessage" placeholder="Type message here maximum length is 480" maxLength="480" rows="5" name="campaignMessage" id="campaignMessage" [(ngModel)]="c.campaignMessage" #cm="ngModel" class="form-control" required></textarea>
                             <mifos-form-validate [control]="cm.control" [submitted]="attempted()[1]" />
                           </div>
                         </div>
@@ -698,7 +698,7 @@ export class SmsCampaignCreateComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="campaigntype">{{ 'label.input.campaignType' | translate }} <span class="required">*</span> </label>
                 <div class="col-sm-3">
-                  <select id="campaigntype" name="campaigntype" [mifosChosen]="campaignTypeOptions()" [ngModel]="c.campaignType" class="form-control" [attr.data-placeholder]="'label.menu.campaignType' | translate" disabled>
+                  <select ng-model="campaignData.campaignType" id="campaigntype" name="campaigntype" chosen="campaignTypeOptions()" [mifosChosen]="campaignTypeOptions()" [ngModel]="c.campaignType" class="form-control" [attr.data-placeholder]="'label.menu.campaignType' | translate" disabled>
                     <option [ngValue]="undefined"></option>
                     @for (o of campaignTypeOptions(); track $index) {
                       <option [ngValue]="o.id">{{ o.value }}</option>
@@ -716,7 +716,7 @@ export class SmsCampaignCreateComponent implements OnInit {
               <div class="form-group" [class.ng-hide]="c.isNotification !== false">
                 <label class="control-label col-sm-2" for="smsProvider">{{ 'label.input.smsprovider' | translate }} <span class="required">*</span> </label>
                 <div class="col-sm-3">
-                  <select id="smsProvider" name="smsProvider" [mifosChosen]="providerOptions()" [ngModel]="c.smsProvider" class="form-control" [attr.data-placeholder]="'label.menu.smsProvider' | translate" disabled>
+                  <select ng-model="campaignData.smsProvider" id="smsProvider" name="smsProvider" chosen="providerOptions()" [mifosChosen]="providerOptions()" [ngModel]="c.smsProvider" class="form-control" [attr.data-placeholder]="'label.menu.smsProvider' | translate" disabled>
                     <option [ngValue]="undefined"></option>
                     @for (o of providerOptions(); track $index) {
                       <option [ngValue]="o.id">{{ o.providerName }}</option>
@@ -728,7 +728,7 @@ export class SmsCampaignCreateComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="triggerType">{{ 'label.input.triggerType' | translate }} <span class="required">*</span> </label>
                 <div class="col-sm-3">
-                  <select id="triggerType" name="triggerType" [mifosChosen]="triggerTypeOptions()" [ngModel]="c.triggerType" class="form-control" [attr.data-placeholder]="'label.menu.triggerType' | translate" disabled>
+                  <select ng-model="campaignData.triggerType" id="triggerType" name="triggerType" chosen="triggerTypeOptions()" [mifosChosen]="triggerTypeOptions()" [ngModel]="c.triggerType" class="form-control" [attr.data-placeholder]="'label.menu.triggerType' | translate" disabled>
                     <option [ngValue]="undefined"></option>
                     @for (o of triggerTypeOptions(); track $index) {
                       <option [ngValue]="o.id">{{ o.value }}</option>
@@ -755,7 +755,7 @@ export class SmsCampaignCreateComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="businessRule">{{ 'label.input.businessRule' | translate }} <span class="required">*</span> </label>
                 <div class="col-sm-3">
-                  <select id="businessRule" name="businessRule" [mifosChosen]="businessRuleOptions()" [ngModel]="c.report" class="form-control" [attr.data-placeholder]="'label.menu.businessRule' | translate" disabled>
+                  <select ng-model="campaignData.report" id="businessRule" name="businessRule" chosen="businessRuleOptions()" [mifosChosen]="businessRuleOptions()" [ngModel]="c.report" class="form-control" [attr.data-placeholder]="'label.menu.businessRule' | translate" disabled>
                     <option [ngValue]="undefined"></option>
                     @for (o of businessRuleOptions(); track $index) {
                       <option [ngValue]="o.reportId">{{ o.reportName }}</option>
@@ -770,7 +770,7 @@ export class SmsCampaignCreateComponent implements OnInit {
                   <div class="form-group info">
                     <label class="control-label col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                     <div class="col-sm-3">
-                      <select [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [ngModel]="rp.formData[p.inputName]" class="form-control input-xlarge" disabled>
+                      <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [ngModel]="rp.formData[p.inputName]" class="form-control input-xlarge" disabled>
                         <option [ngValue]="undefined">--{{ 'label.menu.selectone' | translate }}--</option>
                         @for (o of p.selectOptions ?? []; track $index) {
                           <option [ngValue]="'' + o.id">{{ o.name }}</option>
@@ -806,7 +806,7 @@ export class SmsCampaignCreateComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="campaignMessage">{{ 'label.input.campaignMessage' | translate }} <span class="required">*</span> </label>
                 <div class="col-sm-8">
-                  <textarea placeholder="Type message here maximum length is 480" maxLength="480" rows="5" name="campaignMessage" id="campaignMessage" [(ngModel)]="c.campaignMessage" class="form-control"> </textarea>
+                  <textarea ng-model="campaignData.campaignMessage" placeholder="Type message here maximum length is 480" maxLength="480" rows="5" name="campaignMessage" id="campaignMessage" [(ngModel)]="c.campaignMessage" class="form-control"> </textarea>
                 </div>
               </div>
               <h3>{{ 'label.heading.templateparameters' | translate }}</h3>

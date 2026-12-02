@@ -1,0 +1,79 @@
+<div>
+    <div>
+        <ul class="breadcrumb">
+            <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+            <li><a href="#/externalservices">{{ 'label.anchor.externalServices' | translate }}</a></li>
+            <li class="active">{{ 'label.anchor.mapcblp' | translate }}</li>
+        </ul>
+
+    </div>
+
+        <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+        <fieldset>
+
+            <legend>{{ 'label.anchor.mapcblp' | translate }}</legend>
+
+            <div class="card">
+
+                <form name="MapCreditBureauToLpController" novalidate="" class="form-horizontal well" (ngSubmit)="submit()" #MapCreditBureauToLpController="ngForm">
+
+            <div class="form-group">
+                <div class="control-label col-sm-2">
+                    <label>{{ 'label.input.product' | translate }}</label>
+                    <i class="icon-question-sign" title="{{ 'label.tooltip.product' | translate }}"></i>
+                </div>
+                <div class="col-sm-3">
+                    <select ng-model="formData.loanProductId" chosen="lps" [mifosChosen]="lps" id="lp" [ngModel]="(formData?.loanProductId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.loanProductId = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.loanProductId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let lp of lps" [ngValue]="lp.loanProductId">{{ lp?.loanProductName }}</option></select>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="orgcreditbureau">{{ 'label.input.creditbureau' | translate }}</label>
+                <div class="col-sm-3">
+                    <select ng-model="organisationCreditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(organisationCreditBureauId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="organisationCreditBureauId = $event" [compareWith]="ngjsEq"><option *ngIf="(organisationCreditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.organisationCreditBureauId">{{ creditbureau?.alias }}</option></select>
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <label class="control-label col-sm-2" for="isCreditCheckMandatory">{{ 'label.input.isCreditCheckMandatory' | translate }} </label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.isCreditcheckMandatory" id="isCreditCheckMandatory" class="input-mini-small" type="checkbox" [ngModel]="formData?.isCreditcheckMandatory" (ngModelChange)="formData.isCreditcheckMandatory = $event" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <label class="control-label col-sm-2" for="skipCreditCheck">{{ 'label.input.skipcreditcheckinfailure' | translate }}</label>
+                <div class="col-sm-3">
+                    <input ng-model="formData.skipCreditcheckInFailure" id="skipCreditCheck" class="input-mini-small" type="checkbox" [ngModel]="formData?.skipCreditcheckInFailure" (ngModelChange)="formData.skipCreditcheckInFailure = $event" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="stale">{{ 'label.input.stale' | translate }}</label>
+
+                <div class="col-sm-3">
+                    <input ng-model="formData.stalePeriod" type="text" id="stale" name="stale" [ngModel]="formData?.stalePeriod" (ngModelChange)="formData.stalePeriod = $event" class="form-control" required late-Validate />
+                </div>
+                <div class="col-sm-2">
+                    <mifos-form-validate [control]="stale?.controls?.['stale']" [submitted]="stale?.submitted"></mifos-form-validate>
+                </div>
+            </div>
+
+            <div class="col-md-offset-3">
+                <a id="cancel" href="#/externalservicesCB/CreditBureau" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+
+                <button id="save" type="submit" [disabled]="!MapCreditBureauToLpController?.valid" [mifosHasPermission]="'UPDATE_EXTERNALSERVICES'" class="btn btn-primary">{{ 'label.button.save' | translate }}
+                </button>
+
+            </div>
+
+                </form>
+
+            </div>
+
+        </fieldset>
+
+</div>

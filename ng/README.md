@@ -1,10 +1,11 @@
-# Angular 22 hybrid shell for the Mifos X community app
+# Mifos X community app — Angular 22
 
-The repository root is an Angular 22 CLI workspace (`angular.json`, `package.json`). It serves the existing
-AngularJS 1.8.3 back-office app (`app/`) inside an Angular shell (`ng/src`) through `@angular/upgrade`'s
-`UpgradeModule`. Screens are migrated to Angular slice by slice (spec MIFOS-NG-MIGRATION §10).
+The repository root is an Angular 22 CLI workspace (`angular.json`, `package.json`). Since slice S10 the app is a
+standard standalone Angular application (`bootstrapApplication`, Angular Router with hash URLs). AngularJS,
+`@angular/upgrade`, ngRoute and the legacy `app/scripts/**` sources are gone. The migration history (slices S0–S9,
+spec MIFOS-NG-MIGRATION) is kept below for reference.
 
-## Build (slice S0b: Angular CLI only)
+## Build
 
 ```bash
 npm ci
@@ -14,39 +15,39 @@ npm run test:tools     # build-tool tests (node --test ng/tools/*.test.mjs)
 docker build --build-arg GIT_SHA=$(git rev-parse --short=8 HEAD) -t mifos-community-app .
 ```
 
-There is no Bower, Grunt, RequireJS, Compass or Ruby step. One build target produces the whole site:
-
 | Output | Source |
 |---|---|
-| `polyfills.js`, `main.js` | Angular shell (`ng/src/main.ts`, `ng/src/app`) |
-| `scripts.js` | Legacy libraries and `app/scripts/**` as ordered global scripts. The list lives in `ng/tools/legacy-scripts.mjs`; run `node ng/tools/legacy-scripts.mjs --write` after adding or removing a legacy source |
-| `styles.css` | `app/styles-dev/styles.scss`, compiled by the CLI with npm `bootstrap-sass`, `font-awesome` and `chosen-js` |
-| `views/`, `global-translations/`, `images/`, `fonts/`, `angular/`, `scripts/config/`, `styles/fontawesome.css`, `release.json` | Copied from `app/` at the same URLs |
-| `bower_components/ckeditor/`, `bower_components/angular-utils-pagination/dirPagination.tpl.html` | CKEditor 4 (npm `ckeditor4`) and the pagination template, at their old URLs |
-| `index.html`, `version.json` | `app/index.html`, stamped by `ng/tools/patch-legacy-index.mjs` (build marker, `?v=<sha>`, `version.json` with `"build": "angular-cli"`) |
+| `polyfills.js`, `main-*.js`, lazy `chunk-*.js` | The app (`ng/src/main.ts`, `ng/src/app`) |
+| `scripts.js` | Plain global libraries the ported screens still use: underscore 1.8.3, jQuery 2.2.1, Chosen 1.0.0 (`ng/vendor/chosen`), d3 3.3.13 and nvd3 1.1.15-beta (`ng/vendor`) |
+| `styles.css` | `app/styles-dev/styles.scss` (npm `bootstrap-sass` 3, `font-awesome`, `chosen-js` CSS) |
+| `styles/legacy-runtime.css` | The CSS AngularJS 1.8.3 and UI Bootstrap 1.3.2 used to inject at run time (`ng-hide`, UIB widgets), verbatim |
+| `views/`, `global-translations/`, `images/`, `fonts/`, `angular/i18n/locale_*.json`, `scripts/config/*.json`, `release.json` | Copied from `app/` at the same URLs |
+| `index.html`, `version.json` | `app/index.html`, stamped by `ng/tools/patch-legacy-index.mjs` (build marker, hashed bundle names, `version.json` with `"hybrid": false`) |
 
-The host page loads `polyfills.js` (zone.js), then `scripts.js`, then `main.js`. All three are deferred and run in
-document order, so AngularJS is evaluated after zone.js. The shell checks that `window.angular` and `window.mifosX`
-are present, hands AngularJS to `setAngularJSGlobal` and calls `UpgradeModule.bootstrap(document.documentElement,
-['MifosX_Application'])`.
+## Layout
 
-## Explicit dependency injection
+| Path | What |
+|---|---|
+| `src/main.ts`, `src/app/app.config.ts` | `bootstrapApplication(ShellComponent)`; providers (HttpClient + interceptors, ngx-translate, router with `withHashLocation()`); start-up (`startNative`: native legacy services, filters, locale, translations). |
+| `src/app/app.routes.ts`, `route-tables.ts`, `legacy-route-paths.ts` | One Angular route per legacy `#/` path (369, from the S1–S9 tables). Path and query parameters reach the screen as `routeParams`, like `$routeParams`; trailing-slash paths match with or without the slash; unknown paths show the 404 view. |
+| `src/app/shell/` | The application shell (top/left navigation, search, notifications, idle logout) ported from `index.html` + MainController/NotificationsController with the legacy-port runtime. |
+| `src/app/core/` | API config and interceptors, auth/session, permissions, translations, storage; `legacy-services.ts` + `native-services.ts` provide the AngularJS services the ported controllers call (`$http`, `$q`, `$timeout`, `$translate`, `$idle`, SessionManager, …) without AngularJS; `LegacyBridgeService` serves them by name. |
+| `src/app/shared/ng-core-lite.ts`, `ng-app-filters.ts` | Vendored angular.js 1.8.3 pieces (MIT): `$parse`, the built-in filters, `$locale`; the app's own filters. |
+| `src/app/features/` | The screens. Ported screens are `LegacyScreen` subclasses (`features/products/legacy-screen.ts`) whose `*.ctrl.ts` are the legacy controllers. |
 
-The CLI renames local identifiers when it bundles global scripts, so AngularJS cannot read injection names from
-function parameters. The legacy sources therefore carry explicit annotations (`['$log', function ($log) {…}]`,
-`Name.$inject = […]`):
+Libraries that are not on npm go under `ng/vendor/<name>/<version>/` with their licence (`ng/vendor/README.md`).
 
-- in S0b they were added once with `ng-annotate-patched -a`;
-- `ng/tools/annotate-legacy-di.mjs --write` adds them for controllers passed by reference (the `$uibModal`
-  dialogs), which ng-annotate does not follow.
+## Decisions taken in S10 (recommended options, recorded for the owner)
 
-`npm run test:tools` fails if a function the injector calls is left without annotations. New or changed legacy code
-must keep explicit annotations.
+See `factory/MIFOS-NG-MIGRATION/build-s10.md` §2. In short: Bootstrap 3 markup and CSS stay (D3 deferred, no visual
+change); jQuery, Chosen, underscore and d3/nvd3 stay as plain global libraries; nvd3 charts are drawn by the vendored
+angularjs-nvd3-directives code run natively (`LegacyChartComponent`), so the SVG is unchanged; dialogs close on
+navigation; the `window.onunload` logout is removed; routes whose view never existed render an empty page.
 
-## Libraries
+---
 
-Versions are unchanged from the Bower build. Most come from npm. The libraries listed in `ng/vendor/README.md` are
-vendored with their licences.
+The sections below describe the hybrid slices (S1–S9) as they were built. Mentions of ngRoute, `UpgradeModule`,
+`s*-registration.ts`, `legacy-loader.ts`, `app/scripts/**` or the `ng/tools/legacy-port` converter are historical.
 
 # Slice S1: migrated screens
 
@@ -114,3 +115,116 @@ the legacy `$http` defaults (sign-in itself is still AngularJS), the legacy erro
    AngularJS, so inline buttons keep their spacing.
 8. **Bundle budget** raised to 450 kB warning / 600 kB error (initial, raw): ng-bootstrap, ngx-translate and forms add
    ~105 kB gzip on top of ~4 MB of legacy scripts (spec §17 allows hybrid slices +15 %).
+
+## Slice S3 (Admin & System, 60 routes) — how the screens were ported
+
+All 60 S3 routes (Appendix A S3-R001..R060) are Angular components in `src/app/features/admin-system/`, registered by
+`s3-registration.ts` like S2 (`routeTemplate` with per-route `inputs`: every route parameter, and the query parameters a
+screen reads, go to the screen input of the same name). The port is deliberately close to the legacy code so behaviour, markup
+and requests stay identical:
+
+- **Templates** were produced by `tools/ngjs-template-convert.mjs` (reusable for S4–S9) from the legacy
+  `app/views/**` files, then finished by hand. It keeps the legacy markup (ids, names, classes, labels), and maps
+  `ng-repeat`/`dir-paginate`/`ng-options`/`ng-switch`/`ng-show`/`rc-submit`/`has-permission`/`datepicker-pop`/
+  `chosen`/filters to Angular equivalents, with undefined-safe reads (AngularJS expressions never throw on
+  `undefined`), `ng-hide` class toggling, empty-option select semantics (`?? null` + `ngjsEq`), `href=""` links that do
+  not navigate, interpolated `has-permission`, and nested `<form>`s dropped exactly as the browser parser does.
+  `tools/ngjs-template-postfix.mjs` applies the shared findings of S7/S8/S9 (click handlers never cancel the click,
+  implicit `<tbody>` like the browser parser, one `ng-hide` binding for ng-show + ng-hide). Tests: `npm run test:tools`.
+- **Controllers → `LegacyScreen` subclasses** (`legacy-screen.ts`): `resourceFactory.<resource>.<action>(params, body)`
+  is a port of AngularJS `$resource` + `$http` (`core/resource-factory.service.ts`) over the legacy resource
+  definitions, generated from `app/scripts/services/ResourceFactoryProvider.js` by `tools/gen-legacy-resources.cjs`
+  (`core/legacy-resources.ts`, all ~200 resources). Note the legacy call shape: a single object passed to a body action
+  (POST/PUT) is the **body** (`roleResource.disableRoles({roleId, command})` sends both in the body and `@` defaults
+  put them in the URL) — pass it as `(params?, body)`.
+  Calls without an error callback do not raise unhandled errors (the interceptor already shows `<mifos-api-validate>`),
+  like `$resource` callbacks. `location.path()`, `searchCriteria/saveSC()`, `mainScope()` (MainController) mirror the
+  legacy scope helpers.
+- **Change detection:** Angular 22 components are OnPush by default; ported screens use `ChangeDetectionStrategy.Eager`
+  (mutable scope-style state) and `preserveWhitespaces`, inside the Eager `<mifos-route>` host.
+- **Dialogs** (`$uibModal`): `features/admin-system/legacy-modal.ts` opens the screen's `<ng-template>` in the shared
+  Bootstrap-3 dialog (`shared/legacy-modal.ts`); the dialog's own functions are passed as the template context (`let-m`,
+  `m.delete()`).
+- **Validation messages** set by controllers on their scope (`scope.errorDetails = [...]`) are shown by
+  `<mifos-api-validate [details]="errorDetails">`, shadowing API errors exactly like the legacy scope chain.
+- Smaller ports: AngularJS `filter`/`orderBy`/`limitTo`/`number`/`date` pipes (`shared/ngjs-pipes.ts`, delegating to the
+  legacy `$filter` during the hybrid), `ng-maxlength`/`ng-minlength` (`shared/ngjs-validators.ts`, validation only —
+  Angular's `maxlength` would block typing), PaginatorService (`legacy-paginator.ts`), ng-csv export; two-factor tabs on the shared
+  `mifos-tabset` (with the legacy `tabPersistence` key), audit user search on the shared `mifosTypeahead`.
+
+Known, intentional differences (no user-visible effect): the legacy maker-checker page renders one extra invisible,
+zero-width grouping link (its `for…in` walked `$resource`'s `$promise`/`$resolved` keys); radios get a stable generated
+`name` instead of AngularJS's random uid; HTTP errors in the console say "fetch" instead of "XMLHttpRequest".
+
+## Slice S4 (Products): ported controllers on a legacy-scope shim
+
+S4 has 58 routes and ~15,000 lines of AngularJS views (the loan product wizard alone is 2,200), so its screens are
+ported mechanically and verified for exact parity instead of being rewritten by hand:
+
+- **Templates** (`features/products/<area>/*.html`) are converted from the legacy views by a deterministic converter
+  (directive for directive: `ng-show` → `[class.ng-hide]`, `ng-repeat`/`dir-paginate` → `*ngFor` (+ page slice and
+  `<mifos-pagination>`), `ng-options` → `<option *ngFor [ngValue]>` with the empty option first, `ng-model` →
+  `[ngModel]` + `$set()` (creates missing parent objects like `$parse.assign`), legacy filters → `| ngjs:'name'`
+  (runs the very same AngularJS filter while the hybrid exists), `uib-tooltip` → `ngbTooltip`, `<wizard>`/`<wz-step>` →
+  `div[mifosWizard]`/`div[mifosWzStep]`, `<script type="text/ng-template">` dialogs → `<ng-template mifosModalTemplate>`).
+  Every member reference reads `s.<name>` (`s` is the component, typed `any`, so templates keep the legacy names).
+- **Controllers** (`*.ctrl.ts`) are the legacy controller bodies, unchanged except for minification-safe dialog
+  annotations and local declarations of the legacy implicit globals. They run with the component as `$scope`
+  (`features/products/legacy-screen.ts`); their AngularJS dependencies are replaced by Angular equivalents with the same
+  API: `ResourceFactory` → the shared `core/resource-factory.service.ts` (S3's exact port of `$resource` + `$http` request
+  building, on HttpClient; re-exported as `LegacyResourceFactory` from `shared/legacy-resource.ts`), `$location` → the legacy router via `LegacyBridgeService`, `$uibModal` → ng-bootstrap through `shared/legacy-modal.ts`, `WizardHandler` →
+  `shared/wizard.component.ts`, `$watch` → re-run on every change-detection pass. Other services (`dateFilter`,
+  `$translate`, `$rootScope`) are the legacy ones while AngularJS is still loaded.
+- These files carry `// @ts-nocheck`: they are the original JavaScript. S10 (AngularJS removal) types them and replaces
+  the remaining legacy services.
+- `S4_DEAD_ROUTES` lists appendix A routes whose legacy view file does not exist (`#/loan/:id/viewcollateraldata/…`);
+  they keep the legacy definition so they behave exactly as before (the previous page stays on screen).
+- **Shared base for S5–S9** (one version of each): `features/products/legacy-screen.ts` (scope shim), `product-imports.ts`
+  (`PRODUCT_IMPORTS`), `shared/wizard.component.ts`, `shared/late-validate.directive.ts`, `shared/empty-href.directive.ts`,
+  `shared/show-hide.directive.ts`, the `ngjs`/`ngjsPage`/`ngjsEntries` pipes in `shared/ngjs-pipes.ts`, S3's
+  `shared/ng-trim.directive.ts`, `shared/legacy-modal.ts` and `chosen.directive.ts`, and the converter in
+  `ng/tools/legacy-port/` (see its README for the browser/jQuery/AngularJS behaviours it reproduces).
+
+## Slice S7 (Savings, Deposits, Shares, Transfers)
+
+S7's 49 routes (41 screens, about 9,800 lines of legacy views) use the shared port. Their files are in `features/savings/<area>/`,
+generated by `ng/tools/legacy-port/gen-s7.js` from `s7-map.json`, and registered lazily by `s7-registration.ts`.
+
+**UI Bootstrap 1.3.2 ports in `features/savings/legacy-*.ts`.** These are kept separate from the shared S3 versions in
+`shared/ui-bootstrap.ts` because the account views depend on markup and behaviour the shared ones don't reproduce:
+
+| Port | What S7 needs that the shared version lacks |
+|---|---|
+| `div[mifosTabset]` + `ng-template[mifosTab]` (`uib-tabset` / `uib-tab`) | Host is the `<div>` that keeps the legacy classes and attributes (`class="scrollable" tabset-name`), with no extra wrapper. The first tab's `select` callback runs on registration, which the account views use to load their transactions. `[tabHidden]` / `[tabPermission]` hide the tab header. Wheel scrolling of an overflowing strip (`scrollable`). |
+| `[uib-dropdown]` / `[uib-dropdown-toggle]` | The "More" action menus (no shared port). |
+| `[mifosCollapse]` (`uib-collapse`) | `height: 0px` while collapsed and UIB's class order (`in collapse`) when expanded. |
+| `input[mifosTypeahead]` (`uib-typeahead`) | AngularJS `filter:$viewValue` semantics (any nested property, not only the label). `li.uib-typeahead-match > a` markup. Picks a field-joined label. |
+| `ngjsResourceUrl` | `ng-src` on report preview iframes bound to an AngularJS `$sce`-trusted URL. |
+
+S4 has no tabs or dropdowns, so S7 screens import only these ports (`SAVINGS_IMPORTS`) and never the shared ones,
+which use the same `mifosTab` / `mifosCollapse` / `mifosTypeahead` selectors. Consolidate in S10, when the S3 screens
+can move to the UIB-exact versions.
+## Slice S9 (Reports, templates, surveys, collection sheets, search, ad-hoc queries, self-service)
+
+S9 uses the S4 approach (converted views, legacy controllers as `*.ctrl.ts` against `LegacyScreen`). All 23 appendix A
+routes are migrated (`features/reports/s9-routes.ts`, wired by `s9-registration.ts`). `features/reports/reports-ui.ts`
+adds what S4 did not need, each reproducing the legacy DOM/behaviour:
+
+| Legacy | S9 replacement |
+|---|---|
+| `uib-tabset` / `uib-tab` (UI Bootstrap 1.3.2) | shared `<mifos-tabset>` + `ng-template[mifosTab]` (S3, `shared/ui-bootstrap.ts`) |
+| `uib-accordion` / `uib-accordion-group` | `UibAccordionComponent` / `UibAccordionGroupComponent` (`close-others`) |
+| `uib-collapse` | shared `[mifosCollapse]` |
+| `uib-typeahead="x.value as x.label for x in list \| filter:$viewValue \| limitTo:n"` | shared `input[mifosTypeahead]` (`selectItem` sets the model to `x.value`) |
+| `ng-csv` (replace: true) | `div.csv-wrap[mifosCsv]` + hidden link with the same `data:` URI and `download.csv` |
+| `scroll` (ScrollbarTopDirective) | `[mifosScrollTop]` (same jQuery wrapper markup) |
+| `nvd3-pie-chart` / `nvd3-multi-bar-chart` | shared `<mifos-legacy-chart>` (S1): compiled by the legacy `$compile`, identical chart output, until S10 |
+| `ng-show` + `ng-hide` on one element | shared `[mifosShowHide]` (S4 base) |
+| `ng-src` of a `$sce` blob URL / `ng-bind-html` of `$sce.trustAsHtml` | `legacyResourceUrl` / `legacyTrustedHtml` pipes |
+| `ck-Editor` (CKEditor 4) | **D4:** `<mifos-rich-text>` (ngx-editor 19, MIT). The template controllers import a `CKEDITOR` adapter (`instances.templateeditor.setData/getData/insertText/insertHtml`), so their code is unchanged |
+
+Generated with the shared tools: `FORCE=1 node ng/tools/legacy-port/gen-s9.js && node ng/tools/legacy-port/fixups-s9.js`
+(`map-s9.js` → `s9-map.json`). `fixups-s9.js` holds the S9-only conversions: ng-csv, nvd3 charts, the top scrollbar,
+uib-collapse, the trusted report iframe and template HTML, the XBRL tabs/typeahead, `ng-true-value` checkboxes,
+`input[type=email]` validation, the ngx-editor template editor, `ng-repeat-start/-end` rows in the individual collection
+sheet, and the report-dependency `eval("var params=…")` (a direct eval cannot declare variables in an ES module).

@@ -1,0 +1,49 @@
+<div>
+    <div>
+        <ul class="breadcrumb">
+            <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+            <li><a href="#/externalservices">{{ 'label.anchor.externalServices' | translate }}</a></li>
+            <li class="active">{{ 'label.anchor.addnewcb' | translate }}</li>
+        </ul>
+    </div>
+
+    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+
+        <fieldset>
+
+            <legend> {{ 'label.anchor.addnewcb' | translate }}</legend>
+
+            <div class="card">
+
+            <form name="addNewCreditBureauConfiguration" novalidate="" class="form-horizontal well" (ngSubmit)="submit()" #addNewCreditBureauConfiguration="ngForm">
+
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="alias">{{ 'label.input.alias' | translate }}</label>
+
+                <div class="col-sm-3">
+                    <input ng-model="formData.alias" type="text" id="alias" name="alias" [ngModel]="formData?.alias" (ngModelChange)="formData.alias = $event" class="form-control">
+                </div>
+                <div class="col-sm-2">
+                    <mifos-form-validate [control]="alias?.controls?.['alias']" [submitted]="alias?.submitted"></mifos-form-validate>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="control-label col-sm-2" for="orgcreditbureau">{{ 'label.input.creditbureau' | translate }}</label>
+                <div class="col-sm-3">
+                    <select ng-model="creditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="ngjsEq"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
+                </div>
+            </div>
+
+            <div class="col-md-offset-3">
+
+                <button id="save" type="submit" class="btn btn-primary">{{ 'label.button.save' | translate }}
+                </button>
+
+                <a id="cancel" href="#/externalservicesCB/CreditBureau" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+            </div>
+            </form>
+            </div>
+        </fieldset>
+</div>

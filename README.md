@@ -54,9 +54,8 @@ If you want to connect to the Fineract API running elsewhere, then append the `b
 
 ## Adding dependencies
 
-Add libraries with `npm install --save-exact <package>@<version>`. A legacy AngularJS library or source file must
-also be added, in load order, to `ng/tools/legacy-scripts.mjs` (then run `node ng/tools/legacy-scripts.mjs --write`).
-Libraries that are not on npm go under `ng/vendor/<name>/<version>/` with their licence.
+Add libraries with `npm install --save-exact <package>@<version>`. Libraries that are not on npm go under
+`ng/vendor/<name>/<version>/` with their licence.
 
 ## Build tasks
 
@@ -65,7 +64,7 @@ Libraries that are not on npm go under `ng/vendor/<name>/<version>/` with their 
 | Production build | `npm run build` |
 | Development build, rebuilt on change | `npm run watch` |
 | Angular unit tests | `npm test` |
-| Build-tool tests (script order, DI annotations, host page) | `npm run test:tools` |
+| Build-tool tests (host page stamping) | `npm run test:tools` |
 
 ### Docker
 

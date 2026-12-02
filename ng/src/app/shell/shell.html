@@ -1,0 +1,347 @@
+<!--Loader -->
+<div id="loaderWrapper" [class.ng-hide]="s.domReady" style="position: absolute; height: 100%; width: 100%; top: 0;">
+    <div id="loader" style="margin: 175px auto">
+        <div class="wrapper">
+            <div class="bottom triangle"></div>
+            <div class="top triangle"></div>
+            <div class="left triangle"></div>
+            <div class="right triangle"></div>
+          </div>          
+        <img src="images/loader.gif" style="margin: 10px auto" class="img-responsive">
+    </div>
+</div>
+
+<div [class.ng-hide]="!s.domReady">
+    <!-- Login Form  -->
+    <div class="container" style="margin-top:10vh;" [class.ng-hide]="s.currentSession?.user != null">
+
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="pull-right ">
+                    {{ ('label.input.changelanguage') | translate }}
+                    <div class="btn-group dropdown" uib-dropdown>
+                        <button type="button" class="btn btn-default btn-xs dropdown-toggle" uib-dropdown-toggle [disabled]="s.disabled">
+                            {{ s.optlang?.name }} <span class="caret"></span>
+                        </button>
+                        <ul class="lang-dropdown dropdown-menu" uib-dropdown-menu>
+                            <li *ngFor="let lang of s.langs; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                                <a href (click)="s.changeLang?.(lang, $event); null">{{ lang?.name }}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Migrated to Angular (slice S1): ng/src/app/login/login.components.ts -->
+                <mifos-login-reset-password></mifos-login-reset-password>
+
+            </div>
+
+
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="row">
+                    <div class="col-sm-4 col-sm-offset-4 text-center">
+                        <img src="images/mifos-logo-flat.png" alt="Mifos X" style="width:80%; margin:auto;" class=" text-center img-responsive" />
+                    </div>
+                </div>
+                <hr>
+
+                <!-- Migrated to Angular (slice S1): ng/src/app/login/login.components.ts -->
+                <mifos-login-form></mifos-login-form>
+
+                <div class="row" [class.ng-hide]="s.response?.uiDisplayConfigurations?.whiteLabel?.loginPage?.hideCommunityDetails">
+                <hr />
+                
+                <div class="row">
+                    <div class="col-xs-4 text-center">
+
+                        <ul class="list-unstyled">
+                            <li><h5>{{ ('label.heading.resources') | translate | ngjs:'uppercase' }}</h5></li>
+                            <li><a target="https://mifosforge.jira.com/wiki/display/MIFOS/User+Manual" href="https://mifosforge.jira.com/wiki/display/MIFOS/User+Manual">{{ ('label.anchor.usermanual') | translate }}</a></li>
+                            <li><a target="https://mifosforge.jira.com/wiki/pages/viewpage.action?pageId=14712842" href="https://mifosforge.jira.com/wiki/pages/viewpage.action?pageId=14712842">{{ ('label.anchor.functionalspec') | translate }}</a></li>
+                            <li><a href="https://mifosforge.jira.com/wiki/display/MDZ/Welcome+in+the+Zone">{{ ('label.anchor.developerzone') | translate }}</a></li>
+                        </ul>
+
+                    </div>
+                    <div class="col-xs-4 text-center">
+                        <ul class="list-unstyled">
+                            <li><h5>{{ ('label.heading.community') | translate | ngjs:'uppercase' }}</h5></li>
+                            <li><a target="https://groups.google.com/forum/#!forum/mifosusers" href="https://groups.google.com/forum/#!forum/mifosusers">{{ ('label.anchor.usersgroup') | translate }}</a></li>
+                            <li><a target="https://groups.google.com/forum/#!forum/mifosdeveloper" href="https://groups.google.com/forum/#!forum/mifosdeveloper">{{ ('label.anchor.developergroup') | translate }}</a></li>
+                            <li><a target="http://mifos.org/resources/community/communications/#mifos-irc" href="http://mifos.org/community/communications/mifos-irc">{{ ('label.anchor.irc') | translate }}</a></li>
+                        </ul>
+
+                    </div>
+                    <div class="col-xs-4 text-center">
+                        <ul class="list-unstyled">
+                            <li><h5>{{ ('label.heading.contribute') | translate | ngjs:'uppercase' }}</h5></li>
+                            <li><a target="https://mifosforge.jira.com/wiki/display/MDZ/Key+Design+Principles" href="https://mifosforge.jira.com/wiki/display/MDZ/Key+Design+Principles/">{{ ('label.anchor.keydesignprinciples') | translate }}</a></li>
+                            <li><a target="https://mifosforge.jira.com/wiki/display/MDZ/Working+with+Code" href="http://sourceforge.net/projects/mifos/">{{ ('label.anchor.workingwithcode') | translate }}</a></li>
+                            <li><a target="http://mifos.org/donate/" href="http://mifos.org/donate/">{{ ('label.anchor.donate') | translate }}</a></li>
+                        </ul>
+
+                    </div>
+                </div>
+
+                <hr />
+            
+                <div class="row">
+                    <div class="col-sm-6 col-sm-offset-3 text-center">
+                        <br>
+
+                        <p class=" text-muted"><span [innerHTML]="s.text"></span>
+                            <br>
+                            <span style=" display: inline-block; margin:auto;min-width:40px; border-bottom:2px solid #e0e0e0;">&nbsp;</span>
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+            <div class="row" [class.ng-hide]="s.response?.uiDisplayConfigurations?.whiteLabel?.loginPage?.releaseDetails">
+                <p class="text-center text-muted small">
+                    <span>{{ ('label.heading.version') | translate }} {{ s.version }}</span>
+                    <br /> <span>{{ s.response?.uiDisplayConfigurations?.whiteLabel?.loginPage?.companyName }}{{ ('label.heading.uptodate') | translate }}</span>
+                </p>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <div [ngClass]="{fullscreen:true ,blockui:s.blockUI==true}" id="main" [class.ng-hide]="s.currentSession?.user == null">
+        <div class="loading-widget-div" [class.ng-hide]="!(s.blockUI)">
+            <!-- TODO : insert loader here-->
+             <span class="centerloader">
+                <img src="images/833.svg" class="img-responsive">
+            </span>
+            <!--<div style="margin: 175px auto">
+            </div>-->
+        </div>
+
+        <div id="mifos-reskin-ui-container">
+            <div id="mifos-reskin-header-nav">
+<nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false" (click)="s.isNavCollapsed = !s.isNavCollapsed; null">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a href id="leftnav-toggle">
+                <span class="fa fa-bars"></span>
+            </a>
+            <a class="navbar-brand" href="#/home">
+                <img src="./images/mifos-logo-flat.png" alt="Mifos X">
+            </a>
+        </div>
+        <div class="navbar-collapse collapse" id="bs-example-navbar-collapse-1" uib-collapse="!isNavCollapsed" [class.in]="!!s.isNavCollapsed" [attr.aria-expanded]="s.isNavCollapsed ? 'true' : 'false'" [attr.aria-hidden]="s.isNavCollapsed ? 'false' : 'true'" [style.height]="s.isNavCollapsed ? null : '0px'">
+            <ul class="nav navbar-nav" id="main-menu-left">
+                <li class="dropdown"  uib-dropdown [class.open]="s.li?.client?.status?.isopen" (mouseenter)="s.$set('li.client.status.isopen', true)" (mouseleave)="s.$set('li.client.status.isopen', false)">
+                    <a class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: s.isActive?.('clients') }" href>
+                       <i class="fa fa-users"></i> {{ ('label.anchor.clients') | translate }}<b class="caret"></b></a>
+                    <ul class="dropdown-menu" uib-dropdown-menu id="swatch-menu">
+                        <li><a href="#/clients" [mifosHasPermission]="'READ_CLIENT'">{{ ('label.anchor.clients') | translate }}</a></li>
+                        <li><a href="#/groups" [mifosHasPermission]="'READ_GROUP'">{{ ('label.anchor.groups') | translate }}</a></li>
+                        <li><a href="#/centers" [mifosHasPermission]="'READ_CENTER'">{{ ('label.anchor.centers') | translate }}</a></li>
+                    </ul>
+                </li>
+                <li  uib-dropdown [class.open]="s.li?.accounting?.status?.isopen" (mouseenter)="s.$set('li.accounting.status.isopen', true)" (mouseleave)="s.$set('li.accounting.status.isopen', false)" class="dropdown">
+                    <a [ngClass]="{ activate: s.isActive?.('acc') }" href="#/accounting">
+                        <i class="fa fa-money"></i> {{ ('label.anchor.accounting') | translate }}
+                    </a>
+                </li>
+                <li class="dropdown" id="reports-menu" uib-dropdown [class.open]="s.li?.reports?.status?.isopen" (mouseenter)="s.$set('li.reports.status.isopen', true)" (mouseleave)="s.$set('li.reports.status.isopen', false)">
+                    <a class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: s.isActive?.('rep') }" href>
+                       <i class="fa fa-bar-chart-o"></i> {{ ('label.anchor.reports') | translate }}<b class="caret"></b></a>
+                    <ul class="dropdown-menu" uib-dropdown-menu>
+                        <li><a href="#/reports/all" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.all') | translate }}</a></li>
+                        <li><a href="#/reports/clients" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.clients') | translate }}</a></li>
+                        <li><a href="#/reports/loans" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.loans') | translate }}</a></li>
+                        <li><a href="#/reports/savings" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.savings') | translate }}</a></li>
+                        <li><a href="#/reports/funds" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.funds') | translate }}</a></li>
+                        <li><a href="#/reports/accounting" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.accounting') | translate }}</a></li>
+                        <li><a href="#/xbrl" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.xbrl') | translate }}</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown" id="preview-menu" uib-dropdown [class.open]="s.li?.admin?.status?.isopen" (mouseenter)="s.$set('li.admin.status.isopen', true)" (mouseleave)="s.$set('li.admin.status.isopen', false)">
+                    <a class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: s.isActive?.('admin') }" href>
+                       <i class="fa fa-wrench"></i> {{ ('label.anchor.admin') | translate }}<b class="caret"></b></a>
+                    <ul class="dropdown-menu" uib-dropdown-menu>
+                        <li><a href="#/users" [mifosHasPermission]="'READ_USER'">{{ ('label.anchor.users') | translate }}</a>
+                        </li>
+                        <li><a href="#/organization">{{ ('label.anchor.organization') | translate }}</a></li>
+                        <li><a href="#/system">{{ ('label.anchor.system') | translate }}</a></li>
+                        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+                        <li><a href="#/templates" [mifosHasPermission]="'READ_TEMPLATE'">{{ ('label.anchor.templates') | translate }}</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right" id="main-menu-right">
+                <li class="dropdown" id="notification-icon" uib-dropdown [class.open]="s.li?.notif?.status?.isopen" (mouseenter)="s.$set('li.notif.status.isopen', true)" (mouseleave)="s.$set('li.notif.status.isopen', false)">
+                    <a href class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" (click)="s.fetchItemsInNotificationTray?.(); null">
+                        <span class="fa fa-bell"></span>
+                    </a>
+                    <div class="numberCircle" [class.ng-hide]="s.numberOfUnreadNotifications == 0">{{ s.numberOfUnreadNotifications }}</div>
+                    <ul class="notification-container dropdown-menu" uib-dropdown-menu>
+                        <ul *ngFor="let notification of s.notifications; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="notification-list">
+                            <li [ngClass]="notification?.isRead ? '' : 'new-notification'" (click)="s.navigateToAction?.(notification); null">
+                                <h4>{{ notification?.content }}</h4>
+                                <span>{{ notification?.createdAt }}</span>
+                            </li>
+                        </ul>
+                        <li class="notification-list-link">
+                            <a href="#/notifications">Show all notifications</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown" id="user-menu" uib-dropdown [class.open]="s.li?.user?.status?.isopen" (mouseenter)="s.$set('li.user.status.isopen', true)" (mouseleave)="s.$set('li.user.status.isopen', false)">
+                    <a id="user-dropdown" class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" href>
+                        {{ s.currentSession?.user?.name }}<b class="caret"></b></a>
+                    <ul class="dropdown-menu" uib-dropdown-menu>
+                        <li><a id="help" (click)="s.helpf?.(); null"><i class="fa fa-question-circle"></i> {{ ('label.anchor.help') | translate }}</a></li>
+                        <li><a href="#/profile"><i class="fa fa-user"></i> {{ ('label.anchor.profile') | translate }}</a></li>
+                        <li><a href="#/usersetting"><i class="fa fa-cog"></i> {{ ('label.anchor.settings') | translate }}</a></li>
+                        <li><a id="logout" (click)="s.logout?.(); null"><i class="fa fa-power-off"></i> {{ ('label.anchor.logout') | translate }}</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+            <form class="navbar-form navbar-right" #form1="ngForm" (ngSubmit)="s.search?.()">
+                <div class="input-group pull-left">
+                    <input id="search" type="text" class="form-control input-sm unstyled" style="width:250px;" placeholder="{{ ('label.searchorpress') | translate }}" data-ng-model="search.query" [ngModel]="s.search?.query" (ngModelChange)="s.$set?.('search.query', $event)" [ngModelOptions]="{ standalone: true }">
+                    <div class="input-group-btn search-panel" uib-dropdown="">
+                        <button type="button" class="btn btn-default btn-sm  dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown">
+                            {{ (s.currentScope?.name) | translate }} &nbsp;<span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu" uib-dropdown-menu>
+                            <li *ngFor="let searchScope of s.searchScopes; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" uib-dropdown (click)="s.changeScope?.(searchScope); null" class="dropdown">
+                                <a href="">{{ (searchScope?.name) | translate }}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</nav>
+</div>
+
+            <div id="mifos-reskin-body-container" style="background-color: #ebeff1">
+                <div id="mifos-reskin-side-nav" ng-scrollbar><div class="ngsb-wrap" style="height: 100%;"><div class="ngsb-container" ng-transclude style="position:relative;top:0">
+                    <div class="left-nav">
+                        <ul>
+                            <li>
+                                <a class="black" href="#/help">
+                                    <i class="fa fa-keyboard-o"></i>
+                                    <span>{{ ('label.anchor.keyboardshortcut') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/nav/offices">
+                                    <i class="fa fa-compass "></i>
+                                    <span>{{ ('label.anchor.navigation') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/tasks">
+                                    <i class="fa fa-check "></i>
+                                    <span>{{ ('label.anchor.tasks') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/entercollectionsheet">
+                                    <i class="fa fa-tasks "></i>
+                                    <span>{{ ('label.anchor.collectionsheet') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/individualcollectionsheet">
+                                    <i class="fa fa-tasks "></i>
+                                    <span>{{ ('label.anchor.individualcollectionsheet') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/freqposting">
+                                    <i class="fa fa-repeat "></i>
+                                    <span>{{ ('label.anchor.frequentpostings') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/journalentry">
+                                    <i class="fa fa-plus "></i>
+                                    <span>{{ ('label.anchor.addjournalentries') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/accounts_closure">
+                                    <i class="fa fa-folder "></i>
+                                    <span>{{ ('label.anchor.closingentries') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/accounting_coa">
+                                    <i class="fa fa-sitemap "></i>
+                                    <span>{{ ('label.heading.chartofaccounts') | translate }}</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="black" href="#/notifications">
+                                    <i class="fa fa-bell"></i>
+                                    <span>{{ ('label.heading.notification') | translate }}</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="black" href="#/createclient">
+                                    <i class="fa fa-user "></i>+ <span>{{ ('label.anchor.client') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/creategroup">
+                                    <i class="fa fa-group "></i>+ <span>{{ ('label.anchor.group') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" href="#/createcenter">
+                                <i class="fa fa-map-marker "></i>+ <span>{{ ('label.anchor.center') | translate }}</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="black" style="cursor: pointer;" (click)="s.helpf?.(); null">
+                                    <i class="fa fa-question-circle"></i>
+                                    <span>{{ ('label.anchor.help') | translate }}</span> &nbsp; <i class="fa fa-external-link"></i>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div></div></div>
+            </div>
+            <div id="mifos-reskin-body-view">
+                <div class="" ng-view><router-outlet></router-outlet></div>
+                <!-- Footer -->
+                <br><br>
+                <footer>
+                    <p align="center"><a href="https://mifosforge.jira.com/browse/MIFOSX/component/11710/?selectedTab=com.atlassian.jira.jira-projects-plugin:component-changelog-panel" target="_blank"> {{ ('label.relVersion') | translate }} {{ s.version }} | {{ ('label.relDate') | translate }} {{ s.releasedate }} </a></p>
+                </footer>
+                <hr>
+            </div>
+        </div>
+    </div>
+</div>

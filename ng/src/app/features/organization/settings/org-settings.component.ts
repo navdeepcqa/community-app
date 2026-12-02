@@ -54,7 +54,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
                     [class.ng-hide]="workingDay.day === 'Monday'"
                     style="padding-right: 214px;"
                   ></label>
-                  <input
+                  <input ng-model="workingDay.value"
                     class="control-label"
                     id="workingDay.value"
                     type="checkbox"
@@ -71,7 +71,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
                   'label.input.paymentsDueOnHolidays' | translate
                 }}</label>
                 <div class="col-sm-3">
-                  <select id="repaymentReschedule" name="repaymentReschedule" class="form-control" [(ngModel)]="selectedRepaymentType">
+                  <select ng-model="selectedRepaymentType" id="repaymentReschedule" name="repaymentReschedule" class="form-control" [(ngModel)]="selectedRepaymentType">
                     @for (o of options(); track o.id) {
                       <option [ngValue]="o.id">{{ o.code | translate }}</option>
                     }
@@ -268,7 +268,7 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
               <mifos-api-validate />
               <br />
               <div class="col-sm-4 col-md-4">
-                <input
+                <input ng-model="selected"
                   class="form-control input-xxlarge"
                   id="new-currency"
                   [(ngModel)]="pick"
@@ -430,7 +430,7 @@ export class CurrencyConfigComponent implements OnInit {
                         <input
                           [class.ng-hide]="!fund.edit"
                           class="form-control"
-                          [name]="'fund' + fund.id"
+                          [attr.name]="'fund' + fund.id" [name]="'fund' + fund.id"
                           [(ngModel)]="formData[fund.id]"
                           type="text"
                           required

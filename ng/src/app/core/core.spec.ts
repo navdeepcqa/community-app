@@ -216,7 +216,7 @@ describe('SessionService (BR-2)', () => {
   });
 
   it('falls back to the stored sessionData without AngularJS', () => {
-    localStorage.setItem('mifosX.sessionData', JSON.stringify({ authenticationKey: 'xyz' }));
+    localStorage.setItem('sessionData', JSON.stringify({ authenticationKey: 'xyz' }));
     expect(TestBed.inject(SessionService).authorizationHeader()).toBe('Basic xyz');
   });
 

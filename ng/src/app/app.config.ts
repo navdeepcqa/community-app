@@ -21,7 +21,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { firstValueFrom, tap } from 'rxjs';
 import { buildRoutes } from './app.routes';
 import { apiInterceptor } from './core/api.interceptor';
-import { currentApiConfig } from './core/api-config';
+import { API_VERSION_PATH, currentApiConfig } from './core/api-config';
 import { LanguageSyncService, LegacyFilesTranslateLoader } from './core/i18n';
 import { LegacyBridgeService } from './core/legacy-bridge.service';
 import { LEGACY_MODELS, NativeLegacyInjector } from './core/legacy-services';
@@ -103,6 +103,20 @@ async function startNative(): Promise<void> {
   );
   bridge.nativeInjector = new NativeLegacyInjector(builtins);
 
+  // Legacy AuthenticationService 'OnUserPreLogout' (removed with AngularJS in S10): drop the stored user data (it holds
+  // the base64 authentication key) and the user's two-factor token, and invalidate the two-factor token on the server.
+  bridge.on('OnUserPreLogout', () => {
+    const userData = storage.get<{ username?: string }>('userData');
+    const username = userData && typeof userData === 'object' ? userData.username : undefined;
+    storage.remove('userData');
+    const tokens = storage.get<Record<string, unknown>>('twofactor');
+    if (username && tokens && typeof tokens === 'object' && username in tokens) {
+      delete tokens[username];
+      storage.set('twofactor', tokens);
+    }
+    http.post(`${API_VERSION_PATH}/twofactor/invalidate`, '{"token": "undefined"}').subscribe({ error: () => undefined });
+  });
+
   registerAppFilters((key) => storage.get(key));
   registerNgFilter('translate', (key: unknown, params?: unknown) =>
     key === undefined || key === null || key === '' ? key : translate.instant(String(key), params as Record<string, unknown>),
@@ -120,7 +134,7 @@ async function startNative(): Promise<void> {
   await firstValueFrom(translate.use(lang)).catch(() => undefined);
   languageSync.start();
   // Bulk screen prefetch once someone is signed in (restored session, or after sign-in), not while the login form waits.
-  const signedIn = storage.get('sessionData')
+  const signedIn = localStorage.getItem('sessionData')
     ? Promise.resolve()
     : new Promise<void>((resolve) => {
         const off = bridge.on('UserAuthenticationSuccessEvent', () => {

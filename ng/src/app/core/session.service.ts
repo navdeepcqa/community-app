@@ -14,7 +14,7 @@ interface SessionData {
  * BR-2: the credentials for API calls.
  *
  * During the hybrid the sign-in flow still runs in AngularJS (MainController/AuthenticationService), which sets
- * `Authorization` on the legacy `$http` defaults and stores `sessionData` (prefix `mifosX.`). This service reads the
+ * `Authorization` on the legacy `$http` defaults and stores `sessionData` (no prefix, as the baseline). This service reads the
  * same sources, so Angular requests carry exactly the header the legacy requests carry, including after a reload
  * (SessionManager.restore) and after logout (header removed).
  */
@@ -23,7 +23,7 @@ export class SessionService {
   private readonly bridge = inject(LegacyBridgeService);
 
   sessionData(): SessionData | null {
-    const raw = localStorage.getItem('mifosX.sessionData');
+    const raw = localStorage.getItem('sessionData');
     if (!raw) {
       return null;
     }

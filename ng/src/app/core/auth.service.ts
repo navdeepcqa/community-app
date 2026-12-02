@@ -25,7 +25,7 @@ interface TwoFactorToken {
  *   `UserAuthenticationTwoFactorRequired` is broadcast; OTP validation via `POST /twofactor/validate?token=`;
  * - failures broadcast `UserAuthenticationFailureEvent` / `TwoFactorAuthenticationFailureEvent` with data and status.
  *
- * Logout (OnUserPreLogout) is still handled by the legacy service, which owns the shell.
+ * Logout (OnUserPreLogout) is handled in app.config.ts: it removes userData and the two-factor token, as the legacy service did.
  */
 @Injectable()
 export class AuthService {

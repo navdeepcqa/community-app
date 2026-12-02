@@ -273,9 +273,12 @@ export function createNativeBuiltins(deps: NativeDeps, onTick: () => void): Reco
   };
 }
 
-/** angular-webstorage with the app prefix `mifosX` (webstorage-configuration.js), local storage. */
-export function createWebStorage(prefix = 'mifosX'): Any {
-  const key = (k: string) => `${prefix}.${k}`;
+/**
+ * angular-webstorage, local storage. The legacy app configured a `mifosX` prefix (webstorage-configuration.js) but it
+ * never took effect for webStorage: the baseline stores the session as plain `sessionData` (BR-9 storage parity).
+ */
+export function createWebStorage(prefix = ''): Any {
+  const key = (k: string) => (prefix ? `${prefix}.${k}` : k);
   return {
     isSupported: true,
     add(k: string, v: Any) {
@@ -297,7 +300,7 @@ export function createWebStorage(prefix = 'mifosX'): Any {
     },
     clear() {
       Object.keys(localStorage)
-        .filter((k) => k.startsWith(prefix + '.'))
+        .filter((k) => (prefix ? k.startsWith(prefix + '.') : k === 'sessionData'))
         .forEach((k) => localStorage.removeItem(k));
     },
   };

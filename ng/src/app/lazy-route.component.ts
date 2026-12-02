@@ -60,10 +60,11 @@ export function loadFeatureInjector(parent: EnvironmentInjector): Promise<Enviro
  * migrated route does not wait for downloads, while start-up downloads stay exactly as on the baseline.
  */
 export function prefetchScreens(parent: EnvironmentInjector, win: Window = window): void {
-  // Code only: the injector (and with it the translation table) is created when a migrated screen first opens.
-  void parent;
+  // After start-up (idle): fetch the screens' code and create the shared feature injector, so the first visit to
+  // a migrated route renders as fast as the baseline (case 126: #officeId on #/createuser over the tunnel took
+  // p50 1.4 s vs 0.6 s on the baseline when the injector was created on that first visit).
   const run = () => {
-    import('./features/feature-providers').catch(() => undefined);
+    loadFeatureInjector(parent).catch(() => undefined);
     Object.values(SCREENS).forEach((load) => load().catch(() => undefined));
   };
   const idle = () =>

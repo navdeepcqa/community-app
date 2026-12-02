@@ -39,7 +39,7 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
           <div class="form-group">
             <label class="control-label col-sm-3" for="checkEntity">{{ 'label.input.entity' | translate }}<span class="required">*</span></label>
             <div class="col-sm-5">
-              <select id="checkEntity" name="checkEntity" [mifosChosen]="entities()" [(ngModel)]="form.entity" #ent="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.entity' | translate" (ngModelChange)="updateDependencies()">
+              <select ng-model="checkForm.entity" id="checkEntity" name="checkEntity" chosen="entities()" [mifosChosen]="entities()" [(ngModel)]="form.entity" #ent="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.entity' | translate" (ngModelChange)="updateDependencies()">
                 <option [ngValue]="undefined"></option>
                 @for (e of entities(); track e) {
                   <option [ngValue]="e">{{ e | translate }}</option>
@@ -51,7 +51,7 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
           <div class="form-group">
             <label class="control-label col-sm-3" for="checkStatus">{{ 'label.input.status' | translate }}<span class="required">*</span></label>
             <div class="col-sm-5">
-              <select id="checkStatus" name="checkStatus" [mifosChosen]="statusList()" [(ngModel)]="form.status" #st="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.status' | translate">
+              <select ng-model="checkForm.status" id="checkStatus" name="checkStatus" chosen="statusList()" [mifosChosen]="statusList()" [(ngModel)]="form.status" #st="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.status' | translate">
                 <option [ngValue]="undefined"></option>
                 @for (s of statusList(); track s.code) {
                   <option [ngValue]="s.code">{{ s.name }}</option>
@@ -63,7 +63,7 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
           <div class="form-group">
             <label class="control-label col-sm-3" for="checkDatatable">{{ 'label.input.datatable' | translate }}<span class="required">*</span></label>
             <div class="col-sm-5">
-              <select id="checkDatatable" name="checkDatatable" [mifosChosen]="filteredDatatables()" [(ngModel)]="form.datatableName" #dt="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.datatable' | translate">
+              <select ng-model="checkForm.datatableName" id="checkDatatable" name="checkDatatable" chosen="filteredDatatables()" [mifosChosen]="filteredDatatables()" [(ngModel)]="form.datatableName" #dt="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.datatable' | translate">
                 <option [ngValue]="undefined"></option>
                 @for (d of filteredDatatables(); track d.dataTableName) {
                   <option [ngValue]="d.dataTableName">{{ d.dataTableName }}</option>
@@ -76,7 +76,7 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
             <div class="form-group">
               <label class="control-label col-sm-3" for="checkProduct">{{ 'label.input.product' | translate }}<span class="required">*</span></label>
               <div class="col-sm-5">
-                <select id="checkProduct" name="checkProduct" [mifosChosen]="products()" [(ngModel)]="form.productId" class="form-control" required [attr.data-placeholder]="'label.menu.product' | translate">
+                <select ng-model="checkForm.productId" id="checkProduct" name="checkProduct" chosen="products()" [mifosChosen]="products()" [(ngModel)]="form.productId" class="form-control" required [attr.data-placeholder]="'label.menu.product' | translate">
                   <option [ngValue]="undefined"></option>
                   @for (p of products(); track p.id) {
                     <option [ngValue]="p.id">{{ p.name }}</option>

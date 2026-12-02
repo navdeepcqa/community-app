@@ -1,0 +1,45 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.managereports' | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar"></div>
+            <br />
+            <div class="row">
+                <div class="col-md-6">
+                    <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" (keyup)="onFilter()" type="text" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
+                </div>
+                <div class="col-md-6">
+                    <a href="#/createreport" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_REPORT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createreport' | translate }}</a>
+                </div>
+            </div>
+            <hr />
+            <br />
+            <table class="table">
+                <thead>
+                <tr class="graybg">
+                    <th>{{ 'label.heading.reportname' | translate }}</th>
+                    <th>{{ 'label.heading.reporttype' | translate }}</th>
+                    <th>{{ 'label.heading.reportsubtype' | translate }}</th>
+                    <th>{{ 'label.heading.reportcategory' | translate }}</th>
+                    <th>{{ 'label.heading.corereport' | translate }}</th>
+                    <th>{{ 'label.heading.userreport' | translate }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="pointer-main" *ngFor="let report of ((reports | ngjsOrderBy:'reportName':reverse) | ngjsFilter:{reportName:filterText} | ngjsPage:pager.page:ReportsPerPage); let $index = index">
+                    <td class="pointer" (click)="routeTo(report.id); null">{{ report?.reportName }}</td>
+                    <td class="pointer" (click)="routeTo(report.id); null">{{ report?.reportType }}</td>
+                    <td class="pointer" (click)="routeTo(report.id); null">{{ report?.reportSubType }}</td>
+                    <td class="pointer" (click)="routeTo(report.id); null">{{ report?.reportCategory }}</td>
+                    <td class="pointer" (click)="routeTo(report.id); null">{{ report?.coreReport }}</td>
+                    <td class="pointer" (click)="routeTo(report.id); null">{{ report?.useReport }}</td>
+                </tr>
+                </tbody>
+            </table>
+            <mifos-pagination [page]="pager.page" [totalItems]="((reports | ngjsOrderBy:'reportName':reverse) | ngjsFilter:{reportName:filterText})?.length || 0" [itemsPerPage]="ReportsPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/accountnumberpreferences">{{ 'label.anchor.accountNumberPreferences' | translate }}</a></li>
+        <li class="active">{{ 'label.anchor.viewAccountNumberPreferences' | translate }}</li>
+    </ul>
+    <ng-template #tpl_deletepreferences let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.deletePreferences' | translate }}</h3>
+        </div>
+        <div class="modal-body">
+            <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+            <br>
+            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
+        </div>
+    </ng-template>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar">
+                <h4>{{ 'label.heading.viewAccountNumberPreferences' | translate }}</h4>
+            </div>
+            <br />
+            <form name="viewprefform" novalidate="" class="form-horizontal" (ngSubmit)="viewprefform.valid && (submit())" #viewprefform="ngForm">
+                <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                <fieldset>
+                    <div class="form-group">
+                        <label class="col-sm-2">{{ 'label.input.accountType' | translate }}<span class="required">*</span></label>
+                        <div class="col-sm-3">
+                            {{ accountType }}
+                        </div>
+                        <div class="col-sm-7">
+                            <div class="pull-right">
+                                <button id="approve" type="button" (click)="editPreferences(); null" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ACCOUNTNUMBERFORMAT'">
+                                    <i class="fa fa-edit "></i>&nbsp;&nbsp;
+                                    {{ 'label.button.edit' | translate }}</button>
+                                <button (click)="deletePreferences(); null" type="button" class="btn btn-danger" [mifosHasPermission]="'DELETE_ACCOUNTNUMBERFORMAT'">
+                                    <i class="fa fa-trash-o"></i>&nbsp;&nbsp;
+                                    {{ 'label.button.delete' | translate }}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2">{{ 'label.input.addPrefix' | translate }}</label>
+
+                        <div class="col-sm-3">
+                            <input ng-model="addPrefix" id="activeCheckbox" type="checkbox" [(ngModel)]="addPrefix" [ngModelOptions]="{standalone: true}" [disabled]="true">
+                        </div>
+                    </div>
+                    <div class="form-group" [class.ng-hide]="!(addPrefix)">
+                        <label class="col-sm-2">{{ 'label.input.prefixField' | translate }}</label>
+                        <div class="col-sm-3">{{ prefixType }}</div>
+                    </div>
+                    <div class="form-group" [class.ng-hide]="!(addCharacter)">
+                        <label class="col-sm-2">{{ 'label.input.prefixcharacter' | translate }}</label>
+                        <div class="col-sm-3">{{ prefixCharacter }}</div>
+                    </div>
+                    <div class="col-md-offset-5">
+                        <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ 'label.button.back' | translate }}</button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>

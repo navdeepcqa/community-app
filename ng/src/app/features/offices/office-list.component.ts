@@ -84,6 +84,7 @@ export const OFFICES_PER_PAGE = 15;
           <div [class.ng-hide]="isTreeView()">
             <input
               #filterInput
+              ng-model="filterText"
               [ngModel]="filterText()"
               (ngModelChange)="filterText.set($event)"
               (keyup)="onFilter()"

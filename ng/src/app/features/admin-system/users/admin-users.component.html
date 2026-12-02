@@ -1,0 +1,17 @@
+<h3>{{ 'label.heading.systemusers' | translate }}</h3>
+<div id="systemUsers">
+    <div class="users-actions">
+        <div class="action create" [mifosHasPermission]="'CREATE_USER'" (click)="newUserFormDialog(); null">{{ 'label.heading.newuser' | translate }}</div>
+    </div>
+    <table id="usersTable" [class.ng-hide]="!(users?.length > 0)" data-mf-data-table="{sScrollY: 280, sPaginationType: 'full_numbers'}" data-mf-data-table-columns="username,firstname,lastname" data-mf-data-table-items="users">
+        <thead>
+        <tr>
+            <th>{{ 'label.heading.username' | translate }}</th>
+            <th>{{ 'label.heading.givenname' | translate }}</th>
+            <th>{{ 'label.heading.familyname' | translate }}</th>
+        </tr>
+        </thead>
+    </table>
+    <!-- legacy: ng-include="'html/administration/userFormDialog.html'" — that file is not served (404 on the baseline), so nothing rendered here -->
+    <div></div>
+</div>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiErrorStore } from '../core/api-errors';
 
@@ -12,20 +12,21 @@ import { ApiErrorStore } from '../core/api-errors';
 @Component({
   selector: 'mifos-api-validate',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  // Eager: screens ported in S3 pass their own (mutable) `errorDetails` array, like the legacy scope property.
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslatePipe],
   template: `
-    @let s = store.state();
+    @let s = view();
     @if (s.status || s.details.length > 0) {
       <div class="alert alert-danger" role="alert"><div>
         @for (errorArray of s.details; track $index) {
           <div>
-            <label><i class="fa fa-exclamation-circle"></i> field is required</label>
+            <label><i class="fa fa-exclamation-circle"></i>{{ labelKey(errorArray) ? (labelKey(errorArray) | translate) : '' }} field is required</label>
             @if (s.status) {
               <label>{{ s.status }}</label>
             }
             <br />
-            @for (error of errorArray; track $index) {
+            @for (error of itemsOf(errorArray); track $index) {
               <div>
                 @if (!s.status) {
                   <label>{{ error.code | translate: argsOf(error) }} - </label>
@@ -40,6 +41,36 @@ import { ApiErrorStore } from '../core/api-errors';
 })
 export class ApiValidateComponent {
   readonly store = inject(ApiErrorStore);
+  /**
+   * The screen's own `errorDetails` (S3 ports). The legacy directive reads `errorDetails` through the scope chain, so a
+   * controller that sets its own `scope.errorDetails` (client-side messages such as "Code value field is required")
+   * shadows the API errors on `$rootScope`. `undefined` (the default) means: show the API errors.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  readonly details = input<any[] | undefined>(undefined);
+
+  view(): { status: string | null; details: unknown[] } {
+    const own = this.details();
+    if (own !== undefined && own !== null) {
+      return { status: this.store.state().status, details: own };
+    }
+    return this.store.state();
+  }
+
+  /** `errorArray.args.params[0].value` (set by client-side checks; API error arrays have none). */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  labelKey(errorArray: any): string | null {
+    return errorArray?.args?.params?.[0]?.value ?? null;
+  }
+
+  /** `ng-repeat="error in errorArray"`: array items, or an object's values (AngularJS iterates both). */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  itemsOf(errorArray: any): any[] {
+    if (Array.isArray(errorArray)) {
+      return errorArray;
+    }
+    return errorArray && typeof errorArray === 'object' ? Object.keys(errorArray).filter((k) => k.charAt(0) !== '$').map((k) => errorArray[k]) : [];
+  }
 
   // Note: the legacy label reads `errorArray.args.params[0].value` on the array itself, which is always undefined,
   // so the baseline always renders just " field is required" there.

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -13,6 +13,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'mifos-form-validate',
   standalone: true,
+  // Angular 22 components are OnPush by default; this one must re-check the control on every pass (see above).
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslatePipe],
   template: `
     @if (control()?.invalid) {

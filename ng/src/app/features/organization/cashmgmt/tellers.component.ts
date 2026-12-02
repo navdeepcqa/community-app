@@ -277,7 +277,7 @@ export class TellerViewComponent implements OnInit {
                   @if (isEdit()) {
                     {{ officeName() }}
                   } @else {
-                    <select id="officeId" class="form-control" formControlName="officeId" [mifosChosen]="offices()">
+                    <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" chosen="offices()" [mifosChosen]="offices()">
                       @for (office of offices(); track office.id) {
                         <option [ngValue]="office.id">{{ office.name }}</option>
                       }
@@ -289,9 +289,9 @@ export class TellerViewComponent implements OnInit {
                 <label class="control-label col-sm-2" for="description">{{ 'label.input.teller.description' | translate }}</label>
                 <div class="col-sm-3">
                   @if (isEdit()) {
-                    <input id="description" type="text" name="description" formControlName="description" class="form-control" />
+                    <input ng-model="formData.description" id="description" type="text" name="description" formControlName="description" class="form-control" />
                   } @else {
-                    <textarea id="description" rows="2" name="description" formControlName="description" class="form-control"></textarea>
+                    <textarea ng-model="formData.description" id="description" rows="2" name="description" formControlName="description" class="form-control"></textarea>
                   }
                 </div>
               </div>
@@ -311,7 +311,7 @@ export class TellerViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="endDate">{{ 'label.input.teller.endDate' | translate }}</label>
                 <div class="col-sm-3">
-                  <input id="endDate" type="text" mifosDatePop formControlName="endDate" class="form-control" />
+                  <input ng-model="formData.endDate" id="endDate" type="text" mifosDatePop formControlName="endDate" class="form-control" />
                 </div>
               </div>
               <div class="form-group">
@@ -319,7 +319,7 @@ export class TellerViewComponent implements OnInit {
                   >{{ 'label.input.teller.status' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select id="usage" name="usage" formControlName="status" class="form-control">
+                  <select ng-model="formData.status" id="usage" name="usage" formControlName="status" class="form-control">
                     @if (form.controls.status.value === null) {
                       <option [ngValue]="null" legacyUnknown></option>
                     }

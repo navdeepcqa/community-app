@@ -1,0 +1,116 @@
+<div class="content-container">
+    <div [class.ng-hide]="!(isDisabled)">
+        <ul class="breadcrumb">
+            <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+            <li><a href="#/admin/roles">{{ 'label.anchor.viewroles' | translate }}</a></li>
+            <li class="active">{{ 'label.anchor.viewrole' | translate }}</li>
+        </ul>
+    </div>
+    <div [class.ng-hide]="isDisabled">
+        <ul class="breadcrumb">		
+			<li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+            <li><a href="#/admin/roles">{{ 'label.anchor.viewroles' | translate }}</a></li>
+            <li class="active">{{ role?.name }}</li>
+            <li class="active">{{ 'label.anchor.editrole' | translate }}</li>
+        </ul>
+    </div>
+    <ng-template #tpl_deleterole let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.deleterole' | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+            <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+            <br>
+            <button class="btn btn-default" (click)="m.cancelDeleteRole(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-primary" (click)="m.deleteRoles(); null">{{ 'label.button.confirm' | translate }}</button>
+        </div>
+    </ng-template>
+    <ng-template #tpl_disablerole let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.disablerole' | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+            <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+            <br>
+            <button class="btn btn-default" (click)="m.cancelDisableRole(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-primary" (click)="m.disableRoles(); null">{{ 'label.button.confirm' | translate }}</button>
+        </div>
+    </ng-template>
+    <ng-template #tpl_enablerole let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ 'label.heading.enablerole' | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+            <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+            <br>
+            <button class="btn btn-default" (click)="m.cancelEnableRole(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-primary" (click)="m.enableRoles(); null">{{ 'label.button.confirm' | translate }}</button>
+        </div>
+    </ng-template>
+    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+    <form name="editroleform" class="card well" (ngSubmit)="submit()" #editroleform="ngForm">
+        <div>
+            <table width="100%">
+                <tbody><tr>
+                    <td width="20%">{{ 'label.heading.name' | translate }}</td>
+                    <td width="80%">{{ role?.name }}</td>
+                </tr>
+                <tr>
+                    <td>{{ 'label.heading.description' | translate }}</td>
+                    <td>{{ role?.description }}</td>
+                </tr>
+            </tbody></table>
+        </div>
+        <hr>
+        <div class="pull-right" [class.ng-hide]="!(isDisabled)">
+            <div class="btn-group">
+                <a (click)="editRoles(); backupCheckValues(); null" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ROLE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;
+                {{ 'label.button.edit' | translate }}</a>
+			</div>
+            <div class="btn-group" *ngIf="!isRoleEnable(role?.disabled)">
+                <a (click)="disableRolesConfirmation(); null" class="btn btn-danger" [mifosHasPermission]="'DISABLE_ROLE'"><i class="fa fa-lock "></i>&nbsp;&nbsp;
+                {{ 'label.button.disable' | translate }}</a>
+            </div>
+            <div class="btn-group" *ngIf="isRoleEnable(role?.disabled)">
+                <a (click)="enableRolesConfirmation(); null" class="btn btn-primary" [mifosHasPermission]="'ENABLE_ROLE'"><i class="fa fa-unlock-alt "></i>&nbsp;&nbsp;
+                {{ 'label.button.enable' | translate }}</a>
+            </div>
+			<div class="btn-group">
+					<a (click)="deleteRolesConfirmation(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_ROLE'"><i class="fa fa-trash-o "></i>&nbsp;&nbsp;
+					{{ 'label.button.delete' | translate }}</a>
+            </div>
+			
+        </div>
+		<div class="form-group" [class.ng-hide]="!(!isDisabled)" style="float: right">
+               <a (click)="selectAll(false); null" class="btn btn-primary"><i class="fa fa-ok-sign "></i>{{ 'label.button.selectAll' | translate }}</a>
+			   <a (click)="selectAll(true); null" class="btn btn-default"><i class="fa fa-remove-sign "></i>{{ 'label.button.deselectAll' | translate }}</a>
+			   
+         </div>
+        <h3>{{ 'label.heading.permissions' | translate }}:&nbsp;&nbsp;<strong>{{ formatName(previousGrouping) }}</strong>
+        </h3>
+        <table width="100%">
+            <tbody><tr>
+                <td width="30%" valign="top">
+                    <table width="100%">
+                        <tbody><tr *ngFor="let grouping of groupings; let $index = index; let $first = first; let $last = last" [ngClass]="{graybg: grouping == previousGrouping}">
+                            <td><a (click)="showPermissions(grouping); null"><span>{{ formatName(grouping) }}</span></a></td>
+                        </tr>
+                    </tbody></table>
+                </td>
+                <td width="70%" valign="top" class="left-border">
+                    <table width="100%">
+                        <tbody><tr *ngFor="let permission of permissions?.permissions; let $index = index; let $first = first; let $last = last">
+                              <td><input data-ng-model="formData[permission.code]" id="{{ permission?.code }}" type="checkbox" name="cp" [ngModel]="formData?.[permission?.code]" (ngModelChange)="formData[permission.code] = $event" [ngModelOptions]="{standalone: true}" [disabled]="('ALL_FUNCTIONS' == permission?.code && isAllFunctionsDisabled) || isDisabled">
+			      &nbsp;&nbsp;<label for="{{ permission?.code }}">{{ permissionName(permission?.code) }}</label></td>
+				  
+                        </tr>
+                    </tbody></table>
+                </td>
+            </tr>
+        </tbody></table>
+        <div class="col-md-offset-4" [class.ng-hide]="isDisabled">
+            <a class="btn btn-default" (click)="cancel(); restoreCheckboxes(); null">{{ 'label.button.cancel' | translate }}</a>
+            <button type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ROLE'">{{ 'label.button.save' | translate }}</button>
+        </div>
+	</form>
+</div>

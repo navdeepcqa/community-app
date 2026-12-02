@@ -4097,3 +4097,15 @@ export const ngToJson: (obj: any, pretty?: any) => string = toJson;
 export const ngFromJson: (json: any) => any = fromJson;
 export const ngForEach: (obj: any, fn: any, ctx?: any) => any = forEach;
 export const ngExtend: (dst: any, ...src: any[]) => any = extend;
+
+/**
+ * S10: the `angular.*` helpers the ported controllers call (`angular.copy`, `angular.forEach`, …), from the vendored
+ * angular.js 1.8.3 code above. Imported as `angular` by those files; no `window.angular` is created.
+ * `element` wraps jQuery, which is what angular.element was when jQuery was loaded first.
+ */
+export const ngAngular: any = {
+  copy, extend, merge, forEach, equals, toJson, fromJson, identity, noop, bind,
+  isDefined, isUndefined, isArray, isObject, isString, isNumber, isFunction, isDate, isElement,
+  lowercase, uppercase,
+  element: (x: any) => (globalThis as any).jQuery(x),
+};

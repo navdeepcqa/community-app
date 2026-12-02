@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { ngFilter } from '../shared/ng-core-lite';
 import { loadNgLocale } from './native-legacy';
+import { API_VERSION_PATH, currentApiConfig } from './api-config';
 
 /**
  * S10: Angular-native implementations of the AngularJS built-ins the legacy services and ported controllers use
@@ -32,10 +33,17 @@ export function createNativeHttp(http: HttpClient): Any {
   const defaults = { headers: { common: {} as Record<string, string> } };
   const $http: Any = (config: Any) => {
     const method = String(config.method ?? 'GET').toUpperCase();
-    const headers = new HttpHeaders(config.headers ?? {});
+    const headers = new HttpHeaders({ ...defaults.headers.common, ...(config.headers ?? {}) });
+    // The legacy `$httpProvider` interceptors (host, tenant, auth, errors, loading indicator) applied to every `$http`
+    // call. Controllers build absolute URLs from `$rootScope.hostUrl`; make them relative so apiInterceptor does the same.
+    let url: string = config.url;
+    const host = currentApiConfig().host;
+    if (typeof url === 'string' && url.startsWith(host + API_VERSION_PATH)) {
+      url = url.slice(host.length);
+    }
     const params = config.params ? new HttpParams({ fromObject: config.params }) : undefined;
     return firstValueFrom(
-      http.request(method, config.url, {
+      http.request(method, url, {
         body: config.data,
         headers,
         params,

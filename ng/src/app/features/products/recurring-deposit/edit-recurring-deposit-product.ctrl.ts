@@ -3,6 +3,7 @@
 // Ported from app/scripts/controllers/product/EditRecurringDepositProductController.js: the legacy controller body, unchanged except that
 // dialog controllers are annotated (names survive minification). It runs with the screen component as `$scope`
 // (see legacy-screen.ts).
+import { ngAngular as angular } from '../../../shared/ng-core-lite';
 import { annotate } from '../legacy-screen';
 
 export const EditRecurringDepositProductControllerDeps = ["$scope","ResourceFactory","$location","$routeParams","dateFilter","$uibModal"];

@@ -7,12 +7,21 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import { HttpClient, HttpInterceptorFn, HttpResponse, provideHttpClient, withInterceptors } from '@angular/common/http';
-import { NavigationStart, provideRouter, Router, withHashLocation } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  BaseRouteReuseStrategy,
+  NavigationStart,
+  provideRouter,
+  Router,
+  RouteReuseStrategy,
+  withHashLocation,
+} from '@angular/router';
 import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { firstValueFrom, tap } from 'rxjs';
 import { buildRoutes } from './app.routes';
 import { apiInterceptor } from './core/api.interceptor';
+import { currentApiConfig } from './core/api-config';
 import { LanguageSyncService, LegacyFilesTranslateLoader } from './core/i18n';
 import { LegacyBridgeService } from './core/legacy-bridge.service';
 import { LEGACY_MODELS, NativeLegacyInjector } from './core/legacy-services';
@@ -42,6 +51,16 @@ export const notificationRefreshInterceptor: HttpInterceptorFn = (req, next) => 
   );
 };
 
+/**
+ * ngRoute re-created the view (controller and scope) on every route change, even when only a parameter changed
+ * (`#/loanaccount/83/repayment` → `#/loanaccount/83/close`). Angular reuses the component by default; never reuse.
+ */
+export class NgRouteReuseStrategy extends BaseRouteReuseStrategy {
+  override shouldReuseRoute(_future: ActivatedRouteSnapshot, _curr: ActivatedRouteSnapshot): boolean {
+    return false;
+  }
+}
+
 /** S10 start-up: native AngularJS services, app filters, locale and translations before the first render. */
 async function startNative(): Promise<void> {
   const bridge = inject(LegacyBridgeService);
@@ -59,6 +78,10 @@ async function startNative(): Promise<void> {
   bridge.nativeFallback = true;
   bridge.nativeTick = () => appRef.tick();
   const rootScope = bridge.nativeRootScope();
+  // ResourceFactoryProvider set these on $rootScope (bulk import template links read them).
+  const api = currentApiConfig();
+  rootScope.hostUrl = api.host;
+  rootScope.tenantIdentifier = api.tenantId;
   // The legacy controllers read mifosX.models (Langs, LoggedInUser, roleMap) as a global.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   (window as any).mifosX = { models: LEGACY_MODELS };
@@ -105,6 +128,7 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService({ loader: provideTranslateLoader(LegacyFilesTranslateLoader), fallbackLang: 'en' }),
     ...featureProviders().slice(2),
     provideRouter(buildRoutes(), withHashLocation()),
+    { provide: RouteReuseStrategy, useClass: NgRouteReuseStrategy },
     provideAppInitializer(startNative),
   ],
 };

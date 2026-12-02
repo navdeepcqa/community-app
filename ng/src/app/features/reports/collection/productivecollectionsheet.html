@@ -42,7 +42,7 @@
                         </span>
                         <span *ngFor="let loanproduct of s.collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" style="height:30px">
                               <span *ngFor="let total of s.grandTotal; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(loanproduct?.id == total?.productId)">
-                                <input type="text" class="input-sm" mifosNumberFormat disabled="disabled" [ngModel]="total?.transactionAmount" (ngModelChange)="total.transactionAmount = $event" [ngModelOptions]="{ standalone: true }">
+                                <input type="text" class="input-sm" mifosNumberFormat disabled="disabled" ng-model="total.transactionAmount" [ngModel]="total?.transactionAmount" (ngModelChange)="total.transactionAmount = $event" [ngModelOptions]="{ standalone: true }">
                               </span>
                         </span>
 
@@ -70,11 +70,11 @@
                                 <td>({{ client?.clientId }}){{ client?.clientName }}</td>
                                 <td *ngFor="let loanproduct of s.collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                   <span *ngFor="let loan of client?.loans; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(loanproduct?.id == loan?.productId)">
-                                    <input id="total" type="text" class="input-smaller" mifosNumberFormat [ngModel]="loan?.totalDue" (ngModelChange)="loan.totalDue = $event; s.bulkRepaymentTransactionAmountChange?.()" [ngModelOptions]="{ standalone: true }">
+                                    <input id="total" type="text" class="input-smaller" mifosNumberFormat ng-model="loan.totalDue" [ngModel]="loan?.totalDue" (ngModelChange)="loan.totalDue = $event; s.bulkRepaymentTransactionAmountChange?.()" [ngModelOptions]="{ standalone: true }">
                                   </span>
                                 </td>
                                 <td>
-                                    <select id="clientsAttendance[{{ $index }}][attendanceType]" class="input-smaller" [ngModel]="client?.attendanceType?.id" (ngModelChange)="client.attendanceType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let attendance of s.collectionsheetdata?.attendanceTypeOptions" [ngValue]="attendance?.id">{{ attendance?.value }}</option>
+                                    <select id="clientsAttendance[{{ $index }}][attendanceType]" class="input-smaller" ng-model="client.attendanceType.id" [ngModel]="client?.attendanceType?.id" (ngModelChange)="client.attendanceType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let attendance of s.collectionsheetdata?.attendanceTypeOptions" [ngValue]="attendance?.id">{{ attendance?.value }}</option>
                                     </select>
                                 </td>
                             </tr>
@@ -84,7 +84,7 @@
                                 <td *ngFor="let loanproduct of s.collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                     <span *ngFor="let grouptotal of s.groupTotal; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(grouptotal?.groupId == group?.groupId)">
                                       <span *ngFor="let loanProductArray of grouptotal?.loanProductArrayDup; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(loanproduct?.id == loanProductArray?.productId)">
-                                        <input type="text" class="input-smaller" mifosNumberFormat disabled="disabled" [ngModel]="loanProductArray?.transactionAmount" (ngModelChange)="loanProductArray.transactionAmount = $event" [ngModelOptions]="{ standalone: true }">
+                                        <input type="text" class="input-smaller" mifosNumberFormat disabled="disabled" ng-model="loanProductArray.transactionAmount" [ngModel]="loanProductArray?.transactionAmount" (ngModelChange)="loanProductArray.transactionAmount = $event" [ngModelOptions]="{ standalone: true }">
                                       </span>
                                     </span>
                                 </td>

@@ -7,7 +7,7 @@
 	            <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}
 	            </label>
 	            <div class="col-sm-6">
-	                <input id="name" type="text" name="name" class="form-control" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+	                <input id="name" type="text" name="name" class="form-control" ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
 	            </div>
 				
 	        </div>
@@ -16,14 +16,14 @@
 	        	<label class="control-label col-sm-2" for="description">{{ ('label.input.query') | translate }} </label>
 	
 	            <div class="col-sm-8">
-	                <textarea id="query" name="query" rows="8" cols="" class="form-control" [ngModel]="s.formData?.query" (ngModelChange)="s.$set?.('formData.query', $event)"></textarea>
+	                <textarea id="query" name="query" rows="8" cols="" class="form-control" ng-model="formData.query" [ngModel]="s.formData?.query" (ngModelChange)="s.$set?.('formData.query', $event)"></textarea>
 	            </div>
 	        </div>
 	        <div class="form-group">
 	            <label class="control-label col-sm-2">{{ ('label.input.tablename') | translate }}
 	            		</label>
 	            <div class="col-sm-6">
-	                <input id="tableName" type="text" name="name" class="form-control" [ngModel]="s.formData?.tableName" (ngModelChange)="s.$set?.('formData.tableName', $event)" />
+	                <input id="tableName" type="text" name="name" class="form-control" ng-model="formData.tableName" [ngModel]="s.formData?.tableName" (ngModelChange)="s.$set?.('formData.tableName', $event)" />
 	            </div>
 				
 	        </div>
@@ -31,14 +31,14 @@
 	        	<label class="control-label col-sm-2" for="description">{{ ('label.input.tablefields') | translate }}</label>
 	
 	            <div class="col-sm-8">
-	                <textarea id="tableFields" name="tableFields" rows="8" cols="" class="form-control" [ngModel]="s.formData?.tableFields" (ngModelChange)="s.$set?.('formData.tableFields', $event)"></textarea>
+	                <textarea id="tableFields" name="tableFields" rows="8" cols="" class="form-control" ng-model="formData.tableFields" [ngModel]="s.formData?.tableFields" (ngModelChange)="s.$set?.('formData.tableFields', $event)"></textarea>
 	            </div>
 	        </div>
 	         <div class="form-group">
 	                    <label class="control-label col-sm-2" for="email">{{ ('label.input.email') | translate }}</label>
 	
 	                    <div class="col-sm-6">
-	                    <input id="email" type="text" name="email" class="form-control" [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
+	                    <input id="email" type="text" name="email" class="form-control" ng-model="formData.email" [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
 	                        
 	                    </div>
 	                
@@ -49,7 +49,7 @@
         <i class="fa fa-question-sign" ngbTooltip="{{ ('label.tooltip.reportrunfrequncy') | translate }}" container="body"></i>
 	    </label>
 	    <div class="col-sm-2">
-        <select id="reportRunFrequency" class="form-control" [ngModel]="(s.formData?.reportRunFrequency) ?? null" (ngModelChange)="s.$set?.('formData.reportRunFrequency', $event); s.reportRunFrequencySelected?.(s.formData.reportRunFrequency)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let reportRunFrequency of s.template?.reportRunFrequencies" [ngValue]="reportRunFrequency?.id">{{ (reportRunFrequency?.value) | translate }}</option>
+        <select id="reportRunFrequency" class="form-control" ng-model="formData.reportRunFrequency" [ngModel]="(s.formData?.reportRunFrequency) ?? null" (ngModelChange)="s.$set?.('formData.reportRunFrequency', $event); s.reportRunFrequencySelected?.(s.formData.reportRunFrequency)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let reportRunFrequency of s.template?.reportRunFrequencies" [ngValue]="reportRunFrequency?.id">{{ (reportRunFrequency?.value) | translate }}</option>
 	        
         </select>
 	    </div>
@@ -57,7 +57,7 @@
 	      <label class="control-label col-sm-2" for="reportRunEvery">{{ ('label.input.runreportevery') | translate }}</label>
 
 	      <div class="col-sm-1">
-	        <input id="reportRunEvery" type="text" name="reportRunEvery" class="form-control" [ngModel]="s.formData?.reportRunEvery" (ngModelChange)="s.$set?.('formData.reportRunEvery', $event)" />
+	        <input id="reportRunEvery" type="text" name="reportRunEvery" class="form-control" ng-model="formData.reportRunEvery" [ngModel]="s.formData?.reportRunEvery" (ngModelChange)="s.$set?.('formData.reportRunEvery', $event)" />
         </div>
 
 	      <label class="control-label col-sm-1" for="reportRunEvery">{{ ('label.input.runreporteverydays') | translate }}</label>
@@ -69,7 +69,7 @@
 	
 	            <div class="col-sm-3">
 	                <label class="checkbox">
-	                    <input id="isActive" type="checkbox" [ngModel]="s.formData?.isActive" (ngModelChange)="s.$set?.('formData.isActive', $event)" [ngModelOptions]="{ standalone: true }">
+	                    <input id="isActive" type="checkbox" ng-model="formData.isActive" [ngModel]="s.formData?.isActive" (ngModelChange)="s.$set?.('formData.isActive', $event)" [ngModelOptions]="{ standalone: true }">
 	                </label>
 	            </div>
 	        </div>

@@ -14,7 +14,7 @@
                     <form name="filtersurveys" class="form-horizontal" #filtersurveys="ngForm">
                         <div class="col-md-6">
                                 <div class="input-group">
-                                    <input type="text" placeholder="{{ ('label.input.searchsurveys') | translate }}" class="form-control unstyled" [ngModel]="s.searchText" (ngModelChange)="s.$set?.('searchText', $event)" [ngModelOptions]="{ standalone: true }" />
+                                    <input type="text" placeholder="{{ ('label.input.searchsurveys') | translate }}" class="form-control unstyled" data-ng-model="searchText" [ngModel]="s.searchText" (ngModelChange)="s.$set?.('searchText', $event)" [ngModelOptions]="{ standalone: true }" />
                                     <span class="input-group-btn">
                                         <button class="btn btn-default form-control">
                                             <span class="fa fa-search"></span>

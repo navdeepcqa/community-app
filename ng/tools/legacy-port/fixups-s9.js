@@ -44,8 +44,9 @@ edit('reports/run-reports.html', (s) => {
 edit('search/advsearch.html', (s) => {
   s = csv(s);
   // ng-true-value: the model holds the legacy string (false when unchecked)
-  s = s.replace(/type="checkbox" ng-true-value="'(\w+)'" \[ngModel\]="s\.formData\?\.(\w+)" \(ngModelChange\)="s\.\$set\?\.\('formData\.\w+', \$event\)"/g,
-    (m, v, k) => `type="checkbox" [ngModel]="s.formData?.${k} === '${v}'" (ngModelChange)="s.$set?.('formData.${k}', $event ? '${v}' : false)"`);
+  // (the shared converter keeps the legacy ng-model attribute before [ngModel]; keep it here too)
+  s = s.replace(/type="checkbox" ng-true-value="'(\w+)'"( (?:data-)?ng-model="[^"]*")? \[ngModel\]="s\.formData\?\.(\w+)" \(ngModelChange\)="s\.\$set\?\.\('formData\.\w+', \$event\)"/g,
+    (m, v, nm, k) => `type="checkbox"${nm || ''} [ngModel]="s.formData?.${k} === '${v}'" (ngModelChange)="s.$set?.('formData.${k}', $event ? '${v}' : false)"`);
   return s;
 });
 
@@ -70,7 +71,7 @@ edit('reports/xbrl.component.ts', (s) => (s.includes('glLabel') ? s : s.replace(
 edit('selfservice/createuser.html', (s) => s.replace(/<input type="email" (?!email )/g, '<input type="email" email '));
 edit('templates/viewtemplate.html', (s) => s.replace('<td ng-bind-html="templateText"></td>', '<td [innerHTML]="s.templateText | legacyTrustedHtml"></td>'));
 for (const f of ['templates/createtemplate.html', 'templates/edittemplate.html']) {
-  edit(f, (s) => s.replace(/<textarea id="templateeditor" ck-Editor (\[ngModel\]="s\.formData\?\.text" \(ngModelChange\)="[^"]*" \[ngModelOptions\]="\{ standalone: true \}")><\/textarea>/,
+  edit(f, (s) => s.replace(/<textarea id="templateeditor" ck-Editor ((?:(?:data-)?ng-model="[^"]*" )?\[ngModel\]="s\.formData\?\.text" \(ngModelChange\)="[^"]*" \[ngModelOptions\]="\{ standalone: true \}")><\/textarea>/,
     '<mifos-rich-text editorId="templateeditor" $1></mifos-rich-text>'));
 }
 for (const f of ['templates/create-template.ctrl.ts', 'templates/edit-template.ctrl.ts']) {

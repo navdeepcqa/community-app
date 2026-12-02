@@ -12,7 +12,7 @@
                     <label class="control-label col-sm-2" for="username">{{ ('label.input.username') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input type="text" id="username" name="username" class="form-control" required late-Validate [ngModel]="s.formData?.username" (ngModelChange)="s.$set?.('formData.username', $event)" />
+                            <input type="text" id="username" name="username" class="form-control" required late-Validate ng-model="formData.username" [ngModel]="s.formData?.username" (ngModelChange)="s.$set?.('formData.username', $event)" />
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="null" />
@@ -22,7 +22,7 @@
                     <label class="control-label col-sm-2" for="firstname">{{ ('label.input.firstname') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input type="text" id="firstname" name="firstname" class="form-control" required late-Validate [disabled]="true" [ngModel]="s.formData?.firstname" (ngModelChange)="s.$set?.('formData.firstname', $event)" />
+                            <input type="text" id="firstname" name="firstname" class="form-control" required late-Validate [disabled]="true" ng-model="formData.firstname" [ngModel]="s.formData?.firstname" (ngModelChange)="s.$set?.('formData.firstname', $event)" />
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="createselfserviceuserform?.controls?.['firstname'] ?? null" [submitted]="!!(attempted['createselfserviceuserform'] || createselfserviceuserform?.submitted)" />
@@ -32,7 +32,7 @@
                         <label class="control-label col-sm-2" for="lastname">{{ ('label.input.lastname') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input type="text" id="lastname" name="lastname" class="form-control" required late-Validate [disabled]="true" [ngModel]="s.formData?.lastname" (ngModelChange)="s.$set?.('formData.lastname', $event)" />
+                            <input type="text" id="lastname" name="lastname" class="form-control" required late-Validate [disabled]="true" ng-model="formData.lastname" [ngModel]="s.formData?.lastname" (ngModelChange)="s.$set?.('formData.lastname', $event)" />
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="createselfserviceuserform?.controls?.['lastname'] ?? null" [submitted]="!!(attempted['createselfserviceuserform'] || createselfserviceuserform?.submitted)" />
@@ -44,7 +44,7 @@
                             <label class="control-label col-sm-2" for="email">{{ ('label.input.email') | translate }}<span class="required">*</span></label>
 
                                 <div class="col-sm-3">
-                                    <input type="email" email id="email" name="email" class="form-control" required late-Validate [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
+                                    <input type="email" email id="email" name="email" class="form-control" required late-Validate ng-model="formData.email" [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
                                 </div>
                                 <div class="col-sm-3">
                                     <mifos-form-validate [control]="createselfserviceuserform?.controls?.['email'] ?? null" [submitted]="!!(attempted['createselfserviceuserform'] || createselfserviceuserform?.submitted)" />
@@ -56,7 +56,7 @@
                                 <label class="control-label col-sm-2" for="email1">{{ ('label.input.email') | translate }}</label>
 
                                 <div class="col-sm-3">
-                                    <input type="email" email id="email1" name="email1" class="form-control" [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
+                                    <input type="email" email id="email1" name="email1" class="form-control" ng-model="formData.email" [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
                                 </div>
                             </div>
                         </div>
@@ -65,7 +65,7 @@
                     <label class="control-label col-sm-2">{{ ('label.input.autogeneratepassword') | translate }}</label>
 
                     <div class="col-sm-3">
-                            <input type="checkbox" [ngModel]="s.formData?.sendPasswordToEmail" (ngModelChange)="s.$set?.('formData.sendPasswordToEmail', $event)" [ngModelOptions]="{ standalone: true }">
+                            <input type="checkbox" ng-model="formData.sendPasswordToEmail" [ngModel]="s.formData?.sendPasswordToEmail" (ngModelChange)="s.$set?.('formData.sendPasswordToEmail', $event)" [ngModelOptions]="{ standalone: true }">
                     </div>
                 </div>
 
@@ -73,7 +73,7 @@
                     <label class="control-label col-sm-2">{{ ('label.input.overridepasswordexpiry') | translate }}</label>
 
                         <div class="col-sm-3">
-                            <input type="checkbox" [ngModel]="s.formData?.passwordNeverExpires" (ngModelChange)="s.$set?.('formData.passwordNeverExpires', $event)" [ngModelOptions]="{ standalone: true }">
+                            <input type="checkbox" ng-model="formData.passwordNeverExpires" [ngModel]="s.formData?.passwordNeverExpires" (ngModelChange)="s.$set?.('formData.passwordNeverExpires', $event)" [ngModelOptions]="{ standalone: true }">
                             <i class="fa fa-question-circle fa fa-align-left" ngbTooltip="{{ ('label.tooltip.overridepasswordexpiry') | translate }}"></i>
                         </div>
                     </div>
@@ -83,7 +83,7 @@
                             <label class="control-label col-sm-2" for="password">{{ ('label.input.password') | translate }}<span class="required">*</span></label>
 
                                 <div class="col-sm-3">
-                                    <input type="password" id="password" name="password" class="form-control" required late-Validate [ngModel]="s.formData?.password" (ngModelChange)="s.$set?.('formData.password', $event)">
+                                    <input type="password" id="password" name="password" class="form-control" required late-Validate ng-model="formData.password" [ngModel]="s.formData?.password" (ngModelChange)="s.$set?.('formData.password', $event)">
                                 </div>
                                 <div class="col-sm-3">
                                     <mifos-form-validate [control]="createselfserviceuserform?.controls?.['password'] ?? null" [submitted]="!!(attempted['createselfserviceuserform'] || createselfserviceuserform?.submitted)" />
@@ -93,7 +93,7 @@
                                 <label class="control-label col-sm-2" for="repeatPassword">{{ ('label.input.repeatpassword') | translate }}<span class="required">*</span></label>
 
                                     <div class="col-sm-3">
-                                        <input type="password" id="repeatPassword" name="repeatPassword" class="form-control" required late-Validate [ngModel]="s.formData?.repeatPassword" (ngModelChange)="s.$set?.('formData.repeatPassword', $event)">
+                                        <input type="password" id="repeatPassword" name="repeatPassword" class="form-control" required late-Validate ng-model="formData.repeatPassword" [ngModel]="s.formData?.repeatPassword" (ngModelChange)="s.$set?.('formData.repeatPassword', $event)">
                                     </div>
                                     <div class="col-sm-3">
                                         <mifos-form-validate [control]="createselfserviceuserform?.controls?.['repeatPassword'] ?? null" [submitted]="!!(attempted['createselfserviceuserform'] || createselfserviceuserform?.submitted)" />

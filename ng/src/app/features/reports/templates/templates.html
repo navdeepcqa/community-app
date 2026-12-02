@@ -10,7 +10,7 @@
         <div class="content">
             <div class="row">
                 <div class="col-sm-10 col-md-10">
-                    <input [mifosAutofocus]="true" (keyup)="s.onFilter?.()" type="text" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                    <input [mifosAutofocus]="true" (keyup)="s.onFilter?.()" type="text" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <div class="col-sm-2 col-md-2">
                     <a href="#/createtemplate" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_TEMPLATE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createtemplate') | translate }}</a>

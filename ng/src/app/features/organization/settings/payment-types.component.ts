@@ -168,19 +168,19 @@ export class PaymentTypeListComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
                 <div class="col-sm-3">
-                  <textarea id="description" name="description" formControlName="description" class="form-control"></textarea>
+                  <textarea ng-model="formData.description" id="description" name="description" formControlName="description" class="form-control"></textarea>
                 </div>
               </div>
               <div class="form-group">
                 <label class="control-label col-sm-2" for="iscashpayment">{{ 'label.input.iscashpayment' | translate }}</label>
                 <div class="col-sm-3">
-                  <input type="checkbox" id="iscashpayment" formControlName="isCashPayment" />
+                  <input ng-model="formData.isCashPayment" type="checkbox" id="iscashpayment" formControlName="isCashPayment" />
                 </div>
               </div>
               <div class="form-group">
                 <label class="control-label col-sm-2" for="position">{{ 'label.input.position' | translate }}</label>
                 <div class="col-sm-3">
-                  <input type="text" id="position" name="position" formControlName="position" class="form-control" />
+                  <input ng-model="formData.position" type="text" id="position" name="position" formControlName="position" class="form-control" />
                 </div>
               </div>
               <div class="col-md-offset-2 paddedleft">

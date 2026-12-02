@@ -35,6 +35,7 @@ import { prefetchScreens, useRootFeatureInjector } from './lazy-route.component'
 import { registerAppFilters } from './shared/ng-app-filters';
 import { registerNgFilter } from './shared/ng-core-lite';
 import { EnvironmentInjector } from '@angular/core';
+import { initTrailingSlashParity } from './core/trailing-slash';
 
 /**
  * NotificationResponseHeaderProvider.js as an Angular interceptor: every API response except the notification
@@ -139,5 +140,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(buildRoutes(), withHashLocation()),
     { provide: RouteReuseStrategy, useClass: NgRouteReuseStrategy },
     provideAppInitializer(startNative),
+    provideAppInitializer(initTrailingSlashParity),
   ],
 };

@@ -63,8 +63,9 @@ export class LegacyBridgeService {
     this.injector = injector;
   }
 
+  /** True once services can be resolved: the AngularJS injector (hybrid) or the native layer (S10). */
   get attached(): boolean {
-    return this.injector !== null;
+    return this.injector !== null || this.nativeFallback;
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

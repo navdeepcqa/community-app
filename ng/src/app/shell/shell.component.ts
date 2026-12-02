@@ -30,6 +30,12 @@ export class ShellComponent extends LegacyScreen implements OnDestroy {
     (NotificationsController as (...a: unknown[]) => void)(...notif);
   };
 
+  /** index.html read `blockUI` from `$rootScope` (set by the API interceptor while requests run). */
+  get blockUI(): boolean {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return !!this.bridge.get<any>('$rootScope')?.blockUI;
+  }
+
   override ngOnDestroy(): void {
     if (this.bridge.shellScope === this) {
       this.bridge.shellScope = null;

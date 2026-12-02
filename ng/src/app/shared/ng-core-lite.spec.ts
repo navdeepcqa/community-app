@@ -78,3 +78,15 @@ describe('native legacy services (S10)', () => {
     expect(window.location.hash).toBe('#/offices');
   });
 });
+
+import { APP_FILTER_NAMES, registerAppFilters } from './ng-app-filters';
+
+describe('app filters on the vendored core (S10)', () => {
+  it('registers all 11 legacy app filters and formats like before', () => {
+    registerAppFilters((key) => (key === 'dateformat' ? 'dd MMMM yyyy' : null));
+    expect(APP_FILTER_NAMES.length).toBe(11);
+    expect(ngParse('d | DateFormat')({ d: new Date(2026, 0, 5) })).toBe('05 January 2026');
+    expect(ngParse('v | FormatNumber:2')({ v: 1234.5 })).toBe('1,234.50');
+    expect(ngParse('[3, 5] | DayMonthFormat')({})).toBe('5 March');
+  });
+});

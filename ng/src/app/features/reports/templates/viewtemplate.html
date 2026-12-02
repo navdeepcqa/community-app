@@ -1,0 +1,51 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+        <li><a href="#/templates">{{ ('label.anchor.templates') | translate }}</a></li>
+        <li class="active">{{ s.template?.name }}</li>
+    </ul>
+    <div class="card">
+        <div class="content">
+            <div class="toolbar"></div>
+            <br>
+            <div class="row">
+                <div class="col-md-6"></div>
+                <div class="col-md-6">
+                    <div class="pull-right">
+                        <a href="#/edittemplate/{{ s.template?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TEMPLATE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+                        <button type="button" class="btn btn-danger" (click)="s.deleteTemplate?.(); null" [mifosHasPermission]="'DELETE_TEMPLATE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="">
+                <h3>{{ s.template?.name }}</h3>
+                <table class="table table-bordered" width="80%">
+                    <tbody><tr>
+                        <td width="20%">{{ ('label.heading.entity') | translate }}</td>
+                        <td width="60%">{{ s.template?.entity }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ ('label.heading.type') | translate }}</td>
+                        <td>{{ s.template?.type }}</td>
+                    </tr>
+                    <tr [class.ng-hide]="!(s.templateText)">
+                        <td valign="top">{{ ('label.heading.text') | translate }}</td>
+                        <td [innerHTML]="s.templateText | legacyTrustedHtml"></td>
+                    </tr>
+                </tbody></table>
+            </div>
+        </div>
+    </div>
+    <ng-template mifosModalTemplate="deletetemplate.html" let-m>
+        <div class="modal-header silver">
+            <h3 class="bolder">{{ ('label.heading.delete') | translate }}</h3>
+        </div>
+        <div class="modal-body ">
+            <mifos-api-validate />
+            <br>
+            <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
+        </div>
+    </ng-template>
+</div>

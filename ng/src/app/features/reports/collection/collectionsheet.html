@@ -1,0 +1,238 @@
+<div class="content-container">
+	<ul class="breadcrumb">
+	    <li class="active">{{ ('label.button.collectionsheet') | translate }}</li>
+	</ul>
+	<div class="card">
+		<div class="content">
+				<form name="collectionsheetform" novalidate class="form-horizontal" #collectionsheetform="ngForm">
+				<mifos-api-validate />
+				<h2><strong [class.ng-hide]="!(s.noData)" style="padding-top: 400px !important;">{{ ('label.norepaymentsanddisbursalareavailable') | translate }}</strong></h2>
+
+				<h2><strong [class.ng-hide]="!(s.val)" class="display-save-message">{{ ('label.savecollectionsheetsuccessfully') | translate }}</strong></h2>
+				<fieldset [class.ng-hide]="s.val || s.noData">
+				<div>
+				    <div class="form-group">
+				        <label class="control-label col-sm-2">{{ ('label.input.branchoffice') | translate }}<span class="required">*</span></label>
+
+				        <div class="col-sm-3">
+				            <select [mifosChosen]="s.offices" id="officeId" name="office" class="chzn-select-deselect form-control" required ng-model="officeId" [ngModel]="(s.officeId) ?? null" (ngModelChange)="s.$set?.('officeId', $event); s.officeSelected?.(s.officeId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+				                
+				            </select>
+				        </div>
+				        <div class="col-sm-3">
+				            <mifos-form-validate [control]="collectionsheetform?.controls?.['office'] ?? null" [submitted]="!!(attempted['collectionsheetform'] || collectionsheetform?.submitted)" />
+				        </div>
+				    </div>
+
+				    <div class="form-group">
+				        <label class="control-label col-sm-2">{{ ('label.input.meetingcalendar') | translate }}<span class="required">*</span></label>
+
+				        <div class="col-sm-3">
+				            <input type="text" id="transactionDate" name="transactiondate" mifosDatePop min="minDate" class="form-control" ng-model="date.transactionDate" [ngModel]="s.date?.transactionDate" (ngModelChange)="s.$set?.('date.transactionDate', $event)" />
+				        </div>
+				    </div>
+
+				    <div class="form-group">
+				        <label class="control-label col-sm-2">{{ ('label.input.staff') | translate }}<span class="required">*</span></label>
+
+				        <div class="col-sm-3">
+				            <select [mifosChosen]="s.loanOfficers" id="loanOfficerId" name="loanOfficer" class="form-control" required ng-model="loanOfficerId" [ngModel]="(s.loanOfficerId) ?? null" (ngModelChange)="s.$set?.('loanOfficerId', $event); s.loanOfficerSelected?.(s.loanOfficerId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectloanofficer') | translate }}</option><option *ngFor="let loanOfficer of (s.loanOfficers) | ngjs:'filter':'true'" [ngValue]="loanOfficer?.id">{{ loanOfficer?.displayName }}</option>
+				                
+				            </select>
+				        </div>
+				        <div class="col-sm-3">
+				        	<mifos-form-validate [control]="collectionsheetform?.controls?.['loanOfficer'] ?? null" [submitted]="!!(attempted['collectionsheetform'] || collectionsheetform?.submitted)" />
+				        </div>
+				    </div>
+
+				    <div class="form-group">
+				    	<div class="col-sm-2">
+					        <button class="btn btn-primary" (click)="s.productiveCollectionSheet?.(); null">
+					            {{ ('label.button.productivecollectionsheet') | translate }}
+					            <i class="fa fa-arrow-circle-right"></i></button>
+				        </div>
+				    </div>
+
+
+				    <div class="form-group">
+				        <label class="control-label col-sm-2">{{ ('label.input.center') | translate }}</label>
+
+				        <div class="col-sm-3">
+				            <select [mifosChosen]="s.centers" id="centerId" name="center" class="form-control" ng-model="centerId" [ngModel]="(s.centerId) ?? null" (ngModelChange)="s.$set?.('centerId', $event); s.centerSelected?.(s.centerId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcenter') | translate }}</option><option *ngFor="let center of s.centers" [ngValue]="center?.id">{{ center?.name }}</option>
+				                
+				            </select>
+				        </div>
+				    </div>
+
+				    <div class="form-group">
+				        <label class="control-label col-sm-2">{{ ('label.input.group') | translate }}</label>
+
+				        <div class="col-sm-3">
+				            <select [mifosChosen]="s.groups" id="groupId" class="form-control" ng-model="groupId" [ngModel]="(s.groupId) ?? null" (ngModelChange)="s.$set?.('groupId', $event); s.groupSelected?.(s.groupId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectgroup') | translate }}</option><option *ngFor="let group of s.groups" [ngValue]="group?.id">{{ group?.name }}</option>
+				                
+				            </select>
+				        </div>
+				    </div>
+
+				    <div class="form-group">
+				    	<div class="col-sm-2">
+					        <button class="btn btn-primary" (click)="s.previewCollectionSheet?.(); null">{{ ('label.button.collectionsheet') | translate }}
+					            <i class="fa fa-arrow-circle-right"></i></button>
+						</div>
+				    </div>
+				</div>
+				<div class="paddedbottom"></div>
+				<div class="span">
+					<div [mifosShowHide]="[!!(s.collectionsheetdata), !!(s.noData)]" class="col-sm-12">
+						<table class="table table-bordered" [class.ng-hide]="!(s.collectionsheetdata)" data-anchor>
+							<thead>
+							<tr>
+								<td class="col-md-3">{{ ('label.heading.borrowername') | translate }}</td>
+								<th class="highlightcol" scope="colgroup" colspan="{{ s.collectionsheetdata?.loanProducts?.length }}">{{ ('label.heading.duecollections') | translate }}
+								</th>
+								<th class="highlightcol" scope="colgroup" colspan="{{ s.collectionsheetdata?.savingsProducts?.length }}">
+									{{ ('label.heading.due.savings.collections') | translate }}
+								</th>
+							</tr>
+							<tr>
+								<td>
+									{{ ('label.heading.groups/clients') | translate }}
+								</td>
+								<th *ngFor="let loanproduct of s.collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" scope="colgroup">
+									{{ loanproduct?.name }}/{{ ('label.heading.charges') | translate }}
+								</th>
+								<th *ngFor="let savingproduct of s.collectionsheetdata?.savingsProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" scope="colgroup">
+									{{ savingproduct?.name }} ({{ savingproduct?.depositAccountType }})
+								</th>
+								<th>{{ ('label.heading.attendance') | translate }}</th>
+							</tr>
+							</thead>
+							<tbody *ngFor="let group of s.collectionsheetdata?.groups; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+								<tr class="graybg">
+									<td>
+										<b>{{ group?.groupName }}</b>
+									</td>
+									<td class="empty"></td>
+									<td class="empty"></td>
+									<td class="empty"></td>
+									<td class="empty"></td>
+								</tr>
+								<tr *ngFor="let client of group?.clients; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+									<td>
+										<div class="table-cell-scrollable">
+											({{ client?.clientId }}) {{ client?.clientName }}
+										</div>
+									</td>
+									<td *ngFor="let loanproduct of s.collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+
+													<span *ngFor="let loan of client?.loans; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(loanproduct?.id == loan?.productId)">
+				                                        <div class="col-md-7 paddinglr0px">
+				                                            <input id="total" type="text" class="input-sm form-control" mifosNumberFormat ng-model="loan.totalDue" [ngModel]="loan?.totalDue" (ngModelChange)="loan.totalDue = $event; s.sumTotalDueCollection?.()" [ngModelOptions]="{ standalone: true }">
+				                                        </div>
+														<span [class.ng-hide]="loan?.chargesDue">
+														</span>
+				                                        <div class="col-md-5 padd">
+				                                            <input type="text" class="input-sm form-control" mifosNumberFormat ng-model="loan.chargesDue" [ngModel]="loan?.chargesDue" (ngModelChange)="loan.chargesDue = $event; s.sumTotalDueCollection?.()" [ngModelOptions]="{ standalone: true }">
+				                                        </div>
+													</span>
+									</td>
+									<td *ngFor="let savingsproduct of s.collectionsheetdata?.savingsProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+				                                <span *ngFor="let savings of client?.savings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(savingsproduct?.id === savings?.productId)">
+				                                    <div class="col-md-7">
+				                                        <input id="dueAmount" mifosNumberFormat type="text" class="input-sm form-control" mifosNumberFormat ng-model="savings.dueAmount" [ngModel]="savings?.dueAmount" (ngModelChange)="savings.dueAmount = $event; s.sumTotalDueCollection?.()" [ngModelOptions]="{ standalone: true }">
+				                                    </div>
+				                                </span>
+									</td>
+									<td>
+										<select id="clientsAttendance[{{ $index }}][attendanceType]" class="input-sm form-control" ng-model="client.attendanceType.id" [ngModel]="client?.attendanceType?.id" (ngModelChange)="client.attendanceType.id = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let attendance of s.collectionsheetdata?.attendanceTypeOptions" [ngValue]="attendance?.id">{{ attendance?.value }}</option>
+										</select>
+									</td>
+								</tr>
+								<tr>
+									<td class="graybg" style="height:30px" [class.ng-hide]="!(s.collectionsheetdata?.loanProducts)">
+										{{ ('label.input.grouptotal') | translate }}
+									</td>
+									<td *ngFor="let loanproduct of s.collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+								                  <span *ngFor="let grouptotal of s.loanGroupsTotal; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(grouptotal?.groupId === group?.groupId && loanproduct?.id === grouptotal?.productId)">
+								                      <input type="text" class="input-sm form-control" mifosNumberFormat disabled="disabled" ng-model="grouptotal.dueAmount" [ngModel]="grouptotal?.dueAmount" (ngModelChange)="grouptotal.dueAmount = $event" [ngModelOptions]="{ standalone: true }">
+								                  </span>
+									</td>
+									<td *ngFor="let savingsproduct of s.collectionsheetdata?.savingsProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+								                  <span *ngFor="let grouptotal of s.savingsGroupsTotal; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(grouptotal?.groupId === group?.groupId && savingsproduct?.id === grouptotal?.productId)">
+								                      <input type="text" class="input-sm form-control" mifosNumberFormat disabled="disabled" ng-model="grouptotal.dueAmount" [ngModel]="grouptotal?.dueAmount" (ngModelChange)="grouptotal.dueAmount = $event" [ngModelOptions]="{ standalone: true }">
+								                  </span>
+									</td>
+									<td></td>
+								</tr>
+							</tbody>
+							<tfoot>
+							<tr>
+								<td class="graybg" style="height:30px" [class.ng-hide]="!(s.collectionsheetdata?.loanProducts)">
+									{{ ('label.input.total') | translate }}Total
+								</td>
+								<td *ngFor="let loanproduct of s.collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" style="height:30px">
+								                  <span *ngFor="let total of s.loansTotal; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(loanproduct?.id == total?.productId)">
+								                    <input type="text" class="input-sm form-control" mifosNumberFormat disabled="disabled" ng-model="total.dueAmount" [ngModel]="total?.dueAmount" (ngModelChange)="total.dueAmount = $event" [ngModelOptions]="{ standalone: true }">
+								                  </span>
+								</td>
+								<td *ngFor="let savingsproduct of s.collectionsheetdata?.savingsProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" style="height:30px">
+								                  <span *ngFor="let total of s.savingsTotal; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(savingsproduct?.id == total?.productId)">
+								                    <input type="text" class="input-sm form-control" mifosNumberFormat disabled="disabled" ng-model="total.dueAmount" [ngModel]="total?.dueAmount" (ngModelChange)="total.dueAmount = $event" [ngModelOptions]="{ standalone: true }">
+								                  </span>
+								</td>
+								<td></td>
+							</tr>
+							</tfoot>
+						</table>
+					</div>
+				    <br>
+				    <br>
+				</div>
+				<div [mifosShowHide]="[!!(s.collectionsheetdata), !!(s.noData)]" class="col-sm-3 col-md-3 paddedtop10">
+				    <strong><h4 style="background-color: #D6D6C2">{{ ('label.heading.totalduecollections') | translate }}</h4>
+				    </strong>
+
+				    <div *ngFor="let loanDueTotalCollection of s.totalDueCollection; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="templatekeys" style="background-color:#8585FF!important">
+				        {{ (loanDueTotalCollection?.dueAmount) | ngjs:'number' }}&nbsp;&nbsp;
+				        {{ loanDueTotalCollection?.currencySymbol }}
+				    </div>
+				</div>
+			    <div [class.ng-hide]="!(s.showPaymentDetails)" style="float:left; max-width:700px; min-width:600px; overflow-x:auto!important; white-space:nowrap;">
+			        <table class="table table-bordered">
+			            <thead>
+			            <tr>
+			                <td>{{ ('label.input.paymenttype') | translate }}</td>
+			                <td>{{ ('label.input.accnum') | translate }}</td>
+			                <td>{{ ('label.input.checknumber') | translate }}</td>
+			                <td>{{ ('label.input.routingcode') | translate }}</td>
+			                <td>{{ ('label.input.receiptnumber') | translate }}</td>
+			                <td>{{ ('label.input.banknumber') | translate }}</td>
+			            </tr>
+			            </thead>
+			            <tbody>
+			            <tr>
+			                <td><select class="form-control" ng-model="paymentDetail.paymentTypeId" [ngModel]="(s.paymentDetail?.paymentTypeId) ?? null" (ngModelChange)="s.$set?.('paymentDetail.paymentTypeId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let paymentType of s.collectionsheetdata?.paymentTypeOptions" [ngValue]="paymentType?.id">{{ paymentType?.name }}</option></select></td>
+			                <td><input type="text" class="form-control" ng-model="paymentDetail.accountNumber" [ngModel]="s.paymentDetail?.accountNumber" (ngModelChange)="s.$set?.('paymentDetail.accountNumber', $event)" [ngModelOptions]="{ standalone: true }"></td>
+			                <td><input class="form-control" type="text" ng-model="paymentDetail.checkNumber" [ngModel]="s.paymentDetail?.checkNumber" (ngModelChange)="s.$set?.('paymentDetail.checkNumber', $event)" [ngModelOptions]="{ standalone: true }"></td>
+			                <td><input class="form-control" type="text" ng-model="paymentDetail.routingCode" [ngModel]="s.paymentDetail?.routingCode" (ngModelChange)="s.$set?.('paymentDetail.routingCode', $event)" [ngModelOptions]="{ standalone: true }"></td>
+			                <td><input class="form-control" type="text" ng-model="paymentDetail.receiptNumber" [ngModel]="s.paymentDetail?.receiptNumber" (ngModelChange)="s.$set?.('paymentDetail.receiptNumber', $event)" [ngModelOptions]="{ standalone: true }"></td>
+			                <td><input class="form-control" type="text" ng-model="paymentDetail.bankNumber" [ngModel]="s.paymentDetail?.bankNumber" (ngModelChange)="s.$set?.('paymentDetail.bankNumber', $event)" [ngModelOptions]="{ standalone: true }"></td>
+			            </tr>
+			            </tbody>
+			        </table>
+			    </div>
+				<div class="col-sm-12 col-md-12 paddedtop10">
+				    <div class="col-md-offset-3 paddedtop">
+				        <a href="#/home" id="cancel" type="reset" class="btn btn-default">{{ ('label.button.cancel') | translate }}
+				        </a>
+			            <button class="btn btn-default" [class.ng-hide]="!(s.collectionsheetdata && !s.showPaymentDetails)" (click)="s.showPaymentDetailsFn?.(); null">{{ ('label.button.addpaymentdetail') | translate }}
+			            </button>
+				        <button id="save" type="submit" class="btn btn-primary" [class.ng-hide]="!(s.collectionsheetdata)" (click)="s.submit?.(); null">{{ ('label.button.save') | translate }}
+				        </button>
+				    </div>
+				</div>
+				</fieldset>
+				</form>
+		</div>
+	</div>
+</div>

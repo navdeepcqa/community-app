@@ -1,0 +1,92 @@
+<div class="col-md-12">
+    <div>
+        <ul class="breadcrumb">
+            <li><a href="#/adhocquery">{{ ('label.anchor.adhoc') | translate }}</a></li>
+            <li><a href="#/viewadhocquery/{{ s.adHocId }}">{{ s.formData?.name }}</a></li>
+            <li class="active">{{ ('label.heading.editadhocquery') | translate }}</li>
+        </ul>
+    </div>
+    <form name="editadhocqueryform" novalidate="" class="form-horizontal well" #editadhocqueryform="ngForm" (ngSubmit)="attempted['editadhocqueryform'] = true; editadhocqueryform.valid && (s.submit?.())">
+        <mifos-api-validate />
+        <fieldset>
+ 	        <legend>Edit AdHocQuery<!-- {{'label.heading.createglaccount' | translate}} --></legend>
+	        <div class="form-group">
+	            <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}
+	            </label>
+	            <div class="col-sm-6">
+	                <input id="name" type="text" name="name" class="form-control" ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+	            </div>
+				
+	        </div>
+	               
+	        <div class="form-group">
+	        	<label class="control-label col-sm-2" for="description">{{ ('label.input.query') | translate }}</label>
+	
+	            <div class="col-sm-8">
+	                <textarea id="query" name="query" rows="8" cols="" class="form-control" ng-model="formData.query" [ngModel]="s.formData?.query" (ngModelChange)="s.$set?.('formData.query', $event)"></textarea>
+	            </div>
+	        </div>
+	        <div class="form-group">
+	            <label class="control-label col-sm-2">{{ ('label.input.tablename') | translate }} 
+	            		</label>
+	            <div class="col-sm-6">
+	                <input id="tableName" type="text" name="name" class="form-control" ng-model="formData.tableName" [ngModel]="s.formData?.tableName" (ngModelChange)="s.$set?.('formData.tableName', $event)" />
+	            </div>
+				
+	        </div>
+	        <div class="form-group">
+	        	<label class="control-label col-sm-2" for="description">{{ ('label.input.tablefields') | translate }} </label>
+	
+	            <div class="col-sm-8">
+	                <textarea id="tableFields" name="tableFields" rows="8" cols="" class="form-control" ng-model="formData.tableFields" [ngModel]="s.formData?.tableFields" (ngModelChange)="s.$set?.('formData.tableFields', $event)"></textarea>
+	            </div>
+	        </div>
+	         <div class="form-group">
+	                    <label class="control-label col-sm-2" for="email">{{ ('label.input.email') | translate }}</label>
+	
+	                    <div class="col-sm-6">
+	                    <input id="email" type="text" name="email" class="form-control" ng-model="formData.email" [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
+	                        
+	                    </div>
+	                
+	            </div>
+
+		<div class="form-group">
+	    <label class="control-label col-sm-2">{{ ('label.input.reportrunfrequncy') | translate }}
+        <i class="fa fa-question-sign" ngbTooltip="{{ ('label.tooltip.reportrunfrequncy') | translate }}" container="body"></i>
+	    </label>
+	    <div class="col-sm-2">
+        <select id="reportRunFrequency" class="form-control" ng-model="formData.reportRunFrequency" [ngModel]="(s.formData?.reportRunFrequency) ?? null" (ngModelChange)="s.$set?.('formData.reportRunFrequency', $event); s.reportRunFrequencySelected?.(s.formData.reportRunFrequency)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let reportRunFrequency of s.template?.reportRunFrequencies" [ngValue]="reportRunFrequency?.id">{{ (reportRunFrequency?.value) | translate }}</option>
+	        
+        </select>
+	    </div>
+			<div [class.ng-hide]="!(s.customReportRunFrequencyFieldShow)">
+	      <label class="control-label col-sm-2" for="reportRunEvery">{{ ('label.input.runreportevery') | translate }}</label>
+
+	      <div class="col-sm-1">
+	        <input id="reportRunEvery" type="text" name="reportRunEvery" class="form-control" ng-model="formData.reportRunEvery" [ngModel]="s.formData?.reportRunEvery" (ngModelChange)="s.$set?.('formData.reportRunEvery', $event)" />
+        </div>
+
+	      <label class="control-label col-sm-1" for="reportRunEvery">{{ ('label.input.runreporteverydays') | translate }}</label>
+			</div>
+    </div>
+
+	        <div class="form-group">
+	            <label class="control-label col-sm-2" for="isActive"> {{ ('label.input.isactive') | translate }}</label>
+	
+	            <div class="col-sm-3">
+	                <label class="checkbox">
+	                    <input id="isActive" type="checkbox" ng-model="formData.isActive" [ngModel]="s.formData?.isActive" (ngModelChange)="s.$set?.('formData.isActive', $event)" [ngModelOptions]="{ standalone: true }">
+	                </label>
+	            </div>
+	        </div>
+
+            <div class="col-md-offset-3">
+                <a id="cancel" href="#/viewadhocquery/{{ s.adHocId }}">
+                    <button type="reset" class="btn btn-default">{{ ('label.button.cancel') | translate }}</button>
+                </a>
+                <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ADHOC'">{{ ('label.button.save') | translate }}</button>
+            </div>
+        </fieldset>
+    </form>
+</div>

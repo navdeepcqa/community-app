@@ -1,0 +1,55 @@
+<div class="content-container">
+    <ul class="breadcrumb">
+    	<li><a href="#/clients">{{ ('label.anchor.clients') | translate }}</a></li>
+        <li><a href="#/viewclient/{{ s.clientId }}">{{ ('label.anchor.viewclient') | translate }}</a></li>
+        <li class="active">{{ ('label.anchor.survey') | translate }}</li>
+    </ul>
+    <div class="card">
+        <div class="toolbar">
+            <h4>{{ ('label.heading.surveys') | translate }}</h4>
+        </div>
+        <div class="content">
+            <br>
+            <div class="row">
+                <div class="col-sm-10">
+                    <form name="filtersurveys" class="form-horizontal" #filtersurveys="ngForm">
+                        <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" placeholder="{{ ('label.input.searchsurveys') | translate }}" class="form-control unstyled" data-ng-model="searchText" [ngModel]="s.searchText" (ngModelChange)="s.$set?.('searchText', $event)" [ngModelOptions]="{ standalone: true }" />
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default form-control">
+                                            <span class="fa fa-search"></span>
+                                        </button>
+                                    </span>
+                                </div> 
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-2">
+                    <a (click)="s.routeTo?.(); null" class="btn btn-primary pull-right"><i class="fa fa-plus"></i> {{ ('label.button.takesurvey') | translate }}</a>
+                </div>
+            </div>
+            <hr />
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>{{ ('label.heading.survey') | translate }}</th>
+                    <th>{{ ('label.heading.createdby') | translate }}</th>
+                    <th>{{ ('label.heading.date') | translate }}</th>
+                    <th>{{ ('label.heading.score') | translate }}</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let survey of (s.surveys) | ngjs:'filter':s.searchText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+	                    <td class="pointer">{{ survey?.surveyName }}</td>
+	                    <td class="pointer">{{ survey?.createdby }}</td>
+	                    <td class="pointer">{{ (survey?.date) | ngjs:'DateFormat' }}</td>
+	                    <td class="pointer">{{ survey?.score }}</td>
+	                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

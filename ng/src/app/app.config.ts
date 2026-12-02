@@ -36,6 +36,7 @@ import { registerAppFilters } from './shared/ng-app-filters';
 import { registerNgFilter } from './shared/ng-core-lite';
 import { EnvironmentInjector } from '@angular/core';
 import { initTrailingSlashParity } from './core/trailing-slash';
+import { installAnchorClickParity } from './core/anchor-click';
 
 /**
  * NotificationResponseHeaderProvider.js as an Angular interceptor: every API response except the notification
@@ -141,5 +142,6 @@ export const appConfig: ApplicationConfig = {
     { provide: RouteReuseStrategy, useClass: NgRouteReuseStrategy },
     provideAppInitializer(startNative),
     provideAppInitializer(initTrailingSlashParity),
+    provideAppInitializer(() => installAnchorClickParity()),
   ],
 };

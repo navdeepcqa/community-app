@@ -1,0 +1,271 @@
+<div class="content-container">
+        <ul class="breadcrumb">
+            <li><a href="#/viewclient/{{ s.standinginstruction?.fromClient?.id }}">{{ s.standinginstruction?.fromClient?.displayName }}</a></li>
+            <li class="active">{{ ('label.anchor.standinginstruction') | translate }}</li>
+        </ul>
+    <mifos-api-validate />
+    <div class="card">
+        <div class="content">
+                <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true; standinginstructionform.valid && (s.submit?.())">
+                    <fieldset>
+                        <legend>{{ ('label.heading.createstandinginstruction') | translate }}</legend>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="name">{{ ('label.heading.name') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.name') | translate }}"></i>
+                            </label>
+
+                            <div class="col-sm-3">
+                                <input type="text" id="name" name="name" class="form-control" required ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['name'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="displayName">{{ ('label.heading.applicant') | translate }}
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.applicant') | translate }}"></i>
+                            </label>
+                            
+                            <div class="col-sm-3" id="displayName">
+                                <input class="form-control" id="disabledInput" type="text" placeholder="{{ s.standinginstruction?.fromClient?.displayName }}" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="transferType">{{ ('label.heading.type') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.type') | translate }}"></i>
+                            </label>
+
+                            <div class="col-sm-3">
+                                <select id="transferType" name="transferType" class="form-control" required ng-model="formData.transferType" [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of s.standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['transferType'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class=" control-label col-sm-2" for="priority"> {{ ('label.heading.priority') | translate }} <span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.priority') | translate }}"></i>
+                            </label>
+                            
+
+                            <div class="col-sm-3">
+                               <select id="priority" name="priority" class="form-control" required ng-model="formData.priority" [ngModel]="(s.formData?.priority) ?? null" (ngModelChange)="s.$set?.('formData.priority', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let priority of s.standinginstruction?.priorityOptions" [ngValue]="priority?.id">{{ priority?.value }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['priority'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class=" control-label col-sm-2" for="status">{{ ('label.heading.status') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.status') | translate }}"></i>  
+                            </label>
+
+                            <div class="col-sm-3">
+                               <select id="status" name="status" class="form-control" required ng-model="formData.status" [ngModel]="(s.formData?.status) ?? null" (ngModelChange)="s.$set?.('formData.status', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let status of s.standinginstruction?.statusOptions" [ngValue]="status?.id">{{ status?.value }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['status'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="fromAccountType">{{ ('label.heading.fromaccounttype') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.fromAccountType') | translate }}"></i> 
+                            </label>
+
+                            <div class="col-sm-3">
+                                <select id="fromAccountType" name="fromAccountType" class="form-control" required ng-model="formData.fromAccountType" [ngModel]="(s.formData?.fromAccountType) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let fromAccountType of s.standinginstruction?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['fromAccountType'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="fromAccountId">{{ ('label.heading.fromaccount') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.fromAccount') | translate }}"></i> 
+                            </label>
+
+                            <div class="col-sm-3">
+                                <select id="fromAccountId" name="fromAccount" class="form-control" required ng-model="formData.fromAccountId" [ngModel]="(s.formData?.fromAccountId) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let fromAccount of s.standinginstruction?.fromAccountOptions" [ngValue]="fromAccount?.id">{{ (fromAccount?.productName+' - '+fromAccount?.accountNo) }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['fromAccount'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="destination">{{ ('label.heading.destination') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.destination') | translate }}"></i> 
+                            </label>
+
+                            <div class="col-sm-3">
+                                <select id="destination" name="destination" class="form-control" required mifosLateValidate ng-model="destination" [ngModel]="(s.destination) ?? null" (ngModelChange)="s.$set?.('destination', $event); s.changedestination?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let destination of s.destinationOptions" [ngValue]="destination?.id">{{ destination?.name }}</option>
+                                            
+                                        </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['destination'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="toOfficeId">{{ ('label.input.tooffice') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.toOffice') | translate }}"></i>    
+                            </label>
+
+                            <div class="col-sm-3">
+                                <div [class.ng-hide]="!(s.allowclientedit)">
+                                    <select id="toOfficeId" name="toOfficeId" class="form-control" required mifosLateValidate ng-model="formData.toOfficeId" [ngModel]="(s.formData?.toOfficeId) ?? null" (ngModelChange)="s.$set?.('formData.toOfficeId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toOffice of s.standinginstruction?.toOfficeOptions" [ngValue]="toOffice?.id">{{ toOffice?.name }}</option>
+                                        
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['toOfficeId'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                                <div [class.ng-hide]="s.allowclientedit">
+                                    <label class="control-label">{{ s.standinginstruction?.toOffice?.name }}</label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="toClientId">{{ ('label.input.toclient') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.toClient') | translate }}"></i>    
+                            </label>
+
+                            <div class="col-sm-3">
+                                <div [class.ng-hide]="!(s.allowclientedit)">
+                                    <select id="toClientId" name="client" class="form-control" required ng-model="formData.toClientId" [ngModel]="(s.formData?.toClientId) ?? null" (ngModelChange)="s.$set?.('formData.toClientId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toClient of s.standinginstruction?.toClientOptions" [ngValue]="toClient?.id">{{ toClient?.displayName }}</option>
+                                        
+                                    </select>
+                                </div>
+                                <div [class.ng-hide]="s.allowclientedit">
+                                    <label class="control-label">{{ s.standinginstruction?.toClient?.displayName }}</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <mifos-form-validate [control]="standinginstructionform?.controls?.['client'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="toAccountType">{{ ('label.input.toaccounttype') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.toaccountType') | translate }}"></i>   
+                            </label>
+
+                            <div class="col-sm-3">
+                                <select id="toAccountType" name="account" class="form-control" required ng-model="formData.toAccountType" [ngModel]="(s.formData?.toAccountType) ?? null" (ngModelChange)="s.$set?.('formData.toAccountType', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccountType of s.standinginstruction?.toAccountTypeOptions" [ngValue]="toAccountType?.id">{{ toAccountType?.value }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['account'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="toAccountId">{{ ('label.input.toaccount') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.toAccount') | translate }}"></i>   
+                            </label>
+
+                            <div class="col-sm-3">
+                                <select id="toAccountId" name="accountnumber" class="form-control" required ng-model="formData.toAccountId" [ngModel]="(s.formData?.toAccountId) ?? null" (ngModelChange)="s.$set?.('formData.toAccountId', $event); s.changeEvent?.()" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccount of s.standinginstruction?.toAccountOptions" [ngValue]="toAccount?.id">{{ (toAccount?.productName+' - '+toAccount?.accountNo) }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['accountnumber'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="instructionType">{{ ('label.input.instructiontype') | translate }}
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.standinginstructiontype') | translate }}"></i> 
+                            </label>
+
+                            <div class="col-sm-3">
+                                <select id="instructionType" name="instructionType" class="form-control" required ng-model="formData.instructionType" [ngModel]="(s.formData?.instructionType) ?? null" (ngModelChange)="s.$set?.('formData.instructionType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let instructionType of s.standinginstruction?.instructionTypeOptions" [ngValue]="instructionType?.id">{{ (instructionType?.value) }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['instructionType'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="transferAmount">{{ ('label.input.amount') | translate }}
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.amount') | translate }}"></i>  
+                            </label>
+                            <div class="col-sm-3">
+                                <input type="text" id="transferAmount" name="transferAmount" mifosNumberFormat class="form-control" ng-model="formData.amount" [ngModel]="s.formData?.amount" (ngModelChange)="s.$set?.('formData.amount', $event)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="validFrom">{{ ('label.heading.validfrom') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.validity-from-to') | translate }}"></i>    
+                            </label>
+
+                            <div class="col-sm-3">
+                                <input type="text" id="validFrom" mifosDatePop min="restrictDate" name="validFrom" class="form-control" ng-model="formData.validFrom" [ngModel]="s.formData?.validFrom" (ngModelChange)="s.$set?.('formData.validFrom', $event)" />
+                            </div>
+                             <label class="control-label col-sm-1" for="validTill">{{ ('label.heading.to') | translate }}</label>
+
+                            <div class="col-sm-3">
+                                <input type="text" id="validTill" mifosDatePop min="restrictDate" class="form-control" ng-model="formData.validTill" [ngModel]="s.formData?.validTill" (ngModelChange)="s.$set?.('formData.validTill', $event)" [ngModelOptions]="{ standalone: true }" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="recurrenceType">{{ ('label.heading.recurrencetype') | translate }}<span class="required">*</span>
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.recurrence-type') | translate }}"></i> 
+                            </label>
+                            <div class="col-sm-3">
+                                <select id="recurrenceType" name="recurrenceType" class="form-control" required ng-model="formData.recurrenceType" [ngModel]="(s.formData?.recurrenceType) ?? null" (ngModelChange)="s.$set?.('formData.recurrenceType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let recurrenceType of s.standinginstruction?.recurrenceTypeOptions" [ngValue]="recurrenceType?.id">{{ (recurrenceType?.value) }}</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-sm-3">
+                                <mifos-form-validate [control]="standinginstructionform?.controls?.['recurrenceType'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="recurrenceInterval">{{ ('label.heading.recurrenceinterval') | translate }}
+                                <i class="fa fa-question-circle" placement="right" ngbTooltip="{{ ('label.tooltip.csi.interval') | translate }}"></i>    
+                            </label>
+                            <div class="col-sm-3">
+                                <input type="text" id="recurrenceInterval" name="recurrenceInterval" class="form-control" ng-model="formData.recurrenceInterval" [ngModel]="s.formData?.recurrenceInterval" (ngModelChange)="s.$set?.('formData.recurrenceInterval', $event)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="recurrenceFrequency">{{ ('label.heading.recurrencefrequency') | translate }}
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.recurrence-frequency') | translate }}"></i>   
+                            </label>
+                            <div class="col-sm-3">
+                                <select id="recurrenceFrequency" name="recurrenceFrequency" class="form-control" ng-model="formData.recurrenceFrequency" [ngModel]="(s.formData?.recurrenceFrequency) ?? null" (ngModelChange)="s.$set?.('formData.recurrenceFrequency', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let recurrenceFrequency of s.standinginstruction?.recurrenceFrequencyOptions" [ngValue]="recurrenceFrequency?.id">{{ (recurrenceFrequency?.value) }}</option>
+                                    
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-sm-2" for="recurrenceOnMonthDay">{{ ('label.heading.recurrenceonmonthday') | translate }}
+                                <i class="fa fa-question-circle" container="body" ngbTooltip="{{ ('label.tooltip.csi.on-month-day') | translate }}"></i>    
+                            </label>
+                            <div class="col-sm-3">
+                                <input type="text" id="recurrenceOnMonthDay" name="recurrenceOnMonthDay" mifosDatePop class="form-control" ng-model="recurrenceOnMonthDay" [ngModel]="s.recurrenceOnMonthDay" (ngModelChange)="s.$set?.('recurrenceOnMonthDay', $event)" />
+
+                            </div>
+                        </div>
+                        <div class="col-md-offset-3">
+                            <a id="cancel" href="#/viewclient/{{ s.standinginstruction?.fromClient?.id }}" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+                            <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_STANDINGINSTRUCTION'">{{ ('label.button.save') | translate }}</button>
+                        </div>
+                    </fieldset>
+                </form>
+        </div>
+    </div>
+</div>

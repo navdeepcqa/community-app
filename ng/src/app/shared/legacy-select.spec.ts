@@ -165,3 +165,61 @@ describe('AngularJS select edge cases (S8)', () => {
     expect(legacyHashKey(1)).toBe('number:1');
   });
 });
+
+@Component({
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, ...LEGACY_SELECT],
+  template: `
+    <select id="avail" name="avail" multiple [(ngModel)]="available">
+      @for (r of roles; track r.id) {
+        <option value="{{ r.id }}">{{ r.name }}</option>
+      }
+    </select>
+    <select id="typed" name="typed" multiple [(ngModel)]="typed">
+      @for (r of roles; track r.id) {
+        <option [ngValue]="r.id">{{ r.name }}</option>
+      }
+    </select>
+  `,
+})
+class MultiHost {
+  roles = [
+    { id: 1, name: 'Super user' },
+    { id: 3, name: 'Branch Loan Officer' },
+    { id: 4, name: 'Branch Cashier' },
+    { id: 5, name: 'Branch Supervisor' },
+    { id: 6, name: 'Branch Supervisor 6192' },
+    { id: 7, name: 'Field Auditor 5821' },
+  ];
+  available: unknown[] = [];
+  typed: unknown[] = [3];
+}
+
+describe('LegacySelectMultipleValueAccessor (select multiple with AngularJS option values)', () => {
+  it('keeps AngularJS values and maps the selection to the right model (createuser roles)', async () => {
+    const f = TestBed.createComponent(MultiHost);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const sel = f.nativeElement.querySelector('#avail') as HTMLSelectElement;
+    expect(Array.from(sel.options).map((o) => o.value)).toEqual(['1', '3', '4', '5', '6', '7']);
+    // what a user / Playwright selectOption('5') does: pick the option by value, fire change
+    Array.from(sel.options).forEach((o) => (o.selected = o.value === '5'));
+    sel.dispatchEvent(new Event('change'));
+    expect(f.componentInstance.available).toEqual(['5']);
+  });
+
+  it('renders number:N for [ngValue] options and writes the model selection', async () => {
+    const f = TestBed.createComponent(MultiHost);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const sel = f.nativeElement.querySelector('#typed') as HTMLSelectElement;
+    expect(sel.options[1].value).toBe('number:3');
+    expect(Array.from(sel.selectedOptions).map((o) => o.value)).toEqual(['number:3']);
+    Array.from(sel.options).forEach((o) => (o.selected = o.value === 'number:5' || o.value === 'number:7'));
+    sel.dispatchEvent(new Event('change'));
+    expect(f.componentInstance.typed).toEqual([5, 7]);
+  });
+});

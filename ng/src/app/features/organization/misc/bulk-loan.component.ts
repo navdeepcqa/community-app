@@ -102,7 +102,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                                 @for (loan of client.loans ?? []; track loan.id) {
                                   <tr>
                                     <td>
-                                      <input class="pull-left" type="checkbox" [attr.name]="'loan' + loan.id" [name]="'loan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
+                                      <input class="pull-left" type="checkbox" [name]="'loan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
                                     </td>
                                   </tr>
                                 }
@@ -132,7 +132,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                               @for (loan of group.loans ?? []; track loan.id) {
                                 <tr>
                                   <td>
-                                    <input class="pull-left" type="checkbox" [attr.name]="'gloan' + loan.id" [name]="'gloan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
+                                    <input class="pull-left" type="checkbox" [name]="'gloan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
                                   </td>
                                 </tr>
                               }

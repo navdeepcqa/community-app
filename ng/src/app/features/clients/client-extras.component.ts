@@ -135,7 +135,7 @@ export class ClientDocumentAddComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2" for="documentTypeId">{{ 'label.input.documenttype' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.documentTypeId" mifosNgOptions [compareWith]="eq" id="documentTypeId" [attr.name]="'documentTypeId'" [name]="'documentTypeId'" [(ngModel)]="formData.documentTypeId" required="required" class="form-control">
+              <select ng-model="formData.documentTypeId" mifosNgOptions [compareWith]="eq" id="documentTypeId" [name]="'documentTypeId'" [(ngModel)]="formData.documentTypeId" required="required" class="form-control">
                 @for (documenttype of documenttypes(); track documenttype.id) {
                   <option [ngValue]="documenttype.id">{{ documenttype.name }}</option>
                 }
@@ -319,7 +319,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.surveyName' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="survey" mifosNgOptions id="surveyname" [attr.name]="'survey'" [name]="'survey'" [ngModel]="survey()" (ngModelChange)="surveySelected($event)" class="form-control">
+              <select ng-model="survey" mifosNgOptions id="surveyname" [name]="'survey'" [ngModel]="survey()" (ngModelChange)="surveySelected($event)" class="form-control">
                 @if (survey() === unset) {
                   <option [ngValue]="unset" legacyUnknown></option>
                 }
@@ -343,7 +343,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
                         @for (option of question.responseDatas; track $index) {
                           <div class="radio">
                             <label>
-                              <input type="radio" [attr.name]="'q' + question.id" [name]="'q' + question.id" [checked]="question.answer === option" (change)="answer(question, option)" />
+                              <input type="radio" [name]="'q' + question.id" [checked]="question.answer === option" (change)="answer(question, option)" />
                               {{ option.text }}
                             </label>
                           </div>
@@ -464,14 +464,14 @@ export class ClientSurveyComponent implements OnInit {
             <h4>{{ (isEdit() ? 'label.heading.editcollateral' : 'label.heading.createcollateral') | translate }}</h4>
           </div>
           <br />
-          <form #f="ngForm" [attr.name]="isEdit() ? 'editcollateralform' : 'createcollateralform'" class="form-horizontal" (ngSubmit)="submit()">
+          <form #f="ngForm" class="form-horizontal" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
               @if (!isEdit()) {
                 <div class="form-group">
                   <label class="control-label col-sm-2" for="collateralId">{{ 'label.input.collateralSelection' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select ng-model="formData.collateralId" mifosNgOptions [compareWith]="eq" id="collateralId" [attr.name]="'collateralId'" [name]="'collateralId'" [(ngModel)]="formData.collateralId" class="form-control"
+                    <select ng-model="formData.collateralId" mifosNgOptions [compareWith]="eq" id="collateralId" [name]="'collateralId'" [(ngModel)]="formData.collateralId" class="form-control"
                       (ngModelChange)="collateralProductChange($event)">
                       @for (c of collaterals(); track c.id) {
                         <option [ngValue]="c.id">{{ c.name }}</option>
@@ -853,7 +853,7 @@ export class ClientCollateralsComponent implements OnInit {
             <div class="form-group">
               <label class="control-label col-sm-2" [attr.for]="field.key">{{ field.label | translate }}</label>
               <div class="col-sm-3">
-                <input type="text" [attr.ng-model]="'formData.' + field.key" [id]="field.key" [name]="field.key" [attr.name]="field.key" [(ngModel)]="formData[field.key]" class="form-control" />
+                <input type="text" [attr.ng-model]="'formData.' + field.key" [id]="field.key" [name]="field.key" [(ngModel)]="formData[field.key]" class="form-control" />
               </div>
             </div>
           }
@@ -869,7 +869,7 @@ export class ClientCollateralsComponent implements OnInit {
                 <label>{{ sel.label | translate }}</label>
               </div>
               <div class="col-sm-3">
-                <select [attr.ng-model]="'formData.' + sel.key" mifosNgOptions [compareWith]="eq" chosen="options()[sel.options]" [mifosChosen]="options()[sel.options]" [id]="sel.id" [attr.name]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-control">
+                <select [attr.ng-model]="'formData.' + sel.key" mifosNgOptions [compareWith]="eq" chosen="options()[sel.options]" [mifosChosen]="options()[sel.options]" [id]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-control">
                   @for (o of options()[sel.options] ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.name }}</option>
                   }

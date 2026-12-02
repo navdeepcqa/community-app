@@ -106,7 +106,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                 <tbody><tr>
                   <td class="width30">
                     <label class="control-label">{{ 'label.input.repeats' | translate }} </label>
-                    <select ng-model="formData.frequency" mifosNgOptions class="input-sm form-control" [attr.name]="'frequency'" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
+                    <select ng-model="formData.frequency" mifosNgOptions class="input-sm form-control" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
                       @for (o of repeatsOptions(); track o.id) {
                         <option [ngValue]="o.id">{{ o.value }}</option>
                       }
@@ -114,7 +114,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                   </td>
                   <td class="width30 paddedleft">
                     <label class="control-label">{{ 'label.input.repeatsevery' | translate }} </label>
-                    <select ng-model="formData.interval" mifosNgOptions class="input-sm form-control" [attr.name]="'interval'" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
+                    <select ng-model="formData.interval" mifosNgOptions class="input-sm form-control" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
                       @for (o of repeatsEveryOptions(); track o) {
                         <option [ngValue]="o">{{ o }}</option>
                       }
@@ -254,7 +254,7 @@ export class AttachMeetingComponent implements OnInit {
             <div class="col-sm-10">
               <label class="control-label col-md-1">{{ 'label.input.repeats' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="formData.frequency" mifosNgOptions class="input-sm form-control" [attr.name]="'frequency'" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
+                <select ng-model="formData.frequency" mifosNgOptions class="input-sm form-control" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
                   @for (o of repeatsOptions(); track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
@@ -262,7 +262,7 @@ export class AttachMeetingComponent implements OnInit {
               </div>
               <label class="control-label col-md-2">{{ 'label.input.repeatsevery' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="formData.interval" mifosNgOptions class="input-sm form-control" [attr.name]="'interval'" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
+                <select ng-model="formData.interval" mifosNgOptions class="input-sm form-control" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
                   @for (o of repeatsEveryOptions(); track o) {
                     <option [ngValue]="o">{{ o }}</option>
                   }
@@ -412,7 +412,7 @@ export class EditMeetingComponent implements OnInit {
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.existingmeetingdates' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="formData.presentMeetingDate" mifosNgOptions id="presentmeetingdateId" [attr.name]="'presentMeetingDate'" [name]="'presentMeetingDate'" [(ngModel)]="formData.presentMeetingDate" class="form-control">
+                <select ng-model="formData.presentMeetingDate" mifosNgOptions id="presentmeetingdateId" [name]="'presentMeetingDate'" [(ngModel)]="formData.presentMeetingDate" class="form-control">
                   @for (d of presentmeetingdates(); track $index) {
                     <option [ngValue]="d">{{ d }}</option>
                   }
@@ -504,7 +504,7 @@ export class EditMeetingDatesComponent implements OnInit {
           @if (isGroup()) {
             <br />
           }
-          <form #f="ngForm" [attr.name]="isGroup() ? null : 'centerattendanceform'" novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
+          <form #f="ngForm" novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
             <mifos-api-validate />
             @if (!isGroup()) {
               <div class="error" [class.ng-hide]="!errorStatus()">{{ errorStatus() }}</div>
@@ -514,7 +514,7 @@ export class EditMeetingDatesComponent implements OnInit {
                 <label class="control-label col-sm-2">{{ 'label.input.meetingdate' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
                   @if (isGroup()) {
-                    <input ng-model="first.date" type="text" mifosDatePop [attr.name]="'meetingDate'" [name]="'meetingDate'" [(ngModel)]="meetingDate" class="form-control" />{{ 'label.nextmettingon' | translate }}:{{
+                    <input ng-model="first.date" type="text" mifosDatePop [name]="'meetingDate'" [(ngModel)]="meetingDate" class="form-control" />{{ 'label.nextmettingon' | translate }}:{{
                       meeting()?.nextTenRecurringDates?.[0] | dateFormat
                     }}
                   } @else {
@@ -541,7 +541,7 @@ export class EditMeetingDatesComponent implements OnInit {
                           </td>
                           <td>
                             <div>
-                              <select [attr.ng-model]="isGroup() ? 'client.attendanceType' : 'tempData[client.id]'" mifosNgOptions [attr.id]="isGroup() ? null : 'attendanceId'" [attr.name]="'a' + client.id" [name]="'a' + client.id" [compareWith]="eq" [(ngModel)]="attendance[client.id]" class="form-control">
+                              <select [attr.ng-model]="isGroup() ? 'client.attendanceType' : 'tempData[client.id]'" mifosNgOptions [attr.id]="isGroup() ? null : 'attendanceId'" [name]="'a' + client.id" [compareWith]="eq" [(ngModel)]="attendance[client.id]" class="form-control">
                                 @for (o of options(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.value }}</option>
                                 }
@@ -668,7 +668,7 @@ export class AttendanceComponent implements OnInit {
                 <div class="form-group">
                   <label class="control-label col-sm-2">{{ (isGroup() ? 'label.input.closurereasons' : 'label.input.closurereason') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select ng-model="formData.closureReasonId" mifosNgOptions id="closureReasonId" [attr.name]="'closureReasonId'" [name]="'closureReasonId'" [compareWith]="eq" [(ngModel)]="formData.closureReasonId"
+                    <select ng-model="formData.closureReasonId" mifosNgOptions id="closureReasonId" [name]="'closureReasonId'" [compareWith]="eq" [(ngModel)]="formData.closureReasonId"
                       [class]="isGroup() ? 'form-control' : 'form-control col-sm-3'">
                       @for (r of reasons(); track r.id) {
                         <option [ngValue]="r.id">{{ r.name }}</option>
@@ -746,7 +746,7 @@ export class CloseGroupingComponent implements OnInit {
         <div class="form-group">
           <label class="control-label col-sm-2">{{ 'label.input.client' | translate }}<span class="required">*</span></label>
           <div class="col-sm-3">
-            <select ng-model="formData.clientId" mifosNgOptions id="clientId" [attr.name]="'clientId'" [name]="'clientId'" [compareWith]="eq" [(ngModel)]="formData.clientId" class="form-control">
+            <select ng-model="formData.clientId" mifosNgOptions id="clientId" [name]="'clientId'" [compareWith]="eq" [(ngModel)]="formData.clientId" class="form-control">
               @for (c of clients(); track c.id) {
                 <option [ngValue]="c.id">{{ c.displayName }}</option>
               }
@@ -915,7 +915,7 @@ export class AssignStaffComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2">{{ 'label.input.inheritgrouploanofficer' | translate }}</label>
                 <div class="col-sm-3">
-                  <input ng-model="formData.inheritDestinationGroupLoanOfficer" type="checkbox" [attr.name]="'inherit'" [name]="'inherit'" [(ngModel)]="formData.inheritDestinationGroupLoanOfficer" />
+                  <input ng-model="formData.inheritDestinationGroupLoanOfficer" type="checkbox" [name]="'inherit'" [(ngModel)]="formData.inheritDestinationGroupLoanOfficer" />
                 </div>
               </div>
               <div class="form-group">

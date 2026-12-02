@@ -58,7 +58,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
                     class="control-label"
                     id="workingDay.value"
                     type="checkbox"
-                    [attr.name]="'day'" [name]="'day' + $index"
+                    [name]="'day' + $index"
                     [(ngModel)]="workingDay.value"
                     [attr.aria-label]="workingDay.code | translate"
                   />

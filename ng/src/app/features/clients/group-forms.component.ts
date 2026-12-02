@@ -148,7 +148,7 @@ interface WizardStep {
                   <div class="form-group">
                     <label class="control-label col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
                     <div class="col-sm-1">
-                      <input ng-model="formData.active" type="checkbox" id="active" [attr.name]="'active'" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="choice.set($event ? 1 : 0)" />
+                      <input ng-model="formData.active" type="checkbox" id="active" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="choice.set($event ? 1 : 0)" />
                     </div>
                     @if (choice() === 1) {
                       <label class="control-label col-sm-2 col-md-offset-4">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>

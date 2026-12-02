@@ -64,7 +64,7 @@ import { NgNumberPipe } from './s5-ui';
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.chargecalculation' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="chargeCalculationType" mifosNgOptions [compareWith]="eq" id="chargeCalculationType" [attr.name]="'chargeCalculationType'" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-control">
+                <select ng-model="chargeCalculationType" mifosNgOptions [compareWith]="eq" id="chargeCalculationType" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-control">
                   @for (o of chargeDetails()?.chargeCalculationTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
@@ -74,7 +74,7 @@ import { NgNumberPipe } from './s5-ui';
             <div class="form-group">
               <label class="control-label col-sm-2">{{ 'label.input.chargetimetype' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="chargeTimeType" mifosNgOptions [compareWith]="eq" id="chargeTimeType" [attr.name]="'chargeTimeType'" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-control">
+                <select ng-model="chargeTimeType" mifosNgOptions [compareWith]="eq" id="chargeTimeType" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-control">
                   @for (o of chargeDetails()?.chargeTimeTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
@@ -173,7 +173,7 @@ export class ClientChargeAddComponent implements OnInit {
           <div class="form-group">
             <label class="control-label col-sm-2">{{ 'label.input.transactiondate' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <input ng-model="paymentDate" sort type="text" mifosDatePop [attr.name]="'paymentDate'" [name]="'paymentDate'" [(ngModel)]="paymentDate" class="form-control" />
+              <input ng-model="paymentDate" sort type="text" mifosDatePop [name]="'paymentDate'" [(ngModel)]="paymentDate" class="form-control" />
             </div>
           </div>
           <div class="col-md-offset-3">

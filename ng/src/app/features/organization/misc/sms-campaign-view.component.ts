@@ -38,7 +38,7 @@ type CampaignCommand = 'activate' | 'close' | 'reactivate' | 'delete';
   preserveWhitespaces: true,
   imports: [FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT],
   template: `
-    <form #f="ngForm" [attr.name]="formName()" tabindex="-1" ngbAutofocus novalidate="" (submit)="$event.preventDefault()">
+    <form #f="ngForm" tabindex="-1" ngbAutofocus novalidate="" (submit)="$event.preventDefault()">
       <mifos-api-validate />
       <div class="modal-dialog">
         <div class="modal-header silver">
@@ -55,7 +55,7 @@ type CampaignCommand = 'activate' | 'close' | 'reactivate' | 'delete';
           <div>
             <label class="control-label col-sm-3" [attr.for]="inputId()">{{ dateLabel() | translate }}<span class="required">*</span></label>
             <div class="col-sm-4">
-              <input [id]="inputId()" [attr.name]="inputId()" [name]="inputId()" type="text" mifosDatePop [(ngModel)]="date" #d="ngModel" [minDate]="min" [maxDate]="max" class="form-control" required />
+              <input [id]="inputId()" [name]="inputId()" type="text" mifosDatePop [(ngModel)]="date" #d="ngModel" [minDate]="min" [maxDate]="max" class="form-control" required />
             </div>
             <div class="col-sm-4">
               <mifos-form-validate [control]="d.control" [submitted]="submitted" />

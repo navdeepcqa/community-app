@@ -595,7 +595,7 @@ export class CenterViewComponent implements OnInit {
               <div class="form-group">
                 <label class="control-label col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
                 <div class="col-sm-3">
-                  <input ng-model="formData.active" type="checkbox" id="active" [attr.name]="'active'" [name]="'active'" (ngModelChange)="choice.set($event ? 1 : 0)" [(ngModel)]="formData.active" />
+                  <input ng-model="formData.active" type="checkbox" id="active" [name]="'active'" (ngModelChange)="choice.set($event ? 1 : 0)" [(ngModel)]="formData.active" />
                 </div>
                 @if (choice() === 1) {
                   <div class="form-group">
@@ -625,7 +625,7 @@ export class CenterViewComponent implements OnInit {
                 <div class="col-sm-9 col-md-9">
                   <div class="row">
                     <div class="col-sm-4 col-md-4">
-                      <select ng-model="available" mifosNgOptions chosen="groups" [mifosChosen]="groups()" id="groupMembers" [attr.name]="'groupMembers'" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
+                      <select ng-model="available" mifosNgOptions chosen="groups" [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
                         <option class="displaynone" [ngValue]="null">{{ 'label.menu.selectgroup' | translate }}</option>
                         @for (g of groups(); track g.id) {
                           <option [ngValue]="g">{{ g.name }}</option>

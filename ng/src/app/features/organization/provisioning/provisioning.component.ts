@@ -228,7 +228,7 @@ export class ProvisioningViewComponent implements OnInit {
       </ul>
       <div class="card">
         <div class="content">
-          <form #f="ngForm" [attr.name]="isEdit() ? 'editeprovisioningcriteriaform' : 'createprovisioningcriteriaform'" novalidate="" class="form-horizontal" (ngSubmit)="submit(f)">
+          <form #f="ngForm" novalidate="" class="form-horizontal" (ngSubmit)="submit(f)">
             <mifos-api-validate />
             <fieldset>
               <div class="form-group">

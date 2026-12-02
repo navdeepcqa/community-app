@@ -147,3 +147,25 @@ export function nativeLegacyService(name: string, rootScope: Any, location: Any)
       return null;
   }
 }
+
+/**
+ * `tmhDynamicLocale.set(code)` replacement: loads `angular/i18n/locale_<code>.json` (generated from the same
+ * angular-locale_<code>.js files by ng/tools/locales-to-json.mjs) into the vendored core, so dates and numbers use the
+ * same locale data as before. Falls back to the built-in en-us data if the file is missing.
+ */
+export async function loadNgLocale(code: string, fetchJson: (url: string) => Promise<Any> = defaultFetchJson): Promise<void> {
+  const { setNgLocale } = await import('../shared/ng-core-lite');
+  try {
+    setNgLocale(await fetchJson(`angular/i18n/locale_${code}.json`));
+  } catch {
+    setNgLocale(null);
+  }
+}
+
+async function defaultFetchJson(url: string): Promise<Any> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${url}: ${response.status}`);
+  }
+  return response.json();
+}

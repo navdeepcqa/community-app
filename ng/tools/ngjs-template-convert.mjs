@@ -275,7 +275,7 @@ function convertAttr(rawName, value, attrs) {
       const opts = standalone ? ` [ngModelOptions]="{standalone: true}"` : '';
       // keep the original attribute (exact name and value) as plain HTML: existing UI tests locate fields by it,
       // e.g. select[ng-model='optlang'] or input[data-ng-model='searchText']
-      const legacyAttr = `${rawName}="${esc(val)}" `;
+      const legacyAttr = /[{}]/.test(val) ? '' : `${rawName}="${esc(val)}" `; // same rule as legacy-port/conv.js
       // deeper paths (`formDat[col].date`) may not exist yet: AngularJS reads them as undefined, Angular would throw
       if (accessDepth(val) >= 2) {
         return { out: legacyAttr + `[ngModel]="${esc(safeNav(val).replace(/\[/g, '?.['))}" (ngModelChange)="${esc(val)} = $event"` + opts, todo };

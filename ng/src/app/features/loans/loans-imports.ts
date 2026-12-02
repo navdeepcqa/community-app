@@ -1,5 +1,6 @@
 import { NumberFormatDirective } from '../organization/number-format.directive';
 import { LateValidateDirective } from '../../shared/late-validate.directive';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { NgjsPipe } from '../../shared/ngjs-pipes';
 import { StatusLookupPipe } from '../../shared/pipes';
@@ -18,6 +19,8 @@ import { UibTabDirective, UibTabsetComponent } from './uib-tabset.component';
  */
 export const LOANS_IMPORTS = [
   ...S3_IMPORTS,
+  // AngularJS option values (number:1, string:x, '' placeholder): existing ContextQA cases pick options by value
+  ...LEGACY_SELECT,
   TabsetComponent,
   TabDirective,
   CollapseDirective,

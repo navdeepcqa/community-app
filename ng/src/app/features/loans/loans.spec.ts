@@ -137,6 +137,27 @@ describe('S6 behaviour', () => {
     expect(req.request.body.rescheduleReasonComment).toBe('c');
   });
 
+  it('selects render AngularJS option values and keep typed model values (reschedule reason)', async () => {
+    const http = setup();
+    const fixture = TestBed.createComponent(RescheduleCreateComponent);
+    const c = fixture.componentInstance;
+    c.loanId = '3';
+    fixture.detectChanges();
+    http.match(() => true);
+    c.codes = [
+      { id: 17, name: 'Natural disaster' },
+      { id: 18, name: 'Job loss' },
+    ];
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const select = (fixture.nativeElement as HTMLElement).querySelector('select') as HTMLSelectElement;
+    expect([...select.options].map((o) => o.value)).toEqual(['', 'number:17', 'number:18']);
+    select.selectedIndex = 2;
+    select.dispatchEvent(new Event('change'));
+    expect(c.formData.rescheduleReasonId).toBe(18);
+  });
+
   it('new loan application posts /loans with the template type and dates', () => {
     const http = setup();
     const c = TestBed.createComponent(LoanCreateComponent).componentInstance;

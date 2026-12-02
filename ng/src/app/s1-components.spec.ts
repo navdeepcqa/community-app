@@ -10,7 +10,6 @@ import { LegacyBridgeService } from './core/legacy-bridge.service';
 import { OfficeTreeComponent, buildOfficeTree } from './features/offices/office-tree.component';
 import { OfficeViewComponent } from './features/offices/office-view.component';
 import { OfficesApi } from './features/offices/offices.api';
-import { S1_ROUTES, registerS1 } from './s1-registration';
 import { ApiValidateComponent } from './shared/api-validate.component';
 import { ChosenDirective } from './shared/chosen.directive';
 import { DatePopDirective } from './shared/date-pop.directive';
@@ -202,32 +201,6 @@ describe('LegacyBridgeService', () => {
     expect(rootScope.$broadcast).toHaveBeenCalledWith('evt', 1);
     expect(bridge.on('evt', () => undefined)()).toBe('off');
     expect(bridge.scopeOf(document.body)).toBeNull();
-  });
-});
-
-describe('registerS1', () => {
-  it('downgrades the components, registers the injector hook and overrides the S1 routes', () => {
-    const when = vi.fn();
-    const calls: string[] = [];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const module: any = {
-      run: vi.fn(() => module),
-      directive: vi.fn((name: string) => (calls.push(name), module)),
-      factory: vi.fn((name: string) => (calls.push(name), module)),
-      config: vi.fn((deps: unknown[]) => {
-        (deps[1] as (p: unknown) => void)({ when });
-        return module;
-      }),
-    };
-    registerS1({ module: () => module }, 'MifosX_Application', () => undefined);
-    expect(calls).toEqual(['mifosRoute', 'mifosLoginForm', 'mifosLoginResetPassword', 'ngLocalStorage', 'ngPermissions', 'ngSession']);
-    expect(module.run).toHaveBeenCalled();
-    expect(when.mock.calls.map((c) => c[0])).toEqual(S1_ROUTES.map((r) => r.path));
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const edit = when.mock.calls.find((c) => c[0] === '/editoffice/:id')![1] as any;
-    const scope: Record<string, unknown> = {};
-    new edit.controller[2](scope, { id: '5' });
-    expect(scope['routeId']).toBe('5');
   });
 });
 

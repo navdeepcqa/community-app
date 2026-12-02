@@ -42,8 +42,8 @@ test('refuses to patch twice', () => {
 });
 
 test('writes version.json with the build identity', () => {
-  assert.deepEqual(JSON.parse(versionJson('abc123', '22.3.0', '1.8.3')), {
-    app: 'mifos-community-app', commit: 'abc123', angular: '22.3.0', angularjs: '1.8.3', build: 'angular-cli',
+  assert.deepEqual(JSON.parse(versionJson('abc123', '22.3.0')), {
+    app: 'mifos-community-app', commit: 'abc123', angular: '22.3.0', hybrid: false, build: 'angular-cli',
   });
 });
 

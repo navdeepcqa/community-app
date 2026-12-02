@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ResourceFactory } from '../../core/resource-factory.service';
-import { S6_ROUTES } from '../../s6-registration';
+import { S6_ROUTES } from '../../route-tables';
 import { LoanActionsComponent } from './actions/loan-actions.component';
 import { LoanChargeAddComponent } from './charges/charge-add.component';
 import { LoanCreateComponent } from './create/loan-create.component';

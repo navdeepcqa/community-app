@@ -4,7 +4,7 @@ import { Component, TemplateRef, Type, inject, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ResourceFactory } from '../../core/resource-factory.service';
-import { S3_ROUTES } from '../../s3-registration';
+import { S3_ROUTES } from '../../route-tables';
 import { CodeAddComponent } from './codes/code-add.component';
 import { CodeEditComponent } from './codes/code-edit.component';
 import { DatatableCreateComponent } from './datatables/datatable-create.component';

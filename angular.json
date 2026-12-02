@@ -94,24 +94,6 @@
                 "glob": "{fontawesome.css,legacy-runtime.css}",
                 "input": "app/styles",
                 "output": "styles"
-              },
-              {
-                "glob": "**/*",
-                "input": "node_modules/ckeditor4",
-                "output": "bower_components/ckeditor",
-                "ignore": [
-                  "samples/**",
-                  "CHANGES.md",
-                  "README.md",
-                  "SECURITY.md",
-                  "composer.json",
-                  "bower.json"
-                ]
-              },
-              {
-                "glob": "dirPagination.tpl.html",
-                "input": "ng/vendor/angular-utils-pagination/0.9.1",
-                "output": "bower_components/angular-utils-pagination"
               }
             ],
             "polyfills": [
@@ -147,7 +129,7 @@
                 "inject": false
               },
               {
-                "input": "app/scripts/modules/chosen.jquery.min.js",
+                "input": "ng/vendor/chosen/1.0.0/chosen.jquery.min.js",
                 "bundleName": "scripts",
                 "inject": false
               },

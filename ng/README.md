@@ -1,10 +1,11 @@
-# Angular 22 hybrid shell for the Mifos X community app
+# Mifos X community app — Angular 22
 
-The repository root is an Angular 22 CLI workspace (`angular.json`, `package.json`). It serves the existing
-AngularJS 1.8.3 back-office app (`app/`) inside an Angular shell (`ng/src`) through `@angular/upgrade`'s
-`UpgradeModule`. Screens are migrated to Angular slice by slice (spec MIFOS-NG-MIGRATION §10).
+The repository root is an Angular 22 CLI workspace (`angular.json`, `package.json`). Since slice S10 the app is a
+standard standalone Angular application (`bootstrapApplication`, Angular Router with hash URLs). AngularJS,
+`@angular/upgrade`, ngRoute and the legacy `app/scripts/**` sources are gone. The migration history (slices S0–S9,
+spec MIFOS-NG-MIGRATION) is kept below for reference.
 
-## Build (slice S0b: Angular CLI only)
+## Build
 
 ```bash
 npm ci
@@ -14,39 +15,39 @@ npm run test:tools     # build-tool tests (node --test ng/tools/*.test.mjs)
 docker build --build-arg GIT_SHA=$(git rev-parse --short=8 HEAD) -t mifos-community-app .
 ```
 
-There is no Bower, Grunt, RequireJS, Compass or Ruby step. One build target produces the whole site:
-
 | Output | Source |
 |---|---|
-| `polyfills.js`, `main.js` | Angular shell (`ng/src/main.ts`, `ng/src/app`) |
-| `scripts.js` | Legacy libraries and `app/scripts/**` as ordered global scripts. The list lives in `ng/tools/legacy-scripts.mjs`; run `node ng/tools/legacy-scripts.mjs --write` after adding or removing a legacy source |
-| `styles.css` | `app/styles-dev/styles.scss`, compiled by the CLI with npm `bootstrap-sass`, `font-awesome` and `chosen-js` |
-| `views/`, `global-translations/`, `images/`, `fonts/`, `angular/`, `scripts/config/`, `styles/fontawesome.css`, `release.json` | Copied from `app/` at the same URLs |
-| `bower_components/ckeditor/`, `bower_components/angular-utils-pagination/dirPagination.tpl.html` | CKEditor 4 (npm `ckeditor4`) and the pagination template, at their old URLs |
-| `index.html`, `version.json` | `app/index.html`, stamped by `ng/tools/patch-legacy-index.mjs` (build marker, `?v=<sha>`, `version.json` with `"build": "angular-cli"`) |
+| `polyfills.js`, `main-*.js`, lazy `chunk-*.js` | The app (`ng/src/main.ts`, `ng/src/app`) |
+| `scripts.js` | Plain global libraries the ported screens still use: underscore 1.8.3, jQuery 2.2.1, Chosen 1.0.0 (`ng/vendor/chosen`), d3 3.3.13 and nvd3 1.1.15-beta (`ng/vendor`) |
+| `styles.css` | `app/styles-dev/styles.scss` (npm `bootstrap-sass` 3, `font-awesome`, `chosen-js` CSS) |
+| `styles/legacy-runtime.css` | The CSS AngularJS 1.8.3 and UI Bootstrap 1.3.2 used to inject at run time (`ng-hide`, UIB widgets), verbatim |
+| `views/`, `global-translations/`, `images/`, `fonts/`, `angular/i18n/locale_*.json`, `scripts/config/*.json`, `release.json` | Copied from `app/` at the same URLs |
+| `index.html`, `version.json` | `app/index.html`, stamped by `ng/tools/patch-legacy-index.mjs` (build marker, hashed bundle names, `version.json` with `"hybrid": false`) |
 
-The host page loads `polyfills.js` (zone.js), then `scripts.js`, then `main.js`. All three are deferred and run in
-document order, so AngularJS is evaluated after zone.js. The shell checks that `window.angular` and `window.mifosX`
-are present, hands AngularJS to `setAngularJSGlobal` and calls `UpgradeModule.bootstrap(document.documentElement,
-['MifosX_Application'])`.
+## Layout
 
-## Explicit dependency injection
+| Path | What |
+|---|---|
+| `src/main.ts`, `src/app/app.config.ts` | `bootstrapApplication(ShellComponent)`; providers (HttpClient + interceptors, ngx-translate, router with `withHashLocation()`); start-up (`startNative`: native legacy services, filters, locale, translations). |
+| `src/app/app.routes.ts`, `route-tables.ts`, `legacy-route-paths.ts` | One Angular route per legacy `#/` path (369, from the S1–S9 tables). Path and query parameters reach the screen as `routeParams`, like `$routeParams`; trailing-slash paths match with or without the slash; unknown paths show the 404 view. |
+| `src/app/shell/` | The application shell (top/left navigation, search, notifications, idle logout) ported from `index.html` + MainController/NotificationsController with the legacy-port runtime. |
+| `src/app/core/` | API config and interceptors, auth/session, permissions, translations, storage; `legacy-services.ts` + `native-services.ts` provide the AngularJS services the ported controllers call (`$http`, `$q`, `$timeout`, `$translate`, `$idle`, SessionManager, …) without AngularJS; `LegacyBridgeService` serves them by name. |
+| `src/app/shared/ng-core-lite.ts`, `ng-app-filters.ts` | Vendored angular.js 1.8.3 pieces (MIT): `$parse`, the built-in filters, `$locale`; the app's own filters. |
+| `src/app/features/` | The screens. Ported screens are `LegacyScreen` subclasses (`features/products/legacy-screen.ts`) whose `*.ctrl.ts` are the legacy controllers. |
 
-The CLI renames local identifiers when it bundles global scripts, so AngularJS cannot read injection names from
-function parameters. The legacy sources therefore carry explicit annotations (`['$log', function ($log) {…}]`,
-`Name.$inject = […]`):
+Libraries that are not on npm go under `ng/vendor/<name>/<version>/` with their licence (`ng/vendor/README.md`).
 
-- in S0b they were added once with `ng-annotate-patched -a`;
-- `ng/tools/annotate-legacy-di.mjs --write` adds them for controllers passed by reference (the `$uibModal`
-  dialogs), which ng-annotate does not follow.
+## Decisions taken in S10 (recommended options, recorded for the owner)
 
-`npm run test:tools` fails if a function the injector calls is left without annotations. New or changed legacy code
-must keep explicit annotations.
+See `factory/MIFOS-NG-MIGRATION/build-s10.md` §2. In short: Bootstrap 3 markup and CSS stay (D3 deferred, no visual
+change); jQuery, Chosen, underscore and d3/nvd3 stay as plain global libraries; nvd3 charts are drawn by the vendored
+angularjs-nvd3-directives code run natively (`LegacyChartComponent`), so the SVG is unchanged; dialogs close on
+navigation; the `window.onunload` logout is removed; routes whose view never existed render an empty page.
 
-## Libraries
+---
 
-Versions are unchanged from the Bower build. Most come from npm. The libraries listed in `ng/vendor/README.md` are
-vendored with their licences.
+The sections below describe the hybrid slices (S1–S9) as they were built. Mentions of ngRoute, `UpgradeModule`,
+`s*-registration.ts`, `legacy-loader.ts`, `app/scripts/**` or the `ng/tools/legacy-port` converter are historical.
 
 # Slice S1: migrated screens
 

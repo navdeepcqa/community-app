@@ -48,7 +48,8 @@ export class SelectUnknownDirective implements AfterViewChecked, OnDestroy {
       const v = map.has(o) ? map.get(o) : o.value;
       return this.accessor?.typedOptions.has(o) ? legacyHashKey(v) : `string:${v}`;
     };
-    const empty = value === null || value === undefined;
+    // Choosing the empty option (`value=""`) gives the model '' — AngularJS keeps that option selected.
+    const empty = value === null || value === undefined || value === '';
     let idx = empty ? opts.findIndex((o) => o.value === '') : -1;
     if (idx < 0 && !empty) {
       const want = legacyHashKey(value);

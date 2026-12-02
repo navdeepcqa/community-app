@@ -921,15 +921,15 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                       <img [class.ng-hide]="!client().imagePresent" [attr.src]="image() || null" alt="Avatar" (click)="showPicture()" [attr.title]="'label.zoom' | translate" />
                       <div class="btn-group-xs center">
                         <button type="button" class="btn btn-primary" (click)="uploadPic()" [mifosHasPermission]="'CREATE_CLIENTIMAGE'"
-                          [ngbTooltip]="'label.button.uploadpic' | translate">
+                          [ngbTooltip]="'label.button.uploadpic' | translate" [attr.uib-tooltip]="'label.button.uploadpic' | translate">
                           <i class="fa fa-upload"></i>
                         </button>
                         <button type="button" class="btn btn-primary" (click)="capturePic()" [mifosHasPermission]="'CREATE_CLIENTIMAGE'"
-                          [ngbTooltip]="'label.button.capturepic' | translate">
+                          [ngbTooltip]="'label.button.capturepic' | translate" [attr.uib-tooltip]="'label.button.capturepic' | translate">
                           <i class="fa fa-camera"></i>
                         </button>
                         <button type="button" class="btn btn-primary" [class.ng-hide]="!client().imagePresent" (click)="openModal(deletePicTpl)"
-                          [mifosHasPermission]="'DELETE_CLIENTIMAGE'" [ngbTooltip]="'label.button.deletepic' | translate">
+                          [mifosHasPermission]="'DELETE_CLIENTIMAGE'" [ngbTooltip]="'label.button.deletepic' | translate" [attr.uib-tooltip]="'label.button.deletepic' | translate">
                           <i class="fa fa-trash-o"></i>
                         </button>
                       </div>

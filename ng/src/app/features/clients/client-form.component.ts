@@ -12,6 +12,7 @@ import { PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { DIGITS_PATTERN, NAME_PATTERN, useLegacyFormat } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
+import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { DatatableEntry, buildDatatablesPayload, fieldType, initDatatableModels, updateColumnHeaders, useBlockUi } from './s5-forms';
@@ -57,7 +58,7 @@ const ADDRESS_FIELDS = [
   standalone: true,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, 
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, NgTrimDirective, 
     FormsModule,
     TranslatePipe,
     NgbTooltip,

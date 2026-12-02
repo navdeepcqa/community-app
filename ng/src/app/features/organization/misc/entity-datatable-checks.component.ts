@@ -14,6 +14,7 @@ import { openLegacyModal } from '../../../shared/legacy-modal';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { objectMatches } from '../cashmgmt/tellers.component';
 import { useSearchCriteria } from '../org-shared';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -25,7 +26,7 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, FormValidateComponent],
+  imports: [FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, FormValidateComponent, ...LEGACY_SELECT],
   template: `
     <form #f="ngForm" name="createdatatablecheckform" tabindex="-1" ngbAutofocus novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
       <mifos-api-validate />
@@ -175,7 +176,7 @@ export class DeleteDatatableCheckComponent {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent, ...LEGACY_SELECT],
   template: `
     <div class="col-md-12">
       <ul class="breadcrumb">

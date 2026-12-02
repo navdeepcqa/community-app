@@ -13,6 +13,7 @@ import { openLegacyModal } from '../../../shared/legacy-modal';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { DateFormatPipe } from '../../../shared/pipes';
 import { useLegacyFormat } from '../org-shared';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -35,7 +36,7 @@ type CampaignCommand = 'activate' | 'close' | 'reactivate' | 'delete';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent],
+  imports: [FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT],
   template: `
     <form #f="ngForm" [attr.name]="formName()" tabindex="-1" ngbAutofocus novalidate="" (submit)="$event.preventDefault()">
       <mifos-api-validate />
@@ -135,7 +136,7 @@ export class SmsCampaignDialogComponent {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective, PaginationComponent, DateFormatPipe],
+  imports: [FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective, PaginationComponent, DateFormatPipe, ...LEGACY_SELECT],
   template: `
     @let cd = campaign();
     @let status = cd?.campaignStatus?.value;

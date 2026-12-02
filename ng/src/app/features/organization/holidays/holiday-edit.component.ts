@@ -11,6 +11,7 @@ import { HasPermissionDirective } from '../../../shared/has-permission.directive
 import { OfficeOption, OrgLookupsApi } from '../org-lookups.api';
 import { cleanBody, useLegacyFormat } from '../org-shared';
 import { Holiday, HolidaysApi, ReschedulingRule } from './holidays.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /** Specific rescheduling rule ("reschedule to a specified date"), `scope.specificRescheduleType`. */
 export const SPECIFIC_RESCHEDULE = 2;
@@ -57,8 +58,7 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
     ApiValidateComponent,
     DatePopDirective,
     FormValidateComponent,
-    HasPermissionDirective,
-  ],
+    HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <ng-template #tree let-nodes>
       <ul>

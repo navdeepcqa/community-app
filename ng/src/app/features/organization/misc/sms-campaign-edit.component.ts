@@ -12,6 +12,7 @@ import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { cleanBody, useLegacyFormat } from '../org-shared';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -212,7 +213,7 @@ interface WizardStep {
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -668,7 +669,7 @@ export class SmsCampaignCreateComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

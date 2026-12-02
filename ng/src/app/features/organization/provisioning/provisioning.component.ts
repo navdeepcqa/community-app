@@ -13,6 +13,7 @@ import { openConfirm } from '../confirm-modal.component';
 import { NumberFormatDirective } from '../number-format.directive';
 import { useLegacyFormat, useSearchCriteria } from '../org-shared';
 import { ProvisioningApi } from './provisioning.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -38,7 +39,7 @@ export function orderByKey<T>(list: T[], key: string): T[] {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -217,7 +218,7 @@ export class ProvisioningViewComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective, NumberFormatDirective],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective, NumberFormatDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

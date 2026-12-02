@@ -10,6 +10,7 @@ import { HasPermissionDirective } from '../../../shared/has-permission.directive
 import { DateFormatPipe } from '../../../shared/pipes';
 import { useLegacyFormat } from '../org-shared';
 import { BULK_IMPORT_LINKS, BULK_IMPORT_SCREENS, BulkImportScreen } from './bulk-import.config';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -62,7 +63,7 @@ export class BulkImportHomeComponent {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, HasPermissionDirective, DateFormatPipe],
+  imports: [FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, HasPermissionDirective, DateFormatPipe, ...LEGACY_SELECT],
   template: `
     @let c = cfg();
     <div class="col-md-12">

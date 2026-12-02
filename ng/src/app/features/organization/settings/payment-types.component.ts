@@ -10,6 +10,7 @@ import { HasPermissionDirective } from '../../../shared/has-permission.directive
 import { openConfirm } from '../confirm-modal.component';
 import { cleanBody } from '../org-shared';
 import { PaymentType, SettingsApi } from './settings.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /** Route `#/viewpaymenttype/` (S2-R013). Port of viewpaymenttype.html + ViewPaymentTypeController.js. */
 @Component({
@@ -126,7 +127,7 @@ export class PaymentTypeListComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, ReactiveFormsModule, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective],
+  imports: [NgTrimDirective, ReactiveFormsModule, TranslatePipe, ApiValidateComponent, FormValidateComponent, HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

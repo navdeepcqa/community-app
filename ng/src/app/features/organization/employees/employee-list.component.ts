@@ -8,6 +8,7 @@ import { HasPermissionDirective } from '../../../shared/has-permission.directive
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { StatusLookupPipe, fieldContains, useSearchCriteria } from '../org-shared';
 import { Employee, EmployeesApi } from './employees.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /**
  * Route `#/employees` (S2-R002). Port of views/organization/employees.html + EmployeeController.js: name filter kept
@@ -19,7 +20,7 @@ import { Employee, EmployeesApi } from './employees.api';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective, PaginationComponent, StatusLookupPipe],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective, PaginationComponent, StatusLookupPipe, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

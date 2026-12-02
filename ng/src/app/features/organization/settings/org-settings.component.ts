@@ -9,6 +9,7 @@ import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { useLegacyFormat } from '../org-shared';
 import { Currency, Fund, PasswordPolicy, SettingsApi, WorkingDays } from './settings.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 const WEEK = [
   { name: 'MO', value: 'Monday', code: 'day.monday' },
@@ -32,7 +33,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective],
+  imports: [FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -136,7 +137,7 @@ export class WorkingDaysComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective],
+  imports: [FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -225,7 +226,7 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [FormsModule, TranslatePipe, NgbTypeahead, ApiValidateComponent, HasPermissionDirective],
+  imports: [FormsModule, TranslatePipe, NgbTypeahead, ApiValidateComponent, HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -383,7 +384,7 @@ export class CurrencyConfigComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

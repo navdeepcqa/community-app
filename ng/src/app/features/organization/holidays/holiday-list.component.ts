@@ -11,6 +11,7 @@ import { DateFormatPipe } from '../../../shared/pipes';
 import { OfficeOption, OrgLookupsApi } from '../org-lookups.api';
 import { fieldContains } from '../org-shared';
 import { Holiday, HolidaysApi } from './holidays.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /** AngularJS `orderBy:'fromDate'` on `[y, m, d]` arrays: compares `String(array)` case-insensitively, stable. */
 export function orderByFromDate(list: Holiday[]): Holiday[] {
@@ -30,7 +31,7 @@ export function orderByFromDate(list: Holiday[]): Holiday[] {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, ChosenDirective, HasPermissionDirective, PaginationComponent, DateFormatPipe],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, ChosenDirective, HasPermissionDirective, PaginationComponent, DateFormatPipe, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

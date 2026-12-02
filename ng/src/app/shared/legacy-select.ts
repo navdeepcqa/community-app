@@ -1,0 +1,181 @@
+import {
+  AfterViewChecked,
+  Directive,
+  DoCheck,
+  ElementRef,
+  HostListener,
+  Input,
+  OnDestroy,
+  Optional,
+  Host,
+  forwardRef,
+} from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+/**
+ * AngularJS-compatible `<select>` / `<option>` values for migrated screens.
+ *
+ * AngularJS (ngOptions / select with ngModel) renders option values as `<type>:<value>`, e.g. `number:1`,
+ * `string:abc`, `boolean:true`, `object:<hashKey>`, an empty placeholder as `""` and an unmatched model as `?`.
+ * Angular's built-in SelectControlValueAccessor renders `"<index>: <value>"` (`0: 1`) instead. The rendered value
+ * is not visible to users, but automation (the existing ContextQA regression: ~90 cases select options by value,
+ * e.g. `number:1` for Head Office) and any external tooling depend on it, so the migrated screens keep the
+ * AngularJS format. Selection, change events and model values behave as before; only the `value` attribute differs.
+ *
+ * Usage: import `LEGACY_SELECT` next to FormsModule/ReactiveFormsModule. The accessor is a custom value accessor, so
+ * Angular prefers it over the built-in one for the same select (no "more than one accessor" error).
+ */
+
+let objectSeq = 0;
+const objectKeys = new WeakMap<object, string>();
+
+/** AngularJS `hashKey`-style string for an option value. */
+export function legacyOptionValue(v: unknown): string {
+  if (v === null || v === undefined || v === '') {
+    return '';
+  }
+  switch (typeof v) {
+    case 'number':
+      return `number:${v}`;
+    case 'string':
+      return `string:${v}`;
+    case 'boolean':
+      return `boolean:${v}`;
+    case 'object': {
+      let key = objectKeys.get(v as object);
+      if (!key) {
+        key = `object:${++objectSeq}`;
+        objectKeys.set(v as object, key);
+      }
+      return key;
+    }
+    default:
+      return String(v);
+  }
+}
+
+function sameValue(a: unknown, b: unknown): boolean {
+  if (a === b) {
+    return true;
+  }
+  // AngularJS treats null/undefined/'' as the empty placeholder.
+  const empty = (x: unknown) => x === null || x === undefined || x === '';
+  return empty(a) && empty(b);
+}
+
+@Directive({
+  selector:
+    'select:not([multiple])[ngModel],select:not([multiple])[formControlName],select:not([multiple])[formControl]',
+  standalone: true,
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => LegacySelectValueAccessor), multi: true }],
+})
+export class LegacySelectValueAccessor implements ControlValueAccessor, AfterViewChecked {
+  /** Model value per rendered option element (raw `value` strings are used for options without ngValue). */
+  readonly options = new Map<HTMLOptionElement, unknown>();
+  value: unknown;
+  private onChange: (v: unknown) => void = () => {};
+  private onTouched: () => void = () => {};
+
+  constructor(private readonly el: ElementRef<HTMLSelectElement>) {}
+
+  @HostListener('change')
+  handleChange(): void {
+    const opt = this.el.nativeElement.selectedOptions[0];
+    const v = opt ? (this.options.has(opt) ? this.options.get(opt) : opt.value) : null;
+    this.value = v;
+    this.onChange(v);
+  }
+
+  @HostListener('blur')
+  handleBlur(): void {
+    this.onTouched();
+  }
+
+  writeValue(v: unknown): void {
+    this.value = v;
+    this.sync();
+  }
+
+  registerOnChange(fn: (v: unknown) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.el.nativeElement.disabled = disabled;
+  }
+
+  ngAfterViewChecked(): void {
+    // Angular's built-in accessor still exists on the element (NgSelectOption writes through it when options
+    // change); re-assert the selection that matches our model after each check.
+    this.sync();
+  }
+
+  register(opt: HTMLOptionElement, v: unknown): void {
+    this.options.set(opt, v);
+  }
+
+  unregister(opt: HTMLOptionElement): void {
+    this.options.delete(opt);
+  }
+
+  sync(): void {
+    const sel = this.el.nativeElement;
+    const opts = Array.from(sel.options);
+    const idx = opts.findIndex((o) => sameValue(this.options.has(o) ? this.options.get(o) : o.value, this.value));
+    if (sel.selectedIndex !== idx) {
+      sel.selectedIndex = idx;
+    }
+  }
+}
+
+@Directive({ selector: 'option', standalone: true })
+export class LegacyOption implements DoCheck, OnDestroy {
+  private hasNgValue = false;
+  private model: unknown;
+  private raw: string | null = null;
+
+  constructor(
+    private readonly el: ElementRef<HTMLOptionElement>,
+    @Optional() @Host() private readonly select: LegacySelectValueAccessor | null,
+  ) {}
+
+  @Input()
+  set ngValue(v: unknown) {
+    this.hasNgValue = true;
+    this.model = v;
+    this.select?.register(this.el.nativeElement, v);
+    this.apply();
+  }
+
+  @Input()
+  set value(v: unknown) {
+    this.raw = v === null || v === undefined ? '' : String(v);
+    if (!this.hasNgValue) {
+      this.select?.register(this.el.nativeElement, this.raw);
+    }
+    this.apply();
+  }
+
+  ngDoCheck(): void {
+    // The built-in NgSelectOption sets `"<index>: <value>"` whenever its own input changes; keep ours.
+    this.apply();
+  }
+
+  ngOnDestroy(): void {
+    this.select?.unregister(this.el.nativeElement);
+  }
+
+  private apply(): void {
+    const want = this.hasNgValue ? legacyOptionValue(this.model) : this.raw;
+    if (want !== null && this.el.nativeElement.value !== want) {
+      this.el.nativeElement.value = want;
+    }
+  }
+}
+
+/** Import next to FormsModule / ReactiveFormsModule in migrated screens. */
+export const LEGACY_SELECT = [LegacySelectValueAccessor, LegacyOption] as const;

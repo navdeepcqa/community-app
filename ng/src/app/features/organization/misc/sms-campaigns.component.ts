@@ -8,6 +8,7 @@ import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { fieldContains, useSearchCriteria } from '../org-shared';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -21,7 +22,7 @@ import { fieldContains, useSearchCriteria } from '../org-shared';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

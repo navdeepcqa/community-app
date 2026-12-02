@@ -13,6 +13,7 @@ import { DateFormatPipe } from '../../../shared/pipes';
 import { OfficeOption, OrgLookupsApi } from '../org-lookups.api';
 import { cleanBody, useLegacyFormat } from '../org-shared';
 import { CashMgmtApi, Teller } from './cashmgmt.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /** AngularJS `filter:text` on whole objects: case-insensitive substring on any primitive value, nested too. */
 export function objectMatches(value: unknown, text: string): boolean {
@@ -44,7 +45,7 @@ export const TELLER_STATUSES = [
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective, PaginationComponent, DateFormatPipe],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective, PaginationComponent, DateFormatPipe, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -240,7 +241,7 @@ export class TellerViewComponent implements OnInit {
     ChosenDirective,
     DatePopDirective,
     FormValidateComponent,
-    HasPermissionDirective,
+    HasPermissionDirective, ...LEGACY_SELECT
   ],
   template: `
     <div class="content-container">

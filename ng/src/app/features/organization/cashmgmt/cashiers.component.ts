@@ -17,6 +17,7 @@ import { cleanBody, useLegacyFormat } from '../org-shared';
 import { SettingsApi } from '../settings/settings.api';
 import { CashMgmtApi, Cashier } from './cashmgmt.api';
 import { objectMatches } from './tellers.component';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /** ViewCashiersForTellerController.compare: every own property of x equals y (so equal dates show once). */
 export function sameDate(x: unknown, y: unknown): boolean {
@@ -32,7 +33,7 @@ export function sameDate(x: unknown, y: unknown): boolean {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective, DateFormatPipe],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective, DateFormatPipe, ...LEGACY_SELECT],
   template: `
     @let data = cashiersForTeller();
     <div class="content-container">
@@ -288,7 +289,7 @@ export class CashierViewComponent implements OnInit {
     ChosenDirective,
     DatePopDirective,
     FormValidateComponent,
-    HasPermissionDirective,
+    HasPermissionDirective, ...LEGACY_SELECT
   ],
   template: `
     @let t = template();
@@ -518,7 +519,7 @@ export class CashierEditComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent, DateFormatPipe],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, HasPermissionDirective, PaginationComponent, DateFormatPipe, ...LEGACY_SELECT],
   template: `
     @let s = summary();
     <div class="content-container">
@@ -677,7 +678,7 @@ export class CashierTransactionsComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, ReactiveFormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective, DateFormatPipe, NumberFormatDirective],
+  imports: [NgTrimDirective, ReactiveFormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective, DateFormatPipe, NumberFormatDirective, ...LEGACY_SELECT],
   template: `
     @let t = template();
     <div class="content-container">

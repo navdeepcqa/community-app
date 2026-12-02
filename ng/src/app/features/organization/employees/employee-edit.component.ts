@@ -11,6 +11,7 @@ import { HasPermissionDirective } from '../../../shared/has-permission.directive
 import { OfficeOption, OrgLookupsApi } from '../org-lookups.api';
 import { DIGITS_PATTERN, NAME_PATTERN, cleanBody, useLegacyFormat } from '../org-shared';
 import { EmployeesApi } from './employees.api';
+import { LEGACY_SELECT } from '../../../shared/legacy-select';
 
 /**
  * Routes `#/createemployee/` (S2-R005) and `#/editemployee/:id` (S2-R004). Port of createemployee.html,
@@ -30,8 +31,7 @@ import { EmployeesApi } from './employees.api';
     ChosenDirective,
     DatePopDirective,
     FormValidateComponent,
-    HasPermissionDirective,
-  ],
+    HasPermissionDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

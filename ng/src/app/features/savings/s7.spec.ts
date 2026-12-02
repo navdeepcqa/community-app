@@ -9,7 +9,8 @@ import { CollapseDirective, TypeaheadDirective, ngjsFilterMatch } from './legacy
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { SAVINGS_IMPORTS } from './savings-imports';
-import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { LegacyOption } from '../../shared/legacy-select';
+import { SAVINGS_SELECT, SavingsSelectValueAccessor } from './legacy-select-unknown';
 
 describe('S7 route table', () => {
   it('covers all 49 appendix A routes, each on a registered lazy screen with all route params', () => {
@@ -159,12 +160,15 @@ describe('UI Bootstrap ports', () => {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, LEGACY_SELECT],
+  imports: [CommonModule, FormsModule, SAVINGS_SELECT],
   template: `<select id="sel" [ngModel]="v ?? null" (ngModelChange)="v = $event" [ngModelOptions]="{ standalone: true }">
-    <option [ngValue]="null">Select one</option><option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option></select>`,
+    <option [ngValue]="null">Select one</option><option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option></select>
+    <select id="noempty" [ngModel]="w" (ngModelChange)="w = $event" [ngModelOptions]="{ standalone: true }">
+    <option *ngFor="let o of opts" [ngValue]="o.id">{{ o.name }}</option></select>`,
 })
 class SelHostComponent {
   v: unknown = undefined;
+  w: unknown = undefined;
   opts = [
     { id: 1, name: 'Head Office' },
     { id: 'x', name: 'Text' },
@@ -172,10 +176,9 @@ class SelHostComponent {
 }
 
 describe('S7 screens use AngularJS-format select option values', () => {
-  it('SAVINGS_IMPORTS carries LEGACY_SELECT', () => {
-    for (const d of LEGACY_SELECT) {
-      expect(SAVINGS_IMPORTS).toContain(d);
-    }
+  it('SAVINGS_IMPORTS carries the AngularJS-compatible select (S2 option directive + unknown-aware accessor)', () => {
+    expect(SAVINGS_IMPORTS).toContain(LegacyOption);
+    expect(SAVINGS_IMPORTS).toContain(SavingsSelectValueAccessor);
   });
 
   it('a ported select renders number:/string: values, the empty option as "", and keeps typed model values', async () => {
@@ -189,5 +192,37 @@ describe('S7 screens use AngularJS-format select option values', () => {
     sel.value = 'number:1';
     sel.dispatchEvent(new Event('change'));
     expect(f.componentInstance.v).toBe(1);
+  });
+
+  it('adds AngularJS\'s "?" unknown option when the model matches nothing (and removes it once it does)', async () => {
+    TestBed.configureTestingModule({ imports: [SelHostComponent], providers: [provideZonelessChangeDetection()] });
+    const f = TestBed.createComponent(SelHostComponent);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const el = f.nativeElement as HTMLElement;
+    const sel = el.querySelector('#sel') as HTMLSelectElement;
+    const noempty = el.querySelector('#noempty') as HTMLSelectElement;
+    // empty model + empty option → empty option selected, no unknown option
+    expect([...sel.options].map((o) => o.value)).toEqual(['', 'number:1', 'string:x']);
+    // empty model without an empty option → unknown option first and selected
+    expect([...noempty.options].map((o) => o.value)).toEqual(['?', 'number:1', 'string:x']);
+    expect(noempty.selectedIndex).toBe(0);
+    // unmatched non-empty model → unknown option, even with an empty option
+    const g = TestBed.createComponent(SelHostComponent);
+    g.componentInstance.v = 99;
+    g.detectChanges();
+    await g.whenStable();
+    await new Promise((r) => setTimeout(r));
+    g.detectChanges();
+    const sel99 = (g.nativeElement as HTMLElement).querySelector('#sel') as HTMLSelectElement;
+    expect([...sel99.options].map((o) => o.value)).toEqual(['?', '', 'number:1', 'string:x']);
+    expect(sel99.selectedIndex).toBe(0);
+    // the user picks a real option → unknown option removed, typed model
+    noempty.value = 'string:x';
+    noempty.dispatchEvent(new Event('change'));
+    f.detectChanges();
+    expect(f.componentInstance.w).toBe('x');
+    expect([...noempty.options].map((o) => o.value)).toEqual(['number:1', 'string:x']);
   });
 });

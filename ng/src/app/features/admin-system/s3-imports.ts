@@ -6,6 +6,7 @@ import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NGJS_PIPES } from '../../shared/ngjs-pipes';
 import { NgjsMaxlengthDirective, NgjsMinlengthDirective } from '../../shared/ngjs-validators';
 import { PaginationComponent } from '../../shared/pagination.component';
@@ -24,6 +25,8 @@ export const S3_IMPORTS = [
   UpperCasePipe,
   LowerCasePipe,
   FormsModule,
+  // AngularJS option values (number:1, string:x, '' placeholder, '?') — existing ContextQA cases select by value
+  ...LEGACY_SELECT,
   TranslatePipe,
   ApiValidateComponent,
   ChosenDirective,

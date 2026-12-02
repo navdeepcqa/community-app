@@ -69,7 +69,7 @@
                     <tr>
                         <td colspan="8">
                             <div class="pull-right">
-                                <input type="checkbox" [checked]="isHideDeletedGuarantorsCheckboxChecked" (change)="hideDeletedGuarantors = $any($event.target).checked ? true : ''; updateCheckBoxStatus()">&nbsp;&nbsp;
+                                <input data-ng-model="hideDeletedGuarantors" type="checkbox" [checked]="isHideDeletedGuarantorsCheckboxChecked" (change)="hideDeletedGuarantors = $any($event.target).checked ? true : ''; updateCheckBoxStatus()">&nbsp;&nbsp;
                                 <label class="control-label">{{ 'label.input.hide.deleted.guarantor' | translate }}</label>&nbsp;&nbsp;
                             </div>
                         </td>

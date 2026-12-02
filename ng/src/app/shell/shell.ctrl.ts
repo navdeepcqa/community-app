@@ -149,8 +149,16 @@ export function MainController(scope, location, sessionManager, translate, $root
             });
 
             // Log out the user when the window/tab is closed.
-            // S10: the legacy window.onunload logout is removed (production-quality fix, build-s10.md §2.5): a reload keeps
-            // the session, as AC-10 expects, instead of logging out depending on timing.
+            // Kept exactly as the legacy MainController for parity: existing ContextQA cases rely on a fresh page load
+            // landing on the login form. Keeping the session across reloads is a documented candidate improvement
+            // (build-s10.md §2.5), opt-in only via window.mifosConfig.keepSessionOnReload = true.
+            if (!((window as any).mifosConfig && (window as any).mifosConfig.keepSessionOnReload)) {
+                window.onunload = function () {
+                    scope.logout();
+                    $idle.unwatch();
+                    scope.started = false;
+                };
+            }
 
             scope.start = function (session) {
                 if (session) {

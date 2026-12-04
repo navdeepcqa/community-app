@@ -26,7 +26,7 @@
 	            <label class="col-form-label text-sm-end col-sm-2" for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
 
 	            <div class="col-sm-3">
-	                <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" [ngModel]="formData?.firstname" (ngModelChange)="formData.firstname = $event" class="form-control" required [pattern]="namePattern" late-Validate />
+	                <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" [ngModel]="formData?.firstname" (ngModelChange)="formData.firstname = $event" class="form-control" required [mifosRegexPattern]="namePattern" late-Validate />
 	            </div>
 	            <div class="col-sm-3">
                   <span [class.ng-hide]="!(createuserform?.controls?.['firstname']?.invalid && createuserform?.controls?.['firstname']?.dirty)">
@@ -41,7 +41,7 @@
 	            <label class="col-form-label text-sm-end col-sm-2" for="lastname">{{ 'label.input.lastname' | translate }}<span class="required">*</span></label>
 
 	            <div class="col-sm-3">
-	                <input ng-model="formData.lastname" type="text" id="lastname" name="lastname" [ngModel]="formData?.lastname" (ngModelChange)="formData.lastname = $event" class="form-control" required [pattern]="namePattern" late-Validate />
+	                <input ng-model="formData.lastname" type="text" id="lastname" name="lastname" [ngModel]="formData?.lastname" (ngModelChange)="formData.lastname = $event" class="form-control" required [mifosRegexPattern]="namePattern" late-Validate />
 	            </div>
 	            <div class="col-sm-3">
                   <span [class.ng-hide]="!(createuserform?.controls?.['lastname']?.invalid && createuserform?.controls?.['lastname']?.dirty)">

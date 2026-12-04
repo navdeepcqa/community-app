@@ -30,8 +30,9 @@ export class ReportViewComponent implements OnInit {
 
   ngOnInit(): void {
     this.api.get(this.id).subscribe((data) => {
-      this.report = data;
-      this.noncoreReport = data.coreReport == true ? false : true;
+      // An empty response body arrives as null (the AngularJS resource gave an empty object): render the blank report.
+      this.report = data ?? undefined;
+      this.noncoreReport = data?.coreReport == true ? false : true;
     });
   }
 

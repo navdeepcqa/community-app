@@ -6,6 +6,7 @@ import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
+import { RegexPatternDirective } from '../../shared/regex-pattern.directive';
 import { DIGITS_PATTERN, useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
@@ -26,7 +27,7 @@ import { NavigationService } from '../../core/navigation.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, HasPermissionDirective, RegexPatternDirective],
   template: `
     <form #f="ngForm" name="editclientform" novalidate="" class="content-container" (ngSubmit)="rcSubmit(f)">
       <ul class="breadcrumb">
@@ -131,7 +132,7 @@ import { NavigationService } from '../../core/navigation.service';
           <div class="row mb-3">
             <label class="col-form-label text-sm-end col-sm-2" for="mobileNo">{{ 'label.input.mobilenumber' | translate }}</label>
             <div class="col-sm-3">
-              <input ng-model="formData.mobileNo" id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [pattern]="digitsPattern" class="form-control" />
+              <input ng-model="formData.mobileNo" id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [mifosRegexPattern]="digitsPattern" class="form-control" />
             </div>
             <div class="col-sm-2">
               <span [class.ng-hide]="!(f.controls['mobileNo']?.invalid && f.controls['mobileNo']?.dirty)">

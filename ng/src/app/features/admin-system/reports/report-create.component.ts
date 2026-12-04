@@ -26,8 +26,8 @@ export class ReportCreateComponent implements OnInit {
 
   ngOnInit(): void {
     this.api.template().subscribe((data) => {
-      this.reportdetail = data;
-      this.formData.reportType = data.allowedReportTypes?.[0];
+      this.reportdetail = data ?? {};
+      this.formData.reportType = data?.allowedReportTypes?.[0];
     });
   }
 

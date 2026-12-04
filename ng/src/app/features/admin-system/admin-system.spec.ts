@@ -12,6 +12,9 @@ import { DatatableCreateComponent } from './datatables/datatable-create.componen
 import { RoleViewComponent } from './roles/role-view.component';
 import { S3_SCREENS } from './screens';
 import { UserCreateComponent } from './users/user-create.component';
+import { ReportViewComponent } from './reports/report-view.component';
+import { ReportEditComponent } from './reports/report-edit.component';
+import { ReportCreateComponent } from './reports/report-create.component';
 import { NavigationService } from '../../core/navigation.service';
 import { TemplateDialogService } from '../../shared/template-dialog.service';
 
@@ -112,6 +115,40 @@ describe('S3 behaviour', () => {
     const req = http.expectOne('/fineract-provider/api/v1/users');
     expect(req.request.body.roles).toEqual(['2']);
     req.flush({ resourceId: 5 });
+  });
+
+  it('view report with an empty response body renders blank without throwing (viewreport/209)', () => {
+    const http = setup();
+    const fixture = TestBed.createComponent(ReportViewComponent);
+    fixture.componentInstance.id = '209';
+    fixture.detectChanges();
+    expect(() => http.expectOne('/fineract-provider/api/v1/reports/209').flush(null)).not.toThrow();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.noncoreReport).toBe(true);
+    expect(fixture.nativeElement.querySelector('h3').textContent.trim()).toBe('');
+  });
+
+  it('view report keeps the core/non-core delete rule for a real body', () => {
+    const http = setup();
+    const fixture = TestBed.createComponent(ReportViewComponent);
+    fixture.componentInstance.id = '1';
+    fixture.detectChanges();
+    http.expectOne('/fineract-provider/api/v1/reports/1').flush({ id: 1, reportName: 'Core', coreReport: true });
+    fixture.detectChanges();
+    expect(fixture.componentInstance.noncoreReport).toBe(false);
+    expect(fixture.nativeElement.querySelector('h3').textContent.trim()).toBe('Core');
+  });
+
+  it('edit and create report tolerate an empty response body', () => {
+    const http = setup();
+    const edit = TestBed.createComponent(ReportEditComponent);
+    edit.componentInstance.id = '209';
+    edit.detectChanges();
+    expect(() => http.expectOne((r) => r.url.includes('/reports/209')).flush(null)).not.toThrow();
+    expect(edit.componentInstance.reportdetail.reportParameters).toEqual([]);
+    const create = TestBed.createComponent(ReportCreateComponent);
+    create.detectChanges();
+    expect(() => http.expectOne('/fineract-provider/api/v1/reports/template').flush(null)).not.toThrow();
   });
 
   it('role view groups permissions and shows the "special" group first', () => {

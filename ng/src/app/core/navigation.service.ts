@@ -20,7 +20,19 @@ export class NavigationService {
   private readonly router = inject(Router);
 
   go(path: string): void {
-    void this.router.navigateByUrl(path.startsWith('/') ? path : '/' + path);
+    // ngRoute ignored a trailing slash in `$location.path('/a/b/')` for routes declared without one (the screens above pass
+    // `…/actions/allocate/`); Angular's router would not match it. Drop it from the path part and keep the query string;
+    // the trailing-slash parity handler puts it back for the routes the original declared with a slash.
+    const q = path.indexOf('?');
+    let p = q >= 0 ? path.slice(0, q) : path;
+    const query = q >= 0 ? path.slice(q) : '';
+    if (!p.startsWith('/')) {
+      p = '/' + p;
+    }
+    if (p.length > 1 && p.endsWith('/')) {
+      p = p.slice(0, -1);
+    }
+    void this.router.navigateByUrl(p + query);
   }
 
   navigate(path: string, search?: SearchParams): void {

@@ -14,6 +14,7 @@ import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.direc
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
+import { RegexPatternDirective } from '../../shared/regex-pattern.directive';
 import { DatatableEntry, buildDatatablesPayload, fieldType, initDatatableModels, updateColumnHeaders, useBlockUi } from './s5-forms';
 import { NavigationService } from '../../core/navigation.service';
 
@@ -67,6 +68,7 @@ const ADDRESS_FIELDS = [
     FormValidateComponent,
     HasPermissionDirective,
     PrettifyDataTableColumnPipe,
+    RegexPatternDirective,
   ],
   template: `
     <div class="content-container">
@@ -152,7 +154,7 @@ const ADDRESS_FIELDS = [
                         <label class="col-form-label text-sm-end col-sm-2" for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-3">
                           <input ng-model="formData.firstname" type="text" id="firstname" name="firstname" [(ngModel)]="formData.firstname" class="form-control" required
-                            [pattern]="namePattern" />
+                            [mifosRegexPattern]="namePattern" />
                         </div>
                         <div class="col-sm-2">
                           <span [class.ng-hide]="!(f.controls['firstname']?.invalid && f.controls['firstname']?.dirty)">
@@ -167,7 +169,7 @@ const ADDRESS_FIELDS = [
                         <label class="col-form-label text-sm-end col-sm-2" for="middlename">{{ 'label.input.middlename' | translate }}</label>
                         <div class="col-sm-3">
                           <input ng-model="formData.middlename" type="text" id="middlename" name="middlename" [(ngModel)]="formData.middlename" class="form-control"
-                            [pattern]="namePattern" />
+                            [mifosRegexPattern]="namePattern" />
                         </div>
                         <div class="col-sm-2">
                           <span [class.ng-hide]="!(f.controls['middlename']?.invalid && f.controls['middlename']?.dirty)">
@@ -189,7 +191,7 @@ const ADDRESS_FIELDS = [
                         </label>
                         <div class="col-sm-3">
                           <input ng-model="formData.lastname" type="text" id="lastname" name="lastname" [(ngModel)]="formData.lastname" class="form-control"
-                            [pattern]="namePattern" required />
+                            [mifosRegexPattern]="namePattern" required />
                         </div>
                         <div class="col-sm-2">
                           <span [class.ng-hide]="!(f.controls['lastname']?.invalid && f.controls['lastname']?.dirty)">
@@ -206,7 +208,7 @@ const ADDRESS_FIELDS = [
                         <label class="col-form-label text-sm-end col-sm-2" for="fullname">{{ 'label.input.fullname' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-3">
                           <input type="text" id="fullname" name="fullname" [(ngModel)]="formData.fullname" class="form-control"
-                            [pattern]="namePattern" required />
+                            [mifosRegexPattern]="namePattern" required />
                         </div>
                         <div class="col-sm-2">
                           <mifos-form-validate [control]="f.controls['fullname']" [submitted]="attempted()" />
@@ -216,7 +218,7 @@ const ADDRESS_FIELDS = [
                     <div class="row mb-3">
                       <label class="col-form-label text-sm-end col-sm-2" for="mobileNo">{{ 'label.input.mobilenumber' | translate }}</label>
                       <div class="col-sm-3">
-                        <input ng-model="formData.mobileNo" type="text" id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [pattern]="digitsPattern" class="form-control" />
+                        <input ng-model="formData.mobileNo" type="text" id="mobileNo" name="mobileNo" [(ngModel)]="formData.mobileNo" [mifosRegexPattern]="digitsPattern" class="form-control" />
                       </div>
                       <div class="col-sm-2">
                         <span [class.ng-hide]="!(f.controls['mobileNo']?.invalid && f.controls['mobileNo']?.dirty)">

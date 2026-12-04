@@ -1,13 +1,13 @@
 <div class="content-container" xmlns="http://www.w3.org/1999/html">
     <ul class="breadcrumb">
-        <li><a href="#/{{ fromPath }}/{{ fromPathId }}">{{ ('label.heading.' +fromPath) | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.onholdtransaction') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/{{ fromPath }}/{{ fromPathId }}">{{ ('label.heading.' +fromPath) | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.onholdtransaction') | translate }}</li>
     </ul>
     <mifos-api-validate />
     <div class="card">
         <div class="toolbar"></div>
-        <form *ngFor="let transaction of (transactions?.currentPageItems) | fmtLimitTo:1; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" name="onholdtransactionform" novalidate="" class="form-horizontal" #onholdtransactionform="ngForm">
-            <fieldset>
+        <form *ngFor="let transaction of (transactions?.currentPageItems) | fmtLimitTo:1; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" name="onholdtransactionform" novalidate="" class="row mx-0" #onholdtransactionform="ngForm">
+            <fieldset class="row mx-0 px-0">
                 <label class="col-sm-2" [class.ng-hide]="!(fromPath === 'viewsavingaccount')">{{ ('label.heading.clientname') | translate }}:</label>
                 <div class="col-sm-3" [class.ng-hide]="!(fromPath === 'viewsavingaccount')">{{ transaction?.savingsClientName }}</div>
                 <label class="col-sm-2" [class.ng-hide]="!(fromPath === 'viewsavingaccount')">{{ ('label.heading.savingsaccountno') | translate }}:</label>
@@ -19,7 +19,7 @@
             </fieldset>
             <label class="col-sm-3">{{ ('label.heading.listonholdtransaction') | translate }}</label>
 
-            <div [class.ng-hide]="!(transactions)" class="marginbuttontop25px">
+            <div [class.ng-hide]="!(transactions)" class="marginbuttontop25px px-0">
                 <table class="table">
                     <thead>
 

@@ -5,7 +5,7 @@ import { openLegacyModal } from './legacy-modal';
 
 /**
  * `$uibModal.open({templateUrl: 'x.html', controller: …})` for the screens, on the shared dialog mechanism
- * (`shared/legacy-modal.ts`: ng-bootstrap with Bootstrap 3 classes). The dialog content stays the legacy markup, kept
+ * (`shared/legacy-modal.ts` on ng-bootstrap). The dialog content stays the legacy markup, kept
  * in an `<ng-template #tpl_x let-m>` of the screen; the legacy modal controller's functions are passed as the template
  * context (`m.delete()`, `m.cancel()`).
  */

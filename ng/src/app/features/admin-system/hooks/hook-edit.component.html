@@ -1,9 +1,9 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-            <li><a href="#/hooks">{{ 'label.anchor.managehooks' | translate }}</a></li>
-            <li><a href="#/viewhook/{{ hookId }}">{{ hook?.name }}</a></li>
-            <li class="active">{{ 'label.anchor.edithook' | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/hooks">{{ 'label.anchor.managehooks' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/viewhook/{{ hookId }}">{{ hook?.name }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.edithook' | translate }}</li>
         </ul>
     <div class="card">
         <div class="content">
@@ -11,19 +11,19 @@
                 <h4>{{ 'label.heading.edithook' | translate }}</h4>
             </div>
             <br />
-            <form name="edithookform" novalidate="" class="form-horizontal" (ngSubmit)="edithookform.valid && (submit())" #edithookform="ngForm">
+            <form name="edithookform" novalidate="" (ngSubmit)="edithookform.valid && (submit())" #edithookform="ngForm">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                 <fieldset>
-                    <div class="form-group">
-                    <label class="control-label col-sm-2">{{ 'label.input.hooktemplate' | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.hooktemplate' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input ng-model="formData.name" type="text" id="templateName" name="templateName" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" class="form-control" required late-Validate disabled="disabled" />
                         </div>
                     </div>
 
-                    <div class="form-group">
-                    <label class="control-label col-sm-2" for="displayname">{{ 'label.input.displayname' | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="displayname">{{ 'label.input.displayname' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input ng-model="formData.displayName" type="text" id="displayname" name="displayname" [ngModel]="formData?.displayName" (ngModelChange)="formData.displayName = $event" class="form-control" required late-Validate />
@@ -33,16 +33,16 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                    <label class="control-label col-sm-2">{{ 'label.input.active' | translate }}</label>
+                    <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.active' | translate }}</label>
                         <div class="col-sm-3">
                             <input ng-model="formData.isActive" type="checkbox" [ngModel]="formData?.isActive" (ngModelChange)="formData.isActive = $event" [ngModelOptions]="{standalone: true}" />
                         </div>
                     </div>
 
-                    <div class="form-group" *ngFor="let s of template?.schema; let $index = index; let $first = first; let $last = last">
-                    <label class="control-label col-sm-2" *ngIf="s?.optional">{{ s?.fieldName }}</label>
-                    <label class="control-label col-sm-2" *ngIf="s?.optional == false">{{ s?.fieldName }} <span class="required">*</span></label>
+                    <div class="row mb-3" *ngFor="let s of template?.schema; let $index = index; let $first = first; let $last = last">
+                    <label class="col-form-label text-sm-end col-sm-2" *ngIf="s?.optional">{{ s?.fieldName }}</label>
+                    <label class="col-form-label text-sm-end col-sm-2" *ngIf="s?.optional == false">{{ s?.fieldName }} <span class="required">*</span></label>
                         <div class="col-sm-3" [ngSwitch]="'' + (s?.fieldType)" *ngIf="s?.optional">
                             <input ng-model="schemaInputs[$index]" *ngSwitchCase="'string'" type="text" id="{{ s?.fieldName }}" name="{{ s?.fieldName }}" [attr.name]="s?.fieldName" class="form-control" [ngModel]="schemaInputs?.[$index]" (ngModelChange)="schemaInputs[$index] = $event" />
                             <input ng-model="schemaInputs[$index]" *ngSwitchCase="'password'" type="password" id="{{ s?.fieldName }}" name="{{ s?.fieldName }}" [attr.name]="s?.fieldName" class="form-control" [ngModel]="schemaInputs?.[$index]" (ngModelChange)="schemaInputs[$index] = $event" />
@@ -55,34 +55,34 @@
                         </div>
                     </div>
 
-                    <div class="form-group" [class.ng-hide]="!(showUgdTemplatesDropdown)">
-                        <label class="control-label col-sm-2">{{ 'label.input.ugdtemplate' | translate }}</label>
+                    <div class="row mb-3" [class.ng-hide]="!(showUgdTemplatesDropdown)">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.ugdtemplate' | translate }}</label>
                         <div class="col-sm-3">
-                            <select ng-model="ugdTemplate" [ngModel]="(ugdTemplate) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="ugdTemplate = $event" [compareWith]="sameOption"><option *ngIf="ugdUnknown()" [ngValue]="ugdTemplate" legacyUnknown></option>
+                            <select ng-model="ugdTemplate" [ngModel]="(ugdTemplate) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="ugdTemplate = $event" [compareWith]="sameOption"><option *ngIf="ugdUnknown()" [ngValue]="ugdTemplate" legacyUnknown></option>
                                 <option style="display:none" value="">{{ 'label.selectugdtemplate' | translate }}</option>
                             <option *ngFor="let ugdTemplate of ugdTemplates | fmtFilter:filterText" [ngValue]="ugdTemplate">{{ ugdTemplate?.name }}</option></select>
                         </div>
                     </div>
 
                     <hr />
-                    <div class="form-group">
-                    <label class="control-label col-sm-2" for="events">{{ 'label.input.events' | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="events">{{ 'label.input.events' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-2">
-                            <select ng-model="grouping" [ngModel]="(grouping) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="grouping = $event; resetActions()" class="form-control" [compareWith]="sameOption">
+                            <select ng-model="grouping" [ngModel]="(grouping) ?? null" [ngModelOptions]="{standalone: true}" (ngModelChange)="grouping = $event; resetActions()" class="form-select" [compareWith]="sameOption">
                                 <option style="display:none" value="">{{ 'label.selectgrouping' | translate }}</option>
                             <option *ngFor="let grouping of groupings" [ngValue]="grouping">{{ grouping?.name }}</option></select>
                         </div>
                         <div class="col-sm-2">
-                            <select ng-model="entity" [ngModel]="(entity) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="entity = $event; changeEntity(entity!.name)" [compareWith]="sameOption">
+                            <select ng-model="entity" [ngModel]="(entity) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="entity = $event; changeEntity(entity!.name)" [compareWith]="sameOption">
                                 <option style="display:none" value="">{{ 'label.selectentity' | translate }}</option>
                             <option *ngFor="let entity of grouping?.entities" [ngValue]="entity">{{ entity?.name }}</option></select>
                         </div>
                         <div class="col-sm-2">
-                            <select ng-model="action" [ngModel]="(action) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="action = $event" [compareWith]="sameOption">
+                            <select ng-model="action" [ngModel]="(action) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="action = $event" [compareWith]="sameOption">
                                 <option style="display:none" value="">{{ 'label.selectaction' | translate }}</option>
                             <option *ngFor="let action of entity?.actions" [ngValue]="action">{{ action }}</option></select>
                         </div>
-                        <a (click)="addEvent(); null" class="btn btn-primary"><i class="fa fa-plus "></i></a>
+                        <a (click)="addEvent(); null" class="btn btn-primary col-auto"><i class="fa fa-plus "></i></a>
                     </div>
 
                     <table class="table" width="100%" [class.ng-hide]="!(events?.length>0)">
@@ -97,9 +97,9 @@
                         </tr>
                     </tbody></table>
 
-                    <div class="col-md-offset-3">
+                    <div class="offset-md-3">
                         <a id="cancel" href="#/viewhook/{{ hookId }}">
-                            <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                            <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                         </a>
                         <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_HOOK'">{{ 'label.button.save' | translate }}</button>
                     </div>

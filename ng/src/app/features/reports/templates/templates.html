@@ -1,6 +1,6 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li class="active">{{ ('label.anchor.templates') | translate }}</li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.templates') | translate }}</li>
     </ul>
     <div class="card">
         <div class="toolbar">
@@ -13,7 +13,7 @@
                     <input [mifosAutofocus]="true" (keyup)="onFilter()" type="text" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [(ngModel)]="filterText" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <div class="col-sm-2 col-md-2">
-                    <a href="#/createtemplate" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_TEMPLATE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createtemplate') | translate }}</a>
+                    <a href="#/createtemplate" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_TEMPLATE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createtemplate') | translate }}</a>
                 </div>
             </div>
         </div>

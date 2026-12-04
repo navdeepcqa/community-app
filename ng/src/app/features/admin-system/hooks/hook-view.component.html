@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/hooks">{{ 'label.anchor.managehooks' | translate }}</a></li>
-        <li class="active">{{ hook?.displayName }}</li>
+        <li class="breadcrumb-item"><a href="#/hooks">{{ 'label.anchor.managehooks' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ hook?.displayName }}</li>
     </ul>
 
     <ng-template #tpl_deletehook let-m>
@@ -11,7 +11,7 @@
         <div class="modal-body ">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <br>
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>
@@ -24,7 +24,7 @@
             <div class="row">
                 <div class="col-md-6"></div>
                 <div class="col-md-6">
-                    <div class="pull-right">
+                    <div class="float-end">
                         <a href="#/edithook/{{ hook?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_HOOK'">
                             <i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.edit' | translate }}
                         </a>

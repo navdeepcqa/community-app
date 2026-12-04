@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewstandinginstruction/{{ details?.id }}">{{ details?.name }}</a></li>
-        <li class="active">{{ ('label.heading.transactionhistory') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewstandinginstruction/{{ details?.id }}">{{ details?.name }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.heading.transactionhistory') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -9,15 +9,15 @@
                 <h4>{{ ('label.heading.standinginstructionhistory') | translate }}</h4>
             </div>  
             <mifos-api-validate />
-            <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true">
+            <form name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true">
                     <fieldset>
-                    <div class="form-group">
+                    <div class="row mb-3">
                         <label class="col-sm-2" for="fromAccountId">
                         {{ ('label.heading.fromaccount') | translate }}</label>
                         <div class="col-sm-3">
                             {{ details?.fromAccount?.accountNo }}({{ details?.fromAccountType?.value }})
                         </div>
-                        <div class="form-group">
+                        <div class="row mb-3 px-0">
                              <label class="col-sm-1" for="fromAccountId">
                              {{ ('label.heading.toaccount') | translate }}</label>
                              <div class="col-sm-3">
@@ -25,7 +25,7 @@
                              </div>
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="row mb-3">
                         <label class="col-sm-2" for="fromAccountId">{{ ('label.heading.destination') | translate }}</label>
                         <div class="col-sm-3">
                             {{ details?.toClient?.displayName }}

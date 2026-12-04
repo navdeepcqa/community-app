@@ -1,21 +1,21 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li *ngIf="savingaccountdetails?.groupName"><a href="#/viewgroup/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
+        <li *ngIf="savingaccountdetails?.groupName" class="breadcrumb-item"><a href="#/viewgroup/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
         </li>
-        <li *ngIf="savingaccountdetails?.clientName"><a href="#/viewclient/{{ savingaccountdetails?.clientId }}">{{ savingaccountdetails?.clientName }}</a>
+        <li *ngIf="savingaccountdetails?.clientName" class="breadcrumb-item"><a href="#/viewclient/{{ savingaccountdetails?.clientId }}">{{ savingaccountdetails?.clientName }}</a>
         </li>
-        <li class="active">{{ savingaccountdetails?.savingsProductName }}({{ savingaccountdetails?.accountNo }})</li>
+        <li class="active breadcrumb-item">{{ savingaccountdetails?.savingsProductName }}({{ savingaccountdetails?.accountNo }})</li>
     </ul>
-    <div class="card">
-        <div class="">
+    <div class="card row mx-0">
+        <div class="row mx-0 px-0">
             <br>
-            <div class="span gray-head">
+            <div class="span gray-head px-0">
           <span style="margin-left: 10px;font-size:24px">
                 <strong><i class="fa fa-stop {{ (savingaccountdetails?.status?.code) | statusLookup }}"></i>&nbsp;{{ savingaccountdetails?.depositProductName }}(#{{ savingaccountdetails?.accountNo }})</strong>
           </span>
             </div>
             <div class="col-md-12 primarydiv">
-                <div class="pull-right btn-group">
+                <div class="float-end btn-group">
                     <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="btn btn-primary"><i class="fa {{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
                     <span uib-dropdown [class.ng-hide]="!(buttons?.options)" class="btn-group dropdown">
                   <a uib-dropdown-toggle class="btn btn-primary dropdown-toggle">
@@ -24,7 +24,7 @@
                   </a>
                   <ul class="dropdown dropdown-menu">
                       <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="fa {{ button?.icon }}">
-                          <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null">{{ ('label.'+button?.name) | translate }}</a>
+                          <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
                       </li>
                   </ul>
               </span>
@@ -37,7 +37,7 @@
             <h3>{{ ('label.heading.currentBalance') | translate }}: {{ savingaccountdetails?.currency?.displaySymbol }} {{ (savingaccountdetails?.summary?.accountBalance) | fmtNumber }}</h3>
             <h3>{{ ('label.heading.availableBalance') | translate }}: {{ savingaccountdetails?.currency?.displaySymbol }} {{ (savingaccountdetails?.availableBalance) | fmtNumber }}</h3>
         </div>
-        <div class="row" style="margin-left:-1px;margin-right: 1px;">
+        <div class="row px-0" style="margin-left:-1px;margin-right: 1px;">
             <div class="col-md-6">
                 <table class="table table-bordered table-striped" [class.ng-hide]="!(!savingaccountdetails?.status?.rejected && !savingaccountdetails?.status?.submittedAndPendingApproval)">
                     <tbody><tr>
@@ -176,7 +176,7 @@
                 </tbody></table>
             </div>
         </div>
-        <div class="paddedleft" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
+        <div class="paddedleft px-0" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
             <br>
             <div mifosTabset class="scrollable" tabset-name="recurringAccountDetails" scrollable>
                 <ng-template mifosTab heading="{{ (heading) | translate }}">
@@ -437,8 +437,8 @@
                     <br>
                     <label><strong>{{ savingdatatable?.registeredTableName }}</strong></label>
                     <span [class.ng-hide]="!(choice)">
-                <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger pull-right" (click)="deleteAll(savingdatatable.registeredTableName, savingaccountdetails!.id!); null"><i class="fa fa-trash "></i>{{ ('label.button.deleteall') | translate }}</a>
-                <span [class.ng-hide]="!(!datatabledetails?.isData || datatabledetails?.isMultirow)" class="pull-right ">
+                <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger float-end" (click)="deleteAll(savingdatatable.registeredTableName, savingaccountdetails!.id!); null"><i class="fa fa-trash "></i>{{ ('label.button.deleteall') | translate }}</a>
+                <span [class.ng-hide]="!(!datatabledetails?.isData || datatabledetails?.isMultirow)" class="float-end">
                   <a href="#/makedatatableentry/{{ savingdatatable?.registeredTableName }}/{{ savingaccountdetails?.id }}" class="btn btn-primary"><i class="fa fa-plus "></i>{{ ('label.button.add') | translate }}</a>
                 </span>
             </span>

@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.managedatatables' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.managedatatables' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -12,7 +12,7 @@
                     <input ng-model="filterText" type="text" [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
                 </div>
                 <div class="col-md-6">
-                    <a href="#/createdatatable" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_DATATABLE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createdatatable' | translate }}</a>
+                    <a href="#/createdatatable" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_DATATABLE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createdatatable' | translate }}</a>
                 </div>
             </div>
             <hr />

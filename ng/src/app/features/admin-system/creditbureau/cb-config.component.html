@@ -1,9 +1,9 @@
 <div class="content-container">
 
         <ul class="breadcrumb">
-            <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-            <li><a href="#/externalservices">{{ 'label.anchor.externalServices' | translate }}</a></li>
-            <li class="active">{{ 'label.anchor.viewCreditBureauSummary' | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/externalservices">{{ 'label.anchor.externalServices' | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.viewCreditBureauSummary' | translate }}</li>
         </ul>
     <legend> {{ 'label.anchor.creditbureauconfiguration' | translate }}</legend>
     <div class="card">
@@ -11,27 +11,27 @@
 
             <br />
 
-            <form name="creditbureauconfigform" novalidate="" class="form-horizontal" (ngSubmit)="creditbureauconfigform.valid && (submit())" #creditbureauconfigform="ngForm">
+            <form name="creditbureauconfigform" novalidate="" (ngSubmit)="creditbureauconfigform.valid && (submit())" #creditbureauconfigform="ngForm">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <fieldset>
 
 
-                <div class="form-group">
-        <label class="control-label col-sm-2">{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>:&nbsp;</label>
+                <div class="row mb-3">
+        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                     <div class="col-sm-3">
-    <select ng-model="creditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" required class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="sameOption"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
+    <select ng-model="creditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" required class="form-select" (ngModelChange)="creditBureauId = $event" [compareWith]="sameOption"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
                     </div>
                     <div class="col-sm-3">
                         <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
                     </div>
                 </div>
 
-            <div class="form-group">
+            <div class="row mb-3">
                 <div class="col-sm-3">
-                    <a id="creditcheck" class="btn btn-default" (click)="submit(); null">{{ 'label.button.submit' | translate }}</a>
+                    <a id="creditcheck" class="btn btn-outline-secondary" (click)="submit(); null">{{ 'label.button.submit' | translate }}</a>
 
-                    <button type="reset" (click)="cancel(); null" class="btn btn-default">{{ 'label.button.cancel' | translate }}
+                    <button type="reset" (click)="cancel(); null" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}
                     </button>
 
                 </div>

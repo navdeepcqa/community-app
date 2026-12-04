@@ -27,15 +27,15 @@ interface UserData {
     </div>
     <mifos-api-validate />
     <br />
-    <div class="modal-body form-horizontal">
-      <div class="form-group">
-        <label class="control-label col-sm-4" for="password">{{ 'label.input.password' | translate }}<span class="required">*</span></label>
+    <div class="modal-body">
+      <div class="row mb-3">
+        <label class="col-form-label text-sm-end col-sm-4" for="password">{{ 'label.input.password' | translate }}<span class="required">*</span></label>
         <div class="col-sm-5">
           <input type="password" id="password" class="form-control" (input)="set('password', $event)" />
         </div>
       </div>
-      <div class="form-group">
-        <label class="control-label col-sm-4" for="repeatPassword">{{ 'label.input.repeatpassword' | translate }}<span class="required">*</span></label>
+      <div class="row mb-3">
+        <label class="col-form-label text-sm-end col-sm-4" for="repeatPassword">{{ 'label.input.repeatpassword' | translate }}<span class="required">*</span></label>
         <div class="col-sm-5">
           <input type="password" id="repeatPassword" class="form-control" (input)="set('repeatPassword', $event)" />
         </div>
@@ -87,7 +87,7 @@ export class ChangePasswordComponent {
           <div class="row">
             <div class="col-md-6"></div>
             <div class="col-md-6">
-              <div class="pull-right">
+              <div class="float-end">
                 <a href="#/admin/roles" [mifosHasPermission]="'READ_ROLE'" class="btn btn-primary ng-binding">{{ 'label.button.viewpermissions' | translate }}</a>
                 <button type="button" class="btn btn-primary" (click)="updatePassword()">
                   <i class="fa fa-cog "></i>

@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewshareaccount/{{ accountId }}">{{ ('label.anchor.viewshareaccount') | translate }}</a></li>
-        <li class="active">{{ action }}</li>
+        <li class="breadcrumb-item"><a href="#/viewshareaccount/{{ accountId }}">{{ ('label.anchor.viewshareaccount') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ action }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -9,11 +9,11 @@
                 <h4>{{ (title) | translate }}</h4>
             </div>
             <br>
-            <form name="shareccountactionform" novalidate="" class="form-horizontal" #shareccountactionform="ngForm" (ngSubmit)="attempted['shareccountactionform'] = true; shareccountactionform.valid && (submit())">
+            <form name="shareccountactionform" novalidate="" #shareccountactionform="ngForm" (ngSubmit)="attempted['shareccountactionform'] = true; shareccountactionform.valid && (submit())">
                 <mifos-api-validate />
                 <fieldset>
-                    <div class="form-group" [class.ng-hide]="!(showPendingShares)">
-                        <table class="table width100">
+                    <div class="row mb-3" [class.ng-hide]="!(showPendingShares)">
+                        <table class="table width100 px-0">
                             <tbody><tr class="graybg">
                                 <th>{{ ('label.heading.transactiondate') | translate }}</th>
                                 <th>{{ ('label.heading.totalshares') | translate }}</th>
@@ -39,8 +39,8 @@
                     </div>
 
 
-                    <div *ngIf="showDateField" class="form-group">
-                        <label class="control-label col-sm-2" for="modelName">{{ (labelName) | translate }}<span class="required">*</span></label>
+                    <div *ngIf="showDateField" class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="modelName">{{ (labelName) | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input id="{{ modelName }}" type="text" name="DateField" sort mifosDatePop min="minDate" max="restrictDate" class="form-control" required mifosLateValidate ng-model="formData[modelName]" [ngModel]="formData?.[modelName!]" (ngModelChange)="formData[modelName!] = $event">
@@ -51,8 +51,8 @@
                     </div>
 
                     <div *ngIf="requestedShares">
-                        <div class="form-group">
-                            <label class="control-label col-sm-2" for="requestedShares">{{ ('label.input.totalnumberofshares') | translate }}<span class="required">*</span></label>
+                        <div class="row mb-3">
+                            <label class="col-form-label text-sm-end col-sm-2" for="requestedShares">{{ ('label.input.totalnumberofshares') | translate }}<span class="required">*</span></label>
 
                             <div class="col-sm-3">
                                 <input id="requestedShares" type="text" name="requestedShares" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.requestedShares" [ngModel]="formData?.requestedShares" (ngModelChange)="formData.requestedShares = $event" />
@@ -61,8 +61,8 @@
                                 <mifos-form-validate [control]="shareccountactionform?.controls?.['requestedShares'] ?? null" [submitted]="!!(attempted['shareccountactionform'] || shareccountactionform?.submitted)" />
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="control-label col-sm-2" for="unitprice">{{ ('label.input.todaysprice') | translate }}<span class="required">*</span>({{ shareaccountdetails?.currency?.displaySymbol }})</label>
+                        <div class="row mb-3">
+                            <label class="col-form-label text-sm-end col-sm-2" for="unitprice">{{ ('label.input.todaysprice') | translate }}<span class="required">*</span>({{ shareaccountdetails?.currency?.displaySymbol }})</label>
 
                             <div class="col-sm-3">
                                 <input id="unitprice" type="text" name="unitprice" disabled class="form-control" mifosNumberFormat required late-Validate ng-model="formData.unitPrice" [ngModel]="formData?.unitPrice" (ngModelChange)="formData.unitPrice = $event" />
@@ -72,40 +72,40 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group" [class.ng-hide]="!(showNoteField)">
-                        <label class="control-label col-sm-2" for="note">{{ ('label.input.note') | translate }}</label>
+                    <div class="row mb-3" [class.ng-hide]="!(showNoteField)">
+                        <label class="col-form-label text-sm-end col-sm-2" for="note">{{ ('label.input.note') | translate }}</label>
 
                         <div class="col-sm-3">
                             <textarea rows="2" id="note" class="form-control" ng-model="formData.note" [ngModel]="formData?.note" (ngModelChange)="formData.note = $event" [ngModelOptions]="{ standalone: true }"></textarea>
                         </div>
                     </div>
 
-                    <div class="form-group" [class.ng-hide]="!(showAmountField)">
-                        <label class="control-label col-sm-2">{{ (labelName) | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3" [class.ng-hide]="!(showAmountField)">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ (labelName) | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input type="text" id="amount" class="form-control" ng-model="formData.amount" [ngModel]="formData?.amount" (ngModelChange)="formData.amount = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
 
-                    <div class="form-group" [class.ng-hide]="!(paymentDatefield)">
-                        <label class="control-label col-sm-2" for="modelName">{{ ('label.input.paymentdate') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3" [class.ng-hide]="!(paymentDatefield)">
+                        <label class="col-form-label text-sm-end col-sm-2" for="modelName">{{ ('label.input.paymentdate') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input id="{{ modelName }}" type="text" sort mifosDatePop class="form-control" ng-model="formData[modelName]" [ngModel]="formData?.[modelName!]" (ngModelChange)="formData[modelName!] = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
 
-                    <div class="form-group" [class.ng-hide]="!(showDelete || waiveCharge || inactivateCharge)">
-                        <label class="control-label col-sm-2">{{ ('label.areyousure') | translate }}</label>
+                    <div class="row mb-3" [class.ng-hide]="!(showDelete || waiveCharge || inactivateCharge)">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.areyousure') | translate }}</label>
                     </div>
-                    <div class="col-md-offset-3" [class.ng-hide]="!(showDelete)">
-                        <button type="reset" (click)="submit(); null" [mifosHasPermission]="'{{taskPermissionName}}'" class="btn btn-default">{{ ('label.button.confirm') | translate }}</button>
+                    <div class="offset-md-3" [class.ng-hide]="!(showDelete)">
+                        <button type="reset" (click)="submit(); null" [mifosHasPermission]="'{{taskPermissionName}}'" class="btn btn-outline-secondary">{{ ('label.button.confirm') | translate }}</button>
                         <button type="submit" (click)="cancel(); null" class="btn btn-primary">{{ ('label.button.cancel') | translate }}</button>
                     </div>
 
-                    <div class="col-md-offset-3" [class.ng-hide]="showDelete">
-                        <button id="cancel" (click)="cancel(); null" class="btn btn-default">{{ ('label.button.cancel') | translate }}</button>
+                    <div class="offset-md-3" [class.ng-hide]="showDelete">
+                        <button id="cancel" (click)="cancel(); null" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</button>
                         <button id="save" type="submit" [mifosHasPermission]="'{{taskPermissionName}}'" class="btn btn-primary">{{ ('label.button.save') | translate }}</button>
                     </div>
                 </fieldset>

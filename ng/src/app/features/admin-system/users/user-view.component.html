@@ -1,25 +1,25 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/users">{{ 'label.anchor.users' | translate }}</a></li>
-        <li class="active">{{ user?.firstname }}&nbsp;{{ user?.lastname }}</li>
+        <li class="breadcrumb-item"><a href="#/users">{{ 'label.anchor.users' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ user?.firstname }}&nbsp;{{ user?.lastname }}</li>
     </ul>
     <ng-template #tpl_password let-m>
         <div class="modal-header silver">
             <h3 class="bolder">{{ 'label.heading.changepassword' | translate }}</h3>
         </div>
 
-        <div class="modal-body form-horizontal">
+        <div class="modal-body">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <br>
-            <div class="form-group">
-                <label class="control-label col-sm-4" for="password">{{ 'label.input.password' | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-4" for="password">{{ 'label.input.password' | translate }}</label>
 
                 <div class="col-sm-5">
                     <input ng-model="formData.password" type="password" id="password" [ngModel]="formData?.password" (ngModelChange)="formData.password = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
                 </div>
             </div>
-            <div class="form-group">
-                <label class="control-label col-sm-4" for="repeatPassword">{{ 'label.input.repeatpassword' | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-4" for="repeatPassword">{{ 'label.input.repeatpassword' | translate }}</label>
 
                 <div class="col-sm-5">
                     <input ng-model="formData.repeatPassword" type="password" id="repeatPassword" [ngModel]="formData?.repeatPassword" (ngModelChange)="formData.repeatPassword = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
@@ -28,7 +28,7 @@
         </div>
 
         <div class="modal-footer silver">
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.save(); null">{{ 'label.button.save' | translate }}</button>
         </div>
     </ng-template>
@@ -39,13 +39,13 @@
         <div class="modal-body ">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <br>
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>
-    <div class="card well">
-        <div class="pull-right">
-            <div class="form-group">
+    <div class="card card-body mb-4">
+        <div class="float-end">
+            <div class="mb-3">
                 <a href="#/edituser/{{ user?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_USER'"><i class="fa fa-edit "></i>
                     {{ 'label.button.edit' | translate }}</a>
                 <button type="button" (click)="deleteuser(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_USER'">

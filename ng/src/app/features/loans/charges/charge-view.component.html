@@ -1,7 +1,7 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-            <li class="active">{{ 'label.anchor.viewcharge' | translate }}({{ charge?.name }})</li>
+            <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.viewcharge' | translate }}({{ charge?.name }})</li>
         </ul>
     <ng-template #tpl_deletecharge let-m>
         <div class="modal-header silver">
@@ -18,13 +18,13 @@
         <div class="content">
             <div class="toolbar">
                 <h4>{{ 'label.anchor.viewcharge' | translate }}</h4>
-                <div class="pull-right btn-group" [class.ng-hide]="!(showEditButtons)">
+                <div class="float-end btn-group" [class.ng-hide]="!(showEditButtons)">
                     <a href="#/loan/{{ loanId }}/editcharge/{{ chargeId }}" class="btn btn-primary btn-sm" [mifosHasPermission]="'UPDATE_LOANCHARGE'"><i class="fa fa-edit "></i> {{ 'label.button.edit' | translate }}</a>
                     <button type="button" (click)="deleteCharge(); null" class="btn btn-danger btn-sm" [mifosHasPermission]="'DELETE_LOANCHARGE'"><i class="fa fa-trash "></i>{{ 'label.button.delete' | translate }}
                     </button>
                 </div>
             </div>
-            <div class="form-horizontal">
+            <div>
                 <table width="100%">
                     <tbody><tr>
                         <td width="20%">{{ 'label.heading.name' | translate }}</td>

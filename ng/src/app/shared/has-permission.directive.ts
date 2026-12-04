@@ -4,7 +4,7 @@ import { PermissionService } from '../core/permission.service';
 
 /**
  * BR-3: `[mifosHasPermission]="'CREATE_OFFICE'"` shows or hides the element exactly like the legacy `has-permission`
- * attribute (jQuery show/hide, `!` negates) and re-evaluates on the `permissionsChanged` event.
+ * attribute (the legacy jQuery show/hide, i.e. `display: none`; `!` negates) and re-evaluates on the legacy `permissionsChanged` event.
  */
 @Directive({ selector: '[mifosHasPermission]', standalone: true })
 export class HasPermissionDirective implements OnInit, OnDestroy {

@@ -1,14 +1,14 @@
 <div class="content-container">
 <div id="viewlptop"></div>
 		<ul class="breadcrumb">
-		    <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-		    <li><a href="#/recurringdepositproducts">{{ ('label.anchor.recurringdepositproducts') | translate }}</a></li>
-		    <li class="active">{{ depositproduct?.name }}</li>
+		    <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+		    <li class="breadcrumb-item"><a href="#/recurringdepositproducts">{{ ('label.anchor.recurringdepositproducts') | translate }}</a></li>
+		    <li class="active breadcrumb-item">{{ depositproduct?.name }}</li>
 		</ul>
 <div class="card">
     <div class="content">
     <legend>
-        <div class="pull-right">
+        <div class="float-end">
             <div class="btn-group">
                 <a href="#/editrecurringdepositproduct/{{ depositproduct?.id }}" class="btn btn-primary"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
             </div>
@@ -152,7 +152,7 @@
     </tr>
     <tr>
         <td colspan="4">
-            <div class="pull-right">
+            <div class="float-end">
                 <a href="#/interestratecharts/{{ depositproduct?.id }}/{{ depositproduct?.name }}/recurringdepositproduct">{{ ('label.anchor.interestratechartviewedit') | translate }}</a>
             </div>
         </td>
@@ -291,7 +291,7 @@
     <tr>
         <td colspan="3">
         </td>
-        <td class="pull-right">
+        <td class="float-end">
             <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
         </td>
     </tr>

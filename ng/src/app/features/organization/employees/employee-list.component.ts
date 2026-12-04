@@ -24,8 +24,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.manageemployees' | translate }}&nbsp;&nbsp;</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.manageemployees' | translate }}&nbsp;&nbsp;</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -43,7 +43,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 />
               </div>
               <div class="col-md-6">
-                <div class="pull-right">
+                <div class="float-end">
                   <a href="#/createemployee" class="btn btn-primary" [mifosHasPermission]="'CREATE_STAFF'"
                     ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createemployee' | translate }}</a
                   >
@@ -55,7 +55,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
             </div>
             <br />
             <div class="row">
-              <div class="pull-right">
+              <div class="float-end row mx-0 px-0 ms-auto">
                 <div class="col-md-12">
                   <form>
                     <input

@@ -39,9 +39,9 @@ export function sameDate(x: unknown, y: unknown): boolean {
     @let data = cashiersForTeller();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.cashiers' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.cashiers' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -61,7 +61,7 @@ export function sameDate(x: unknown, y: unknown): boolean {
             <div class="col-sm-6">
               <a
                 [attr.href]="'#/tellers/' + (data?.tellerId ?? '') + '/createCashierForTeller'"
-                class="btn btn-primary pull-right"
+                class="btn btn-primary float-end"
                 [mifosHasPermission]="'CREATE_CASHIERS_FOR_TELLER'"
                 ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createcashier' | translate }}</a
               >
@@ -106,7 +106,7 @@ export function sameDate(x: unknown, y: unknown): boolean {
                       (click)="transactions(data.tellerId, cashier.id)"
                       [attr.aria-label]="'label.button.viewtransaction' | translate"
                     >
-                      <i class="fa fa-list-ol fa fa-small"></i>
+                      <i class="fa fa-list-ol fa-small"></i>
                     </button>
                     <button
                       id="allocate"
@@ -115,7 +115,7 @@ export function sameDate(x: unknown, y: unknown): boolean {
                       [mifosHasPermission]="'ALLOCATECASHIER_TELLER'"
                       (click)="go(data.tellerId, cashier.id, '/actions/allocate/')"
                     >
-                      <i class="fa fa-level-down fa fa-small"></i>{{ 'label.button.cashier.allocatefunds' | translate }}
+                      <i class="fa fa-level-down fa-small"></i>{{ 'label.button.cashier.allocatefunds' | translate }}
                     </button>
                     <button
                       id="settle"
@@ -124,7 +124,7 @@ export function sameDate(x: unknown, y: unknown): boolean {
                       [mifosHasPermission]="'SETTLECASHIER_TELLER'"
                       (click)="go(data.tellerId, cashier.id, '/actions/settle/')"
                     >
-                      <i class="fa fa-level-up fa fa-small"></i>{{ 'label.button.cashier.settlefunds' | translate }}
+                      <i class="fa fa-level-up fa-small"></i>{{ 'label.button.cashier.settlefunds' | translate }}
                     </button>
                     <button
                       id="view"
@@ -203,17 +203,17 @@ export class CashierListComponent implements OnInit {
     @let cashier = data();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item">
           <a [attr.href]="'#/tellers/' + (cashier?.tellerId ?? '') + '/cashiers'">{{ 'label.heading.cashmgmt.cashierName' | translate }}</a>
         </li>
-        <li class="active">{{ cashier?.staffName }}</li>
+        <li class="active breadcrumb-item">{{ cashier?.staffName }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="toolbar">
             <h4>{{ 'label.heading.cashmgmt.cashierName' | translate }} : {{ cashier?.staffName }}</h4>
-            <div class="pull-right">
+            <div class="float-end">
               <div class="btn-group">
                 <a
                   [attr.href]="'#/tellers/' + (cashier?.tellerId ?? '') + '/editcashier/' + (cashier?.id ?? '')"
@@ -296,39 +296,39 @@ export class CashierViewComponent implements OnInit {
     @let t = template();
     <div [class]="isEdit() ? 'col-md-12' : 'content-container'">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
         @if (isEdit()) {
-          <li><a [attr.href]="'#/tellers/' + (cashier()?.tellerId ?? '') + '/cashiers'">{{ cashier()?.tellerName }}</a></li>
-          <li class="active">{{ 'label.anchor.editcashier' | translate }}</li>
+          <li class="breadcrumb-item"><a [attr.href]="'#/tellers/' + (cashier()?.tellerId ?? '') + '/cashiers'">{{ cashier()?.tellerName }}</a></li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.editcashier' | translate }}</li>
         } @else {
-          <li>{{ t?.officeName }}</li>
-          <li><a [attr.href]="'#/tellers/' + tellerId() + '/cashiers'">{{ t?.tellerName }}</a></li>
-          <li class="active">{{ 'label.anchor.createCashier' | translate }}</li>
+          <li class="breadcrumb-item">{{ t?.officeName }}</li>
+          <li class="breadcrumb-item"><a [attr.href]="'#/tellers/' + tellerId() + '/cashiers'">{{ t?.tellerName }}</a></li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.createCashier' | translate }}</li>
         }
       </ul>
       <div class="card">
         <div class="content">
-          <form [attr.name]="isEdit() ? 'editcashierform' : 'createcashierform'" novalidate="" class="form-horizontal" [formGroup]="form" (ngSubmit)="submit()">
+          <form [attr.name]="isEdit() ? 'editcashierform' : 'createcashierform'" novalidate="" [formGroup]="form" (ngSubmit)="submit()">
             <mifos-api-validate />
-            <div class="form-group">
-              <label class="control-label col-sm-2" for="office">{{ 'label.input.office' | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" for="office">{{ 'label.input.office' | translate }}</label>
               <div class="col-sm-3">
                 <input id="office" type="text" [value]="(isEdit() ? t?.officeName : t?.officeName) ?? ''" class="form-control" disabled />
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2" for="teller">{{ 'label.input.teller.name' | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" for="teller">{{ 'label.input.teller.name' | translate }}</label>
               <div class="col-sm-3">
                 <input id="teller" type="text" [value]="(isEdit() ? cashier()?.tellerName : t?.tellerName) ?? ''" class="form-control" disabled />
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2" for="staffId"
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" for="staffId"
                 >{{ 'label.heading.cashmgmt.tellerCashiers.cashierName' | translate }}@if (!isEdit()) {<span class="required">*</span>}</label
               >
               <div class="col-sm-3">
-                <select ng-model="formData.staffId" id="staffId" name="staffId" formControlName="staffId" class="form-control" chosen="t?.staffOptions ?? []" [mifosChosen]="t?.staffOptions ?? []">
+                <select ng-model="formData.staffId" id="staffId" name="staffId" formControlName="staffId" class="form-select" chosen="t?.staffOptions ?? []" [mifosChosen]="t?.staffOptions ?? []">
                   @if (isEdit()) {
                     <option [ngValue]="null">{{ 'label.menu.selectloanofficer' | translate }}</option>
                   } @else if (form.controls.staffId.value === null) {
@@ -345,14 +345,14 @@ export class CashierViewComponent implements OnInit {
                 </div>
               }
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2" for="description">{{ 'label.heading.cashmgmt.tellerCashiers.description' | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" for="description">{{ 'label.heading.cashmgmt.tellerCashiers.description' | translate }}</label>
               <div class="col-sm-3">
                 <input ng-model="formData.description" id="description" type="text" formControlName="description" class="form-control" />
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2" for="startDate"
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" for="startDate"
                 >{{ 'label.input.teller.cashier.startDate' | translate }}<span class="required">*</span></label
               >
               <div class="col-sm-3">
@@ -364,8 +364,8 @@ export class CashierViewComponent implements OnInit {
                 </div>
               }
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2" for="endDate">
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" for="endDate">
                 {{ 'label.input.teller.cashier.endDate' | translate }}<span class="required">*</span></label
               >
               <div class="col-sm-3">
@@ -377,16 +377,16 @@ export class CashierViewComponent implements OnInit {
                 </div>
               }
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2" for="fullDayCheckbox">{{ 'label.input.teller.cashier.fullDay' | translate }}</label>
-              <div class="checkbox-inline">
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" for="fullDayCheckbox">{{ 'label.input.teller.cashier.fullDay' | translate }}</label>
+              <div class="form-check form-check-inline px-0">
                 <input ng-model="formData.isFullDay" id="fullDayCheckbox" type="checkbox" formControlName="isFullDay" />
               </div>
             </div>
             <div [class.ng-hide]="form.controls.isFullDay.value !== false">
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="hourStartTime">{{ 'label.input.teller.cashier.startTime' | translate }}</label>
-                <table>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="hourStartTime">{{ 'label.input.teller.cashier.startTime' | translate }}</label>
+                <table class="px-0">
                   <tbody>
 <tr>
                     <td><input ng-model="formData.hourStartTime" id="hourStartTime" type="number" class="input-smaller" min="00" max="23" placeholder="HH" formControlName="hourStartTime" /></td>
@@ -396,9 +396,9 @@ export class CashierViewComponent implements OnInit {
 </tbody>
                 </table>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="hourEndTime">{{ 'label.input.teller.cashier.endTime' | translate }}</label>
-                <table>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="hourEndTime">{{ 'label.input.teller.cashier.endTime' | translate }}</label>
+                <table class="px-0">
                   <tbody>
 <tr>
                     <td><input ng-model="formData.hourEndTime" id="hourEndTime" type="number" class="input-smaller" min="0" max="24" placeholder="HH" formControlName="hourEndTime" /></td>
@@ -409,10 +409,10 @@ export class CashierViewComponent implements OnInit {
                 </table>
               </div>
             </div>
-            <div class="form-group">
-              <div class="col-md-offset-3">
+            <div class="row mb-3">
+              <div class="offset-md-3">
                 <a id="cancel" [attr.href]="'#/tellers/' + ((isEdit() ? cashier()?.tellerId : t?.tellerId) ?? '') + '/cashiers'">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATECASHIERALLOCATION_TELLER'">
                   {{ 'label.button.save' | translate }}
@@ -525,23 +525,23 @@ export class CashierEditComponent implements OnInit {
     @let s = summary();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.cashiertransactions' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.cashiertransactions' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="">
-            <table class="table table-striped table-condensed">
+            <table class="table table-striped table-sm">
               <tbody>
-<tr class="col-xs-14">
+<tr class="col-14">
                 <td class="col-md-5">
                   {{ 'label.heading.cashmgmt.officeName' | translate }} : {{ s?.officeName }} |
                   {{ 'label.heading.cashmgmt.tellerName' | translate }} : {{ s?.tellerName }} |
                   {{ 'label.heading.cashmgmt.cashierName' | translate }} : {{ s?.cashierName }}
                 </td>
                 <td class="col-md-2">
-                  <select ng-model="formData.currencyCode" id="currencyCode" name="currency" [(ngModel)]="currencyCode" class="form-control" required [attr.aria-label]="'label.selectcurrency' | translate">
+                  <select ng-model="formData.currencyCode" id="currencyCode" name="currency" [(ngModel)]="currencyCode" class="form-select" required [attr.aria-label]="'label.selectcurrency' | translate">
                     <option [ngValue]="null"> {{ 'label.selectcurrency' | translate }} </option>
                     @for (c of currencyOptions(); track c.code) {
                       <option [ngValue]="c.code">{{ c.name + ' (' + c['displaySymbol'] + ')' }}</option>
@@ -555,10 +555,10 @@ export class CashierEditComponent implements OnInit {
                   <span class="h4">{{ 'label.heading.cashmgmt.cashier.netAmount' | translate }}: {{ num(s?.netCash) }}</span>
                 </td>
                 <td>
-                  <button id="allocate" type="submit" class="btn btn-success pull-right" [mifosHasPermission]="'ALLOCATECASHIER_TELLER'" (click)="route('allocate')">
+                  <button id="allocate" type="submit" class="btn btn-success float-end" [mifosHasPermission]="'ALLOCATECASHIER_TELLER'" (click)="route('allocate')">
                     <i class="fa fa-level-down "></i>{{ 'label.button.cashier.allocatefunds' | translate }}
                   </button>
-                  <button id="settle" type="submit" class="btn btn-warning pull-right" [mifosHasPermission]="'SETTLECASHFROMCASHIER_TELLER'" (click)="route('settle')">
+                  <button id="settle" type="submit" class="btn btn-warning float-end" [mifosHasPermission]="'SETTLECASHFROMCASHIER_TELLER'" (click)="route('settle')">
                     <i class="fa fa-level-up "></i>{{ 'label.button.cashier.settlefunds' | translate }}
                   </button>
                 </td>
@@ -682,15 +682,15 @@ export class CashierTransactionsComponent implements OnInit {
     @let t = template();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
-        <li><a [attr.href]="'#/tellers/' + tellerId() + '/cashiers'">{{ t?.tellerName }}</a></li>
-        <li [class.ng-hide]="action() !== 'allocate'" class="active">{{ 'label.anchor.cashier.allocatefunds' | translate }}</li>
-        <li [class.ng-hide]="action() !== 'settle'" class="active">{{ 'label.anchor.cashier.settlefunds' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/tellers/' + tellerId() + '/cashiers'">{{ t?.tellerName }}</a></li>
+        <li [class.ng-hide]="action() !== 'allocate'" class="active breadcrumb-item">{{ 'label.anchor.cashier.allocatefunds' | translate }}</li>
+        <li [class.ng-hide]="action() !== 'settle'" class="active breadcrumb-item">{{ 'label.anchor.cashier.settlefunds' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
-          <form name="cashiertxnform" novalidate="" class="form-horizontal" [formGroup]="form">
+          <form name="cashiertxnform" novalidate="" [formGroup]="form">
             <mifos-api-validate />
             <table class="table">
               <tbody>
@@ -716,7 +716,7 @@ export class CashierTransactionsComponent implements OnInit {
                 <td>{{ 'label.input.currency' | translate }}<span class="required">*</span></td>
                 <td>
                   <div class="col-sm-2">
-                    <select ng-model="formData.currencyCode" id="currencyCode" formControlName="currencyCode" class="form-control" style="width: 250px;" [attr.aria-label]="'label.input.currency' | translate">
+                    <select ng-model="formData.currencyCode" id="currencyCode" formControlName="currencyCode" class="form-select" style="width: 250px;" [attr.aria-label]="'label.input.currency' | translate">
                       @for (c of t?.currencyOptions ?? []; track c.code) {
                         <option [ngValue]="c.code">{{ c.name }}</option>
                       }
@@ -740,9 +740,9 @@ export class CashierTransactionsComponent implements OnInit {
               </tr>
               <tr>
                 <td colspan="4">
-                  <div class="col-md-offset-3">
+                  <div class="offset-md-3">
                     <a id="cancel" [attr.href]="'#/tellers/' + tellerId() + '/cashiers'">
-                      <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                      <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                     </a>
                     <button id="allocate" type="submit" class="btn btn-success" [mifosHasPermission]="'ALLOCATECASHIER_TELLER'" (click)="run('allocate')" [class.ng-hide]="action() !== 'allocate'">
                       <i class="fa fa-level-down "></i>{{ 'label.button.cashier.allocatefunds' | translate }}

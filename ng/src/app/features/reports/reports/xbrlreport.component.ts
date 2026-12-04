@@ -4,7 +4,7 @@ import { XbrlReportState } from './reports.api';
 
 /**
  * The editable XBRL table: one row per fact with a `contextRef` (title, the context's scenario text, the value in an
- * input whose id is `<tag>|<contextRef>`). Same markup string the controller handed to jQuery `.html()`.
+ * input whose id is `<tag>|<contextRef>`). Same markup string the legacy controller handed to jQuery `.html()` (set with `innerHTML`).
  */
 export function xbrlTableHtml(xml: Document | undefined): string {
   let html = "<table width='100%' border='1'><tr><th>Title</th><th>Dimension</th><th>Value</th></tr>";

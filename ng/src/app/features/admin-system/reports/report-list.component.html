@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.managereports' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.managereports' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -12,7 +12,7 @@
                     <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" (keyup)="onFilter()" type="text" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
                 </div>
                 <div class="col-md-6">
-                    <a href="#/createreport" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_REPORT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createreport' | translate }}</a>
+                    <a href="#/createreport" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_REPORT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createreport' | translate }}</a>
                 </div>
             </div>
             <hr />

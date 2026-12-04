@@ -60,15 +60,15 @@ interface WizardStep {
     <div class="content-container">
       <ul class="breadcrumb">
         @if (!centerId()) {
-          <li><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
+          <li class="breadcrumb-item"><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
         }
         @if (centerId()) {
-          <li><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
-          <li><a [attr.href]="'#/viewcenter/' + centerId()">{{ 'label.anchor.viewcenter' | translate }}</a></li>
+          <li class="breadcrumb-item"><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
+          <li class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + centerId()">{{ 'label.anchor.viewcenter' | translate }}</a></li>
         }
-        <li class="active">{{ 'label.anchor.creategroup' | translate }}</li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.creategroup' | translate }}</li>
       </ul>
-      <div class="wiz-container card well">
+      <div class="wiz-container card card-body mb-4">
         <div class="row ">
           <div class="col-md-12 ">
             <h3 [class.ng-hide]="steps().length > 1">{{ 'label.heading.creategroup' | translate }}</h3>
@@ -91,18 +91,18 @@ interface WizardStep {
         <div class="row ">
           <div class="steps col-md-12">
             <div class="step" [class.current]="steps()[0].selected" [class.done]="steps()[0].completed" [class.ng-hide]="!steps()[0].selected">
-              <form #f="ngForm" name="creategroupform" novalidate="" class="form-horizontal" (ngSubmit)="rcSubmit(f)">
+              <form #f="ngForm" name="creategroupform" novalidate="" (ngSubmit)="rcSubmit(f)">
                 <fieldset>
                   <mifos-api-validate />
                   <hr />
-                  <div class="form-group">
-                    <label class="control-label col-sm-2">
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2">
                       {{ 'label.input.office' | translate }}<span [class.ng-hide]="forceOffice() !== null" class="required">*</span>
                     </label>
                     <div class="col-sm-3">
                       <div [class.ng-hide]="forceOffice() !== null">
                         <select ng-model="formData.officeId" mifosNgOptions [compareWith]="eq" chosen="offices" [mifosChosen]="offices()" name="office" id="officeId" [(ngModel)]="formData.officeId"
-                          (ngModelChange)="changeOffice($event)" class="form-control" [required]="forceOffice() === null">
+                          (ngModelChange)="changeOffice($event)" class="form-select" [required]="forceOffice() === null">
                           <option [ngValue]="null">{{ 'label.menu.selectoffice' | translate }}</option>
                           @for (office of offices(); track office.id) {
                             <option [ngValue]="office.id">{{ office.name }}</option>
@@ -110,35 +110,35 @@ interface WizardStep {
                         </select>
                       </div>
                       <div [class.ng-hide]="forceOffice() === null">
-                        <p class="form-control-static">{{ forceOffice()?.name }}</p>
+                        <p class="form-control-plaintext">{{ forceOffice()?.name }}</p>
                       </div>
                     </div>
                     <div class="col-sm-2">
                       <mifos-form-validate [control]="f.controls['office']" [submitted]="attempted()" />
                     </div>
-                    <label class="control-label col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
+                    <label class="col-form-label text-sm-end col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
                     <div class="col-sm-3">
                       <input ng-model="formData.externalId" type="text" name="externalid" id="externalId" [(ngModel)]="formData.externalId" class="form-control" />
                     </div>
                   </div>
-                  <div class="form-group">
-                    <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
                       <input ng-model="formData.name" type="text" id="name" name="name" [(ngModel)]="formData.name" class="form-control" required />
                     </div>
                     <div class="col-sm-2">
                       <mifos-form-validate [control]="f.controls['name']" [submitted]="attempted()" />
                     </div>
-                    <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
+                    <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
                     <div class="col-sm-3">
                       <input ng-model="first.submitondate" id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000"
                         [maxDate]="restrictDate" class="form-control" />
                     </div>
                   </div>
-                  <div class="form-group">
-                    <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                      <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-select">
                         <option [ngValue]="null">{{ 'label.menu.selectone' | translate }}</option>
                         @for (staff of staffs(); track staff.id) {
                           <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -146,21 +146,21 @@ interface WizardStep {
                       </select>
                     </div>
                   </div>
-                  <div class="form-group">
-                    <label class="control-label col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
                     <div class="col-sm-1">
                       <input ng-model="formData.active" type="checkbox" id="active" [name]="'active'" [(ngModel)]="formData.active" (ngModelChange)="choice.set($event ? 1 : 0)" />
                     </div>
                     @if (choice() === 1) {
-                      <label class="control-label col-sm-2 col-md-offset-4">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
+                      <label class="col-form-label text-sm-end col-sm-2 offset-md-4">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
                       <div class="col-sm-3">
                         <input id="activationDate" type="text" [attr.name]="'activationDate'" [name]="'activationDate'" mifosDatePop [(ngModel)]="first.date" [minDate]="min2000"
                           [maxDate]="restrictDate" class="form-control" />
                       </div>
                     }
                   </div>
-                  <div class="form-group">
-                    <label class="control-label col-sm-2" for="staffId">{{ 'label.input.addclients' | translate }}</label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="staffId">{{ 'label.input.addclients' | translate }}</label>
                     <div class="col-sm-9 col-md-9">
                       <div class="row">
                         <div class="col-sm-4 col-md-4">
@@ -192,7 +192,7 @@ interface WizardStep {
                         </div>
                         <div class="col-sm-5 col-md-5">
                           @for (c of addedClients(); track $index) {
-                            <div class="paddedbottom">
+                            <div class="paddedbottom row mx-0">
                               <div class="col-sm-10 col-md-10">
                                 <input disabled="" class="form-control input-xxlarge" [attr.placeholder]="c.displayName" type="text" />
                               </div>
@@ -205,17 +205,17 @@ interface WizardStep {
                       </div>
                     </div>
                   </div>
-                  <div class="col-md-offset-5" [class.ng-hide]="(datatables()?.length ?? 0) > 0">
-                    <a id="cancel" [attr.href]="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                  <div class="offset-md-5" [class.ng-hide]="(datatables()?.length ?? 0) > 0">
+                    <a id="cancel" [attr.href]="cancel()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                     <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_GROUP'" (click)="wzNext($event)">
                       {{ 'label.button.save' | translate }}
                     </button>
                   </div>
                   <hr />
-                  <button type="button" [class.ng-hide]="!((datatables()?.length ?? 0) > 0)" class="btn btn-default pull-left" (click)="previous()">
+                  <button type="button" [class.ng-hide]="!((datatables()?.length ?? 0) > 0)" class="btn btn-outline-secondary float-start" (click)="previous()">
                     <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                   </button>
-                  <button type="button" [class.ng-hide]="!((datatables()?.length ?? 0) > 0)" class="btn btn-default pull-right" (click)="wzNext($event)">
+                  <button type="button" [class.ng-hide]="!((datatables()?.length ?? 0) > 0)" class="btn btn-outline-secondary float-end" (click)="wzNext($event)">
                     Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                   </button>
                 </fieldset>
@@ -224,13 +224,13 @@ interface WizardStep {
             @for (datatable of datatables() ?? []; track $index; let di = $index) {
               <div class="step" id="dynamicSteps" [class.current]="steps()[di + 1]?.selected" [class.done]="steps()[di + 1]?.completed"
                 [class.ng-hide]="!steps()[di + 1]?.selected">
-                <form name="Datatables" class="form-horizontal" (ngSubmit)="submit()">
+                <form name="Datatables" (ngSubmit)="submit()">
                   <fieldset>
                     <mifos-api-validate />
                     <hr />
                     @for (columnHeader of datatable.columnHeaderData; track $index; let ci = $index) {
-                      <div class="form-group">
-                        <label class="control-label col-sm-3"
+                      <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-3"
                           >{{ columnHeader.columnName | prettifyDataTableColumn }}
                           <span [class.ng-hide]="columnHeader.isColumnNullable" class="required">*</span>
                         </label>
@@ -240,20 +240,20 @@ interface WizardStep {
                           <input [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'DATE'" type="text" mifosDatePop [name]="'d' + di + '_' + ci"
                             [(ngModel)]="dt[di].formDat.data[columnHeader.columnName]" class="form-control" />
                           <div [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'DATETIME'" class="form-inline">
-                            <div class="form-group">
-                              <input type="text" mifosDatePop [name]="'dd' + di + '_' + ci" [(ngModel)]="dateTimeOf(di, columnHeader.columnName).date" class="form-control" />
+                            <div class="row mb-3">
+                              <input type="text" mifosDatePop [name]="'dd' + di + '_' + ci" [(ngModel)]="dateTimeOf(di, columnHeader.columnName).date" class="form-control col-auto px-0" />
                             </div>
-                            <div class="form-group">
+                            <div class="row mb-3">
                               <input type="time" placeholder="HH:MM:SS" [name]="'dt' + di + '_' + ci" [(ngModel)]="dateTimeOf(di, columnHeader.columnName).time"
-                                class="form-control" />
+                                class="form-control col-auto px-0" />
                             </div>
                           </div>
                           <div [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'BOOLEAN'">
-                            <label class="radio-inline">
+                            <label class="form-check form-check-inline">
                               <input type="radio" [name]="'b' + di + '_' + ci" [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" value="true" />
                               {{ 'label.input.true' | translate }}
                             </label>
-                            <label class="radio-inline">
+                            <label class="form-check form-check-inline">
                               <input type="radio" [name]="'b' + di + '_' + ci" [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" value="false" />
                               {{ 'label.input.false' | translate }}
                             </label>
@@ -261,7 +261,7 @@ interface WizardStep {
                           <span>
                             @if (columnHeader.columnDisplayType === 'CODELOOKUP') {
                               <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
-                                [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" class="form-control">
+                                [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" class="form-select">
                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                 @for (v of columnHeader.columnValues; track $index) {
                                   <option [ngValue]="v.id">{{ v.value }}</option>
@@ -270,7 +270,7 @@ interface WizardStep {
                             }
                             @if (columnHeader.columnDisplayType === 'CODEVALUE') {
                               <select mifosNgOptions [compareWith]="eq" [class.ng-hide]="fieldType(columnHeader.columnDisplayType) !== 'SELECT'" [name]="'s' + di + '_' + ci"
-                                [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" class="form-control">
+                                [(ngModel)]="dt[di].formData.data[columnHeader.columnName]" class="form-select">
                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                 @for (v of columnHeader.columnValues; track $index) {
                                   <option [ngValue]="v.value">{{ v.value }}</option>
@@ -282,8 +282,8 @@ interface WizardStep {
                       </div>
                     }
                     <hr />
-                    <div class="col-md-offset-5">
-                      <a id="cancel" [attr.href]="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                    <div class="offset-md-5">
+                      <a id="cancel" [attr.href]="cancel()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                       <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_GROUP'" (click)="wzNext($event)">
                         {{ 'label.button.save' | translate }}
                       </button>
@@ -462,9 +462,9 @@ export class GroupCreateComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewgroup/' + (group()?.id ?? '')">{{ 'label.anchor.viewgroup' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.managemembers' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewgroup/' + (group()?.id ?? '')">{{ 'label.anchor.viewgroup' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.managemembers' | translate }}</li>
       </ul>
       <ng-template #deleteTpl let-d="dismiss">
         <div class="modal-header silver">
@@ -484,12 +484,12 @@ export class GroupCreateComponent implements OnInit {
             <h4>{{ 'label.heading.associatenewmembers' | translate }}</h4>
           </div>
           <br />
-          <form name="managemembers" class="form-horizontal" (submit)="$event.preventDefault()">
-            <fieldset>
-              <div class="row">
+          <form name="managemembers" (submit)="$event.preventDefault()">
+            <fieldset class="row mx-0">
+              <div class="row px-0">
                 <div class="col-md-7">
-                  <div class="form-group">
-                    <label class="control-label col-sm-4">{{ 'label.input.searchformember' | translate }}</label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-4">{{ 'label.input.searchformember' | translate }}</label>
                     <div class="col-sm-4 col-md-4">
                       <mifos-typeahead #box inputId="members" inputClass="col-md-4 form-control" labelKey="displayName" [minLength]="3" [source]="clientOptions"
                         (valueChange)="available.set($event)" (selectItem)="client.set($event)" />
@@ -501,8 +501,8 @@ export class GroupCreateComponent implements OnInit {
                       </button>
                     </div>
                   </div>
-                  <div class="form-group">
-                    <div [class.ng-hide]="!available()" class="col-md-6 col-md-offset-1">
+                  <div class="row mb-3">
+                    <div [class.ng-hide]="!available()" class="col-md-6 offset-md-1">
                       <p>{{ 'label.heading.groupdetails' | translate }}</p>
                       <table class="table">
                         <tbody><tr>
@@ -524,7 +524,7 @@ export class GroupCreateComponent implements OnInit {
                 <div class="col-md-5">
                   <legend>{{ 'label.heading.groupmembers' | translate }}</legend>
                   @for (members of allMembers(); track $index; let i = $index) {
-                    <div class="form-group">
+                    <div class="row mb-3">
                       <div class="col-sm-6 col-md-6">
                         <input disabled="" class="form-control input-xxlarge" [attr.placeholder]="members.displayName + ' (Id: ' + members.id + ')'" type="text" />
                       </div>
@@ -537,9 +537,9 @@ export class GroupCreateComponent implements OnInit {
                   }
                 </div>
               </div>
-              <div class="col-sm-3 col-md-offset-5">
+              <div class="col-sm-3 offset-md-5">
                 <br />
-                <a id="cancel" [attr.href]="'#/viewgroup/' + (group()?.id ?? '')" class="btn btn-default"
+                <a id="cancel" [attr.href]="'#/viewgroup/' + (group()?.id ?? '')" class="btn btn-outline-secondary"
                   ><i class="fa fa-double-angle-left"></i> {{ 'label.button.back' | translate }}</a
                 >
               </div>
@@ -630,8 +630,8 @@ export class GroupMembersComponent implements OnInit {
     <div class="content-container">
       <div class="content-container">
         <ul class="breadcrumb">
-          <li><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
-          <li><a [attr.href]="'#/viewgroup/' + (memberGroup()?.id ?? '')">{{ 'label.anchor.viewgroup' | translate }}</a></li>
+          <li class="breadcrumb-item"><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
+          <li class="breadcrumb-item"><a [attr.href]="'#/viewgroup/' + (memberGroup()?.id ?? '')">{{ 'label.anchor.viewgroup' | translate }}</a></li>
         </ul>
         <div class="wiz-container">
           <div class="row ">
@@ -655,15 +655,15 @@ export class GroupMembersComponent implements OnInit {
           </div>
           <div class="row ">
             <div class="steps col-md-12">
-              <div class="card well">
+              <div class="card card-body mb-4">
                 <div class="step" [class.current]="steps()[0].selected" [class.done]="steps()[0].completed" [class.ng-hide]="!steps()[0].selected">
                   <div [class.ng-hide]="managecode() != '1'">
-                    <form #f="ngForm" name="editgroupform" novalidate="" class="form-horizontal" (ngSubmit)="updateGroup()">
+                    <form #f="ngForm" name="editgroupform" novalidate="" (ngSubmit)="updateGroup()">
                       <fieldset>
                         <mifos-api-validate />
                         <legend>{{ 'label.heading.editgroup' | translate }}</legend>
-                        <div class="form-group">
-                          <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+                        <div class="row mb-3">
+                          <label class="col-form-label text-sm-end col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                           <div class="col-sm-3">
                             <input ng-model="formData.name" type="text" id="name" name="name" [attr.placeholder]="editGroup()?.name" [(ngModel)]="formData.name" class="form-control" required />
                           </div>
@@ -671,10 +671,10 @@ export class GroupMembersComponent implements OnInit {
                             <mifos-form-validate [control]="f.controls['name']" [submitted]="f.submitted" />
                           </div>
                         </div>
-                        <div class="form-group info">
-                          <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
+                        <div class="row mb-3 info">
+                          <label class="col-form-label text-sm-end col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                           <div class="col-sm-3">
-                            <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="editGroup().staffOptions" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-control">
+                            <select ng-model="formData.staffId" mifosNgOptions [compareWith]="eq" chosen="editGroup().staffOptions" [mifosChosen]="editGroup()?.staffOptions" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [(ngModel)]="formData.staffId" class="form-select">
                               <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                               @for (staff of editGroup()?.staffOptions ?? []; track staff.id) {
                                 <option [ngValue]="staff.id">{{ staff.displayName }}</option>
@@ -682,30 +682,30 @@ export class GroupMembersComponent implements OnInit {
                             </select>
                           </div>
                         </div>
-                        <div class="form-group">
-                          <label class="control-label col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
+                        <div class="row mb-3">
+                          <label class="col-form-label text-sm-end col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
                           <div class="col-sm-3">
                             <input ng-model="formData.externalId" type="text" id="externalId" [attr.name]="'externalId'" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
                           </div>
                         </div>
-                        <div class="form-group">
-                          <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
+                        <div class="row mb-3">
+                          <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
                           <div class="col-sm-3">
                             <input ng-model="first.submitondate" id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000"
                               [maxDate]="restrictDate" class="form-control" />
                           </div>
                         </div>
                         <div [class.ng-hide]="editGroup()?.status?.value === 'Pending'">
-                          <div class="form-group">
-                            <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
+                          <div class="row mb-3">
+                            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
                             <div class="col-sm-3">
                               <input ng-model="first.date" type="text" mifosDatePop name="activation" [(ngModel)]="first.date" [minDate]="min2000" [maxDate]="restrictDate" class="form-control"
                                 readonly />
                             </div>
                           </div>
                         </div>
-                        <div class="col-md-offset-3">
-                          <a [attr.href]="'#/viewgroup/' + (editGroup()?.id ?? '')" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                        <div class="offset-md-3">
+                          <a [attr.href]="'#/viewgroup/' + (editGroup()?.id ?? '')" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                           <button type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_GROUP'">{{ 'label.button.save' | translate }}</button>
                         </div>
                       </fieldset>
@@ -713,20 +713,20 @@ export class GroupMembersComponent implements OnInit {
                   </div>
                   <div [class.ng-hide]="managecode() != '2'">
                     <legend>{{ 'label.heading.activate.group' | translate }}</legend>
-                    <form class="form-horizontal card well" (submit)="$event.preventDefault()">
-                      <div class="form-group">
-                        <label class="control-label col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
+                    <form class="card card-body mb-4" (submit)="$event.preventDefault()">
+                      <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-3">
                           <input ng-model="first.date" id="activationDate" type="text" mifosDatePop [attr.name]="'activationDate'" [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="mindate()"
                             [maxDate]="restrictDate" required class="form-control" />
                         </div>
                       </div>
-                      <div class="form-group">
-                        <button id="save1" type="button" class="btn btn-primary pull-right" [class.ng-hide]="!isEntityDatatables()" (click)="next()">
+                      <div class="row mb-3">
+                        <button id="save1" type="button" class="btn btn-primary float-end col-auto ms-auto" [class.ng-hide]="!isEntityDatatables()" (click)="next()">
                           {{ 'label.button.proceed' | translate }}
                         </button>
-                        <div class="col-sm-3 col-md-offset-2" [class.ng-hide]="isEntityDatatables()">
-                          <a id="cancel" [attr.href]="'#/viewgroup/' + (editGroup()?.id ?? '')" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                        <div class="col-sm-3 offset-md-2" [class.ng-hide]="isEntityDatatables()">
+                          <a id="cancel" [attr.href]="'#/viewgroup/' + (editGroup()?.id ?? '')" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                           <button id="save" type="button" class="btn btn-primary" (click)="next()">
                             <i class="fa fa-check-sign " [mifosHasPermission]="'ACTIVATE_GROUP'"></i>{{ 'label.button.activate' | translate }}
                           </button>
@@ -738,7 +738,7 @@ export class GroupMembersComponent implements OnInit {
                 @for (datatable of datatables(); track $index; let di = $index, last = $last) {
                   <div class="step" [class.current]="steps()[di + 1]?.selected" [class.done]="steps()[di + 1]?.completed" [class.ng-hide]="!steps()[di + 1]?.selected">
                     <div class="card-content">
-                      <form class="form-horizontal" (submit)="$event.preventDefault()">
+                      <form (submit)="$event.preventDefault()">
                         <div [class.ng-hide]="!(submittedDatatables().length > 0)" class="alert alert-success" role="alert">
                           @for (table of submittedDatatables(); track $index) {
                             <span><i class="fa fa-check"></i>Entry in \` {{ table }} \` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br /></span>

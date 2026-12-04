@@ -1,7 +1,7 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/viewsavingaccount/{{ savingId }}">{{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
-            <li class="active">{{ ('label.anchor.viewcharge') | translate }}({{ charge?.name }})</li>
+            <li class="breadcrumb-item"><a href="#/viewsavingaccount/{{ savingId }}">{{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.viewcharge') | translate }}({{ charge?.name }})</li>
         </ul>
     <ng-template #deleteChargeDialog let-m>
         <div class="modal-header silver">
@@ -16,8 +16,8 @@
     </ng-template>
     <div class="card">
         <div class="content">
-        <form class="form-horizontal" #form1="ngForm">
-            <div class="pull-right">
+        <form #form1="ngForm">
+            <div class="float-end">
                 <div class="btn-group" [class.ng-hide]="!(showEditButtons)">
                     <a href="#/savingaccountcharge/{{ savingId }}/editsavingcharge/{{ chargeId }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SAVINGSACCOUNTCHARGE'">
                         <i class="fa fa-edit "></i> {{ ('label.button.edit') | translate }}</a>

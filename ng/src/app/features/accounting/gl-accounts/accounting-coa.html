@@ -1,15 +1,15 @@
 <div id="viewlptop"></div>
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.coa') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.coa') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
             <mifos-api-validate />
             <div class="toolbar">
                 <h4>{{ ('label.heading.chartofaccounts') | translate }}</h4>
-                <div class="pull-right">
+                <div class="float-end">
                     <a [class.ng-hide]="!(isTreeView)" (click)="isTreeView=!isTreeView; null" class="btn btn-primary"><i class="fa fa-list "></i>&nbsp;&nbsp;{{ ('label.button.listview') | translate }}</a>
                     <a [class.ng-hide]="isTreeView" (click)="isTreeView=!isTreeView; null" class="btn btn-primary"><i class="fa fa-sitemap "></i>&nbsp;&nbsp;{{ ('label.button.treeview') | translate }}</a>
                     <a href="#/createglaccount" class="btn btn-primary" [mifosHasPermission]="'CREATE_GLACCOUNT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.addaccount') | translate }}</a>
@@ -44,14 +44,14 @@
                     <tbody><tr>
                         <td colspan="5">
                         </td>
-                        <td class="pull-right">
+                        <td class="float-end">
                             <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
                         </td>
                     </tr>
                 </tbody></table>
                 <mifos-pagination [page]="__pg" [totalItems]="((coadatas) | fmtOrderBy:['type.value','glCode'] | searchFilter:filterText)?.length || 0" [itemsPerPage]="ChartsPerPage" (pageChange)="__pg = $event" />
             </div>
-            <div [class.ng-hide]="!(isTreeView)">
+            <div [class.ng-hide]="!(isTreeView)" class="row mx-0">
                 <div [class.ng-hide]="!(root.tempNodeID >= 0)" class="col-md-6 divscrollable">
                     <table class="table table-bordered table-striped">
                             <tbody><tr>
@@ -76,7 +76,7 @@
                             </tr>
                     </tbody></table>
                 </div>
-                <div data-angular-treeview="true" data-tree-id="treeview" data-tree-model="treedata" data-node-id="id" data-node-label="name" data-node-children="children" data-node-glCode="glCode"><mifos-acc-treeview [scope]="treeHost" [rootScope]="root" [model]="treedata" treeId="treeview" nodeId="id" nodeLabel="name" nodeChildren="children" />
+                <div data-angular-treeview="true" data-tree-id="treeview" data-tree-model="treedata" data-node-id="id" data-node-label="name" data-node-children="children" data-node-glCode="glCode" class="px-0"><mifos-acc-treeview [scope]="treeHost" [rootScope]="root" [model]="treedata" treeId="treeview" nodeId="id" nodeLabel="name" nodeChildren="children" />
                 </div>
             </div>
             <br>

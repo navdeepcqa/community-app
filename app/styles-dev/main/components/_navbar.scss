@@ -2,6 +2,15 @@
 
 .navbar{
   border-bottom:1px solid #dfdfdf;
+  // S11 B2: the BS3 navbar geometry (50px bar, 15px link padding, 20px lines) on the Bootstrap 5 navbar.
+  min-height: 50px;
+  padding-top: 0;
+  padding-bottom: 0;
+  --bs-navbar-nav-link-padding-x: 15px;
+  --bs-nav-link-padding-y: 15px;
+  --bs-navbar-brand-margin-end: 0;
+  .navbar-nav .nav-link { line-height: 20px; }
+  .navbar-brand { font-size: 18px; line-height: 20px; height: 50px; }
 
   #leftnav-toggle{
     float:left;
@@ -21,4 +30,9 @@
     }
   }
   background-color:white;
+}
+// S11 B2: below 768px the BS3 header put the toggler at the right of the logo (it floated right).
+@media (max-width: 767.98px) {
+  .navbar .navbar-header { display: flex; align-items: center; flex: 1 1 auto; }
+  .navbar .navbar-toggler { order: 2; margin-left: auto; }
 }

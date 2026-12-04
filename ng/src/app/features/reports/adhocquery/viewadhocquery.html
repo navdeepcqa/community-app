@@ -1,23 +1,23 @@
 <div class="col-md-12">
     <ul class="breadcrumb">
-        <li><a href="#/adhocquery">{{ ('label.anchor.adhoc') | translate }}</a></li>
-        <li class="active">{{ adhocquery?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/adhocquery">{{ ('label.anchor.adhoc') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ adhocquery?.name }}</li>
     </ul>
     <ng-template #deleteDialog mifosModalTemplate="deleteadhocquery.html" let-m>
         <div class="modal-header silver">
             <h3 class="bolder">{{ ('label.heading.delete') | translate }}</h3>
         </div>
-        <div class="modal-body ">
-            <mifos-api-validate />
+        <div class="modal-body row mx-0">
+            <mifos-api-validate class="col-auto px-0" />
             <br>
-			<label class="control-label col-sm-4" for="repeatPassword">Are you sure to delete the data</label>
+			<label class="form-label col-sm-4" for="repeatPassword">Are you sure to delete the data</label>
 
-            <button class="btn btn-warning" (click)="m.cancel()">{{ ('label.button.cancel') | translate }}</button>
-            <button class="btn btn-primary" (click)="m.delete()">{{ ('label.button.confirm') | translate }}</button>
+            <button class="btn btn-warning col-auto" (click)="m.cancel()">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-primary col-auto" (click)="m.delete()">{{ ('label.button.confirm') | translate }}</button>
         </div>
     </ng-template>
-    <div class="well">
-        <div class="pull-right">
+    <div class="card card-body bg-light mb-4">
+        <div class="float-end">
             <div class="btn-group">
                 <a href="#/editadhocquery/{{ adhocquery?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ADHOC'"><i class="icon-edit icon-white"></i>
                     {{ ('label.button.edit') | translate }}</a>

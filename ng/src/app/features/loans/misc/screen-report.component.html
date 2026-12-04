@@ -1,7 +1,7 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/viewloanaccount/{{ accountId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-            <li class="active">{{ 'label.anchor.loanscreenreport' | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ accountId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.loanscreenreport' | translate }}</li>
         </ul>
     <div class="card">
         <div class="content">
@@ -21,7 +21,7 @@
             </div>
             <div class="span8" [class.ng-hide]="!(template)">
                 <span [innerHTML]="template"></span>
-            <span class="col-md-offset-3 paddedtop10">
+            <span class="offset-md-3 paddedtop10">
               <button type="button" (click)="print(template); null" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;&nbsp;{{ 'label.button.print' | translate }}
               </button>
             </span>

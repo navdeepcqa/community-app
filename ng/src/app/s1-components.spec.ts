@@ -167,10 +167,13 @@ describe('shared directives', () => {
     expect(fixture2.nativeElement.querySelector('#p').style.display).toBe('');
   });
 
-  it('chosen: leaves the native select when jQuery Chosen is absent; pagination emits pages', () => {
+  it('chosen: renders the Chosen combobox next to the (hidden) native select; pagination emits pages', () => {
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('#s')).not.toBeNull();
+    const select = fixture.nativeElement.querySelector('#s') as HTMLSelectElement;
+    expect(select).not.toBeNull();
+    expect(select.style.display).toBe('none');
+    expect(fixture.nativeElement.querySelector('#s_chosen.chosen-container .chosen-single')).not.toBeNull();
     const links = fixture.nativeElement.querySelectorAll('ul.pagination a');
     (links[3] as HTMLElement).click(); // page 2
     expect(fixture.componentInstance.page).toBe(2);

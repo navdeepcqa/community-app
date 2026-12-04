@@ -89,13 +89,13 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
     </ng-template>
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/holidays">{{ 'label.anchor.manageholidays' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/holidays">{{ 'label.anchor.manageholidays' | translate }}</a></li>
         @if (isEdit()) {
-          <li><a [attr.href]="'#/viewholiday/' + (holiday()?.id ?? '')">{{ holiday()?.name }}</a></li>
-          <li class="active">{{ 'label.anchor.editholiday' | translate }}</li>
+          <li class="breadcrumb-item"><a [attr.href]="'#/viewholiday/' + (holiday()?.id ?? '')">{{ holiday()?.name }}</a></li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.editholiday' | translate }}</li>
         } @else {
-          <li class="active">{{ 'label.anchor.createholiday' | translate }}</li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.createholiday' | translate }}</li>
         }
       </ul>
       <div class="card">
@@ -104,11 +104,11 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
             <h4>{{ (isEdit() ? 'label.heading.editholiday' : 'label.heading.createholiday') | translate }}</h4>
           </div>
           <br />
-          <form name="addholidayform" novalidate="" class="form-horizontal" [formGroup]="form" (ngSubmit)="submit()">
+          <form name="addholidayform" novalidate="" [formGroup]="form" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="name"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="name"
                   >{{ 'label.input.name' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -119,9 +119,9 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
                 </div>
               </div>
               <div [class.ng-hide]="isEdit() && statusActive()">
-                <div class="form-group">
-                  <div>
-                    <label class="control-label col-sm-2" for="fromDate"
+                <div class="row mb-3">
+                  <div class="row mx-0 px-0">
+                    <label class="col-form-label text-sm-end col-sm-2" for="fromDate"
                       >{{ 'label.input.fromdate' | translate }}<span class="required">*</span></label
                     >
                     <div class="col-sm-3">
@@ -136,15 +136,15 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
                         class="form-control"
                       />
                     </div>
-                    <div class="">
+                    <div class="px-0">
                       @if (firstError()) {
                         <span class="error">{{ 'validation.msg.holiday.date.cannot.be.past.date' | translate }}</span>
                       }
                       <mifos-form-validate [control]="form.controls.fromDate" [submitted]="attempted()" />
                     </div>
                   </div>
-                  <div>
-                    <label class="control-label col-sm-1" for="toDate"
+                  <div class="row mx-0 px-0">
+                    <label class="col-form-label text-sm-end col-sm-1" for="toDate"
                       >{{ 'label.input.todate' | translate }}<span class="required">*</span></label
                     >
                     <div class="col-sm-3">
@@ -155,16 +155,16 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
                     </div>
                   </div>
                 </div>
-                <div [class.form-group]="isEdit()">
-                  <div>
-                    <label class="control-label col-sm-2" for="repaymentSchedulingRuleType"
+                <div [class.row]="isEdit()" [class.mb-3]="isEdit()">
+                  <div class="row mx-0">
+                    <label class="col-form-label text-sm-end col-sm-2" for="repaymentSchedulingRuleType"
                       >{{ 'label.heading.repaymentscheduleing.rule' | translate }}<span class="required">*</span></label
                     >
                     <div class="col-sm-3">
                       <select ng-model="reschedulingType"
                         id="repaymentSchedulingRuleType"
                         name="schedulingRule"
-                        class="form-control"
+                        class="form-select"
                         formControlName="reschedulingType"
                         (change)="selectRescheduleType()"
                         required
@@ -174,11 +174,11 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
                         }
                       </select>
                     </div>
-                    <mifos-form-validate [control]="form.controls.reschedulingType" [submitted]="attempted()" />
+                    <mifos-form-validate [control]="form.controls.reschedulingType" [submitted]="attempted()" class="col-auto px-0" />
                   </div>
                 </div>
-                <div class="form-group" [class.ng-hide]="form.controls.reschedulingType.value?.id !== specific">
-                  <label class="control-label col-sm-2" for="repaymentsRescheduledTo"
+                <div class="row mb-3" [class.ng-hide]="form.controls.reschedulingType.value?.id !== specific">
+                  <label class="col-form-label text-sm-end col-sm-2" for="repaymentsRescheduledTo"
                     >{{ 'label.input.repaymentsheduleto' | translate }}<span class="required">*</span></label
                   >
                   <div class="col-sm-3">
@@ -200,26 +200,26 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
                   }
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.description" id="description" type="text" formControlName="description" class="form-control" />
                 </div>
               </div>
               @if (!isEdit()) {
-                <div class="form-group">
-                  <label class="control-label col-sm-2"
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2"
                     >{{ 'label.input.applicableoffices' | translate }}<span class="required">*</span></label
                   >
-                  <div>
+                  <div class="px-0">
                     <ng-container *ngTemplateOutlet="tree; context: { $implicit: treeData() }" />
                   </div>
                 </div>
               }
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a
                   id="cancel"
-                  class="btn btn-default"
+                  class="btn btn-outline-secondary"
                   [attr.href]="isEdit() ? '#/viewholiday/' + (holiday()?.id ?? '') : '#/holidays'"
                   >{{ 'label.button.cancel' | translate }}</a
                 >

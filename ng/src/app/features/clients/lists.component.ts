@@ -184,21 +184,21 @@ const IMPORTS = [FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective,
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li class="active">{{ 'label.anchor.clients' | translate }}</li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.clients' | translate }}</li>
       </ul>
       <mifos-api-validate />
 
       <div class="card">
         <div class="toolbar">
-          <h4 class="pull-left">List of Clients</h4>
+          <h4 class="float-start">List of Clients</h4>
         </div>
         <div class="content">
           <br />
           <div class="row">
             <div class="col-sm-8">
               
-  <form (submit)="list.search($event)" class="form-horizontal">
-    <div class="form-group">
+  <form (submit)="list.search($event)">
+    <div class="row mb-3">
       <div class="col-md-4">
         <input ng-model="filterText" [ngModel]="list.filterText()" (ngModelChange)="list.filterText.set($event)" [name]="'filterText'" (keyup)="list.onFilter()" type="text"
           class="form-control unstyled" [attr.placeholder]="'label.input.filterbynameaccno' | translate" />
@@ -207,12 +207,12 @@ const IMPORTS = [FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective,
         <div class="input-group">
           <input data-ng-model="searchText" [(ngModel)]="list.searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameAccNo' | translate"
             class="form-control unstyled" />
-          <span class="input-group-btn">
+          <span class="d-flex">
             <button class="btn btn-primary form-control">
               <span class="fa fa-search"></span>
             </button>
           </span>
-          <div class="checkbox form-control">
+          <div class="form-check form-control">
             <label for="showAll">
               <input ng-model="showClosed" type="checkbox" id="showAll" name="showAll" [ngModel]="list.showClosed()" (ngModelChange)="list.showClosed.set($event)" />
               &nbsp;{{ 'label.button.showall' | translate }}
@@ -224,11 +224,11 @@ const IMPORTS = [FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective,
   </form>
             </div>
             <div class="col-sm-4">
-              <a href="#/createclient" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CLIENT'"
+              <a href="#/createclient" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_CLIENT'"
                 ><i class="fa fa-plus"></i> {{ 'label.button.createclient' | translate }}</a
               >
               &nbsp;&nbsp;
-              <a href="#/bulkimportclients" style="margin-right: 5px" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CLIENT'"
+              <a href="#/bulkimportclients" style="margin-right: 5px" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_CLIENT'"
                 ><i class="fa fa-upload"></i>&nbsp;{{ 'label.button.importclients' | translate }}</a
               >
             </div>
@@ -314,7 +314,7 @@ export class ClientListComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li class="active">{{ 'label.anchor.groups' | translate }}</li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.groups' | translate }}</li>
       </ul>
       <div class="card">
         <div class="toolbar">
@@ -325,8 +325,8 @@ export class ClientListComponent implements OnInit {
           <div class="row">
             <div class="col-sm-10">
               
-  <form (submit)="list.search($event)" class="form-horizontal">
-    <div class="form-group">
+  <form (submit)="list.search($event)">
+    <div class="row mb-3">
       <div class="col-md-4">
         <input ng-model="filterText" [ngModel]="list.filterText()" (ngModelChange)="list.filterText.set($event)" [name]="'filterText'" (keyup)="list.onFilter()" type="text"
           class="span form-control" [attr.placeholder]="'label.input.filterbynameorstatusoroffice' | translate" />
@@ -335,12 +335,12 @@ export class ClientListComponent implements OnInit {
         <div class="input-group">
           <input data-ng-model="searchText" [(ngModel)]="list.searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameExternalId' | translate"
             class="form-control" />
-          <span class="input-group-btn">
+          <span class="d-flex">
             <button class="btn btn-primary form-control">
               <span class="fa fa-search"></span>
             </button>
           </span>
-          <div class="checkbox form-control">
+          <div class="form-check form-control">
             <label for="showAll">
               <input ng-model="showClosed" type="checkbox" id="showAll" name="showAll" [ngModel]="list.showClosed()" (ngModelChange)="list.showClosed.set($event)" />
               &nbsp;{{ 'label.button.showall' | translate }}
@@ -352,7 +352,7 @@ export class ClientListComponent implements OnInit {
   </form>
             </div>
             <div class="col-sm-2">
-              <a href="#/creategroup" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_GROUP'"
+              <a href="#/creategroup" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_GROUP'"
                 ><i class="fa fa-plus "></i>{{ 'label.button.creategroup' | translate }}</a
               >
             </div>
@@ -408,7 +408,7 @@ export class GroupListComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li class="active">{{ 'label.anchor.centers' | translate }}</li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.centers' | translate }}</li>
       </ul>
       <div class="card">
         <div class="toolbar">
@@ -419,8 +419,8 @@ export class GroupListComponent implements OnInit {
           <div class="row">
             <div class="col-sm-8">
               
-  <form (submit)="list.search($event)" class="form-horizontal">
-    <div class="form-group">
+  <form (submit)="list.search($event)">
+    <div class="row mb-3">
       <div class="col-md-4">
         <input ng-model="filterText" [ngModel]="list.filterText()" (ngModelChange)="list.filterText.set($event)" [name]="'filterText'" (keyup)="list.onFilter()" type="text"
           class="span form-control" [attr.placeholder]="'label.input.filterbynameorstatusoroffice' | translate" />
@@ -429,12 +429,12 @@ export class GroupListComponent implements OnInit {
         <div class="input-group">
           <input data-ng-model="searchText" [(ngModel)]="list.searchText" [name]="'searchText'" type="text" [attr.placeholder]="'label.input.searchByNameExternalId' | translate"
             class="form-control" />
-          <span class="input-group-btn">
+          <span class="d-flex">
             <button class="btn btn-primary form-control">
               <span class="fa fa-search"></span>
             </button>
           </span>
-          <div class="checkbox form-control">
+          <div class="form-check form-control">
             <label for="showAll">
               <input ng-model="showClosed" type="checkbox" id="showAll" name="showAll" [ngModel]="list.showClosed()" (ngModelChange)="list.showClosed.set($event)" />
               &nbsp;{{ 'label.button.showall' | translate }}
@@ -446,10 +446,10 @@ export class GroupListComponent implements OnInit {
   </form>
             </div>
             <div class="col-sm-4">
-              <a href="#/createcenter" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CENTER'"
+              <a href="#/createcenter" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_CENTER'"
                 ><i class="fa fa-plus "></i>{{ 'label.button.createcenter' | translate }}</a
               >
-              <a href="#/bulkimportcenters" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CENTER'"
+              <a href="#/bulkimportcenters" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_CENTER'"
                 ><i class="fa fa-upload"></i>&nbsp;{{ 'label.button.importcenters' | translate }}</a
               >
             </div>

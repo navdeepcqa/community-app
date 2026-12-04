@@ -80,7 +80,7 @@ export function batchRequests(ids: string[], url: (id: string) => string, body: 
     <div class="modal-body">
       <mifos-api-validate />
       <br />
-      <button class="btn btn-default" (click)="modal.dismiss('cancel')">{{ noLabel | translate }}</button>
+      <button class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">{{ noLabel | translate }}</button>
       <button class="btn btn-primary" (click)="confirm()">{{ yesLabel | translate }}</button>
     </div>
   `,
@@ -111,7 +111,7 @@ export class TaskConfirmComponent {
       <input type="text" mifosDatePop [formControl]="date" [minDate]="today" [maxDate]="today" />
     </div>
     <div class="modal-footer">
-      <button class="btn btn-default" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
+      <button class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
       <button class="btn btn-primary" (click)="onApprove(date.value)">{{ 'label.button.confirm' | translate }}</button>
     </div>
   `,
@@ -206,18 +206,16 @@ export class TasksComponent implements OnInit, OnDestroy {
 
   /** The baseline's sticky toolbar: fixed while the reskin container is scrolled past 100 px. */
   private bindHeadAffix(): void {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const jq = (window as any).jQuery;
-    if (!jq) return;
-    const handler = function (this: HTMLElement) {
-      if (jq(this).scrollTop() > 100) {
-        jq('.head-affix').css({ position: 'fixed', top: '50px', width: '80%' });
-      } else {
-        jq('.head-affix').css({ position: 'static', width: '100%' });
-      }
+    const container = document.getElementById('mifos-reskin-ui-container');
+    if (!container) return;
+    const handler = () => {
+      document.querySelectorAll<HTMLElement>('.head-affix').forEach((el) => {
+        if (container.scrollTop > 100) Object.assign(el.style, { position: 'fixed', top: '50px', width: '80%' });
+        else Object.assign(el.style, { position: 'static', width: '100%' });
+      });
     };
-    jq('#mifos-reskin-ui-container').on('scroll', handler);
-    this.offscroll = () => jq('#mifos-reskin-ui-container').off('scroll', handler);
+    container.addEventListener('scroll', handler);
+    this.offscroll = () => container.removeEventListener('scroll', handler);
   }
 
   private loadLoans(): void {

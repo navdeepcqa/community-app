@@ -22,15 +22,15 @@ import { Holiday, HolidaysApi } from './holidays.api';
     @let holiday = data();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/holidays">{{ 'label.anchor.manageholidays' | translate }}</a></li>
-        <li class="active">{{ holiday?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/holidays">{{ 'label.anchor.manageholidays' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ holiday?.name }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="">
-            <div class="pull-right">
-              <div class="form-group">
+            <div class="float-end">
+              <div class="mb-3">
                 <a
                   [class.ng-hide]="!pending()"
                   (click)="activate()"

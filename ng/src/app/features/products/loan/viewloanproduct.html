@@ -2,15 +2,15 @@
 <div id="viewlptop"></div>
 <div class="paddedbottom10">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/loanproducts">{{ ('label.anchor.loanproducts') | translate }}</a></li>
-        <li class="active">{{ loanproduct?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/loanproducts">{{ ('label.anchor.loanproducts') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ loanproduct?.name }}</li>
     </ul>
 </div>
 <div>
     <div class="card">
         <div class="content">
-            <div class="pull-right">
+            <div class="float-end">
                 <div class="btn-group">
                     <a href="#/editloanproduct/{{ loanproduct?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_LOANPRODUCT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
                 </div>
@@ -554,7 +554,7 @@
 <tr>
     <td colspan="3">
     </td>
-    <td class="pull-right">
+    <td class="float-end">
         <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
     </td>
 </tr>

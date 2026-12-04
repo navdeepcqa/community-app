@@ -33,9 +33,9 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
-        <li class="active">{{ (isEdit() ? 'label.anchor.editoffice' : 'label.anchor.createoffice') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ (isEdit() ? 'label.anchor.editoffice' : 'label.anchor.createoffice') | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -48,7 +48,6 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
           <form
             [attr.name]="formName()"
             novalidate=""
-            class="form-horizontal"
             [formGroup]="form"
             (ngSubmit)="submit()"
           >
@@ -57,8 +56,8 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
               @if (isEdit()) {
                 <legend>{{ 'label.heading.editoffice' | translate }}</legend>
               }
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="name"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="name"
                   >{{ 'label.input.office' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -78,12 +77,12 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group" [class.ng-hide]="isEdit() && isHeadOffice()">
-                <label class="control-label col-sm-2" for="parentId"
+              <div class="row mb-3" [class.ng-hide]="isEdit() && isHeadOffice()">
+                <label class="col-form-label text-sm-end col-sm-2" for="parentId"
                   >{{ 'label.input.parentoffice' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select id="parentId" class="form-control" formControlName="parentId" chosen="parents()" [mifosChosen]="parents()">
+                  <select id="parentId" class="form-select" formControlName="parentId" chosen="parents()" [mifosChosen]="parents()">
                     @for (office of parents(); track office.id) {
                       <option [ngValue]="office.id">{{ office.name }}</option>
                     }
@@ -91,8 +90,8 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="openingDate"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="openingDate"
                   >{{ 'label.input.openedon' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -108,15 +107,15 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
                 <div class="col-sm-3">
                   <input id="externalId" type="text" name="externalId" class="form-control" formControlName="externalId" />
                 </div>
               </div>
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a id="cancel" href="#/offices">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="savePermission()">
                   {{ 'label.button.save' | translate }}

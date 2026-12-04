@@ -5,7 +5,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 /**
  * Port of UI Bootstrap 1.3.2 `uib-collapse="expr"` (no animation): collapsed → `class="collapse"`, `height: 0px`,
- * `aria-expanded="false"`, `aria-hidden="true"`; expanded → `class="collapse in"`, `aria-expanded="true"`,
+ * `aria-expanded="false"`, `aria-hidden="true"`; expanded → `class="collapse show"` (Bootstrap 5; BS3 used `in`), `aria-expanded="true"`,
  * `aria-hidden="false"`. The first evaluation of an initially collapsed element only applies the class and height,
  * like UIB's `collapseDone()` on a fresh element.
  */
@@ -21,7 +21,7 @@ export class CollapseDirective {
       const e = this.el.nativeElement;
       if (collapsed) {
         e.classList.add('collapse');
-        e.classList.remove('in');
+        e.classList.remove('show');
         e.style.height = '0px';
         if (!this.first) {
           e.setAttribute('aria-expanded', 'false');
@@ -30,7 +30,7 @@ export class CollapseDirective {
       } else {
         // UIB expandDone(): removeClass('collapsing') then addClass('collapse') on an element that already has `in`
         e.classList.remove('collapse');
-        e.classList.add('in', 'collapse');
+        e.classList.add('show', 'collapse');
         e.style.height = '';
         e.setAttribute('aria-expanded', 'true');
         e.setAttribute('aria-hidden', 'false');
@@ -162,12 +162,16 @@ export class TypeaheadDirective implements OnDestroy {
       const a = document.createElement('a');
       a.href = '';
       a.tabIndex = -1;
+      a.className = 'dropdown-item' + (i === this.activeIdx ? ' active' : '');
       const lbl = this.label(m);
       a.innerHTML = lbl.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(re, (s) => `<strong>${s}</strong>`);
       li.appendChild(a);
       li.addEventListener('mouseenter', () => {
         this.activeIdx = i;
-        this.popup?.querySelectorAll('li').forEach((x, k) => x.classList.toggle('active', k === i));
+        this.popup?.querySelectorAll('li').forEach((x, k) => {
+          x.classList.toggle('active', k === i);
+          x.querySelector('a')?.classList.toggle('active', k === i);
+        });
       });
       li.addEventListener('mousedown', (ev) => {
         ev.preventDefault();

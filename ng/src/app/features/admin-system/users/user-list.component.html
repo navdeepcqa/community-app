@@ -1,6 +1,6 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li class="active">{{ 'label.anchor.users' | translate }}</li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.users' | translate }}</li>
     </ul>
     <div class="card">
         <div class="toolbar">
@@ -13,7 +13,7 @@
                     <input ng-model="filterText" [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="span marginbottom0px form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
                 </div>
                 <div class="col-sm-2 col-md-2">
-                    <a href="#/createuser" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_USER'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createuser' | translate }}</a>
+                    <a href="#/createuser" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_USER'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createuser' | translate }}</a>
                 </div>
             </div>
         </div>

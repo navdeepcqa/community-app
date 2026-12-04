@@ -1,9 +1,9 @@
 <div id="viewlptop"></div>
 <div class="content-container">
     <ul class="breadcrumb">
-        <li class="active">{{ type }}</li>
+        <li class="active breadcrumb-item">{{ type }}</li>
     </ul>
-    <div class="card well">
+    <div class="card card-body mb-4">
         <br>
         <input type="text" (keyup)="addLocaleReportName()" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [(ngModel)]="filterText" [ngModelOptions]="{ standalone: true }">
         <table class="table">
@@ -24,7 +24,7 @@
             <tbody><tr>
                 <td colspan="2">
                 </td>
-                <td class="pull-right">
+                <td class="float-end">
                     <a (click)="scrollto('viewlptop')"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
                 </td>
             </tr>

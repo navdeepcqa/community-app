@@ -23,22 +23,22 @@ import { SEARCH_PARAMS, searchRoute } from './expert-search';
   template: `
     @let ident = homePage();
     @if (ident === null) {
-      <div class="card well">
+      <div class="card card-body mb-4">
         <p>{{ 'label.youneedtologintoaccessthisarea' | translate }}</p>
       </div>
     } @else if (ident === 'superuser' || ident === 'default') {
       <div class="content-container">
-        <div class="card well" id="expertsearch">
+        <div class="card card-body mb-4 row mx-0" id="expertsearch">
           @if (ident === 'superuser') {
-            <h3 class="paddedleft">
+            <h3 class="paddedleft px-0">
               <strong>{{ 'label.heading.welcome' | translate }}, {{ userName() }}</strong>
-              <div class="btn-group pull-right">
+              <div class="btn-group float-end">
                 <label class="btn btn-primary"><i class="fa fa-home"></i>&nbsp;&nbsp;{{ 'label.heading.home' | translate }}</label>
                 <label class="btn btn-primary" (click)="switchToDashboard()"><i class="fa fa-tachometer"></i>&nbsp;&nbsp;{{ 'label.heading.dashboard' | translate }}</label>
               </div>
             </h3>
           } @else {
-            <div class="toolbar">
+            <div class="toolbar px-0">
               <h3 class="paddedleft"><strong>{{ 'label.heading.welcome' | translate }}, {{ userName() }}</strong></h3>
             </div>
           }
@@ -53,18 +53,18 @@ import { SEARCH_PARAMS, searchRoute } from './expert-search';
             [mifosTypeahead]="searchParams"
             (selectItem)="search($event)"
           />
-          <div id="home" class="row">
+          <div id="home" class="row px-0">
             <div class="col-md-8">
               <h3>{{ 'label.heading.navigation.guide' | translate }}:</h3>
               <i class="fa fa-arrow-left"></i>{{ 'label.heading.left.shortcuts' | translate }} &nbsp;&nbsp;
               <i class="fa fa-arrow-up"></i>{{ 'label.heading.top.menu' | translate }} &nbsp;&nbsp;
               <i class="fa fa-arrow-up top-right"></i>{{ 'label.heading.right.search' | translate }}
             </div>
-            <div class="col-md-6 col-md-offset-3">
+            <div class="col-md-6 offset-md-3">
               @if (largeLogo()) {
-                <img [src]="largeLogo()" alt="MifosX" class="img-responsive" />
+                <img [src]="largeLogo()" alt="MifosX" class="img-fluid" />
               } @else {
-                <img src="./images/mifos_lg-logo.jpg" alt="MifosX" class="img-responsive" />
+                <img src="./images/mifos_lg-logo.jpg" alt="MifosX" class="img-fluid" />
               }
             </div>
           </div>

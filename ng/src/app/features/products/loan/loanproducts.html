@@ -1,16 +1,16 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.loanproducts') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.loanproducts') | translate }}</li>
     </ul>
 
-    <div class="card well">
+    <div class="card card-body mb-4">
         <div class="row">
             <div class="col-m-9 col-sm-9">
                 <input [mifosAutofocus]="true" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
             </div>
             <div class="col-m-3 col-sm-3">
-                <a href="#/createloanproduct" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_LOANPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createloanproduct') | translate }}</a>
+                <a href="#/createloanproduct" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_LOANPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createloanproduct') | translate }}</a>
             </div>
         </div>
         <hr>

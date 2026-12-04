@@ -1,15 +1,15 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.shareproducts') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.shareproducts') | translate }}</li>
     </ul>
-<div class="card well">
+<div class="card card-body mb-4">
     <div class="row">
         <div class="col-md-9">
             <input [mifosAutofocus]="true" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
         </div>
         <div class="col-md-3 paddedbottom20">
-            <a href="#/createshareproduct" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_SHAREPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createshareproduct') | translate }}</a>
+            <a href="#/createshareproduct" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_SHAREPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createshareproduct') | translate }}</a>
         </div>
         </div>
         <table class="table">

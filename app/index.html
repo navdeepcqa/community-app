@@ -12,9 +12,9 @@
 <body class="preview whitebg" id="top" data-spy="scroll" data-target=".subnav" data-offset="80">
 <!-- S10: the whole page is the Angular application shell (ng/src/app/shell). AngularJS is no longer loaded. -->
 <mifos-shell></mifos-shell>
-<!-- Angular CLI bundles: zone.js, the plain global libraries (underscore, jQuery + Chosen, d3 + nvd3), the app. -->
+<!-- Angular CLI bundles: zone.js and the app (S11 B2: no global script libraries left; jQuery, Chosen, d3/nvd3 and
+     underscore were replaced by native code and Chart.js). -->
 <script src="polyfills.js" type="module"></script>
-<script src="scripts.js" defer></script>
 <script src="main.js" type="module"></script>
 </body>
 </html>

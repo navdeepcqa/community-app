@@ -24,7 +24,7 @@ export function safeKey(value: unknown): string {
 }
 
 /**
- * Port of `uib-dropdown` (UI Bootstrap 1.3): the host toggles the `open` class, its `[mifosDropdownToggle]` child
+ * Port of `uib-dropdown` (UI Bootstrap 1.3): the host toggles the `show` class (with its `.dropdown-menu`; BS3 used `open`), its `[mifosDropdownToggle]` child
  * gets `dropdown-toggle` + `aria-haspopup`/`aria-expanded`, an outside click or a click on a menu item closes it
  * (autoClose "always"), and Escape closes it.
  */
@@ -40,14 +40,14 @@ export class DropdownDirective implements OnDestroy {
   };
 
   get isOpen(): boolean {
-    return this.el.nativeElement.classList.contains('open');
+    return this.el.nativeElement.classList.contains('show');
   }
 
   toggle(): void {
     if (this.isOpen) {
       this.close();
     } else {
-      this.el.nativeElement.classList.add('open');
+      this.setShown(true);
       this.setExpanded(true);
       setTimeout(() => document.addEventListener('click', this.docClick, true));
     }
@@ -55,7 +55,7 @@ export class DropdownDirective implements OnDestroy {
 
   close(): void {
     document.removeEventListener('click', this.docClick, true);
-    this.el.nativeElement.classList.remove('open');
+    this.setShown(false);
     this.setExpanded(false);
   }
 
@@ -66,6 +66,12 @@ export class DropdownDirective implements OnDestroy {
 
   ngOnDestroy(): void {
     document.removeEventListener('click', this.docClick, true);
+  }
+
+  /** Bootstrap 5 shows a menu with `.dropdown-menu.show` (BS3 used `open` on the wrapper). */
+  private setShown(value: boolean): void {
+    this.el.nativeElement.classList.toggle('show', value);
+    this.el.nativeElement.querySelector(':scope > .dropdown-menu')?.classList.toggle('show', value);
   }
 
   private setExpanded(value: boolean): void {
@@ -138,7 +144,7 @@ export function useTabPersistence(tabsetName: string): { read: () => number | nu
       [style.top.px]="top()" [style.left.px]="left()">
       @for (match of matches(); track $index) {
         <li class="uib-typeahead-match" role="option" [class.active]="$index === active()" (mouseenter)="active.set($index)" (mousedown)="pick(match, $event)">
-          <a href="" tabindex="-1" [innerHTML]="highlight(labelOf(match))" [attr.title]="labelOf(match)" (click)="$event.preventDefault()"></a>
+          <a href="" tabindex="-1" [innerHTML]="highlight(labelOf(match))" [attr.title]="labelOf(match)" (click)="$event.preventDefault()" class="dropdown-item"></a>
         </li>
       }
     </ul>

@@ -5,7 +5,6 @@ import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { Router, provideRouter } from '@angular/router';
 import { notificationRefreshInterceptor, signOutCleanup } from '../app.config';
-import { evaluate } from '../features/dashboard/legacy-chart.component';
 import { AutofocusDirective } from '../shared/autofocus.directive';
 import { DecimalsDirective } from '../shared/decimals.directive';
 import { FilterListPipe, OrderByPipe } from '../shared/format/format.pipes';
@@ -156,22 +155,6 @@ describe('app start-up pieces', () => {
   });
 });
 
-describe('legacy chart expressions', () => {
-  it('evaluates paths, calls, literals and width + height', () => {
-    const scope = { data: [1], a: { b: 2 }, xFunction() { return this === scope ? 'x' : 'wrong'; }, width: '400', height: '300' };
-    expect(evaluate('data', scope)).toEqual([1]);
-    expect(evaluate('a.b', scope)).toBe(2);
-    expect(evaluate('a.zz.q', scope)).toBeUndefined();
-    expect(evaluate('xFunction()', scope)).toBe('x');
-    expect(evaluate('width + height', scope)).toBe('400300');
-    expect(evaluate('0.5', scope)).toBe(0.5);
-    expect(evaluate(undefined, scope)).toBeUndefined();
-    expect(evaluate("'txt'", scope)).toBe('txt');
-    expect(evaluate('true', scope)).toBe(true);
-    expect(evaluate('row.id', scope, { row: { id: 9 } })).toBe(9);
-  });
-});
-
 describe('format pipes memo', () => {
   it('returns the same array until the input or one of its rows changes', () => {
     const pipe = new FilterListPipe();
@@ -278,7 +261,7 @@ describe('LocaleService start-up', () => {
 });
 
 describe('TemplateDialogService', () => {
-  it('opens a screen template in the Bootstrap 3 dialog with its context, and closes it', async () => {
+  it('opens a screen template in the shared dialog with its context, and closes it', async () => {
     const { TemplateDialogService } = await import('../shared/template-dialog.service');
     @Component({ standalone: true, template: `<ng-template #t let-m="m"><p id="dlg">{{ m }}</p></ng-template>` })
     class DialogHostComponent {
@@ -288,7 +271,7 @@ describe('TemplateDialogService', () => {
     fixture.detectChanges();
     const ref = TestBed.inject(TemplateDialogService).open(fixture.componentInstance.t, { m: 'hello' });
     TestBed.tick();
-    expect(document.querySelector('ngb-modal-window.in #dlg')?.textContent).toBe('hello');
+    expect(document.querySelector('ngb-modal-window #dlg')?.textContent).toBe('hello');
     ref.close('done');
     await expect(ref.result).resolves.toBe('done');
   });

@@ -26,8 +26,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.smscampaings' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.smscampaings' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -48,8 +48,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
               />
             </div>
             <div class="col-sm-12 col-md-6">
-              <a href="#/createsmscampaign" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_SMSCAMPAIGN'"
-                ><i class="fa fa-plus fa fa-large"></i>&nbsp;&nbsp;{{ 'label.button.createcampaign' | translate }}</a
+              <a href="#/createsmscampaign" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_SMSCAMPAIGN'"
+                ><i class="fa fa-plus fa-large"></i>&nbsp;&nbsp;{{ 'label.button.createcampaign' | translate }}</a
               >
             </div>
           </div>

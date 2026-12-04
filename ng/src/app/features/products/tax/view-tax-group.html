@@ -1,33 +1,33 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
-        <li><a href="#/taxgroups">{{ ('label.anchor.managetaxgroup') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.viewtaxgroup') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/taxgroups">{{ ('label.anchor.managetaxgroup') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.viewtaxgroup') | translate }}</li>
     </ul>
 
-    <form class="card form-horizontal well" #form1="ngForm">
-        <fieldset>
-            <div class="pull-right">
+    <form class="card card-body mb-4" #form1="ngForm">
+        <fieldset class="row mx-0">
+            <div class="float-end px-0 ms-auto">
                 <div class="btn-group">
                     <a href="#/edittaxgroup/{{ taxgroup?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TAXGROUP'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
                 </div>
             </div>
-            <legend>{{ ('label.heading.viewtaxgroup') | translate }}</legend>
-            <div class="form-group">
-                <label class="text-right  col-sm-2">{{ ('label.input.name') | translate }}</label>
+            <legend class="px-0">{{ ('label.heading.viewtaxgroup') | translate }}</legend>
+            <div class="row mb-3 px-0">
+                <label class="text-end col-sm-2">{{ ('label.input.name') | translate }}</label>
 
                 <div class="col-sm-3">
                     {{ taxgroup?.name }}
                 </div>
             </div>
 
-            <div class="form-group col-sm-12 grbgcolor">
+            <div class="row mb-3 col-sm-12 grbgcolor">
                 <label class=" col-sm-4">{{ ('label.input.taxcomponent') | translate }}</label>
                 <label class=" col-sm-4">{{ ('label.input.startdate') | translate }}</label>
                 <label class=" col-sm-4">{{ ('label.input.enddate') | translate }}</label>
             </div>
-            <div *ngFor="let taxgroup of taxgroup?.taxAssociations; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group col-sm-12">
+            <div *ngFor="let taxgroup of taxgroup?.taxAssociations; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="row mb-3 col-sm-12">
                 <div class="col-sm-4">
                     {{ taxgroup?.taxComponent?.name }}
                 </div>
@@ -40,9 +40,9 @@
             </div>
 
 
-            <div class="col-md-offset-3">
+            <div class="offset-md-3">
                 <a id="cancel" href="#/taxgroups">
-                    <button type="reset" class="btn btn-default">{{ ('label.button.back') | translate }}</button>
+                    <button type="reset" class="btn btn-outline-secondary">{{ ('label.button.back') | translate }}</button>
                 </a>
             </div>
         </fieldset>

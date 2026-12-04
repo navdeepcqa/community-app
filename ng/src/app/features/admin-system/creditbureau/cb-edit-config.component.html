@@ -1,10 +1,10 @@
 <div class="content-container">
 
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li><a href="#/externalservices">{{ 'label.anchor.externalServices' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewCreditBureauSummary' | translate }}</li>
-        <a href="#/externalservicesCB/CreditBureau/newconfiguration/" class="btn btn-primary pull-right"><i class="icon-plus icon-white"></i>{{ 'label.button.addconfig' | translate }}</a>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/externalservices">{{ 'label.anchor.externalServices' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewCreditBureauSummary' | translate }}</li>
+        <a href="#/externalservicesCB/CreditBureau/newconfiguration/" class="btn btn-primary float-end"><i class="icon-plus icon-white"></i>{{ 'label.button.addconfig' | translate }}</a>
     </ul>
     <legend></legend>
 
@@ -13,26 +13,26 @@
 
             <br />
 
-            <form name="creditbureauconfigform" novalidate="" class="form-horizontal" (ngSubmit)="creditbureauconfigform.valid && (submit())" #creditbureauconfigform="ngForm">
+            <form name="creditbureauconfigform" novalidate="" (ngSubmit)="creditbureauconfigform.valid && (submit())" #creditbureauconfigform="ngForm">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                 <fieldset>
 
-                    <div class="form-group">
+                    <div class="row mb-3">
 
-                        <label class="control-label col-sm-2">{{ 'label.input.configkey' | translate }} <span class="required">*</span>:&nbsp;</label>
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.configkey' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
 
-                            <select ng-model="creditBureauConfiguration.creditBureauConfigurationId" chosen="creditBureauConfigurations" [mifosChosen]="creditBureauConfigurations" name="creditBureauConfiguration" id="creditBureauConfigurationId" [ngModel]="(chosen?.creditBureauConfigurationId) ?? null" class="form-control" required late-validate (ngModelChange)="chosen.creditBureauConfigurationId = $event" [compareWith]="sameOption">
+                            <select ng-model="creditBureauConfiguration.creditBureauConfigurationId" chosen="creditBureauConfigurations" [mifosChosen]="creditBureauConfigurations" name="creditBureauConfiguration" id="creditBureauConfigurationId" [ngModel]="(chosen?.creditBureauConfigurationId) ?? null" class="form-select" required late-validate (ngModelChange)="chosen.creditBureauConfigurationId = $event" [compareWith]="sameOption">
                                 <option [ngValue]="null">{{ 'label.menu.selectconfiguration' | translate }}</option>
                             <option *ngFor="let creditBureauConfiguration of creditBureauConfigurations" [ngValue]="creditBureauConfiguration.creditBureauConfigurationId">{{ creditBureauConfiguration?.configurationKey }}</option></select>
 
 
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="row mb-3">
 
-                        <label class="control-label col-sm-2">{{ 'label.input.value' | translate }} <span class="required">*</span>:&nbsp;</label>
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.value' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
                             <input ng-model="formData.value" type="text" id="value" [ngModel]="formData?.value" (ngModelChange)="formData.value = $event" name="value" class="form-control" required late-Validate />
@@ -41,9 +41,9 @@
                             <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="row mb-3">
 
-                        <label class="control-label col-sm-2">{{ 'label.input.description' | translate }} <span class="required">*</span>:&nbsp;</label>
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.description' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
 
@@ -55,11 +55,11 @@
                         </div>
 
                     </div>
-                    <div class="form-group">
+                    <div class="row mb-3">
                         <div class="col-sm-3">
-                            <a id="submits" class="btn btn-default" (click)="submits(creditBureauConfigurationId); null">{{ 'label.button.submit' | translate }}</a>
+                            <a id="submits" class="btn btn-outline-secondary" (click)="submits(creditBureauConfigurationId); null">{{ 'label.button.submit' | translate }}</a>
 
-                            <button type="reset" (click)="cancel(); null" class="btn btn-default">{{ 'label.button.cancel' | translate }}
+                            <button type="reset" (click)="cancel(); null" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}
                             </button>
 
                         </div>

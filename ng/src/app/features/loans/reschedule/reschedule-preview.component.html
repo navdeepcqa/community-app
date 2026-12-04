@@ -1,13 +1,13 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-            <li><a href="#/loans/{{ loanId }}/viewreschedulerequest/" class="active">{{ 'label.anchor.reschedulerequest' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/loans/{{ loanId }}/viewreschedulerequest/" class="active">{{ 'label.anchor.reschedulerequest' | translate }}</a></li>
         </ul>
     <div class="card">
         <div class="content">
             <div class="toolbar">
                 <h4>{{ 'label.heading.newrepaymentreschedule' | translate }}</h4>
-                <div class="btn-group pull-right">
+                <div class="btn-group float-end">
                     <button type="button" (click)="reject(); null" class="btn btn-md btn-warning" [mifosHasPermission]="'REJECTRESCHEDULE_LOAN'"><i class="fa fa-times"></i>
                         {{ 'label.button.reject' | translate }}</button>
                     <button type="button" (click)="approve(); null" class="btn btn-md btn-success" [mifosHasPermission]="'APPROVERESCHEDULE_LOAN'"><i class="fa fa-ok"></i>
@@ -15,7 +15,7 @@
                 </div>
             </div>
             <br />
-            <form name="previewloanrescheduleform" novalidate="" class="form-horizontal" (ngSubmit)="previewloanrescheduleform.valid && (submit())" #previewloanrescheduleform="ngForm">
+            <form name="previewloanrescheduleform" novalidate="" (ngSubmit)="previewloanrescheduleform.valid && (submit())" #previewloanrescheduleform="ngForm">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                 <fieldset>
                     <table class="table table-striped .width100">
@@ -64,7 +64,7 @@
                         </tfoot>
                     </table>
                     <div align="center">
-                        <button type="button" (click)="back(); null" class="btn btn-default">
+                        <button type="button" (click)="back(); null" class="btn btn-outline-secondary">
                             {{ 'label.button.back' | translate }}</button>
                     </div>
                 </fieldset>

@@ -1,5 +1,5 @@
 # Mifos X community-app — Angular 22 image (spec MIFOS-NG-MIGRATION; AngularJS removed in S10).
-# One Node stage builds everything with the Angular CLI (the app, the global jQuery/Chosen/underscore/d3/nvd3 scripts,
+# One Node stage builds everything with the Angular CLI (the app with Bootstrap 5, Chart.js and Font Awesome from npm,
 # the Sass, static files); nginx serves the result. No Bower, Grunt, RequireJS, Compass or Ruby, and no platform pin:
 # the image builds natively on arm64 and amd64.
 

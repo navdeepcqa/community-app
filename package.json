@@ -22,14 +22,12 @@
     "@ng-bootstrap/ng-bootstrap": "^21.0.0",
     "@ngx-translate/core": "^18.1.0",
     "@popperjs/core": "^2.11.8",
-    "bootstrap-sass": "3.3.7",
-    "chosen-js": "1.8.7",
-    "font-awesome": "4.1.0",
-    "jquery": "2.2.1",
+    "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.2",
+    "font-awesome": "^4.7.0",
     "ngx-editor": "^19.1.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "underscore": "1.13.8",
     "zone.js": "^0.16.3"
   },
   "devDependencies": {

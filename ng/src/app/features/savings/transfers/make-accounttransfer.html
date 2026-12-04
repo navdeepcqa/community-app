@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewsavingaccount/{{ transfer?.fromAccount?.id }}">
+        <li class="breadcrumb-item"><a href="#/viewsavingaccount/{{ transfer?.fromAccount?.id }}">
         {{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.accounttransfers') | translate }}</li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.accounttransfers') | translate }}</li>
     </ul>
     <mifos-api-validate />
     <div class="card">
@@ -10,7 +10,7 @@
             <div class="toolbar">
                 <h4>{{ ('label.heading.accounttransfers') | translate }}</h4>
             </div>
-            <form class="form-horizontal" name="accounttransferform" novalidate="" #accounttransferform="ngForm" (ngSubmit)="attempted['accounttransferform'] = true; accounttransferform.valid && (submit())">
+            <form name="accounttransferform" novalidate="" #accounttransferform="ngForm" (ngSubmit)="attempted['accounttransferform'] = true; accounttransferform.valid && (submit())">
                 <fieldset>
                     <div class="table-responsive">
                         <label><strong>{{ ('label.heading.transferringfrom') | translate }}</strong></label>
@@ -35,46 +35,46 @@
                     </div>
                     <hr>
                     <label><strong>{{ ('label.heading.transferringto') | translate }}</strong><span class="required">*</span></label>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="toOfficeId">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="toOfficeId">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="toOfficeId" name="office" class="form-control" required ng-model="formData.toOfficeId" [ngModel]="(formData?.toOfficeId) ?? null" (ngModelChange)="formData.toOfficeId = $event; changeEvent()" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toOffice of toOffices" [ngValue]="toOffice?.id">{{ toOffice?.name }}</option>
+                            <select id="toOfficeId" name="office" class="form-select" required ng-model="formData.toOfficeId" [ngModel]="(formData?.toOfficeId) ?? null" (ngModelChange)="formData.toOfficeId = $event; changeEvent()" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toOffice of toOffices" [ngValue]="toOffice?.id">{{ toOffice?.name }}</option>
                                 
                             </select>
                             <mifos-form-validate [control]="accounttransferform?.controls?.['office'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="toClientId">{{ ('label.input.client') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="toClientId">{{ ('label.input.client') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input id="toClientId" name="client" class="form-control" type="text" [mifosTypeahead]="toClients" [typeaheadFields]="['id', 'displayName']" [typeaheadLimit]="8" (typeaheadSelect)="changeClient($event)" autocomplete="off" required ng-model="toClientData" [ngModel]="toClientData" (ngModelChange)="toClientData = $event">
                             <mifos-form-validate [control]="accounttransferform?.controls?.['client'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="toAccountType">{{ ('label.input.accounttype') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="toAccountType">{{ ('label.input.accounttype') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="toAccountType" name="account" class="form-control" required ng-model="formData.toAccountType" [ngModel]="(formData?.toAccountType) ?? null" (ngModelChange)="formData.toAccountType = $event; changeEvent()" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccountType of toAccountTypes" [ngValue]="toAccountType?.id">{{ toAccountType?.value }}</option>
+                            <select id="toAccountType" name="account" class="form-select" required ng-model="formData.toAccountType" [ngModel]="(formData?.toAccountType) ?? null" (ngModelChange)="formData.toAccountType = $event; changeEvent()" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccountType of toAccountTypes" [ngValue]="toAccountType?.id">{{ toAccountType?.value }}</option>
                                 
                             </select>
                             <mifos-form-validate [control]="accounttransferform?.controls?.['account'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="toAccountId">{{ ('label.input.account') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="toAccountId">{{ ('label.input.account') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="toAccountId" name="accountnumber" class="form-control" required ng-model="formData.toAccountId" [ngModel]="(formData?.toAccountId) ?? null" (ngModelChange)="formData.toAccountId = $event; changeEvent()" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccount of toAccounts" [ngValue]="toAccount?.id">{{ (toAccount?.productName+' - '+toAccount?.accountNo) }}</option>
+                            <select id="toAccountId" name="accountnumber" class="form-select" required ng-model="formData.toAccountId" [ngModel]="(formData?.toAccountId) ?? null" (ngModelChange)="formData.toAccountId = $event; changeEvent()" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let toAccount of toAccounts" [ngValue]="toAccount?.id">{{ (toAccount?.productName+' - '+toAccount?.accountNo) }}</option>
                                 
                             </select>
                             <mifos-form-validate [control]="accounttransferform?.controls?.['accountnumber'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="transferAmount">{{ ('label.input.amount') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="transferAmount">{{ ('label.input.amount') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input type="text" id="transferAmount" mifosNumberFormat name="transferAmount" class="form-control" required mifosLateValidate ng-model="formData.transferAmount" [ngModel]="formData?.transferAmount" (ngModelChange)="formData.transferAmount = $event" />
@@ -83,15 +83,15 @@
                             <mifos-form-validate [control]="accounttransferform?.controls?.['transferAmount'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="transferDate">{{ ('label.input.transactiondate') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="transferDate">{{ ('label.input.transactiondate') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
                             <input type="text" id="transferDate" mifosDatePop class="form-control" min="'2000-01-01'" max="restrictDate" ng-model="formData.transferDate" [ngModel]="formData?.transferDate" (ngModelChange)="formData.transferDate = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="transferDescription">
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="transferDescription">
                         {{ ('label.input.description') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
@@ -101,8 +101,8 @@
                             <mifos-form-validate [control]="accounttransferform?.controls?.['transferDescription'] ?? null" [submitted]="!!(attempted['accounttransferform'] || accounttransferform?.submitted)" />
                         </div>
                     </div>
-                    <div class="col-md-offset-3">
-                        <a id="cancel" class="btn btn-default" (click)="back(); null">{{ ('label.button.cancel') | translate }}</a>
+                    <div class="offset-md-3">
+                        <a id="cancel" class="btn btn-outline-secondary" (click)="back(); null">{{ ('label.button.cancel') | translate }}</a>
                         <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_ACCOUNTTRANSFER'">{{ ('label.button.save') | translate }}</button>
                     </div>
                 </fieldset>

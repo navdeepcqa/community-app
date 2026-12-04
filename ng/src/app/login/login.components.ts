@@ -137,28 +137,28 @@ export class LoginState {
   template: `
     <div>
       <div class="row" [class.ng-hide]="resetPassword() || s.twoFactorRequired()">
-        <div class="col-sm-4 col-sm-offset-4">
+        <div class="col-sm-4 offset-sm-4">
           <div class="alert alert-danger" [class.ng-hide]="!s.authenticationFailed()" role="alert">
             {{ s.authenticationErrorMessage() | translate }}
           </div>
           <form class="form" (submit)="$event.preventDefault()">
-            <div class="form-group">
+            <div class="mb-3">
               <label for="uid">{{ 'label.input.username' | translate | uppercase }}</label>
               <input type="text" name="username" id="uid" class="form-control" required
                 [value]="s.username()" (input)="s.username.set($any($event.target).value)"
                 [attr.placeholder]="'label.input.username' | translate | lowercase" />
             </div>
-            <div class="form-group">
+            <div class="mb-3">
               <label for="pwd">{{ 'label.input.password' | translate | uppercase }}</label>
               <input type="password" name="password" id="pwd" class="form-control" autocomplete="new-password" required
                 [value]="s.password()" (input)="s.password.set($any($event.target).value)"
                 [attr.placeholder]="'label.input.password' | translate | lowercase" />
             </div>
-            <div class="form-group">
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.login()" id="login-button">
+            <div class="mb-3">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.login()" id="login-button">
                 {{ 'label.button.signin' | translate }}
               </button>
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="!s.load()">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="!s.load()">
                 <img src="images/ring.svg" alt="" /> <b>loading...</b>
               </button>
             </div>
@@ -167,21 +167,21 @@ export class LoginState {
       </div>
 
       <div class="row" [class.ng-hide]="!(s.twoFactorRequired() && !s.otpRequested())">
-        <div class="col-sm-4 col-sm-offset-4">
+        <div class="col-sm-4 offset-sm-4">
           <h4>{{ 'label.heading.twofactor' | translate }}</h4>
           <hr />
           <p>{{ 'label.otp.delivery.info' | translate }}</p>
           <form class="form" (submit)="$event.preventDefault()">
-            <div class="form-group">
+            <div class="mb-3">
               @for (method of s.deliveryMethods(); track method.name) {
-                <div class="radio form-group">
+                <div class="form-check mb-3">
                   <label [attr.for]="method.name">
                     <input type="radio" [id]="method.name" name="otpDeliveryMethods" [value]="method.name"
                       [checked]="s.selectedDeliveryMethodName() === method.name" (change)="s.selectedDeliveryMethodName.set(method.name)" />
                     {{ 'label.otp.delivery.select.' + method.name | translate: method }}</label>
                 </div>
               }
-              <div class="checkbox form-group">
+              <div class="form-check mb-3">
                 <label for="twofactorRememberMe">
                   <input type="checkbox" id="twofactorRememberMe" name="twofactorRememberMe"
                     [checked]="s.rememberMe()" (change)="s.rememberMe.set($any($event.target).checked)" />
@@ -189,11 +189,11 @@ export class LoginState {
                 </label>
               </div>
             </div>
-            <div class="form-group">
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.requestOTP()" id="otp-request-button">
+            <div class="mb-3">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.requestOTP()" id="otp-request-button">
                 {{ 'label.button.otp.request' | translate }}
               </button>
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="!s.load()">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="!s.load()">
                 <img src="images/ring.svg" alt="" /> <b>loading...</b>
               </button>
             </div>
@@ -202,22 +202,22 @@ export class LoginState {
       </div>
 
       <div class="row" [class.ng-hide]="!s.otpRequested()">
-        <div class="col-sm-4 col-sm-offset-4">
+        <div class="col-sm-4 offset-sm-4">
           <hr />
           <h4>{{ 'label.heading.twofactor' | translate }}</h4>
           <p>{{ 'label.otp.verify.info' | translate }}</p>
           <div class="alert alert-danger" [class.ng-hide]="!s.otpTokenError()">{{ s.otpErrorMessage() | translate }}</div>
           <form class="form" (submit)="$event.preventDefault()">
-            <div class="form-group">
+            <div class="mb-3">
               <label for="otpToken">{{ 'label.otp.token' | translate }}</label>
               <input type="text" id="otpToken" name="otpDeliveryMethods" class="form-control"
                 [value]="s.otpToken()" (input)="s.otpToken.set($any($event.target).value)" />
             </div>
-            <div class="form-group">
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.validateOTP()" id="otp-verify-button">
+            <div class="mb-3">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.validateOTP()" id="otp-verify-button">
                 {{ 'label.button.signin' | translate }}
               </button>
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="!s.load()">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="!s.load()">
                 <img src="images/ring.svg" alt="" /> <b>loading...</b>
               </button>
             </div>
@@ -248,14 +248,14 @@ export class LoginFormComponent implements OnInit {
   imports: [TranslatePipe],
   template: `
     <div [class.ng-hide]="!resetPassword()">
-      <form class="form-inline pull-right" role="form" (submit)="$event.preventDefault()">
+      <form class="form-inline float-end" role="form" (submit)="$event.preventDefault()">
         <label><strong>{{ 'label.message.password.expired' | translate }}</strong></label>
-        <div class="form-group">
-          <input type="password" [attr.placeholder]="'label.input.password' | translate" class="input-sm form-control" required id="password"
+        <div class="mb-3">
+          <input type="password" [attr.placeholder]="'label.input.password' | translate" class="form-control-sm form-control" required id="password"
             [value]="password()" (input)="password.set($any($event.target).value)" />
         </div>
-        <div class="form-group">
-          <input type="password" [attr.placeholder]="'label.input.repeatpassword' | translate" class="input-sm form-control" required id="repeatPassword"
+        <div class="mb-3">
+          <input type="password" [attr.placeholder]="'label.input.repeatpassword' | translate" class="form-control-sm form-control" required id="repeatPassword"
             [value]="repeatPassword()" (input)="repeatPassword.set($any($event.target).value)" />
         </div>
         <button class="btn btn-success" type="submit" (click)="updatePassword()" id="updatepassword-button">

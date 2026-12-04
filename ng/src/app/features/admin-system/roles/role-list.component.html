@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewroles' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewroles' | translate }}</li>
     </ul>
 	<div class="card">
 		<div class="content">
@@ -12,7 +12,7 @@
 		            <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
 		        </div>
 		        <div class="col-md-6">
-		            <a href="#/admin/addrole" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_ROLE'"><i class="fa fa-plus "></i> {{ 'label.button.addrole' | translate }}</a>
+		            <a href="#/admin/addrole" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_ROLE'"><i class="fa fa-plus "></i> {{ 'label.button.addrole' | translate }}</a>
 		        </div>
 		    </div>
 		    <hr />

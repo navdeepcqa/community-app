@@ -1,12 +1,12 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.manageschedulerjobs' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.manageschedulerjobs' | translate }}</li>
     </ul>
     <div class="card">
     	<div class="content">
     		<div>
-    		    <table class="table-condensed">
+    		    <table class="table-sm">
     		        <tbody><tr>
     		            <td><h3><strong>{{ 'label.heading.schedulerstatus' | translate }}&nbsp;:</strong>&nbsp;{{ schedulerstatus }}</h3></td>
     		            <td></td>
@@ -17,7 +17,7 @@
     		        </tr>
     		    </tbody></table>
     		    <hr [class.ng-hide]="!(sentForExecution)" />
-    		    <table [class.ng-hide]="!(sentForExecution)" class="table-condensed">
+    		    <table [class.ng-hide]="!(sentForExecution)" class="table-sm">
     		        <tbody><tr class="graybg" [class.ng-hide]="!(sentForExecution)">
     		            <th>{{ 'label.heading.jobssentforexecution' | translate }}<th>
     		        </tr>
@@ -67,7 +67,7 @@
             	<pre class="pre-wrap">{{ m.error }}</pre>
         	</div>
         	<div class="modal-footer">
-            	<button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.close' | translate }}</button>
+            	<button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.close' | translate }}</button>
         	</div>
     </ng-template>
 

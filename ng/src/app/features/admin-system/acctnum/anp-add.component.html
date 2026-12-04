@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accountnumberpreferences">{{ 'label.anchor.accountNumberPreferences' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.addAccountNumberPreferences' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accountnumberpreferences">{{ 'label.anchor.accountNumberPreferences' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.addAccountNumberPreferences' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -9,31 +9,31 @@
                 <h4>{{ 'label.heading.addAccountNumberPreferences' | translate }}</h4>
             </div>
             <br />
-            <form name="addprefform" novalidate="" class="form-horizontal" (ngSubmit)="addprefform.valid && (submit())" #addprefform="ngForm">
+            <form name="addprefform" novalidate="" (ngSubmit)="addprefform.valid && (submit())" #addprefform="ngForm">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                 <fieldset>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ 'label.input.accountType' | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.accountType' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select ng-model="formData.accountType" chosen="accountTypeOptions" [mifosChosen]="accountTypeOptions" id="accountType" [ngModel]="(formData?.accountType) ?? null" name="accountType" class="form-control" (ngModelChange)="formData.accountType = $event; getPrefixTypeOptions(formData.accountType)" required late-validate [compareWith]="sameOption">
+                            <select ng-model="formData.accountType" chosen="accountTypeOptions" [mifosChosen]="accountTypeOptions" id="accountType" [ngModel]="(formData?.accountType) ?? null" name="accountType" class="form-select" (ngModelChange)="formData.accountType = $event; getPrefixTypeOptions(formData.accountType)" required late-validate [compareWith]="sameOption">
                                     <option [ngValue]="null">--{{ 'label.menu.selectAccountType' | translate }}--</option>
                             <option *ngFor="let accountType of accountTypeOptions" [ngValue]="accountType.id">{{ accountType?.value }}</option></select>
                             <mifos-form-validate [control]="addprefform?.controls?.['accountType']" [submitted]="addprefform?.submitted"></mifos-form-validate>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ 'label.input.addPrefix' | translate }}</label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.addPrefix' | translate }}</label>
 
                         <div class="col-sm-3">
                             <input ng-model="addPrefix" id="activeCheckbox" type="checkbox" [(ngModel)]="addPrefix" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
-                    <div class="form-group" [class.ng-hide]="!(addPrefix)">
-                        <label class="control-label col-sm-2">{{ 'label.input.prefixField' | translate }}</label>
+                    <div class="row mb-3" [class.ng-hide]="!(addPrefix)">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.prefixField' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <select ng-model="formData.prefixType" chosen="prefixTypeOptions" [mifosChosen]="prefix.prefixTypeOptions" id="accountNumberPrefixType" [ngModel]="(formData?.prefixType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.prefixType = $event; prefix.accountNumberPrefix(formData.prefixType)" [compareWith]="sameOption">
+                            <select ng-model="formData.prefixType" chosen="prefixTypeOptions" [mifosChosen]="prefix.prefixTypeOptions" id="accountNumberPrefixType" [ngModel]="(formData?.prefixType) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.prefixType = $event; prefix.accountNumberPrefix(formData.prefixType)" [compareWith]="sameOption">
                                 <option [ngValue]="null">--{{ 'label.menu.selectPrefixField' | translate }}--</option>
                             <option *ngFor="let accountNumberPrefixType of prefix.prefixTypeOptions" [ngValue]="accountNumberPrefixType.id">{{ accountNumberPrefixType?.value }}</option></select>
                         </div>
@@ -42,8 +42,8 @@
                             <span style="color:red" [class.ng-hide]="!(addprefform?.controls?.['prefixCharacter']?.errors?.['maxlength'])">Prefix should NOT EXCEED length of the Account Number Length</span>
                         </div>
                     </div>
-                    <div class="col-md-offset-5">
-                        <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+                    <div class="offset-md-5">
+                        <button id="cancel" type="reset" class="btn btn-outline-secondary" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}</button>
                         <button id="submit" type="button" class="btn btn-primary" (click)="submit(); null" [mifosHasPermission]="'CREATE_ACCOUNTNUMBERFORMAT'">{{ 'label.button.save' | translate }}</button>
                     </div>
                 </fieldset>

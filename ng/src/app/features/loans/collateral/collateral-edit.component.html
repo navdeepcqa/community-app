@@ -1,8 +1,8 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-            <li><a href="#/loan/{{ loanId }}/viewcollateral/{{ collateralId }}">{{ 'label.anchor.loanviewcollateral' | translate }}</a></li>
-            <li class="active">{{ 'label.anchor.editloancollateral' | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/loan/{{ loanId }}/viewcollateral/{{ collateralId }}">{{ 'label.anchor.loanviewcollateral' | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.editloancollateral' | translate }}</li>
         </ul>
     <div class="card">
         <div class="content">
@@ -10,32 +10,32 @@
                 <h4>{{ 'label.anchor.editloancollateral' | translate }}</h4>
             </div>
             <br />
-            <form class="form-horizontal" (ngSubmit)="submit()">
+            <form (ngSubmit)="submit()">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                 <fieldset>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="collateralTypeId">{{ 'label.input.type' | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="collateralTypeId">{{ 'label.input.type' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select ng-model="formData.collateralTypeId" mifosNgOptions id="collateralTypeId" [ngModel]="(formData?.collateralTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.collateralTypeId = $event" [compareWith]="sameOption"><option *ngFor="let collateralType of collateralTypes" [ngValue]="collateralType.id">{{ collateralType?.name }}</option></select>
+                            <select ng-model="formData.collateralTypeId" mifosNgOptions id="collateralTypeId" [ngModel]="(formData?.collateralTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.collateralTypeId = $event" [compareWith]="sameOption"><option *ngFor="let collateralType of collateralTypes" [ngValue]="collateralType.id">{{ collateralType?.name }}</option></select>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="value">{{ 'label.input.amount' | translate }}</label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="value">{{ 'label.input.amount' | translate }}</label>
 
                         <div class="col-sm-3">
                             <input ng-model="formData.value" id="value" type="text" class="form-control" [ngModel]="formData?.value" (ngModelChange)="formData.value = $event" [ngModelOptions]="{standalone: true}">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
 
                         <div class="col-sm-3">
                             <textarea ng-model="formData.description" id="description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" [ngModelOptions]="{standalone: true}" class="form-control" rows="4" cols=""></textarea>
                         </div>
                     </div>
-                    <div class="col-md-offset-3">
-                        <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}
+                    <div class="offset-md-3">
+                        <button id="cancel" type="reset" class="btn btn-outline-secondary" (click)="cancel(); null">{{ 'label.button.cancel' | translate }}
                         </button>
                         <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_COLLATERAL'">{{ 'label.button.save' | translate }}</button>
                     </div>

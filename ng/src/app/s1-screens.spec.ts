@@ -20,7 +20,7 @@ import {
   renderableRecents,
   RichDashboardComponent,
 } from './features/dashboard/rich-dashboard.component';
-import { LegacyChartComponent } from './features/dashboard/legacy-chart.component';
+import { ChartComponent } from './features/dashboard/chart.component';
 import { searchRoute, SEARCH_PARAMS } from './features/home/expert-search';
 import { HomeComponent } from './features/home/home.component';
 import { HelpComponent, HELP_SHORTCUTS } from './features/help/help.component';
@@ -312,13 +312,13 @@ describe('screens', () => {
     expect(text).toContain('English');
     expect(text).toContain('Super user');
     fixture.componentInstance.updatePassword();
-    const modal = document.querySelector('.modal.in mifos-change-password') as HTMLElement;
+    const modal = document.querySelector('.modal.show mifos-change-password') as HTMLElement;
     expect(modal).not.toBeNull();
     (modal.querySelector('#password') as HTMLInputElement).value = 'n';
     modal.querySelector('#password')!.dispatchEvent(new Event('input'));
     (modal.querySelectorAll('button')[1] as HTMLButtonElement).click();
     ctrl.expectOne((r) => r.method === 'PUT').flush({ resourceId: 1 });
-    expect(document.querySelector('.modal.in')).toBeNull();
+    expect(document.querySelector('.modal.show')).toBeNull();
     expect(logout).toHaveBeenCalled();
   });
 
@@ -331,11 +331,11 @@ describe('screens', () => {
     const ref = modals.open(Dummy);
     expect(document.body.classList.contains('modal-open')).toBe(true);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    expect(document.querySelector('.modal.in')).toBeNull();
+    expect(document.querySelector('.modal.show')).toBeNull();
     void ref;
     modals.open(Dummy);
-    (document.querySelector('.modal.in') as HTMLElement).click();
-    expect(document.querySelector('.modal.in')).toBeNull();
+    (document.querySelector('.modal.show') as HTMLElement).click();
+    expect(document.querySelector('.modal.show')).toBeNull();
   });
 
   it('nav offices: office → officer → center → group → client drill-down', () => {
@@ -398,17 +398,17 @@ describe('screens', () => {
     s.flush([]);
     c.checkData = { '1': true };
     c.approveOrRejectChecker('approve');
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.expectOne((r) => r.url.endsWith('/makercheckers/1') && r.params.get('command') === 'approve').flush({});
     ctrl.expectOne((r) => r.url.endsWith('/makercheckers')).flush([]);
     c.checkData = { '1': true };
     c.deleteChecker();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.expectOne((r) => r.method === 'DELETE').flush({});
     ctrl.expectOne((r) => r.url.endsWith('/makercheckers')).flush([]);
     c.loanTemplate = { '3': true };
     c.approveLoan();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     const batch = ctrl.expectOne((r) => r.url.endsWith('/batches'));
     expect(batch.request.body[0].relativeUrl).toBe('loans/3?command=approve');
     batch.flush([{ body: JSON.stringify({ loanId: 3 }) }]);
@@ -416,15 +416,15 @@ describe('screens', () => {
     ctrl.match(() => true).forEach((r) => r.flush([]));
     c.loanDisbursalTemplate = { '3': true };
     c.disburseLoan();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.match((r) => r.url.endsWith('/batches')).forEach((r) => r.flush([]));
     c.rescheduleChecks = { '4': true };
     c.approveBulkLoanReschedule();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.match((r) => r.url.endsWith('/batches')).forEach((r) => r.flush([]));
     c.approveData = { '7': true };
     c.approveClient();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     const clientBatch = ctrl.expectOne((r) => r.url.endsWith('/batches'));
     expect(clientBatch.request.body[0].relativeUrl).toBe('clients/7?command=activate');
     clientBatch.flush([{}]);
@@ -465,18 +465,23 @@ describe('screens', () => {
     flushAll([{ AmountPaid: 1, AmountDue: 1, disbursedAmount: 1, amountToBeDisburse: 1 }]);
     c.switchToHome();
     expect(legacy.go).toHaveBeenCalledWith('/home');
-    expect(c.disbursedScope()['data']).toBeDefined();
+    expect(c.disbursedPie().rows.length).toBe(2);
+    expect(c.disbursedPie().x({ key: 'Disbursed', y: 1 })).toBe('Disbursed');
     fixture.destroy();
   });
 
-  it('legacy chart wrapper runs the nvd3 directive natively with the markup bindings', () => {
-    const fixture = TestBed.createComponent(LegacyChartComponent);
-    fixture.componentRef.setInput('markup', '<nvd3-pie-chart data="data" id="pie-spec" height="300"><svg height="300"></svg></nvd3-pie-chart>');
-    fixture.componentRef.setInput('scopeValues', { data: [] });
+  it('chart component (Chart.js) renders its container and builds the nvd3-shaped data', () => {
+    const fixture = TestBed.createComponent(ChartComponent);
+    fixture.componentRef.setInput('kind', 'pie');
+    fixture.componentRef.setInput('chartId', 'pie-spec');
+    fixture.componentRef.setInput('height', 300);
+    fixture.componentRef.setInput('pie', { rows: [{ key: 'A', y: 2 }], x: (d: { key: string }) => d.key, y: (d: { y: number }) => d.y });
     fixture.detectChanges();
-    const el = (fixture.nativeElement as HTMLElement).querySelector('nvd3-pie-chart');
-    expect(el?.id).toBe('pie-spec');
-    expect(el?.querySelector('svg')?.getAttribute('height')).toBe('300');
+    const el = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#pie-spec');
+    expect(el?.style.height).toBe('300px');
+    expect(el?.querySelector('canvas')).not.toBeNull();
+    expect(fixture.componentInstance.config().data.labels).toEqual(['A']);
+    fixture.destroy();
   });
 
   it('change-password dialog without logout when another user', () => {
@@ -489,6 +494,6 @@ describe('screens', () => {
     });
     dialog!.save();
     ctrl.expectOne(() => true).flush({ resourceId: 2 });
-    expect(document.querySelector('.modal.in')).toBeNull();
+    expect(document.querySelector('.modal.show')).toBeNull();
   });
 });

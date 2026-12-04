@@ -14,22 +14,21 @@ const PAGE = `<!DOCTYPE html>
 </head>
 <body>
 <script src="polyfills.js" type="module"></script>
-<script src="scripts.js" defer></script>
 <script src="main.js" type="module"></script>
 </body>
 </html>`;
 
-test('adds the build marker and a scripts.js preload to <head>', () => {
+test('adds the build marker and a main.js module preload to <head>', () => {
   const out = patchIndex(PAGE, 'abc123');
-  assert.match(out, /<head>\n {4}<meta name="build" content="abc123">\n {4}<link rel="preload" as="script" href="scripts.js\?v=abc123">/);
+  assert.match(out, /<head>\n {4}<meta name="build" content="abc123">\n {4}<link rel="modulepreload" href="main.js\?v=abc123">/);
 });
 
 test('cache-busts every CLI bundle with the commit and keeps their order', () => {
   const out = patchIndex(PAGE, 'abc123');
   assert.match(out, /<link href="styles.css\?v=abc123" rel="stylesheet"\/>/);
   const order = [...out.matchAll(/<script src="([^"?]+)\?v=abc123"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ['polyfills.js', 'scripts.js', 'main.js']);
-  assert.match(out, /<script src="scripts.js\?v=abc123" defer><\/script>/);
+  assert.deepEqual(order, ['polyfills.js', 'main.js']);
+  assert.doesNotMatch(out, /scripts\.js/);
   assert.match(out, /href="styles\/fontawesome.css"/);
 });
 
@@ -48,19 +47,18 @@ test('writes version.json with the build identity', () => {
 });
 
 test('references content-hashed bundles as-is (no ?v=), so lazy chunks share one main', () => {
-  const files = { 'polyfills.js': 'polyfills-AAA.js', 'scripts.js': 'scripts-BBB.js', 'main.js': 'main-CCC.js', 'styles.css': 'styles-DDD.css' };
+  const files = { 'polyfills.js': 'polyfills-AAA.js', 'main.js': 'main-CCC.js', 'styles.css': 'styles-DDD.css' };
   const out = patchIndex(PAGE, 'abc123', files);
   assert.match(out, /<script src="polyfills-AAA.js" type="module"><\/script>/);
-  assert.match(out, /<script src="scripts-BBB.js" defer><\/script>/);
   assert.match(out, /<script src="main-CCC.js" type="module"><\/script>/);
   assert.match(out, /<link href="styles-DDD.css" rel="stylesheet"\/>/);
-  assert.match(out, /<link rel="preload" as="script" href="scripts-BBB.js">/);
+  assert.match(out, /<link rel="modulepreload" href="main-CCC.js">/);
   assert.doesNotMatch(out, /\?v=/);
 });
 
 test('finds hashed bundles in the site folder, falling back to plain names', () => {
   const dir = mkdtempSync(join(tmpdir(), 'mifos-bundles-'));
   for (const f of ['main-CCC.js', 'polyfills.js', 'chunk-X.js']) writeFileSync(join(dir, f), '');
-  assert.deepEqual(findBundles(dir), { 'polyfills.js': 'polyfills.js', 'scripts.js': null, 'main.js': 'main-CCC.js', 'styles.css': null });
+  assert.deepEqual(findBundles(dir), { 'polyfills.js': 'polyfills.js', 'main.js': 'main-CCC.js', 'styles.css': null });
   mkdirSync(join(dir, 'sub'));
 });

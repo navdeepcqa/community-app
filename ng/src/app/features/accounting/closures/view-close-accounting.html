@@ -1,8 +1,8 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-            <li><a href="#/accounts_closure">{{ ('label.anchor.accountclosure') | translate }}</a></li>
-            <li class="active">{{ ('label.anchor.viewclosure') | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/accounts_closure">{{ ('label.anchor.accountclosure') | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.viewclosure') | translate }}</li>
         </ul>
     <ng-template #tpl_deleteacc let-m>
         <div class="modal-header silver">
@@ -11,7 +11,7 @@
         <div class="modal-body ">
             <mifos-api-validate />
             <br>            
-            <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
         </div>
     </ng-template>
@@ -23,7 +23,7 @@
     	    	<div class="row">
     	    		<div class="col-md-6"></div>
     	    		<div class="col-md-6">
-    	    			<button class="pull-right btn btn-danger" (click)="deleteAcc(); null" [mifosHasPermission]="'DELETE_GLCLOSURE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
+    	    			<button class="float-end btn btn-danger" (click)="deleteAcc(); null" [mifosHasPermission]="'DELETE_GLCLOSURE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
     	    			</button>
     	    		</div>
     	    	</div>

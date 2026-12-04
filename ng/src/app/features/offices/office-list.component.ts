@@ -55,13 +55,13 @@ export const OFFICES_PER_PAGE = 15;
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.manageoffices' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.manageoffices' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="toolbar">
-            <div class="pull-right">
+            <div class="float-end">
               @if (isTreeView()) {
                 <a (click)="showTree(false, $event)" class="btn btn-primary" href=""
                   ><i class="fa fa-list "></i>&nbsp;&nbsp;{{ 'label.button.listview' | translate }}</a
@@ -74,7 +74,7 @@ export const OFFICES_PER_PAGE = 15;
               <a href="#/createoffice" class="btn btn-primary" [mifosHasPermission]="'CREATE_OFFICE'"
                 ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createoffice' | translate }}</a
               >&nbsp;&nbsp;
-              <a href="#/bulkimportoffices" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_OFFICE'"
+              <a href="#/bulkimportoffices" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_OFFICE'"
                 ><i class="fa fa-upload"></i>&nbsp;{{ 'label.button.importoffices' | translate }}</a
               >
             </div>

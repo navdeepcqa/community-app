@@ -1,15 +1,15 @@
 <div class="content-container">
     
         <ul class="breadcrumb">
-            <li><a href="#/viewrecurringdepositaccount/{{ transaction?.accountId }}">{{ ('label.anchor.viewrecurringdepositaccount') | translate }}</a></li>
-            <li class="active">{{ ('label.anchor.viewtransaction') | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/viewrecurringdepositaccount/{{ transaction?.accountId }}">{{ ('label.anchor.viewrecurringdepositaccount') | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.viewtransaction') | translate }}</li>
         </ul>       
 
         <div class="card">
             <div class="content">                
                 <div class="toolbar">
                     <h3>{{ ('label.heading.transactiondetails') | translate }}</h3>
-                    <div [class.ng-hide]="transaction?.reversed" class="pull-right">
+                    <div [class.ng-hide]="transaction?.reversed" class="float-end">
                         <div class="btn-group">
                             <a [class.ng-hide]="flag" [mifosHasPermission]="'ADJUSTTRANSACTION_SAVINGSACCOUNT'" href="#/recurringdepositaccount/{{ transaction?.accountId }}/modifytransaction?transactionId={{ transaction?.id }}" class="btn btn-primary"><i class="fa fa-pencil "></i>{{ ('label.button.edit') | translate }}</a>
                             <a (click)="undoTransaction(transaction!.accountId, transaction!.id); null" class="btn btn-danger" [mifosHasPermission]="'UNDOTRANSACTION_SAVINGSACCOUNT'"><i class="fa fa-trash "></i>{{ ('label.button.undo') | translate }}</a>

@@ -1,6 +1,6 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewsavingaccount/{{ s.accountNo }}">{{ ('label.anchor.viewsavingsaccount') | translate }}</a></li>
+        <li><a href="#/viewsavingaccount/{{ accountNo }}">{{ ('label.anchor.viewsavingsaccount') | translate }}</a></li>
         <li class="active">{{ ('label.anchor.assignsavingsofficer') | translate }}</li>
     </ul>
     <div class="card">
@@ -9,14 +9,14 @@
                 <h4>{{ ('label.heading.assignsavingsofficer') | translate }}</h4>
             </div>
             <br />
-            <form class="form-horizontal" name="assignsavingsofficerform" novalidate="" #assignsavingsofficerform="ngForm" (ngSubmit)="s.submit?.()">
+            <form class="form-horizontal" name="assignsavingsofficerform" novalidate="" #assignsavingsofficerform="ngForm" (ngSubmit)="submit()">
                 <mifos-api-validate />
                 <fieldset>
                     <div class="form-group">
                         <label class="control-label col-sm-2" for="toSavingsOfficerId">{{ ('label.input.tosavingsofficer') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select chosen="fieldOfficers" [mifosChosen]="s.fieldOfficers" id="toSavingsOfficerId" class="form-control" ng-model="formData.toSavingsOfficerId" [ngModel]="(s.formData?.toSavingsOfficerId) ?? null" (ngModelChange)="s.$set?.('formData.toSavingsOfficerId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" style="display:none">{{ ('label.selectsavingsofficer') | translate }}</option><option *ngFor="let fieldOfficer of s.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
+                            <select chosen="fieldOfficers" [mifosChosen]="fieldOfficers" id="toSavingsOfficerId" class="form-control" ng-model="formData.toSavingsOfficerId" [ngModel]="(formData?.toSavingsOfficerId) ?? null" (ngModelChange)="formData.toSavingsOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" style="display:none">{{ ('label.selectsavingsofficer') | translate }}</option><option *ngFor="let fieldOfficer of fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
                                 
                             </select>
                         </div>
@@ -25,11 +25,11 @@
                         <label class="control-label col-sm-2" for="assignmentDate">{{ ('label.input.assignmentdate') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input class="form-control" sort id="assignmentDate" type="text" mifosDatePop min="minDate" ng-model="formData.assignmentDate" [ngModel]="s.formData?.assignmentDate" (ngModelChange)="s.$set?.('formData.assignmentDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                            <input class="form-control" sort id="assignmentDate" type="text" mifosDatePop min="minDate" ng-model="formData.assignmentDate" [ngModel]="formData?.assignmentDate" (ngModelChange)="formData.assignmentDate = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
                     <div class="col-md-offset-3">
-                        <button id="cancel" type="reset" class="btn btn-default" (click)="s.cancel?.(); null">{{ ('label.button.cancel') | translate }}
+                        <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ ('label.button.cancel') | translate }}
                         </button>
                         <button id="save" type="submit" [disabled]="!assignsavingsofficerform?.valid" [mifosHasPermission]="'UPDATESAVINGSOFFICER_SAVINGSACCOUNT'" class="btn btn-primary">{{ ('label.button.save') | translate }}
                         </button>

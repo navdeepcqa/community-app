@@ -1,11 +1,18 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../../products/legacy-screen';
+import { Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
-import { AssignSavingsOfficerController, AssignSavingsOfficerControllerDeps } from './assign-savings-officer.ctrl';
+import { SavingsApi } from '../savings.api';
+import { LegacyFormat, SavingsNav, run, sameValue } from '../savings-shared';
+import { StaffOption } from '../savings.models';
 
-/**
- * `#/assignsavingsofficer/:id` (S7-R043). Port of `views/savings/assignsavingsofficer.html` + AssignSavingsOfficerController.
- */
+interface AssignOfficerForm {
+  toSavingsOfficerId?: number;
+  assignmentDate?: Date | string;
+  locale?: string;
+  dateFormat?: string;
+  fromSavingsOfficerId?: number | string;
+}
+
+/** `#/assignsavingsofficer/:id` (S7-R043). Port of `views/savings/assignsavingsofficer.html` + AssignSavingsOfficerController. */
 @Component({
   selector: 'mifos-v-savings-assignsavingsofficer',
   standalone: true,
@@ -14,7 +21,40 @@ import { AssignSavingsOfficerController, AssignSavingsOfficerControllerDeps } fr
   imports: SAVINGS_IMPORTS,
   templateUrl: './assignsavingsofficer.html',
 })
-export class AssignsavingsofficerComponent extends LegacyScreen {
-  protected readonly controllerFn = AssignSavingsOfficerController;
-  protected readonly controllerDeps = AssignSavingsOfficerControllerDeps;
+export class AssignsavingsofficerComponent implements OnInit {
+  readonly routeParams = input<Record<string, string> | null>(null);
+  private readonly api = inject(SavingsApi);
+  private readonly nav = inject(SavingsNav);
+  private readonly fmt = inject(LegacyFormat);
+  readonly cmp = sameValue;
+
+  accountNo = '';
+  formData: AssignOfficerForm = {};
+  fieldOfficers: StaffOption[] = [];
+  data?: { accountNo?: string; fieldOfficerId?: number };
+
+  ngOnInit(): void {
+    this.accountNo = this.routeParams()?.['id'] ?? '';
+    run(this.api.get<{ accountNo?: string; fieldOfficerId?: number; fieldOfficerOptions?: StaffOption[] }>({ accountId: this.accountNo, template: 'true' }), (data) => {
+      if (data.fieldOfficerOptions) {
+        this.fieldOfficers = data.fieldOfficerOptions;
+        this.formData.toSavingsOfficerId = data.fieldOfficerOptions[0].id;
+      }
+      this.data = data;
+    });
+  }
+
+  cancel(): void {
+    this.nav.go('/viewsavingaccount/' + this.data?.accountNo);
+  }
+
+  submit(): void {
+    this.formData.locale = this.fmt.locale();
+    this.formData.dateFormat = this.fmt.df();
+    this.formData.fromSavingsOfficerId = this.data?.fieldOfficerId || '';
+    this.formData.assignmentDate = this.fmt.date(this.formData.assignmentDate);
+    run(this.api.save({ accountId: this.accountNo, command: 'assignSavingsOfficer' }, this.formData), () => {
+      this.nav.go('/viewsavingaccount/' + this.data?.accountNo);
+    });
+  }
 }

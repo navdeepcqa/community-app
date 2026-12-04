@@ -1,10 +1,12 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../../products/legacy-screen';
+import { Component, NO_ERRORS_SCHEMA, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
-import { ViewSavingsTransactionController, ViewSavingsTransactionControllerDeps } from './view-savings-transaction.ctrl';
+import { SavingsApi } from '../savings.api';
+import { LegacyFormat, SavingsDialogs, SavingsNav, run } from '../savings-shared';
+import { SavingsTransaction } from '../savings.models';
 
 /**
- * `#/viewsavingtrxn/:accountId/trxnId/:id` (S7-R027). Port of `views/savings/view_saving_transaction.html` + ViewSavingsTransactionController.
+ * `#/viewsavingtrxn/:accountId/trxnId/:id` (S7-R027). Port of `views/savings/view_saving_transaction.html` +
+ * ViewSavingsTransactionController: the transaction, its edit link and the undo dialog.
  */
 @Component({
   selector: 'mifos-v-savings-view-saving-transaction',
@@ -14,7 +16,39 @@ import { ViewSavingsTransactionController, ViewSavingsTransactionControllerDeps 
   imports: SAVINGS_IMPORTS,
   templateUrl: './view-saving-transaction.html',
 })
-export class ViewSavingTransactionComponent extends LegacyScreen {
-  protected readonly controllerFn = ViewSavingsTransactionController;
-  protected readonly controllerDeps = ViewSavingsTransactionControllerDeps;
+export class ViewSavingTransactionComponent implements OnInit {
+  readonly routeParams = input<Record<string, string> | null>(null);
+  @ViewChild('undoDialog') private undoDialog?: TemplateRef<unknown>;
+
+  private readonly api = inject(SavingsApi);
+  private readonly nav = inject(SavingsNav);
+  private readonly dialogs = inject(SavingsDialogs);
+  private readonly fmt = inject(LegacyFormat);
+
+  flag = false;
+  transaction?: SavingsTransaction;
+
+  ngOnInit(): void {
+    const p = this.routeParams() ?? {};
+    run(this.api.transaction<SavingsTransaction>({ savingsId: p['accountId'], transactionId: p['id'] }), (data) => {
+      this.transaction = data;
+      const type = data.transactionType;
+      if (type?.value == 'Transfer' || data.reversed == 'true' || type?.id == 3 || type?.id == 17) {
+        this.flag = true;
+      }
+    });
+  }
+
+  undo(accountId: number | undefined, transactionId: number): void {
+    this.dialogs.open(this.undoDialog, (dialog) => ({
+      undoTransaction: () => {
+        const body = { dateFormat: this.fmt.df(), locale: this.fmt.locale(), transactionAmount: 0, transactionDate: this.fmt.date(new Date()) };
+        run(this.api.saveTransaction<{ savingsId?: number }>({ savingsId: accountId, transactionId, command: 'undo' }, body), (data) => {
+          dialog.close('delete');
+          this.nav.go('/viewsavingaccount/' + data.savingsId);
+        });
+      },
+      cancel: () => dialog.dismiss('cancel'),
+    }));
+  }
 }

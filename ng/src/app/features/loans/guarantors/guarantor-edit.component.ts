@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import { GuarantorForm, GuarantorTemplate } from '../loans.models';
+import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/editguarantor/:id/:loanId` (S6-R027). Port of editguarantor.html + EditGuarantorController.js. */
@@ -11,18 +14,24 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './guarantor-edit.component.html',
 })
-export class GuarantorEditComponent extends LegacyScreen implements OnInit {
+export class GuarantorEditComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  readonly ngjsEq = ngjsEq;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
   @Input() loanId?: string;
-  template: Any = {};
+  template: DynamicJson = {};
   clientview = false;
-  date: Any = {};
+  date: { first?: Date } = {};
   restrictDate = new Date();
-  minDate: Any = undefined;
-  formData: Any = {};
+  minDate: Date | undefined = undefined;
+  formData: GuarantorForm = {};
 
   ngOnInit(): void {
-    this.resourceFactory.guarantorResource.get({ loanId: this.loanId, templateResource: this.id, template: true }).subscribe((data: Any) => {
+    this.api.guarantor({ loanId: this.loanId, templateResource: this.id, template: true }).subscribe((data) => {
       this.template = data;
       this.formData = {
         firstname: data.firstname,
@@ -38,21 +47,21 @@ export class GuarantorEditComponent extends LegacyScreen implements OnInit {
         this.formData.relationshipType = data.clientRelationshipType.id;
       }
       if (data.dob) {
-        this.date.first = new Date(this.dateFilter(data.dob, this.df));
+        this.date.first = new Date(this.fmt.date(data.dob, this.fmt.df) as string);
       }
     });
   }
 
   submit(): void {
     const f = this.formData;
-    const guarantor: Any = {
+    const guarantor = {
       addressLine1: f.addressLine1,
       addressLine2: f.addressLine2,
       city: f.city,
-      dob: this.dateFilter(this.date.first, this.df),
+      dob: this.fmt.date(this.date.first, this.fmt.df),
       zip: f.zip,
-      dateFormat: this.df,
-      locale: this.localeCode,
+      dateFormat: this.fmt.df,
+      locale: this.fmt.locale,
       firstname: f.firstname,
       lastname: f.lastname,
       mobileNumber: f.mobile,
@@ -60,8 +69,8 @@ export class GuarantorEditComponent extends LegacyScreen implements OnInit {
       clientRelationshipTypeId: f.relationshipType,
       guarantorTypeId: 3,
     };
-    this.resourceFactory.guarantorResource.update({ loanId: this.loanId, templateResource: this.id }, guarantor).subscribe(() => {
-      this.location.path('/listguarantors/' + this.loanId);
+    this.api.guarantorUpdate({ loanId: this.loanId, templateResource: this.id }, guarantor).subscribe(() => {
+      this.nav.go('/listguarantors/' + this.loanId);
     });
   }
 }

@@ -36,7 +36,7 @@
                                 <label class="control-label col-sm-2">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
 
                                 <div class="col-sm-3">
-                                    <input type="text" class="form-control" typeahead-editable="false" [mifosAsyncTypeahead]="clientOptions" [itemLabel]="clientLabel" (selectItem)="clientData.available = $event; viewClient(clientData.available)" />
+                                    <input type="text" ng-model="clientData.available" class="form-control" typeahead-editable="false" [mifosAsyncTypeahead]="clientOptions" [itemLabel]="clientLabel" (selectItem)="clientData.available = $event; viewClient(clientData.available)" />
                                 </div>
                                 <div class="col-sm-2">
                                     <mifos-form-validate [control]="guaratorform?.controls?.['clientname']" [submitted]="guaratorform?.submitted"></mifos-form-validate>

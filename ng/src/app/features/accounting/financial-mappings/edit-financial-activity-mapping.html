@@ -1,9 +1,9 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li><a href="#/financialactivityaccountmappings">{{ ('label.anchor.financialactivity.accountmappings') | translate }}</a></li>
-        <li><a href="#/viewfinancialactivitymapping/{{ s.mapping?.id }}">{{ ('label.anchor.viewfinancialmapping') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.editfinancialmapping') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/financialactivityaccountmappings">{{ ('label.anchor.financialactivity.accountmappings') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/viewfinancialactivitymapping/{{ s.mapping?.id }}">{{ ('label.anchor.viewfinancialmapping') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.editfinancialmapping') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -11,28 +11,28 @@
                 <h4>{{ ('label.heading.edit.financial.activity.mapping') | translate }}</h4>
             </div>
             <br />
-            <form name="editfinancialmappingform" novalidate="" class="form-horizontal" #editfinancialmappingform="ngForm" (ngSubmit)="attempted['editfinancialmappingform'] = true; editfinancialmappingform.valid && (s.submit?.())">
+            <form name="editfinancialmappingform" novalidate="" #editfinancialmappingform="ngForm" (ngSubmit)="attempted['editfinancialmappingform'] = true; editfinancialmappingform.valid && (s.submit?.())">
                 <mifos-api-validate />
                 <fieldset>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.financial.activity.type') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.financial.activity.type') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="financialActivityId" class="form-control" ng-model="formData.financialActivityId" [ngModel]="(s.formData?.financialActivityId) ?? null" (ngModelChange)="s.$set?.('formData.financialActivityId', $event); s.updateActivityOptions?.(s.formData.financialActivityId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let activityOption of s.financialActivityOptions" [ngValue]="activityOption?.id">{{ (activityOption?.name) | translate }}</option>
+                            <select id="financialActivityId" class="form-select" ng-model="formData.financialActivityId" [ngModel]="(s.formData?.financialActivityId) ?? null" (ngModelChange)="s.$set?.('formData.financialActivityId', $event); s.updateActivityOptions?.(s.formData.financialActivityId)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let activityOption of s.financialActivityOptions" [ngValue]="activityOption?.id">{{ (activityOption?.name) | translate }}</option>
                             </select>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.account') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.account') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select chosen="accountOptions" [mifosChosen]="s.accountOptions" id="glAccountId" class="form-control" ng-model="formData.glAccountId" [ngModel]="(s.formData?.glAccountId) ?? null" (ngModelChange)="s.$set?.('formData.glAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let account of s.accountOptions" [ngValue]="account?.id">{{ (account?.name +'('+ account?.glCode +')') }}</option>
+                            <select chosen="accountOptions" [mifosChosen]="s.accountOptions" id="glAccountId" class="form-select" ng-model="formData.glAccountId" [ngModel]="(s.formData?.glAccountId) ?? null" (ngModelChange)="s.$set?.('formData.glAccountId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let account of s.accountOptions" [ngValue]="account?.id">{{ (account?.name +'('+ account?.glCode +')') }}</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="col-md-offset-2">
-                        <a id="cancel" href="#/viewfinancialactivitymapping/{{ s.mapping?.id }}" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+                    <div class="offset-md-2">
+                        <a id="cancel" href="#/viewfinancialactivitymapping/{{ s.mapping?.id }}" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
                         <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_FINANCIALACTIVITYACCOUNT'">
                             {{ ('label.button.save') | translate }}
                         </button>

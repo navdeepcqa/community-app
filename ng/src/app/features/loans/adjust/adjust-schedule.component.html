@@ -1,8 +1,8 @@
 <div class="content-container">
 <ul class="breadcrumb">
-    <li [class.ng-hide]="!(loandetails?.clientName)"><a href="#/viewclient/{{ loandetails?.clientId }}">{{ loandetails?.clientName }}</a></li>
-    <li [class.ng-hide]="!(loandetails?.group)"><a href="#/viewgroup/{{ loandetails?.group?.id }}">{{ loandetails?.group?.name }}</a></li>
-    <li class="active">{{ loandetails?.loanProductName }}({{ loandetails?.accountNo }})</li>
+    <li [class.ng-hide]="!(loandetails?.clientName)" class="breadcrumb-item"><a href="#/viewclient/{{ loandetails?.clientId }}">{{ loandetails?.clientName }}</a></li>
+    <li [class.ng-hide]="!(loandetails?.group)" class="breadcrumb-item"><a href="#/viewgroup/{{ loandetails?.group?.id }}">{{ loandetails?.group?.name }}</a></li>
+    <li class="active breadcrumb-item">{{ loandetails?.loanProductName }}({{ loandetails?.accountNo }})</li>
 </ul>
 <ng-template #tpl_resetschedule let-m>
     <div class="modal-header silver">
@@ -11,11 +11,11 @@
     <div class="modal-body ">
         <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
         <br>
-        <div class="form-group row">
-            <label class="control-label col-sm-12">{{ 'label.input.resetconfirmationtext' | translate }}</label>
+        <div class="mb-3 row">
+            <label class="form-label col-sm-12">{{ 'label.input.resetconfirmationtext' | translate }}</label>
         </div>
         <br>
-        <div class="col-md-offset-4">
+        <div class="offset-md-4">
             <button class="btn btn-warning" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
@@ -36,11 +36,11 @@
                 <div [class.ng-hide]="!(m.invaliddaterangeerror)">
                     <BR>
                 </div>
-                <div class="form-group row">
-                    <label class="control-label col-sm-3" for="fromDate">{{ 'label.input.fromdate' | translate }}<span class="required">*</span></label>
+                <div class="mb-3 row">
+                    <label class="form-label col-sm-3" for="fromDate">{{ 'label.input.fromdate' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-4">
-                        <select ng-model="adjustmentData.fromDate" mifosNgOptions id="fromDate" name="fromDate" [ngModel]="(m.adjustmentData?.fromDate) ?? null" class="form-control" required (ngModelChange)="m.adjustmentData.fromDate = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.fromDate" mifosNgOptions id="fromDate" name="fromDate" [ngModel]="(m.adjustmentData?.fromDate) ?? null" class="form-select" required (ngModelChange)="m.adjustmentData.fromDate = $event" [compareWith]="ngjsEq">
                             <option [ngValue]="null">{{ 'label.selectfromdate' | translate }}</option>
                         <option *ngFor="let period of m.periods" [ngValue]="period.dueDate">{{ period?.formattedDueDate }}</option></select>
                     </div>
@@ -49,47 +49,47 @@
                     </div>
                 </div>
 
-                <div class="form-group row">
-                    <label class="control-label col-sm-3">{{ 'label.input.todate' | translate }}</label>
+                <div class="mb-3 row">
+                    <label class="form-label col-sm-3">{{ 'label.input.todate' | translate }}</label>
 
                     <div class="col-sm-4">
-                        <select ng-model="adjustmentData.toDate" mifosNgOptions id="toDate" name="toDate" [ngModel]="(m.adjustmentData?.toDate) ?? null" class="form-control" (ngModelChange)="m.adjustmentData.toDate = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.toDate" mifosNgOptions id="toDate" name="toDate" [ngModel]="(m.adjustmentData?.toDate) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.toDate = $event" [compareWith]="ngjsEq">
                             <option [ngValue]="null">{{ 'label.selecttodate' | translate }}</option>
                         <option *ngFor="let period of m.periods" [ngValue]="period.dueDate">{{ period?.formattedDueDate }}</option></select>
                     </div>
                 </div>
 
-                <div class="form-group row">
-                    <label class="control-label col-sm-2">{{ 'label.input.duedate' | translate }}
+                <div class="mb-3 row">
+                    <label class="form-label col-sm-2">{{ 'label.input.duedate' | translate }}
                     </label>
                 </div>
 
-                <div class="form-group row">
-                    <label class="control-label col-sm-3">{{ 'label.input.increasemonthby' | translate }}
+                <div class="mb-3 row">
+                    <label class="form-label col-sm-3">{{ 'label.input.increasemonthby' | translate }}
                     </label>
 
                     <div class="col-sm-2">
-                        <select ng-model="adjustmentData.month" mifosNgOptions id="month" name="month" [ngModel]="(m.adjustmentData?.month) ?? null" class="form-control" (ngModelChange)="m.adjustmentData.month = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.month" mifosNgOptions id="month" name="month" [ngModel]="(m.adjustmentData?.month) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.month = $event" [compareWith]="ngjsEq">
                         <option *ngFor="let o of months" [ngValue]="o">{{ o }}</option></select>
                     </div>
-                    <label class="control-label col-sm-3">{{ 'label.input.dayofmonth' | translate }}
+                    <label class="form-label col-sm-3">{{ 'label.input.dayofmonth' | translate }}
                     </label>
 
                     <div class="col-sm-2">
-                        <select ng-model="adjustmentData.day" mifosNgOptions id="dayofmonth" name="dayofmonth" [ngModel]="(m.adjustmentData?.day) ?? null" class="form-control" (ngModelChange)="m.adjustmentData.day = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.day" mifosNgOptions id="dayofmonth" name="dayofmonth" [ngModel]="(m.adjustmentData?.day) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.day = $event" [compareWith]="ngjsEq">
                         <option *ngFor="let o of days" [ngValue]="o">{{ o }}</option></select>
                     </div>
                 </div>
-                <div class="form-group row" [class.ng-hide]="!(enablePrincipal)">
-                    <label class="control-label col-sm-3" for="fromDate">{{ 'label.input.principalamount' | translate }}
+                <div class="mb-3 row" [class.ng-hide]="!(enablePrincipal)">
+                    <label class="form-label col-sm-3" for="fromDate">{{ 'label.input.principalamount' | translate }}
                     </label>
 
                     <div class="col-sm-4">
                         <input ng-model="adjustmentData.principalDue" id="principal" name="principalDue" class="form-control" type="text" [ngModel]="m.adjustmentData?.principalDue" (ngModelChange)="m.adjustmentData.principalDue = $event" mifosNumberFormat />
                     </div>
                 </div>
-                <div class="form-group row" [class.ng-hide]="!(enableInstallment)">
-                    <label class="control-label col-sm-3" for="fromDate">{{ 'label.input.totalinstallmentamount' | translate }}
+                <div class="mb-3 row" [class.ng-hide]="!(enableInstallment)">
+                    <label class="form-label col-sm-3" for="fromDate">{{ 'label.input.totalinstallmentamount' | translate }}
                     </label>
 
                     <div class="col-sm-4">
@@ -97,10 +97,10 @@
                     </div>
                 </div>
 
-                <div class="row col-md-offset-4">
-                    <button class="btn btn-warning" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}
+                <div class="row offset-md-4">
+                    <button class="btn btn-warning col-auto px-0" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}
                     </button>
-                    <button id="save1" type="submit" class="btn btn-primary">{{ 'label.button.confirm' | translate }}
+                    <button id="save1" type="submit" class="btn btn-primary col-auto px-0">{{ 'label.button.confirm' | translate }}
                     </button>
                 </div>
                 <BR><BR>
@@ -110,7 +110,7 @@
 </ng-template>
 <div class="card">
     <div class="content">
-    <form name="adjustrepaymentschedule" novalidate="" class="form-horizontal" (ngSubmit)="adjustrepaymentschedule.valid && (submit())" #adjustrepaymentschedule="ngForm">
+    <form name="adjustrepaymentschedule" novalidate="" (ngSubmit)="adjustrepaymentschedule.valid && (submit())" #adjustrepaymentschedule="ngForm">
         <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
         <fieldset>
             <table class="table table-striped .width100">
@@ -184,9 +184,9 @@
 
         </fieldset>
 
-        <div class="col-md-offset-4">
+        <div class="offset-md-4">
             <a id="cancel" href="#/viewloanaccount/{{ loandetails?.id }}">
-                <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
             </a>
             <button id="pattern" class="btn btn-primary" (click)="pattern(); null" type="button" [mifosHasPermission]="'CREATESCHEDULEEXCEPTIONS_LOAN'">{{ 'label.button.pattern' | translate }}
             </button>

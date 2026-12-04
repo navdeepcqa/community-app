@@ -89,27 +89,27 @@ export function DefineOpeningBalancesController(scope, resourceFactory, location
                 scope.allGls = [];
                 scope.debitTotal = 0;
 
-                _.each(scope.data.assetAccountOpeningBalances, function(gl){
+                (scope.data.assetAccountOpeningBalances || []).forEach(function(gl){
                     scope.updateDebitCreditAmounts(gl);
                     scope.allGls.push(gl);
                 });
 
-                _.each(scope.data.liabityAccountOpeningBalances, function(gl){
+                (scope.data.liabityAccountOpeningBalances || []).forEach(function(gl){
                     scope.updateDebitCreditAmounts(gl);
                     scope.allGls.push(gl);
                 });
 
-                _.each(scope.data.equityAccountOpeningBalances, function(gl){
+                (scope.data.equityAccountOpeningBalances || []).forEach(function(gl){
                     scope.updateDebitCreditAmounts(gl);
                     scope.allGls.push(gl);
                 });
 
-                _.each(scope.data.incomeAccountOpeningBalances, function(gl){
+                (scope.data.incomeAccountOpeningBalances || []).forEach(function(gl){
                     scope.updateDebitCreditAmounts(gl);
                     scope.allGls.push(gl);
                 });
 
-                _.each(scope.data.expenseAccountOpeningBalances, function(gl){
+                (scope.data.expenseAccountOpeningBalances || []).forEach(function(gl){
                     scope.updateDebitCreditAmounts(gl);
                     scope.allGls.push(gl);
                 });

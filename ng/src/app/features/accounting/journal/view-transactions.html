@@ -1,13 +1,13 @@
 <div class="content-container">
         <ul *ngIf="s.productName == null" class="breadcrumb">
-            <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-            <li class="active">{{ ('label.anchor.viewtransaction') | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.viewtransaction') | translate }}</li>
         </ul>
         <ul *ngIf="s.productName != null" class="breadcrumb">
-            <li *ngIf="s.groupId != null"><a href="#/viewgroup/{{ s.groupId }}">{{ s.groupName }}</a></li>
-            <li *ngIf="s.clientId != null"><a href="#/viewclient/{{ s.clientId }}">{{ s.clientName }}</a></li>
-            <li class="active">{{ s.productName }}({{ s.accountNo }})</li>
-            <li class="active">{{ ('label.anchor.journalentries') | translate }}</li>
+            <li *ngIf="s.groupId != null" class="breadcrumb-item"><a href="#/viewgroup/{{ s.groupId }}">{{ s.groupName }}</a></li>
+            <li *ngIf="s.clientId != null" class="breadcrumb-item"><a href="#/viewclient/{{ s.clientId }}">{{ s.clientName }}</a></li>
+            <li class="active breadcrumb-item">{{ s.productName }}({{ s.accountNo }})</li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.journalentries') | translate }}</li>
         </ul>
          <ng-template mifosModalTemplate="confirmation.html" let-m>
             <div class="modal-header silver">
@@ -18,7 +18,7 @@
             <div class="modal-footer">
                 <mifos-api-validate />
                 <br>
-                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
                 <button class="btn btn-primary" (click)="m.redirect?.(); null">{{ ('label.button.redirecttonewtrx') | translate }}
                 </button>
             </div>
@@ -102,7 +102,7 @@
                 </tbody></table>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
             </div>
         </ng-template>
         <ng-template mifosModalTemplate="reverseTransaction.html" let-m>
@@ -112,12 +112,12 @@
             <div class="modal-body">
                 <mifos-api-validate />
                 <br>
-                <div class="form-group">
-                    <label class="control-label col-sm-2">{{ ('label.input.comments') | translate }}</label>
-                    <textarea rows="4" ng-model="data.reverseComments" [ngModel]="m.data?.reverseComments" (ngModelChange)="m.data.reverseComments = $event" [ngModelOptions]="{ standalone: true }"></textarea>
+                <div class="mb-3 row mx-0">
+                    <label class="form-label col-sm-2">{{ ('label.input.comments') | translate }}</label>
+                    <textarea rows="4" ng-model="data.reverseComments" [ngModel]="m.data?.reverseComments" (ngModelChange)="m.data.reverseComments = $event" [ngModelOptions]="{ standalone: true }" class="col-auto px-0"></textarea>
                 </div>
                 <br>
-                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
                 <button class="btn btn-primary" (click)="m.reverse?.(); null">{{ ('label.button.reverse') | translate }}</button>
             </div>
         </ng-template>
@@ -125,11 +125,11 @@
             <div class="content">
                 <div *ngIf="s.clientId != null" class="alert alert-success" role="alert">These journal entries were created by the portfolio  transaction with the following details: <br> Client Loan transaction with Id : {{ s.journalEntryTransactionId }} </div>
                 <div *ngIf="s.groupId != null" class="alert alert-success" role="alert">These journal entries were created by the portfolio  transaction with the following details: <br> Group Loan transaction with Id : {{ s.journalEntryTransactionId }} </div>
-               <div class="toolbar">
+               <div class="toolbar row mx-0">
                     <div class="col-md-11">
                         <span>
                             <strong class="h4">{{ ('label.heading.transactionnumber') | translate }}&nbsp;-&nbsp;{{ s.transactionNumber }}</strong>
-                            <div class="pull-right" [class.ng-hide]="!(s.manualEntry)">
+                            <div class="float-end" [class.ng-hide]="!(s.manualEntry)">
                                 <span class="required" [class.ng-hide]="!(!s.flag)"><strong>{{ ('label.transactionisreversedonce') | translate }}</strong></span>
                                 <div class="btn-group">
                                     <a [class.ng-hide]="!(s.flag)" (click)="s.reverseTransaction?.(s.transactionNumber); null" class="btn btn-primary" [mifosHasPermission]="'REVERSE_JOURNALENTRY'"><i class="fa fa-undo "></i>&nbsp;&nbsp;{{ ('label.button.reverse') | translate }}</a>
@@ -187,7 +187,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <div *ngIf="s.productName != null" class="center">
+                    <div *ngIf="s.productName != null" class="center px-0">
                         <a href="#/viewloanaccount/{{ s.loanId }}" class="btn btn-primary center"><i class=""></i>{{ ('label.button.back') | translate }}</a></div>
                 </div>
             </div>

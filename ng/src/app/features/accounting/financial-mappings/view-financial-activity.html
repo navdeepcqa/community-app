@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li><a href="#/financialactivityaccountmappings">{{ ('label.anchor.financialactivity.accountmappings') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.viewfinancialmapping') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/financialactivityaccountmappings">{{ ('label.anchor.financialactivity.accountmappings') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.viewfinancialmapping') | translate }}</li>
     </ul>
     <ng-template mifosModalTemplate="deletemapping.html" let-m>
         <div class="modal-header silver">
@@ -11,17 +11,17 @@
         <div class="modal-body ">
             <mifos-api-validate />
             <br>
-            <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
         </div>
     </ng-template>
     <div class="card">
       <div class="content">
         <div class="row">
-          <div class="toolbar">
-            <h4>{{ ('label.heading.viewfinancialmapping') | translate }}</h4>
+          <div class="toolbar row mx-0 px-0">
+            <h4 class="px-0">{{ ('label.heading.viewfinancialmapping') | translate }}</h4>
             <div class="col-md-8">
-              <div class="pull-right">
+              <div class="float-end">
                 <a href="#/editfinancialactivitymapping/{{ s.mapping?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_FINANCIALACTIVITYACCOUNT'">
                     <i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }} </a>
                 <a class="btn btn-danger" (click)="s.deletemapping?.(); null" [mifosHasPermission]="'DELETE_FINANCIALACTIVITYACCOUNT'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}</a>

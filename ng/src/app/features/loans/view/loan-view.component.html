@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li [class.ng-hide]="!(loandetails?.clientName)"><a href="#/viewclient/{{ loandetails?.clientId }}">{{ loandetails?.clientName }}</a></li>
-        <li [class.ng-hide]="!(loandetails?.group)"><a href="#/viewgroup/{{ loandetails?.group?.id }}">{{ loandetails?.group?.name }}</a></li>
-        <li class="active">{{ loandetails?.loanProductName }}({{ loandetails?.accountNo }})</li>
+        <li [class.ng-hide]="!(loandetails?.clientName)" class="breadcrumb-item"><a href="#/viewclient/{{ loandetails?.clientId }}">{{ loandetails?.clientName }}</a></li>
+        <li [class.ng-hide]="!(loandetails?.group)" class="breadcrumb-item"><a href="#/viewgroup/{{ loandetails?.group?.id }}">{{ loandetails?.group?.name }}</a></li>
+        <li class="active breadcrumb-item">{{ loandetails?.loanProductName }}({{ loandetails?.accountNo }})</li>
     </ul>
 
     <ng-template #tpl_delcharge let-m>
@@ -16,40 +16,40 @@
             <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>
-    <div class="card" style="min-height: 550px; overflow: hidden;">
-        <div class="form-horizontal" [class.ng-hide]="!(report)">
-        	<div class="form-group" [class.ng-hide]="!(viewLoanReport)">
-                 <label class="control-label col-sm-2">{{ 'label.input.fromdate' | translate }}<span class="required">*</span></label>
+    <div class="card row mx-0" style="min-height: 550px; overflow: hidden;">
+        <div class="row mx-0 px-0" [class.ng-hide]="!(report)">
+        	<div class="row mb-3 px-0" [class.ng-hide]="!(viewLoanReport)">
+                 <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.fromdate' | translate }}<span class="required">*</span></label>
 
                  <div class="col-sm-3">
                  	<input ng-model="date.fromDate" mifosDatePop id="startDate" class="date-disable form-control" readonly type="text" [ngModel]="date?.fromDate" (ngModelChange)="date.fromDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
                  </div>
-                 <label class="control-label col-sm-2">{{ 'label.input.todate' | translate }}<span class="required">*</span></label>
+                 <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.todate' | translate }}<span class="required">*</span></label>
 
                  <div class="col-sm-3">
                  	<input ng-model="date.toDate" mifosDatePop id="endDate" class="date-disable form-control" readonly type="text" [ngModel]="date?.toDate" (ngModelChange)="date.toDate = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" [maxDate]="restrictDate" />
                  </div>
              </div>
              <div class="col-md-11 center" [class.ng-hide]="!(viewLoanReport)">
-                 <button (click)="viewLoanDetails(); null" class="btn btn-default ng-binding">{{ 'label.button.back' | translate }} </button>
+                 <button (click)="viewLoanDetails(); null" class="btn btn-outline-secondary ng-binding">{{ 'label.button.back' | translate }} </button>
                  <button (click)="viewprintdetails(); null" class="btn btn-primary ng-binding">{{ 'label.button.viewprint' | translate }} </button>
              </div>
 
 
         </div>
-        <div [mifosShowHide]="[!!(report), !!(hidePentahoReport)]" class="col-md-12 alert-block span tab-content">
-            <button [class.ng-hide]="!(printbtn)" (click)="printReport(); null" class="btn btn-primary">{{ 'label.button.print' | translate }}
+        <div [mifosShowHide]="[!!(report), !!(hidePentahoReport)]" class="col-md-12 alert-block span tab-content row mx-0">
+            <button [class.ng-hide]="!(printbtn)" (click)="printReport(); null" class="btn btn-primary col-auto px-0">{{ 'label.button.print' | translate }}
             </button>
-            <div id="printcontent">
+            <div id="printcontent" class="px-0">
                 <iframe id="rptLoadingFrame" [class.ng-hide]="!(viewReport)" [attr.src]="viewReportDetails" frameborder="0" width="100%" height="800px"></iframe>
             </div>
             <div class="col-md-13 center" [class.ng-hide]="!(viewTransactionReport)">
-                <button (click)="viewLoanDetails(); null" class="btn btn-default ng-binding">{{ 'label.button.back' | translate }} </button>
+                <button (click)="viewLoanDetails(); null" class="btn btn-outline-secondary ng-binding">{{ 'label.button.back' | translate }} </button>
             </div>
         </div>
         <br>
-        <div [class.ng-hide]="report">
-            <div class="span gray-head" style="margin-left:0%;">
+        <div [class.ng-hide]="report" class="row mx-0 px-0">
+            <div class="span gray-head px-0" style="margin-left:0%;">
                       <span style="margin-left: 10px;font-size:24px">
                             <strong> <i [class.ng-hide]="loandetails?.inArrears" class="fa fa-stop {{ loandetails?.status?.code | statusLookup }}"></i>
                                 <i [class.ng-hide]="!(loandetails?.inArrears)" class="fa fa-stop {{ loandetails?.status?.code | statusLookup }}overdue"></i>&nbsp;{{ loandetails?.loanProductName }}(#{{ loandetails?.accountNo }})</strong>
@@ -58,7 +58,7 @@
             <br>
 
             <div class="col-sm-12 col-md-12 primarydiv">
-                <div class="pull-right btn-group">
+                <div class="float-end btn-group">
                     <a href="#/creditBureauSummary/{{ loandetails?.id }}/{{ productId }}" [class.ng-hide]="!(cblpstatusactive)" class="btn btn-primary">{{ 'label.button.creditcheck' | translate }}</a>
 
                     <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last" [class.ng-hide]="!(button?.name)" (click)="clickEvent(button.name.replace('button.',''), loandetails.id); null" class="btn btn-primary" [mifosHasPermission]="(button?.taskPermissionName)"><i class="{{ button?.icon }} "></i>&nbsp;{{ 'label.' + button?.name | translate }} </a>
@@ -70,7 +70,7 @@
                           </a>
                           <ul style="margin-left:-95px;" class="dropdown dropdown-menu">
                               <li class="{{ button?.icon }}" *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last">
-                                  <a (click)="clickEvent(button.name.replace('button.',''), loandetails.id); null" [mifosHasPermission]="(button?.taskPermissionName)">{{ 'label.'+
+                                  <a (click)="clickEvent(button.name.replace('button.',''), loandetails.id); null" [mifosHasPermission]="(button?.taskPermissionName)" class="dropdown-item">{{ 'label.'+
                                       button?.name | translate }}</a>
                               </li>
                           </ul>
@@ -79,7 +79,7 @@
             </div>
             <hr>
             <br>
-            <div class="row" style="margin-left:-1px;margin-right: 1px;">
+            <div class="row px-0" style="margin-left:-1px;margin-right: 1px;">
                 <div class="col-sm-8 col-md-8">
                     <table class="table table-striped table-bordered" [class.ng-hide]="loandetails?.summary">
                         <tbody><tr>
@@ -275,11 +275,11 @@
             </div>
             </div>
 
-            <div class="paddedleft" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
+            <div class="paddedleft px-0" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
                 <hr class="marginbottom" />
-                <mifos-uib-tabset tabsetClass="scrollable" tabsetName="loanAccountDetails">
+                <mifos-uib-tabset tabsetClass="scrollable" tabsetName="loanAccountDetails" class="row mx-0">
                     <ng-template mifosUibTab [heading]="'label.heading.accountdetail' | translate">
-                        <table class="table table-striped">
+                        <table class="table table-striped px-0">
                             <thead>
                             <tr>
                                 <th class="empty"></th>
@@ -427,7 +427,7 @@
                     </ng-template>
                     <ng-template mifosUibTab [heading]="'label.heading.originalschedule' | translate" [hideTab]="!(loandetails?.originalSchedule)">
 
-                        <table class="table table-striped .width100">
+                        <table class="table table-striped .width100 px-0">
                             <colgroup span="4"></colgroup>
                             <thead>
                             <tr>
@@ -478,7 +478,7 @@
 
                     <ng-template mifosUibTab [heading]="'label.heading.repaymentschedule' | translate">
 
-                        <table class="table table-striped .width100">
+                        <table class="table table-striped .width100 px-0">
                             <colgroup span="4"></colgroup>
                             <thead>
                             <tr>
@@ -559,7 +559,7 @@
 
                     <ng-template mifosUibTab [heading]="'label.heading.futureschedule' | translate" [hideTab]="!(loandetails?.repaymentSchedule?.futurePeriods)">
 
-                        <table class="table table-striped .width100">
+                        <table class="table table-striped .width100 px-0">
                             <colgroup span="4"></colgroup>
                             <thead>
                             <tr>
@@ -600,14 +600,14 @@
 
 
                     <ng-template mifosUibTab [heading]="'label.heading.transactions' | translate" [hideTab]="!(loandetails?.transactions)" (select)="convertDateArrayToObject('date')">
-                        <button class="btn btn-primary pull-right" [class.ng-hide]="!(checkStatus())" (click)="export(); null">{{ 'label.button.export' | translate }}</button>
-                        <button class="btn btn-primary pull-right" [class.ng-hide]="!(checkStatus())" (click)="viewJournalEntries(); null" style="margin-right: 8px;">{{ 'label.button.viewjournalentries' | translate }}</button>
-                        <div class="pull-right">
+                        <button class="btn btn-primary float-end col-auto px-0 ms-auto" [class.ng-hide]="!(checkStatus())" (click)="export(); null">{{ 'label.button.export' | translate }}</button>
+                        <button class="btn btn-primary float-end col-auto px-0 ms-auto" [class.ng-hide]="!(checkStatus())" (click)="viewJournalEntries(); null" style="margin-right: 8px;">{{ 'label.button.viewjournalentries' | translate }}</button>
+                        <div class="float-end px-0 ms-auto">
                             <input data-ng-model="hideAccrualTransactions" type="checkbox" [(ngModel)]="hideAccrualTransactions" [ngModelOptions]="{standalone: true}">&nbsp;
-                            <label class="control-label">{{ 'label.input.hide.accrual.transactions' | translate }}</label>&nbsp;&nbsp;
+                            <label class="form-label">{{ 'label.input.hide.accrual.transactions' | translate }}</label>&nbsp;&nbsp;
                         </div>
                         <br>
-                        <table class="table">
+                        <table class="table px-0">
                             <colgroup span="4"></colgroup>
                             <thead>
                                 <tr class="graybg">
@@ -667,17 +667,17 @@
                                     </td>
 
                                     <td> <span title="{{ 'label.heading.viewreceipts' | translate }}" *ngIf="transaction?.manuallyReversed!=true" (click)="viewloantransactionreceipts(transaction.id); null">
-                                        <i class="fa fa-file-text fa fa-large"></i>
+                                        <i class="fa fa-file-text fa-large"></i>
                                     </span>
                                     </td>
 									 <td> <span title="{{ 'label.anchor.viewjournalentries' | translate }}" (click)="viewloantransactionjournalentries(transaction.id); null">
-                                        <i class="fa fa-arrow-circle-right fa fa-large coll"></i>
+                                        <i class="fa fa-arrow-circle-right fa-large coll"></i>
                                     </span>
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
-                        <div>
+                        <div class="px-0">
                             <button [class.ng-hide]="!(printbtn)" (click)="printReport(); null" class="btn btn-primary"><i class="fa fa-print ">{{ 'label.button.print' | translate }}
                             </i></button>
                             <div id="printreceiptcontent">
@@ -687,7 +687,7 @@
                     </ng-template>
 
                     <ng-template mifosUibTab [heading]="'label.heading.loancollaterals' | translate" [hideTab]="!(loandetails?.collateral)">
-                        <table class="table">
+                        <table class="table px-0">
                             <thead>
                             <th>{{ 'label.heading.id' | translate }}</th>
                             <th>{{ 'label.heading.quantity' | translate }}</th>
@@ -706,7 +706,7 @@
                     </ng-template>
 
                     <ng-template mifosUibTab [heading]="'label.heading.tranchedetails' | translate" [hideTab]="!(loandetails?.multiDisburseLoan)">
-                        <table class="width100">
+                        <table class="width100 px-0">
 
                             <tbody><tr>
                                 <td>
@@ -727,7 +727,7 @@
                                 </td>
                             </tr>
                         </tbody></table>
-                        <table class="width100">
+                        <table class="width100 px-0">
                             <tbody><tr class="graybg" [class.ng-hide]="!(loandetails?.disbursementDetails?.length>0)">
                                 <th align="left">{{ 'label.input.expecteddisbursementon' | translate }}</th>
                                 <th align="left">{{ 'label.input.disbursedon' | translate }}</th>
@@ -746,14 +746,14 @@
                             </tr>
                         </tbody></table>
 
-                        <table class="width100">
+                        <table class="width100 px-0">
                             <tbody><tr>
                                 <td>
                                     {{ 'label.input.fixedemiamountvariations' | translate }} : &nbsp;&nbsp;
                                 </td>
                             </tr>
                         </tbody></table>
-                        <table class="width100 table">
+                        <table class="width100 table px-0">
                             <tbody><tr class="graybg" [class.ng-hide]="!(loandetails?.emiAmountVariations?.length>0)">
                                 <th align="left">{{ 'label.input.emiamoutvariationfrom' | translate }}</th>
                                 <th align="left">{{ 'label.input.fixedemiamount' | translate }}</th>
@@ -766,7 +766,7 @@
                     </ng-template>
 
                     <ng-template mifosUibTab [heading]="'label.heading.overduepenalitycharge' | translate" [hideTab]="!(loandetails?.overdueCharges?.length>0)">
-                        <table class="table width100">
+                        <table class="table width100 px-0">
                             <tbody><tr class="graybg">
                                 <th>{{ 'label.heading.name' | translate }}</th>
                                 <th>{{ 'label.heading.type' | translate }}</th>
@@ -783,7 +783,7 @@
                     </ng-template>
 
                     <ng-template mifosUibTab [heading]="'label.heading.floatinginterestrates' | translate" [hideTab]="!(loandetails?.isLoanProductLinkedToFloatingRate)">
-                        <table class="table width100">
+                        <table class="table width100 px-0">
                             <tbody><tr class="graybg">
                                 <th>{{ 'label.heading.fromdate' | translate }}</th>
                                 <th>{{ 'label.heading.interestrate' | translate }}</th>
@@ -797,7 +797,7 @@
 
 
                     <ng-template mifosUibTab [heading]="'label.heading.charges' | translate" [hideTab]="!(chargeTableShow)">
-                        <table class="table width100">
+                        <table class="table width100 px-0">
                             <tbody><tr class="graybg">
                                 <th>{{ 'label.heading.name' | translate }}</th>
                                 <th>{{ 'label.heading.feeorpenalty' | translate }}</th>
@@ -832,11 +832,11 @@
                     </ng-template>
 
                     <ng-template mifosUibTab [heading]="'label.heading.loandocuments' | translate" (select)="getLoanDocuments()">
-                        <div class="pull-right" [class.ng-hide]="!(choice)">
+                        <div class="float-end px-0 ms-auto" [class.ng-hide]="!(choice)">
                             <a href="#/addloandocument/{{ loandetails?.id }}" class="btn btn-primary"><i class="fa fa-plus "></i>{{ 'label.button.upload' | translate }}</a>
                         </div>
                         <br>
-                        <table class="table" [class.ng-hide]="!(loandocuments?.length > 0)">
+                        <table class="table px-0" [class.ng-hide]="!(loandocuments?.length > 0)">
                             <thead>
                             <th>{{ 'label.heading.name' | translate }}</th>
                             <th>{{ 'label.heading.description' | translate }}</th>
@@ -856,20 +856,20 @@
                             </tr>
                             </tbody>
                         </table>
-                        <div style="padding-left: 25%;">
+                        <div style="padding-left: 25%;" class="px-0">
                           <object height="60%" width="70%" [class.ng-hide]="!(preview)" [attr.data]="fileUrlSafe" [attr.type]="fileType"></object>
                         </div>
                     </ng-template>
                     <ng-template mifosUibTab [heading]="'label.heading.notes' | translate" [permission]="'READ_LOANNOTE'">
                         <br />
 
-                        <form>
-                            <div class="form-group">
-                                <div class="col-sm-12 col-md-12">
-                                    <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px" id="textarea" placeholder="{{ 'label.input.enternote' | translate }}" [ngModel]="formData?.note" (ngModelChange)="formData.note = $event" [ngModelOptions]="{standalone: true}" style="min-width: 1050px; max-width: 1050px; "></textarea>
+                        <form class="px-0">
+                            <div class="mb-3 row mx-0">
+                                <div class="col-sm-12 col-md-12 row mx-0">
+                                    <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px col-auto px-0" id="textarea" placeholder="{{ 'label.input.enternote' | translate }}" [ngModel]="formData?.note" (ngModelChange)="formData.note = $event" [ngModelOptions]="{standalone: true}" style="min-width: 1050px; max-width: 1050px; "></textarea>
                                     <br>
                                     <div class="notewrapper col-sm-12 col-md-12">
-                                        <span class="pull-right noteaddbuttonwrapper">
+                                        <span class="float-end noteaddbuttonwrapper">
                                             <button class="btn btn-primary" type="submit" (click)="saveNote(); null" [mifosHasPermission]="'CREATE_LOANNOTE'">{{ 'label.button.add' | translate }}
                                             </button>
                                         </span>
@@ -891,7 +891,7 @@
                     </ng-template>
                     <ng-template mifosUibTab [heading]="'label.anchor.standinginstruction' | translate" [hideTab]="!(instructions?.currentPageItems?.length > 0)">
                         <br>
-                        <table class="table">
+                        <table class="table px-0">
                             <thead>
                             <tr class="graybg">
                                 <th>{{ 'label.heading.client' | translate }}</th>
@@ -932,10 +932,10 @@
                         </table>
                     </ng-template>
                     <ng-container *ngFor="let loandatatable of loandatatables; let $index = index; let $first = first; let $last = last"><ng-template mifosUibTab [heading]="loandatatable?.registeredTableName" [permission]="'READ_' + (loandatatable?.registeredTableName)" (select)="dataTableChange(loandatatable)">
-                        <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
-                        <div>
-                            <div [class.ng-hide]="!(choice)" class="btn-group pull-right">
-                                <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger pull-right" [mifosHasPermission]="'DELETE_' + (loandatatable?.registeredTableName)" (click)="deleteAll(loandatatable.registeredTableName, loandetails.id); null"><i class="fa fa-trash "></i>{{ 'label.button.deleteall' | translate }}</a>
+                        <mifos-api-validate [details]="errorDetails" class="col-auto px-0"></mifos-api-validate>
+                        <div class="px-0">
+                            <div [class.ng-hide]="!(choice)" class="btn-group float-end">
+                                <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger float-end" [mifosHasPermission]="'DELETE_' + (loandatatable?.registeredTableName)" (click)="deleteAll(loandatatable.registeredTableName, loandetails.id); null"><i class="fa fa-trash "></i>{{ 'label.button.deleteall' | translate }}</a>
                                 <a [class.ng-hide]="!(showDataTableAddButton)" href="#/makedatatableentry/{{ loandatatable?.registeredTableName }}/{{ loandetails?.id }}?fromEntity=loan" [mifosHasPermission]="'CREATE_' + (loandatatable?.registeredTableName)" class="btn btn-primary"><i class="fa fa-plus "></i>{{ 'label.button.add' | translate }}</a>
                                 <a [class.ng-hide]="!(showDataTableEditButton)" href="#/viewsingledatatableentry/{{ loandatatable?.registeredTableName }}/{{ loandetails?.id }}?mode=edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_' + (loandatatable?.registeredTableName)"><i class="fa fa-edit "></i>{{ 'label.button.edit' | translate }}</a>
                             </div>

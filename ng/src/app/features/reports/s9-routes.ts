@@ -51,7 +51,7 @@ export const S9_ROUTES: MigratedRoute[] = [
   { id: 'S9-R020', path: '/createadhocquery/', screen: 'r-createadhocquery' },
   { id: 'S9-R021', path: '/viewadhocquery/:id', screen: 'r-viewadhocquery', inputs: { id: 'id' } },
   { id: 'S9-R022', path: '/editadhocquery/:id', screen: 'r-editadhocquery', inputs: { id: 'id' } },
-  { id: 'S9-R023', path: '/selfservice/createuser/:clientId', screen: 'r-createuser', inputs: { routeParams: '*' } },
+  { id: 'S9-R023', path: '/selfservice/createuser/:clientId', screen: 'r-createuser', inputs: { clientId: 'clientId' } },
 ];
 
 /**

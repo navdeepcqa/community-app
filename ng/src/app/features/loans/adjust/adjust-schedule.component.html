@@ -141,20 +141,20 @@
                     <td scope="row">{{ period?.period }}</td>
                     <td>
                         <ng-form [attr.name]="'dueDate' + $index">
-                            <input ng-model="period.dueDate" mifosDatePop id="dueDate" name="dueDate" class="form-control" type="text" [ngModel]="period?.dueDate" (ngModelChange)="period.dueDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" required />
+                            <input ng-model="period.dueDate" mifosDatePop id="dueDate" name="dueDate" [ngModelOptions]="{name: 'dueDate_0_' + $index}" class="form-control" type="text" [ngModel]="period?.dueDate" (ngModelChange)="period.dueDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" required />
                             <!-- legacy ng-show="visitValidation&&dueDate{{$index}}.dueDate.$error.required": the attribute is interpolated first, so it shows when the row's date is missing after Validate/Save -->
                             <span class="error" [class.ng-hide]="!(visitValidation && !period?.dueDate)">{{ 'label.requirefield' | translate }}</span>
                         </ng-form>
                     </td>
                     <td [class.ng-hide]="!(enablePrincipal)">
-                        <input ng-model="period.principalDue" id="principalDue" name="principalDue" class="form-control" type="text" [ngModel]="period?.principalDue" (ngModelChange)="period.principalDue = $event" mifosNumberFormat />
+                        <input ng-model="period.principalDue" id="principalDue" name="principalDue" [ngModelOptions]="{name: 'principalDue_0_' + $index}" class="form-control" type="text" [ngModel]="period?.principalDue" (ngModelChange)="period.principalDue = $event" mifosNumberFormat />
 
                     </td>
                     <td [class.ng-hide]="!(!enablePrincipal)">{{ period?.principalDue | fmtNumber }}</td>
                     <td>{{ period?.principalLoanBalanceOutstanding | fmtNumber }}</td>
                     <td>{{ period?.interestOriginalDue | fmtNumber }}</td>
                     <td [class.ng-hide]="!(enableInstallment)">
-                        <input ng-model="period.totalInstallmentAmountForPeriod" id="totalInstallmentAmountForPeriod" name="totalInstallmentAmountForPeriod" class="form-control" type="text" [ngModel]="period?.totalInstallmentAmountForPeriod" (ngModelChange)="period.totalInstallmentAmountForPeriod = $event" mifosNumberFormat />
+                        <input ng-model="period.totalInstallmentAmountForPeriod" id="totalInstallmentAmountForPeriod" name="totalInstallmentAmountForPeriod" [ngModelOptions]="{name: 'totalInstallmentAmountForPeriod_0_' + $index}" class="form-control" type="text" [ngModel]="period?.totalInstallmentAmountForPeriod" (ngModelChange)="period.totalInstallmentAmountForPeriod = $event" mifosNumberFormat />
                     </td>
                     <td [class.ng-hide]="!(!enableInstallment)">{{ period?.totalInstallmentAmountForPeriod | fmtNumber }}</td>
 

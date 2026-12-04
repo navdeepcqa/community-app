@@ -17,7 +17,7 @@
                     <label class="col-form-label text-sm-end">{{ name }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="checkbox" name="name1" disabled ng-model="isBaseLendingRate" [ngModel]="isBaseLendingRate" (ngModelChange)="isBaseLendingRate = $event" />
+                    <input type="checkbox" name="name1" [ngModelOptions]="{name: 'name1_0'}" disabled ng-model="isBaseLendingRate" [ngModel]="isBaseLendingRate" (ngModelChange)="isBaseLendingRate = $event" />
                     <label class="col-form-label text-sm-end">{{ ('label.input.isbaselendingrate') | translate }}</label>
                 </div>
                 <div class="col-sm-2">

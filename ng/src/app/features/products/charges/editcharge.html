@@ -83,7 +83,7 @@
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.freewithdrawalfrequency') | translate }}<span class="required">*</span> <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.charge.freeWithdrawalFrequency') | translate }}" container="body"></i></label>
 
                 <div class="col-sm-3">
-                    <input id="freewithdrawalfrequency" name="amount" type="text" class="form-control" mifosNumberFormat late-Validate ng-model="formData.freeWithdrawalFrequency" [ngModel]="formData?.freeWithdrawalFrequency" (ngModelChange)="formData.freeWithdrawalFrequency = $event" />
+                    <input id="freewithdrawalfrequency" name="amount" [ngModelOptions]="{name: 'amount_0'}" type="text" class="form-control" mifosNumberFormat late-Validate ng-model="formData.freeWithdrawalFrequency" [ngModel]="formData?.freeWithdrawalFrequency" (ngModelChange)="formData.freeWithdrawalFrequency = $event" />
                 </div>
             </div>
 
@@ -91,7 +91,7 @@
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.restartcount') | translate }}<span class="required">*</span> <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.charge.restartCountFrequency') | translate }}" container="body"></i></label>
 
                 <div class="col-sm-3">
-                    <input id="freerestartfrequency" name="amount" type="text" class="form-control" mifosNumberFormat late-Validate ng-model="formData.restartCountFrequency" [ngModel]="formData?.restartCountFrequency" (ngModelChange)="formData.restartCountFrequency = $event" />
+                    <input id="freerestartfrequency" name="amount" [ngModelOptions]="{name: 'amount_1'}" type="text" class="form-control" mifosNumberFormat late-Validate ng-model="formData.restartCountFrequency" [ngModel]="formData?.restartCountFrequency" (ngModelChange)="formData.restartCountFrequency = $event" />
                 </div>
                 <div class="row mb-3 px-0">
 

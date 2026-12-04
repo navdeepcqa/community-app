@@ -33,7 +33,7 @@
                 <label class="col-form-label text-sm-end col-sm-2" for="checkValidate">{{ ('label.input.postInterestValidationOnClosure') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="checkValidate" type="checkbox" name="Validation" [checked]="true" ng-model="formData.postInterestValidationOnClosure" [ngModel]="formData?.postInterestValidationOnClosure" (ngModelChange)="formData.postInterestValidationOnClosure = $event" />
+                    <input id="checkValidate" type="checkbox" name="Validation" mifosInitialChecked ng-model="formData.postInterestValidationOnClosure" [ngModel]="formData?.postInterestValidationOnClosure" (ngModelChange)="formData.postInterestValidationOnClosure = $event" />
                 </div>
             </div>
 

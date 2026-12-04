@@ -132,7 +132,18 @@ export class LegacySelectValueAccessor implements ControlValueAccessor, AfterVie
   sync(): void {
     const sel = this.el.nativeElement;
     const opts = Array.from(sel.options);
-    const idx = opts.findIndex((o) => sameValue(this.options.has(o) ? this.options.get(o) : o.value, this.value));
+    const matches = (o: HTMLOptionElement) => sameValue(this.options.has(o) ? this.options.get(o) : o.value, this.value);
+    let idx = opts.findIndex(matches);
+    if (idx >= 0 && sameValue(this.value, null)) {
+      // AngularJS: with an empty model and several empty-valued options (e.g. "All" and "--Select action--", both
+      // value=""), the LAST empty option is the one shown (verified on audit and tasks), not the first.
+      for (let i = opts.length - 1; i > idx; i--) {
+        if (matches(opts[i])) {
+          idx = i;
+          break;
+        }
+      }
+    }
     if (sel.selectedIndex !== idx) {
       sel.selectedIndex = idx;
     }

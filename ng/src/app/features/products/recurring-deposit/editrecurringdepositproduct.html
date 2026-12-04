@@ -44,7 +44,7 @@
     </div>
     <label class="col-form-label text-sm-end col-sm-2 offset-sm-2">{{ ('label.input.decimalplaces') | translate }}<span class="required">*</span></label>
     <div class="col-sm-2">
-        <input type="text" id="digitsAfterDecimal" name="decimalplace" class="form-control" required mifosLateValidate ng-model="formData.digitsAfterDecimal" [ngModel]="formData?.digitsAfterDecimal" (ngModelChange)="formData.digitsAfterDecimal = $event" />
+        <input type="text" id="digitsAfterDecimal" name="decimalplace" [ngModelOptions]="{name: 'decimalplace_0'}" class="form-control" required mifosLateValidate ng-model="formData.digitsAfterDecimal" [ngModel]="formData?.digitsAfterDecimal" (ngModelChange)="formData.digitsAfterDecimal = $event" />
     </div>
     <div class="col-sm-2">
         <mifos-form-validate [control]="null" />
@@ -53,7 +53,7 @@
 <div class="row mb-3 px-0">
     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.multiplesof') | translate }}<span class="required">*</span></label>
     <div class="col-sm-2">
-        <input type="text" id="inMultiplesOf" class="form-control" name="multiplesof" mifosNumberFormat required mifosLateValidate ng-model="formData.inMultiplesOf" [ngModel]="formData?.inMultiplesOf" (ngModelChange)="formData.inMultiplesOf = $event" />
+        <input type="text" id="inMultiplesOf" class="form-control" name="multiplesof" [ngModelOptions]="{name: 'multiplesof_0'}" mifosNumberFormat required mifosLateValidate ng-model="formData.inMultiplesOf" [ngModel]="formData?.inMultiplesOf" (ngModelChange)="formData.inMultiplesOf = $event" />
     </div>
     <div class="col-sm-2">
         <mifos-form-validate [control]="null" />

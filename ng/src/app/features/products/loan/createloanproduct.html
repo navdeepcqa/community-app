@@ -277,7 +277,7 @@
 
             <div class="row mb-3">
                 <div class="col-sm-3">
-                    <input type="checkbox" name="name1" ng-model="formData.isLinkedToFloatingInterestRates" [ngModel]="formData?.isLinkedToFloatingInterestRates" (ngModelChange)="formData.isLinkedToFloatingInterestRates = $event" />
+                    <input type="checkbox" name="name1" [ngModelOptions]="{name: 'name1_0'}" ng-model="formData.isLinkedToFloatingInterestRates" [ngModel]="formData?.isLinkedToFloatingInterestRates" (ngModelChange)="formData.isLinkedToFloatingInterestRates = $event" />
                     {{ ('label.input.islinedtofloatinginterestrates') | translate }}
                 </div>
             </div>

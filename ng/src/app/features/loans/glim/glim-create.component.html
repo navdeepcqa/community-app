@@ -199,7 +199,7 @@
                                                     <option *ngFor="let loanPurpose of loanPurposes | fmtOrderBy:'name':reverse" [ngValue]="loanPurpose.id">{{ loanPurpose?.name }}</option></select>
                                                     </td>
                                                     <td>
-                                                        <input ng-model="group.clients[outerIndex].principal" type="text" class="form-control principal" name="principal" [ngModel]="group?.clients?.[outerIndex]?.principal" (ngModelChange)="group.clients[outerIndex].principal = $event" required mifosNumberFormat late-Validate />&nbsp;{{ productDetails?.currency?.displaySymbol }}
+                                                        <input ng-model="group.clients[outerIndex].principal" type="text" class="form-control principal" name="principal" [ngModelOptions]="{name: outerIndex === (group?.clients?.length ?? 0) - 1 ? 'principal' : 'principal_' + outerIndex}" [ngModel]="group?.clients?.[outerIndex]?.principal" (ngModelChange)="group.clients[outerIndex].principal = $event" required mifosNumberFormat late-Validate />&nbsp;{{ productDetails?.currency?.displaySymbol }}
                                                         <mifos-form-validate [control]="newjlgloanaccountform?.controls?.['principal']" [submitted]="newjlgloanaccountform?.submitted"></mifos-form-validate>
                                                     </td>
                                                 </tr>

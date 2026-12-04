@@ -80,19 +80,19 @@
                         </tr>
                     <tr *ngFor="let childAccounts of glimRepaymentAccounts; let $index = index; let $first = first; let $last = last">
                         <td>
-                            <input ng-model="repaymentArray[$index].parentAccountNo" type="text" name="glimloanAccountNo" [ngModel]="repaymentArray?.[$index]?.parentAccountNo" (ngModelChange)="repaymentArray[$index].parentAccountNo = $event" class="form-control" readonly>
+                            <input ng-model="repaymentArray[$index].parentAccountNo" type="text" name="glimloanAccountNo" [ngModelOptions]="{name: 'glimloanAccountNo_0_' + $index}" [ngModel]="repaymentArray?.[$index]?.parentAccountNo" (ngModelChange)="repaymentArray[$index].parentAccountNo = $event" class="form-control" readonly>
                             <!-- {{ childAccounts?.parentAccountNo }}-->
                         </td>
                         <td>
-                            <input ng-model="repaymentArray[$index].clientName" type="text" name="clientName" [ngModel]="repaymentArray?.[$index]?.clientName" (ngModelChange)="repaymentArray[$index].clientName = $event" class="form-control" readonly>
+                            <input ng-model="repaymentArray[$index].clientName" type="text" name="clientName" [ngModelOptions]="{name: 'clientName_0_' + $index}" [ngModel]="repaymentArray?.[$index]?.clientName" (ngModelChange)="repaymentArray[$index].clientName = $event" class="form-control" readonly>
                             <!-- {{ childAccounts?.clientName }}-->
                         </td>
                         <td>
-                            <input ng-model="repaymentArray[$index].childLoanAccountNo" type="text" name="loanAccount" [ngModel]="repaymentArray?.[$index]?.childLoanAccountNo" (ngModelChange)="repaymentArray[$index].childLoanAccountNo = $event" class="form-control" readonly>
+                            <input ng-model="repaymentArray[$index].childLoanAccountNo" type="text" name="loanAccount" [ngModelOptions]="{name: 'loanAccount_0_' + $index}" [ngModel]="repaymentArray?.[$index]?.childLoanAccountNo" (ngModelChange)="repaymentArray[$index].childLoanAccountNo = $event" class="form-control" readonly>
                             <!--{{ childAccounts?.childLoanAccountNo }}-->
                         </td>
                         <td>
-                            <input ng-model="repaymentArray[$index].transactionAmount" type="text" name="repaymentAmount" [ngModel]="repaymentArray?.[$index]?.transactionAmount" (ngModelChange)="repaymentArray[$index].transactionAmount = $event" class="form-control">
+                            <input ng-model="repaymentArray[$index].transactionAmount" type="text" name="repaymentAmount" [ngModelOptions]="{name: 'repaymentAmount_0_' + $index}" [ngModel]="repaymentArray?.[$index]?.transactionAmount" (ngModelChange)="repaymentArray[$index].transactionAmount = $event" class="form-control">
                         </td>
 
                     </tr>
@@ -126,16 +126,16 @@
                         </tr>
                     <tr *ngFor="let childAccounts of glimAccounts; let $index = index; let $first = first; let $last = last">
                         <td>
-                            <input ng-model="approvalArray[$index].parentAccountNo" type="text" name="glimloanAccountNo" [ngModel]="approvalArray?.[$index]?.parentAccountNo" (ngModelChange)="approvalArray[$index].parentAccountNo = $event" class="form-control" readonly>
+                            <input ng-model="approvalArray[$index].parentAccountNo" type="text" name="glimloanAccountNo" [ngModelOptions]="{name: 'glimloanAccountNo_1_' + $index}" [ngModel]="approvalArray?.[$index]?.parentAccountNo" (ngModelChange)="approvalArray[$index].parentAccountNo = $event" class="form-control" readonly>
                         </td>
                         <td>
-                            <input ng-model="approvalArray[$index].clientName" type="text" name="clientName" [ngModel]="approvalArray?.[$index]?.clientName" (ngModelChange)="approvalArray[$index].clientName = $event" class="form-control" readonly>
+                            <input ng-model="approvalArray[$index].clientName" type="text" name="clientName" [ngModelOptions]="{name: 'clientName_1_' + $index}" [ngModel]="approvalArray?.[$index]?.clientName" (ngModelChange)="approvalArray[$index].clientName = $event" class="form-control" readonly>
                         </td>
                         <td>
-                            <input ng-model="approvalArray[$index].childLoanAccountNo" type="text" name="loanAccount" [ngModel]="approvalArray?.[$index]?.childLoanAccountNo" (ngModelChange)="approvalArray[$index].childLoanAccountNo = $event" class="form-control" readonly>
+                            <input ng-model="approvalArray[$index].childLoanAccountNo" type="text" name="loanAccount" [ngModelOptions]="{name: 'loanAccount_1_' + $index}" [ngModel]="approvalArray?.[$index]?.childLoanAccountNo" (ngModelChange)="approvalArray[$index].childLoanAccountNo = $event" class="form-control" readonly>
                         </td>
                         <td>
-                            <input ng-model="approvalArray[$index].approvedLoanAmount" type="text" name="repaymentAmount" [ngModel]="approvalArray?.[$index]?.approvedLoanAmount" (ngModelChange)="approvalArray[$index].approvedLoanAmount = $event" class="form-control" readonly>
+                            <input ng-model="approvalArray[$index].approvedLoanAmount" type="text" name="repaymentAmount" [ngModelOptions]="{name: 'repaymentAmount_1_' + $index}" [ngModel]="approvalArray?.[$index]?.approvedLoanAmount" (ngModelChange)="approvalArray[$index].approvedLoanAmount = $event" class="form-control" readonly>
                         </td>
                     </tr>
 
@@ -163,7 +163,7 @@
                 <label class="col-form-label text-sm-end col-sm-2">{{ 'label.heading.approvedamount' | translate }}</label>
 
                 <div class="col-sm-3">
-                    <input ng-model="formData.approvedLoanAmount" id="approvedAmt" type="text" name="amount" [ngModel]="formData?.approvedLoanAmount" (ngModelChange)="formData.approvedLoanAmount = $event" class="form-control" mifosNumberFormat required late-Validate>
+                    <input ng-model="formData.approvedLoanAmount" id="approvedAmt" type="text" name="amount" [ngModelOptions]="{name: 'amount_0'}" [ngModel]="formData?.approvedLoanAmount" (ngModelChange)="formData.approvedLoanAmount = $event" class="form-control" mifosNumberFormat required late-Validate>
                 </div>
             </div>
             <div class="row mb-3 col-sm-3" [class.ng-hide]="!(approveTranches)" style="width: 100%;padding-left: 26px">
@@ -208,7 +208,7 @@
                     <label class="col-form-label text-sm-end col-sm-2" for="approvedAmount">{{ 'label.input.transactionamount' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input ng-model="formData.approvedLoanAmount" id="approvedAmount" type="text" name="amount" [ngModel]="formData?.approvedLoanAmount" (ngModelChange)="formData.approvedLoanAmount = $event" class="form-control" mifosNumberFormat required late-Validate>
+                        <input ng-model="formData.approvedLoanAmount" id="approvedAmount" type="text" name="amount" [ngModelOptions]="{name: 'amount_1'}" [ngModel]="formData?.approvedLoanAmount" (ngModelChange)="formData.approvedLoanAmount = $event" class="form-control" mifosNumberFormat required late-Validate>
                     </div>
                     <div class="col-sm-3">
                         <mifos-form-validate [control]="loanactionform?.controls?.['amount']" [submitted]="loanactionform?.submitted"></mifos-form-validate>
@@ -218,7 +218,7 @@
                     <label class="col-form-label text-sm-end col-sm-2" for="transactionAmount">{{ 'label.input.transactionamount' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input ng-model="formData.transactionAmount" id="transactionAmount" type="text" name="amount" [ngModel]="formData?.transactionAmount" (ngModelChange)="formData.transactionAmount = $event" class="form-control" mifosNumberFormat required late-Validate>
+                        <input ng-model="formData.transactionAmount" id="transactionAmount" type="text" name="amount" [ngModelOptions]="{name: 'amount_2'}" [ngModel]="formData?.transactionAmount" (ngModelChange)="formData.transactionAmount = $event" class="form-control" mifosNumberFormat required late-Validate>
                     </div>
                     <div class="col-sm-3">
                         <mifos-form-validate [control]="loanactionform?.controls?.['amount']" [submitted]="loanactionform?.submitted"></mifos-form-validate>
@@ -245,7 +245,7 @@
                     <label class="col-form-label text-sm-end col-sm-2" for="writeOffAmount">{{ 'label.input.amount' | translate }}</label>
 
                     <div class="col-sm-3">
-                        <input ng-model="writeOffAmount" id="writeOffAmount" type="text" name="amount" [(ngModel)]="writeOffAmount" class="form-control" readonly>
+                        <input ng-model="writeOffAmount" id="writeOffAmount" type="text" name="amount" [ngModelOptions]="{name: 'amount_3'}" [(ngModel)]="writeOffAmount" class="form-control" readonly>
                     </div>
                 </div>
 
@@ -257,7 +257,7 @@
                     <label class="col-form-label text-sm-end col-sm-2" for="fixedEmiAmount">{{ 'label.input.fixedemiamount' | translate }}</label>
 
                     <div class="col-sm-3">
-                        <input ng-model="formData.fixedEmiAmount" id="transactionAmount" type="text" class="form-control" name="amount" [ngModel]="formData?.fixedEmiAmount" (ngModelChange)="formData.fixedEmiAmount = $event">
+                        <input ng-model="formData.fixedEmiAmount" id="transactionAmount" type="text" class="form-control" name="amount" [ngModelOptions]="{name: 'amount_4'}" [ngModel]="formData?.fixedEmiAmount" (ngModelChange)="formData.fixedEmiAmount = $event">
                     </div>
                 </div>
 
@@ -343,16 +343,16 @@
                         </tr>
                     <tr *ngFor="let childAccounts of glimAccounts; let $index = index; let $first = first; let $last = last">
                         <td>
-                            <input ng-model="approvalArray[$index].parentAccountNo" type="text" name="glimloanAccountNo" [ngModel]="approvalArray?.[$index]?.parentAccountNo" (ngModelChange)="approvalArray[$index].parentAccountNo = $event" class="form-control" readonly>
+                            <input ng-model="approvalArray[$index].parentAccountNo" type="text" name="glimloanAccountNo" [ngModelOptions]="{name: 'glimloanAccountNo_2_' + $index}" [ngModel]="approvalArray?.[$index]?.parentAccountNo" (ngModelChange)="approvalArray[$index].parentAccountNo = $event" class="form-control" readonly>
                         </td>
                         <td>
-                            <input ng-model="approvalArray[$index].clientName" type="text" name="clientName" [ngModel]="approvalArray?.[$index]?.clientName" (ngModelChange)="approvalArray[$index].clientName = $event" class="form-control" readonly>
+                            <input ng-model="approvalArray[$index].clientName" type="text" name="clientName" [ngModelOptions]="{name: 'clientName_2_' + $index}" [ngModel]="approvalArray?.[$index]?.clientName" (ngModelChange)="approvalArray[$index].clientName = $event" class="form-control" readonly>
                         </td>
                         <td>
-                            <input ng-model="approvalArray[$index].childLoanAccountNo" type="text" name="loanAccount" [ngModel]="approvalArray?.[$index]?.childLoanAccountNo" (ngModelChange)="approvalArray[$index].childLoanAccountNo = $event" class="form-control" readonly>
+                            <input ng-model="approvalArray[$index].childLoanAccountNo" type="text" name="loanAccount" [ngModelOptions]="{name: 'loanAccount_2_' + $index}" [ngModel]="approvalArray?.[$index]?.childLoanAccountNo" (ngModelChange)="approvalArray[$index].childLoanAccountNo = $event" class="form-control" readonly>
                         </td>
                         <td>
-                            <input ng-model="approvalArray[$index].approvedLoanAmount" type="text" name="repaymentAmount" [ngModel]="approvalArray?.[$index]?.approvedLoanAmount" (ngModelChange)="approvalArray[$index].approvedLoanAmount = $event" class="form-control">
+                            <input ng-model="approvalArray[$index].approvedLoanAmount" type="text" name="repaymentAmount" [ngModelOptions]="{name: 'repaymentAmount_2_' + $index}" [ngModel]="approvalArray?.[$index]?.approvedLoanAmount" (ngModelChange)="approvalArray[$index].approvedLoanAmount = $event" class="form-control">
                         </td>
                     </tr>
                 </tbody></table>

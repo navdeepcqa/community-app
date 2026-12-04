@@ -90,6 +90,7 @@ $card-cap-padding-x: 0.9375rem;
 $card-cap-bg: #f5f5f5;
 $card-border-radius: 4px;
 $table-bg: transparent;
+$table-color: inherit;            // BS3 tables inherited the text colour (the app's #666F73 in cards)
 $table-cell-padding-y: 0.5rem;
 $table-cell-padding-x: 0.5rem;
 $table-cell-padding-y-sm: 0.3125rem;

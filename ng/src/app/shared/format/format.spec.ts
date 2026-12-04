@@ -9,6 +9,10 @@ import { formatCurrency, formatNumber } from './number-format';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+// The golden table was recorded from the original AngularJS filters in Asia/Kolkata (UTC+05:30). Date outputs depend on
+// the machine's timezone, so pin it here: the spec then gives the same result on any developer machine and CI runner.
+(globalThis as any).process.env['TZ'] = 'Asia/Kolkata';
+
 /** Decodes the golden table's JSON encoding (undefined, NaN, ±Infinity, local dates, shared lists). */
 function dec(v: any): any {
   if (v && typeof v === 'object') {

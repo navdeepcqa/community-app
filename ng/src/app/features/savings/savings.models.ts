@@ -503,3 +503,15 @@ export interface ApplicationTemplate {
   periodFrequencyTypeOptions?: EnumOption[];
   preClosurePenalInterestOnTypeOptions?: EnumOption[];
 }
+
+// ----- GSIM ---------------------------------------------------------------------------------------------------------------
+
+/** `/groups/:groupId/gsimaccounts` entry. */
+export interface GsimAccount {
+  gsimId?: number;
+  groupId?: number;
+  accountNumber?: string;
+  parentBalance?: number;
+  savingsStatus?: string;
+  childGSIMAccounts?: (AccountOption & { status?: EnumOption; depositType?: EnumOption; accountBalance?: number; clientName?: string; clientId?: number })[];
+}

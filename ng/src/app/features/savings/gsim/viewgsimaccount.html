@@ -25,7 +25,7 @@
             <div class="col-sm-12 col-md-12 primarydiv">
                 <div class="pull-right btn-group">
 
-                    <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails.id); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
+                    <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
 
 
                     <span [class.ng-hide]="!(buttons?.options)" uib-dropdown class="btn-group dropdown">
@@ -35,7 +35,7 @@
                           </a>
                           <ul class="dropdown dropdown-menu dropdown-menu-right">
                               <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
-                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails.id); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
+                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
                               </li>
                           </ul>
                       </span>
@@ -78,11 +78,11 @@
                                 <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ savingaccount?.productName }}</td>
                                 <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
                                 <td *ngIf="savingaccount?.status?.active" class="pointer">
-                                    <a ngbTooltip="{{ ('label.button.deposit') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/deposit" class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="!(savingaccount?.depositType?.id == '100')">
+                                    <a ngbTooltip="{{ ('label.button.deposit') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/deposit" class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="!($any(savingaccount?.depositType?.id) == '100')">
                                         <i class="fa fa-arrow-right "></i>
                                     </a>
 
-                                    <a ngbTooltip="{{ ('label.button.withdraw') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/withdrawal" class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="!(savingaccount?.depositType?.id == '100')">
+                                    <a ngbTooltip="{{ ('label.button.withdraw') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/withdrawal" class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="!($any(savingaccount?.depositType?.id) == '100')">
                                         <i class="fa fa-arrow-left "></i>
                                     </a>
 

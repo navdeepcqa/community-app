@@ -71,7 +71,14 @@ export class ScreenNav {
       p = p.slice(0, -1);
     }
     let url = p;
-    if (query) {
+    if (!query && !p.includes('?')) {
+      // `$location.path(p)` alone keeps the current query string (`#/a?x=1` → `#/b?x=1`), as on the baseline
+      const hash = window.location.hash;
+      const q = hash.indexOf('?');
+      if (q >= 0 && q < hash.length - 1) {
+        url = p + hash.slice(q);
+      }
+    } else if (query) {
       const q = new URLSearchParams();
       for (const [k, v] of Object.entries(query)) {
         if (v !== null && v !== undefined) {

@@ -105,6 +105,16 @@ describe('ScreenNav', () => {
     expect(spy).toHaveBeenCalledWith('/viewtransactions/L1?productName=A+B&clientId=3');
   });
 
+  it('keeps the current query string on a plain path change, like $location.path(p)', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const before = window.location.hash;
+    window.location.hash = '#/loanaccount/83/modifytransaction?transactionId=122';
+    TestBed.inject(ScreenNav).go('/viewloanaccount/81');
+    window.location.hash = before;
+    expect(spy).toHaveBeenCalledWith('/viewloanaccount/81?transactionId=122');
+  });
+
   it('drops a trailing slash before navigating (the route table has none)', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);

@@ -24,6 +24,8 @@ export class LoanCollateralEditComponent implements OnInit {
   @Input() id?: string;
   formData: { collateralTypeId?: number; value?: number; description?: string; locale?: string } = {};
   collateralTypes: NamedOption[] | undefined;
+  /** The legacy `formData` only exists once the collateral loaded (or a field was edited). */
+  private loaded = false;
 
   get collateralId(): string | undefined {
     return this.id;
@@ -32,6 +34,7 @@ export class LoanCollateralEditComponent implements OnInit {
   ngOnInit(): void {
     this.api.loanGet<LoanCollateralDetails>({ resourceType: 'collaterals', loanId: this.loanId, resourceId: this.id, template: true })
       .subscribe((data) => {
+        this.loaded = true;
         this.formData = { collateralTypeId: data.type!.id, value: data.value, description: data.description };
         this.collateralTypes = data.allowedCollateralTypes;
       });
@@ -42,6 +45,10 @@ export class LoanCollateralEditComponent implements OnInit {
   }
 
   submit(): void {
+    if (!this.loaded && Object.keys(this.formData).length === 0) {
+      // baseline: `this.formData.locale = …` on an undefined formData throws, nothing is sent
+      throw new TypeError("Cannot set properties of undefined (setting 'locale')");
+    }
     this.formData.locale = this.fmt.locale;
     this.api.loanPut({ resourceType: 'collaterals', resourceId: this.id, loanId: this.loanId }, this.formData).subscribe((data) => {
       this.nav.go('/viewloanaccount/' + data.loanId);

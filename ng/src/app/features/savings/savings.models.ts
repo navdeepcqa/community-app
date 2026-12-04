@@ -110,6 +110,28 @@ export interface CodeValue {
   isActive?: boolean;
 }
 
+/** Account `timeline` (savings, deposits, shares). */
+export interface Timeline {
+  submittedOnDate?: FineractDate;
+  submittedByUsername?: string;
+  submittedByFirstname?: string;
+  submittedByLastname?: string;
+  approvedOnDate?: FineractDate;
+  approvedDate?: FineractDate;
+  approvedByUsername?: string;
+  approvedByFirstname?: string;
+  approvedByLastname?: string;
+  activatedOnDate?: FineractDate;
+  activatedDate?: FineractDate;
+  activatedByUsername?: string;
+  activatedByFirstname?: string;
+  activatedByLastname?: string;
+  rejectedOnDate?: FineractDate;
+  withdrawnOnDate?: FineractDate;
+  closedOnDate?: FineractDate;
+  closedByUsername?: string;
+}
+
 export interface OfficeOption {
   id: number;
   name?: string;
@@ -228,4 +250,90 @@ export interface StandingInstructionRun {
   status?: string;
   executionTime?: FineractDate;
   errorLog?: string;
+}
+
+// ----- shares -----------------------------------------------------------------------------------------------------------
+
+export interface ProductOption {
+  id: number;
+  name?: string;
+  shortName?: string;
+  depositAccountType?: EnumOption;
+}
+
+export interface PurchasedShares {
+  id: number;
+  accountId?: number;
+  purchasedDate?: FineractDate;
+  numberOfShares?: number;
+  purchasedPrice?: number;
+  status?: EnumOption;
+  type?: EnumOption;
+  amount?: number;
+  chargeAmount?: number;
+  amountPaid?: number;
+  /** Ticked in the approve/reject additional shares list. */
+  isApproved?: boolean;
+}
+
+/** `/accounts/share/template` and `/accounts/share/:id` (`template=true` for editing). */
+export interface ShareAccount {
+  id?: number;
+  accountNo?: string;
+  clientId?: number;
+  clientName?: string;
+  productId?: number;
+  productName?: string;
+  savingsAccountId?: number;
+  savingsAccountNumber?: string;
+  externalId?: string;
+  status?: EnumOption & { submittedAndPendingApproval?: boolean; approved?: boolean; active?: boolean; closed?: boolean; rejected?: boolean };
+  timeline?: Timeline;
+  currency?: Currency;
+  currentMarketPrice?: number;
+  defaultShares?: number;
+  minimumActivePeriod?: number;
+  minimumActivePeriodTypeEnum?: EnumOption;
+  lockinPeriod?: number;
+  lockPeriodTypeEnum?: EnumOption;
+  allowDividendCalculationForInactiveClients?: boolean;
+  summary?: { totalApprovedShares?: number; totalPendingForApprovalShares?: number };
+  purchasedShares?: PurchasedShares[];
+  charges?: SavingsCharge[];
+  dividends?: { id?: number; amount?: number; postedDate?: FineractDate; savingsTransactionId?: number; status?: EnumOption; accountId?: number }[];
+  productOptions?: ProductOption[];
+  chargeOptions?: SavingsCharge[];
+  clientSavingsAccounts?: AccountOption[];
+  /** Misspelt by the legacy create form's review step (so the savings account number stays empty there). */
+  clientSavingsAccount?: never;
+  lockinPeriodFrequencyTypeOptions?: EnumOption[];
+  minimumActivePeriodFrequencyTypeOptions?: EnumOption[];
+}
+
+/** Share account create/edit form (request body of `POST/PUT /accounts/share`). */
+export interface ShareAccountForm {
+  productId?: number;
+  submittedDate?: Date | string;
+  externalId?: string;
+  savingsAccountId?: number;
+  requestedShares?: number | string;
+  unitPrice?: number | string;
+  applicationDate?: Date | string;
+  minimumActivePeriod?: number | string;
+  /** Misspelt in the legacy review step, so the review always shows it empty. */
+  minimumAcctivePeriod?: never;
+  minimumActivePeriodFrequencyType?: number;
+  lockinPeriodFrequency?: number | string;
+  lockinPeriodFrequencyType?: number;
+  allowDividendCalculationForInactiveClients?: boolean;
+  locale?: string;
+  dateFormat?: string;
+  clientId?: number | string;
+  charges?: { id?: number; chargeId?: number; amount?: number }[];
+}
+
+/** First element of `array` whose `findattr` equals `model`, then its `retAttr` (`scope.formValue`). */
+export function formValue<T extends object>(array: T[] | undefined, model?: unknown, findattr = 'id', retAttr = 'value'): unknown {
+  const found = (array ?? []).find((obj) => (obj as Record<string, unknown>)[findattr] === model);
+  return found ? (found as Record<string, unknown>)[retAttr] : undefined;
 }

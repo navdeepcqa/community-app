@@ -14,7 +14,7 @@ export function toDate(value: FineractDate | Date | number | null | undefined): 
 
 /** `{id, code, value}` enum data (status, frequency types, …). */
 export interface EnumOption {
-  id: number;
+  id?: number;
   code?: string;
   value?: string;
   name?: string;

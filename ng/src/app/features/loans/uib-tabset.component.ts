@@ -3,8 +3,6 @@ import { Component, Directive, ElementRef, OnInit, TemplateRef, contentChildren,
 import { LocalStorageService } from '../../core/local-storage.service';
 import { PermissionService } from '../../core/permission.service';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Any = any;
 
 /**
  * One `<uib-tab heading=… ng-hide=… has-permission=… select=…>` of a ported loan screen:
@@ -84,8 +82,8 @@ export class UibTabsetComponent implements OnInit {
   ngOnInit(): void {
     const name = this.tabsetName();
     if (name) {
-      const saved = this.storage.get<Any>('tabPersistence');
-      if (saved && typeof saved[name] === 'number') {
+      const saved = this.storage.get<Record<string, number>>('tabPersistence');
+      if (saved && typeof saved === 'object' && typeof saved[name] === 'number') {
         this.active.set(saved[name]);
       }
     }
@@ -99,7 +97,8 @@ export class UibTabsetComponent implements OnInit {
     this.active.set(index);
     const name = this.tabsetName();
     if (name) {
-      const saved = this.storage.get<Any>('tabPersistence') ?? {};
+      const stored = this.storage.get<Record<string, number>>('tabPersistence');
+      const saved: Record<string, number> = stored && typeof stored === 'object' ? stored : {};
       saved[name] = index;
       this.storage.set('tabPersistence', saved);
     }

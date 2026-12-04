@@ -1,10 +1,12 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Any = any;
+import { LoanAccount, LoanButtons } from '../loans.models';
+
+/** Fields of the loan the action buttons depend on. */
+export type LoanButtonSource = Pick<LoanAccount, 'status' | 'loanOfficerName' | 'isVariableInstallmentsAllowed'> & { canDisburse?: boolean };
 
 /** Action buttons of the loan account page by status (ViewLoanDetailsController.js). */
-export function loanButtons(data: Any, recalculateInterest: Any): Any {
-  let buttons: Any;
-  const status = data.status.value;
+export function loanButtons(data: LoanButtonSource, recalculateInterest: unknown): LoanButtons {
+  let buttons!: LoanButtons;
+  const status = data.status!.value;
   const officerButton = data.loanOfficerName ? 'button.changeloanofficer' : 'button.assignloanofficer';
   if (status == 'Submitted and pending approval') {
     buttons = {
@@ -25,7 +27,7 @@ export function loanButtons(data: Any, recalculateInterest: Any): Any {
       ],
     };
     if (data.isVariableInstallmentsAllowed) {
-      buttons.options.push({ name: 'button.adjustrepaymentschedule', taskPermissionName: 'ADJUST_REPAYMENT_SCHEDULE' });
+      buttons.options!.push({ name: 'button.adjustrepaymentschedule', taskPermissionName: 'ADJUST_REPAYMENT_SCHEDULE' });
     }
   }
   if (status == 'Approved') {
@@ -65,14 +67,14 @@ export function loanButtons(data: Any, recalculateInterest: Any): Any {
       ],
     };
     if (data.canDisburse) {
-      buttons.singlebuttons.splice(1, 0, { name: 'button.disburse', icon: 'fa fa-flag', taskPermissionName: 'DISBURSE_LOAN' });
-      buttons.singlebuttons.splice(1, 0, { name: 'button.disbursetosavings', icon: 'fa fa-flag', taskPermissionName: 'DISBURSETOSAVINGS_LOAN' });
+      buttons.singlebuttons!.splice(1, 0, { name: 'button.disburse', icon: 'fa fa-flag', taskPermissionName: 'DISBURSE_LOAN' });
+      buttons.singlebuttons!.splice(1, 0, { name: 'button.disbursetosavings', icon: 'fa fa-flag', taskPermissionName: 'DISBURSETOSAVINGS_LOAN' });
     }
     if (!data.loanOfficerName) {
-      buttons.singlebuttons.splice(1, 0, { name: 'button.assignloanofficer', icon: 'fa fa-user', taskPermissionName: 'UPDATELOANOFFICER_LOAN' });
+      buttons.singlebuttons!.splice(1, 0, { name: 'button.assignloanofficer', icon: 'fa fa-user', taskPermissionName: 'UPDATELOANOFFICER_LOAN' });
     }
     if (recalculateInterest) {
-      buttons.singlebuttons.splice(1, 0, { name: 'button.prepayment', icon: 'fa fa-money', taskPermissionName: 'REPAYMENT_LOAN' });
+      buttons.singlebuttons!.splice(1, 0, { name: 'button.prepayment', icon: 'fa fa-money', taskPermissionName: 'REPAYMENT_LOAN' });
     }
   }
   if (status == 'Overpaid') {
@@ -85,7 +87,7 @@ export function loanButtons(data: Any, recalculateInterest: Any): Any {
 }
 
 /** `clickEvent(name, accountId)` → route (null = no navigation; `delete` and `transferFunds` are handled by the screen). */
-export const LOAN_ACTION_ROUTES: Record<string, (id: Any) => string> = {
+export const LOAN_ACTION_ROUTES: Record<string, (id: number | string) => string> = {
   addloancharge: (id) => '/addloancharge/' + id,
   addcollateral: (id) => '/addcollateral/' + id,
   assignloanofficer: (id) => '/assignloanofficer/' + id,

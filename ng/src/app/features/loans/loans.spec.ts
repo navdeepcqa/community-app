@@ -62,15 +62,15 @@ describe('every S6 screen renders without errors on empty data', () => {
 describe('S6 behaviour', () => {
   it('loan buttons follow the loan status like the legacy controller', () => {
     const pending = loanButtons({ status: { value: 'Submitted and pending approval' }, isVariableInstallmentsAllowed: true }, true);
-    expect(pending.singlebuttons.map((b: { name: string }) => b.name)).toEqual([
+    expect(pending.singlebuttons!.map((b: { name: string }) => b.name)).toEqual([
       'button.addloancharge',
       'button.approve',
       'button.modifyapplication',
       'button.reject',
     ]);
-    expect(pending.options.at(-1).name).toBe('button.adjustrepaymentschedule');
+    expect(pending.options!.at(-1)!.name).toBe('button.adjustrepaymentschedule');
     const active = loanButtons({ status: { value: 'Active' }, canDisburse: false, loanOfficerName: 'X' }, true);
-    expect(active.singlebuttons.map((b: { name: string }) => b.name)).toEqual([
+    expect(active.singlebuttons!.map((b: { name: string }) => b.name)).toEqual([
       'button.addloancharge',
       'button.prepayment',
       'button.foreclosure',

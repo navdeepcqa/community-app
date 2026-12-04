@@ -55,7 +55,7 @@
                   <div>
                     <select class="form-select" (change)="setFormData('action', $event)">
                       <option value="">{{ 'label.all' | translate }}</option>
-                      <option value="">--{{ 'label.selectaction' | translate }}--</option>
+                      <option value="" [selected]="true">--{{ 'label.selectaction' | translate }}--</option>
                       @for (action of checkerTemplate()?.['actionNames'] ?? []; track $index) {
                         <option [value]="action">{{ action }}</option>
                       }
@@ -66,7 +66,7 @@
                   <div>
                     <select class="form-select" (change)="setFormData('entity', $event)">
                       <option value="">{{ 'label.all' | translate }}</option>
-                      <option value="">--{{ 'label.selectaction' | translate }}--</option>
+                      <option value="" [selected]="true">--{{ 'label.selectaction' | translate }}--</option>
                       @for (entity of checkerTemplate()?.['entityNames'] ?? []; track $index) {
                         <option [value]="entity">{{ entity }}</option>
                       }

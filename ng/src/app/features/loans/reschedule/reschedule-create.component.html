@@ -47,7 +47,7 @@
 
                 <label class="col-form-label text-sm-end col-sm-2 width20" [class.ng-hide]="!(changeRepaymentDate)" style="padding-left: 32px;text-align: left;">{{ 'label.input.installemtrescheduledto' | translate }}&nbsp;</label>
                 <div class="col-sm-3 paddedbottom10">
-                    <input ng-model="formData.adjustedDueDate" mifosDatePop id="adjustedDueDate" [class.ng-hide]="!(changeRepaymentDate)" type="text" name="adjustedDueDate" class="form-control " [ngModel]="formData?.adjustedDueDate" (ngModelChange)="formData.adjustedDueDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
+                    <input ng-model="formData.adjustedDueDate" mifosDatePop id="adjustedDueDate" [class.ng-hide]="!(changeRepaymentDate)" type="text" name="adjustedDueDate" [ngModelOptions]="{name: 'adjustedDueDate_0'}" class="form-control " [ngModel]="formData?.adjustedDueDate" (ngModelChange)="formData.adjustedDueDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
                 </div>
             </div>
 

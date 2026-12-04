@@ -23,7 +23,7 @@
                 </div>
 
                 <div class="col-sm-3">
-                    <input type="checkbox" name="name1" ng-model="formData.isBaseLendingRate" [ngModel]="formData?.isBaseLendingRate" (ngModelChange)="formData.isBaseLendingRate = $event" />
+                    <input type="checkbox" name="name1" [ngModelOptions]="{name: 'name1_0'}" ng-model="formData.isBaseLendingRate" [ngModel]="formData?.isBaseLendingRate" (ngModelChange)="formData.isBaseLendingRate = $event" />
                     <label class="col-form-label text-sm-end">{{ ('label.input.isbaselendingrate') | translate }}
                         &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.isBaseLendingRate') | translate }}" container="body"></i>
                     </label>

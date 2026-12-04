@@ -23,14 +23,14 @@
                                 <legend class="px-0">{{ 'label.heading.officetoloanproducts' | translate }}</legend>
                                 <label class="form-label col-md-1">{{ 'label.office' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedFromId" chosen="offices" [mifosChosen]="offices" name="office" id="office" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedFromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_0'}" id="office" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                     <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                 </div>
 
                                 <label class="form-label col-md-1">{{ 'loanproducts' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedToId" chosen="products" [mifosChosen]="products" name="product" id="productId" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedToId" chosen="products" [mifosChosen]="products" name="product" [ngModelOptions]="{name: 'product_0'}" id="productId" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.menu.selectloanproducts' | translate }}--</option>
                                     <option *ngFor="let product of products" [ngValue]="product.id">{{ product?.name }}</option></select>
                                 </div>
@@ -41,14 +41,14 @@
                                 <legend class="px-0">{{ 'label.heading.officetosavingsproducts' | translate }}</legend>
                                 <label class="form-label col-md-1">{{ 'label.office' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedFromId" chosen="offices" [mifosChosen]="offices" name="office" id="offices" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedFromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_1'}" id="offices" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                     <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                 </div>
 
                                 <label class="form-label col-md-1">{{ 'savingproducts' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedToId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" id="savingsproduct" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedToId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" [ngModelOptions]="{name: 'savingsproduct_0'}" id="savingsproduct" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.selectsavingproduct' | translate }}--</option>
                                     <option *ngFor="let savingsproduct of savingsproducts" [ngValue]="savingsproduct.id">{{ savingsproduct?.name }}</option></select>
                                 </div>
@@ -58,14 +58,14 @@
                                 <legend class="px-0">{{ 'label.heading.officetocharges' | translate }}</legend>
                                 <label class="form-label col-md-1">{{ 'label.office' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedFromId" chosen="offices" [mifosChosen]="offices" name="office" id="offic" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedFromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_2'}" id="offic" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                     <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                 </div>
 
                                 <label class="form-label col-md-1">{{ 'charges' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedToId" chosen="charges" [mifosChosen]="charges" name="charge" id="charges" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedToId" chosen="charges" [mifosChosen]="charges" name="charge" [ngModelOptions]="{name: 'charge_0'}" id="charges" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.selectcharge' | translate }}--</option>
                                     <option *ngFor="let charge of charges" [ngValue]="charge.id">{{ charge?.name }}</option></select>
                                 </div>
@@ -75,14 +75,14 @@
                                 <legend class="px-0">{{ 'label.heading.roletoloanproducts' | translate }}</legend>
                                 <label class="form-label col-md-1">{{ 'label.input.roles' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedFromId" chosen="roles" [mifosChosen]="roles" name="role" id="roleId" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedFromId" chosen="roles" [mifosChosen]="roles" name="role" [ngModelOptions]="{name: 'role_0'}" id="roleId" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.input.selectroles' | translate }}--</option>
                                     <option *ngFor="let role of roles" [ngValue]="role.id">{{ role?.name }}</option></select>
                                 </div>
 
                                 <label class="form-label col-md-1">{{ 'loanproducts' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedToId" chosen="products" [mifosChosen]="products" name="product" id="productsId" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedToId" chosen="products" [mifosChosen]="products" name="product" [ngModelOptions]="{name: 'product_1'}" id="productsId" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.menu.selectloanproducts' | translate }}--</option>
                                     <option *ngFor="let product of products" [ngValue]="product.id">{{ product?.name }}</option></select>
                                 </div>
@@ -92,14 +92,14 @@
                                 <legend class="px-0">{{ 'label.heading.roletosavingsproducts' | translate }}</legend>
                                 <label class="form-label col-md-1">{{ 'label.input.roles' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedFromId" chosen="roles" [mifosChosen]="roles" name="role" id="rolesId" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedFromId" chosen="roles" [mifosChosen]="roles" name="role" [ngModelOptions]="{name: 'role_1'}" id="rolesId" [ngModel]="(formData?.selectedFromId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedFromId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.input.selectroles' | translate }}--</option>
                                     <option *ngFor="let role of roles" [ngValue]="role.id">{{ role?.name }}</option></select>
                                 </div>
 
                                 <label class="form-label col-md-1">{{ 'savingproducts' | translate }}</label>
                                 <div class="col-md-4">
-                                    <select ng-model="formData.selectedToId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" id="savingproduct" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
+                                    <select ng-model="formData.selectedToId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" [ngModelOptions]="{name: 'savingsproduct_1'}" id="savingproduct" [ngModel]="(formData?.selectedToId) ?? null" class="form-select form-select-sm" (ngModelChange)="formData.selectedToId = $event" [compareWith]="sameOption">
                                         <option class="displaynone" value="">--{{ 'label.selectsavingproduct' | translate }}--</option>
                                     <option *ngFor="let savingsproduct of savingsproducts" [ngValue]="savingsproduct.id">{{ savingsproduct?.name }}</option></select>
                                 </div>
@@ -259,7 +259,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.office' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" id="office" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_3'}" id="office" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                                         <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                                     </div><br><br>
@@ -268,7 +268,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'loanproducts' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.toId" chosen="products" [mifosChosen]="products" name="product" id="productId" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.toId" chosen="products" [mifosChosen]="products" name="product" [ngModelOptions]="{name: 'product_2'}" id="productId" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectloanproducts' | translate }}--</option>
                                                         <option *ngFor="let product of products" [ngValue]="product.id">{{ product?.name }}</option></select>
                                                     </div><br><br>
@@ -280,7 +280,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.office' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" id="offices" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_4'}" id="offices" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                                         <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                                     </div><br><br>
@@ -289,7 +289,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'savingproducts' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.toId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" id="savingsproduct" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.toId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" [ngModelOptions]="{name: 'savingsproduct_2'}" id="savingsproduct" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.selectsavingproduct' | translate }}--</option>
                                                         <option *ngFor="let savingsproduct of savingsproducts" [ngValue]="savingsproduct.id">{{ savingsproduct?.name }}</option></select>
                                                     </div><br><br>
@@ -302,7 +302,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.office' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" id="offic" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_5'}" id="offic" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                                         <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                                     </div><br><br>
@@ -310,7 +310,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'charges' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.toId" chosen="charges" [mifosChosen]="charges" name="charge" id="charges" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.toId" chosen="charges" [mifosChosen]="charges" name="charge" [ngModelOptions]="{name: 'charge_1'}" id="charges" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.selectcharge' | translate }}--</option>
                                                         <option *ngFor="let charge of charges" [ngValue]="charge.id">{{ charge?.name }}</option></select>
                                                     </div><br><br>
@@ -322,7 +322,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.input.roles' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.fromId" chosen="roles" [mifosChosen]="roles" name="role" id="roleId" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.fromId" chosen="roles" [mifosChosen]="roles" name="role" [ngModelOptions]="{name: 'role_2'}" id="roleId" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.input.selectroles' | translate }}--</option>
                                                         <option *ngFor="let role of roles" [ngValue]="role.id">{{ role?.name }}</option></select>
                                                     </div><br><br>
@@ -331,7 +331,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'loanproducts' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.toId" chosen="products" [mifosChosen]="products" name="product" id="productsId" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.toId" chosen="products" [mifosChosen]="products" name="product" [ngModelOptions]="{name: 'product_3'}" id="productsId" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectloanproducts' | translate }}--</option>
                                                         <option *ngFor="let product of products" [ngValue]="product.id">{{ product?.name }}</option></select>
                                                     </div><br><br>
@@ -344,7 +344,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.input.roles' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.fromId" chosen="roles" [mifosChosen]="roles" name="role" id="rolesId" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.fromId" chosen="roles" [mifosChosen]="roles" name="role" [ngModelOptions]="{name: 'role_3'}" id="rolesId" [ngModel]="(addFormData?.fromId) ?? null" class="form-select" (ngModelChange)="addFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.input.selectroles' | translate }}--</option>
                                                         <option *ngFor="let role of roles" [ngValue]="role.id">{{ role?.name }}</option></select>
                                                     </div><br><br>
@@ -353,7 +353,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-sm-2">{{ 'savingproducts' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="addFormData.toId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" id="savingproduct" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="addFormData.toId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" [ngModelOptions]="{name: 'savingsproduct_3'}" id="savingproduct" [ngModel]="(addFormData?.toId) ?? null" class="form-select" (ngModelChange)="addFormData.toId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.selectsavingproduct' | translate }}--</option>
                                                         <option *ngFor="let savingsproduct of savingsproducts" [ngValue]="savingsproduct.id">{{ savingsproduct?.name }}</option></select>
                                                     </div><br><br>
@@ -363,14 +363,14 @@
                                             <div class="mb-3 row mx-0">
                                                 <label class="form-label col-md-2">{{ 'label.input.startdate' | translate }}</label>
                                                 <div class="col-md-3">
-                                                    <input ng-model="addFormData.startDate" mifosDatePop id="startDate" type="text" name="startDate" [ngModel]="addFormData?.startDate" (ngModelChange)="addFormData.startDate = $event" [maxDate]="restrictDate" class="form-control" />
+                                                    <input ng-model="addFormData.startDate" mifosDatePop id="startDate" type="text" name="startDate" [ngModelOptions]="{name: 'startDate_0'}" [ngModel]="addFormData?.startDate" (ngModelChange)="addFormData.startDate = $event" [maxDate]="restrictDate" class="form-control" />
                                                 </div><br><br>
                                             </div>
 
                                             <div class="mb-3 row mx-0">
                                                 <label class="form-label col-md-2">{{ 'label.input.enddate' | translate }}</label>
                                                 <div class="col-md-3">
-                                                    <input ng-model="addFormData.endDate" mifosDatePop id="endDate" type="text" name="endDate" [ngModel]="addFormData?.endDate" (ngModelChange)="addFormData.endDate = $event" [maxDate]="restrictDate" class="form-control" />
+                                                    <input ng-model="addFormData.endDate" mifosDatePop id="endDate" type="text" name="endDate" [ngModelOptions]="{name: 'endDate_0'}" [ngModel]="addFormData?.endDate" (ngModelChange)="addFormData.endDate = $event" [maxDate]="restrictDate" class="form-control" />
                                                 </div><br><br>
                                             </div>
 
@@ -402,7 +402,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.office' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="editFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" id="office" [ngModel]="(editFormData?.fromId) ?? null" class="form-select" (ngModelChange)="editFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="editFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_6'}" id="office" [ngModel]="(editFormData?.fromId) ?? null" class="form-select" (ngModelChange)="editFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                                         <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                                     </div><br><br>
@@ -411,7 +411,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'loanproducts' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="editFormData.toId" chosen="products" [mifosChosen]="products" name="product" id="productId" [ngModel]="(editFormData?.toId) ?? null" class="form-select" (ngModelChange)="editFormData.toId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="editFormData.toId" chosen="products" [mifosChosen]="products" name="product" [ngModelOptions]="{name: 'product_4'}" id="productId" [ngModel]="(editFormData?.toId) ?? null" class="form-select" (ngModelChange)="editFormData.toId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectloanproducts' | translate }}--</option>
                                                         <option *ngFor="let product of products" [ngValue]="product.id">{{ product?.name }}</option></select>
                                                     </div><br><br>
@@ -423,7 +423,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.office' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="editFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" id="offices" [ngModel]="(editFormData?.fromId) ?? null" class="form-select" (ngModelChange)="editFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="editFormData.fromId" chosen="offices" [mifosChosen]="offices" name="office" [ngModelOptions]="{name: 'office_7'}" id="offices" [ngModel]="(editFormData?.fromId) ?? null" class="form-select" (ngModelChange)="editFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.menu.selectoffice' | translate }}--</option>
                                                         <option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                                                     </div><br><br>
@@ -432,7 +432,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'savingproducts' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="editFormData.toId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" id="savingsproduct" [ngModel]="(editFormData?.toId) ?? null" class="form-select" (ngModelChange)="editFormData.toId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="editFormData.toId" chosen="savingsproducts" [mifosChosen]="savingsproducts" name="savingsproduct" [ngModelOptions]="{name: 'savingsproduct_4'}" id="savingsproduct" [ngModel]="(editFormData?.toId) ?? null" class="form-select" (ngModelChange)="editFormData.toId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.selectsavingproduct' | translate }}--</option>
                                                         <option *ngFor="let savingsproduct of savingsproducts" [ngValue]="savingsproduct.id">{{ savingsproduct?.name }}</option></select>
                                                     </div><br><br>
@@ -465,7 +465,7 @@
                                                 <div class="mb-3 row mx-0">
                                                     <label class="form-label col-md-2">{{ 'label.input.roles' | translate }}</label>
                                                     <div class="col-sm-3">
-                                                        <select ng-model="editFormData.fromId" chosen="roles" [mifosChosen]="roles" name="role" id="roleId" [ngModel]="(editFormData?.fromId) ?? null" class="form-select" (ngModelChange)="editFormData.fromId = $event" [compareWith]="sameOption">
+                                                        <select ng-model="editFormData.fromId" chosen="roles" [mifosChosen]="roles" name="role" [ngModelOptions]="{name: 'role_4'}" id="roleId" [ngModel]="(editFormData?.fromId) ?? null" class="form-select" (ngModelChange)="editFormData.fromId = $event" [compareWith]="sameOption">
                                                             <option class="displaynone" value="">--{{ 'label.input.selectroles' | translate }}--</option>
                                                         <option *ngFor="let role of roles" [ngValue]="role.id">{{ role?.name }}</option></select>
                                                     </div><br><br>

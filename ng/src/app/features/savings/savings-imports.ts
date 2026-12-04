@@ -8,6 +8,7 @@ import { DatePopDirective } from '../../shared/date-pop.directive';
 import { EmptyHrefDirective } from '../../shared/empty-href.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
+import { InitialCheckedDirective } from '../../shared/initial-checked.directive';
 import { LateValidateDirective } from '../../shared/late-validate.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
@@ -45,6 +46,7 @@ export const SAVINGS_IMPORTS = [
   DatePopDirective,
   NumberFormatDirective,
   LateValidateDirective,
+  InitialCheckedDirective,
   WizardComponent,
   WzStepComponent,
   ShowHideDirective,

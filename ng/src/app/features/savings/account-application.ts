@@ -109,7 +109,7 @@ export interface DatatableEntry {
   data: Record<string, any>;
 }
 
-/** `scope.fieldType(type)`: the input kind for a column display type. */
+/** legacy `fieldType(type)`: the input kind for a column display type. */
 export function fieldType(type: string | undefined): string {
   if (!type) {
     return '';
@@ -120,7 +120,7 @@ export function fieldType(type: string | undefined): string {
   return type == 'DATE' || type == 'DATETIME' || type == 'BOOLEAN' ? type : 'TEXT';
 }
 
-/** `scope.updateColumnHeaders`: drop the `id` column and the entity key column. */
+/** legacy `updateColumnHeaders`: drop the `id` column and the entity key column. */
 function updateColumnHeaders(columnHeaderData: ColumnHeader[]): void {
   if (columnHeaderData[0]?.columnName == 'id') {
     columnHeaderData.splice(0, 1);
@@ -131,7 +131,7 @@ function updateColumnHeaders(columnHeaderData: ColumnHeader[]): void {
   }
 }
 
-/** `scope.handleDatatables`: one request entry (with `locale`) and one date-entry holder per datatable. */
+/** legacy `handleDatatables`: one request entry (with `locale`) and one date-entry holder per datatable. */
 export function handleDatatables(datatables: EntityDatatable[] | undefined, locale: string, formData: { datatables?: DatatableEntry[] }, formDat: { datatables: DatatableEntry[] }): number {
   if (!datatables || datatables.length === 0) {
     return 1;
@@ -287,7 +287,7 @@ export function removeEmptyValues<T extends object>(obj: T, keep: string[] = [])
   return obj;
 }
 
-/** `scope.addNewRow`: a chart slab continuing from the last one. */
+/** legacy `addNewRow`: a chart slab continuing from the last one. */
 export function addChartRow(chart: InterestRateChart): void {
   let fromPeriod: number | string = '';
   let amountRangeFrom: number | string = '';

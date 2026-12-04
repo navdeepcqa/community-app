@@ -12,7 +12,7 @@
                 <label class="control-label col-sm-2" for="modelName">{{ (labelName) | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="{{ modelName }}" type="text" sort mifosDatePop min="minDate" max="restrictDate" class="form-control" ng-model="formData[modelName]" [ngModel]="formData?.[modelName]" (ngModelChange)="formData[modelName] = $event" [ngModelOptions]="{ standalone: true }" />
+                    <input id="{{ modelName }}" type="text" sort mifosDatePop min="minDate" max="restrictDate" class="form-control" ng-model="formData[modelName]" [ngModel]="formData?.[modelName!]" (ngModelChange)="formData[modelName!] = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
 
@@ -203,7 +203,7 @@
                 <label class="control-label col-sm-2" for="modelName">{{ ('label.input.paymentdate') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="{{ modelName }}" type="text" sort mifosDatePop class="form-control" ng-model="formData[modelName]" [ngModel]="formData?.[modelName]" (ngModelChange)="formData[modelName] = $event" [ngModelOptions]="{ standalone: true }" />
+                    <input id="{{ modelName }}" type="text" sort mifosDatePop class="form-control" ng-model="formData[modelName]" [ngModel]="formData?.[modelName!]" (ngModelChange)="formData[modelName!] = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
 

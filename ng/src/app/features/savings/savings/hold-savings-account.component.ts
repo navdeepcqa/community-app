@@ -83,7 +83,7 @@ export class HoldSavingsAccountComponent implements OnInit {
     if (this.holdOption === 'savingsTransactionFreeze') {
       run(this.api.transactionCommand(params, this.formData), done);
     } else {
-      // Unblocking the account posts no body (the legacy controller passed an undefined `scope.accountId`).
+      // Unblocking the account posts no body (the legacy controller passed an undefined legacy `accountId`).
       run(this.api.block(params, this.holdOption === 'savingsAccountUnBlock' ? null : this.formData), done);
     }
   }

@@ -165,12 +165,12 @@ export class LegacyFormat {
   private readonly storage = inject(LocalStorageService);
   private readonly ngjs = new NgjsPipe();
 
-  /** `scope.df`. */
+  /** legacy `df`. */
   df(): string {
     return this.storage.dateFormat();
   }
 
-  /** `scope.optlang.code`. */
+  /** legacy `optlang.code`. */
   locale(): string {
     return this.storage.languageCode();
   }

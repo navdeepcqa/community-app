@@ -334,7 +334,7 @@ export interface ShareAccountForm {
   charges?: { id?: number; chargeId?: number; amount?: number }[];
 }
 
-/** First element of `array` whose `findattr` equals `model`, then its `retAttr` (`scope.formValue`). */
+/** First element of `array` whose `findattr` equals `model`, then its `retAttr` (legacy `formValue`). */
 export function formValue<T extends object>(array: T[] | undefined, model?: unknown, findattr = 'id', retAttr = 'value'): unknown {
   const found = (array ?? []).find((obj) => (obj as Record<string, unknown>)[findattr] === model);
   return found ? (found as Record<string, unknown>)[retAttr] : undefined;
@@ -513,5 +513,5 @@ export interface GsimAccount {
   accountNumber?: string;
   parentBalance?: number;
   savingsStatus?: string;
-  childGSIMAccounts?: (AccountOption & { status?: EnumOption; depositType?: EnumOption; accountBalance?: number; clientName?: string; clientId?: number })[];
+  childGSIMAccounts?: (AccountOption & { displayName?: string; status?: EnumOption; depositType?: EnumOption; accountBalance?: number; clientName?: string; clientId?: number })[];
 }

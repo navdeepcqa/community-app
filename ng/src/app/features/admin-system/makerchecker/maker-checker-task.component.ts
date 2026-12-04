@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /** Route `#/viewMakerCheckerTask/:commandId` (S3-R046). Port of views/system/viewMakerCheckerTask.html + ViewMakerCheckerTaskController.js. */
 @Component({
@@ -8,10 +7,10 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [TranslatePipe],
   templateUrl: './maker-checker-task.component.html',
 })
-export class MakerCheckerTaskComponent extends LegacyScreen {
-  /** Route `:commandId` (`scope.commandId = routeParams.commandId`). */
+export class MakerCheckerTaskComponent {
+  /** Route `:commandId`. */
   @Input() commandId?: string;
 }

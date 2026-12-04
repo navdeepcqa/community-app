@@ -21,7 +21,7 @@
                     <label class="control-label col-sm-2">{{ 'label.input.dateformat' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select ng-model="df" [(ngModel)]="selectedDf" [ngModelOptions]="{standalone: true}" (ngModelChange)="updateDf(selectedDf)" class="form-control" [compareWith]="ngjsEq"><option *ngFor="let format of dates" [ngValue]="format">{{ format }}</option></select>
+                        <select ng-model="df" [(ngModel)]="selectedDf" [ngModelOptions]="{standalone: true}" (ngModelChange)="updateDf(selectedDf)" class="form-control" [compareWith]="sameOption"><option *ngFor="let format of dates" [ngValue]="format">{{ format }}</option></select>
                     </div>
                 </div>
             </div>

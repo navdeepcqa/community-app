@@ -3,7 +3,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -305,7 +305,7 @@ export class GroupCreateComponent implements OnInit {
   readonly groupId = input<string | null>(null);
 
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly fieldType = fieldType;
@@ -441,7 +441,7 @@ export class GroupCreateComponent implements OnInit {
       delete body.datatables;
     }
     this.api.post(['groups'], body).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewgroup/' + data.resourceId),
+      next: (data: any) => this.nav.go('/viewgroup/' + data.resourceId),
       error: () => undefined,
     });
   }
@@ -828,7 +828,7 @@ export class GroupEditComponent implements OnInit {
   readonly groupId = input.required<string>();
   readonly managecode = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly fieldType = fieldType;
@@ -902,7 +902,7 @@ export class GroupEditComponent implements OnInit {
     body.locale = this.fmt.locale();
     body.dateFormat = this.fmt.df();
     this.api.put(['groups', this.groupId()], body).subscribe({
-      next: () => this.bridge.navigate('/viewgroup/' + this.groupId()),
+      next: () => this.nav.go('/viewgroup/' + this.groupId()),
       error: () => undefined,
     });
   }
@@ -948,7 +948,7 @@ export class GroupEditComponent implements OnInit {
   private activate(): void {
     const body = { activationDate: this.fmt.date(this.first.date), locale: this.fmt.locale(), dateFormat: this.fmt.df() };
     this.api.post(['groups', this.groupId()], body, { command: 'activate' }).subscribe({
-      next: () => this.bridge.navigate('/viewgroup/' + this.groupId()),
+      next: () => this.nav.go('/viewgroup/' + this.groupId()),
       error: () => undefined,
     });
   }

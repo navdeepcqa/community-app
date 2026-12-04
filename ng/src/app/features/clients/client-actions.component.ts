@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { API_VERSION_PATH } from '../../core/api-config';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -397,7 +397,7 @@ export class ClientActionsComponent implements OnInit {
   readonly staffId = input<string | null>(null);
 
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -519,7 +519,7 @@ export class ClientActionsComponent implements OnInit {
   }
 
   cancel(): void {
-    this.bridge.navigate('/viewclient/' + this.clientId());
+    this.nav.go('/viewclient/' + this.clientId());
   }
 
   private submitDatatable(): void {
@@ -569,7 +569,7 @@ export class ClientActionsComponent implements OnInit {
     if (!cfg.command) {
       return;
     }
-    const done = (data: any) => this.bridge.navigate('/viewclient/' + data.clientId);
+    const done = (data: any) => this.nav.go('/viewclient/' + data.clientId);
     if (this.action() === 'unassignstaff') {
       this.api.post(['clients', id], { staffId: this.staffId() ?? undefined }, { command: 'unassignstaff' }).subscribe({ next: done, error: () => undefined });
       return;
@@ -641,7 +641,7 @@ export class ClientActionsComponent implements OnInit {
 export class ClientTransferComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -663,7 +663,7 @@ export class ClientTransferComponent implements OnInit {
     body.dateFormat = this.fmt.df();
     body.transferDate = this.fmt.date(body.transferDate);
     this.api.post(['clients', this.clientId()], body, { command: 'proposeTransfer' }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }

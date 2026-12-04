@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, computed,
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
+import { ApiErrorStore } from '../../core/api-errors';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -156,7 +157,7 @@ export class AttachMeetingComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId`: set only once the template loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; id: string }>({ entityType: '', id: '' });
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -208,7 +209,7 @@ export class AttachMeetingComponent implements OnInit {
       back = '/viewcenter/';
     }
     this.api.post([this.entityType(), this.id(), 'calendars'], body).subscribe({
-      next: () => this.bridge.navigate(back + this.id()),
+      next: () => this.nav.go(back + this.id()),
       error: () => undefined,
     });
   }
@@ -305,7 +306,7 @@ export class EditMeetingComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId/calendarId`: set only once the calendar loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; groupOrCenterId: string; calendarId: string }>({ entityType: '', groupOrCenterId: '', calendarId: '' });
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -374,7 +375,7 @@ export class EditMeetingComponent implements OnInit {
       body.interval = Math.abs(body.interval);
     }
     this.api.put([this.entityType(), this.groupOrCenterId(), 'calendars', this.calendarId()], body).subscribe({
-      next: () => this.bridge.navigate(this.backPath()),
+      next: () => this.nav.go(this.backPath()),
       error: () => undefined,
     });
   }
@@ -441,7 +442,7 @@ export class EditMeetingDatesComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId/calendarId`: set only once the calendar loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; groupOrCenterId: string; calendarId: string }>({ entityType: '', groupOrCenterId: '', calendarId: '' });
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly presentmeetingdates = signal<string[]>([]);
   formData: any = {};
@@ -464,7 +465,7 @@ export class EditMeetingDatesComponent implements OnInit {
     this.api.put([this.entityType(), this.groupOrCenterId(), 'calendars', this.calendarId()], body).subscribe({
       next: () => {
         const type = this.entityType();
-        this.bridge.navigate(type === 'groups' ? '/viewgroup/' + this.groupOrCenterId() : type === 'centers' ? '/viewcenter/' + this.groupOrCenterId() : '/');
+        this.nav.go(type === 'groups' ? '/viewgroup/' + this.groupOrCenterId() : type === 'centers' ? '/viewcenter/' + this.groupOrCenterId() : '/');
       },
       error: () => undefined,
     });
@@ -576,7 +577,8 @@ export class AttendanceComponent implements OnInit {
   readonly centerId = input<string | null>(null);
   readonly calendarId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
+  private readonly apiErrors = inject(ApiErrorStore);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isGroup = computed(() => this.kind() === 'groups');
@@ -586,7 +588,7 @@ export class AttendanceComponent implements OnInit {
   readonly clients = signal<any[]>([]);
   readonly options = signal<any[]>([]);
   readonly localError = signal<string | null>(null);
-  readonly errorStatus = computed(() => this.localError() ?? this.bridge.get<any>('$rootScope')?.errorStatus ?? '');
+  readonly errorStatus = computed(() => this.localError() ?? this.apiErrors.state().status ?? '');
   attendance: Record<string, unknown> = {};
   meetingDate: unknown = new Date();
 
@@ -622,7 +624,7 @@ export class AttendanceComponent implements OnInit {
     }
     const query = this.isGroup() ? { calenderId: this.calendarId() } : { calendarId: this.calendarId() };
     this.api.post([this.kind(), this.entityId(), 'meetings'], body, query).subscribe({
-      next: () => this.bridge.navigate((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + this.entityId()),
+      next: () => this.nav.go((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + this.entityId()),
       error: (response: { status?: number }) => {
         if (!this.isGroup()) {
           this.localError.set(!response?.status ? 'Attendance already exist' : '');
@@ -697,7 +699,7 @@ export class CloseGroupingComponent implements OnInit {
   readonly kind = input.required<string>();
   readonly entityId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -725,7 +727,7 @@ export class CloseGroupingComponent implements OnInit {
     body.locale = this.fmt.locale();
     body.dateFormat = this.fmt.df();
     this.api.post([this.kind(), this.entityId()], body, { command: 'close' }).subscribe({
-      next: (data: any) => this.bridge.navigate((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + data.resourceId),
+      next: (data: any) => this.nav.go((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + data.resourceId),
       error: () => undefined,
     });
   }
@@ -776,7 +778,7 @@ export class CloseGroupingComponent implements OnInit {
 export class GroupAddRoleComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   readonly eq = eq;
   readonly group = signal<any>(null);
   readonly clients = signal<any[]>([]);
@@ -795,7 +797,7 @@ export class GroupAddRoleComponent implements OnInit {
 
   addrole(): void {
     this.api.post(['groups', this.groupId()], this.formData, { command: 'assignRole' }).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewgroup/' + data.groupId),
+      next: (data: any) => this.nav.go('/viewgroup/' + data.groupId),
       error: () => undefined,
     });
   }
@@ -844,7 +846,7 @@ export class AssignStaffComponent implements OnInit {
   readonly id = input.required<string>();
   readonly entityType = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   readonly eq = eq;
   readonly group = signal<any>(null);
   readonly staffs = signal<any[]>([]);
@@ -861,7 +863,7 @@ export class AssignStaffComponent implements OnInit {
   assignStaff(): void {
     const back = this.entityType() === 'groups' ? '/viewgroup/' : this.entityType() === 'centers' ? '/viewcenter/' : '/undefined';
     this.api.post(['groups', this.id()], this.formData, { command: 'assignStaff' }).subscribe({
-      next: (data: any) => this.bridge.navigate(back + data.groupId),
+      next: (data: any) => this.nav.go(back + data.groupId),
       error: () => undefined,
     });
   }
@@ -972,7 +974,7 @@ export class AssignStaffComponent implements OnInit {
 export class TransferClientsComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly allMembers = signal<any[]>([]);
   readonly selectedMembers = signal<any[]>([]);
@@ -1047,7 +1049,7 @@ export class TransferClientsComponent implements OnInit {
     body.destinationGroupId = this.destinationGroup()?.id;
     body.inheritDestinationGroupLoanOfficer = body.inheritDestinationGroupLoanOfficer || false;
     this.api.post(['groups', this.groupId()], body, { command: 'transferClients' }).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewgroup/' + data.resourceId),
+      next: (data: any) => this.nav.go('/viewgroup/' + data.resourceId),
       error: () => undefined,
     });
   }

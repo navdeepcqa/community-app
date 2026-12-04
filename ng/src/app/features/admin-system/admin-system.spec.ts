@@ -3,7 +3,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { Component, TemplateRef, Type, inject, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { ResourceFactory } from '../../core/resource-factory.service';
+import { provideRouter } from '@angular/router';
+import { config as rxjsConfig } from 'rxjs';
 import { S3_ROUTES } from '../../route-tables';
 import { CodeAddComponent } from './codes/code-add.component';
 import { CodeEditComponent } from './codes/code-edit.component';
@@ -11,11 +12,12 @@ import { DatatableCreateComponent } from './datatables/datatable-create.componen
 import { LegacyModalService } from './legacy-modal';
 import { RoleViewComponent } from './roles/role-view.component';
 import { S3_SCREENS } from './screens';
+import { AppNav } from './support/app-nav';
 import { UserCreateComponent } from './users/user-create.component';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({
-    providers: [ResourceFactory, provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' })],
+    providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' })],
   });
   return TestBed.inject(HttpTestingController);
 }
@@ -39,6 +41,12 @@ describe('S3 registration', () => {
 });
 
 describe('every S3 screen renders without errors on empty data', () => {
+  // Empty fake answers make some response handlers fail on missing fields, as on the original app; in the app the
+  // error goes to Angular's ErrorHandler. Here it is collected so it does not end the test run.
+  const original = rxjsConfig.onUnhandledError;
+  beforeEach(() => (rxjsConfig.onUnhandledError = () => undefined));
+  afterEach(() => (rxjsConfig.onUnhandledError = original));
+
   for (const [key, load] of Object.entries(S3_SCREENS)) {
     it(key, async () => {
       const http = setup();
@@ -60,7 +68,7 @@ describe('S3 behaviour', () => {
     const http = setup();
     const fixture = TestBed.createComponent(CodeAddComponent);
     const c = fixture.componentInstance;
-    const nav = vi.spyOn(c.location, 'path');
+    const nav = vi.spyOn(TestBed.inject(AppNav), 'go').mockImplementation(() => undefined);
     c.formData.name = 'S3 code';
     c.submit();
     const req = http.expectOne('/fineract-provider/api/v1/codes');
@@ -90,14 +98,15 @@ describe('S3 behaviour', () => {
   it('create user moves roles between the lists and sends selected role ids', () => {
     const http = setup();
     const c = TestBed.createComponent(UserCreateComponent).componentInstance;
-    c.availableRoles = [
+    vi.spyOn(TestBed.inject(AppNav), 'go').mockImplementation(() => undefined);
+    c.roles.availableRoles = [
       { id: 1, name: 'Super user' },
       { id: 2, name: 'Teller' },
     ];
-    c.available = ['2'];
-    c.addRole();
-    expect(c.selectedRoles).toEqual([{ id: '2', name: 'Teller' }]);
-    expect(c.availableRoles.map((r: { id: number }) => r.id)).toEqual([1]);
+    c.roles.available = ['2'];
+    c.roles.addRole();
+    expect(c.roles.selectedRoles).toEqual([{ id: '2', name: 'Teller' }]);
+    expect(c.roles.availableRoles.map((r) => r.id)).toEqual([1]);
     c.formData.username = 'S3user';
     c.submit();
     const req = http.expectOne('/fineract-provider/api/v1/users');

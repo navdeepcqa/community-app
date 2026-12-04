@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } fro
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
@@ -101,7 +101,7 @@ import { NgNumberPipe } from './s5-ui';
 export class ClientChargeAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -138,7 +138,7 @@ export class ClientChargeAddComponent implements OnInit {
       this.formData.dueDate = this.fmt.date(this.specificduedate);
     }
     this.api.post(['clients', this.clientId(), 'charges'], this.formData).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -191,7 +191,7 @@ export class ClientChargePayComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly chargeId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
 
   readonly attempted = signal(false);
@@ -213,7 +213,7 @@ export class ClientChargePayComponent implements OnInit {
       this.formData.transactionDate = this.fmt.date(this.paymentDate);
     }
     this.api.post(['clients', this.clientId(), 'charges', this.chargeId()], this.formData, { command: 'paycharge' }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -337,7 +337,7 @@ export class ClientChargeViewComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly chargeId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   readonly charge = signal<any>(null);
 
   ngOnInit(): void {
@@ -347,7 +347,7 @@ export class ClientChargeViewComponent implements OnInit {
   undoTransaction(transactionId: unknown): void {
     const clientId = this.clientId();
     this.api.post(['clients', clientId, 'transactions', transactionId as string], { clientId, transactionId }, { command: 'undo' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
@@ -355,14 +355,14 @@ export class ClientChargeViewComponent implements OnInit {
   waiveCharge(): void {
     const clientId = this.clientId();
     this.api.post(['clients', clientId, 'charges', this.chargeId()], { clientId, resourceType: this.chargeId() }, { command: 'waive' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   deleteCharge(): void {
     this.api.delete(['clients', this.clientId(), 'charges', this.chargeId()], { associations: 'all' }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -418,7 +418,7 @@ export class ClientChargeViewComponent implements OnInit {
 export class ClientChargeOverviewComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   readonly perPage = 14;
   readonly charges = signal<any[]>([]);
   readonly total = signal(0);
@@ -437,6 +437,6 @@ export class ClientChargeOverviewComponent implements OnInit {
   }
 
   routeToCharge(chargeId: unknown): void {
-    this.bridge.navigate('/viewclient/' + this.clientId() + '/charges/' + chargeId);
+    this.nav.go('/viewclient/' + this.clientId() + '/charges/' + chargeId);
   }
 }

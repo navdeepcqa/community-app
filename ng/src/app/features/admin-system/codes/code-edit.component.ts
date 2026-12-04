@@ -1,48 +1,50 @@
-import { ChangeDetectionStrategy, Component, OnInit, Input } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { Code, CodeValue, CodeValueForm, CodesApi } from './codes.api';
 
-/** Route `#/editcode/:id` (S3-R027, add code values). Port of views/system/editcode.html + EditCodeController.js. */
+/** Route `#/editcode/:id` (S3-R027, "add code values"). Port of views/system/editcode.html + EditCodeController.js. */
 @Component({
   selector: 'mifos-code-edit',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './code-edit.component.html',
 })
-export class CodeEditComponent extends LegacyScreen implements OnInit {
-  /** Route `:id` (`$routeParams.id`). */
+export class CodeEditComponent implements OnInit {
+  /** Route `:id`. */
   @Input() id?: string;
-  codevalues: Any[] = [];
-  newcodevalues: Any[] = [];
-  newEle: Any = { isActive: true };
-  override errorDetails: Any = [];
+  private readonly api = inject(CodesApi);
+  private readonly nav = inject(AppNav);
+  codevalues: CodeValue[] = [];
+  newEle: CodeValueForm = { isActive: true };
+  /** Client-side messages shown by `<mifos-api-validate>` (`[]` = none). */
+  errorDetails: unknown[] | undefined = [];
   codevalueerror = false;
   labelerror = '';
   stat = false;
-  code: Any;
-  codeId: Any;
+  code: Code | undefined;
+  codeId: number | undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.codeResources.get({ codeId: this.id }).subscribe((data: Any) => {
+    this.api.get(this.id).subscribe((data) => {
       this.code = data;
       this.codeId = data.id;
     });
-    this.resourceFactory.codeValueResource.getAllCodeValues({ codeId: this.id }).subscribe((data: Any) => {
-      this.codevalues = data;
-    });
+    this.api.values(this.id).subscribe((data) => (this.codevalues = data));
   }
 
+  /** The legacy form has `ng-submit="submit()"` but EditCodeController defines no submit: nothing happens. */
   submit(): void {
-    // the legacy form has `ng-submit="submit()"` but EditCodeController defines no submit: nothing happens
+    // intentionally empty (baseline parity)
   }
 
   addCv(): void {
     if (this.newEle !== undefined && Object.prototype.hasOwnProperty.call(this.newEle, 'name')) {
-      this.resourceFactory.codeValueResource.save({ codeId: this.id }, this.newEle).subscribe(() => {
+      this.api.createValue(this.id, this.newEle).subscribe(() => {
         this.stat = false;
-        this.location.path('/viewcode/' + this.id);
+        this.nav.go('/viewcode/' + this.id);
       });
     } else if (!this.newEle.name) {
       this.codevalueerror = true;
@@ -52,9 +54,9 @@ export class CodeEditComponent extends LegacyScreen implements OnInit {
   }
 
   deleteCv(id: number): void {
-    this.resourceFactory.codeValueResource.remove({ codeId: this.id, codevalueId: id }, {}).subscribe(() => {
+    this.api.deleteValue(this.id, id).subscribe(() => {
       this.stat = false;
-      this.location.path('/viewcode/' + this.id);
+      this.nav.go('/viewcode/' + this.id);
     });
   }
 }

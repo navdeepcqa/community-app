@@ -24,7 +24,7 @@
                     <input ng-model="formData.alias" type="text" id="alias" name="alias" [ngModel]="formData?.alias" (ngModelChange)="formData.alias = $event" class="form-control">
                 </div>
                 <div class="col-sm-2">
-                    <mifos-form-validate [control]="alias?.controls?.['alias']" [submitted]="alias?.submitted"></mifos-form-validate>
+                    <mifos-form-validate [control]="alias?.controls?.['alias'] ?? null" [submitted]="!!alias?.submitted"></mifos-form-validate>
                 </div>
             </div>
 
@@ -32,7 +32,7 @@
             <div class="form-group">
                 <label class="control-label col-sm-2" for="orgcreditbureau">{{ 'label.input.creditbureau' | translate }}</label>
                 <div class="col-sm-3">
-                    <select ng-model="creditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="ngjsEq"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
+                    <select ng-model="creditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="sameOption"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
                 </div>
             </div>
 

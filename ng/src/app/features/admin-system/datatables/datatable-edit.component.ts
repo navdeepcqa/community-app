@@ -1,6 +1,10 @@
-import { ChangeDetectionStrategy, Component, OnInit, Input } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { Code, CodesApi } from '../codes/codes.api';
+import { AppNav } from '../support/app-nav';
+import { sameOption } from '../support/shell-context';
+import { ENTITY_ID_COLUMNS } from './datatable-entry';
+import { ColumnForm, Datatable, DatatableForm, DatatablesApi } from './datatables.api';
 
 /** Route `#/editdatatable/:tableName` (S3-R017). Port of views/system/editdatatable.html + EditDataTableController.js. */
 @Component({
@@ -8,26 +12,31 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './datatable-edit.component.html',
 })
-export class DatatableEditComponent extends LegacyScreen implements OnInit {
+export class DatatableEditComponent implements OnInit {
   /** Route `:tableName` (`$routeParams.tableName`). */
   @Input() tableName?: string;
-  columns: Any[] = [];
-  dropColumns: Any[] = [];
-  formData: Any = {};
+  private readonly api = inject(DatatablesApi);
+  private readonly codesApi = inject(CodesApi);
+  private readonly nav = inject(AppNav);
+  readonly sameOption = sameOption;
+  columns: ColumnForm[] = [];
+  dropColumns: { name: string }[] = [];
+  formData: DatatableForm = {};
   columnnameerror = false;
   columntypeerror = false;
   showLegalForm = true;
-  datatableTemplate: Any = {};
-  labelerror: Any;
-  codes: Any;
-  datatable: Any;
+  datatableTemplate: { columnName?: string; columnType?: string } = {};
+  labelerror: string | undefined;
+  codes: Code[] | undefined;
+  datatable: Datatable | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.codeResources.getAllCodes({}).subscribe((data: Any) => (this.codes = data));
-    this.resourceFactory.DataTablesResource.getTableDetails({ datatablename: this.tableName }).subscribe((data: Any) => {
+    this.codesApi.list().subscribe((data) => (this.codes = data));
+    this.api.get(this.tableName).subscribe((data) => {
       this.datatable = data;
       this.formData.apptableName = data.applicationTableName;
       this.formData.entitySubType = data.entitySubType;
@@ -37,7 +46,7 @@ export class DatatableEditComponent extends LegacyScreen implements OnInit {
         data.columnHeaderData.splice(0, 1);
       }
       colName = data.columnHeaderData[0].columnName;
-      if (['client_id', 'office_id', 'group_id', 'center_id', 'loan_id', 'savings_account_id'].includes(colName)) {
+      if (ENTITY_ID_COLUMNS.includes(colName)) {
         data.columnHeaderData.splice(0, 1);
       }
       for (const col of data.columnHeaderData) {
@@ -47,7 +56,7 @@ export class DatatableEditComponent extends LegacyScreen implements OnInit {
           col.columnName = temp[1];
           col.code = temp[0];
         }
-        const tempColumn: Any = { name: col.columnName, mandatory: !col.isColumnNullable };
+        const tempColumn: ColumnForm = { name: col.columnName, mandatory: !col.isColumnNullable };
         tempColumn.originalName = col.originalName;
         let colType = col.columnDisplayType.toLowerCase();
         if (colType == 'integer') {
@@ -67,7 +76,7 @@ export class DatatableEditComponent extends LegacyScreen implements OnInit {
     });
   }
 
-  legalFormChange(apptableName: string): void {
+  legalFormChange(apptableName: string | undefined): void {
     this.showLegalForm = apptableName == 'm_client';
   }
 
@@ -104,8 +113,10 @@ export class DatatableEditComponent extends LegacyScreen implements OnInit {
   }
 
   submit(): void {
-    this.formData.addColumns = [];
-    this.formData.changeColumns = [];
+    const addColumns: ColumnForm[] = [];
+    const changeColumns: ColumnForm[] = [];
+    this.formData.addColumns = addColumns;
+    this.formData.changeColumns = changeColumns;
     if (this.dropColumns.length > 0) {
       this.formData.dropColumns = this.dropColumns;
     }
@@ -119,15 +130,13 @@ export class DatatableEditComponent extends LegacyScreen implements OnInit {
         if (col.name) {
           col.newName = col.newName || col.name;
         }
-        this.formData.changeColumns.push(col);
+        changeColumns.push(col);
       } else {
-        this.formData.addColumns.push(col);
+        addColumns.push(col);
       }
     }
-    if (this.formData.addColumns.length == 0) delete this.formData.addColumns;
-    if (this.formData.changeColumns.length == 0) delete this.formData.changeColumns;
-    this.resourceFactory.DataTablesResource.update({ datatablename: this.tableName }, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewdatatable/' + data.resourceIdentifier);
-    });
+    if (addColumns.length == 0) delete this.formData.addColumns;
+    if (changeColumns.length == 0) delete this.formData.changeColumns;
+    this.api.update(this.tableName, this.formData).subscribe((data) => this.nav.go('/viewdatatable/' + data.resourceIdentifier));
   }
 }

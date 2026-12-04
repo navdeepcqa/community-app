@@ -1,7 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { LocalStorageService } from '../../../core/local-storage.service';
 import { TabDirective, TabsetComponent } from '../../../shared/ui-bootstrap';
-import { S3_IMPORTS } from '../s3-imports';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { EMAIL_CONFIGS, SMS_CONFIGS, TOKEN_CONFIGS, TwoFactorApi } from './twofactor.api';
+
+interface ConfigValue {
+  name: string;
+  value: string | number | boolean;
+}
 
 /** Route `#/twofactorconfig` (S3-R051). Port of views/administration/viewTwoFactorConfig.html + ViewTwoFactorConfigController.js (tabs with persistence). */
 @Component({
@@ -9,31 +15,30 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS, TabsetComponent, TabDirective],
+  imports: [...ADMIN_IMPORTS, TabsetComponent, TabDirective],
   templateUrl: './twofactor-view.component.html',
 })
-export class TwofactorViewComponent extends LegacyScreen implements OnInit {
-  configurations: Any[] = [];
-  smsConfig: Any[] = [];
-  emailConfig: Any[] = [];
-  tokenConfig: Any[] = [];
-  tabs: Any = {};
+export class TwofactorViewComponent implements OnInit {
+  private readonly api = inject(TwoFactorApi);
+  private readonly storage = inject(LocalStorageService);
+  configurations: ConfigValue[] = [];
+  smsConfig: ConfigValue[] = [];
+  emailConfig: ConfigValue[] = [];
+  tokenConfig: ConfigValue[] = [];
+  tabs: Record<string, ConfigValue[]> = {};
   disabledTwoFactor = false;
   activeTab = 0;
 
   ngOnInit(): void {
-    const saved = this.storage.get<Any>('tabPersistence');
-    if (saved && typeof saved === 'object' && saved['configTabset'] !== undefined && saved['configTabset'] !== null) {
+    const saved = this.tabPersistence();
+    if (saved['configTabset'] !== undefined && saved['configTabset'] !== null) {
       this.activeTab = saved['configTabset'];
     }
-    const smsConfigs = ['otp-delivery-sms-enable', 'otp-delivery-sms-provider', 'otp-delivery-sms-text'];
-    const emailConfigs = ['otp-delivery-email-enable', 'otp-delivery-email-subject', 'otp-delivery-email-body'];
-    const tokenConfigs = ['otp-token-length', 'access-token-live-time-extended', 'otp-token-live-time', 'access-token-live-time'];
-    this.resourceFactory.twoFactorConfigResource.getAllConfigs().subscribe({
-      next: (data: Any) => {
-        for (const n of smsConfigs) this.smsConfig.push({ name: n, value: data[n] });
-        for (const n of emailConfigs) this.emailConfig.push({ name: n, value: data[n] });
-        for (const n of tokenConfigs) this.tokenConfig.push({ name: n, value: data[n] });
+    this.api.get().subscribe({
+      next: (data) => {
+        for (const n of SMS_CONFIGS) this.smsConfig.push({ name: n, value: data[n] });
+        for (const n of EMAIL_CONFIGS) this.emailConfig.push({ name: n, value: data[n] });
+        for (const n of TOKEN_CONFIGS) this.tokenConfig.push({ name: n, value: data[n] });
         this.tabs['sms'] = this.smsConfig;
         this.tabs['email'] = this.emailConfig;
         this.tabs['token'] = this.tokenConfig;
@@ -46,9 +51,14 @@ export class TwofactorViewComponent extends LegacyScreen implements OnInit {
   /** uib-tabset select + tabs-persistence (`tabPersistence[configTabset] = index`). */
   selectTab(index: number): void {
     this.activeTab = index;
-    const saved = this.storage.get<Any>('tabPersistence');
-    const tabs = saved && typeof saved === 'object' ? saved : {};
+    const tabs = this.tabPersistence();
     tabs['configTabset'] = index;
     this.storage.set('tabPersistence', tabs);
+  }
+
+  /** The `tabPersistence` storage key (tab index per tabset). */
+  private tabPersistence(): Record<string, number> {
+    const saved = this.storage.get<Record<string, number>>('tabPersistence');
+    return saved && typeof saved === 'object' ? saved : {};
   }
 }

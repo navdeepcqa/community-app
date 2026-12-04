@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { autofocus, injectFilterMemory } from '../support/shell-context';
+import { Role, RolesApi } from './roles.api';
 
 /** Route `#/admin/roles` (S3-R002). Port of views/administration/roles.html + RoleController.js. */
 @Component({
@@ -8,35 +10,35 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './role-list.component.html',
 })
-export class RoleListComponent extends LegacyScreen implements OnInit {
-  roles: Any[] = [];
+export class RoleListComponent implements OnInit {
+  private readonly api = inject(RolesApi);
+  private readonly nav = inject(AppNav);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly memory = injectFilterMemory('rolesFilterText');
+  roles: Role[] = [];
   filterText = '';
-  reverse: Any;
+  reverse = false;
   readonly RolesPerPage = 15;
+  pager = { page: 1 };
 
   ngOnInit(): void {
-    this.resourceFactory.roleResource.getAllRoles({}).subscribe((data: Any) => (this.roles = data));
-    if (!this.searchCriteria['rolesFilterText']) {
-      this.searchCriteria['rolesFilterText'] = null;
-      this.saveSC();
-    }
-    this.filterText = this.searchCriteria['rolesFilterText'] || '';
-    this.autofocus();
+    this.api.list().subscribe((data) => (this.roles = data));
+    this.filterText = this.memory.read();
+    autofocus(this.host.nativeElement);
   }
 
   routeTo(id: number): void {
-    this.location.path('/admin/viewrole/' + id);
+    this.nav.go('/admin/viewrole/' + id);
   }
 
-  isRoleEnable(value: Any): Any {
+  isRoleEnable(value: boolean | undefined): boolean | undefined {
     return value;
   }
 
   onFilter(): void {
-    this.searchCriteria['rolesFilterText'] = this.filterText;
-    this.saveSC();
+    this.memory.write(this.filterText);
   }
 }

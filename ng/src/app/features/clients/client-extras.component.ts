@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, ElementRef, NO_ERRORS_SCHEMA, Injec
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
+import { NgjsDatePipe } from '../../shared/ngjs-pipes';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
@@ -85,7 +86,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
 export class ClientDocumentAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   readonly eq = eq;
   readonly documenttypes = signal<any[]>([]);
   readonly attempted = signal(false);
@@ -108,7 +109,7 @@ export class ClientDocumentAddComponent implements OnInit {
     }
     this.api
       .upload(['clients', this.clientId(), 'documents'], { name: this.formData.name, description: this.formData.description, file: this.formData.file })
-      .subscribe({ next: () => this.bridge.navigate('/viewclient/' + this.clientId()), error: () => undefined });
+      .subscribe({ next: () => this.nav.go('/viewclient/' + this.clientId()), error: () => undefined });
   }
 }
 
@@ -182,7 +183,7 @@ export class ClientDocumentAddComponent implements OnInit {
 export class ClientIdentifierAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   readonly eq = eq;
   readonly statusTypes = [
     { id: 1, label: 'Active' },
@@ -205,7 +206,7 @@ export class ClientIdentifierAddComponent implements OnInit {
       return;
     }
     this.api.post(['clients', this.clientId(), 'identifiers'], this.formData).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewclient/' + data.clientId),
+      next: (data: any) => this.nav.go('/viewclient/' + data.clientId),
       error: () => undefined,
     });
   }
@@ -268,7 +269,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly resourceId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   formData: any = {};
   private file: File | null = null;
@@ -288,7 +289,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
 
   uploadPic(): void {
     this.api.upload(['client_identifiers', this.resourceId(), 'documents'], { ...this.formData, file: this.file ?? undefined }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -370,7 +371,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
 export class ClientSurveyComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly storage = inject(LocalStorageService);
   readonly surveys = signal<any[]>([]);
   /**
@@ -436,13 +437,13 @@ export class ClientSurveyComponent implements OnInit {
       }
     }
     this.api.post(['surveys', 'scorecards', this.surveyData.id], body).subscribe({
-      next: () => this.bridge.navigate('/clients/survey/' + this.clientId()),
+      next: () => this.nav.go('/clients/survey/' + this.clientId()),
       error: () => undefined,
     });
   }
 
   cancel(): void {
-    this.bridge.navigate(this.clientId() ? '/clients/survey/' + this.clientId() : '/clients');
+    this.nav.go(this.clientId() ? '/clients/survey/' + this.clientId() : '/clients');
   }
 }
 
@@ -556,7 +557,7 @@ export class ClientCollateralEditComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly collateralId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isEdit = computed(() => !!this.collateralId());
@@ -604,7 +605,7 @@ export class ClientCollateralEditComponent implements OnInit {
   }
 
   cancel(): void {
-    this.bridge.navigate('/viewclient/' + this.clientId());
+    this.nav.go('/viewclient/' + this.clientId());
   }
 
   submit(): void {
@@ -612,7 +613,7 @@ export class ClientCollateralEditComponent implements OnInit {
     if (this.isEdit()) {
       const body = { collateralId: this.collateralId(), quantity: this.formData.quantity, locale: this.fmt.locale() };
       this.api.put(['clients', id, 'collaterals', this.collateralId()!], body).subscribe({
-        next: (data: any) => this.bridge.navigate('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
+        next: (data: any) => this.nav.go('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
         error: () => undefined,
       });
       return;
@@ -623,7 +624,7 @@ export class ClientCollateralEditComponent implements OnInit {
       delete body[key];
     }
     this.api.post(['clients', id, 'collaterals'], body).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
+      next: (data: any) => this.nav.go('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
       error: () => undefined,
     });
   }
@@ -724,7 +725,8 @@ export class ClientCollateralViewComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly collateralId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
+  private readonly datePipe = new NgjsDatePipe();
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   readonly collateral = signal<any>(null);
@@ -750,8 +752,7 @@ export class ClientCollateralViewComponent implements OnInit {
     if (!value) {
       return '';
     }
-    const $filter = this.bridge.get<any>('$filter');
-    return $filter ? $filter('date')(value) : new Date(value as Date).toDateString();
+    return this.datePipe.transform(value);
   }
 
   openDelete(): void {
@@ -763,7 +764,7 @@ export class ClientCollateralViewComponent implements OnInit {
     this.api.delete(['clients', this.clientId(), 'collaterals', this.collateralId()]).subscribe({
       next: () => {
         this.ref?.close('delete');
-        this.bridge.navigate('/viewclient/' + this.clientId());
+        this.nav.go('/viewclient/' + this.clientId());
       },
       error: () => undefined,
     });
@@ -900,7 +901,7 @@ export class FamilyMemberEditComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly familyMemberId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isEdit = computed(() => !!this.familyMemberId());
@@ -938,7 +939,7 @@ export class FamilyMemberEditComponent implements OnInit {
   }
 
   routeTo(): void {
-    this.bridge.navigate('/viewclient/' + this.clientId());
+    this.nav.go('/viewclient/' + this.clientId());
   }
 
   save(): void {

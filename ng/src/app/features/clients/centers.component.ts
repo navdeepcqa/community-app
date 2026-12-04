@@ -4,7 +4,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../../core/api-config';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -408,7 +408,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
 export class CenterViewComponent implements OnInit {
   readonly centerId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly sanitizer = inject(DomSanitizer);
@@ -466,7 +466,7 @@ export class CenterViewComponent implements OnInit {
   }
 
   routeTo(id: unknown): void {
-    this.bridge.navigate('/viewsavingaccount/' + id);
+    this.nav.go('/viewsavingaccount/' + id);
   }
 
   openModal(tpl: TemplateRef<unknown>): void {
@@ -478,7 +478,7 @@ export class CenterViewComponent implements OnInit {
     this.api.delete(['centers', this.centerId()]).subscribe({
       next: () => {
         this.ref?.close('activate');
-        this.bridge.navigate('/centers');
+        this.nav.go('/centers');
       },
       error: () => undefined,
     });
@@ -488,7 +488,7 @@ export class CenterViewComponent implements OnInit {
     this.api.post(['groups', this.centerId()], { staffId: this.center().staffId }, { command: 'unassignStaff' }).subscribe({
       next: () => {
         this.ref?.close('activate');
-        this.bridge.reloadRoute();
+        this.nav.reload();
       },
       error: () => undefined,
     });
@@ -523,16 +523,16 @@ export class CenterViewComponent implements OnInit {
 
   deleteAll(table: string, entityId: unknown): void {
     this.api.delete(['datatables', table, entityId as string], { genericResultSet: 'true' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   viewDataTable(table: string, data: any): void {
     if (this.dt()?.isMultirow) {
-      this.bridge.navigate('/viewdatatableentry/' + table + '/' + this.center().id + '/' + data.row[0]);
+      this.nav.go('/viewdatatableentry/' + table + '/' + this.center().id + '/' + data.row[0]);
     } else {
-      this.bridge.navigate('/viewsingledatatableentry/' + table + '/' + this.center().id);
+      this.nav.go('/viewsingledatatableentry/' + table + '/' + this.center().id);
     }
   }
 }
@@ -684,7 +684,7 @@ export class CenterViewComponent implements OnInit {
 })
 export class CenterCreateComponent implements OnInit {
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly eq = eq;
@@ -757,7 +757,7 @@ export class CenterCreateComponent implements OnInit {
     body.dateFormat = this.fmt.df();
     body.active = body.active || false;
     this.api.post(['centers'], body).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewcenter/' + data.resourceId),
+      next: (data: any) => this.nav.go('/viewcenter/' + data.resourceId),
       error: () => undefined,
     });
   }
@@ -860,7 +860,7 @@ export class CenterEditComponent implements OnInit {
   readonly centerId = input.required<string>();
   readonly managecode = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly eq = eq;
@@ -894,7 +894,7 @@ export class CenterEditComponent implements OnInit {
     body.locale = this.fmt.locale();
     body.dateFormat = this.fmt.df();
     this.api.put(['centers', this.centerId()], body).subscribe({
-      next: () => this.bridge.navigate('/viewcenter/' + this.centerId()),
+      next: () => this.nav.go('/viewcenter/' + this.centerId()),
       error: () => undefined,
     });
   }
@@ -902,7 +902,7 @@ export class CenterEditComponent implements OnInit {
   activate(): void {
     const body = { activationDate: this.fmt.date(this.first.date), locale: this.fmt.locale(), dateFormat: this.fmt.df() };
     this.api.post(['centers', this.centerId()], body, { command: 'activate' }).subscribe({
-      next: () => this.bridge.navigate('/viewcenter/' + this.centerId()),
+      next: () => this.nav.go('/viewcenter/' + this.centerId()),
       error: () => undefined,
     });
   }

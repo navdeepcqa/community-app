@@ -21,7 +21,10 @@ export function normalizeAttr(name: string): string {
  * The expressions the chart markup and the nvd3 directives use: a property path (`data`, `a.b`), a call
  * (`xFunction()`), a literal (number, quoted string, true/false/null) or `a + b` (as `width + height`).
  */
-export function evaluate(expr: string, scope: Any, locals?: Any): Any {
+export function evaluate(expr: string | null | undefined, scope: Any, locals?: Any): Any {
+  if (typeof expr !== 'string') {
+    return undefined; // an absent expression evaluates to undefined, like $parse(undefined)
+  }
   const parts = expr.split('+').map((p) => p.trim());
   if (parts.length > 1) {
     return parts.map((p) => term(p, scope, locals)).reduce((a, b) => (a === undefined ? 0 : a) + (b === undefined ? 0 : b));

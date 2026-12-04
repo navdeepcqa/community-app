@@ -165,6 +165,7 @@ describe('legacy chart expressions', () => {
     expect(evaluate('xFunction()', scope)).toBe('x');
     expect(evaluate('width + height', scope)).toBe('400300');
     expect(evaluate('0.5', scope)).toBe(0.5);
+    expect(evaluate(undefined, scope)).toBeUndefined();
     expect(evaluate("'txt'", scope)).toBe('txt');
     expect(evaluate('true', scope)).toBe(true);
     expect(evaluate('row.id', scope, { row: { id: 9 } })).toBe(9);

@@ -12,13 +12,13 @@
             </div>
             <br />
             <mifos-api-validate />
-            <form name="periodicaccrualform" novalidate="" #periodicaccrualform="ngForm" (ngSubmit)="s.submit?.()">
+            <form name="periodicaccrualform" novalidate="" #periodicaccrualform="ngForm" (ngSubmit)="submit()">
                 <fieldset>
                     <div class="row mb-3">
                         <label class="col-form-label text-sm-end col-sm-2" for="accrueTill">{{ ('label.periodicaccrual.tilldate') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="accrueTill" sort type="text" mifosDatePop class="form-control" min="'2000-01-01'" max="restrictDate" ng-model="accrueTill" [ngModel]="s.accrueTill" (ngModelChange)="s.$set?.('accrueTill', $event)" [ngModelOptions]="{ standalone: true }" />
+                            <input id="accrueTill" sort type="text" mifosDatePop class="form-control" min="'2000-01-01'" max="restrictDate" ng-model="accrueTill" [ngModel]="accrueTill" (ngModelChange)="accrueTill = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
                     <div class="offset-md-3">

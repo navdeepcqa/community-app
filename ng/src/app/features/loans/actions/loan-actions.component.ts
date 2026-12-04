@@ -1,5 +1,22 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import {
+  FineractDate,
+  toDate,
+  CommandResult,
+  DataTableDetails,
+  DataTableEntry,
+  GlimChildLoan,
+  GlimMemberRow,
+  LoanActionDateField,
+  LoanActionForm,
+  LoanCharge,
+  LoanCommandParams,
+  NamedOption,
+  TrancheRow,
+} from '../loans.models';
+import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /**
@@ -18,7 +35,13 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './loan-actions.component.html',
 })
-export class LoanActionsComponent extends LegacyScreen implements OnInit {
+export class LoanActionsComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  readonly ngjsEq = ngjsEq;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
   @Input('action') actionParam?: string;
   @Input() chargeId?: string;
@@ -27,53 +50,53 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
   @Input() transactionId?: string;
 
   action = '';
-  formData: Any = {};
-  entityformData: Any = { datatables: {} };
+  formData: DynamicJson = {};
+  entityformData: DynamicJson = { datatables: {} };
   showDateField = true;
   showNoteField = true;
   showAmountField = false;
   restrictDate = new Date();
-  minDate: Any = undefined;
+  minDate: Date | undefined = undefined;
   isTransaction = false;
   showPaymentDetails = false;
-  paymentTypes: Any[] = [];
-  form: Any = { expectedDisbursementDate: [] };
-  disbursementDetails: Any = [];
+  paymentTypes: NamedOption[] = [];
+  form: { expectedDisbursementDate: Date | never[] } = { expectedDisbursementDate: [] };
+  disbursementDetails: DynamicJson = [];
   showTrancheAmountTotal = 0;
   processDate = false;
-  submittedDatatables: Any[] = [];
-  private submitStatus: Any[] = [];
+  submittedDatatables: string[] = [];
+  private submitStatus: ('save' | 'update')[] = [];
 
-  taskPermissionName: Any;
-  title: Any;
-  labelName: Any;
-  modelName: Any;
-  showApprovalAmount: Any;
-  approveTranches: Any;
-  productId: Any;
-  showEMIAmountField: Any;
-  showPenaltyPortionDisplay: Any;
-  principalPortion: Any;
-  interestPortion: Any;
-  feeChargesPortion: Any;
-  writeOffAmount: Any;
-  isLoanWriteOff: Any;
-  showDelete: Any;
-  installmentCharges: Any;
-  installmentchargeField: Any;
-  showwaiveforspecicficduedate: Any;
-  paymentDatefield: Any;
-  showEditChargeAmount: Any;
-  showEditChargeDueDate: Any;
-  showEditDisburseDate: Any;
-  addDisburseDetails: Any;
-  deleteDisburseDetails: Any;
-  entityDatatableChecks: Any;
-  datatables: Any;
-  isEntityDatatables: Any;
-  isCenter: Any;
+  taskPermissionName!: string;
+  title: string | undefined;
+  labelName: string | undefined;
+  modelName!: LoanActionDateField;
+  showApprovalAmount: boolean | undefined;
+  approveTranches: boolean | undefined;
+  productId: number | undefined;
+  showEMIAmountField: boolean | undefined;
+  showPenaltyPortionDisplay: boolean | undefined;
+  principalPortion: number | undefined;
+  interestPortion: number | undefined;
+  feeChargesPortion: number | undefined;
+  writeOffAmount: number | undefined;
+  isLoanWriteOff: boolean | undefined;
+  showDelete: boolean | undefined;
+  installmentCharges: LoanCharge['installmentChargeData'];
+  installmentchargeField: boolean | undefined;
+  showwaiveforspecicficduedate: boolean | undefined;
+  paymentDatefield: boolean | undefined;
+  showEditChargeAmount: boolean | undefined;
+  showEditChargeDueDate: boolean | undefined;
+  showEditDisburseDate: boolean | undefined;
+  addDisburseDetails: boolean | undefined;
+  deleteDisburseDetails: boolean | undefined;
+  entityDatatableChecks: string[] | undefined;
+  datatables: DynamicJson;
+  isEntityDatatables: boolean | undefined;
+  isCenter: boolean | undefined;
   /** `scope.id` of the edited disbursement. */
-  editedDisbursementId: Any;
+  editedDisbursementId: number | undefined;
 
   get accountId(): string | undefined {
     return this.id;
@@ -81,31 +104,31 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
 
   ngOnInit(): void {
     this.action = this.actionParam || '';
-    const rf = this.resourceFactory;
+    const rf = this.api;
     const id = this.id;
     switch (this.action) {
       case 'approve':
         this.taskPermissionName = 'APPROVE_LOAN';
-        rf.loanTemplateResource.get({ loanId: id, templateType: 'approval' }).subscribe((data: Any) => {
+        rf.loanActionTemplate({ loanId: id, templateType: 'approval' }).subscribe((data) => {
           this.title = 'label.heading.approveloanaccount';
           this.labelName = 'label.input.approvedondate';
           this.modelName = 'approvedOnDate';
-          this.formData[this.modelName] = new Date();
+          this.formData[this.modelName!] = new Date();
           this.showApprovalAmount = true;
           this.formData.approvedLoanAmount = data.approvalAmount;
         });
-        rf.LoanAccountResource.getLoanAccountDetails({ loanId: id, associations: 'multiDisburseDetails' }).subscribe((data: Any) => {
-          this.form.expectedDisbursementDate = new Date(data.timeline.expectedDisbursementDate);
+        rf.loanAccount({ loanId: id, associations: 'multiDisburseDetails' }).subscribe((data) => {
+          this.form.expectedDisbursementDate = toDate(data.timeline!.expectedDisbursementDate);
           this.productId = data.loanProductId;
-          if (data.disbursementDetails != '') {
-            this.disbursementDetails = data.disbursementDetails;
+          if ((data.disbursementDetails as unknown) != '') {
+            this.disbursementDetails = data.disbursementDetails!;
             this.approveTranches = true;
           }
-          for (const i in data.disbursementDetails) {
-            this.disbursementDetails[i].expectedDisbursementDate = new Date(data.disbursementDetails[i].expectedDisbursementDate);
-            this.disbursementDetails[i].principal = data.disbursementDetails[i].principal;
-            this.showTrancheAmountTotal += Number(data.disbursementDetails[i].principal);
-          }
+          (data.disbursementDetails ?? []).forEach((d, i) => {
+            this.disbursementDetails[i].expectedDisbursementDate = toDate(d.expectedDisbursementDate as FineractDate);
+            this.disbursementDetails[i].principal = d.principal;
+            this.showTrancheAmountTotal += Number(d.principal);
+          });
           this.fetchEntities('m_loan', 'APPROVE', this.productId);
         });
         break;
@@ -129,13 +152,13 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         break;
       case 'disburse':
         this.modelName = 'actualDisbursementDate';
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: 'disburse' }).subscribe((data: Any) => {
-          this.paymentTypes = data.paymentTypeOptions;
-          if (data.paymentTypeOptions.length > 0) {
-            this.formData.paymentTypeId = data.paymentTypeOptions[0].id;
+        rf.transactionTemplate({ loanId: id, command: 'disburse' }).subscribe((data) => {
+          this.paymentTypes = data.paymentTypeOptions!;
+          if (data.paymentTypeOptions!.length > 0) {
+            this.formData.paymentTypeId = data.paymentTypeOptions![0].id;
           }
           this.formData.transactionAmount = data.amount;
-          this.formData[this.modelName] = new Date();
+          this.formData[this.modelName!] = new Date();
           if (data.fixedEmiAmount) {
             this.formData.fixedEmiAmount = data.fixedEmiAmount;
             this.showEMIAmountField = true;
@@ -150,9 +173,9 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         break;
       case 'disbursetosavings':
         this.modelName = 'actualDisbursementDate';
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: 'disburseToSavings' }).subscribe((data: Any) => {
+        rf.transactionTemplate({ loanId: id, command: 'disburseToSavings' }).subscribe((data) => {
           this.formData.transactionAmount = data.amount;
-          this.formData[this.modelName] = new Date();
+          this.formData[this.modelName!] = new Date();
           if (data.fixedEmiAmount) {
             this.formData.fixedEmiAmount = data.fixedEmiAmount;
             this.showEMIAmountField = true;
@@ -166,14 +189,14 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         break;
       case 'repayment':
         this.modelName = 'transactionDate';
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: 'repayment' }).subscribe((data: Any) => {
-          this.paymentTypes = data.paymentTypeOptions;
-          if (data.paymentTypeOptions.length > 0) {
-            this.formData.paymentTypeId = data.paymentTypeOptions[0].id;
+        rf.transactionTemplate({ loanId: id, command: 'repayment' }).subscribe((data) => {
+          this.paymentTypes = data.paymentTypeOptions!;
+          if (data.paymentTypeOptions!.length > 0) {
+            this.formData.paymentTypeId = data.paymentTypeOptions![0].id;
           }
           this.formData.transactionAmount = data.amount;
-          this.formData[this.modelName] = new Date(data.date) || new Date();
-          if (data.penaltyChargesPortion > 0) {
+          this.formData[this.modelName!] = toDate(data.date) || new Date();
+          if (data.penaltyChargesPortion! > 0) {
             this.showPenaltyPortionDisplay = true;
           }
         });
@@ -186,13 +209,13 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
       case 'prepayloan':
         this.modelName = 'transactionDate';
         this.formData.transactionDate = new Date();
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: 'prepayLoan' }).subscribe((data: Any) => {
-          this.paymentTypes = data.paymentTypeOptions;
-          if (data.paymentTypeOptions.length > 0) {
-            this.formData.paymentTypeId = data.paymentTypeOptions[0].id;
+        rf.transactionTemplate({ loanId: id, command: 'prepayLoan' }).subscribe((data) => {
+          this.paymentTypes = data.paymentTypeOptions!;
+          if (data.paymentTypeOptions!.length > 0) {
+            this.formData.paymentTypeId = data.paymentTypeOptions![0].id;
           }
           this.formData.transactionAmount = data.amount;
-          if (data.penaltyChargesPortion > 0) {
+          if (data.penaltyChargesPortion! > 0) {
             this.showPenaltyPortionDisplay = true;
           }
           this.principalPortion = data.principalPortion;
@@ -209,10 +232,10 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         break;
       case 'waiveinterest':
         this.modelName = 'transactionDate';
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: 'waiveinterest' }).subscribe((data: Any) => {
-          this.paymentTypes = data.paymentTypeOptions;
+        rf.transactionTemplate({ loanId: id, command: 'waiveinterest' }).subscribe((data) => {
+          this.paymentTypes = data.paymentTypeOptions!;
           this.formData.transactionAmount = data.amount;
-          this.formData[this.modelName] = new Date(data.date) || new Date();
+          this.formData[this.modelName!] = toDate(data.date) || new Date();
         });
         this.title = 'label.heading.loanwaiveinterest';
         this.labelName = 'label.input.interestwaivedon';
@@ -221,8 +244,8 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         break;
       case 'writeoff':
         this.modelName = 'transactionDate';
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: 'writeoff' }).subscribe((data: Any) => {
-          this.formData[this.modelName] = new Date(data.date) || new Date();
+        rf.transactionTemplate({ loanId: id, command: 'writeoff' }).subscribe((data) => {
+          this.formData[this.modelName!] = toDate(data.date) || new Date();
           this.writeOffAmount = data.amount;
           this.isLoanWriteOff = true;
         });
@@ -234,8 +257,8 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
       case 'close-rescheduled':
       case 'close':
         this.modelName = 'transactionDate';
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: this.action }).subscribe((data: Any) => {
-          this.formData[this.modelName] = new Date(data.date) || new Date();
+        rf.transactionTemplate({ loanId: id, command: this.action }).subscribe((data) => {
+          this.formData[this.modelName!] = toDate(data.date) || new Date();
         });
         this.title = this.action === 'close' ? 'label.heading.closeloanaccount' : 'label.heading.closeloanaccountasrescheduled';
         this.labelName = 'label.input.closedondate';
@@ -246,17 +269,17 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         this.labelName = 'label.input.loanofficerunassigneddate';
         this.modelName = 'unassignedDate';
         this.showNoteField = false;
-        this.formData[this.modelName] = new Date();
+        this.formData[this.modelName!] = new Date();
         this.taskPermissionName = 'REMOVELOANOFFICER_LOAN';
         break;
       case 'modifytransaction':
-        rf.loanTrxnsResource.get({ loanId: id, transactionId: this.transactionId, template: 'true' }).subscribe((data: Any) => {
+        rf.transaction({ loanId: id, transactionId: this.transactionId, template: 'true' }).subscribe((data) => {
           this.title = 'label.heading.editloanaccounttransaction';
           this.labelName = 'label.input.transactiondate';
           this.modelName = 'transactionDate';
           this.paymentTypes = data.paymentTypeOptions || [];
           this.formData.transactionAmount = data.amount;
-          this.formData[this.modelName] = new Date(data.date) || new Date();
+          this.formData[this.modelName!] = toDate(data.date) || new Date();
           if (data.paymentDetailData) {
             if (data.paymentDetailData.paymentType) {
               this.formData.paymentTypeId = data.paymentDetailData.paymentType.id;
@@ -288,8 +311,8 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         this.taskPermissionName = 'RECOVERGUARANTEES_LOAN';
         break;
       case 'waivecharge':
-        rf.LoanAccountResource.get({ loanId: id, resourceType: 'charges', chargeId: this.chargeId }).subscribe((data: Any) => {
-          if (data.chargeTimeType.value !== 'Specified due date' && data.installmentChargeData) {
+        rf.loanAccountCharge({ loanId: id, resourceType: 'charges', chargeId: this.chargeId }).subscribe((data) => {
+          if (data.chargeTimeType!.value !== 'Specified due date' && data.installmentChargeData) {
             this.installmentCharges = data.installmentChargeData;
             this.formData.installmentNumber = data.installmentChargeData[0].installmentNumber;
             this.installmentchargeField = true;
@@ -305,11 +328,11 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         this.taskPermissionName = 'WAIVE_LOANCHARGE';
         break;
       case 'paycharge':
-        rf.LoanAccountResource.get({ loanId: id, resourceType: 'charges', chargeId: this.chargeId, command: 'pay' }).subscribe((data: Any) => {
+        rf.loanAccountCharge({ loanId: id, resourceType: 'charges', chargeId: this.chargeId, command: 'pay' }).subscribe((data) => {
           if (data.dueDate) {
-            this.formData.transactionDate = new Date(data.dueDate);
+            this.formData.transactionDate = toDate(data.dueDate);
           }
-          if (data.chargeTimeType.value === 'Instalment Fee' && data.installmentChargeData) {
+          if (data.chargeTimeType!.value === 'Instalment Fee' && data.installmentChargeData) {
             this.installmentCharges = data.installmentChargeData;
             this.formData.installmentNumber = data.installmentChargeData[0].installmentNumber;
             this.installmentchargeField = true;
@@ -322,12 +345,12 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         this.taskPermissionName = 'PAY_LOANCHARGE';
         break;
       case 'editcharge':
-        rf.LoanAccountResource.get({ loanId: id, resourceType: 'charges', chargeId: this.chargeId }).subscribe((data: Any) => {
+        rf.loanAccountCharge({ loanId: id, resourceType: 'charges', chargeId: this.chargeId }).subscribe((data) => {
           if (data.amountOrPercentage) {
             this.showEditChargeAmount = true;
             this.formData.amount = data.amountOrPercentage;
             if (data.dueDate) {
-              this.formData.dueDate = new Date(data.dueDate);
+              this.formData.dueDate = toDate(data.dueDate);
               this.showEditChargeDueDate = true;
             }
           }
@@ -338,15 +361,15 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         this.taskPermissionName = 'UPDATE_LOANCHARGE';
         break;
       case 'editdisbursedate':
-        rf.LoanAccountResource.getLoanAccountDetails({ loanId: id, associations: 'multiDisburseDetails' }).subscribe((data: Any) => {
+        rf.loanAccount({ loanId: id, associations: 'multiDisburseDetails' }).subscribe((data) => {
           this.showEditDisburseDate = true;
           this.formData.approvedLoanAmount = data.approvedPrincipal;
-          this.form.expectedDisbursementDate = new Date(data.timeline.expectedDisbursementDate);
-          for (const i in data.disbursementDetails) {
-            if (this.disbursementId == data.disbursementDetails[i].id) {
-              this.formData.updatedExpectedDisbursementDate = new Date(data.disbursementDetails[i].expectedDisbursementDate);
-              this.formData.updatedPrincipal = data.disbursementDetails[i].principal;
-              this.editedDisbursementId = data.disbursementDetails[i].id;
+          this.form.expectedDisbursementDate = toDate(data.timeline!.expectedDisbursementDate);
+          for (const d of data.disbursementDetails ?? []) {
+            if (this.disbursementId == d.id) {
+              this.formData.updatedExpectedDisbursementDate = toDate(d.expectedDisbursementDate as FineractDate);
+              this.formData.updatedPrincipal = d.principal;
+              this.editedDisbursementId = d.id;
             }
           }
         });
@@ -357,13 +380,13 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         break;
       case 'recoverypayment':
         this.modelName = 'transactionDate';
-        rf.loanTrxnsTemplateResource.get({ loanId: id, command: 'recoverypayment' }).subscribe((data: Any) => {
-          this.paymentTypes = data.paymentTypeOptions;
-          if (data.paymentTypeOptions.length > 0) {
-            this.formData.paymentTypeId = data.paymentTypeOptions[0].id;
+        rf.transactionTemplate({ loanId: id, command: 'recoverypayment' }).subscribe((data) => {
+          this.paymentTypes = data.paymentTypeOptions!;
+          if (data.paymentTypeOptions!.length > 0) {
+            this.formData.paymentTypeId = data.paymentTypeOptions![0].id;
           }
           this.formData.transactionAmount = data.amount;
-          this.formData[this.modelName] = new Date();
+          this.formData[this.modelName!] = new Date();
         });
         this.title = 'label.heading.recoverypayment';
         this.labelName = 'label.input.transactiondate';
@@ -374,20 +397,20 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
       case 'adddisbursedetails':
       case 'deletedisbursedetails': {
         const adding = this.action === 'adddisbursedetails';
-        rf.LoanAccountResource.getLoanAccountDetails({ loanId: id, associations: 'multiDisburseDetails' }).subscribe((data: Any) => {
+        rf.loanAccount({ loanId: id, associations: 'multiDisburseDetails' }).subscribe((data) => {
           if (adding) {
             this.addDisburseDetails = true;
           } else {
             this.deleteDisburseDetails = true;
           }
           this.formData.approvedLoanAmount = data.approvedPrincipal;
-          this.form.expectedDisbursementDate = new Date(data.timeline.expectedDisbursementDate);
-          if (data.disbursementDetails != '') {
-            this.disbursementDetails = data.disbursementDetails;
+          this.form.expectedDisbursementDate = toDate(data.timeline!.expectedDisbursementDate);
+          if ((data.disbursementDetails as unknown) != '') {
+            this.disbursementDetails = data.disbursementDetails!;
           }
           if (this.disbursementDetails.length > 0) {
-            for (const i in this.disbursementDetails) {
-              this.disbursementDetails[i].expectedDisbursementDate = new Date(this.disbursementDetails[i].expectedDisbursementDate);
+            for (const d of this.disbursementDetails) {
+              d.expectedDisbursementDate = toDate(d.expectedDisbursementDate as FineractDate);
             }
           }
           if (adding) {
@@ -403,7 +426,7 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
     }
   }
 
-  private dateAction(title: string, label: string, model: string, permission: string): void {
+  private dateAction(title: string, label: string, model: LoanActionDateField, permission: string): void {
     this.title = title;
     this.labelName = label;
     this.modelName = model;
@@ -412,19 +435,20 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
   }
 
   /** `rootScope.RequestEntities`: the entity data-table checks configured for this loan status become wizard steps. */
-  private requestEntities(entity: string, status: string, productId: Any): void {
-    this.resourceFactory.entityDatatableChecksResource.getAll({ limit: -1 }).subscribe((response: Any) => {
-      const checks = (response.pageItems ?? []).filter((datatable: Any) => {
-        const specificProduct = datatable.entity == entity && datatable.status.value == status && datatable.productId == productId;
-        const allProducts = datatable.entity == entity && datatable.status.value == status;
+  private requestEntities(entity: string, status: string, productId: number | undefined): void {
+    this.api.entityDatatableChecks({ limit: -1 }).subscribe((response) => {
+      const checks = (response.pageItems ?? []).filter((datatable) => {
+        const specificProduct = datatable.entity == entity && datatable.status!.value == status && datatable.productId == productId;
+        const allProducts = datatable.entity == entity && datatable.status!.value == status;
         return datatable.productId ? specificProduct : allProducts;
       });
-      this.entityDatatableChecks = checks.map((c: Any) => c.datatableName);
-      this.datatables = [];
+      const tables: DataTableDetails[] = [];
+      this.entityDatatableChecks = checks.map((c) => c.datatableName as string);
+      this.datatables = tables;
       let k = 0;
       for (const entitytable of this.entityDatatableChecks) {
-        this.resourceFactory.DataTablesResource.getTableDetails({ datatablename: entitytable, entityId: this.id, genericResultSet: 'true' }).subscribe(
-          (data: Any) => {
+        this.api.dataTableDetails({ datatablename: entitytable, entityId: this.id, genericResultSet: 'true' }).subscribe(
+          (data) => {
             data.registeredTableName = entitytable;
             let colName = data.columnHeaders[0].columnName;
             if (colName == 'id') {
@@ -437,7 +461,7 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
             }
             data.noData = data.data.length == 0;
             if (data.noData) {
-              this.datatables.push(data);
+              tables.push(data);
               this.entityformData.datatables[k] = { data: {} };
               this.submitStatus[k] = 'save';
               for (const header of data.columnHeaders) {
@@ -452,9 +476,9 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
     });
   }
 
-  fetchEntities(entity: string, status: string, productId?: Any): void {
+  fetchEntities(entity: string, status: string, productId?: number): void {
     if (!productId) {
-      this.resourceFactory.LoanAccountResource.getLoanAccountDetails({ loanId: this.id }).subscribe((data: Any) => {
+      this.api.loanAccount({ loanId: this.id }).subscribe((data) => {
         this.productId = data.loanProductId;
         this.requestEntities(entity, status, this.productId);
       });
@@ -464,7 +488,7 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
   }
 
   cancel(): void {
-    this.location.path('/viewloanaccount/' + this.id);
+    this.nav.go('/viewloanaccount/' + this.id);
   }
 
   addTrancheAmounts(): void {
@@ -482,11 +506,11 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
     this.disbursementDetails.push({});
   }
 
-  private disbursementData(): Any[] {
-    const out: Any[] = [];
+  private disbursementData(): TrancheRow[] {
+    const out: TrancheRow[] = [];
     for (const i in this.disbursementDetails) {
       const d = this.disbursementDetails[i];
-      out.push({ id: d.id, principal: d.principal, expectedDisbursementDate: this.dateFilter(d.expectedDisbursementDate, this.df), loanChargeId: d.loanChargeId });
+      out.push({ id: d.id, principal: d.principal, expectedDisbursementDate: this.fmt.date(d.expectedDisbursementDate, this.fmt.df) as string, loanChargeId: d.loanChargeId });
     }
     return out;
   }
@@ -494,14 +518,14 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
   submit(): void {
     this.processDate = false;
     const f = this.formData;
-    const rf = this.resourceFactory;
-    const params: Any = { command: this.action };
-    const toLoan = (data: Any) => this.location.path('/viewloanaccount/' + data.loanId);
+    const rf = this.api;
+    const params: LoanCommandParams = { command: this.action };
+    const toLoan = (data: CommandResult) => this.nav.go('/viewloanaccount/' + data.loanId);
     if (this.action == 'recoverguarantee') {
       params.command = 'recoverGuarantees';
     }
     if (this.action == 'approve') {
-      f.expectedDisbursementDate = this.dateFilter(this.form.expectedDisbursementDate, this.df);
+      f.expectedDisbursementDate = this.fmt.date(this.form.expectedDisbursementDate, this.fmt.df) as string;
       if (this.disbursementDetails != null) {
         f.disbursementData = this.disbursementData();
         console.log('DISBURSEMENT DATA', f.expectedDisbursementDate);
@@ -510,14 +534,14 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         f.approvedLoanAmount = this.showTrancheAmountTotal;
       }
     }
-    if (f[this.modelName]) {
-      f[this.modelName] = this.dateFilter(f[this.modelName], this.df);
+    if (f[this.modelName!]) {
+      f[this.modelName!] = this.fmt.date(f[this.modelName!], this.fmt.df);
     }
     const act: string = this.action;
     // same condition as the legacy controller (the `paycharge` clause is redundant there too)
-    if ((act != 'undoapproval' && act != 'undodisbursal') || (act as Any) === 'paycharge') {
-      f.locale = this.localeCode;
-      f.dateFormat = this.df;
+    if ((act != 'undoapproval' && act != 'undodisbursal') || (act as string) === 'paycharge') {
+      f.locale = this.fmt.locale;
+      f.dateFormat = this.fmt.df;
     }
     const a = this.action;
     if (['repayment', 'waiveinterest', 'writeoff', 'close-rescheduled', 'close', 'modifytransaction', 'recoverypayment', 'prepayloan'].includes(a)) {
@@ -526,37 +550,37 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         params.transactionId = this.transactionId;
       }
       params.loanId = this.id;
-      rf.loanTrxnsResource.save(params, f).subscribe(toLoan);
+      rf.transactionSave(params, f).subscribe(toLoan);
     } else if (a == 'deleteloancharge') {
-      rf.LoanAccountResource.delete({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId }, f).subscribe(toLoan);
+      rf.loanAccountDelete({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId }, f).subscribe(toLoan);
     } else if (a === 'waivecharge') {
-      rf.LoanAccountResource.save({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'waive' }, f).subscribe(toLoan);
+      rf.loanAccountSave({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'waive' }, f).subscribe(toLoan);
     } else if (a === 'paycharge') {
-      f.transactionDate = this.dateFilter(f.transactionDate, this.df);
-      rf.LoanAccountResource.save({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'pay' }, f).subscribe(toLoan);
+      f.transactionDate = this.fmt.date(f.transactionDate, this.fmt.df);
+      rf.loanAccountSave({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'pay' }, f).subscribe(toLoan);
     } else if (a === 'editcharge') {
-      f.dueDate = this.dateFilter(f.dueDate, this.df);
-      rf.LoanAccountResource.update({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId }, f).subscribe(toLoan);
+      f.dueDate = this.fmt.date(f.dueDate, this.fmt.df);
+      rf.loanAccountUpdate({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId }, f).subscribe(toLoan);
     } else if (a === 'editdisbursedate') {
-      f.expectedDisbursementDate = this.dateFilter(f.expectedDisbursementDate, this.df);
+      f.expectedDisbursementDate = this.fmt.date(f.expectedDisbursementDate, this.fmt.df);
       for (const i in this.disbursementDetails) {
         if (this.disbursementDetails[i].id == this.editedDisbursementId) {
           this.disbursementDetails[i].principal = f.updatedPrincipal;
-          this.disbursementDetails[i].expectedDisbursementDate = this.dateFilter(f.updatedExpectedDisbursementDate, this.df);
+          this.disbursementDetails[i].expectedDisbursementDate = this.fmt.date(f.updatedExpectedDisbursementDate, this.fmt.df);
         }
       }
       f.disbursementData = [];
-      f.updatedExpectedDisbursementDate = this.dateFilter(f.updatedExpectedDisbursementDate, this.df);
-      f.expectedDisbursementDate = this.dateFilter(this.form.expectedDisbursementDate, this.df);
+      f.updatedExpectedDisbursementDate = this.fmt.date(f.updatedExpectedDisbursementDate, this.fmt.df);
+      f.expectedDisbursementDate = this.fmt.date(this.form.expectedDisbursementDate, this.fmt.df) as string;
       f.disbursementData = this.disbursementData();
-      rf.LoanEditDisburseResource.update({ loanId: this.id, disbursementId: this.disbursementId }, f).subscribe(toLoan);
+      rf.editDisbursement({ loanId: this.id, disbursementId: this.disbursementId }, f).subscribe(toLoan);
     } else if (a === 'adddisbursedetails' || a === 'deletedisbursedetails') {
       f.disbursementData = this.disbursementData();
-      f.expectedDisbursementDate = this.dateFilter(this.form.expectedDisbursementDate, this.df);
-      rf.LoanAddTranchesResource.update({ loanId: this.id }, f).subscribe(toLoan);
+      f.expectedDisbursementDate = this.fmt.date(this.form.expectedDisbursementDate, this.fmt.df) as string;
+      rf.editDisbursements({ loanId: this.id }, f).subscribe(toLoan);
     } else {
       params.loanId = this.id;
-      rf.LoanAccountResource.save(params, f).subscribe(toLoan);
+      rf.loanAccountSave(params, f).subscribe(toLoan);
     }
   }
 
@@ -573,14 +597,15 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
         return;
       }
       const formData = this.entityformData.datatables[cnt];
-      formData.registeredTableName = this.datatables[cnt].registeredTableName;
+      const tables = this.datatables!;
+      formData.registeredTableName = tables[cnt].registeredTableName;
       const params = { datatablename: formData.registeredTableName, entityId: this.id, genericResultSet: 'true' };
-      Object.assign(formData.data, { dateFormat: this.df, locale: this.localeCode });
+      Object.assign(formData.data, { dateFormat: this.fmt.df, locale: this.fmt.locale });
       const action = this.submitStatus[cnt];
-      this.resourceFactory.DataTablesResource[action](params, formData.data).subscribe({
+      this.api.dataTableWrite(action, params, formData.data).subscribe({
         next: () => {
           this.submitStatus[cnt] = 'update';
-          this.submittedDatatables.push(this.datatables[cnt].registeredTableName);
+          this.submittedDatatables.push(tables[cnt].registeredTableName as string);
           step(cnt + 1);
         },
         error: () => undefined,
@@ -589,7 +614,7 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
     step(0);
   }
 
-  fieldType(type: Any): string {
+  fieldType(type: string | undefined): string {
     let fieldType = '';
     if (type) {
       if (type == 'CODELOOKUP' || type == 'CODEVALUE') fieldType = 'SELECT';
@@ -604,16 +629,16 @@ export class LoanActionsComponent extends LegacyScreen implements OnInit {
   /** `$watch('formData.transactionDate')`: refresh the prepayment amounts for the new date. */
   onDateChange(): void {
     if (this.processDate) {
-      const params: Any = {
-        locale: this.localeCode,
-        dateFormat: this.df,
-        transactionDate: this.dateFilter(this.formData.transactionDate, this.df),
+      const params = {
+        locale: this.fmt.locale,
+        dateFormat: this.fmt.df,
+        transactionDate: this.fmt.date(this.formData.transactionDate, this.fmt.df),
         loanId: this.id,
         command: 'prepayLoan',
       };
-      this.resourceFactory.loanTrxnsTemplateResource.get(params).subscribe((data: Any) => {
+      this.api.transactionTemplate(params).subscribe((data) => {
         this.formData.transactionAmount = data.amount;
-        if (data.penaltyChargesPortion > 0) {
+        if (data.penaltyChargesPortion! > 0) {
           this.showPenaltyPortionDisplay = true;
         }
         this.principalPortion = data.principalPortion;

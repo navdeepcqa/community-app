@@ -1,104 +1,97 @@
 # Mifos X Community App
 https://github.com/openMF/mifosx
 
-This is the default web application built on top of the MifosX platform for the mifos user community. It is a Single-Page App (SPA) written in web standard technologies like JavaScript, CSS,  and HTML5. It leverages common popular frameworks/libraries such as AngularJS, Bootstrap and Font Awesome.
+This is the default web application built on top of the MifosX platform for the mifos user community. It is a
+Single-Page App (SPA) written in Angular 22 (TypeScript, standalone components), with Bootstrap 3 styles and Font
+Awesome. It talks to the Apache Fineract REST API (`/fineract-provider/api/v1`).
 
-I will be here going through the community-app code mainly as many developers and, students have asked about how they can start working on community-app as our application structure is a bit different. About installation and setting up the application there is already much discussion on mailing lists and you can follow the github Readme file.
-Codebaseco
-We are using AngularJS inside an Angular 22 hybrid shell. Since the Angular CLI build (slice S0b of the migration) there is no RequireJS: the CLI bundles the libraries and every file under app/scripts as ordered global scripts (scripts.js), in the order listed in ng/tools/legacy-scripts.mjs. Some Important Files
-app/index.html
-	This is the first file you will start with usually. Here we have the code for the login page and sidenav. So, any changes you want to do in these components it can be directly done here. At the end of the body it loads, in this order, polyfills.js (zone.js), scripts.js (AngularJS, the libraries and app/scripts) and main.js (the Angular shell).
+This guide walks through the code for developers and students who want to start working on the community app. For
+installing, running, testing and building, see the [README](README.md).
 
-<script src="polyfills.js" type="module"></script>
-<script src="scripts.js" defer></script>
-<script src="main.js" type="module"></script>
+## Codebase
 
-## ng/src/app/app-module.ts
+The repository root is an Angular CLI workspace (`angular.json`, `package.json`, `tsconfig*.json`). The application
+source is in `ng/src`; static files that are copied into the build unchanged are in `app/`.
 
-	The Angular shell. It checks that AngularJS and the mifosX modules are loaded and boots the AngularJS application with UpgradeModule, the equivalent of angular.bootstrap(document, ['MifosX_Application']). Functions that AngularJS injects must carry explicit annotations (['$scope', function ($scope) {...}] or Name.$inject = [...]) because the build renames parameters; npm run test:tools checks this.
+### Some important files
 
-## app/scripts/MifosX.js
+`app/index.html`
+: The host page. It loads the stylesheets and three bundles built by the Angular CLI, in this order: `polyfills.js`
+  (zone.js), `scripts.js` (the plain global libraries some screens still use: underscore, jQuery + Chosen, d3 + nvd3)
+  and `main.js` (the application). The page body is just `<mifos-shell>`. `ng/tools/patch-legacy-index.mjs` stamps the
+  built copy with the commit and the hashed bundle names.
 
+`ng/src/main.ts`, `ng/src/app/app.config.ts`
+: `bootstrapApplication(ShellComponent)` and the application providers: HttpClient with the API interceptor,
+  ngx-translate, and the router with `withHashLocation()` (URLs stay `#/...`).
 
+`ng/src/app/app.routes.ts`
+: The route table: one route per `#/` path (the S1–S9 route tables of each feature area), each loading its screen
+  lazily. Unknown paths, and the few paths the original app declared without a screen, show the 404 page
+  (`not-found.html`).
 
-	Here you will find all the dependency injections for third-party components. Make sure that when you add any library, you inject it here. 
+`ng/src/app/shell/`
+: The application shell: login page, top and left navigation, global search, notifications and idle logout.
 
-## app/scripts/MifosXComponents.js
+`ng/src/app/core/`
+: Cross-cutting services: API host and tenant (`api-config.ts`, from `?baseApiUrl=` / `?tenantIdentifier=`), the
+  HTTP interceptor and error handling, authentication and session (`auth.service.ts`, `session.service.ts`, where
+  `SECURITY` selects basic auth or OAuth), permissions (`permission.service.ts`), translations (`i18n.ts`) and
+  local storage.
 
+`ng/src/app/shared/`
+: Reusable pipes, directives and components: date/number formatting, `[mifosHasPermission]`, form and API validation
+  messages, pagination, the wizard, tabs/collapse/typeahead, dialogs, Chosen selects.
 
+`ng/src/app/features/<area>/`
+: The screens, one folder per functional area (clients, loans, savings, products, accounting, organization,
+  admin-system, reports, ...). A screen is a standalone component with its template; API calls go through a typed
+  `*.api.ts` service on HttpClient. The reference style is `features/organization/employees/` and `features/offices/`.
 
-	Here you will find all controllers, services, filters,  and directive of the application defined. If you have to add a new controller, service, filter or directive, just mention it here and it will be loaded in your application. 
+`app/styles-dev/`
+: The Sass sources of the stylesheet (`styles.scss` imports `main/` and the Bootstrap 3, Font Awesome and Chosen
+  styles from npm). The Angular CLI compiles it into `styles.css`; do not edit generated CSS.
 
-## app/scripts/MifosXStyles.js
+## Application structure
 
+    community-app
+    ├── angular.json, package.json, tsconfig*.json   Angular CLI workspace
+    ├── ng
+    │   ├── src            application source (main.ts, app/)
+    │   ├── public         files copied to the build root (favicon)
+    │   ├── vendor         libraries that are not on npm (Chosen 1.0, d3, nvd3), with licences
+    │   ├── nginx          nginx site used by the Docker image
+    │   └── tools          build tools (host page stamping) and their tests
+    ├── app
+    │   ├── index.html     host page
+    │   ├── WEB-INF        web.xml for the WAR
+    │   ├── angular/i18n   date/number locale definitions (locale_<code>.json)
+    │   ├── fonts          font files
+    │   ├── global-translations  UI labels per language (locale-<code>.json)
+    │   ├── images         images
+    │   ├── scripts/config UIconfig.json, LogoConfig.json (runtime configuration)
+    │   ├── styles         Font Awesome 3 classes and the ng-hide / widget CSS
+    │   └── styles-dev     Sass sources
+    ├── Dockerfile, build.sh, build.gradle, release.sh
+    └── .github/workflows/ci.yml
 
-
-Here all the styles files are defined. 
-
-## app/scripts/routes.js
-
-
-
-	As the file name suggests, all the application routes are defined here with their template Url. 
-
-## app/scripts/initialTasks.js
-
-
-
-	As, the file name suggests, all the application initial tasks like setting HTTP header, setting baseurl, and localisation are found here..
-
-## app/styles-dev/main/
-
-
-
-	The stylesheet of the application is built using the sass preprocessor automated system. All application styling should be done inside this folder.
-
-## app/styles/styles.css
-
-
-
-	This is the stylesheet file generated after css processing. This file should not be edited because it is overwritten each time the sass files have been updated.
-
-## app/styles-dev/main/styles.css
-
-
-
-	This is the main preprocessed file used to generate the main style file (app/styles/styles.css) that renders the UIs. The file is just used for importing the other subfiles(app/styles-dev/main/components) that would generate the main style file as such no raw style needs to be added here.
-
-
-## Application Structure
-
-	->community-app
-		->app
-			->WEB-INF
-			->angular
-			->i18n			          → angularjs locale definitions 
-			->fonts				        → Font libraries
-			->global-translations	→ locale labels file for different languages 
-			->images			        → images files 
-			->scripts				      → application files (controller, filters etc)
-			->styles				      → Contains css files
-			->styles-dev			    → Contains scss files 
-			->views				        → html template files
-      ->node_modules			  → node dependencies of application
-	    ->test					      → Contains various test cases
-    
-    
 ## Localisation
 
-The Community app has support for multiple languages and accordingly, we are using labels inside our application. For example: 
-{{"label.heading.frequentpostings"| translate}}
+The app supports multiple languages through labels. In templates a label is translated with the `translate` pipe,
+for example:
 
-In locale-en.json file, you will find similar entry and its value in English. We ensure that Make sure when we are adding any new label, we just create an entry in the locale-en file and don’t touch other files. 
-"label.heading.frequentpostings": "Frequent Postings".
+    {{ 'label.heading.frequentpostings' | translate }}
 
+`app/global-translations/locale-en.json` holds the English text:
 
+    "label.heading.frequentpostings": "Frequent Postings",
 
-## Working on Issues and Enhancements
+When you add a new label, add it to `locale-en.json` only and leave the other locale files to the translators.
 
-Now thats we have a good understanding of about how our application is structured and how each part works, or working. We can now start with some small changes in the application. It’s best that before you starting working on the application, you first play around with the code. 
-Say, you have to change any icon in the application or have to correct some typo error inside the application which has been overwritten. As, our application has 200+ files, so finding  from which file the content belongs to is difficult. So, the best way to approach this is to inspect the element using your browser developer tools to and check for some unique id or keyword that you can find in the entire app directory. As, you will continue working, you will get  good ideas and can easily traverse through the app. 
+## Working on issues and enhancements
 
-
- 
-
+Start by running the app (`npm start`) against a Fineract backend and clicking through the screens. To find the code
+behind something you see, inspect the element in the browser developer tools and search the repository for a unique
+id, label key or route (`#/...`): routes lead to `app.routes.ts` and the feature's route table, label keys to the
+templates that use them. Add or update the unit test (`*.spec.ts` next to the code) for your change and run
+`npm test` before opening a pull request.

@@ -1,8 +1,6 @@
-import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { LoansApi } from '../loans.api';
 import { LOANS_IMPORTS } from '../loans-imports';
-import { legacyUpload } from '../upload';
 
 /** Route `#/creditreport/thitsaworkUploadCreditbureau/:clientId/:cbId` (S6-R037). Port of creditReportUpload_ThitsaWorks.html + CreditReportUploadThitsaWorksController.js. */
 @Component({
@@ -13,17 +11,19 @@ import { legacyUpload } from '../upload';
   imports: [...LOANS_IMPORTS],
   templateUrl: './cr-upload.component.html',
 })
-export class CreditReportUploadComponent extends LegacyScreen implements OnInit {
+export class CreditReportUploadComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() clientId?: string;
   @Input() cbId?: string;
-  private readonly http = inject(HttpClient);
-  formData: Any = {};
+  formData: { file?: File } = {};
   displayName = '';
   clientLastName = '';
-  groupid: Any = undefined;
+  groupid: number | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.clientResource.getAllClients({ clientId: this.clientId }).subscribe((data: Any) => (this.displayName = data.displayName));
+    this.api.clientsLimited<{ displayName?: string }>({ clientId: this.clientId }).subscribe((data) => (this.displayName = data.displayName ?? ''));
   }
 
   onFileSelect(files: FileList | null): void {
@@ -32,6 +32,6 @@ export class CreditReportUploadComponent extends LegacyScreen implements OnInit 
 
   upload(): void {
     // CreditBureauId 1 is assigned for THITSAWORKS
-    legacyUpload(this.http, '/creditBureauIntegration/addCreditReport?creditBureauId=1', { file: this.formData.file }).subscribe({ error: () => undefined });
+    this.api.upload('/creditBureauIntegration/addCreditReport?creditBureauId=1', { file: this.formData.file }).subscribe({ error: () => undefined });
   }
 }

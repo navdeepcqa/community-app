@@ -1,7 +1,19 @@
-import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import {
+  ClientCollateralOption,
+  FormCharge,
+  FormCollateral,
+  LoanApplicationForm,
+  LoanFormDates,
+  LoanRate,
+  LoanSchedule,
+  LoanTemplate,
+  NamedOption,
+} from '../loans.models';
+import { LegacyFormat, ScreenNav, UiDisplayConfig, UiDisplayConfigService, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
-import { appendUiConfig } from '../ui-config';
 
 /** Route `#/editloanaccount/:id` (S6-R014). Port of editloanaccount.html + EditLoanAccAppController.js. */
 @Component({
@@ -13,49 +25,54 @@ import { appendUiConfig } from '../ui-config';
   schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './loan-edit.component.html',
 })
-export class LoanEditComponent extends LegacyScreen implements OnInit {
-  reverse: Any;
-  strict: Any;
+export class LoanEditComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  readonly ngjsEq = ngjsEq;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
+  private readonly uiConfig = inject(UiDisplayConfigService);
+  reverse: boolean | undefined;
+  strict: boolean | undefined;
   /** Scope values read by the ported template. */
   @Input() id?: string;
   previewRepayment = false;
-  formData: Any = {};
-  chargeFormData: Any = {};
-  collateralFormData: Any = {};
-  collaterals: Any[] = [];
+  formData: DynamicJson = {};
+  chargeFormData: { chargeId?: number } = {};
+  collateralFormData: FormCollateral = {};
+  collaterals: DynamicJson = [];
   restrictDate = new Date();
-  minDate: Any = undefined;
-  date: Any = {};
+  minDate: Date | undefined = undefined;
+  date: LoanFormDates = {};
   rateFlag = false;
-  collateralAddedDataArray: Any[] = [];
-  charges: Any = [];
-  response: Any;
-  loanaccountinfo: Any;
-  collateralOptions: Any;
-  clientId: Any;
-  clientName: Any;
-  groupId: Any;
-  groupName: Any;
-  templateType: Any;
-  collateralsData: Any;
-  ratesEnabled: Any;
-  collateralObject: Any;
-  collateralId: Any;
-  multiDisburseLoan: Any;
-  firstChange: Any;
-  rateOptions: Any;
-  currentRate: Any;
-  syncRepaymentsWithMeeting: Any;
-  repaymentscheduleinfo: Any;
+  collateralAddedDataArray: ClientCollateralOption[] = [];
+  charges: DynamicJson = [];
+  response: DynamicJson;
+  loanaccountinfo: DynamicJson;
+  collateralOptions: DynamicJson;
+  clientId: number | string | undefined;
+  clientName: string | undefined;
+  groupId: number | undefined;
+  groupName: string | undefined;
+  templateType: string | undefined;
+  collateralsData: ClientCollateralOption[] | undefined;
+  ratesEnabled: DynamicJson;
+  collateralObject: ClientCollateralOption | undefined;
+  collateralId: number | undefined;
+  multiDisburseLoan: boolean | undefined;
+  firstChange: boolean | undefined;
+  rateOptions: LoanRate[] | undefined;
+  currentRate: LoanRate | '' | undefined;
+  syncRepaymentsWithMeeting: boolean | undefined;
+  repaymentscheduleinfo: DynamicJson;
 
   ngOnInit(): void {
-    this.resourceFactory.loanResource
-      .get({ loanId: this.id, template: true, associations: 'charges,collateral,meeting,multiDisburseDetails', staffInSelectedOfficeOnly: true })
-      .subscribe((data: Any) => {
+    this.api.loanGet({ loanId: this.id, template: true, associations: 'charges,collateral,meeting,multiDisburseDetails', staffInSelectedOfficeOnly: true })
+      .subscribe((data) => {
         this.loanaccountinfo = data;
-        this.resourceFactory.loanResource
-          .get({ resourceType: 'template', templateType: 'collateral', productId: data.loanProductId, fields: 'id,loanCollateralOptions' })
-          .subscribe((d: Any) => (this.collateralOptions = d.loanCollateralOptions || []));
+        this.api.loanGet({ resourceType: 'template', templateType: 'collateral', productId: data.loanProductId, fields: 'id,loanCollateralOptions' })
+          .subscribe((d) => (this.collateralOptions = d.loanCollateralOptions || []));
         if (data.clientId) {
           this.clientId = data.clientId;
           this.clientName = data.clientName;
@@ -76,22 +93,22 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
         this.formData.loanOfficerId = data.loanOfficerId;
         this.formData.loanPurposeId = data.loanPurposeId;
         this.formData.externalId = data.externalId;
-        this.resourceFactory.clientcollateralTemplateResource.getAllCollaterals({ clientId: this.clientId }).subscribe((d: Any) => {
+        this.api.clientCollaterals({ clientId: this.clientId }).subscribe((d) => {
           this.collateralsData = d;
-          if (this.loanaccountinfo.collateral) {
-            for (const i in this.loanaccountinfo.collateral) {
-              this.collateralsData = this.collateralsData.filter((x: Any) => x.collateralId !== this.loanaccountinfo.collateral[i].clientCollateralId);
+          if (this.loanaccountinfo!.collateral) {
+            for (const lc of this.loanaccountinfo!.collateral) {
+              this.collateralsData = this.collateralsData!.filter((x) => x.collateralId !== lc.clientCollateralId);
             }
           }
         });
         this.previewClientLoanAccInfo();
-        this.ratesEnabled = this.loanaccountinfo.isRatesEnabled;
+        this.ratesEnabled = this.loanaccountinfo!.isRatesEnabled;
       });
-    appendUiConfig(this.bridge, this);
+    this.uiConfig.appendTo((config) => (this.response = config));
   }
 
-  loanProductChange(loanProductId: Any): void {
-    const inparams: Any = { resourceType: 'template', productId: loanProductId, templateType: this.templateType };
+  loanProductChange(loanProductId: number): void {
+    const inparams: { resourceType: string; productId: number; templateType?: string; clientId?: number | string; groupId?: number; staffInSelectedOfficeOnly?: boolean } = { resourceType: 'template', productId: loanProductId, templateType: this.templateType };
     if (this.clientId) {
       inparams.clientId = this.clientId;
     }
@@ -99,18 +116,17 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
       inparams.groupId = this.groupId;
     }
     inparams.staffInSelectedOfficeOnly = true;
-    this.resourceFactory.loanResource.get(inparams).subscribe((data: Any) => {
+    this.api.loanGet(inparams).subscribe((data) => {
       this.loanaccountinfo = data;
       this.previewClientLoanAccInfo();
     });
-    this.resourceFactory.loanResource
-      .get({ resourceType: 'template', templateType: 'collateral', productId: loanProductId, fields: 'id,loanCollateralOptions' })
-      .subscribe((data: Any) => (this.collateralOptions = data.loanCollateralOptions || []));
+    this.api.loanGet({ resourceType: 'template', templateType: 'collateral', productId: loanProductId, fields: 'id,loanCollateralOptions' })
+      .subscribe((data) => (this.collateralOptions = data.loanCollateralOptions || []));
   }
 
   addCollateral(): void {
-    this.collateralAddedDataArray.push(this.collateralsData.filter((c: Any) => this.collateralFormData.collateralId == c.collateralId)[0]);
-    this.collateralsData = this.collateralsData.filter((c: Any) => this.collateralFormData.collateralId != c.collateralId);
+    this.collateralAddedDataArray.push(this.collateralsData!.filter((c) => this.collateralFormData.collateralId == c.collateralId)[0]);
+    this.collateralsData = this.collateralsData!.filter((c) => this.collateralFormData.collateralId != c.collateralId);
     this.collaterals.push({
       collateralId: this.collateralFormData.collateralId,
       quantity: this.collateralFormData.quantity,
@@ -120,59 +136,58 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
   }
 
   updateValues(): void {
-    this.collateralObject = this.collateralsData.filter((c: Any) => c.collateralId == this.collateralFormData.collateralId)[0];
-    this.collateralFormData.total = this.collateralFormData.quantity * this.collateralObject.basePrice;
-    this.collateralFormData.totalCollateral = (this.collateralFormData.total * this.collateralObject.pctToBase) / 100.0;
+    this.collateralObject = this.collateralsData!.filter((c) => c.collateralId == this.collateralFormData.collateralId)[0];
+    this.collateralFormData.total = this.collateralFormData.quantity! * this.collateralObject.basePrice!;
+    this.collateralFormData.totalCollateral = (this.collateralFormData.total * this.collateralObject.pctToBase!) / 100.0;
   }
 
   deleteCollateral(index: number): void {
     this.collateralId = this.collaterals[index].collateralId;
-    this.collateralObject = this.collateralAddedDataArray.filter((c: Any) => c.collateralId == this.collateralId)[0];
-    this.collateralsData.push(this.collateralObject);
+    this.collateralObject = this.collateralAddedDataArray.filter((c) => c.collateralId == this.collateralId)[0];
+    this.collateralsData!.push(this.collateralObject);
     this.collaterals.splice(index, 1);
   }
 
   previewClientLoanAccInfo(): void {
-    const info = this.loanaccountinfo;
+    const info = this.loanaccountinfo!;
     const f = this.formData;
     this.previewRepayment = false;
-    for (const i in info.charges) {
-      const c = info.charges[i];
+    for (const c of info.charges ?? []) {
       if (c.dueDate) {
-        if (c.chargeTimeType.value == 'Disbursement' || c.chargeTimeType.value == 'Tranche Disbursement') {
+        if (c.chargeTimeType!.value == 'Disbursement' || c.chargeTimeType!.value == 'Tranche Disbursement') {
           c.dueDate = null;
         } else {
-          c.dueDate = new Date(c.dueDate);
+          c.dueDate = new Date(c.dueDate as string);
         }
       }
     }
     this.charges = info.charges || [];
     f.disbursementData = info.disbursementDetails || [];
-    for (const i in f.disbursementData) {
-      f.disbursementData[i].expectedDisbursementDate = new Date(f.disbursementData[i].expectedDisbursementDate);
+    for (const d of f.disbursementData) {
+      d.expectedDisbursementDate = new Date(d.expectedDisbursementDate as string);
     }
-    if (info.timeline.submittedOnDate) f.submittedOnDate = new Date(info.timeline.submittedOnDate);
-    if (info.timeline.expectedDisbursementDate) f.expectedDisbursementDate = new Date(info.timeline.expectedDisbursementDate);
-    if (info.interestChargedFromDate) f.interestChargedFromDate = new Date(info.interestChargedFromDate);
-    if (info.expectedFirstRepaymentOnDate) f.repaymentsStartingFromDate = new Date(info.expectedFirstRepaymentOnDate);
+    if (info.timeline!.submittedOnDate) f.submittedOnDate = new Date(info.timeline!.submittedOnDate as string);
+    if (info.timeline!.expectedDisbursementDate) f.expectedDisbursementDate = new Date(info.timeline!.expectedDisbursementDate as string);
+    if (info.interestChargedFromDate) f.interestChargedFromDate = new Date(info.interestChargedFromDate as string);
+    if (info.expectedFirstRepaymentOnDate) f.repaymentsStartingFromDate = new Date(info.expectedFirstRepaymentOnDate as string);
     this.multiDisburseLoan = info.multiDisburseLoan;
     f.productId = info.loanProductId;
     f.fundId = info.fundId;
     f.principal = info.principal;
     f.loanTermFrequency = info.termFrequency;
-    f.loanTermFrequencyType = info.termPeriodFrequencyType.id;
+    f.loanTermFrequencyType = info.termPeriodFrequencyType!.id;
     f.numberOfRepayments = info.numberOfRepayments;
     f.repaymentEvery = info.repaymentEvery;
-    f.repaymentFrequencyType = info.repaymentFrequencyType.id;
+    f.repaymentFrequencyType = info.repaymentFrequencyType!.id;
     if (info.repaymentFrequencyNthDayType != null) f.repaymentFrequencyNthDayType = info.repaymentFrequencyNthDayType.id;
     if (info.repaymentFrequencyDayOfWeekType != null) f.repaymentFrequencyDayOfWeekType = info.repaymentFrequencyDayOfWeekType.id;
     f.interestRatePerPeriod = info.interestRatePerPeriod;
-    f.interestRateFrequencyType = info.interestRateFrequencyType.id;
-    f.amortizationType = info.amortizationType.id;
+    f.interestRateFrequencyType = info.interestRateFrequencyType!.id;
+    f.amortizationType = info.amortizationType!.id;
     f.fixedPrincipalPercentagePerInstallment = info.fixedPrincipalPercentagePerInstallment;
-    f.interestType = info.interestType.id;
+    f.interestType = info.interestType!.id;
     f.isEqualAmortization = info.isEqualAmortization;
-    f.interestCalculationPeriodType = info.interestCalculationPeriodType.id;
+    f.interestCalculationPeriodType = info.interestCalculationPeriodType!.id;
     f.allowPartialPeriodInterestCalcualtion = info.allowPartialPeriodInterestCalcualtion;
     f.inArrearsTolerance = info.inArrearsTolerance;
     f.graceOnPrincipalPayment = info.graceOnPrincipalPayment;
@@ -188,37 +203,37 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
     f.loanIdToClose = info.closureLoanId;
     if (info.meeting) f.syncRepaymentsWithMeeting = true;
     if (info.linkedAccount) f.linkAccountId = info.linkedAccount.id;
-    if (info.isInterestRecalculationEnabled && info.interestRecalculationData.recalculationRestFrequencyDate) {
-      this.date.recalculationRestFrequencyDate = new Date(info.interestRecalculationData.recalculationRestFrequencyDate);
+    if (info.isInterestRecalculationEnabled && info.interestRecalculationData!.recalculationRestFrequencyDate) {
+      this.date.recalculationRestFrequencyDate = new Date(info.interestRecalculationData!.recalculationRestFrequencyDate as string);
     }
-    if (info.isInterestRecalculationEnabled && info.interestRecalculationData.recalculationCompoundingFrequencyDate) {
-      this.date.recalculationCompoundingFrequencyDate = new Date(info.interestRecalculationData.recalculationCompoundingFrequencyDate);
+    if (info.isInterestRecalculationEnabled && info.interestRecalculationData!.recalculationCompoundingFrequencyDate) {
+      this.date.recalculationCompoundingFrequencyDate = new Date(info.interestRecalculationData!.recalculationCompoundingFrequencyDate as string);
     }
     f.interestRateDifferential = info.interestRateDifferential;
     f.isFloatingInterestRate = info.isFloatingInterestRate;
     f.rates = info.rates;
     this.firstChange = false;
-    this.rateOptions = info.product.rates.filter((rate: Any) => !f.rates.some((added: Any) => rate.id === added.id));
+    this.rateOptions = info.product!.rates!.filter((rate: LoanRate) => !f.rates!.some((added: LoanRate) => rate.id === added.id));
     this.rateFlag = !!(f.rates && f.rates.length > 0);
   }
 
-  rateSelected(currentRate: Any): void {
+  rateSelected(currentRate: LoanRate | '' | undefined): void {
     if (currentRate && !this.checkIfRateAlreadyExist(currentRate)) {
       this.rateFlag = true;
-      this.formData.rates.push(currentRate);
-      this.rateOptions.splice(this.rateOptions.indexOf(currentRate), 1);
+      this.formData.rates!.push(currentRate);
+      this.rateOptions!.splice(this.rateOptions!.indexOf(currentRate), 1);
       this.currentRate = '';
       this.calculateRates();
     }
   }
 
-  checkIfRateAlreadyExist(currentRate: Any): boolean {
-    return this.formData.rates.some((rate: Any) => rate.id === currentRate.id);
+  checkIfRateAlreadyExist(currentRate: LoanRate): boolean {
+    return this.formData.rates!.some((rate: LoanRate) => rate.id === currentRate.id);
   }
 
   calculateRates(): void {
-    let total: Any = 0;
-    this.formData.rates.forEach((rate: Any) => (total += rate.percentage));
+    let total: number | undefined = 0;
+    this.formData.rates!.forEach((rate: LoanRate) => (total! += rate.percentage));
     if (total === 0) {
       this.rateFlag = false;
       total = undefined;
@@ -227,15 +242,15 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
   }
 
   deleteRate(index: number): void {
-    this.rateOptions.push(this.formData.rates[index]);
-    this.formData.rates.splice(index, 1);
+    this.rateOptions!.push(this.formData.rates![index]);
+    this.formData.rates!.splice(index, 1);
     this.calculateRates();
   }
 
   addCharge(): void {
     if (this.chargeFormData.chargeId) {
-      this.resourceFactory.chargeResource.get({ chargeId: this.chargeFormData.chargeId, template: 'true' }).subscribe((data: Any) => {
-        data.chargeId = data.id;
+      this.api.charge({ chargeId: this.chargeFormData.chargeId, template: 'true' }).subscribe((data: FormCharge) => {
+        data.chargeId = data.id as number;
         data.id = null;
         data.amountOrPercentage = data.amount;
         this.charges.push(data);
@@ -249,11 +264,11 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
   }
 
   addTranches(): void {
-    this.formData.disbursementData.push({});
+    this.formData.disbursementData!.push({});
   }
 
   deleteTranches(index: number): void {
-    this.formData.disbursementData.splice(index, 1);
+    this.formData.disbursementData!.splice(index, 1);
   }
 
   syncRepaymentsWithMeetingchange(): void {
@@ -268,14 +283,14 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
     }
   }
 
-  private dates(f: Any): void {
-    f.locale = this.localeCode;
-    f.dateFormat = this.df;
+  private dates(f: LoanApplicationForm): void {
+    f.locale = this.fmt.locale;
+    f.dateFormat = this.fmt.df;
     f.loanType = this.templateType;
-    f.expectedDisbursementDate = this.dateFilter(f.expectedDisbursementDate, this.df);
-    f.submittedOnDate = this.dateFilter(f.submittedOnDate, this.df);
-    f.interestChargedFromDate = this.dateFilter(f.interestChargedFromDate, this.df);
-    f.repaymentsStartingFromDate = this.dateFilter(f.repaymentsStartingFromDate, this.df);
+    f.expectedDisbursementDate = this.fmt.date(f.expectedDisbursementDate, this.fmt.df);
+    f.submittedOnDate = this.fmt.date(f.submittedOnDate, this.fmt.df);
+    f.interestChargedFromDate = this.fmt.date(f.interestChargedFromDate, this.fmt.df);
+    f.repaymentsStartingFromDate = this.fmt.date(f.repaymentsStartingFromDate, this.fmt.df);
   }
 
   previewRepayments(): void {
@@ -283,24 +298,24 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
     delete f.charges;
     delete f.collateral;
     if (this.charges.length > 0) {
-      f.charges = this.charges.map((c: Any) => ({ chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.dateFilter(c.dueDate, this.df) }));
+      f.charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.fmt.date(c.dueDate, this.fmt.df) }));
     }
-    for (const i in f.disbursementData) {
-      f.disbursementData[i].expectedDisbursementDate = this.dateFilter(f.disbursementData[i].expectedDisbursementDate, this.df);
+    for (const d of f.disbursementData ?? []) {
+      d.expectedDisbursementDate = this.fmt.date(d.expectedDisbursementDate, this.fmt.df);
     }
     if (f.syncRepaymentsWithMeeting) {
-      if (this.loanaccountinfo.calendarOptions) {
-        f.calendarId = this.loanaccountinfo.calendarOptions[0].id;
+      if (this.loanaccountinfo!.calendarOptions) {
+        f.calendarId = this.loanaccountinfo!.calendarOptions[0].id;
       }
       this.syncRepaymentsWithMeeting = f.syncRepaymentsWithMeeting;
     }
     delete f.syncRepaymentsWithMeeting;
     this.dates(f);
-    if (!this.loanaccountinfo.isLoanProductLinkedToFloatingRate) {
+    if (!this.loanaccountinfo!.isLoanProductLinkedToFloatingRate) {
       delete f.interestRateDifferential;
       delete f.isFloatingInterestRate;
     }
-    this.resourceFactory.loanResource.save({ command: 'calculateLoanSchedule' }, f).subscribe((data: Any) => {
+    this.api.loanSave<LoanSchedule>({ command: 'calculateLoanSchedule' }, f).subscribe((data) => {
       this.repaymentscheduleinfo = data;
       this.previewRepayment = true;
       f.syncRepaymentsWithMeeting = this.syncRepaymentsWithMeeting;
@@ -311,45 +326,44 @@ export class LoanEditComponent extends LegacyScreen implements OnInit {
     const f = this.formData;
     delete f.charges;
     delete f.collateral;
-    for (const i in f.disbursementData) {
-      f.disbursementData[i].expectedDisbursementDate = this.dateFilter(f.disbursementData[i].expectedDisbursementDate, this.df);
+    for (const d of f.disbursementData ?? []) {
+      d.expectedDisbursementDate = this.fmt.date(d.expectedDisbursementDate, this.fmt.df);
     }
-    f.charges = this.charges.map((c: Any) => ({ id: c.id, chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.dateFilter(c.dueDate, this.df) }));
+    f.charges = this.charges.map((c: FormCharge) => ({ id: c.id, chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.fmt.date(c.dueDate, this.fmt.df) }));
     if (this.collaterals.length > 0) {
-      f.collateral = this.collaterals.map((c: Any) => ({ clientCollateralId: c.collateralId, quantity: c.quantity * 1.0 }));
-      if (this.loanaccountinfo.collateral) {
-        for (const i in this.loanaccountinfo.collateral) {
-          const lc = this.loanaccountinfo.collateral[i];
-          this.collateralsData = this.collateralsData.filter((x: Any) => x.collateralId !== lc.clientCollateralId);
+      f.collateral = this.collaterals.map((c: FormCollateral) => ({ clientCollateralId: c.collateralId, quantity: c.quantity! * 1.0 }));
+      if (this.loanaccountinfo!.collateral) {
+        for (const lc of this.loanaccountinfo!.collateral) {
+          this.collateralsData = this.collateralsData!.filter((x) => x.collateralId !== lc.clientCollateralId);
           f.collateral.push({ clientCollateralId: lc.clientCollateralId, id: lc.id, quantity: lc.quantity });
         }
       }
     }
     if (f.syncRepaymentsWithMeeting) {
-      if (this.loanaccountinfo.calendarOptions) {
-        f.calendarId = this.loanaccountinfo.calendarOptions[0].id;
+      if (this.loanaccountinfo!.calendarOptions) {
+        f.calendarId = this.loanaccountinfo!.calendarOptions[0].id;
       }
     }
     delete f.syncRepaymentsWithMeeting;
     delete f.interestRateFrequencyType;
-    if (!this.loanaccountinfo.isLoanProductLinkedToFloatingRate) {
+    if (!this.loanaccountinfo!.isLoanProductLinkedToFloatingRate) {
       delete f.interestRateDifferential;
       delete f.isFloatingInterestRate;
     }
     this.dates(f);
     if (this.date.recalculationRestFrequencyDate) {
-      f.recalculationRestFrequencyDate = this.dateFilter(this.date.recalculationRestFrequencyDate, this.df);
+      f.recalculationRestFrequencyDate = this.fmt.date(this.date.recalculationRestFrequencyDate, this.fmt.df);
     }
     if (this.date.recalculationCompoundingFrequencyDate) {
-      f.recalculationCompoundingFrequencyDate = this.dateFilter(this.date.recalculationCompoundingFrequencyDate, this.df);
+      f.recalculationCompoundingFrequencyDate = this.fmt.date(this.date.recalculationCompoundingFrequencyDate, this.fmt.df);
     }
     if (f.interestCalculationPeriodType == 0) {
       f.allowPartialPeriodInterestCalcualtion = false;
     }
-    this.resourceFactory.loanResource.put({ loanId: this.id }, f).subscribe((data: Any) => this.location.path('/viewloanaccount/' + data.loanId));
+    this.api.loanPut({ loanId: this.id }, f).subscribe((data) => this.nav.go('/viewloanaccount/' + data.loanId));
   }
 
   cancel(): void {
-    this.location.path('/viewloanaccount/' + this.id);
+    this.nav.go('/viewloanaccount/' + this.id);
   }
 }

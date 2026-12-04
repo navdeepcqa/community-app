@@ -1,28 +1,58 @@
-import { NumberFormatDirective } from '../organization/number-format.directive';
+import { JsonPipe, LowerCasePipe, NgClass, NgFor, NgIf, NgStyle, NgSwitch, NgSwitchCase, NgSwitchDefault, UpperCasePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ApiValidateComponent } from '../../shared/api-validate.component';
+import { ChosenDirective } from '../../shared/chosen.directive';
+import { DatePopDirective } from '../../shared/date-pop.directive';
+import { FormValidateComponent } from '../../shared/form-validate.component';
+import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { LateValidateDirective } from '../../shared/late-validate.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
-import { NgjsPipe } from '../../shared/ngjs-pipes';
-import { StatusLookupPipe } from '../../shared/pipes';
+import { NGJS_PIPES, NgjsPipe } from '../../shared/ngjs-pipes';
+import { PaginationComponent } from '../../shared/pagination.component';
+import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe, StatusLookupPipe } from '../../shared/pipes';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { CollapseDirective, TabDirective, TabsetComponent } from '../../shared/ui-bootstrap';
 import { WizardComponent, WzStepComponent } from '../../shared/wizard.component';
-import { S3_IMPORTS } from '../admin-system/s3-imports';
+import { NumberFormatDirective } from '../organization/number-format.directive';
 import { AsyncTypeaheadDirective } from './async-typeahead.directive';
 import { DropdownDirective, DropdownToggleDirective } from './dropdown.directive';
 import { UibTabDirective, UibTabsetComponent } from './uib-tabset.component';
 
 /**
- * Everything a ported S6 (loans) template may use: the S3 set, the shared legacy-port pieces of the S4 base (wizard,
- * number-format, ng-trim, late-validate, ng-show+ng-hide, StatusLookup), plus the uib-tabset / dropdown / async
- * typeahead look-alikes that only the loan screens need.
+ * Everything the loan screen templates use: Angular common/forms, translations, the shared Bootstrap 3 / AngularJS
+ * look-alike directives (select option values, ng-options unknown option, Chosen, date picker, wizard, tabs, collapse,
+ * number-format, ng-trim, late-validate, ng-show+ng-hide), the AngularJS-identical formatting pipes, plus the
+ * uib-tabset / dropdown / async typeahead pieces only the loan screens need.
  */
 export const LOANS_IMPORTS = [
-  ...S3_IMPORTS,
+  NgIf,
+  NgFor,
+  NgClass,
+  NgStyle,
+  NgSwitch,
+  NgSwitchCase,
+  NgSwitchDefault,
+  JsonPipe,
+  UpperCasePipe,
+  LowerCasePipe,
+  FormsModule,
+  TranslatePipe,
+  ApiValidateComponent,
+  ChosenDirective,
+  DatePopDirective,
+  FormValidateComponent,
+  HasPermissionDirective,
+  PaginationComponent,
+  DateFormatPipe,
+  DotRemovePipe,
+  PrettifyDataTableColumnPipe,
+  ...NGJS_PIPES,
   // AngularJS option values (number:1, string:x, '' placeholder): existing ContextQA cases pick options by value
   ...LEGACY_SELECT,
-  // AngularJS ng-options "unknown" option (value `?`) while the model matches no option (S4 shared directive)
+  // AngularJS ng-options "unknown" option (value `?`) while the model matches no option
   NgOptionsUnknownDirective,
   TabsetComponent,
   TabDirective,

@@ -10,7 +10,7 @@
                 <h4></h4>
             </div>
             <br />
-            <div [class.ng-hide]="!(s.displayResults)">
+            <div [class.ng-hide]="!(displayResults)">
                 <div class="table-responsive">
                     <table class="table ">
                     <thead>
@@ -27,29 +27,29 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr *ngFor="let transaction of s.transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ transaction?.id }}</td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ transaction?.officeName }}</td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ (transaction?.transactionDate) | ngjs:'DateFormat' }}
+                    <tr *ngFor="let transaction of transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ transaction?.id }}</td>
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ transaction?.officeName }}</td>
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ (transaction?.transactionDate) | ngjs:'DateFormat' }}
                         </td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">{{ transaction?.transactionId }}
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ transaction?.transactionId }}
                         </td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">
                             {{ transaction?.glAccountType?.value }}
                         </td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId
+                        <td class="pointer" (click)="routeTo(transaction.transactionId
                         ); null">
                             {{ transaction?.createdByUserName }}
                         </td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">
                             {{ transaction?.glAccountName }}({{ transaction?.glAccountCode }})
                         </td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">
                             <div [class.ng-hide]="!(transaction?.entryType?.value == 'DEBIT')">
                                 {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
                             </div>
                         </td>
-                        <td class="pointer" (click)="s.routeTo?.(transaction.transactionId); null">
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">
                             <div [class.ng-hide]="!(transaction?.entryType?.value == 'CREDIT')">
                                 {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
                             </div>
@@ -59,8 +59,8 @@
                 </table>
                 </div>
                 <ul class="pager">
-                    <li class="previous"><a id="prev" (click)="s.transactions?.previous?.(); null" href="" [disabled]="!s.transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
-                    <li class="next"><a id="next" (click)="s.transactions?.next?.(); null" href="" [disabled]="!s.transactions?.hasNext?.()">{{ ('label.button.next') | translate }} </a></li>
+                    <li class="previous"><a id="prev" (click)="transactions?.previous?.(); null" href="" [attr.disabled]="(!transactions?.hasPrevious?.()) ? 'disabled' : null">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                    <li class="next"><a id="next" (click)="transactions?.next?.(); null" href="" [attr.disabled]="(!transactions?.hasNext?.()) ? 'disabled' : null">{{ ('label.button.next') | translate }} </a></li>
                 </ul>
             </div>
         </div>

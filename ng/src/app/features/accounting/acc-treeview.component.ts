@@ -2,31 +2,52 @@ import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/** A tree node as the legacy directive handles it: children under `nodeChildren`, `collapsed`/`selected` flags. */
+export interface TreeNode {
+  id?: number;
+  name?: string;
+  glCode?: string;
+  parentId?: number | null;
+  children?: TreeNode[];
+  collapsed?: string | boolean;
+  selected?: string;
+  /** The tree also reads the child/id/label keys by the names it is given (`data-node-children="children"` …). */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
 
 /** The functions TreeviewDirective.js puts on `scope[treeId]` (only defined once, by the `data-angular-treeview` root). */
 export interface TreeState {
-  currentNode?: any;
-  selectNodeHead(node: any): void;
-  selectNodeLabel(node: any): void;
-  setCollapsedAll(node: any, state: boolean): void;
-  setCollapsedRoot(model: any[], state: boolean): void;
-  showChangeStateAll(model: any[]): boolean;
+  currentNode?: TreeNode;
+  selectNodeHead(node: TreeNode): void;
+  selectNodeLabel(node: TreeNode): void;
+  setCollapsedAll(node: TreeNode, state: boolean): void;
+  setCollapsedRoot(model: TreeNode[] | undefined, state: boolean): void;
+  showChangeStateAll(model: TreeNode[] | undefined): boolean;
+}
+
+/** The screen object that owns the tree state (`scope[treeId]`). */
+export type TreeHost = Record<string, Partial<TreeState> | undefined>;
+
+/** The selected account id shared with the detail table (`$root.tempNodeID`). */
+export interface TreeSelection {
+  tempNodeID: number;
 }
 
 /**
  * Installs the TreeviewDirective.js functions on `t` (= `scope[treeId]`), keeping any the screen already defined
  * (`scope[treeId].x = scope[treeId].x || function …`). `currentNode` is kept on `t`, like the directive.
  */
-export function installTreeState(t: any, nodeChildren = 'children', parentId = 'parentId'): TreeState {
+export function installTreeState(target: Partial<TreeState>, nodeChildren = 'children', parentId = 'parentId'): TreeState {
+  const t = target as TreeState;
   t.selectNodeHead =
     t.selectNodeHead ||
-    ((node: any) => {
+    ((node: TreeNode) => {
       node.collapsed = !node.collapsed;
     });
   t.selectNodeLabel =
     t.selectNodeLabel ||
-    ((node: any) => {
+    ((node: TreeNode) => {
       node.collapsed = !node.collapsed;
       if (t.currentNode && t.currentNode.selected) {
         t.currentNode.selected = undefined;
@@ -36,7 +57,7 @@ export function installTreeState(t: any, nodeChildren = 'children', parentId = '
     });
   t.setCollapsedAll =
     t.setCollapsedAll ||
-    ((node: any, state: boolean) => {
+    ((node: TreeNode, state: boolean) => {
       node.collapsed = state;
       for (let i = 0; i < node[nodeChildren].length; i++) {
         if (node[nodeChildren][i][nodeChildren].length > 0) {
@@ -46,16 +67,16 @@ export function installTreeState(t: any, nodeChildren = 'children', parentId = '
     });
   t.setCollapsedRoot =
     t.setCollapsedRoot ||
-    ((model: any[], state: boolean) => {
-      for (let i = 0; i < model.length; i++) {
-        if (model[i][nodeChildren].length > 0) {
-          t.setCollapsedAll(model[i], state);
+    ((model: TreeNode[] | undefined, state: boolean) => {
+      for (let i = 0; i < model!.length; i++) {
+        if (model![i][nodeChildren].length > 0) {
+          t.setCollapsedAll(model![i], state);
         }
       }
     });
   t.showChangeStateAll =
     t.showChangeStateAll ||
-    ((model: any[]) => {
+    ((model: TreeNode[] | undefined) => {
       if (!model) {
         return false;
       }
@@ -103,15 +124,15 @@ export function installTreeState(t: any, nodeChildren = 'children', parentId = '
 </ul>`,
 })
 export class AccTreeviewComponent implements OnInit {
-  readonly model = input<any>([]);
-  /** The screen scope that owns `scope[treeId]` (root level only). */
-  readonly scope = input<any>(null);
+  readonly model = input<TreeNode[] | undefined>([]);
+  /** The screen object that owns `scope[treeId]` (root level only). */
+  readonly scope = input<TreeHost | null>(null);
   readonly treeId = input('treeview');
   readonly nodeId = input('id');
   readonly nodeLabel = input('label');
   readonly nodeChildren = input('children');
-  /** `$rootScope` (for `$root.tempNodeID`). */
-  readonly rootScope = input<any>(null);
+  /** `$root` (for `$root.tempNodeID`). */
+  readonly rootScope = input<TreeSelection | null>(null);
   /** Shared tree functions (nested levels). */
   readonly stateIn = input<TreeState | null>(null, { alias: 'state' });
 
@@ -122,13 +143,13 @@ export class AccTreeviewComponent implements OnInit {
     if (scope) {
       const id = this.treeId();
       scope[id] = scope[id] || {};
-      this.state = installTreeState(scope[id], this.nodeChildren());
+      this.state = installTreeState(scope[id]!, this.nodeChildren());
     } else {
       this.state = this.stateIn() as TreeState;
     }
   }
 
-  setTempNode(id: any): void {
+  setTempNode(id: number): void {
     const root = this.rootScope();
     if (root) {
       root.tempNodeID = id;

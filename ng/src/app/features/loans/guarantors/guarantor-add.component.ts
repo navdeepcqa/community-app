@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { map } from 'rxjs';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import { GuarantorBody, GuarantorForm, GuarantorTemplate, NamedOption } from '../loans.models';
+import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/guarantor/:id` (S6-R025). Port of guarantor.html + GuarantorController.js. */
@@ -12,48 +15,53 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './guarantor-add.component.html',
 })
-export class GuarantorAddComponent extends LegacyScreen implements OnInit {
+export class GuarantorAddComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  readonly ngjsEq = ngjsEq;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
-  template: Any = {};
+  template: DynamicJson = {};
   clientview = false;
   temp = true;
-  date: Any = {};
-  formData: Any = {};
+  date: { first?: Date } = {};
+  formData: DynamicJson = {};
   restrictDate = new Date();
-  minDate: Any = undefined;
-  clientData: Any = {};
-  offices: Any[] = [];
-  toClients: Any[] = [];
-  staffs: Any;
-  loanId: Any;
-  client: Any;
-  accounts: Any;
-  forceOffice: Any = undefined;
+  minDate: Date | undefined = undefined;
+  clientData: DynamicJson = {};
+  offices: NamedOption[] = [];
+  toClients: NamedOption[] = [];
+  staffs: NamedOption[] | undefined;
+  loanId: string | undefined;
+  client: DynamicJson;
+  accounts: DynamicJson;
+  forceOffice: DynamicJson = undefined;
 
-  readonly clientLabel = (client: Any) => client.id + ' ' + client.displayName;
+  readonly clientLabel = (client: NamedOption) => client.id + ' ' + client.displayName;
 
   /** `clientOptions($viewValue)`: clients of the selected office whose name matches, ordered by name (no limit). */
   readonly clientOptions = (value: string) =>
-    this.resourceFactory.clientResource
-      .getAllClientsWithoutLimit({ displayName: value, orderBy: 'displayName', officeId: this.formData.officeId, sortOrder: 'ASC' })
-      .pipe(map((data: Any) => data.pageItems));
+    this.api.clients<{ pageItems: NamedOption[] }>({ displayName: value, orderBy: 'displayName', officeId: this.formData.officeId, sortOrder: 'ASC' })
+      .pipe(map((data) => data.pageItems));
 
   ngOnInit(): void {
-    this.resourceFactory.clientTemplateResource.get().subscribe((data: Any) => {
+    this.api.clientTemplate<{ officeOptions: NamedOption[] }>().subscribe((data) => {
       this.offices = data.officeOptions;
       this.formData.officeId = this.offices[0].id;
     });
-    this.resourceFactory.guarantorResource.get({ loanId: this.id, templateResource: 'template' }).subscribe((data: Any) => {
+    this.api.guarantor({ loanId: this.id, templateResource: 'template' }).subscribe((data) => {
       this.template = data;
       this.loanId = this.id;
     });
   }
 
-  changeOffice(officeId: Any): void {
-    this.resourceFactory.clientTemplateResource.get({ officeId }).subscribe((data: Any) => (this.staffs = data.staffOptions));
+  changeOffice(officeId: number | null | undefined): void {
+    this.api.clientTemplate<{ staffOptions?: NamedOption[] }>({ officeId }).subscribe((data) => (this.staffs = data.staffOptions));
   }
 
-  viewClient(item: Any): void {
+  viewClient(item: NamedOption): void {
     this.clientview = true;
     this.client = item;
     this.changeEvent();
@@ -66,18 +74,18 @@ export class GuarantorAddComponent extends LegacyScreen implements OnInit {
   }
 
   changeEvent(): void {
-    this.resourceFactory.guarantorAccountResource.get({ loanId: this.id, clientId: this.client.id }).subscribe((data: Any) => {
+    this.api.guarantorAccounts({ loanId: this.id, clientId: this.client!.id }).subscribe((data) => {
       this.accounts = data.accountLinkingOptions;
     });
   }
 
   submit(): void {
-    const guarantor: Any = {};
-    const reqDate = this.dateFilter(this.date.first, this.df);
+    const guarantor: GuarantorBody = {};
+    const reqDate = this.fmt.date(this.date.first, this.fmt.df);
     const f = this.formData;
     if (this.temp == true) {
-      guarantor.guarantorTypeId = this.template.guarantorTypeOptions[0].id;
-      guarantor.locale = this.localeCode;
+      guarantor.guarantorTypeId = this.template.guarantorTypeOptions![0].id;
+      guarantor.locale = this.fmt.locale;
       if (f) {
         guarantor.clientRelationshipTypeId = f.relationship;
       }
@@ -92,18 +100,18 @@ export class GuarantorAddComponent extends LegacyScreen implements OnInit {
       guarantor.city = f.city;
       guarantor.dob = reqDate;
       guarantor.zip = f.zip;
-      guarantor.dateFormat = this.df;
-      guarantor.locale = this.localeCode;
+      guarantor.dateFormat = this.fmt.df;
+      guarantor.locale = this.fmt.locale;
       guarantor.firstname = f.firstname;
       guarantor.lastname = f.lastname;
       guarantor.mobileNumber = f.mobile;
       guarantor.housePhoneNumber = f.residence;
-      guarantor.guarantorTypeId = this.template.guarantorTypeOptions[2].id;
+      guarantor.guarantorTypeId = this.template.guarantorTypeOptions![2].id;
       guarantor.clientRelationshipTypeId = f.relationshipType;
     }
-    this.resourceFactory.guarantorResource.save({ loanId: this.id }, guarantor).subscribe(() => {
+    this.api.guarantorSave({ loanId: this.id }, guarantor).subscribe(() => {
       // legacy: location.path('viewloanaccount/' + id) — no leading slash, $location adds it
-      this.location.path('/viewloanaccount/' + this.id);
+      this.nav.go('/viewloanaccount/' + this.id);
     });
   }
 }

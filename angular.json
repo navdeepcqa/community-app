@@ -57,11 +57,6 @@
               },
               {
                 "glob": "**/*",
-                "input": "app/views",
-                "output": "views"
-              },
-              {
-                "glob": "**/*",
                 "input": "app/global-translations",
                 "output": "global-translations"
               },

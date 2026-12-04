@@ -4,7 +4,7 @@
         <li class="breadcrumb-item"><a href="#/accounting_coa">{{ ('label.anchor.coa') | translate }}</a></li>
         <li class="active breadcrumb-item">{{ ('label.anchor.createglaccount') | translate }}</li>
     </ul>
-    <form name="createglaccountingform" novalidate="" class="card card-body mb-4" #createglaccountingform="ngForm" (ngSubmit)="attempted['createglaccountingform'] = true; createglaccountingform.valid && (s.submit?.())">
+    <form name="createglaccountingform" novalidate="" class="card card-body mb-4" #createglaccountingform="ngForm" (ngSubmit)="attempted['createglaccountingform'] = true; createglaccountingform.valid && (submit())">
         <mifos-api-validate />
         <fieldset>
             <legend>{{ ('label.heading.createglaccount') | translate }}</legend>
@@ -12,12 +12,12 @@
                 <label class="col-form-label text-sm-end col-sm-2" for="type">{{ ('label.input.accounttype') | translate }}
                         </label>
                 <div class="col-sm-2">
-                    <select id="type" class="form-select" required="required" ng-model="formData.type" [ngModel]="(s.formData?.type) ?? null" (ngModelChange)="s.$set?.('formData.type', $event); s.changeType?.()" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let accountType of s.accountTypes" [ngValue]="accountType?.id">{{ (accountType?.code) | translate }}</option>
+                    <select id="type" class="form-select" required="required" ng-model="formData.type" [ngModel]="(formData?.type) ?? null" (ngModelChange)="formData.type = $event; changeType()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let accountType of accountTypes" [ngValue]="accountType?.id">{{ (accountType?.code) | translate }}</option>
                     </select>
                 </div>
                 <label class="col-form-label text-sm-end col-sm-4" for="parentId">{{ ('label.input.parent') | translate }}</label>
                 <div class="col-sm-2">
-                    <select id="parentId" class="form-select" ng-model="formData.parentId" [ngModel]="(s.formData?.parentId) ?? null" (ngModelChange)="s.$set?.('formData.parentId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectparent') | translate }}</option><option *ngFor="let headerType of s.headerTypes" [ngValue]="headerType?.id">{{ headerType?.name }}</option>
+                    <select id="parentId" class="form-select" ng-model="formData.parentId" [ngModel]="(formData?.parentId) ?? null" (ngModelChange)="formData.parentId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectparent') | translate }}</option><option *ngFor="let headerType of headerTypes" [ngValue]="headerType?.id">{{ headerType?.name }}</option>
                         
                     </select>
                 </div>
@@ -25,14 +25,14 @@
             <div class="row mb-3">
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.glcode') | translate }}<span class="required">*</span></label>
                 <div class="col-sm-2">
-                    <input type="text" id="glCode" name="glCode" [mifosAutofocus]="true" class="form-control" required late-Validate ng-model="formData.glCode" [ngModel]="s.formData?.glCode" (ngModelChange)="s.$set?.('formData.glCode', $event)" />
+                    <input type="text" id="glCode" name="glCode" [mifosAutofocus]="true" class="form-control" required late-Validate ng-model="formData.glCode" [ngModel]="formData?.glCode" (ngModelChange)="formData.glCode = $event" />
                 </div>
                 <div class="col-sm-2 ">
                     <mifos-form-validate [control]="createglaccountingform?.controls?.['glCode'] ?? null" [submitted]="!!(attempted['createglaccountingform'] || createglaccountingform?.submitted)" />
                 </div>
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.accountname') | translate }}<span class="required">*</span></label>
                 <div class="col-sm-2">
-                    <input id="name" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <input id="name" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" />
                 </div>
                 <div class="col-sm-2">
                     <mifos-form-validate [control]="createglaccountingform?.controls?.['name'] ?? null" [submitted]="!!(attempted['createglaccountingform'] || createglaccountingform?.submitted)" />
@@ -42,13 +42,13 @@
                 <label class="col-form-label text-sm-end col-sm-2" for="usage">{{ ('label.input.accountusage') | translate }}</label>
 
                 <div class="col-sm-2">
-                    <select mifosSelectUnknown id="usage" class="form-select" ng-model="formData.usage" [ngModel]="s.formData?.usage" (ngModelChange)="s.$set?.('formData.usage', $event)" [ngModelOptions]="{ standalone: true }">
-                        <option *ngFor="let usageType of s.usageTypes; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ usageType?.id }}">{{ (''+usageType?.code+'') | translate }}</option>
+                    <select mifosSelectUnknown id="usage" class="form-select" ng-model="formData.usage" [ngModel]="formData?.usage" (ngModelChange)="formData.usage = $event" [ngModelOptions]="{ standalone: true }">
+                        <option *ngFor="let usageType of usageTypes; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ usageType?.id }}">{{ (''+usageType?.code+'') | translate }}</option>
                     </select>
                 </div>
                 <label class="col-form-label text-sm-end col-sm-4" for="tagId">{{ ('label.input.tag') | translate }}</label>
                 <div class="col-sm-2">
-                    <select id="tagId" class="form-select" ng-model="formData.tagId" [ngModel]="(s.formData?.tagId) ?? null" (ngModelChange)="s.$set?.('formData.tagId', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selecttag') | translate }}</option><option *ngFor="let type of s.types" [ngValue]="type?.id">{{ type?.name }}</option>
+                    <select id="tagId" class="form-select" ng-model="formData.tagId" [ngModel]="(formData?.tagId) ?? null" (ngModelChange)="formData.tagId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selecttag') | translate }}</option><option *ngFor="let type of types" [ngValue]="type?.id">{{ type?.name }}</option>
                         
                     </select>          </div>
             </div>
@@ -57,7 +57,7 @@
 
                 <div class="col-sm-3">
                     <label class="form-check">
-                        <input id="manualEntriesAllowed" type="checkbox" ng-model="formData.manualEntriesAllowed" [ngModel]="s.formData?.manualEntriesAllowed" (ngModelChange)="s.$set?.('formData.manualEntriesAllowed', $event)" [ngModelOptions]="{ standalone: true }">
+                        <input id="manualEntriesAllowed" type="checkbox" ng-model="formData.manualEntriesAllowed" [ngModel]="formData?.manualEntriesAllowed" (ngModelChange)="formData.manualEntriesAllowed = $event" [ngModelOptions]="{ standalone: true }">
                     </label>
                 </div>
             </div>
@@ -65,11 +65,11 @@
                 <label class="col-form-label text-sm-end col-sm-2" for="description">{{ ('label.input.description') | translate }}</label>
 
                 <div class="col-sm-8">
-                    <textarea id="description" name="description" rows="8" cols="" class="form-control" ng-model="formData.description" [ngModel]="s.formData?.description" (ngModelChange)="s.$set?.('formData.description', $event)"></textarea>
+                    <textarea id="description" name="description" rows="8" cols="" class="form-control" ng-model="formData.description" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event"></textarea>
                 </div>
             </div>
             <div class="offset-md-5">
-                <a id="cancel" href="{{ s.cancel }}" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
+                <a id="cancel" href="{{ cancel }}" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_GLACCOUNT'">{{ ('label.button.save') | translate }}</button>
             </div>
         </fieldset>

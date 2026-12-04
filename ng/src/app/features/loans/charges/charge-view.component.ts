@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { LegacyModalService } from '../../admin-system/legacy-modal';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import { DialogContext, LoanCharge } from '../loans.models';
+import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/loan/:loanId/viewcharge/:id` (S6-R020). Port of viewloancharge.html + ViewLoanChargeController.js. */
@@ -12,16 +15,20 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './charge-view.component.html',
 })
-export class LoanChargeViewComponent extends LegacyScreen implements OnInit {
+export class LoanChargeViewComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly nav = inject(ScreenNav);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
   @Input() id?: string;
   /** `?loanstatus=` query parameter. */
   @Input() loanstatus?: string;
   private readonly modal = inject(LegacyModalService);
-  private readonly deleteTpl = viewChild.required<TemplateRef<Any>>('tpl_deletecharge');
-  charge: Any;
-  showEditButtons: Any;
-  showWaiveButton: Any;
+  private readonly deleteTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_deletecharge');
+  charge: DynamicJson;
+  showEditButtons: boolean | undefined;
+  showWaiveButton: boolean | undefined;
 
   get chargeId(): string | undefined {
     return this.id;
@@ -34,16 +41,16 @@ export class LoanChargeViewComponent extends LegacyScreen implements OnInit {
     if (this.loanstatus == 'Active') {
       this.showWaiveButton = true;
     }
-    this.resourceFactory.loanResource.get({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }).subscribe((data: Any) => (this.charge = data));
+    this.api.loanGet<LoanCharge>({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }).subscribe((data) => (this.charge = data));
   }
 
   deleteCharge(): void {
     const ref = this.modal.open(this.deleteTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.loanResource.delete({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }, {}).subscribe(() => {
+          this.api.loanDelete({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }, {}).subscribe(() => {
             ref.close('delete');
-            this.location.path('/viewloanaccount/' + this.loanId);
+            this.nav.go('/viewloanaccount/' + this.loanId);
           }),
         cancel: () => ref.dismiss('cancel'),
       },
@@ -51,8 +58,8 @@ export class LoanChargeViewComponent extends LegacyScreen implements OnInit {
   }
 
   waiveCharge(): void {
-    this.resourceFactory.loanResource.save({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }, {}).subscribe(() => {
-      this.location.path('/viewloanaccount/' + this.loanId);
+    this.api.loanSave({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }, {}).subscribe(() => {
+      this.nav.go('/viewloanaccount/' + this.loanId);
     });
   }
 }

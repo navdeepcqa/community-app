@@ -9,70 +9,70 @@
                 <h4>opening balances</h4>
             </div>
             <br />
-            <mifos-api-validate />
-            <form name="openingbalancesform" novalidate="" #openingbalancesform="ngForm" (ngSubmit)="s.submit?.()">
+            <mifos-api-validate [details]="errorDetails" />
+            <form name="openingbalancesform" novalidate="" #openingbalancesform="ngForm" (ngSubmit)="submit()">
                 <div class="row mb-3">
                     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select chosen="offices" [mifosChosen]="s.offices" id="officeId" class="form-select" name="officeId" required="required" mifosLateValidate ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                        <select chosen="offices" [mifosChosen]="offices" id="officeId" class="form-select" name="officeId" required="required" mifosLateValidate ng-model="formData.officeId" [ngModel]="(formData?.officeId) ?? null" (ngModelChange)="formData.officeId = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             
                         </select>
                     </div>
                     <mifos-form-validate [control]="openingbalancesform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['openingbalancesform'] || openingbalancesform?.submitted)" class="col-auto px-0" />
                     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.currency') | translate }}&nbsp;<span class="required">*</span></label>
                     <div class="col-sm-3">
-                        <select id="currencyCode" name="currency" class="form-select" required ng-model="formData.currencyCode" [ngModel]="(s.formData?.currencyCode) ?? null" (ngModelChange)="s.$set?.('formData.currencyCode', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
+                        <select id="currencyCode" name="currency" class="form-select" required ng-model="formData.currencyCode" [ngModel]="(formData?.currencyCode) ?? null" (ngModelChange)="formData.currencyCode = $event" [compareWith]="cmp" mifosNgOptions><option *ngFor="let currency of currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
                         </select>
                     </div>
                     <div class="offset-md-3 center">
-                        <a (click)="s.retrieveOpeningBalances?.(s.formData.officeId, s.formData.currencyCode ); null" class="btn btn-primary"> {{ ('label.button.searchdata') | translate }} </a>
+                        <a (click)="retrieveOpeningBalances(formData.officeId, formData.currencyCode ); null" class="btn btn-primary"> {{ ('label.button.searchdata') | translate }} </a>
                     </div>
                 </div>
 
-                <div class="row mb-3" [class.ng-hide]="!(s.data?.contraAccount?.name)">
+                <div class="row mb-3" [class.ng-hide]="!(data?.contraAccount?.name)">
                     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.opening.balances.contra.account') | translate }}</label>
 
                     <div class="col-sm-3">
-                        <label class="col-form-label text-sm-end">{{ s.data?.contraAccount?.name }}({{ s.data?.contraAccount?.glCode }})</label>
+                        <label class="col-form-label text-sm-end">{{ data?.contraAccount?.name }}({{ data?.contraAccount?.glCode }})</label>
                     </div>
                 </div>
 
-                <div class="row mb-3" [class.ng-hide]="!(s.data?.contraAccount?.name)">
+                <div class="row mb-3" [class.ng-hide]="!(data?.contraAccount?.name)">
                     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.date.of.opening.balances') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input class="date-disable form-control" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" ng-model="first.date" [ngModel]="s.first?.date" (ngModelChange)="s.$set?.('first.date', $event)" [ngModelOptions]="{ standalone: true }" />
+                        <input class="date-disable form-control" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" ng-model="first.date" [ngModel]="first?.date" (ngModelChange)="first.date = $event" [ngModelOptions]="{ standalone: true }" />
                     </div>
                 </div>
 
-                <table class="table" [class.ng-hide]="!(s.allGls)">
+                <table class="table" [class.ng-hide]="!(allGls)">
                     <thead>
                     <tr class="graybg">
                         <th>{{ ('label.heading.type') | translate }}</th>
                         <th>{{ ('label.heading.glcode') | translate }}</th>
                         <th>{{ ('label.heading.account') | translate }}</th>
-                        <th *ngIf="s.totalDebitAmount > 0">{{ ('label.heading.debit') | translate }} : {{ (s.totalDebitAmount) | ngjs:'number' }}</th>
-                        <th *ngIf="s.totalDebitAmount == 0">{{ ('label.heading.debit') | translate }} : {{ (s.allGls) | ngjs:'AddUpTotalFor':'amount':'entryType.value':'DEBIT' | ngjs:'number' }} </th>
-                        <th *ngIf="s.totalCreditAmount > 0">{{ ('label.heading.credit') | translate }} : {{ (s.totalCreditAmount) | ngjs:'number' }}</th>
-                        <th *ngIf="s.totalCreditAmount == 0">{{ ('label.heading.credit') | translate }} : {{ (s.allGls) | ngjs:'AddUpTotalFor':'amount':'entryType.value':'CREDIT' | ngjs:'number' }} </th>
+                        <th *ngIf="totalDebitAmount > 0">{{ ('label.heading.debit') | translate }} : {{ (totalDebitAmount) | ngjs:'number' }}</th>
+                        <th *ngIf="totalDebitAmount == 0">{{ ('label.heading.debit') | translate }} : {{ (allGls) | ngjs:'AddUpTotalFor':'amount':'entryType.value':'DEBIT' | ngjs:'number' }} </th>
+                        <th *ngIf="totalCreditAmount > 0">{{ ('label.heading.credit') | translate }} : {{ (totalCreditAmount) | ngjs:'number' }}</th>
+                        <th *ngIf="totalCreditAmount == 0">{{ ('label.heading.credit') | translate }} : {{ (allGls) | ngjs:'AddUpTotalFor':'amount':'entryType.value':'CREDIT' | ngjs:'number' }} </th>
                     </tr>
                     </thead>
                     <tbody>
-                    <tr *ngFor="let gl of s.allGls; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tr *ngFor="let gl of allGls; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>
-                            <span [class.ng-hide]="!(s.allGls?.[$index]?.glAccountType?.value != s.allGls?.[$index-1]?.glAccountType?.value)">
+                            <span [class.ng-hide]="!(allGls?.[$index]?.glAccountType?.value != allGls?.[$index-1]?.glAccountType?.value)">
                             {{ gl?.glAccountType?.value }}
                             </span>
                         </td>
                         <td>{{ gl?.glAccountCode }}</td>
                         <td>{{ gl?.glAccountName }}</td>
-                        <td><input type="text" [attr.name]="'debits' + $index" [name]="'debits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.debit" [ngModel]="gl?.debit" (ngModelChange)="gl.debit = $event; s.keyPress?.()" /></td>
-                        <td><input type="text" [attr.name]="'credits' + $index" [name]="'credits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.credit" [ngModel]="gl?.credit" (ngModelChange)="gl.credit = $event; s.keyPress?.()" /></td>
+                        <td><input type="text" [attr.name]="'debits' + $index" [name]="'debits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.debit" [ngModel]="gl?.debit" (ngModelChange)="gl.debit = $event; keyPress()" /></td>
+                        <td><input type="text" [attr.name]="'credits' + $index" [name]="'credits{{ $index }}_' + $index" mifosNumberFormat class="form-control" ng-model="gl.credit" [ngModel]="gl?.credit" (ngModelChange)="gl.credit = $event; keyPress()" /></td>
                     </tr>
                     </tbody>
                 </table>
-                <div class="offset-md-3" [class.ng-hide]="!(s.data?.contraAccount?.name)">
+                <div class="offset-md-3" [class.ng-hide]="!(data?.contraAccount?.name)">
                     <a id="cancel" href="#/accounting" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
                     <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'DEFINEOPENINGBALANCE_JOURNALENTRY'">{{ ('label.button.save') | translate }}</button>
                 </div>

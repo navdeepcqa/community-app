@@ -24,29 +24,29 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr *ngFor="let entryObject of (s.entries?.currentPageItems) | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <tr *ngFor="let entryObject of (entries?.currentPageItems) | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                     <td>{{ entryObject?.createdUser }}</td>
                     <td>{{ (entryObject?.createdDate) | ngjs:'DateFormat' }}</td>
 
                     <td><input type="checkbox" [attr.name]="'name1'" [name]="'name1_' + $index" disabled ng-model="entryObject.journalEntry" [ngModel]="entryObject?.journalEntry" (ngModelChange)="entryObject.journalEntry = $event" />&nbsp;</td>
                     <td>
-                        <button class="btn btn-info" id="viewreport" (click)="s.routeTo?.(entryObject.id); null" type="submit" name="viewreport">
+                        <button class="btn btn-info" id="viewreport" (click)="routeTo(entryObject.id); null" type="submit" name="viewreport">
                             <i class="fa fa-eye"></i>&nbsp;&nbsp;{{ ('label.button.view') | translate }}
                         </button>
                     </td>
                     <td>
-                        <button class="btn btn-primary" id="recreate" (click)="s.recreate?.(entryObject.id); null" type="submit" name="recreate" [disabled]="entryObject?.journalEntry"><i class="fa fa-edit"></i>&nbsp;&nbsp;{{ ('label.button.recreate') | translate }}</button>
+                        <button class="btn btn-primary" id="recreate" (click)="recreate(entryObject.id); null" type="submit" name="recreate" [disabled]="entryObject?.journalEntry"><i class="fa fa-edit"></i>&nbsp;&nbsp;{{ ('label.button.recreate') | translate }}</button>
                     </td>
                     <td>
-                        <button class="btn btn-info" id="viewjournals" (click)="s.viewJournals?.(entryObject.id); null" type="submit" name="viewjournals" [disabled]="!entryObject?.journalEntry"><i class="fa fa-eye"></i>&nbsp;&nbsp;{{ ('label.button.view') | translate }}</button>
+                        <button class="btn btn-info" id="viewjournals" (click)="viewJournals(entryObject.id); null" type="submit" name="viewjournals" [disabled]="!entryObject?.journalEntry"><i class="fa fa-eye"></i>&nbsp;&nbsp;{{ ('label.button.view') | translate }}</button>
                     </td>
 
                 </tr>
                 </tbody>
             </table>
             <ul class="pager">
-                <li class="previous"><a id="prev" (click)="s.entries?.previous?.(); null" href="" [disabled]="!s.entries?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
-                <li class="next"><a id="next" (click)="s.entries?.next?.(); null" href="" [disabled]="!s.entries?.hasNext?.()">{{ ('label.button.next') | translate }} </a></li>
+                <li class="previous"><a id="prev" (click)="entries?.previous?.(); null" href="" [attr.disabled]="(!entries?.hasPrevious?.()) ? 'disabled' : null">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                <li class="next"><a id="next" (click)="entries?.next?.(); null" href="" [attr.disabled]="(!entries?.hasNext?.()) ? 'disabled' : null">{{ ('label.button.next') | translate }} </a></li>
             </ul>
         </div>
     </div>

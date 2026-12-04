@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import { LoanSchedule } from '../loans.models';
+import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/loans/:loanId/previewloanrepaymentschedule/:requestId` (S6-R032). Port of previewloanrepaymentschedule.html + PreviewLoanRepaymentScheduleController.js. */
@@ -11,25 +14,29 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './reschedule-preview.component.html',
 })
-export class ReschedulePreviewComponent extends LegacyScreen implements OnInit {
+export class ReschedulePreviewComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly nav = inject(ScreenNav);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
   @Input() requestId?: string;
-  data: Any = {};
+  data: DynamicJson = {};
 
   ngOnInit(): void {
-    this.resourceFactory.loanRescheduleResource.preview({ scheduleId: this.requestId }).subscribe((data: Any) => (this.data = data));
+    this.api.reschedulePreview({ scheduleId: this.requestId }).subscribe((data) => (this.data = data));
   }
 
   reject(): void {
-    this.location.path('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
+    this.nav.go('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
   }
 
   approve(): void {
-    this.location.path('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
+    this.nav.go('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
   }
 
-  override back(): void {
-    this.location.path('/loans/' + this.loanId + '/viewreschedulerequest/' + this.requestId);
+  back(): void {
+    this.nav.go('/loans/' + this.loanId + '/viewreschedulerequest/' + this.requestId);
   }
 
   submit(): void {

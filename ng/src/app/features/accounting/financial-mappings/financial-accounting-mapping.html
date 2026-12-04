@@ -25,9 +25,9 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr *ngFor="let mapping of s.mappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                    <td class="pointer" (click)="s.routeTo?.(mapping.id); null">{{ (mapping?.financialActivityData?.name) | translate }}</td>
-                    <td class="pointer" (click)="s.routeTo?.(mapping.id); null">{{ mapping?.glAccountData?.name }}({{ mapping?.glAccountData?.glCode }})</td>
+                <tr *ngFor="let mapping of mappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                    <td class="pointer" (click)="routeTo(mapping.id); null">{{ (mapping?.financialActivityData?.name) | translate }}</td>
+                    <td class="pointer" (click)="routeTo(mapping.id); null">{{ mapping?.glAccountData?.name }}({{ mapping?.glAccountData?.glCode }})</td>
                 </tr>
                 </tbody>
             </table>

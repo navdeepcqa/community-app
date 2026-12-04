@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import { LoanTemplate, NamedOption } from '../loans.models';
+import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/assignloanofficer/:id` (S6-R022). Port of assignloanofficer.html + AssignLoanOfficerController.js. */
@@ -11,12 +13,20 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './assign-officer.component.html',
 })
-export class AssignLoanOfficerComponent extends LegacyScreen implements OnInit {
+export class AssignLoanOfficerComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  readonly ngjsEq = ngjsEq;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
-  loanOfficers: Any[] = [];
-  formData: Any = { assignmentDate: new Date() };
+  loanOfficers: NamedOption[] = [];
+  formData: { assignmentDate?: Date | string; toLoanOfficerId?: number; locale?: string; dateFormat?: string; fromLoanOfficerId?: number | string } = {
+    assignmentDate: new Date(),
+  };
   restrictDate = new Date();
-  data: Any;
+  data: LoanTemplate | undefined;
 
   get loanId(): string | undefined {
     return this.id;
@@ -24,7 +34,7 @@ export class AssignLoanOfficerComponent extends LegacyScreen implements OnInit {
 
   ngOnInit(): void {
     const fields = 'id,loanOfficerId,loanOfficerOptions';
-    this.resourceFactory.loanResource.get({ loanId: this.id, template: true, fields, staffInSelectedOfficeOnly: true }).subscribe((data: Any) => {
+    this.api.loanGet({ loanId: this.id, template: true, fields, staffInSelectedOfficeOnly: true }).subscribe((data) => {
       if (data.loanOfficerOptions) {
         this.loanOfficers = data.loanOfficerOptions;
         this.formData.toLoanOfficerId = data.loanOfficerOptions[0].id;
@@ -34,16 +44,16 @@ export class AssignLoanOfficerComponent extends LegacyScreen implements OnInit {
   }
 
   cancel(): void {
-    this.location.path('/viewloanaccount/' + this.id);
+    this.nav.go('/viewloanaccount/' + this.id);
   }
 
   submit(): void {
-    this.formData.locale = this.localeCode;
-    this.formData.dateFormat = this.df;
-    this.formData.fromLoanOfficerId = this.data.loanOfficerId || '';
-    this.formData.assignmentDate = this.dateFilter(this.formData.assignmentDate, this.df);
-    this.resourceFactory.loanResource.save({ command: 'assignloanofficer', loanId: this.id }, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewloanaccount/' + data.loanId);
+    this.formData.locale = this.fmt.locale;
+    this.formData.dateFormat = this.fmt.df;
+    this.formData.fromLoanOfficerId = this.data!.loanOfficerId || '';
+    this.formData.assignmentDate = this.fmt.date(this.formData.assignmentDate, this.fmt.df);
+    this.api.loanSave({ command: 'assignloanofficer', loanId: this.id }, this.formData).subscribe((data) => {
+      this.nav.go('/viewloanaccount/' + data.loanId);
     });
   }
 }

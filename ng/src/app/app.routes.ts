@@ -86,11 +86,11 @@ export class RouteHostComponent {
   );
 }
 
-/** Routes whose baseline template doesn't exist (S5-R013/014/032/033, S4-R037, expertsearch): an empty view, no 404 request. */
+/** Transient view for the `__reload` hop (`$route.reload()`): renders nothing. */
 @Component({ selector: 'mifos-empty-route', standalone: true, template: '' })
 export class EmptyRouteComponent {}
 
-/** `.otherwise({templateUrl: 'views/errors/404.html'})` */
+/** The app's 404 page (port of `views/errors/404.html`): unknown routes and the dead routes below, with a link home. */
 @Component({
   selector: 'mifos-not-found',
   standalone: true,
@@ -98,7 +98,11 @@ export class EmptyRouteComponent {}
 })
 export class NotFoundComponent {}
 
-export const EMPTY_PATHS = [
+/**
+ * Routes the original app declared but whose templates never existed (S5-R013/014/032/033, S4-R037, expertsearch):
+ * the original showed a blank view. S11: they show the normal 404 page instead, with links back and to the home page.
+ */
+export const DEAD_PATHS = [
   '/clientclosedloanaccount/:clientId',
   '/clientclosedsavingaccount/:clientId',
   '/groupclosedloanaccount/:groupId',
@@ -115,8 +119,8 @@ export function buildRoutes(): Routes {
     component: RouteHostComponent,
     data: { def },
   }));
-  for (const p of EMPTY_PATHS) {
-    routes.push({ path: p.replace(/^\//, ''), pathMatch: 'full', component: EmptyRouteComponent });
+  for (const p of DEAD_PATHS) {
+    routes.push({ path: p.replace(/^\//, ''), pathMatch: 'full', component: NotFoundComponent });
   }
   // `$route.reload()` (native): a transient hop so the current screen is re-created.
   routes.push({ path: '__reload', component: EmptyRouteComponent });

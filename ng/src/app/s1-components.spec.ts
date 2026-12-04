@@ -99,6 +99,21 @@ describe('OfficeTreeComponent', () => {
 describe('ApiValidateComponent', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [translate()] }));
 
+  it('scrolls to the top when a new API error arrives (the original showed the banner from the top)', async () => {
+    vi.useFakeTimers();
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const fixture = TestBed.createComponent(ApiValidateComponent);
+    fixture.detectChanges();
+    const store = TestBed.inject(ApiErrorStore);
+    scroll.mockClear();
+    store.set(mapApiError(new HttpErrorResponse({ status: 400, error: { errors: [{ userMessageGlobalisationCode: 'error.msg.x' }] } }), '/x'));
+    fixture.detectChanges();
+    await vi.runAllTimersAsync();
+    expect(scroll).toHaveBeenCalledWith(0, 0);
+    vi.useRealTimers();
+    scroll.mockRestore();
+  });
+
   it('renders nothing without errors and the legacy alert with them', () => {
     const fixture = TestBed.createComponent(ApiValidateComponent);
     fixture.detectChanges();

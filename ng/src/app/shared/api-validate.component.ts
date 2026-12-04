@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, untracked } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiErrorStore } from '../core/api-errors';
 
@@ -50,6 +50,20 @@ import { ApiErrorStore } from '../core/api-errors';
 })
 export class ApiValidateComponent {
   readonly store = inject(ApiErrorStore);
+
+  constructor() {
+    // The original app showed a failed submit's error banner from the top of the page (re-rendering the view reset the
+    // scroll). Angular keeps the scroll position, so a long form stayed scrolled at Submit with the banner above the
+    // viewport (ContextQA case 203). Bring the page back to the top whenever a new API error arrives.
+    effect(() => {
+      const s = this.store.state();
+      untracked(() => {
+        if ((s.status || s.details.length > 0) && typeof window !== 'undefined') {
+          setTimeout(() => window.scrollTo(0, 0), 0);
+        }
+      });
+    });
+  }
   /**
    * The screen's own `errorDetails` (S3 ports). The legacy directive reads `errorDetails` through the scope chain, so a
    * controller that sets its own `scope.errorDetails` (client-side messages such as "Code value field is required")

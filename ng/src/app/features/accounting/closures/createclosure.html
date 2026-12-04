@@ -10,17 +10,17 @@
     			<h4>{{ ('label.heading.createclosure') | translate }}</h4>
     		</div>
     		<br />
-    		<form name="createclosureform" novalidate="" class="form-horizontal" #createclosureform="ngForm" (ngSubmit)="s.submit?.()">
+    		<form name="createclosureform" novalidate="" class="form-horizontal" #createclosureform="ngForm" (ngSubmit)="submit()">
     		    <mifos-api-validate />
     		    <div class="form-group">
     		        <label class="control-label col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
     		
     		        <div class="col-sm-3">
-    		            <select chosen="offices" [mifosChosen]="s.offices" id="officeId" class="form-control" name="officeId" required="required" ng-model="formData.officeId" [ngModel]="(s.formData?.officeId) ?? null" (ngModelChange)="s.$set?.('formData.officeId', $event); s.updateLastClosed?.(s.formData.officeId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of s.offices" [ngValue]="office?.id">{{ office?.name }}</option>
+    		            <select chosen="offices" [mifosChosen]="offices" id="officeId" class="form-control" name="officeId" required="required" ng-model="formData.officeId" [ngModel]="(formData?.officeId) ?? null" (ngModelChange)="formData.officeId = $event; updateLastClosed(formData.officeId)" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of offices" [ngValue]="office?.id">{{ office?.name }}</option>
     		                
     		            </select>
                         <mifos-form-validate [control]="createclosureform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['createclosureform'] || createclosureform?.submitted)" />
-    		            <span [class.ng-hide]="!(s.lastClosed)">{{ ('label.input.previouslyclosedon') | translate }} - {{ (s.lastClosed) | ngjs:'DateFormat' }}</span>
+    		            <span [class.ng-hide]="!(lastClosed)">{{ ('label.input.previouslyclosedon') | translate }} - {{ (lastClosed) | ngjs:'DateFormat' }}</span>
     		        </div>
     		    </div>
     		
@@ -28,7 +28,7 @@
     		        <label class="control-label col-sm-2">{{ ('label.input.closingdate') | translate }}<span class="required">*</span></label>
     		
     		        <div class="col-sm-3">
-    		            <input class="form-control" id="closingDate" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" ng-model="first.date" [ngModel]="s.first?.date" (ngModelChange)="s.$set?.('first.date', $event)" [ngModelOptions]="{ standalone: true }" />
+    		            <input class="form-control" id="closingDate" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" ng-model="first.date" [ngModel]="first?.date" (ngModelChange)="first.date = $event" [ngModelOptions]="{ standalone: true }" />
     		        </div>
     		    </div>
     		
@@ -36,7 +36,7 @@
     		        <label class="control-label col-sm-2">{{ ('label.input.comments') | translate }}</label>
     		
     		        <div class="col-sm-3">
-    		            <textarea rows="2" class="form-control" ng-model="formData.comments" [ngModel]="s.formData?.comments" (ngModelChange)="s.$set?.('formData.comments', $event)" [ngModelOptions]="{ standalone: true }"></textarea>
+    		            <textarea rows="2" class="form-control" ng-model="formData.comments" [ngModel]="formData?.comments" (ngModelChange)="formData.comments = $event" [ngModelOptions]="{ standalone: true }"></textarea>
     		        </div>
     		    </div>
     		    <div class="col-md-offset-3">

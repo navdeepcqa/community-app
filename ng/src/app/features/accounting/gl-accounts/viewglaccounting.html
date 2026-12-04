@@ -2,10 +2,10 @@
     <ul class="breadcrumb">
         <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
         <li><a href="#/accounting_coa">{{ ('label.anchor.coa') | translate }}</a></li>
-        <li class="active">{{ s.glaccount?.name }}</li>
+        <li class="active">{{ glaccount?.name }}</li>
     </ul>
     <mifos-api-validate />
-    <ng-template mifosModalTemplate="deleteglacc.html" let-m>
+    <ng-template #tpl_deleteglacc let-m>
         <div class="modal-header silver">
             <h3 class="bolder">{{ ('label.heading.delete') | translate }}</h3>
         </div>
@@ -18,14 +18,14 @@
     </ng-template>
     <div class="card">
         <div class="content">
-            <h3 class="bolder">{{ s.glaccount?.name }}
+            <h3 class="bolder">{{ glaccount?.name }}
               <div class="pull-right">
                   <div class="btn-group">
-                      <a [class.ng-hide]="!(s.glaccount?.usage?.value == 'HEADER')" class="btn btn-primary" href="#/createglaccount?parent={{ s.glaccount?.id }}&acctype={{ s.glaccount?.type?.value }}" [mifosHasPermission]="'CREATE_GLACCOUNT'"><i class="fa fa-lock fa fa-plus"></i>{{ ('label.button.addchildaccount') | translate }}</a>
-                      <a [class.ng-hide]="s.glaccount?.disabled" class="btn btn-primary" (click)="s.changeState?.(s.glaccount.disabled); null" [mifosHasPermission]="'UPDATE_GLACCOUNT'"><i class="fa fa-lock "></i>{{ ('label.button.disable') | translate }}</a>
-                      <a [class.ng-hide]="!(s.glaccount?.disabled)" class="btn btn-primary" (click)="s.changeState?.(s.glaccount.disabled); null" [mifosHasPermission]="'UPDATE_GLACCOUNT'"><i class="fa fa-unlock "></i>{{ ('label.button.enable') | translate }}</a>
-                      <a href="#/editglaccount/{{ s.glaccount?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_GLACCOUNT'"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
-                      <button class="btn btn-primary" (click)="s.deleteGLAccount?.(); null" [mifosHasPermission]="'DELETE_GLACCOUNT'"><i class="fa fa-trash "></i>{{ ('label.button.delete') | translate }}</button>
+                      <a [class.ng-hide]="!(glaccount?.usage?.value == 'HEADER')" class="btn btn-primary" href="#/createglaccount?parent={{ glaccount?.id }}&acctype={{ glaccount?.type?.value }}" [mifosHasPermission]="'CREATE_GLACCOUNT'"><i class="fa fa-lock fa fa-plus"></i>{{ ('label.button.addchildaccount') | translate }}</a>
+                      <a [class.ng-hide]="glaccount?.disabled" class="btn btn-primary" (click)="changeState(glaccount?.disabled); null" [mifosHasPermission]="'UPDATE_GLACCOUNT'"><i class="fa fa-lock "></i>{{ ('label.button.disable') | translate }}</a>
+                      <a [class.ng-hide]="!(glaccount?.disabled)" class="btn btn-primary" (click)="changeState(glaccount?.disabled); null" [mifosHasPermission]="'UPDATE_GLACCOUNT'"><i class="fa fa-unlock "></i>{{ ('label.button.enable') | translate }}</a>
+                      <a href="#/editglaccount/{{ glaccount?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_GLACCOUNT'"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
+                      <button class="btn btn-primary" (click)="deleteGLAccount(); null" [mifosHasPermission]="'DELETE_GLACCOUNT'"><i class="fa fa-trash "></i>{{ ('label.button.delete') | translate }}</button>
                   </div>
               </div>
               <hr>
@@ -36,32 +36,32 @@
                 <table class="table table-bordered table-striped">
                     <tbody><tr>
                         <td>{{ ('label.heading.glcode') | translate }}</td>
-                        <td>{{ s.glaccount?.glCode }}</td>
+                        <td>{{ glaccount?.glCode }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.acctype') | translate }}</td>
-                        <td>{{ (s.glaccount?.type?.code) | translate }}</td>
+                        <td>{{ (glaccount?.type?.code) | translate }}</td>
                     </tr>
-                    <tr [class.ng-hide]="!(s.glaccount?.parentName)">
+                    <tr [class.ng-hide]="!(glaccount?.parentName)">
                         <td>{{ ('label.heading.parentaccountname') | translate }}</td>
-                        <td>{{ s.glaccount?.parentName }}</td>
+                        <td>{{ glaccount?.parentName }}</td>
                     </tr>
-                    <tr [class.ng-hide]="!(s.glaccount?.tagId?.name)">
+                    <tr [class.ng-hide]="!(glaccount?.tagId?.name)">
                         <td>{{ ('label.heading.tag') | translate }}</td>
-                        <td>{{ s.glaccount?.tagId?.name }}</td>
+                        <td>{{ glaccount?.tagId?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.accountusage') | translate }}</td>
-                        <td>{{ (s.glaccount?.usage?.code) | translate }}</td>
+                        <td>{{ (glaccount?.usage?.code) | translate }}</td>
                     </tr>
 
                     <tr>
                         <td class="width40">{{ ('label.heading.manualentriesallowed') | translate }}</td>
-                        <td>{{ s.glaccount?.manualEntriesAllowed }}</td>
+                        <td>{{ glaccount?.manualEntriesAllowed }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.description') | translate }}</td>
-                        <td>{{ s.glaccount?.description }}</td>
+                        <td>{{ glaccount?.description }}</td>
                     </tr>
                 </tbody></table>
             </div>

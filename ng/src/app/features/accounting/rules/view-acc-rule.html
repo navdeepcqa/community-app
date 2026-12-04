@@ -2,9 +2,9 @@
     <ul class="breadcrumb">
         <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
         <li><a href="#/accounting_rules">{{ ('label.anchor.accountingrules') | translate }}</a></li>
-        <li class="active">{{ s.rule?.name }}</li>
+        <li class="active">{{ rule?.name }}</li>
     </ul>
-    <ng-template mifosModalTemplate="deleteaccrule.html" let-m>
+    <ng-template #tpl_deleteaccrule let-m>
         <div class="modal-header silver">
             <h3 class="bolder">{{ ('label.heading.delete') | translate }}</h3>
         </div>
@@ -18,15 +18,15 @@
     <div class="card">
     	    <div class="content">
     	    	<div class="toolbar">
-    	    		<h4>{{ s.rule?.name }}</h4>
+    	    		<h4>{{ rule?.name }}</h4>
     	    	</div>
     	    	<br>
     		    <div class="row">
     		    	<div class="col-md-6"></div>
     		        <div class="col-md-6">
     		            <div class="pull-right">
-    		               <a href="#/editaccrule/{{ s.rule?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ACCOUNTINGRULE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
-    		               <a class="btn btn-danger" (click)="s.deleteRule?.(); null" [mifosHasPermission]="'DELETE_ACCOUNTINGRULE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}</a>
+    		               <a href="#/editaccrule/{{ rule?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ACCOUNTINGRULE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+    		               <a class="btn btn-danger" (click)="deleteRule(); null" [mifosHasPermission]="'DELETE_ACCOUNTINGRULE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}</a>
     		            </div>
     		        </div>
     		    </div>
@@ -36,19 +36,19 @@
     		    		        <table class="table table-bordered">
     		    		            <tbody><tr>
     		    		                <th class="table-bold-acc">{{ ('label.heading.office') | translate }}</th>
-    		    		                <td><span class="padded-td">{{ s.rule?.officeName }}</span></td>
+    		    		                <td><span class="padded-td">{{ rule?.officeName }}</span></td>
     		    		            </tr>
     		    		            <tr>
     		    		                <th class="table-bold-acc">{{ ('label.heading.description') | translate }}</th>
-    		    		                <td><span class="padded-td">{{ s.rule?.description }}</span></td>
+    		    		                <td><span class="padded-td">{{ rule?.description }}</span></td>
     		    		            </tr>
     		    		            <tr>
     		    		                <th class="table-bold-acc">{{ ('label.input.allowMultipleDebitEntries') | translate }}</th>
-    		    		                <td><span class="padded-td">{{ s.rule?.allowMultipleDebitEntries }}</span></td>
+    		    		                <td><span class="padded-td">{{ rule?.allowMultipleDebitEntries }}</span></td>
     		    		            </tr>
     		    		            <tr>
     		    		                <th class="table-bold-acc">{{ ('label.input.allowMultipleCreditEntries') | translate }}</th>
-    		    		                <td><span class="padded-td">{{ s.rule?.allowMultipleCreditEntries }}</span></td>
+    		    		                <td><span class="padded-td">{{ rule?.allowMultipleCreditEntries }}</span></td>
     		    		            </tr>
     		    		        </tbody></table>
     		    			</div>
@@ -56,25 +56,25 @@
     		    		        <table class="table table-bordered">
     		    			        <thead>
     		    			        <tr class="graybg">
-    		    			            <th *ngIf="s.rule?.debitTags">{{ ('label.heading.debittags') | translate }}</th>
-    		    			            <th *ngIf="s.rule?.debitAccounts">{{ ('label.heading.debitaccount') | translate }}</th>
-    		    			            <th *ngIf="s.rule?.creditTags">{{ ('label.heading.credittags') | translate }}</th>
-    		    			            <th *ngIf="s.rule?.creditAccounts">{{ ('label.heading.creditaccount') | translate }}</th>
+    		    			            <th *ngIf="rule?.debitTags">{{ ('label.heading.debittags') | translate }}</th>
+    		    			            <th *ngIf="rule?.debitAccounts">{{ ('label.heading.debitaccount') | translate }}</th>
+    		    			            <th *ngIf="rule?.creditTags">{{ ('label.heading.credittags') | translate }}</th>
+    		    			            <th *ngIf="rule?.creditAccounts">{{ ('label.heading.creditaccount') | translate }}</th>
     		    			        </tr>
     		    			        </thead>
     		    			        <tbody>
     		    				        <tr>
-    		    		                    <td *ngIf="s.rule?.debitTags">
-    		    			                    <p *ngFor="let debitTag of s.rule?.debitTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ debitTag?.tag?.name }}</p>
+    		    		                    <td *ngIf="rule?.debitTags">
+    		    			                    <p *ngFor="let debitTag of rule?.debitTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ debitTag?.tag?.name }}</p>
     		    		                    </td>
-    		    		                    <td *ngIf="s.rule?.debitAccounts">
-    		    			                    <p *ngFor="let dbAccount of s.rule?.debitAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ dbAccount?.name }}({{ dbAccount?.glCode }})</p>
+    		    		                    <td *ngIf="rule?.debitAccounts">
+    		    			                    <p *ngFor="let dbAccount of rule?.debitAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ dbAccount?.name }}({{ dbAccount?.glCode }})</p>
     		    		                    </td>
-    		    		                    <td *ngIf="s.rule?.creditTags">
-    		    			                    <p *ngFor="let creditTag of s.rule?.creditTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ creditTag?.tag?.name }}</p>
+    		    		                    <td *ngIf="rule?.creditTags">
+    		    			                    <p *ngFor="let creditTag of rule?.creditTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ creditTag?.tag?.name }}</p>
     		    		                    </td>
-    		    		                    <td *ngIf="s.rule?.creditAccounts">
-    		    			                    <p *ngFor="let crAccount of s.rule?.creditAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ crAccount?.name }}({{ crAccount?.glCode }})</p>
+    		    		                    <td *ngIf="rule?.creditAccounts">
+    		    			                    <p *ngFor="let crAccount of rule?.creditAccounts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ crAccount?.name }}({{ crAccount?.glCode }})</p>
     		    		                    </td>
     		    				        </tr>
     		    			        </tbody>

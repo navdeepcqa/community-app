@@ -22,20 +22,20 @@
         </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let rule of (s.rules) | ngjs:'orderBy':'name':s.reverse; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-            <td class="pointer width14" (click)="s.routeTo?.(rule.id); null">{{ rule?.name }}</td>
-            <td class="pointer width14" (click)="s.routeTo?.(rule.id); null">{{ rule?.officeName }}</td>
-            <td class="pointer width overflow" (click)="s.routeTo?.(rule.id); null"><span *ngFor="let tags of rule?.debitTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ tags?.tag?.name }}, </span></td>
-            <td class="pointer width14" (click)="s.routeTo?.(rule.id); null">{{ rule?.debitAccounts?.[0]?.name }}</td>
-            <td class="pointer width14 overflow" (click)="s.routeTo?.(rule.id); null"><span *ngFor="let tags of rule?.creditTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ tags?.tag?.name }}, </span></td>
-            <td class="pointer width14" (click)="s.routeTo?.(rule.id); null">{{ rule?.creditAccounts?.[0]?.name }}</td>
+        <tr *ngFor="let rule of (rules) | ngjs:'orderBy':'name':reverse; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <td class="pointer width14" (click)="routeTo(rule.id); null">{{ rule?.name }}</td>
+            <td class="pointer width14" (click)="routeTo(rule.id); null">{{ rule?.officeName }}</td>
+            <td class="pointer width overflow" (click)="routeTo(rule.id); null"><span *ngFor="let tags of rule?.debitTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ tags?.tag?.name }}, </span></td>
+            <td class="pointer width14" (click)="routeTo(rule.id); null">{{ rule?.debitAccounts?.[0]?.name }}</td>
+            <td class="pointer width14 overflow" (click)="routeTo(rule.id); null"><span *ngFor="let tags of rule?.creditTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ tags?.tag?.name }}, </span></td>
+            <td class="pointer width14" (click)="routeTo(rule.id); null">{{ rule?.creditAccounts?.[0]?.name }}</td>
         </tr>
         </tbody>
         <tbody><tr>
             <td colspan="5">
             </td>
             <td class="pull-right">
-                <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+                <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
             </td>
         </tr>   
     </tbody></table>

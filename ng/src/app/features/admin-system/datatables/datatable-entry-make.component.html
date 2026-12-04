@@ -42,10 +42,10 @@
                                </label>
                            </div>
                            <span [ngSwitch]="'' + (columnHeader?.columnDisplayType)">
-                               <select ng-model="formData[columnHeader.columnName]" [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODELOOKUP'" [ngModel]="(formData?.[columnHeader?.columnName]) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData[columnHeader.columnName] = $event" [compareWith]="ngjsEq">
+                               <select ng-model="formData[columnHeader.columnName]" [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODELOOKUP'" [ngModel]="(formData?.[columnHeader?.columnName]) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData[columnHeader.columnName] = $event" [compareWith]="sameOption">
                                    <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                <option *ngFor="let columnValue of columnHeader?.columnValues" [ngValue]="columnValue.id">{{ columnValue?.value }}</option></select>
-                               <select ng-model="formData[columnHeader.columnName]" [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODEVALUE'" [ngModel]="(formData?.[columnHeader?.columnName]) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData[columnHeader.columnName] = $event" [compareWith]="ngjsEq">
+                               <select ng-model="formData[columnHeader.columnName]" [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'SELECT')" *ngSwitchCase="'CODEVALUE'" [ngModel]="(formData?.[columnHeader?.columnName]) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData[columnHeader.columnName] = $event" [compareWith]="sameOption">
                                    <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                <option *ngFor="let columnValue of columnHeader?.columnValues" [ngValue]="columnValue.value">{{ columnValue?.value }}</option></select>
                            </span>

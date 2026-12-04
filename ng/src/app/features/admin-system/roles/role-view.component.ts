@@ -1,7 +1,12 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, inject, Input, viewChild, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
 import { LegacyModalService } from '../legacy-modal';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { AppNav } from '../support/app-nav';
+import { RolesApi } from './roles.api';
+
+interface PermissionGroup {
+  permissions: { code: string }[];
+}
 
 /** Route `#/admin/viewrole/:id` (S3-R001). Port of views/administration/viewrole.html + ViewRoleController.js (permission grid, edit, select all, enable/disable/delete dialogs). */
 @Component({
@@ -9,31 +14,35 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './role-view.component.html',
 })
-export class RoleViewComponent extends LegacyScreen implements OnInit {
+export class RoleViewComponent implements OnInit {
   /** Route `:id` (`$routeParams.id`). */
   @Input() id?: string;
+  private readonly api = inject(RolesApi);
+  private readonly nav = inject(AppNav);
   private readonly modal = inject(LegacyModalService);
-  private readonly deleteTpl = viewChild.required<TemplateRef<Any>>('tpl_deleterole');
-  private readonly disableTpl = viewChild.required<TemplateRef<Any>>('tpl_disablerole');
-  private readonly enableTpl = viewChild.required<TemplateRef<Any>>('tpl_enablerole');
+  private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: Record<string, () => void> }>>('tpl_deleterole');
+  private readonly disableTpl = viewChild.required<TemplateRef<{ $implicit: Record<string, () => void> }>>('tpl_disablerole');
+  private readonly enableTpl = viewChild.required<TemplateRef<{ $implicit: Record<string, () => void> }>>('tpl_enablerole');
 
-  permissions: Any = [];
-  groupings: Any[] = [];
-  formData: Any = {};
+  /** The permissions of the grouping on screen. */
+  permissions: PermissionGroup | undefined;
+  groupings: string[] = [];
+  formData: Record<string, boolean> = {};
   checkboxesChanged = false;
-  role: Any;
-  isDisabled: Any;
-  isAllFunctionsDisabled: Any;
-  previousGrouping: Any;
-  private bValuesOnly: Any[] = [];
-  private tempPermissionUIData: Any = {};
+  role: { name?: string; description?: string; disabled?: boolean } | undefined;
+  isDisabled = false;
+  isAllFunctionsDisabled: boolean | undefined = false;
+  previousGrouping: string | undefined;
+  errorDetails: unknown[] | undefined = undefined;
+  private bValuesOnly: boolean[] = [];
+  private tempPermissionUIData: Record<string, PermissionGroup> = {};
   private loaded = false;
 
   ngOnInit(): void {
-    this.resourceFactory.rolePermissionResource.get({ roleId: this.id }).subscribe((data: Any) => {
+    this.api.permissions(this.id).subscribe((data) => {
       this.role = data;
       this.isDisabled = true;
       this.isAllFunctionsDisabled = false;
@@ -57,13 +66,13 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
   // The legacy functions below are defined inside the GET callback; before the role loads they do not exist (no-ops).
   backupCheckValues(): void {
     if (!this.loaded) return;
-    for (let i = 0; i < this.permissions.permissions.length; i++) {
-      this.bValuesOnly.push(this.formData[this.permissions.permissions[i].code]);
+    for (const p of this.group().permissions) {
+      this.bValuesOnly.push(this.formData[p.code]);
     }
     this.checkboxesChanged = true;
   }
 
-  isRoleEnable(value: Any): Any {
+  isRoleEnable(value: boolean | undefined): boolean | undefined {
     return this.loaded ? value : undefined;
   }
 
@@ -75,11 +84,9 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
     const ref = this.modal.open(this.disableTpl(), {
       $implicit: {
         disableRoles: () =>
-          // $resource: a single object passed to a body (POST) action is the body; roleId/command reach the URL through
-          // the '@roleId'/'@command' defaults, exactly like the legacy call
-          this.resourceFactory.roleResource.disableRoles({}, { roleId: this.id, command: 'disable' }).subscribe(() => {
+          this.api.command(this.id, 'disable').subscribe(() => {
             ref.close('disableRoles');
-            location.href = '#/admin/roles';
+            this.nav.go('/admin/roles');
           }),
         cancelDisableRole: () => ref.dismiss('cancelDisableRole'),
       },
@@ -90,9 +97,9 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
     const ref = this.modal.open(this.enableTpl(), {
       $implicit: {
         enableRoles: () =>
-          this.resourceFactory.roleResource.enableRoles({}, { roleId: this.id, command: 'enable' }).subscribe(() => {
+          this.api.command(this.id, 'enable').subscribe(() => {
             ref.close('enableRoles');
-            location.href = '#/admin/roles';
+            this.nav.go('/admin/roles');
           }),
         cancelEnableRole: () => ref.dismiss('cancelEnableRole'),
       },
@@ -103,9 +110,9 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
     const ref = this.modal.open(this.deleteTpl(), {
       $implicit: {
         deleteRoles: () =>
-          this.resourceFactory.roleResource.deleteRoles({ roleId: this.id }).subscribe(() => {
+          this.api.delete(this.id).subscribe(() => {
             ref.close('deleteRoles');
-            location.href = '#/admin/roles';
+            this.nav.go('/admin/roles');
           }),
         cancelDeleteRole: () => ref.dismiss('cancelDeleteRole'),
       },
@@ -113,14 +120,14 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
   }
 
   cancel(): void {
-    this.bridge.reloadRoute();
+    this.nav.reload();
     this.isDisabled = true;
   }
 
   submit(): void {
     if (!this.loaded) return;
-    this.resourceFactory.rolePermissionResource.update({ roleId: this.id }, { permissions: this.formData }).subscribe(() => {
-      this.bridge.reloadRoute();
+    this.api.updatePermissions(this.id, this.formData).subscribe(() => {
+      this.nav.reload();
       // the legacy callback then calls an undefined global `backupCheckValues()` (ReferenceError after the reload is
       // scheduled); the visible outcome is the route reload
       this.checkboxesChanged = false;
@@ -131,7 +138,7 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
   showPermissions(grouping: string): void {
     if (!this.loaded) return;
     if (this.previousGrouping) {
-      this.tempPermissionUIData[this.previousGrouping] = this.permissions;
+      this.tempPermissionUIData[this.previousGrouping] = this.group();
     }
     this.permissions = this.tempPermissionUIData[grouping];
     this.previousGrouping = grouping;
@@ -145,7 +152,7 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
     return name;
   }
 
-  formatName(value: string): Any {
+  formatName(value: string | undefined): string | undefined {
     if (!this.loaded || value === undefined || value === null) {
       return undefined; // AngularJS renders nothing until the role loads
     }
@@ -163,7 +170,7 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
   selectAll(allSelected: boolean): void {
     if (!this.loaded) return;
     const checkboxes = document.getElementsByName('cp') as NodeListOf<HTMLInputElement>;
-    const perms = this.permissions.permissions;
+    const perms = this.group().permissions;
     if (allSelected == false) {
       checkboxes.forEach((c) => (c.checked = true));
       for (const p of perms) this.formData[p.code] = true;
@@ -171,7 +178,7 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
       checkboxes.forEach((c, i) => {
         if (i >= 1 || 'ALL_FUNCTIONS' != perms[0].code || !this.isAllFunctionsDisabled) c.checked = false;
       });
-      perms.forEach((p: Any, i: number) => {
+      perms.forEach((p, i) => {
         if (i >= 1 || 'ALL_FUNCTIONS' != perms[0].code || !this.isAllFunctionsDisabled) this.formData[p.code] = false;
       });
     }
@@ -180,9 +187,13 @@ export class RoleViewComponent extends LegacyScreen implements OnInit {
   restoreCheckboxes(): void {
     if (!this.loaded) return;
     for (let i = 0; i < this.bValuesOnly.length; i++) {
-      this.formData[this.permissions.permissions[i].code] = this.bValuesOnly[i];
+      this.formData[this.group().permissions[i].code] = this.bValuesOnly[i];
     }
     this.bValuesOnly.length = 0;
     this.checkboxesChanged = false;
+  }
+
+  private group(): PermissionGroup {
+    return this.permissions ?? { permissions: [] };
   }
 }

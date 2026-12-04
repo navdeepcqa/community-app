@@ -1,7 +1,14 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
 import { LegacyModalService } from '../legacy-modal';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { AppNav } from '../support/app-nav';
+import { UserPrefs, injectLegacyDate, sameOption } from '../support/shell-context';
+import { EntityMapping, EntityMappingType, Mappable, MappingApi, MappingForm } from './mapping.api';
+
+interface ConfirmDialog {
+  delete(): void;
+  cancel(): void;
+}
 
 /** Route `#/entitytoentitymapping` (S3-R032). Port of views/system/entitytoentitymapping.html + EntityToEntityMappingController.js. */
 @Component({
@@ -9,24 +16,30 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './entity-mapping.component.html',
 })
-export class EntityMappingComponent extends LegacyScreen implements OnInit {
+export class EntityMappingComponent implements OnInit {
   /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  filterText: Any;
+  filterText: string | undefined;
+  private readonly api = inject(MappingApi);
+  private readonly nav = inject(AppNav);
+  private readonly prefs = inject(UserPrefs);
+  private readonly date = injectLegacyDate();
   private readonly modal = inject(LegacyModalService);
-  private readonly deleteTpl = viewChild.required<TemplateRef<Any>>('tpl_deletemap');
-  entityMappings: Any[] = [];
-  entityMappingsList: Any;
-  formData: Any = {};
-  addFormData: Any = {};
-  editFormData: Any = {};
-  offices: Any[] = [];
-  roles: Any[] = [];
-  products: Any[] = [];
-  savingsproducts: Any[] = [];
-  charges: Any[] = [];
+  readonly sameOption = sameOption;
+  private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletemap');
+  entityMappings: EntityMappingType[] = [];
+  entityMappingsList: EntityMapping[] = [];
+  /** Filter: chosen from/to ids. */
+  formData: { selectedFromId?: number; selectedToId?: number } = {};
+  addFormData: MappingForm = {};
+  editFormData: MappingForm = {};
+  offices: Mappable[] = [];
+  roles: Mappable[] = [];
+  products: Mappable[] = [];
+  savingsproducts: Mappable[] = [];
+  charges: Mappable[] = [];
   selectedMappingType = 0;
   selectedFromId = 0;
   selectedToId = 0;
@@ -36,15 +49,15 @@ export class EntityMappingComponent extends LegacyScreen implements OnInit {
   mapId = 0;
   retrieveById = 0;
   showTableData = false;
-  relId: Any;
-  mapIdToEdit: Any;
-  entityMap: Any;
-  editMap: Any;
-  inparams: Any;
-  restrictDate: Any;
+  relId = 0;
+  mapIdToEdit: number | undefined;
+  entityMap: EntityMapping[] | undefined;
+  editMap: number | undefined;
+  errorDetails: unknown[] | undefined = undefined;
+  restrictDate: Date | undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.entityToEntityResource.getAllEntityMapping().subscribe((data: Any) => (this.entityMappings = data));
+    this.api.types().subscribe((data) => (this.entityMappings = data));
   }
 
   showFilters(id: number): void {
@@ -63,11 +76,10 @@ export class EntityMappingComponent extends LegacyScreen implements OnInit {
 
   fetchRelatedData(id: number): void {
     this.retrieveById = id;
-    const rf = this.resourceFactory;
-    const offices = () => rf.officeResource.getAllOffices().subscribe((d: Any) => (this.offices = d));
-    const loanProducts = () => rf.loanProductResource.getAllLoanProducts().subscribe((d: Any) => (this.products = d));
-    const savingsProducts = () => rf.savingsTemplateResource.get(this.inparams).subscribe((d: Any) => (this.savingsproducts = d.productOptions));
-    const roles = () => rf.roleResource.getAllRoles().subscribe((d: Any) => (this.roles = d));
+    const offices = () => this.api.offices().subscribe((d) => (this.offices = d));
+    const loanProducts = () => this.api.loanProducts().subscribe((d) => (this.products = d));
+    const savingsProducts = () => this.api.savingsProducts().subscribe((d) => (this.savingsproducts = d.productOptions));
+    const roles = () => this.api.roles().subscribe((d) => (this.roles = d));
     switch (this.retrieveById) {
       case 1:
         offices();
@@ -79,7 +91,7 @@ export class EntityMappingComponent extends LegacyScreen implements OnInit {
         break;
       case 3:
         offices();
-        rf.chargeResource.getAllCharges().subscribe((d: Any) => (this.charges = d));
+        this.api.charges().subscribe((d) => (this.charges = d));
         break;
       case 4:
         roles();
@@ -96,14 +108,14 @@ export class EntityMappingComponent extends LegacyScreen implements OnInit {
     this.hasClickedFilters = true;
     this.addScreenFilter = false;
     this.editScreenFilter = false;
-    this.selectedFromId = this.formData.selectedFromId > 0 ? this.formData.selectedFromId : 0;
-    this.selectedToId = this.formData.selectedToId > 0 ? this.formData.selectedToId : 0;
-    this.resourceFactory.entityToEntityResource
-      .getAllEntityMapping({ mappingId: this.selectedMappingType, fromId: this.selectedFromId, toId: this.selectedToId })
-      .subscribe((data: Any) => (this.entityMappingsList = data));
+    this.selectedFromId = (this.formData.selectedFromId ?? 0) > 0 ? this.formData.selectedFromId! : 0;
+    this.selectedToId = (this.formData.selectedToId ?? 0) > 0 ? this.formData.selectedToId! : 0;
+    this.api
+      .mappings(this.selectedMappingType, this.selectedFromId, this.selectedToId)
+      .subscribe((data) => (this.entityMappingsList = data));
   }
 
-  showAddScreen(selectedMappingType: Any): void {
+  showAddScreen(selectedMappingType: number): void {
     this.relId = selectedMappingType;
     this.hasClickedFilters = false;
     this.editScreenFilter = false;
@@ -113,31 +125,31 @@ export class EntityMappingComponent extends LegacyScreen implements OnInit {
     this.addFormData = {};
   }
 
-  showEditScreen(mapIdToEdit: Any, selectedMappingType: Any): void {
+  showEditScreen(mapIdToEdit: number, selectedMappingType: number): void {
     this.hasClickedFilters = false;
     this.addScreenFilter = false;
     this.editScreenFilter = true;
     this.relId = selectedMappingType;
     this.mapIdToEdit = mapIdToEdit;
-    this.resourceFactory.entityMappingResource.getEntityMapValues({ mapId: mapIdToEdit }).subscribe((data: Any) => {
+    this.api.get(mapIdToEdit).subscribe((data) => {
       this.entityMap = data;
       this.editFormData.fromId = this.entityMap[0].fromId;
       this.editFormData.toId = this.entityMap[0].toId;
       if (this.entityMap[0].startDate) {
-        this.editFormData.startDate = new Date(this.dateFilter(this.entityMap[0].startDate, this.df));
+        this.editFormData.startDate = new Date(this.date(this.entityMap[0].startDate, this.prefs.df));
       }
       if (this.entityMap[0].endDate) {
-        this.editFormData.endDate = new Date(this.dateFilter(this.entityMap[0].endDate, this.df));
+        this.editFormData.endDate = new Date(this.date(this.entityMap[0].endDate, this.prefs.df));
       }
     });
     this.fetchRelatedData(this.relId);
   }
 
-  deleteMapping(mapId: Any): void {
+  deleteMapping(mapId: number): void {
     const ref = this.modal.open(this.deleteTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.entityMappingResource.delete({ mapId }).subscribe(() => {
+          this.api.delete(mapId).subscribe(() => {
             ref.close('delete');
             this.showFilteredData();
           }),
@@ -146,29 +158,29 @@ export class EntityMappingComponent extends LegacyScreen implements OnInit {
     });
   }
 
-  submit(id: Any): void {
+  submit(id: number): void {
     this.relId = id;
-    const startDate = this.dateFilter(this.addFormData.startDate, this.df);
-    const endDate = this.dateFilter(this.addFormData.endDate, this.df);
-    this.addFormData.locale = this.localeCode;
-    this.addFormData.dateFormat = this.df;
+    const startDate = this.date(this.addFormData.startDate, this.prefs.df);
+    const endDate = this.date(this.addFormData.endDate, this.prefs.df);
+    this.addFormData.locale = this.prefs.localeCode;
+    this.addFormData.dateFormat = this.prefs.df;
     this.addFormData.startDate = startDate;
     this.addFormData.endDate = endDate;
-    this.resourceFactory.entityMappingResource.save({ mapId: this.relId }, this.addFormData).subscribe(() => this.showFilteredData());
+    this.api.create(this.relId, this.addFormData).subscribe(() => this.showFilteredData());
   }
 
-  submitEdit(editId: Any): void {
+  submitEdit(editId: number | undefined): void {
     this.editMap = editId;
-    const startDate = this.dateFilter(this.editFormData.startDate, this.df);
-    const endDate = this.dateFilter(this.editFormData.endDate, this.df);
-    this.editFormData.locale = this.localeCode;
-    this.editFormData.dateFormat = this.df;
+    const startDate = this.date(this.editFormData.startDate, this.prefs.df);
+    const endDate = this.date(this.editFormData.endDate, this.prefs.df);
+    this.editFormData.locale = this.prefs.localeCode;
+    this.editFormData.dateFormat = this.prefs.df;
     this.editFormData.startDate = startDate;
     this.editFormData.endDate = endDate;
-    this.resourceFactory.entityMappingResource.update({ mapId: this.editMap }, this.editFormData).subscribe(() => this.showFilteredData());
+    this.api.update(this.editMap, this.editFormData).subscribe(() => this.showFilteredData());
   }
 
-  routeTo(id: Any, relationId: Any): void {
-    this.location.path('/editentitymapping/' + id + '/' + relationId);
+  routeTo(id: number, relationId: number): void {
+    this.nav.go('/editentitymapping/' + id + '/' + relationId);
   }
 }

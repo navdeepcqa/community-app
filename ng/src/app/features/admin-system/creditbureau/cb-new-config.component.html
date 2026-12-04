@@ -20,7 +20,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>:&nbsp;</label>
 
                         <div class="col-sm-3">
-                            <select ng-model="creditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" required class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="ngjsEq"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
+                            <select ng-model="creditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(creditBureauId) ?? null" [ngModelOptions]="{standalone: true}" required class="form-control" (ngModelChange)="creditBureauId = $event" [compareWith]="sameOption"><option *ngIf="(creditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.creditBureauId">{{ creditbureau?.creditBureauSummary }}</option></select>
                         </div>
                         <div class="col-sm-3">
                             <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>

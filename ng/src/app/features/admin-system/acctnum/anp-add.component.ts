@@ -1,6 +1,18 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { sameOption } from '../support/shell-context';
+import { AccountNumberApi, AccountNumberForm, AccountNumberTemplate, EnumOption } from './acctnum.api';
+import { PrefixState } from './prefix-options';
+
+/** Prefix type option keys of the template, by account type id. */
+const PREFIX_OPTION_KEYS: Record<number, string> = {
+  1: 'accountType.client',
+  2: 'accountType.loan',
+  3: 'accountType.savings',
+  4: 'accountType.center',
+  5: 'accountType.group',
+};
 
 /** Route `#/addaccountnumberpreferences` (S3-R038). Port of views/system/addaccountnumberpreferences.html + AddAccountNumberPreferencesController.js. */
 @Component({
@@ -8,64 +20,44 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './anp-add.component.html',
 })
-export class AnpAddComponent extends LegacyScreen implements OnInit {
-  formData: Any = {};
+export class AnpAddComponent implements OnInit {
+  private readonly api = inject(AccountNumberApi);
+  private readonly nav = inject(AppNav);
+  readonly sameOption = sameOption;
+  readonly prefix = new PrefixState();
+  formData: AccountNumberForm = {};
   addPrefix = true;
-  data: Any;
-  accountTypeOptions: Any;
-  resourceId: Any;
+  data: AccountNumberTemplate | undefined;
+  accountTypeOptions: EnumOption[] | undefined;
+  resourceId: number | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.accountNumberTemplateResource.get().subscribe((data: Any) => {
+    this.api.template().subscribe((data) => {
       this.data = data;
       this.accountTypeOptions = data.accountTypeOptions;
     });
-    this.loadMaxLength();
+    this.prefix.loadMaxLength();
   }
 
-  getPrefixTypeOptions(accountType: Any): void {
-    const keys: Record<number, string> = {
-      1: 'accountType.client',
-      2: 'accountType.loan',
-      3: 'accountType.savings',
-      4: 'accountType.center',
-      5: 'accountType.group',
-    };
-    if (keys[accountType]) {
-      this.prefixTypeOptions = this.data.prefixTypeOptions[keys[accountType]];
+  getPrefixTypeOptions(accountType: number | undefined): void {
+    const key = accountType !== undefined ? PREFIX_OPTION_KEYS[accountType] : undefined;
+    if (key) {
+      this.prefix.prefixTypeOptions = this.data?.prefixTypeOptions[key];
     }
   }
 
   submit(): void {
-    this.resourceFactory.accountNumberResources.save({}, this.formData).subscribe((data: Any) => {
+    this.api.create(this.formData).subscribe((data) => {
       this.resourceId = data.resourceId;
-      this.location.path('/viewaccountnumberpreferences/' + this.resourceId);
+      this.nav.go('/viewaccountnumberpreferences/' + this.resourceId);
     });
-  }
-  isMaxlengthEnable: Any;
-  maxlength: Any;
-  prefixTypeOptions: Any;
-  addCharacter: Any = false;
-
-  protected loadMaxLength(): void {
-    this.resourceFactory.configurationResource.get({ id: 40 }).subscribe((data: Any) => {
-      this.isMaxlengthEnable = data.enabled;
-      this.maxlength = this.isMaxlengthEnable == true ? data.value - 1 : 8;
-    });
-  }
-
-  accountNumberPrefix(prefixType: Any): void {
-    for (const option of this.prefixTypeOptions ?? []) {
-      if (prefixType === option.id) {
-        this.addCharacter = option.value == 'PREFIX_SHORT_NAME';
-      }
-    }
   }
 
   cancel(): void {
-    this.location.path('/accountnumberpreferences');
+    this.nav.go('/accountnumberpreferences');
   }
 }

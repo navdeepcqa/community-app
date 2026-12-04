@@ -104,7 +104,7 @@
                                                 <input ng-model="column.newName" [ngModel]="column?.newName" (ngModelChange)="column.newName = $event" [ngModelOptions]="{standalone: true}" class="input-sm form-control" type="text" placeholder="{{ 'label.input.columnname' | translate }}" [class.ng-hide]="!(column?.originalName)" />
                                             </td>
                                             <td class="paddedleft0">
-                                                <select ng-model="column.type" [ngModel]="(column?.type) ?? ''" [ngModelOptions]="{standalone: true}" required="required" class="input-sm form-control" [disabled]="column?.originalName" (ngModelChange)="column.type = $event; updateDepenedencies($index)">
+                                                <select ng-model="column.type" [ngModel]="(column?.type) ?? ''" [ngModelOptions]="{standalone: true}" required="required" class="input-sm form-control" [disabled]="!!column?.originalName" (ngModelChange)="column.type = $event; updateDepenedencies($index)">
                                                     <option class="displaynone" value="">{{ 'label.selectcolumntype' | translate }}
                                                     </option>
                                                     <option value="string">{{ 'label.string' | translate }}</option>
@@ -122,10 +122,10 @@
                                                 <input ng-model="column.length" [class.ng-hide]="!(column?.type == 'string')" [ngModel]="column?.length" (ngModelChange)="column.length = $event" [ngModelOptions]="{standalone: true}" type="text" class="input-sm form-control" />
                                             </td>
                                             <td class="paddedleft0">
-                                                <select ng-model="column.code" [class.ng-hide]="!(column?.type == 'dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" [disabled]="column?.originalName" (ngModelChange)="column.code = $event" [compareWith]="ngjsEq"><option *ngIf="(column?.code) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
+                                                <select ng-model="column.code" [class.ng-hide]="!(column?.type == 'dropdown')" [ngModel]="(column?.code) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" [disabled]="!!column?.originalName" (ngModelChange)="column.code = $event" [compareWith]="sameOption"><option *ngIf="(column?.code) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
                                             </td>
                                             <td class="paddedleft0">
-                                                <select ng-model="column.newCode" [class.ng-hide]="!(column?.type == 'dropdown')" [disabled]="!column?.originalName" [ngModel]="(column?.newCode) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.newCode = $event" [compareWith]="ngjsEq"><option *ngIf="(column?.newCode) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
+                                                <select ng-model="column.newCode" [class.ng-hide]="!(column?.type == 'dropdown')" [disabled]="!column?.originalName" [ngModel]="(column?.newCode) ?? null" [ngModelOptions]="{standalone: true}" class="input-sm form-control" (ngModelChange)="column.newCode = $event" [compareWith]="sameOption"><option *ngIf="(column?.newCode) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let code of codes" [ngValue]="code.name">{{ code?.name }}</option></select>
                                             </td>
                                             <td class="paddedleft0" align="center"><a (click)="removeColumn($index); null"><i class="fa fa-times-circle fa-2x"></i></a></td>
                                         </tr>

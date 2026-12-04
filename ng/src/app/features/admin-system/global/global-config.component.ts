@@ -1,6 +1,15 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { injectFilterMemory } from '../support/shell-context';
+import { GlobalConfigApi, GlobalConfiguration } from './global.api';
+
+/** A row of the configuration list: a global configuration, or the "Is Cache Enabled" row. */
+interface ConfigRow extends GlobalConfiguration {
+  showEditvalue: boolean;
+}
+
+const CACHE_ROW = 'Is Cache Enabled';
 
 /** Route `#/global` (S3-R041). Port of views/administration/global.html + GlobalConfigurationController.js. */
 @Component({
@@ -8,56 +17,53 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './global-config.component.html',
 })
-export class GlobalConfigComponent extends LegacyScreen implements OnInit {
-  configs: Any[] = [];
+export class GlobalConfigComponent implements OnInit {
+  private readonly api = inject(GlobalConfigApi);
+  private readonly nav = inject(AppNav);
+  private readonly memory = injectFilterMemory('config');
+  configs: ConfigRow[] = [];
   readonly GlobalsPerPage = 15;
   filterText = '';
-  reverse: Any;
+  reverse = false;
+  pager = { page: 1 };
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.configurationResource.get().subscribe((data: Any) => {
+    this.api.list().subscribe((data) => {
       for (const c of data.globalConfiguration) {
-        c.showEditvalue = true;
-        this.configs.push(c);
+        this.configs.push({ ...c, showEditvalue: true });
       }
-      this.resourceFactory.cacheResource.get().subscribe((caches: Any) => {
+      this.api.caches().subscribe((caches) => {
         for (const c of caches ?? []) {
           if (c.cacheType && c.cacheType.id == 2) {
-            this.configs.push({ name: 'Is Cache Enabled', enabled: c.enabled, showEditvalue: false });
+            this.configs.push({ name: CACHE_ROW, enabled: c.enabled, showEditvalue: false });
           }
         }
       });
     });
-    if (!this.searchCriteria['config']) {
-      this.searchCriteria['config'] = null;
-      this.saveSC();
-    }
-    this.filterText = this.searchCriteria['config'] || '';
+    this.filterText = this.memory.read();
   }
 
   onFilter(): void {
-    this.searchCriteria['config'] = this.filterText;
-    this.saveSC();
+    this.memory.write(this.filterText);
   }
 
-  enable(id: Any, name: string): void {
+  enable(id: number | undefined, name: string): void {
     this.toggle(id, name, true);
   }
 
-  disable(id: Any, name: string): void {
+  disable(id: number | undefined, name: string): void {
     this.toggle(id, name, false);
   }
 
-  private toggle(id: Any, name: string, on: boolean): void {
-    if (name == 'Is Cache Enabled') {
-      this.resourceFactory.cacheResource.update({}, { cacheType: on ? 2 : 1 }).subscribe(() => this.bridge.reloadRoute());
+  private toggle(id: number | undefined, name: string, on: boolean): void {
+    if (name == CACHE_ROW) {
+      this.api.setCache(on ? 2 : 1).subscribe(() => this.nav.reload());
     } else {
-      this.resourceFactory.configurationResource
-        .update({ id }, { enabled: on ? 'true' : 'false' })
-        .subscribe(() => this.bridge.reloadRoute());
+      this.api.setEnabled(id, on).subscribe(() => this.nav.reload());
     }
   }
 }

@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { ExternalServiceProperty, ExternalServicesApi } from './external.api';
 
 /** Route `#/externalservices` (S3-R048). Port of views/administration/externalServices.html + ExternalServicesController.js. */
 @Component({
@@ -8,16 +8,17 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './ext-services.component.html',
 })
-export class ExtServicesComponent extends LegacyScreen implements OnInit {
-  S3Configs: Any[] = [];
-  SMTPConfigs: Any[] = [];
-  notification: Any[] = [];
+export class ExtServicesComponent implements OnInit {
+  private readonly api = inject(ExternalServicesApi);
+  S3Configs: ExternalServiceProperty[] = [];
+  SMTPConfigs: ExternalServiceProperty[] = [];
+  notification: ExternalServiceProperty[] = [];
 
   ngOnInit(): void {
-    const keep = (target: Any[]) => (data: Any) => {
+    const keep = (target: ExternalServiceProperty[]) => (data: ExternalServiceProperty[] | null) => {
       for (const item of data ?? []) {
         if (item != null && item.name != null && item.name !== '') {
           item.showEditvalue = true;
@@ -25,8 +26,8 @@ export class ExtServicesComponent extends LegacyScreen implements OnInit {
         }
       }
     };
-    this.resourceFactory.externalServicesS3Resource.get().subscribe(keep(this.S3Configs));
-    this.resourceFactory.externalServicesSMTPResource.get().subscribe((data: Any) => {
+    this.api.get('S3').subscribe(keep(this.S3Configs));
+    this.api.get('SMTP').subscribe((data) => {
       for (const item of data ?? []) {
         if (item.name != '') {
           item.showEditvalue = true;
@@ -34,6 +35,6 @@ export class ExtServicesComponent extends LegacyScreen implements OnInit {
         }
       }
     });
-    this.resourceFactory.externalServicesNotificationResource.get().subscribe(keep(this.notification));
+    this.api.get('NOTIFICATION').subscribe(keep(this.notification));
   }
 }

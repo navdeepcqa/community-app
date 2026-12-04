@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { Job, JobForm, JobsApi } from './jobs.api';
 
 /** Route `#/editschedulerjob/:id` (S3-R024). Port of views/system/editschedulerjob.html + EditSchedulerJobController.js. */
 @Component({
@@ -8,28 +9,29 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './job-edit.component.html',
 })
-export class JobEditComponent extends LegacyScreen implements OnInit {
+export class JobEditComponent implements OnInit {
   @Input() id?: string;
-  job: Any;
-  formData: Any = {};
+  private readonly api = inject(JobsApi);
+  private readonly nav = inject(AppNav);
+  job: Job | undefined;
+  formData: JobForm = {};
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.jobsResource.getJobDetails({ jobId: this.id }).subscribe((data: Any) => {
+    this.api.get(this.id).subscribe((data) => {
       this.job = data;
       this.formData = { displayName: data.displayName, cronExpression: data.cronExpression, active: data.active };
     });
   }
 
   cancel(): void {
-    this.location.path('/viewschedulerjob/' + this.id);
+    this.nav.go('/viewschedulerjob/' + this.id);
   }
 
   submit(): void {
-    this.resourceFactory.jobsResource.update({ jobId: this.id }, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewschedulerjob/' + data.resourceId);
-    });
+    this.api.update(this.id, this.formData).subscribe((data) => this.nav.go('/viewschedulerjob/' + data.resourceId));
   }
 }

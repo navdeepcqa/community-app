@@ -29,12 +29,12 @@
                                         </td>
                                         <td class="width20 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.reporttype' | translate }}&nbsp;<span class="required">*</span></label>
-                                            <select ng-model="formData.reportType" id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.reportType) == null" [ngValue]="null" legacyUnknown></option>
+                                            <select ng-model="formData.reportType" id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="sameOption"><option *ngIf="(formData?.reportType) == null" [ngValue]="null" legacyUnknown></option>
                                             <option *ngFor="let reportType of reportdetail?.allowedReportTypes" [ngValue]="reportType">{{ reportType }}</option></select>
                                         </td>
                                         <td class="width20 paddedbottom10">
                                             <label class="control-label">{{ 'label.input.reportsubtype' | translate }}&nbsp;</label>
-                                            <select ng-model="formData.reportSubType" id="reportSubType" [ngModel]="(formData?.reportSubType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportSubType = $event" [compareWith]="ngjsEq">
+                                            <select ng-model="formData.reportSubType" id="reportSubType" [ngModel]="(formData?.reportSubType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportSubType = $event" [compareWith]="sameOption">
                                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                             <option *ngFor="let reportSubType of reportdetail?.allowedReportSubTypes" [ngValue]="reportSubType">{{ reportSubType }}</option></select>
                                         </td>

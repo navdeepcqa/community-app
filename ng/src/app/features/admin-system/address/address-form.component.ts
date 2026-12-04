@@ -1,92 +1,68 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { sameOption } from '../support/shell-context';
+import { AddressFieldFlags, AddressFields } from './address-fields';
+import { AddressApi, AddressForm, AddressTypeParam, CodeOption } from './address.api';
 
-/** Route `#/address/:id` (S3-R053). Port of views/administration/AddressForm.html + AddressFormController.js. */
+/** Route `#/address/:id` (S3-R053, add a client address). Port of views/administration/AddressForm.html + AddressFormController.js. */
 @Component({
   selector: 'mifos-address-form',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './address-form.component.html',
 })
-export class AddressFormComponent extends LegacyScreen implements OnInit {
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  longitude: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  addressLine2: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  countyDistrict: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  city: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  countryId: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  postalCode: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  addressLine3: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  townVillage: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  addressType: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  latitude: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  street: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  stateProvinceId: Any;
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  addressLine1: Any;
+export class AddressFormComponent implements OnInit {
+  /** Route `:id` (client id). */
   @Input() id?: string;
+  private readonly api = inject(AddressApi);
+  private readonly nav = inject(AppNav);
+  readonly sameOption = sameOption;
+  readonly fields = new AddressFields();
+  formData: AddressForm = {};
+  /** The chosen address type (`{}` until chosen, as in the legacy controller). */
+  addressTypeId: AddressTypeParam = {};
+  editable = false;
+  errorDetails: unknown[] | undefined = undefined;
+
+  get enabled(): AddressFieldFlags {
+    return this.fields.enabled;
+  }
+  get addressTypes(): CodeOption[] {
+    return this.fields.addressTypes;
+  }
+  get countryOptions(): CodeOption[] {
+    return this.fields.countryOptions;
+  }
+  get stateOptions(): CodeOption[] {
+    return this.fields.stateOptions;
+  }
+
+  /** The address type select shows AngularJS's unknown option while the model matches no option. */
+  isUnknownType(): boolean {
+    return this.addressTypeId == null || !(this.addressTypes || []).includes(this.addressTypeId as CodeOption);
+  }
 
   ngOnInit(): void {
-    this.loadFieldConfiguration();
+    this.fields.load();
   }
 
   routeTo(): void {
-    this.location.path('/viewclient/' + this.id);
+    this.nav.go('/viewclient/' + this.id);
   }
 
-  isEditRequired(addType: Any): void {
-    this.resourceFactory.clientAddress.get({ type: addType, clientId: this.id, status: true }).subscribe((data: Any) => {
-      this.editable = !!data[0];
-    });
+  isEditRequired(addType: AddressTypeParam): void {
+    this.api.list(this.id, addType, true).subscribe((data) => (this.editable = !!data[0]));
   }
 
   updateaddress(): void {
     this.formData.locale = 'en';
-    this.resourceFactory.clientAddress
-      .put({ clientId: this.id, type: this.addressTypeId }, this.formData)
-      .subscribe(() => this.location.path('/viewclient/' + this.id));
+    this.api.update(this.id, this.addressTypeId, this.formData).subscribe(() => this.nav.go('/viewclient/' + this.id));
   }
 
   submit(): void {
-    this.resourceFactory.clientAddress
-      .save({ clientId: this.id, type: this.addressTypeId }, this.formData)
-      .subscribe(() => this.location.path('/viewclient/' + this.id));
-  }
-  formData: Any = {};
-  addressTypes: Any[] = [];
-  countryOptions: Any[] = [];
-  stateOptions: Any[] = [];
-  addressTypeId: Any = {};
-  editable = false;
-
-  /** `$scope.<field> = is_enabled` for each configured address field (the legacy code used eval). */
-  protected loadFieldConfiguration(): void {
-    this.resourceFactory.clientaddressFields.get().subscribe((data: Any) => {
-      this.addressTypes = data.addressTypeIdOptions;
-      this.countryOptions = data.countryIdOptions;
-      this.stateOptions = data.stateProvinceIdOptions;
-    });
-    this.resourceFactory.addressFieldConfiguration.get({ entity: 'ADDRESS' }).subscribe((data: Any) => {
-      for (const f of data ?? []) {
-        const enabled = f.is_enabled === undefined ? f.isEnabled : f.is_enabled;
-        if (/^[A-Za-z_$][\w$]*$/.test(f.field)) {
-          (this as Any)[f.field] = enabled;
-        }
-      }
-    });
+    this.api.create(this.id, this.addressTypeId, this.formData).subscribe(() => this.nav.go('/viewclient/' + this.id));
   }
 }

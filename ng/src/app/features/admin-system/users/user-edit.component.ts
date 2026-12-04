@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit, Input } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { sameOption } from '../support/shell-context';
+import { RolePicker } from './user-roles';
+import { IdName, Staff, UserForm, UsersApi } from './users.api';
 
 /** Route `#/edituser/:id` (S3-R012). Port of views/administration/edituser.html + EditUserController.js. */
 @Component({
@@ -8,66 +11,25 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './user-edit.component.html',
 })
-export class UserEditComponent extends LegacyScreen implements OnInit {
-  /** Route `:id` (`$routeParams.id`). */
+export class UserEditComponent implements OnInit {
+  /** Route `:id`. */
   @Input() id?: string;
-  formData: Any = { roles: [] };
-  offices: Any[] = [];
-  user: Any = [];
-  userId: Any;
-  available: Any[] = [];
-  selected: Any[] = [];
-  selectedRoles: Any[] = [];
-  availableRoles: Any[] = [];
-  staffs: Any;
+  private readonly api = inject(UsersApi);
+  private readonly nav = inject(AppNav);
+  readonly sameOption = sameOption;
 
-  addRole(): void {
-    for (const i in this.available) {
-      for (const j in this.availableRoles) {
-        if (this.availableRoles[j].id == this.available[i]) {
-          this.selectedRoles.push({ id: this.available[i], name: this.availableRoles[j].name });
-          this.availableRoles.splice(+j, 1);
-        }
-      }
-    }
-    for (const i in this.available) {
-      for (const j in this.selectedRoles) {
-        if (this.selectedRoles[j].id == this.available[i]) {
-          this.available.splice(+i, 1);
-        }
-      }
-    }
-  }
-
-  removeRole(): void {
-    for (const i in this.selected) {
-      for (const j in this.selectedRoles) {
-        if (this.selectedRoles[j].id == this.selected[i]) {
-          this.availableRoles.push({ id: this.selected[i], name: this.selectedRoles[j].name });
-          this.selectedRoles.splice(+j, 1);
-        }
-      }
-    }
-    for (const i in this.selected) {
-      for (const j in this.availableRoles) {
-        if (this.availableRoles[j].id == this.selected[i]) {
-          this.selected.splice(+i, 1);
-        }
-      }
-    }
-  }
-
-  getOfficeStaff(): void {
-    this.resourceFactory.employeeResource
-      .getAllEmployees({ officeId: this.formData.officeId })
-      .subscribe((data: Any) => (this.staffs = data));
-  }
+  formData: UserForm = { roles: [] };
+  offices: IdName[] = [];
+  userId: number | undefined;
+  readonly roles = new RolePicker();
+  staffs: Staff[] | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.userListResource.get({ userId: this.id, template: 'true' }).subscribe((data: Any) => {
+    this.api.get(this.id, true).subscribe((data) => {
       this.formData.username = data.username;
       this.formData.firstname = data.firstname;
       this.formData.lastname = data.lastname;
@@ -77,20 +39,22 @@ export class UserEditComponent extends LegacyScreen implements OnInit {
       if (data.staff) {
         this.formData.staffId = data.staff.id;
       }
-      this.selectedRoles = data.selectedRoles;
-      this.availableRoles = data.availableRoles;
+      this.roles.selectedRoles = data.selectedRoles ?? [];
+      this.roles.availableRoles = data.availableRoles ?? [];
       this.userId = data.id;
-      this.offices = data.allowedOffices;
+      this.offices = data.allowedOffices ?? [];
       this.formData.passwordNeverExpires = data.passwordNeverExpires;
     });
   }
 
+  getOfficeStaff(): void {
+    this.api.staffOfOffice(this.formData.officeId).subscribe((data) => (this.staffs = data));
+  }
+
   submit(): void {
-    for (const i in this.selectedRoles) {
-      this.formData.roles.push(this.selectedRoles[i].id);
+    for (const role of this.roles.selectedRoles) {
+      this.formData.roles.push(role.id);
     }
-    this.resourceFactory.userListResource.update({ userId: this.userId }, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewuser/' + data.resourceId);
-    });
+    this.api.update(this.userId, this.formData).subscribe((data) => this.nav.go('/viewuser/' + data.resourceId));
   }
 }

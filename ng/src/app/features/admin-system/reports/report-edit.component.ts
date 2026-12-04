@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { NgForm } from '@angular/forms';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { sameOption } from '../support/shell-context';
+import { Report, ReportForm, ReportParameter, ReportsApi } from './reports.api';
 
 /** Route `#/editreport/:id` (S3-R036). Port of views/system/editreport.html + EditReportController.js. */
 @Component({
@@ -8,53 +11,58 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './report-edit.component.html',
 })
-export class ReportEditComponent extends LegacyScreen implements OnInit {
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  createreportrform: Any;
+export class ReportEditComponent implements OnInit {
   @Input() id?: string;
-  formData: Any = {};
-  reportdetail: Any;
-  disableFields: Any;
-  allowedParameterId: Any;
-  temp: Any;
+  private readonly api = inject(ReportsApi);
+  private readonly nav = inject(AppNav);
+  readonly sameOption = sameOption;
+  formData: ReportForm = {};
+  /** Read by the template (a form name that does not exist): no message, as on the baseline. */
+  createreportrform: NgForm | undefined;
+  reportdetail: Report = {};
+  disableFields = false;
+  allowedParameterId: number | string | undefined;
+  /** The legacy controller sends this (never set) as the parameters of a core report. */
+  temp: ReportParameter[] | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.reportsResource.getReportDetails({ id: this.id, template: 'true' }).subscribe((data: Any) => {
+    this.api.get(this.id, true).subscribe((data) => {
       this.reportdetail = data;
-      this.reportdetail.reportParameters = data.reportParameters || [];
+      data.reportParameters = data.reportParameters || [];
       this.formData.useReport = data.useReport;
       this.formData.reportType = data.reportType;
-      this.disableFields = this.reportdetail.coreReport == true;
+      this.disableFields = data.coreReport == true;
     });
   }
 
-  parameterSelected(allowedParameterId: Any): void {
-    for (const p of this.reportdetail.allowedParameters) {
+  parameterSelected(allowedParameterId: number | string | undefined): void {
+    for (const p of this.reportdetail?.allowedParameters ?? []) {
       if (p.id == allowedParameterId) {
-        this.reportdetail.reportParameters.push({ parameterId: allowedParameterId, id: '', parameterName: p.parameterName });
+        this.reportdetail.reportParameters?.push({ parameterId: allowedParameterId, id: '', parameterName: p.parameterName });
       }
     }
     this.allowedParameterId = '';
   }
 
   deleteParameter(index: number): void {
-    this.reportdetail.reportParameters.splice(index, 1);
+    this.reportdetail?.reportParameters?.splice(index, 1);
   }
 
   submit(): void {
-    if (this.reportdetail.coreReport === true) {
+    const d = this.reportdetail;
+    if (d.coreReport === true) {
       this.formData.reportParameters = this.temp;
-      this.formData.useReport = this.reportdetail.useReport;
+      this.formData.useReport = d.useReport;
     } else {
-      this.temp = deepCopy(this.reportdetail.reportParameters);
-      this.reportdetail.reportParameters = this.temp;
+      this.temp = structuredClone(d.reportParameters ?? []);
+      d.reportParameters = this.temp;
       for (const t of this.temp) {
         delete t.parameterName;
       }
-      const d = this.reportdetail;
       this.formData = {
         reportName: d.reportName,
         reportType: d.reportType,
@@ -66,21 +74,6 @@ export class ReportEditComponent extends LegacyScreen implements OnInit {
         reportParameters: d.reportParameters,
       };
     }
-    this.resourceFactory.reportsResource.update({ id: this.id }, this.formData).subscribe((data: Any) => {
-      this.location.path('/system/viewreport/' + data.resourceId);
-    });
+    this.api.update(this.id, this.formData).subscribe((data) => this.nav.go('/system/viewreport/' + data.resourceId));
   }
-}
-
-/** The legacy `deepCopy` (arrays and plain objects, recursively). */
-function deepCopy(obj: Any): Any {
-  if (Array.isArray(obj)) {
-    return obj.map((x) => deepCopy(x));
-  }
-  if (obj && typeof obj === 'object') {
-    const out: Any = {};
-    for (const k in obj) out[k] = deepCopy(obj[k]);
-    return out;
-  }
-  return obj;
 }

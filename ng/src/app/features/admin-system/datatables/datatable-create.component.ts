@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { Code, CodesApi } from '../codes/codes.api';
+import { AppNav } from '../support/app-nav';
+import { sameOption } from '../support/shell-context';
+import { ColumnForm, DatatableForm, DatatablesApi } from './datatables.api';
 
 /** Route `#/createdatatable` (S3-R016). Port of views/system/createdatatable.html + CreateDataTableController.js. */
 @Component({
@@ -8,21 +11,27 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './datatable-create.component.html',
 })
-export class DatatableCreateComponent extends LegacyScreen implements OnInit {
-  columns: Any[] = [];
+export class DatatableCreateComponent implements OnInit {
+  private readonly api = inject(DatatablesApi);
+  private readonly codesApi = inject(CodesApi);
+  private readonly nav = inject(AppNav);
+  readonly sameOption = sameOption;
+  columns: ColumnForm[] = [];
   columnnameerror = false;
   columntypeerror = false;
   showLegalForm = false;
-  datatableTemplate: Any = {};
+  datatableTemplate: { columnName?: string; columnType?: string } = {};
   labelerror = 'requiredfield';
-  codes: Any;
-  formData: Any = {};
+  codes: Code[] | undefined;
+  formData: DatatableForm = {};
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show API errors. */
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.codeResources.getAllCodes({}).subscribe((data: Any) => (this.codes = data));
+    this.codesApi.list().subscribe((data) => (this.codes = data));
   }
 
   addColumn(): void {
@@ -56,7 +65,7 @@ export class DatatableCreateComponent extends LegacyScreen implements OnInit {
     }
   }
 
-  legalFormChange(apptableName: string): void {
+  legalFormChange(apptableName: string | undefined): void {
     this.showLegalForm = apptableName == 'm_client';
   }
 
@@ -67,9 +76,7 @@ export class DatatableCreateComponent extends LegacyScreen implements OnInit {
       this.errorDetails = undefined;
       this.formData.multiRow = this.formData.multiRow || false;
       this.formData.columns = this.columns;
-      this.resourceFactory.DataTablesResource.save({}, this.formData).subscribe((data: Any) => {
-        this.location.path('/viewdatatable/' + data.resourceIdentifier);
-      });
+      this.api.create(this.formData).subscribe((data) => this.nav.go('/viewdatatable/' + data.resourceIdentifier));
     }
   }
 }

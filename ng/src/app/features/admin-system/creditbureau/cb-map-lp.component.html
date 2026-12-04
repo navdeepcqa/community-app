@@ -23,7 +23,7 @@
                     <i class="icon-question-sign" title="{{ 'label.tooltip.product' | translate }}"></i>
                 </div>
                 <div class="col-sm-3">
-                    <select ng-model="formData.loanProductId" chosen="lps" [mifosChosen]="lps" id="lp" [ngModel]="(formData?.loanProductId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.loanProductId = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.loanProductId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let lp of lps" [ngValue]="lp.loanProductId">{{ lp?.loanProductName }}</option></select>
+                    <select ng-model="formData.loanProductId" chosen="lps" [mifosChosen]="lps" id="lp" [ngModel]="(formData?.loanProductId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.loanProductId = $event" [compareWith]="sameOption"><option *ngIf="(formData?.loanProductId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let lp of lps" [ngValue]="lp.loanProductId">{{ lp?.loanProductName }}</option></select>
                 </div>
             </div>
 
@@ -31,7 +31,7 @@
             <div class="form-group">
                 <label class="control-label col-sm-2" for="orgcreditbureau">{{ 'label.input.creditbureau' | translate }}</label>
                 <div class="col-sm-3">
-                    <select ng-model="organisationCreditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(organisationCreditBureauId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="organisationCreditBureauId = $event" [compareWith]="ngjsEq"><option *ngIf="(organisationCreditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.organisationCreditBureauId">{{ creditbureau?.alias }}</option></select>
+                    <select ng-model="organisationCreditBureauId" chosen="creditbureaus" [mifosChosen]="creditbureaus" id="orgcreditbureau" [ngModel]="(organisationCreditBureauId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="organisationCreditBureauId = $event" [compareWith]="sameOption"><option *ngIf="(organisationCreditBureauId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let creditbureau of creditbureaus" [ngValue]="creditbureau.organisationCreditBureauId">{{ creditbureau?.alias }}</option></select>
                 </div>
             </div>
 
@@ -58,7 +58,7 @@
                     <input ng-model="formData.stalePeriod" type="text" id="stale" name="stale" [ngModel]="formData?.stalePeriod" (ngModelChange)="formData.stalePeriod = $event" class="form-control" required late-Validate />
                 </div>
                 <div class="col-sm-2">
-                    <mifos-form-validate [control]="stale?.controls?.['stale']" [submitted]="stale?.submitted"></mifos-form-validate>
+                    <mifos-form-validate [control]="stale?.controls?.['stale'] ?? null" [submitted]="!!stale?.submitted"></mifos-form-validate>
                 </div>
             </div>
 

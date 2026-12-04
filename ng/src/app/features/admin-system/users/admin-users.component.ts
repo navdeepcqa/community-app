@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppUser, UsersApi } from './users.api';
 
 /** Route `#/admin/users` (S3-R005). Port of views/administration/users.html + UserController.js. */
 @Component({
@@ -8,20 +8,19 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './admin-users.component.html',
 })
-export class AdminUsersComponent extends LegacyScreen implements OnInit {
-  users: Any[] = [];
+export class AdminUsersComponent implements OnInit {
+  private readonly api = inject(UsersApi);
+  users: AppUser[] = [];
 
   ngOnInit(): void {
-    this.resourceFactory.userResource
-      .getAllUsers({ fields: 'id,firstname,lastname,username,officeName' })
-      .subscribe((data: Any) => (this.users = data));
+    this.api.list('id,firstname,lastname,username,officeName').subscribe((data) => (this.users = data));
   }
 
-  /** `scope.$broadcast('OpenUserFormDialog')`: no listener exists in the legacy app either. */
+  /** The legacy controller broadcast `OpenUserFormDialog`, which nothing listens to: clicking does nothing. */
   newUserFormDialog(): void {
-    this.bridge.broadcast('OpenUserFormDialog', { title: 'New User' });
+    // intentionally empty (baseline parity)
   }
 }

@@ -29,11 +29,11 @@
                     <div class="form-group" [class.ng-hide]="!(addPrefix)">
                         <label class="control-label col-sm-2">{{ 'label.input.prefixField' | translate }}</label>
                         <div class="col-sm-3">
-                            <select ng-model="formData.prefixType" chosen="prefixTypeOptions" [mifosChosen]="prefixTypeOptions" id="prefixType" [ngModel]="(formData?.prefixType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.prefixType = $event; accountNumberPrefix(formData.prefixType)" [compareWith]="ngjsEq"><option *ngIf="(formData?.prefixType) == null" [ngValue]="null" legacyUnknown></option>
-                            <option *ngFor="let accountNumberPrefixType of prefixTypeOptions" [ngValue]="accountNumberPrefixType.id">{{ accountNumberPrefixType?.value }}</option></select>
+                            <select ng-model="formData.prefixType" chosen="prefixTypeOptions" [mifosChosen]="prefix.prefixTypeOptions" id="prefixType" [ngModel]="(formData?.prefixType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.prefixType = $event; prefix.accountNumberPrefix(formData.prefixType)" [compareWith]="sameOption"><option *ngIf="(formData?.prefixType) == null" [ngValue]="null" legacyUnknown></option>
+                            <option *ngFor="let accountNumberPrefixType of prefix.prefixTypeOptions" [ngValue]="accountNumberPrefixType.id">{{ accountNumberPrefixType?.value }}</option></select>
                         </div>
-                        <div class="col-sm-3" [class.ng-hide]="!(addCharacter)">
-                            <input ng-model="formData.prefixCharacter" type="text" name="prefixCharacter" [ngModel]="formData?.prefixCharacter" (ngModelChange)="formData.prefixCharacter = $event" [ngjsMaxlength]="maxlength" />
+                        <div class="col-sm-3" [class.ng-hide]="!(prefix.addCharacter)">
+                            <input ng-model="formData.prefixCharacter" type="text" name="prefixCharacter" [ngModel]="formData?.prefixCharacter" (ngModelChange)="formData.prefixCharacter = $event" [mifosMaxLength]="prefix.maxlength" />
                             <span style="color:red" [class.ng-hide]="!(editprefform?.controls?.['prefixCharacter']?.errors?.['maxlength'])">Prefix should NOT EXCEED length of the Account Number Length</span>
                         </div>
                     </div>

@@ -16,7 +16,7 @@
                         <label class="control-label col-sm-2">{{ 'label.input.accountType' | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select ng-model="formData.accountType" chosen="accountTypeOptions" [mifosChosen]="accountTypeOptions" id="accountType" [ngModel]="(formData?.accountType) ?? null" name="accountType" class="form-control" (ngModelChange)="formData.accountType = $event; getPrefixTypeOptions(formData.accountType)" required late-validate [compareWith]="ngjsEq">
+                            <select ng-model="formData.accountType" chosen="accountTypeOptions" [mifosChosen]="accountTypeOptions" id="accountType" [ngModel]="(formData?.accountType) ?? null" name="accountType" class="form-control" (ngModelChange)="formData.accountType = $event; getPrefixTypeOptions(formData.accountType)" required late-validate [compareWith]="sameOption">
                                     <option [ngValue]="null">--{{ 'label.menu.selectAccountType' | translate }}--</option>
                             <option *ngFor="let accountType of accountTypeOptions" [ngValue]="accountType.id">{{ accountType?.value }}</option></select>
                             <mifos-form-validate [control]="addprefform?.controls?.['accountType']" [submitted]="addprefform?.submitted"></mifos-form-validate>
@@ -33,12 +33,12 @@
                         <label class="control-label col-sm-2">{{ 'label.input.prefixField' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <select ng-model="formData.prefixType" chosen="prefixTypeOptions" [mifosChosen]="prefixTypeOptions" id="accountNumberPrefixType" [ngModel]="(formData?.prefixType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.prefixType = $event; accountNumberPrefix(formData.prefixType)" [compareWith]="ngjsEq">
+                            <select ng-model="formData.prefixType" chosen="prefixTypeOptions" [mifosChosen]="prefix.prefixTypeOptions" id="accountNumberPrefixType" [ngModel]="(formData?.prefixType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.prefixType = $event; prefix.accountNumberPrefix(formData.prefixType)" [compareWith]="sameOption">
                                 <option [ngValue]="null">--{{ 'label.menu.selectPrefixField' | translate }}--</option>
-                            <option *ngFor="let accountNumberPrefixType of prefixTypeOptions" [ngValue]="accountNumberPrefixType.id">{{ accountNumberPrefixType?.value }}</option></select>
+                            <option *ngFor="let accountNumberPrefixType of prefix.prefixTypeOptions" [ngValue]="accountNumberPrefixType.id">{{ accountNumberPrefixType?.value }}</option></select>
                         </div>
-                        <div class="col-sm-3" [class.ng-hide]="!(addCharacter)">
-                            <input ng-model="formData.prefixCharacter" type="text" name="prefixCharacter" [ngModel]="formData?.prefixCharacter" (ngModelChange)="formData.prefixCharacter = $event" [ngjsMaxlength]="maxlength" />
+                        <div class="col-sm-3" [class.ng-hide]="!(prefix.addCharacter)">
+                            <input ng-model="formData.prefixCharacter" type="text" name="prefixCharacter" [ngModel]="formData?.prefixCharacter" (ngModelChange)="formData.prefixCharacter = $event" [mifosMaxLength]="prefix.maxlength" />
                             <span style="color:red" [class.ng-hide]="!(addprefform?.controls?.['prefixCharacter']?.errors?.['maxlength'])">Prefix should NOT EXCEED length of the Account Number Length</span>
                         </div>
                     </div>

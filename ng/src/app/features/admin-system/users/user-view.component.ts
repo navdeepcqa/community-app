@@ -1,7 +1,19 @@
-import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, Input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
 import { LegacyModalService } from '../legacy-modal';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { AppNav } from '../support/app-nav';
+import { injectShell } from '../support/shell-context';
+import { AppUser, UserForm, UsersApi } from './users.api';
+
+interface PasswordDialog {
+  save(): void;
+  cancel(): void;
+}
+
+interface DeleteDialog {
+  delete(): void;
+  cancel(): void;
+}
 
 /** Route `#/viewuser/:id` (S3-R011). Port of views/administration/viewuser.html + ViewUserController.js. */
 @Component({
@@ -9,34 +21,38 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './user-view.component.html',
 })
-export class UserViewComponent extends LegacyScreen implements OnInit {
-  /** Route `:id` (`$routeParams.id`). */
+export class UserViewComponent implements OnInit {
+  /** Route `:id`. */
   @Input() id?: string;
+  private readonly api = inject(UsersApi);
+  private readonly nav = inject(AppNav);
   private readonly modal = inject(LegacyModalService);
-  private readonly passwordTpl = viewChild.required<TemplateRef<Any>>('tpl_password');
-  private readonly deleteTpl = viewChild.required<TemplateRef<Any>>('tpl_deleteuser');
+  private readonly shell = injectShell();
+  private readonly passwordTpl = viewChild.required<TemplateRef<{ $implicit: PasswordDialog }>>('tpl_password');
+  private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: DeleteDialog }>>('tpl_deleteuser');
 
-  user: Any = [];
-  formData: Any = {};
+  user: Partial<AppUser> = {};
+  formData: Partial<UserForm> = {};
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.userListResource.get({ userId: this.id }).subscribe((data: Any) => (this.user = data));
+    this.api.get(this.id).subscribe((data) => (this.user = data));
   }
 
+  /** Change password: signing out when the signed-in user changed their own password. */
   open(): void {
     const ref = this.modal.open(this.passwordTpl(), {
       $implicit: {
         save: () =>
-          this.resourceFactory.userListResource.update({ userId: this.id }, this.formData).subscribe((data: Any) => {
+          this.api.update(this.id, this.formData).subscribe((data) => {
             ref.close('activate');
-            const main = this.mainScope();
-            if (data.resourceId == main?.currentSession?.user?.userId) {
-              main?.logout?.();
+            if (data.resourceId == this.shell?.currentSession?.user?.userId) {
+              this.shell?.logout?.();
             } else {
-              this.bridge.reloadRoute();
+              this.nav.reload();
             }
           }),
         cancel: () => ref.dismiss('cancel'),
@@ -48,9 +64,9 @@ export class UserViewComponent extends LegacyScreen implements OnInit {
     const ref = this.modal.open(this.deleteTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.userListResource.delete({ userId: this.id }, {}).subscribe(() => {
+          this.api.delete(this.id).subscribe(() => {
             ref.close('delete');
-            this.location.path('/users');
+            this.nav.go('/users');
           }),
         cancel: () => ref.dismiss('cancel'),
       },

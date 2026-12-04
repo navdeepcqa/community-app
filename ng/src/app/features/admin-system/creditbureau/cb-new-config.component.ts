@@ -1,51 +1,48 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { sameOption } from '../support/shell-context';
+import { CreditBureau, CreditBureauApi } from './creditbureau.api';
 
-/** Route `#/externalservicesCB/CreditBureau/newconfiguration/` (S3-R058). Port of views/administration/addNewCreditBureauConfiguration.html + AddNewCreditBureauConfigurationController.js. */
+/**
+ * Route `#/externalservicesCB/CreditBureau/newconfiguration/` (S3-R058). Port of
+ * views/administration/addNewCreditBureauConfiguration.html + AddNewCreditBureauConfigurationController.js. The legacy
+ * view nests `CreditBureauConfigurationController` on the form: it loads the credit bureaus, and the form's
+ * Submit/Cancel are that controller's.
+ */
 @Component({
   selector: 'mifos-cb-new-config',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './cb-new-config.component.html',
 })
-export class CbNewConfigComponent extends LegacyScreen implements OnInit {
+export class CbNewConfigComponent implements OnInit {
   @Input() creditbureauId?: string;
-  bureauId: Any;
-  formdata: Any = {};
-  creditBureauId: Any;
+  private readonly api = inject(CreditBureauApi);
+  private readonly nav = inject(AppNav);
+  readonly sameOption = sameOption;
+  bureauId: string | undefined;
+  formdata: { configkey?: string; value?: string; description?: string } = {};
+  creditBureauId: number | undefined;
+  creditbureaus: CreditBureau[] | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
-  creditbureaus: Any;
-  creditbureauname: Any;
-
-  /**
-   * The legacy view nests `ng-controller="CreditBureauConfigurationController"` on the form: it loads the credit
-   * bureau template, and the form's Submit/Cancel are that controller's (outer `addConfig` stays reachable).
-   */
   ngOnInit(): void {
     this.bureauId = this.creditbureauId;
-    this.resourceFactory.creditBureauTemplate.get().subscribe((data: Any) => {
-      this.creditbureaus = data;
-      this.creditbureauname = this.creditbureaus.creditBureauName;
-    });
+    this.api.bureaus().subscribe((data) => (this.creditbureaus = data));
   }
 
   submit(): void {
-    this.location.path('/externalservicesCB/CreditBureau/editconfiguration/' + this.creditBureauId);
+    this.nav.go('/externalservicesCB/CreditBureau/editconfiguration/' + this.creditBureauId);
   }
 
-  addConfig(creditBureauId: Any): void {
-    this.resourceFactory.addCreditBureauConfiguration.post({ creditBureauId }, this.formdata).subscribe();
+  addConfig(creditBureauId: number | undefined): void {
+    this.api.addConfiguration(creditBureauId, this.formdata).subscribe();
   }
 
-  /** inner CreditBureauConfigurationController.cancel */
   cancel(): void {
-    this.location.path('/externalservicesCB/CreditBureau');
-  }
-
-  add(): void {
-    this.location.path('externalservicesCB/CreditBureau/configuration/addnewconfig');
+    this.nav.go('/externalservicesCB/CreditBureau');
   }
 }

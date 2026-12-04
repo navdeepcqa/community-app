@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { ExternalServiceProperty, ExternalServicesApi } from './external.api';
 
 /** Route `#/externalservices/:externalServicesType` (S3-R049). Port of views/administration/viewExternalServicesConfiguration.html + ViewExternalServicesController.js. */
 @Component({
@@ -8,15 +9,17 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './ext-service-view.component.html',
 })
-export class ExtServiceViewComponent extends LegacyScreen implements OnInit {
+export class ExtServiceViewComponent implements OnInit {
   @Input() externalServicesType?: string;
-  Configs: Any[] = [];
+  private readonly api = inject(ExternalServicesApi);
+  private readonly nav = inject(AppNav);
+  Configs: ExternalServiceProperty[] = [];
 
   ngOnInit(): void {
-    this.resourceFactory.externalServicesResource.get({ id: this.externalServicesType }).subscribe((data: Any) => {
+    this.api.get(this.externalServicesType).subscribe((data) => {
       for (const item of data ?? []) {
         if (item != null && item.name != null && item.name !== '') {
           this.Configs.push(item);
@@ -26,6 +29,6 @@ export class ExtServiceViewComponent extends LegacyScreen implements OnInit {
   }
 
   cancel(): void {
-    this.location.path('/externalservices');
+    this.nav.go('/externalservices');
   }
 }

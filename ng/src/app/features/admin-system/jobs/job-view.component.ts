@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { Job, JobsApi } from './jobs.api';
 
 /** Route `#/viewschedulerjob/:id` (S3-R023). Port of views/system/viewschedulerjob.html + ViewSchedulerJobController.js. */
 @Component({
@@ -8,14 +8,15 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './job-view.component.html',
 })
-export class JobViewComponent extends LegacyScreen implements OnInit {
+export class JobViewComponent implements OnInit {
   @Input() id?: string;
-  job: Any;
+  private readonly api = inject(JobsApi);
+  job: Job | undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.jobsResource.getJobDetails({ jobId: this.id }).subscribe((data: Any) => (this.job = data));
+    this.api.get(this.id).subscribe((data) => (this.job = data));
   }
 }

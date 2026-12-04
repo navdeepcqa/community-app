@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppNav } from '../support/app-nav';
+import { RolesApi } from './roles.api';
 
 /** Route `#/admin/addrole` (S3-R003). Port of views/administration/addrole.html + CreateRoleController.js. */
 @Component({
@@ -8,15 +9,16 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './role-create.component.html',
 })
-export class RoleCreateComponent extends LegacyScreen {
-  formData: Any = {};
+export class RoleCreateComponent {
+  private readonly api = inject(RolesApi);
+  private readonly nav = inject(AppNav);
+  formData: { name?: string; description?: string } = {};
+  errorDetails: unknown[] | undefined = undefined;
 
   submit(): void {
-    this.resourceFactory.roleResource.save({}, this.formData).subscribe((data: Any) => {
-      this.location.path('/admin/viewrole/' + data.resourceId);
-    });
+    this.api.create(this.formData).subscribe((data) => this.nav.go('/admin/viewrole/' + data.resourceId));
   }
 }

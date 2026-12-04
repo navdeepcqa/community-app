@@ -78,7 +78,7 @@ export function batchRequests(ids: string[], url: (id: string) => string, body: 
     <div class="modal-body">
       <mifos-api-validate />
       <br />
-      <button class="btn btn-default" (click)="modal.dismiss('cancel')">{{ noLabel | translate }}</button>
+      <button class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">{{ noLabel | translate }}</button>
       <button class="btn btn-primary" (click)="confirm()">{{ yesLabel | translate }}</button>
     </div>
   `,
@@ -109,7 +109,7 @@ export class TaskConfirmComponent {
       <input type="text" mifosDatePop [formControl]="date" [minDate]="today" [maxDate]="today" />
     </div>
     <div class="modal-footer">
-      <button class="btn btn-default" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
+      <button class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
       <button class="btn btn-primary" (click)="onApprove(date.value)">{{ 'label.button.confirm' | translate }}</button>
     </div>
   `,

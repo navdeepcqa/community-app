@@ -1,26 +1,26 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ ('label.anchor.system') | translate }}</a></li>
-        <li><a href="#/surveys">{{ ('label.anchor.managesurveys') | translate }}</a></li>
-        <li><a href="#/viewsurvey/{{ id() }}">{{ ('label.heading.survey') | translate }}</a></li>
-        <li class="active">{{ ('label.heading.editsurvey') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ ('label.anchor.system') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/surveys">{{ ('label.anchor.managesurveys') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/viewsurvey/{{ id() }}">{{ ('label.heading.survey') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.heading.editsurvey') | translate }}</li>
     </ul>   
     <form name="createsurveyform" #createsurveyform="ngForm">     
         <div class="card">
             <div class="card-content">
-                <div novalidate="" class="card form-horizontal well">
+                <div novalidate="" class="card card-body mb-4">
                    <mifos-api-validate />
                    <fieldset>
                     <legend>{{ ('label.heading.survey') | translate }}</legend>
-                    <div class="form-group">
-                       <label class="control-label col-sm-2" for="key">{{ ('label.heading.key') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                       <label class="col-form-label text-sm-end col-sm-2" for="key">{{ ('label.heading.key') | translate }}<span class="required">*</span></label>
                        <div class="col-sm-3">
                           <input type="text" id="key" name="key" maxlength="32" class="form-control" required late-Validate ng-model="formData.key" [(ngModel)]="formData.key" />
                        </div>
                        <div class="col-sm-1">
                           <mifos-form-validate [control]="createsurveyform?.controls?.['key'] ?? null" [submitted]="!!createsurveyform.submitted" />
                        </div>
-                       <label class="control-label col-sm-1" for="name">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
+                       <label class="col-form-label text-sm-end col-sm-1" for="name">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
                        <div class="col-sm-3">
                           <input type="text" id="name" name="name" maxlength="255" class="form-control" required late-Validate ng-model="formData.name" [(ngModel)]="formData.name" />
                        </div>
@@ -28,15 +28,15 @@
                           <mifos-form-validate [control]="createsurveyform?.controls?.['name'] ?? null" [submitted]="!!createsurveyform.submitted" />
                        </div>
                     </div>
-                    <div class="form-group">
-                       <label class="control-label col-sm-2" for="countrycode">{{ ('label.heading.countrycode') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                       <label class="col-form-label text-sm-end col-sm-2" for="countrycode">{{ ('label.heading.countrycode') | translate }}<span class="required">*</span></label>
                        <div class="col-sm-3">
                           <input type="text" id="countrycode" name="countrycode" maxlength="2" max class="form-control" required late-Validate ng-model="formData.countryCode" [(ngModel)]="formData.countryCode" />
                        </div>
                        <div class="col-sm-1">
                           <mifos-form-validate [control]="createsurveyform?.controls?.['countrycode'] ?? null" [submitted]="!!createsurveyform.submitted" />
                        </div>
-                       <label class="control-label col-sm-1" for="description">{{ ('label.input.description') | translate }}</label>
+                       <label class="col-form-label text-sm-end col-sm-1" for="description">{{ ('label.input.description') | translate }}</label>
                        <div class="col-sm-3">
                           <textarea type="text" id="description" name="description" class="form-control" ng-model="formData.description" [(ngModel)]="formData.description"></textarea>
                        </div>
@@ -45,35 +45,35 @@
                        </div>
                     </div>
                     
-                    <div class="pull-right">
+                    <div class="float-end">
                       <input type="submit" id="save1" type="submit" class="btn btn-primary" (click)="showQuestionsForm()" value="{{ ('label.button.proceed') | translate }}">       
                     </div>
                    </fieldset>  
                 </div>
             </div>
         </div>
-            <div class="card well" novalidate="" [class.ng-hide]="!(showQuestions)">
+            <div class="card card-body mb-4" novalidate="" [class.ng-hide]="!(showQuestions)">
                 <div class="card-content">
                     <legend>{{ ('label.heading.questions') | translate }}</legend>
                     <div class="content">                        
                          <fieldset>
                         <div class="row">
-                            <div *ngFor="let question of formData?.questionDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="col-sm-12 well" [class.ng-hide]="!((formData.questionDatas?.length ?? 0) > 0)">
-                                <div name="addquestion" class="form-horizontal">
-                                  <div class="col-sm-12">
+                            <div *ngFor="let question of formData?.questionDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="col-sm-12 card card-body bg-light mb-4" [class.ng-hide]="!((formData.questionDatas?.length ?? 0) > 0)">
+                                <div name="addquestion" class="row mx-0">
+                                  <div class="col-sm-12 row mx-0">
                                       <label class="col-sm-2">{{ ('label.heading.question') | translate }} :&nbsp;{{ ($index+1) }}</label>
-                                      <a class="col-md-offset-9" (click)="deleteQuestion($index)"><i class="fa fa-times-circle fa-2x"></i></a>
+                                      <a class="offset-md-9" (click)="deleteQuestion($index)"><i class="fa fa-times-circle fa-2x"></i></a>
                                   </div>
-                                    <div class="qform">
-                                        <div class="form-group">
-                                            <label class="control-label col-sm-2" for="key">{{ ('label.heading.key') | translate }}<span class="required">*</span></label>
+                                    <div class="qform row mx-0 px-0">
+                                        <div class="row mb-3 px-0">
+                                            <label class="col-form-label text-sm-end col-sm-2" for="key">{{ ('label.heading.key') | translate }}<span class="required">*</span></label>
                                               <div class="col-sm-3">
                                                   <input type="text" id="key" [attr.name]="'key'" [name]="'key_' + $index" maxlength="32" class="form-control" required late-Validate ng-model="question.key" [(ngModel)]="question.key" />
                                               </div>
                                               <div class="col-sm-1">
                                                   <mifos-form-validate [control]="createsurveyform?.controls?.['key'] ?? null" [submitted]="!!createsurveyform.submitted" />
                                               </div>
-                                              <label class="control-label col-sm-1" for="name">{{ ('label.text') | translate }}<span class="required">*</span></label>
+                                              <label class="col-form-label text-sm-end col-sm-1" for="name">{{ ('label.text') | translate }}<span class="required">*</span></label>
                                               <div class="col-sm-3">
                                                   <input type="text" id="text" [attr.name]="'text'" [name]="'text_' + $index" maxlength="255" class="form-control" required late-Validate ng-model="question.text" [(ngModel)]="question.text" />
                                               </div>
@@ -81,8 +81,8 @@
                                                   <mifos-form-validate [control]="createsurveyform?.controls?.['text'] ?? null" [submitted]="!!createsurveyform.submitted" />
                                               </div>
                                         </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-sm-2" for="description">{{ ('label.input.description') | translate }}</label>
+                                        <div class="row mb-3 px-0">
+                                            <label class="col-form-label text-sm-end col-sm-2" for="description">{{ ('label.input.description') | translate }}</label>
                                             <div class="col-sm-3">
                                                 <textarea type="text" id="description" [attr.name]="'description'" [name]="'description_' + $index" class="form-control" ng-model="question.description" [(ngModel)]="question.description"></textarea>
                                             </div>
@@ -90,16 +90,16 @@
                                                 <mifos-form-validate [control]="null" />
                                             </div>
                                         </div>
-                                            <div class="form-group">
-                                               <label class="control-label col-sm-2" for="description">{{ ('label.input.options') | translate }}
+                                            <div class="row mb-3 px-0">
+                                               <label class="col-form-label text-sm-end col-sm-2" for="description">{{ ('label.input.options') | translate }}
                                                 <span class="required">*</span></label>
                                                 <div class="col-sm-10">
                                                     <a class="btn btn-primary" (click)="showOptionForm(question)"><i class="fa fa-plus"></i></a>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 col-md-offset-2" [class.ng-hide]="!((question.responseDatas?.length ?? 0) > 0)">
-                                                <div *ngFor="let option of question?.responseDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="well col-sm-12">
-                                                   <label class="control-label col-sm-2" for="name">{{ ('label.text') | translate }}<span class="required">*</span>
+                                            <div class="col-sm-10 offset-md-2 row mx-0" [class.ng-hide]="!((question.responseDatas?.length ?? 0) > 0)">
+                                                <div *ngFor="let option of question?.responseDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="card card-body bg-light mb-4 col-sm-12 row mx-0">
+                                                   <label class="col-form-label text-sm-end col-sm-2" for="name">{{ ('label.text') | translate }}<span class="required">*</span>
                                                     </label>
                                                       <div class="col-sm-3">
                                                           <input type="text" id="text" [attr.name]="'text'" [name]="'text_' + $index" class="form-control" required late-Validate ng-model="option.text" [(ngModel)]="option.text" />
@@ -107,7 +107,7 @@
                                                       <div class="col-sm-1">
                                                           <mifos-form-validate [control]="createsurveyform?.controls?.['text'] ?? null" [submitted]="!!createsurveyform.submitted" />
                                                       </div>
-                                                      <label class="control-label col-sm-2" for="name">{{ ('label.heading.value') | translate }}<span class="required">*</span></label>
+                                                      <label class="col-form-label text-sm-end col-sm-2" for="name">{{ ('label.heading.value') | translate }}<span class="required">*</span></label>
                                                       <div class="col-sm-3">
                                                           <input type="number" id="text" [attr.name]="'value'" [name]="'value_' + $index" onKeyPress="if(this.value.length>3) return false;" class="form-control" required late-Validate ng-model="option.value" [(ngModel)]="option.value" />
                                                       </div>
@@ -126,9 +126,9 @@
                         </div>
                        </fieldset>
                        <br>
-                        <div class="row col-sm-offset-5">
-                            <a class="btn btn-md btn-primary" (click)="showQuestionForm()"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.addquestion') | translate }}</a>
-                            <a class="btn btn-md btn-primary" (click)="updateSurvey()" [attr.disabled]="!formData.questionDatas?.length ? 'disabled' : null">{{ ('label.heading.editsurvey') | translate }}</a> 
+                        <div class="row offset-sm-5">
+                            <a class="btn btn-md btn-primary col-auto px-0" (click)="showQuestionForm()"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.addquestion') | translate }}</a>
+                            <a class="btn btn-md btn-primary col-auto px-0" (click)="updateSurvey()" [attr.disabled]="!formData.questionDatas?.length ? 'disabled' : null">{{ ('label.heading.editsurvey') | translate }}</a> 
                         </div>
                         <br />
                     </div>

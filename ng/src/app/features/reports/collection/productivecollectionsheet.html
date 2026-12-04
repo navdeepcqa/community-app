@@ -1,12 +1,12 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/entercollectionsheet">{{ ('label.anchor.collectionsheet') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/entercollectionsheet">{{ ('label.anchor.collectionsheet') | translate }}</a></li>
     </ul>
 
     <mifos-api-validate />
     <div class="card">
         <div class="content">
-                <div class="col-md-offset-9 ">
+                <div class="offset-md-9">
                     <button class="btn btn-primary" (click)="viewFullScreen()">{{ ('label.button.viewfullscreen') | translate }}
                     </button>
                 </div>
@@ -15,13 +15,13 @@
                         <span>{{ ('label.heading.branch') | translate }}&nbsp;:{{ officeName() }}</span>
                         <span class="paddedleft90">{{ ('label.input.meetingdate') | translate }}&nbsp;:{{ meetingDate() }}</span>
                     </div>
-                    <div class="tabbable tabs-below paddedtop" [class.ng-hide]="!(noData)">
+                    <div class="tabbable tabs-below paddedtop row mx-0" [class.ng-hide]="!(noData)">
                       <span class="col-sm-6 alert alert-warning"> <h3>{{ ('label.heading.nodataavailablefor') | translate }}&nbsp;{{ officeName() }}&nbsp;{{ ('label.heading.onmeetingdate') | translate }}{{ meetingDate() }}</h3></span>
                     </div>
                     <div class="tabbable tabs-below" [class.ng-hide]="noData">
                         <ul class="nav nav-tabs nav-pills">
-                            <li *ngFor="let center of staffCenterData; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [ngClass]="{statusactive: selectedTab == center?.id}">
-                                <a (click)="getAllGroupsByCenter(center.id, center.collectionMeetingCalendar.id)">
+                            <li *ngFor="let center of staffCenterData; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [ngClass]="{statusactive: selectedTab == center?.id}" class="nav-item">
+                                <a (click)="getAllGroupsByCenter(center.id, center.collectionMeetingCalendar.id)" class="nav-link">
                                     {{ center?.name }}
                                     <i [class.ng-hide]="!(selectedTab == center?.id && !center?.submitted)" class="fa fa-circle statusprogresstab"></i>
                                     <i [class.ng-hide]="!(selectedTab != center?.id && !center?.submitted)" class="fa fa-circle statusprogresspendingtab"></i>
@@ -42,7 +42,7 @@
                         </span>
                         <span *ngFor="let loanproduct of collectionsheetdata?.loanProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" style="height:30px">
                               <span *ngFor="let total of grandTotal; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(loanproduct?.id == total?.productId)">
-                                <input type="text" class="input-sm" mifosNumberFormat disabled="disabled" ng-model="total.transactionAmount" [ngModel]="total?.transactionAmount" (ngModelChange)="total.transactionAmount = $event" [ngModelOptions]="{ standalone: true }">
+                                <input type="text" class="form-control-sm form-control" mifosNumberFormat disabled="disabled" ng-model="total.transactionAmount" [ngModel]="total?.transactionAmount" (ngModelChange)="total.transactionAmount = $event" [ngModelOptions]="{ standalone: true }">
                               </span>
                         </span>
 
@@ -93,7 +93,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="col-md-offset-9">
+                    <div class="offset-md-9">
                         <button id="save" type="submit" class="btn btn-primary" [class.ng-hide]="!(submitNextShow)" (click)="submit()">
                             {{ ('label.button.submitandnextcenter') | translate }}
                         </button>

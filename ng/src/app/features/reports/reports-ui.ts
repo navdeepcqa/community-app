@@ -91,14 +91,14 @@ let accordionSeq = 0;
 @Component({
   selector: 'uib-accordion-group',
   standalone: true,
-  template: `<div class="panel panel-default">
-  <div role="tab" [id]="headingId" [attr.aria-selected]="isOpen" class="panel-heading" (keypress)="onKey($event)">
-    <h4 class="panel-title">
+  template: `<div class="card border">
+  <div role="tab" [id]="headingId" [attr.aria-selected]="isOpen" class="card-header" (keypress)="onKey($event)">
+    <h4 class="card-title">
       <a role="button" data-toggle="collapse" href="" [attr.aria-expanded]="isOpen" [attr.aria-controls]="panelId" tabindex="0" class="accordion-toggle" (click)="toggle($event)"><span>{{ heading() }}</span></a>
     </h4>
   </div>
   <div [id]="panelId" [attr.aria-labelledby]="headingId" [attr.aria-hidden]="!isOpen" role="tabpanel" class="panel-collapse collapse" [class.in]="isOpen" [attr.aria-expanded]="isOpen">
-    <div class="panel-body"><ng-content /></div>
+    <div class="card-body"><ng-content /></div>
   </div>
 </div>`,
 })

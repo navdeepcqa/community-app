@@ -1,50 +1,50 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewclient/{{ standinginstruction?.fromClient?.id }}" [class.ng-hide]="!(fromClient)">{{ standinginstruction?.fromClient?.displayName }}</a></li>
-        <li class="active">{{ ('label.anchor.standinginstruction') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewclient/{{ standinginstruction?.fromClient?.id }}" [class.ng-hide]="!(fromClient)">{{ standinginstruction?.fromClient?.displayName }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.standinginstruction') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
                 <mifos-api-validate />
-                <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true">
+                <form name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true">
                     <fieldset>
                         <legend>{{ ('label.heading.liststandinginstruction') | translate }}</legend>
                          <div [class.ng-hide]="isCollapsed" width="100%">
-                        <div class="form-group">
-                            <label class="control-label col-sm-2" for="transferType">{{ ('label.heading.type') | translate }}</label>
+                        <div class="row mb-3">
+                            <label class="col-form-label text-sm-end col-sm-2" for="transferType">{{ ('label.heading.type') | translate }}</label>
 
                             <div class="col-sm-3">
-                                <select class="form-control" id="transferType" name="transferType" ng-model="formData.transferType" [ngModel]="(formData?.transferType) ?? null" (ngModelChange)="formData.transferType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                                <select class="form-select" id="transferType" name="transferType" ng-model="formData.transferType" [ngModel]="(formData?.transferType) ?? null" (ngModelChange)="formData.transferType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let transferType of standinginstruction?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
                                     
                                 </select>
                                 <mifos-form-validate [control]="standinginstructionform?.controls?.['transferType'] ?? null" [submitted]="!!(attempted['standinginstructionform'] || standinginstructionform?.submitted)" />
                             </div>
                         </div>
-                        <div class="form-group" [class.ng-hide]="fromClient">
-                            <label class="control-label col-sm-2" for="clientname">{{ ('label.heading.clientname') | translate }}</label>
+                        <div class="row mb-3" [class.ng-hide]="fromClient">
+                            <label class="col-form-label text-sm-end col-sm-2" for="clientname">{{ ('label.heading.clientname') | translate }}</label>
                             <div class="col-sm-3">
                                 <input class="form-control" type="text" id="clientname" name="clientname" ng-model="formData.clientName" [ngModel]="formData?.clientName" (ngModelChange)="formData.clientName = $event" />
                             </div>
-                            <label class="control-label col-sm-2">{{ ('label.heading.or') | translate }}</label>
-                            <label class="control-label col-sm-2" for="clientid">{{ ('label.heading.clientid') | translate }}</label>
+                            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.heading.or') | translate }}</label>
+                            <label class="col-form-label text-sm-end col-sm-2" for="clientid">{{ ('label.heading.clientid') | translate }}</label>
                             <div class="col-sm-3">
                                 <input class="form-control" type="text" id="clientid" name="clientid" ng-model="formData.fromClientId" [ngModel]="formData?.fromClientId" (ngModelChange)="formData.fromClientId = $event" />
                             </div>
                         </div>
-                        <div class="form-group" [class.ng-hide]="!(fromClient)">
-                            <label class="control-label col-sm-2" for="clientname1">{{ ('label.heading.clientname') | translate }}</label>
+                        <div class="row mb-3" [class.ng-hide]="!(fromClient)">
+                            <label class="col-form-label text-sm-end col-sm-2" for="clientname1">{{ ('label.heading.clientname') | translate }}</label>
                             <div class="col-sm-3">
                                 {{ formData?.clientName }}
                             </div>
 
                         </div>
-                        <div class="form-group">
-                            <label class="control-label col-sm-2" for="fromAccountId">{{ ('label.heading.fromaccountid') | translate }}</label>
+                        <div class="row mb-3">
+                            <label class="col-form-label text-sm-end col-sm-2" for="fromAccountId">{{ ('label.heading.fromaccountid') | translate }}</label>
                             <div class="col-sm-3">
                                 <input type="text" class="form-control" id="fromAccountId" name="fromAccountId" ng-model="formData.fromAccountId" [ngModel]="formData?.fromAccountId" (ngModelChange)="formData.fromAccountId = $event" />
                             </div>
                         </div>
-                        <div class="col-md-offset-3">
+                        <div class="offset-md-3">
                               <a (click)="searchTransaction(); null" class="btn btn-primary control" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'">{{ ('label.button.filter') | translate }}</a>
                         </div>
                     </div>

@@ -35,17 +35,17 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/employees">{{ 'label.anchor.manageemployees' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/employees">{{ 'label.anchor.manageemployees' | translate }}</a></li>
         @if (isEdit()) {
-          <li>
+          <li class="breadcrumb-item">
             <a [attr.href]="'#/viewemployee/' + (staffIdLoaded() ?? '')"
               >{{ form.controls.firstname.value }}&nbsp;{{ form.controls.lastname.value }}</a
             >
           </li>
-          <li class="active">{{ 'label.anchor.editemployee' | translate }}</li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.editemployee' | translate }}</li>
         } @else {
-          <li class="active">{{ 'label.anchor.createemployee' | translate }}</li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.createemployee' | translate }}</li>
         }
       </ul>
       <div class="card">
@@ -58,15 +58,15 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
           } @else {
             <br />
           }
-          <form [attr.name]="formName()" novalidate="" class="form-horizontal" [formGroup]="form" (ngSubmit)="submit()">
+          <form [attr.name]="formName()" novalidate="" [formGroup]="form" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="officeId"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="officeId"
                   >{{ 'label.input.office' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" chosen="offices()" [mifosChosen]="offices()">
+                  <select ng-model="formData.officeId" id="officeId" class="form-select" formControlName="officeId" chosen="offices()" [mifosChosen]="offices()">
                     @for (office of offices(); track office.id) {
                       <option [ngValue]="office.id">{{ office.name }}</option>
                     }
@@ -74,8 +74,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="firstname"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="firstname"
                   >{{ 'label.input.firstname' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -95,8 +95,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="lastname"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="lastname"
                   >{{ 'label.input.lastname' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -116,17 +116,17 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="isLoanOfficer">{{ 'label.input.isLoanOfficer' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="isLoanOfficer">{{ 'label.input.isLoanOfficer' | translate }}</label>
                 <div class="col-sm-3">
-                  <label class="checkbox">
+                  <label class="form-check">
                     <input ng-model="formData.isLoanOfficer" type="checkbox" id="isLoanOfficer" formControlName="isLoanOfficer" />
                   </label>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="mobileNo">{{ 'label.input.mobileNo' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="mobileNo">{{ 'label.input.mobileNo' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.mobileNo" type="text" id="mobileNo" name="mobileNo" formControlName="mobileNo" class="form-control" />
                 </div>
@@ -142,18 +142,18 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
               </div>
 
               @if (isEdit()) {
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="isActive">{{ 'label.input.active' | translate }}</label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="isActive">{{ 'label.input.active' | translate }}</label>
                   <div class="col-sm-3">
-                    <label class="checkbox">
+                    <label class="form-check">
                       <input ng-model="formData.isActive" type="checkbox" id="isActive" formControlName="isActive" />
                     </label>
                   </div>
                 </div>
               }
 
-              <div class="form-group">
-                <label class="control-label col-sm-2"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2"
                   >{{ 'label.input.joinedon' | translate }}@if (!isEdit()) {<span class="required">*</span>}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.joiningDate"
@@ -168,9 +168,9 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a id="cancel" [attr.href]="isEdit() ? '#/viewemployee/' + (staffIdLoaded() ?? '') : '#/employees'">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="savePermission()">
                   {{ 'label.button.save' | translate }}

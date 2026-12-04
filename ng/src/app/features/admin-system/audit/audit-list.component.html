@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.audit' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.audit' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -11,7 +11,7 @@
                             <input ng-model="formData.user" autofocus autocomplete="off" placeholder="{{ 'label.input.searchbyuser' | translate }}" type="text" [ngModel]="formData?.user" (ngModelChange)="formData.user = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
                         </div>
                         <div class="col-md-1 col-sm-1">
-                            <button (click)="isCollapsed = !isCollapsed; null" class="btn btn-default"><i class="fa fa-chevron-down"></i></button>
+                            <button (click)="isCollapsed = !isCollapsed; null" class="btn btn-outline-secondary"><i class="fa fa-chevron-down"></i></button>
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <button (click)="searchAudit(); null" class="btn btn-primary control" [mifosHasPermission]="'READ_AUDIT'"><i class="fa fa-search "></i></button>
@@ -24,38 +24,38 @@
                         <input ng-model="formData.user" autofocus autocomplete="off" placeholder="{{ 'label.input.searchbyuser' | translate }}" type="text" [ngModel]="formData?.user" (ngModelChange)="formData.user = $event" [ngModelOptions]="{standalone: true}" class="form-control" [mifosTypeahead]="usernames" (selectItem)="onUserSelected($event)" />
                         <input ng-model="date.first" mifosDatePop type="text" placeholder="{{ 'label.input.fromdate' | translate }}" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" class="form-control" />
                         <input ng-model="date.third" mifosDatePop type="text" placeholder="{{ 'label.input.checkedfrom' | translate }}" [ngModel]="date?.third" (ngModelChange)="date.third = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" class="form-control" />
-                        <select ng-model="formData.status" [ngModel]="(formData?.status) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.status = $event" [compareWith]="sameOption">
+                        <select ng-model="formData.status" [ngModel]="(formData?.status) ?? null" [ngModelOptions]="{standalone: true}" class="form-select width170px" (ngModelChange)="formData.status = $event" [compareWith]="sameOption">
                             <option [ngValue]="null">--{{ 'label.selectstatus' | translate }}--</option>
                         <option *ngFor="let status of template?.processingResults" [ngValue]="status.id">{{ status?.processingResult | translate }}</option></select>
-                        <select ng-model="formData.action" [ngModel]="(formData?.action) ?? ''" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.action = $event">
+                        <select ng-model="formData.action" [ngModel]="(formData?.action) ?? ''" [ngModelOptions]="{standalone: true}" class="form-select width170px" (ngModelChange)="formData.action = $event">
                             <option value="">--{{ 'label.selectaction' | translate }}--</option>
                             <option selected="selected" value="">{{ 'label.all' | translate }}</option>
                             <option *ngFor="let action of template?.actionNames; let $index = index; let $first = first; let $last = last" value="{{ action }}">{{ action }}</option>
                         </select>
-                        <a (click)="clearFilters(); null" class="btn btn-primary pull-right"><i class="fa fa-undo"></i>&nbsp;&nbsp;{{ 'label.button.reset' | translate }}</a>
+                        <a (click)="clearFilters(); null" class="btn btn-primary float-end"><i class="fa fa-undo"></i>&nbsp;&nbsp;{{ 'label.button.reset' | translate }}</a>
                     </div>
 
                     <div class="form-inline">
                         <input ng-model="formData.resourceId" type="text" placeholder="{{ 'label.input.resourceid' | translate }}" [ngModel]="formData?.resourceId" (ngModelChange)="formData.resourceId = $event" [ngModelOptions]="{standalone: true}" class="form-control">
                         <input ng-model="date.second" mifosDatePop type="text" placeholder="{{ 'label.input.todate' | translate }}" [ngModel]="date?.second" (ngModelChange)="date.second = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" class="form-control" />
                         <input ng-model="date.fourth" mifosDatePop type="text" placeholder="{{ 'label.input.checkedto' | translate }}" [ngModel]="date?.fourth" (ngModelChange)="date.fourth = $event" [ngModelOptions]="{standalone: true}" [minDate]="minDate" class="form-control" />
-                        <select ng-model="formData.entity" [ngModel]="(formData?.entity) ?? ''" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.entity = $event">
+                        <select ng-model="formData.entity" [ngModel]="(formData?.entity) ?? ''" [ngModelOptions]="{standalone: true}" class="form-select width170px" (ngModelChange)="formData.entity = $event">
                             <option value="">--{{ 'label.selectentity' | translate }}--</option>
                             <option selected="selected" value="">{{ 'label.all' | translate }}</option>
                             <option *ngFor="let entity of template?.entityNames; let $index = index; let $first = first; let $last = last" value="{{ entity }}">{{ entity }}</option>
                         </select>
-                        <select ng-model="formData.checkedBy" [ngModel]="(formData?.checkedBy) ?? ''" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.checkedBy = $event">
+                        <select ng-model="formData.checkedBy" [ngModel]="(formData?.checkedBy) ?? ''" [ngModelOptions]="{standalone: true}" class="form-select width170px" (ngModelChange)="formData.checkedBy = $event">
                             <option value="">--{{ 'label.selectchecker' | translate }}--</option>
                             <option selected="selected" value="">{{ 'label.all' | translate }}</option>
                             <option *ngFor="let user of template?.appUsers; let $index = index; let $first = first; let $last = last" value="{{ user?.id }}">{{ user?.username }}</option>
                         </select>
-                        <span><a (click)="searchAudit(); null" class="btn btn-primary pull-right" [mifosHasPermission]="'READ_AUDIT'"><i class="fa fa-search "></i>&nbsp;&nbsp;{{ 'label.button.advancesearch' | translate }}</a></span>
+                        <span><a (click)="searchAudit(); null" class="btn btn-primary float-end" [mifosHasPermission]="'READ_AUDIT'"><i class="fa fa-search "></i>&nbsp;&nbsp;{{ 'label.button.advancesearch' | translate }}</a></span>
                     </div>
                 </div>
 
                 <div [class.ng-hide]="!(displayResults)">
                 <br>
-                    <div [class.ng-hide]="!(flag)" class="pull-right">
+                    <div [class.ng-hide]="!(flag)" class="float-end">
                         <!-- port of ng-csv (replace: true): same DOM as the baseline directive; clicking the content clicks the hidden data-URI link -->
                         <div type="button" class="btn btn-primary csv-wrap"><div class="element" (click)="hiddenCsvLink.click(); null"><i class="fa fa-file "></i>&nbsp;&nbsp;{{ 'label.button.exportcsv' | translate }}</div><a #hiddenCsvLink class="hidden-link ng-hide" [attr.href]="csvHref()" [attr.download]="'download.csv'"></a></div>
                     </div>

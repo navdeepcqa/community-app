@@ -7,7 +7,7 @@
             <div class="left triangle"></div>
             <div class="right triangle"></div>
           </div>          
-        <img src="images/loader.gif" style="margin: 10px auto" class="img-responsive">
+        <img src="images/loader.gif" style="margin: 10px auto" class="img-fluid">
     </div>
 </div>
 
@@ -17,16 +17,16 @@
 
 
         <div class="row">
-            <div class="col-xs-12">
-                <div class="pull-right ">
+            <div class="col-12">
+                <div class="float-end">
                     {{ ('label.input.changelanguage') | translate }}
                     <div class="btn-group dropdown" uib-dropdown>
-                        <button type="button" class="btn btn-default btn-xs dropdown-toggle" uib-dropdown-toggle >
+                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-1 dropdown-toggle" uib-dropdown-toggle >
                             {{ state.optlang?.name }} <span class="caret"></span>
                         </button>
                         <ul class="lang-dropdown dropdown-menu" uib-dropdown-menu>
                             <li *ngFor="let lang of state.langs; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
-                                <a href (click)="changeLang(lang)">{{ lang?.name }}</a>
+                                <a href (click)="changeLang(lang)" class="dropdown-item">{{ lang?.name }}</a>
                             </li>
                         </ul>
                     </div>
@@ -41,10 +41,10 @@
         </div>
 
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-12">
                 <div class="row">
-                    <div class="col-sm-4 col-sm-offset-4 text-center">
-                        <img src="images/mifos-logo-flat.png" alt="Mifos X" style="width:80%; margin:auto;" class=" text-center img-responsive" />
+                    <div class="col-sm-4 offset-sm-4 text-center">
+                        <img src="images/mifos-logo-flat.png" alt="Mifos X" style="width:80%; margin:auto;" class="text-center img-fluid" />
                     </div>
                 </div>
                 <hr>
@@ -55,8 +55,8 @@
                 <div class="row" [class.ng-hide]="state.response?.uiDisplayConfigurations?.whiteLabel?.loginPage?.hideCommunityDetails">
                 <hr />
                 
-                <div class="row">
-                    <div class="col-xs-4 text-center">
+                <div class="row px-0">
+                    <div class="col-4 text-center">
 
                         <ul class="list-unstyled">
                             <li><h5>{{ ('label.heading.resources') | translate | ngjs:'uppercase' }}</h5></li>
@@ -66,7 +66,7 @@
                         </ul>
 
                     </div>
-                    <div class="col-xs-4 text-center">
+                    <div class="col-4 text-center">
                         <ul class="list-unstyled">
                             <li><h5>{{ ('label.heading.community') | translate | ngjs:'uppercase' }}</h5></li>
                             <li><a target="https://groups.google.com/forum/#!forum/mifosusers" href="https://groups.google.com/forum/#!forum/mifosusers">{{ ('label.anchor.usersgroup') | translate }}</a></li>
@@ -75,7 +75,7 @@
                         </ul>
 
                     </div>
-                    <div class="col-xs-4 text-center">
+                    <div class="col-4 text-center">
                         <ul class="list-unstyled">
                             <li><h5>{{ ('label.heading.contribute') | translate | ngjs:'uppercase' }}</h5></li>
                             <li><a target="https://mifosforge.jira.com/wiki/display/MDZ/Key+Design+Principles" href="https://mifosforge.jira.com/wiki/display/MDZ/Key+Design+Principles/">{{ ('label.anchor.keydesignprinciples') | translate }}</a></li>
@@ -88,8 +88,8 @@
 
                 <hr />
             
-                <div class="row">
-                    <div class="col-sm-6 col-sm-offset-3 text-center">
+                <div class="row px-0">
+                    <div class="col-sm-6 offset-sm-3 text-center">
                         <br>
 
                         <p class=" text-muted"><span [innerHTML]="text"></span>
@@ -101,7 +101,7 @@
                 </div>
             </div>
             <div class="row" [class.ng-hide]="state.response?.uiDisplayConfigurations?.whiteLabel?.loginPage?.releaseDetails">
-                <p class="text-center text-muted small">
+                <p class="text-center text-muted small px-0">
                     <span>{{ ('label.heading.version') | translate }} {{ state.version }}</span>
                     <br /> <span>{{ state.response?.uiDisplayConfigurations?.whiteLabel?.loginPage?.companyName }}{{ ('label.heading.uptodate') | translate }}</span>
                 </p>
@@ -115,7 +115,7 @@
         <div class="loading-widget-div" [class.ng-hide]="!(blockUI)">
             <!-- TODO : insert loader here-->
              <span class="centerloader">
-                <img src="images/833.svg" class="img-responsive">
+                <img src="images/833.svg" class="img-fluid">
             </span>
             <!--<div style="margin: 175px auto">
             </div>-->
@@ -123,11 +123,11 @@
 
         <div id="mifos-reskin-ui-container">
             <div id="mifos-reskin-header-nav">
-<nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+<nav class="navbar navbar-light fixed-top" role="navigation">
     <div class="container-fluid">
         <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false" (click)="isNavCollapsed = !isNavCollapsed">
-                <span class="sr-only">Toggle navigation</span>
+            <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false" (click)="isNavCollapsed = !isNavCollapsed">
+                <span class="visually-hidden">Toggle navigation</span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -141,50 +141,50 @@
         </div>
         <div class="navbar-collapse collapse" id="bs-example-navbar-collapse-1" uib-collapse="!isNavCollapsed" [class.in]="!!isNavCollapsed" [attr.aria-expanded]="isNavCollapsed ? 'true' : 'false'" [attr.aria-hidden]="isNavCollapsed ? 'false' : 'true'" [style.height]="isNavCollapsed ? null : '0px'">
             <ul class="nav navbar-nav" id="main-menu-left">
-                <li class="dropdown"  uib-dropdown [class.open]="menuOpen['client']" (mouseenter)="menuOpen['client'] = true" (mouseleave)="menuOpen['client'] = false">
-                    <a class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: isActive('clients') }" href>
+                <li class="dropdown nav-item"  uib-dropdown [class.open]="menuOpen['client']" (mouseenter)="menuOpen['client'] = true" (mouseleave)="menuOpen['client'] = false">
+                    <a class="dropdown-toggle nav-link" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: isActive('clients') }" href>
                        <i class="fa fa-users"></i> {{ ('label.anchor.clients') | translate }}<b class="caret"></b></a>
                     <ul class="dropdown-menu" uib-dropdown-menu id="swatch-menu">
-                        <li><a href="#/clients" [mifosHasPermission]="'READ_CLIENT'">{{ ('label.anchor.clients') | translate }}</a></li>
-                        <li><a href="#/groups" [mifosHasPermission]="'READ_GROUP'">{{ ('label.anchor.groups') | translate }}</a></li>
-                        <li><a href="#/centers" [mifosHasPermission]="'READ_CENTER'">{{ ('label.anchor.centers') | translate }}</a></li>
+                        <li><a href="#/clients" [mifosHasPermission]="'READ_CLIENT'" class="dropdown-item">{{ ('label.anchor.clients') | translate }}</a></li>
+                        <li><a href="#/groups" [mifosHasPermission]="'READ_GROUP'" class="dropdown-item">{{ ('label.anchor.groups') | translate }}</a></li>
+                        <li><a href="#/centers" [mifosHasPermission]="'READ_CENTER'" class="dropdown-item">{{ ('label.anchor.centers') | translate }}</a></li>
                     </ul>
                 </li>
-                <li  uib-dropdown [class.open]="menuOpen['accounting']" (mouseenter)="menuOpen['accounting'] = true" (mouseleave)="menuOpen['accounting'] = false" class="dropdown">
-                    <a [ngClass]="{ activate: isActive('acc') }" href="#/accounting">
+                <li  uib-dropdown [class.open]="menuOpen['accounting']" (mouseenter)="menuOpen['accounting'] = true" (mouseleave)="menuOpen['accounting'] = false" class="dropdown nav-item">
+                    <a [ngClass]="{ activate: isActive('acc') }" href="#/accounting" class="nav-link">
                         <i class="fa fa-money"></i> {{ ('label.anchor.accounting') | translate }}
                     </a>
                 </li>
-                <li class="dropdown" id="reports-menu" uib-dropdown [class.open]="menuOpen['reports']" (mouseenter)="menuOpen['reports'] = true" (mouseleave)="menuOpen['reports'] = false">
-                    <a class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: isActive('rep') }" href>
+                <li class="dropdown nav-item" id="reports-menu" uib-dropdown [class.open]="menuOpen['reports']" (mouseenter)="menuOpen['reports'] = true" (mouseleave)="menuOpen['reports'] = false">
+                    <a class="dropdown-toggle nav-link" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: isActive('rep') }" href>
                        <i class="fa fa-bar-chart-o"></i> {{ ('label.anchor.reports') | translate }}<b class="caret"></b></a>
                     <ul class="dropdown-menu" uib-dropdown-menu>
-                        <li><a href="#/reports/all" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.all') | translate }}</a></li>
-                        <li><a href="#/reports/clients" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.clients') | translate }}</a></li>
-                        <li><a href="#/reports/loans" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.loans') | translate }}</a></li>
-                        <li><a href="#/reports/savings" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.savings') | translate }}</a></li>
-                        <li><a href="#/reports/funds" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.funds') | translate }}</a></li>
-                        <li><a href="#/reports/accounting" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.accounting') | translate }}</a></li>
-                        <li><a href="#/xbrl" [mifosHasPermission]="'READ_REPORT'">{{ ('label.anchor.xbrl') | translate }}</a>
+                        <li><a href="#/reports/all" [mifosHasPermission]="'READ_REPORT'" class="dropdown-item">{{ ('label.anchor.all') | translate }}</a></li>
+                        <li><a href="#/reports/clients" [mifosHasPermission]="'READ_REPORT'" class="dropdown-item">{{ ('label.anchor.clients') | translate }}</a></li>
+                        <li><a href="#/reports/loans" [mifosHasPermission]="'READ_REPORT'" class="dropdown-item">{{ ('label.anchor.loans') | translate }}</a></li>
+                        <li><a href="#/reports/savings" [mifosHasPermission]="'READ_REPORT'" class="dropdown-item">{{ ('label.anchor.savings') | translate }}</a></li>
+                        <li><a href="#/reports/funds" [mifosHasPermission]="'READ_REPORT'" class="dropdown-item">{{ ('label.anchor.funds') | translate }}</a></li>
+                        <li><a href="#/reports/accounting" [mifosHasPermission]="'READ_REPORT'" class="dropdown-item">{{ ('label.anchor.accounting') | translate }}</a></li>
+                        <li><a href="#/xbrl" [mifosHasPermission]="'READ_REPORT'" class="dropdown-item">{{ ('label.anchor.xbrl') | translate }}</a>
                         </li>
                     </ul>
                 </li>
-                <li class="dropdown" id="preview-menu" uib-dropdown [class.open]="menuOpen['admin']" (mouseenter)="menuOpen['admin'] = true" (mouseleave)="menuOpen['admin'] = false">
-                    <a class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: isActive('admin') }" href>
+                <li class="dropdown nav-item" id="preview-menu" uib-dropdown [class.open]="menuOpen['admin']" (mouseenter)="menuOpen['admin'] = true" (mouseleave)="menuOpen['admin'] = false">
+                    <a class="dropdown-toggle nav-link" uib-dropdown-toggle data-toggle="uib-dropdown" [ngClass]="{ activate: isActive('admin') }" href>
                        <i class="fa fa-wrench"></i> {{ ('label.anchor.admin') | translate }}<b class="caret"></b></a>
                     <ul class="dropdown-menu" uib-dropdown-menu>
-                        <li><a href="#/users" [mifosHasPermission]="'READ_USER'">{{ ('label.anchor.users') | translate }}</a>
+                        <li><a href="#/users" [mifosHasPermission]="'READ_USER'" class="dropdown-item">{{ ('label.anchor.users') | translate }}</a>
                         </li>
-                        <li><a href="#/organization">{{ ('label.anchor.organization') | translate }}</a></li>
-                        <li><a href="#/system">{{ ('label.anchor.system') | translate }}</a></li>
-                        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-                        <li><a href="#/templates" [mifosHasPermission]="'READ_TEMPLATE'">{{ ('label.anchor.templates') | translate }}</a></li>
+                        <li><a href="#/organization" class="dropdown-item">{{ ('label.anchor.organization') | translate }}</a></li>
+                        <li><a href="#/system" class="dropdown-item">{{ ('label.anchor.system') | translate }}</a></li>
+                        <li><a href="#/products" class="dropdown-item">{{ ('label.anchor.products') | translate }}</a></li>
+                        <li><a href="#/templates" [mifosHasPermission]="'READ_TEMPLATE'" class="dropdown-item">{{ ('label.anchor.templates') | translate }}</a></li>
                     </ul>
                 </li>
             </ul>
-            <ul class="nav navbar-nav navbar-right" id="main-menu-right">
-                <li class="dropdown" id="notification-icon" uib-dropdown [class.open]="menuOpen['notif']" (mouseenter)="menuOpen['notif'] = true" (mouseleave)="menuOpen['notif'] = false">
-                    <a href class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" (click)="fetchItemsInNotificationTray()">
+            <ul class="nav navbar-nav ms-auto" id="main-menu-right">
+                <li class="dropdown nav-item" id="notification-icon" uib-dropdown [class.open]="menuOpen['notif']" (mouseenter)="menuOpen['notif'] = true" (mouseleave)="menuOpen['notif'] = false">
+                    <a href class="dropdown-toggle nav-link" uib-dropdown-toggle data-toggle="uib-dropdown" (click)="fetchItemsInNotificationTray()">
                         <span class="fa fa-bell"></span>
                     </a>
                     <div class="numberCircle" [class.ng-hide]="bell.numberOfUnreadNotifications == 0">{{ bell.numberOfUnreadNotifications }}</div>
@@ -196,32 +196,32 @@
                             </li>
                         </ul>
                         <li class="notification-list-link">
-                            <a href="#/notifications">Show all notifications</a>
+                            <a href="#/notifications" class="dropdown-item">Show all notifications</a>
                         </li>
                     </ul>
                 </li>
-                <li class="dropdown" id="user-menu" uib-dropdown [class.open]="menuOpen['user']" (mouseenter)="menuOpen['user'] = true" (mouseleave)="menuOpen['user'] = false">
-                    <a id="user-dropdown" class="dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown" href>
+                <li class="dropdown nav-item" id="user-menu" uib-dropdown [class.open]="menuOpen['user']" (mouseenter)="menuOpen['user'] = true" (mouseleave)="menuOpen['user'] = false">
+                    <a id="user-dropdown" class="dropdown-toggle nav-link" uib-dropdown-toggle data-toggle="uib-dropdown" href>
                         {{ state.currentSession?.user?.name }}<b class="caret"></b></a>
                     <ul class="dropdown-menu" uib-dropdown-menu>
-                        <li><a id="help" (click)="helpf()"><i class="fa fa-question-circle"></i> {{ ('label.anchor.help') | translate }}</a></li>
-                        <li><a href="#/profile"><i class="fa fa-user"></i> {{ ('label.anchor.profile') | translate }}</a></li>
-                        <li><a href="#/usersetting"><i class="fa fa-cog"></i> {{ ('label.anchor.settings') | translate }}</a></li>
-                        <li><a id="logout" (click)="logout()"><i class="fa fa-power-off"></i> {{ ('label.anchor.logout') | translate }}</a></li>
+                        <li><a id="help" (click)="helpf()" class="dropdown-item"><i class="fa fa-question-circle"></i> {{ ('label.anchor.help') | translate }}</a></li>
+                        <li><a href="#/profile" class="dropdown-item"><i class="fa fa-user"></i> {{ ('label.anchor.profile') | translate }}</a></li>
+                        <li><a href="#/usersetting" class="dropdown-item"><i class="fa fa-cog"></i> {{ ('label.anchor.settings') | translate }}</a></li>
+                        <li><a id="logout" (click)="logout()" class="dropdown-item"><i class="fa fa-power-off"></i> {{ ('label.anchor.logout') | translate }}</a></li>
                     </ul>
                 </li>
 
             </ul>
-            <form class="navbar-form navbar-right" #form1="ngForm" (ngSubmit)="search()">
-                <div class="input-group pull-left">
-                    <input id="search" type="text" class="form-control input-sm unstyled" style="width:250px;" placeholder="{{ ('label.searchorpress') | translate }}" data-ng-model="search.query" [(ngModel)]="state.searchQuery" [ngModelOptions]="{ standalone: true }">
-                    <div class="input-group-btn search-panel" uib-dropdown="">
-                        <button type="button" class="btn btn-default btn-sm  dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown">
+            <form class="d-flex ms-auto" #form1="ngForm" (ngSubmit)="search()">
+                <div class="input-group float-start">
+                    <input id="search" type="text" class="form-control form-control-sm unstyled" style="width:250px;" placeholder="{{ ('label.searchorpress') | translate }}" data-ng-model="search.query" [(ngModel)]="state.searchQuery" [ngModelOptions]="{ standalone: true }">
+                    <div class="d-flex search-panel" uib-dropdown="">
+                        <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" uib-dropdown-toggle data-toggle="uib-dropdown">
                             {{ (state.currentScope?.name) | translate }} &nbsp;<span class="caret"></span>
                         </button>
                         <ul class="dropdown-menu" uib-dropdown-menu>
                             <li *ngFor="let searchScope of state.searchScopes; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" uib-dropdown (click)="changeScope(searchScope)" class="dropdown">
-                                <a href="">{{ (searchScope?.name) | translate }}</a>
+                                <a href="" class="dropdown-item">{{ (searchScope?.name) | translate }}</a>
                             </li>
                         </ul>
                     </div>

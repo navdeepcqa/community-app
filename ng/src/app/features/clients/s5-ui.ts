@@ -140,7 +140,7 @@ export function useTabPersistence(tabsetName: string): { read: () => number | nu
       [style.top.px]="top()" [style.left.px]="left()">
       @for (match of matches(); track $index) {
         <li class="uib-typeahead-match" role="option" [class.active]="$index === active()" (mouseenter)="active.set($index)" (mousedown)="pick(match, $event)">
-          <a href="" tabindex="-1" [innerHTML]="highlight(labelOf(match))" [attr.title]="labelOf(match)" (click)="$event.preventDefault()"></a>
+          <a href="" tabindex="-1" [innerHTML]="highlight(labelOf(match))" [attr.title]="labelOf(match)" (click)="$event.preventDefault()" class="dropdown-item"></a>
         </li>
       }
     </ul>

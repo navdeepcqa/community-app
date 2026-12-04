@@ -1,10 +1,10 @@
 <div class="content-container">
   <ul class="breadcrumb">
-    <li [class.ng-hide]="!officeName()">{{ officeName() }}</li>
-    <li [class.ng-hide]="!loanOfficer()">/&nbsp;{{ loanOfficer() }}</li>
-    <li [class.ng-hide]="!centerName()">/&nbsp;{{ centerName() }}</li>
-    <li [class.ng-hide]="!groupName()">/&nbsp;{{ groupName() }}</li>
-    <li [class.ng-hide]="!clientName()">/&nbsp;{{ clientName() }}</li>
+    <li [class.ng-hide]="!officeName()" class="breadcrumb-item">{{ officeName() }}</li>
+    <li [class.ng-hide]="!loanOfficer()" class="breadcrumb-item">/&nbsp;{{ loanOfficer() }}</li>
+    <li [class.ng-hide]="!centerName()" class="breadcrumb-item">/&nbsp;{{ centerName() }}</li>
+    <li [class.ng-hide]="!groupName()" class="breadcrumb-item">/&nbsp;{{ groupName() }}</li>
+    <li [class.ng-hide]="!clientName()" class="breadcrumb-item">/&nbsp;{{ clientName() }}</li>
   </ul>
   <div class="card">
     <div class="content">
@@ -23,7 +23,7 @@
         <div class="col-md-6 col-sm-6">
           <div class="">
             <button type="button" class="collapse-header-main" (click)="toggle('office')">
-              <strong>{{ 'label.button.offices' | translate }}&nbsp;&nbsp;({{ officeName() }})</strong>&nbsp;&nbsp;&nbsp;&nbsp;<span class="pull-right"
+              <strong>{{ 'label.button.offices' | translate }}&nbsp;&nbsp;({{ officeName() }})</strong>&nbsp;&nbsp;&nbsp;&nbsp;<span class="float-end"
                 ><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().office"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().office"></i
               ></span>
             </button>
@@ -43,7 +43,7 @@
             <div>
               <button type="button" class="collapse-header-main" (click)="toggle('officer')">
                 <strong>{{ 'label.button.loanofficers' | translate }}<span [class.ng-hide]="!loanOfficer()">&nbsp;&nbsp;&nbsp;({{ loanOfficer() }})</span></strong
-                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().officer"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().officer"></i></span>
+                ><span class="float-end"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().officer"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().officer"></i></span>
               </button>
             </div>
             <div [mifosCollapse]="collapsed().officer">
@@ -60,7 +60,7 @@
             <div>
               <button type="button" class="collapse-header-main" (click)="toggle('center')">
                 <strong>{{ 'label.button.centers' | translate }}<span [class.ng-hide]="!centerName()">&nbsp;&nbsp;&nbsp;({{ centerName() }})</span></strong
-                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().center"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().center"></i></span>
+                ><span class="float-end"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().center"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().center"></i></span>
               </button>
             </div>
             <div [mifosCollapse]="collapsed().center">
@@ -77,7 +77,7 @@
             <div>
               <button type="button" class="collapse-header-main" (click)="toggle('group')">
                 <strong>{{ 'label.button.groups' | translate }}<span [class.ng-hide]="!groupName()">&nbsp;&nbsp;&nbsp;({{ groupName() }})</span></strong
-                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().group"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().group"></i></span>
+                ><span class="float-end"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().group"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().group"></i></span>
               </button>
             </div>
             <div [mifosCollapse]="collapsed().group">
@@ -94,7 +94,7 @@
             <div>
               <button type="button" class="collapse-header-main" (click)="clientHeaderClicked()">
                 <strong>{{ 'label.button.clients' | translate }}<span [class.ng-hide]="!clientName()">&nbsp;&nbsp;&nbsp;({{ clientName() }})</span></strong
-                ><span class="pull-right"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().client"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().client"></i></span>
+                ><span class="float-end"><i class="fa fa-chevron-up" [class.ng-hide]="collapsed().client"></i><i class="fa fa-chevron-down" [class.ng-hide]="!collapsed().client"></i></span>
               </button>
             </div>
             <div [mifosCollapse]="collapsed().client">
@@ -115,8 +115,8 @@
             <div [class.ng-hide]="!office()">
               <br />
               <div class="black">
-                <span class="pull-left"><i class="fa fa-building fa fa-3x"></i></span>
-                <span class="pull-left"><h3 class="table-font-nav">&nbsp;{{ officeName() }}</h3></span>
+                <span class="float-start"><i class="fa fa-building fa-3x"></i></span>
+                <span class="float-start"><h3 class="table-font-nav">&nbsp;{{ officeName() }}</h3></span>
               </div>
               <table class="table table-font-nav">
                 <tr [class.ng-hide]="!of.parentName">
@@ -142,8 +142,8 @@
             <div [class.ng-hide]="!staff()">
               <br />
               <div class="black">
-                <span class="pull-left"><i class="fa fa-user fa fa-3x"></i></span>
-                <span class="pull-left"><h3 class="table-font-nav">&nbsp; {{ loanOfficer() }}</h3></span>
+                <span class="float-start"><i class="fa fa-user fa-3x"></i></span>
+                <span class="float-start"><h3 class="table-font-nav">&nbsp; {{ loanOfficer() }}</h3></span>
               </div>
               <table class="table table-font-nav">
                 <tr [class.ng-hide]="!of.parentName">
@@ -167,8 +167,8 @@
               <br />
               <div>
                 <a class="black" [attr.href]="'#/viewcenter/' + ce.id">
-                  <span class="pull-left"><i class="fa fa-map-marker fa fa-3x"></i></span>
-                  <span class="pull-left"
+                  <span class="float-start"><i class="fa fa-map-marker fa-3x"></i></span>
+                  <span class="float-start"
                     ><h3 class="table-font-nav">&nbsp;{{ centerName() }}&nbsp; <i class="fa fa-circle {{ ce.status?.value | statusLookup }}"></i>&nbsp;</h3></span
                   >
                 </a>
@@ -210,8 +210,8 @@
               <br />
               <div>
                 <a class="black" [attr.href]="'#/viewclient/' + cl.id">
-                  <span class="pull-left"><i class="fa fa-user fa fa-3x"></i></span>
-                  <span class="pull-left"
+                  <span class="float-start"><i class="fa fa-user fa-3x"></i></span>
+                  <span class="float-start"
                     ><h3 class="table-font-nav">&nbsp;{{ clientName() }}&nbsp; <i class="fa fa-circle {{ cl.status?.value | statusLookup }}"></i>&nbsp;</h3></span
                   >
                 </a>
@@ -245,8 +245,8 @@
               <br />
               <div>
                 <a class="black" [attr.href]="'#/viewgroup/' + gr.id">
-                  <span class="pull-left"><i class="fa fa-group fa fa-3x"></i></span>
-                  <span class="pull-left"
+                  <span class="float-start"><i class="fa fa-group fa-3x"></i></span>
+                  <span class="float-start"
                     ><h3 class="table-font-nav">&nbsp;{{ groupName() }}&nbsp; <i class="fa fa-circle {{ gr.status?.value | statusLookup }}"></i>&nbsp;</h3></span
                   >
                 </a>

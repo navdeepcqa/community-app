@@ -1,13 +1,13 @@
 <div class="content-container">
     
         <ul class="breadcrumb">
-            <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a> </li>
-            <li><a href="{{ '#/' + productsLink }}">{{ ('label.anchor.' + productsLink) | translate }}</a></li>
-            <li><a href="#/{{ viewProductLink }}/{{ productId() }}">{{ productName() }}</a> </li>
-            <li class="active">{{ ('label.anchor.interestratecharts') | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a> </li>
+            <li class="breadcrumb-item"><a href="{{ '#/' + productsLink }}">{{ ('label.anchor.' + productsLink) | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/{{ viewProductLink }}/{{ productId() }}">{{ productName() }}</a> </li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.interestratecharts') | translate }}</li>
         </ul>
-    <div class="card well">
-        <div class="pull-right">
+    <div class="card card-body mb-4">
+        <div class="float-end">
             <a href="#/createinterestratechart/{{ productId() }}/{{ productName() }}/{{ productType() }}" class="btn btn-primary"><i class="fa fa-plus "></i>{{ ('label.button.createinterestratechart') | translate }}</a>
         </div>
     
@@ -20,7 +20,7 @@
             &nbsp;&nbsp;<span>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (chart?.endDate) | ngjs:'DateFormat' }}
     </span>
 
-            <div class="pull-right">
+            <div class="float-end">
                 <div class="btn-group">
                     <a href="#/editinterestratecharts/{{ chart?.id }}/{{ productId() }}/{{ productName() }}/{{ productType() }}" class="btn btn-primary"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
                 </div>

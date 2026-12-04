@@ -56,9 +56,9 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
     <div class="content-container">
       @let g = group();
       <ul class="breadcrumb">
-        <li><a [attr.href]="'#/viewoffice/' + (g.officeId ?? '')">{{ g.officeName }}</a></li>
-        <li [class.ng-hide]="!g.centerName"><a [attr.href]="'#/viewcenter/' + (g.centerId ?? '')">{{ g.centerName }}</a></li>
-        <li>{{ g.name }}</li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewoffice/' + (g.officeId ?? '')">{{ g.officeName }}</a></li>
+        <li [class.ng-hide]="!g.centerName" class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + (g.centerId ?? '')">{{ g.centerName }}</a></li>
+        <li class="breadcrumb-item">{{ g.name }}</li>
       </ul>
       <ng-template #deleteTpl let-d="dismiss">
         <div class="modal-header silver">
@@ -116,7 +116,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
               <div class="tab-pane" [class.active]="active() === 0">
                 <div>
                   <div class="">
-                    <div class="btn-group pull-right" [class.ng-hide]="g.status?.value === 'Closed'">
+                    <div class="btn-group float-end" [class.ng-hide]="g.status?.value === 'Closed'">
                       <a [attr.href]="'#/editgroup/' + (g.id ?? '') + '?managecode=2'" class="btn btn-primary" [mifosHasPermission]="'UPDATE_GROUP'"
                         [class.ng-hide]="g.status?.value === 'Active'"><i class="fa fa-check"></i> {{ 'label.button.activate' | translate }}
                       </a>
@@ -146,34 +146,34 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                           {{ 'label.button.more' | translate }}
                           <span class="caret"></span>
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-right">
+                        <ul class="dropdown-menu dropdown-menu-end">
                           <li>
                             <a [attr.href]="'#/groupattendance?groupId=' + (g.id ?? '') + '&calendarId=' + (g.collectionMeetingCalendar?.id ?? '')"
-                              [mifosHasPermission]="'SAVEORUPDATEATTENDANCE_MEETING'" [class.ng-hide]="!g.collectionMeetingCalendar"
+                              [mifosHasPermission]="'SAVEORUPDATEATTENDANCE_MEETING'" [class.ng-hide]="!g.collectionMeetingCalendar" class="dropdown-item"
                               >{{ 'label.button.attendance' | translate }}
                             </a>
                           </li>
                           <li>
-                            <a [attr.href]="'#/assignstaff/' + (g.id ?? '') + '/groups'" [class.ng-hide]="g.staffId" [mifosHasPermission]="'ASSIGNSTAFF_GROUP'">
+                            <a [attr.href]="'#/assignstaff/' + (g.id ?? '') + '/groups'" [class.ng-hide]="g.staffId" [mifosHasPermission]="'ASSIGNSTAFF_GROUP'" class="dropdown-item">
                               {{ 'label.button.assignstaff' | translate }}
                             </a>
                           </li>
                           <li>
-                            <a (click)="openModal(unassignTpl)" [class.ng-hide]="!g.staffId" [mifosHasPermission]="'UNASSIGNSTAFF_GROUP'">
+                            <a (click)="openModal(unassignTpl)" [class.ng-hide]="!g.staffId" [mifosHasPermission]="'UNASSIGNSTAFF_GROUP'" class="dropdown-item">
                               {{ 'label.button.unassignstaff' | translate }}
                             </a>
                           </li>
                           <li>
-                            <a (click)="openModal(deleteTpl)" [class.ng-hide]="g.status?.value === 'Active'" [mifosHasPermission]="'DELETE_GROUP'">
+                            <a (click)="openModal(deleteTpl)" [class.ng-hide]="g.status?.value === 'Active'" [mifosHasPermission]="'DELETE_GROUP'" class="dropdown-item">
                               {{ 'label.button.delete' | translate }}
                             </a>
                           </li>
                           <li>
-                            <a [attr.href]="'#/closegroup/' + (g.id ?? '')" [mifosHasPermission]="'CLOSE_GROUP'">{{ 'label.button.close' | translate }} </a>
+                            <a [attr.href]="'#/closegroup/' + (g.id ?? '')" [mifosHasPermission]="'CLOSE_GROUP'" class="dropdown-item">{{ 'label.button.close' | translate }} </a>
                           </li>
                           <li [class.ng-hide]="g.status?.value !== 'Active'">
                             <a [attr.href]="'#/attachmeeting/' + (g.id ?? '') + '/groups'" [class.ng-hide]="g.collectionMeetingCalendar"
-                              [mifosHasPermission]="'CREATE_MEETING'">
+                              [mifosHasPermission]="'CREATE_MEETING'" class="dropdown-item">
                               {{ 'label.button.attachmeeting' | translate }}
                             </a>
                           </li>
@@ -190,24 +190,24 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                         </div>
                         <div id="center" class="row">
                           <div class="col-md-7">
-                            <div class="panel panel-default">
-                              <div class="panel-heading">
-                                <h3 class="panel-title ng-binding">{{ 'label.heading.clients' | translate }}</h3>
+                            <div class="card border">
+                              <div class="card-header">
+                                <h3 class="card-title ng-binding">{{ 'label.heading.clients' | translate }}</h3>
                               </div>
-                              <div class="panel-body">
-                                <div class="list-group">
+                              <div class="card-body">
+                                <div class="list-group row mx-0">
                                   <div class="col-md-12 primarydiv" [class.ng-hide]="g.status?.value === 'Closed'">
-                                    <a [attr.href]="'#/addmember?groupId=' + (g.id ?? '') + '&officeId=' + (g.officeId ?? '')" class="btn btn-primary pull-right"
+                                    <a [attr.href]="'#/addmember?groupId=' + (g.id ?? '') + '&officeId=' + (g.officeId ?? '')" class="btn btn-primary float-end"
                                       [mifosHasPermission]="'CREATE_CLIENT'"><i class="fa fa-plus-sign-alt "></i>{{ 'label.button.add' | translate }}</a
                                     >
-                                    <a [attr.href]="'#/membermanage/' + (g.id ?? '')" class="btn btn-primary pull-right" [mifosHasPermission]="'ASSOCIATECLIENTS_GROUP'"
+                                    <a [attr.href]="'#/membermanage/' + (g.id ?? '')" class="btn btn-primary float-end" [mifosHasPermission]="'ASSOCIATECLIENTS_GROUP'"
                                       ><i class="fa fa-edit "></i>{{ 'label.button.managemembers' | translate }}</a
                                     >
-                                    <a [attr.href]="'#/transferclients/' + (g.id ?? '')" class="btn btn-primary pull-right" [mifosHasPermission]="'TRANSFERCLIENTS_GROUP'"
+                                    <a [attr.href]="'#/transferclients/' + (g.id ?? '')" class="btn btn-primary float-end" [mifosHasPermission]="'TRANSFERCLIENTS_GROUP'"
                                       ><i class="fa fa-arrow-right "></i>{{ 'label.button.transferclients' | translate }}</a
                                     >
                                   </div>
-                                  <table class="table table-condensed marginbottom0" style="display:inline-table;">
+                                  <table class="table table-sm marginbottom0 px-0" style="display:inline-table;">
                                     <thead>
                                       <tr class="graybg">
                                         <th>{{ 'label.heading.accnum' | translate }}</th>
@@ -325,7 +325,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                           </table>
                         </div>
                         <div [class.ng-hide]="!accounts().loanAccounts">
-                          <div class="pull-right">
+                          <div class="float-end">
                             <span [class.ng-hide]="!accounts().loanAccounts">
                               <button [class.ng-hide]="!openLoan()" type="button" class="btn-primary btn btn-sm" (click)="openLoan.set(!openLoan())">
                                 {{ 'label.button.viewclosedloans' | translate }}
@@ -364,7 +364,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                   <td class="pointer" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">{{ loanaccount.productName }}</td>
                                   @if (loanaccount.loanType?.value === 'Individual') {
                                     <td class="pointer center" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">
-                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-user fa fa-large"></i>
+                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-user fa-large"></i>
                                     </td>
                                   }
                                   <td class="pointer" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">{{ loanaccount.originalLoan | ngNumber }}</td>
@@ -372,25 +372,25 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                   <td class="pointer" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">{{ loanaccount.amountPaid | ngNumber }}</td>
                                   @if (loanaccount.loanType?.value !== 'Individual') {
                                     <td class="pointer center" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">
-                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-group fa fa-large"></i>
+                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-group fa-large"></i>
                                     </td>
                                   }
                                   @if (loanaccount.status?.active) {
                                     <td class="pointer center">
                                       <a [ngbTooltip]="'label.button.makerepayment' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/repayment'"
-                                        class="btn btn-xs btn-primary ng-binding"><i class="fa fa-dollar "></i></a>
+                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-dollar "></i></a>
                                     </td>
                                   }
                                   @if (loanaccount.status?.pendingApproval) {
                                     <td class="pointer center">
                                       <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/approve'"
-                                        class="btn btn-xs btn-primary ng-binding"><i class="fa fa-check "></i></a>
+                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-check "></i></a>
                                     </td>
                                   }
                                   @if (!loanaccount.status?.pendingApproval && !loanaccount.status?.active) {
                                     <td class="pointer center">
                                       <a [ngbTooltip]="'label.button.disburse' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/disburse'"
-                                        class="btn btn-xs btn-primary ng-binding"><i class="fa fa-flag "></i></a>
+                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-flag "></i></a>
                                     </td>
                                   }
                                 </tr>
@@ -417,11 +417,11 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                   <td class="pointer" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">{{ loanaccount.loanType?.value }}</td>
                                   @if (loanaccount.loanType?.value === 'Individual') {
                                     <td class="pointer center" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">
-                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-user fa fa-large"></i>
+                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-user fa-large"></i>
                                     </td>
                                   } @else {
                                     <td class="pointer center" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">
-                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-group fa fa-large"></i>
+                                      <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-group fa-large"></i>
                                     </td>
                                   }
                                   <td class="pointer" (click)="routeTo('/viewloanaccount/' + loanaccount.id)">
@@ -433,7 +433,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                           </table>
                         </div>
                         <div [class.ng-hide]="!accounts().savingsAccounts">
-                          <div class="pull-right">
+                          <div class="float-end">
                             <span [class.ng-hide]="!accounts().savingsAccounts">
                               <button [class.ng-hide]="!openSaving()" type="button" (click)="openSaving.set(!openSaving())" class="btn-primary btn btn-sm">
                                 {{ 'label.button.viewclosedsavings' | translate }}
@@ -468,27 +468,27 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                   <td class="pointer" (click)="routeTo('/viewsavingaccount/' + s.id)">{{ s.accountBalance | ngNumber }}</td>
                                   @if (s.status?.active) {
                                     <td class="pointer">
-                                      <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-xs btn-primary ng-binding"
+                                      <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
                                         [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-right "></i></a>
                                       <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/deposit'"
-                                        class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
-                                      <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-xs btn-primary ng-binding"
+                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
+                                      <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
                                         [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-left "></i></a>
                                       <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/withdrawal'"
-                                        class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
+                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
                                     </td>
                                   }
                                   @if (s.status?.submittedAndPendingApproval) {
                                     <td class="pointer">
-                                      <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-xs btn-primary ng-binding"
+                                      <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
                                         ><i class="fa fa-check "></i></a>
                                     </td>
                                   }
                                   @if (!s.status?.submittedAndPendingApproval && !s.status?.active) {
                                     <td class="pointer">
                                       <a [ngbTooltip]="'label.button.undoapproval' | translate" [attr.href]="'#/savingaccount/' + s.id + '/undoapproval'"
-                                        class="btn btn-xs btn-primary ng-binding"><i class="fa fa-undo "></i></a>
-                                      <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-xs btn-primary ng-binding"
+                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-undo "></i></a>
+                                      <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
                                         ><i class="fa fa-check-circle-o "></i></a>
                                     </td>
                                   }
@@ -522,7 +522,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                         </div>
                       </div>
                       <div class="col-sm-3 col-md-3">
-                        <div class="thumbnail">
+                        <div class="img-thumbnail">
                           <div class="">
                             <h4><strong>{{ g.name }} {{ 'label.heading.details' | translate }}</strong></h4>
                             <table class="table-minified">
@@ -541,7 +541,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                               <tr [class.ng-hide]="!g.centerName">
                                 <td>{{ 'label.heading.center' | translate }}</td>
                                 <td>
-                                  <span class="padded-td"><a class="list-group-item-text" [attr.href]="'#/viewcenter/' + (g.centerId ?? '')">{{ g.centerName }}</a></span>
+                                  <span class="padded-td"><a class="mb-0" [attr.href]="'#/viewcenter/' + (g.centerId ?? '')">{{ g.centerName }}</a></span>
                                 </td>
                               </tr></tbody>
                             </table>
@@ -564,7 +564,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
               <div class="tab-pane" [class.active]="active() === 1">
                 <br />
                 <form (submit)="$event.preventDefault()">
-                  <div class="form-group row">
+                  <div class="mb-3 row">
                     <div class="col-sm-8 col-md-8">
                       <textarea ng-model="formData.note" rows="1" class="form-control" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate" [(ngModel)]="note"></textarea>
                     </div>
@@ -591,7 +591,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
               <div class="tab-pane" [class.active]="active() === 2">
                 <div class="">
                   <div class="" [class.ng-hide]="g.status?.value === 'Closed'">
-                    <a [attr.href]="'#/addrole/' + (g.id ?? '')" [mifosHasPermission]="'ASSIGNROLE_GROUP'" class="btn btn-primary pull-right">
+                    <a [attr.href]="'#/addrole/' + (g.id ?? '')" [mifosHasPermission]="'ASSIGNROLE_GROUP'" class="btn btn-primary float-end">
                       <i class="fa fa-plus-sign-alt "></i>
                       {{ 'label.button.add' | translate }}</a
                     >
@@ -626,8 +626,8 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
               @for (t of groupdatatables(); track $index; let i = $index) {
                 <div class="tab-pane" [class.active]="active() === 3 + i">
                   <div>
-                    <div [class.ng-hide]="isClosedGroup()" class="btn-group pull-right">
-                      <a [class.ng-hide]="!dt()?.isData" class="btn btn-danger pull-right" (click)="deleteAll(t.registeredTableName, g.id)"
+                    <div [class.ng-hide]="isClosedGroup()" class="btn-group float-end">
+                      <a [class.ng-hide]="!dt()?.isData" class="btn btn-danger float-end" (click)="deleteAll(t.registeredTableName, g.id)"
                         [mifosHasPermission]="'DELETE_' + t.registeredTableName"><i class="fa fa-trash "></i> {{ 'label.button.deleteall' | translate }}
                       </a>
                       <a [class.ng-hide]="!dt()?.showAdd" [attr.href]="'#/makedatatableentry/' + t.registeredTableName + '/' + g.id + '?fromEntity=group'" class="btn btn-primary"

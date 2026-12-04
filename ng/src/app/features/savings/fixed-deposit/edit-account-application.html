@@ -1,9 +1,9 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewfixeddepositaccount/{{ accountId }}">{{ ('label.anchor.viewfixeddepositaccount') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.editfixeddepositapplication') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewfixeddepositaccount/{{ accountId }}">{{ ('label.anchor.viewfixeddepositaccount') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.editfixeddepositapplication') | translate }}</li>
     </ul>
-    <form name="editfixeddepositaccountform" novalidate="" class="well form-inline card" #editfixeddepositaccountform="ngForm" (ngSubmit)="attempted['editfixeddepositaccountform'] = true; editfixeddepositaccountform.valid && (submit())">
+    <form name="editfixeddepositaccountform" novalidate="" class="card-body mb-4 form-inline card" #editfixeddepositaccountform="ngForm" (ngSubmit)="attempted['editfixeddepositaccountform'] = true; editfixeddepositaccountform.valid && (submit())">
         <mifos-api-validate />
     <fieldset>
         <legend>{{ ('label.heading.editfixeddepositapplication') | translate }}</legend>
@@ -13,12 +13,12 @@
                     <label>{{ ('label.input.product') | translate }}<span class="required">*</span>:&nbsp;</label>
                 </td>
                 <td class="width36 paddedbottom10">
-                    <select id="productId" class="form-control width170px" required="required" ng-model="formData.productId" [ngModel]="(formData?.productId) ?? null" (ngModelChange)="formData.productId = $event; changeProduct()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectfixeddepositproduct') | translate }}</option><option *ngFor="let product of products" [ngValue]="product?.id">{{ product?.name }}</option>
+                    <select id="productId" class="form-select width170px" required="required" ng-model="formData.productId" [ngModel]="(formData?.productId) ?? null" (ngModelChange)="formData.productId = $event; changeProduct()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectfixeddepositproduct') | translate }}</option><option *ngFor="let product of products" [ngValue]="product?.id">{{ product?.name }}</option>
                         
                     </select>
                 </td>
                 <td class="width14">
-                    <label [class.ng-hide]="!(formData?.productId)" class="control-label">{{ ('label.input.submittedon') | translate }}&nbsp;<span class="required">*</span></label>
+                    <label [class.ng-hide]="!(formData?.productId)" class="form-label">{{ ('label.input.submittedon') | translate }}&nbsp;<span class="required">*</span></label>
                 </td>
                 <td class="width36 paddedbottom10">
                     <input [class.ng-hide]="!(formData?.productId)" id="submittedOnDate" sort type="text" mifosDatePop min="minDate" max="restrictDate" class="form-control" ng-model="formData.submittedOnDate" [ngModel]="formData?.submittedOnDate" (ngModelChange)="formData.submittedOnDate = $event" [ngModelOptions]="{ standalone: true }" />
@@ -29,12 +29,12 @@
                     <label>{{ ('label.input.fieldofficer') | translate }}:&nbsp;</label>
                 </td>
                 <td class="width36 paddedbottom10">
-                    <select id="fieldOfficerId" class="form-control width170px" class="form-control" ng-model="formData.fieldOfficerId" [ngModel]="(formData?.fieldOfficerId) ?? null" (ngModelChange)="formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectfieldofficer') | translate }}</option><option *ngFor="let fieldOfficer of fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
+                    <select id="fieldOfficerId" class="form-select width170px" class="form-control" ng-model="formData.fieldOfficerId" [ngModel]="(formData?.fieldOfficerId) ?? null" (ngModelChange)="formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectfieldofficer') | translate }}</option><option *ngFor="let fieldOfficer of fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
                         
                     </select>
                 </td>
                 <td class="width14">
-                    <label [class.ng-hide]="!(formData?.productId)" class="control-label">{{ ('label.input.externalid') | translate }}</label>
+                    <label [class.ng-hide]="!(formData?.productId)" class="form-label">{{ ('label.input.externalid') | translate }}</label>
                 </td>
                 <td class="width36 paddedbottom10">
                     <input [class.ng-hide]="!(formData?.productId)" id="externalId" class="form-control" ng-model="formData.externalId" [ngModel]="formData?.externalId" (ngModelChange)="formData.externalId = $event" [ngModelOptions]="{ standalone: true }" />
@@ -47,68 +47,68 @@
         <div [class.ng-hide]="!(data)">
         <table class="width100">
             <tbody><tr>
-                <td class="width14"><label class="control-label">{{ ('label.heading.currency') | translate }}</label>
+                <td class="width14"><label class="form-label">{{ ('label.heading.currency') | translate }}</label>
                 </td>
                 <td class="width36">
                     <label><b>{{ data?.currency?.name }}({{ data?.currency?.displaySymbol }})</b></label>
                 </td>
-                <td class="width14"><label class="control-label">{{ ('label.heading.decimalplaces') | translate }}</label>
+                <td class="width14"><label class="form-label">{{ ('label.heading.decimalplaces') | translate }}</label>
                 </td>
                 <td class="width36">
                     <label><b>{{ data?.currency?.decimalPlaces }}</b></label>
                 </td>
             </tr>
             <tr>
-                <td class="width14"><label class="control-label">{{ ('label.input.interestcompoundingperiod') | translate }}&nbsp;<span class="required">*</span></label>
+                <td class="width14"><label class="form-label">{{ ('label.input.interestcompoundingperiod') | translate }}&nbsp;<span class="required">*</span></label>
                 </td>
                 <td class="width36 paddedbottom10">
-                    <select id="interestCompoundingPeriodType" class="form-control width170px" ng-model="formData.interestCompoundingPeriodType" [ngModel]="(formData?.interestCompoundingPeriodType) ?? null" (ngModelChange)="formData.interestCompoundingPeriodType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestCompoundingPeriodTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
+                    <select id="interestCompoundingPeriodType" class="form-select width170px" ng-model="formData.interestCompoundingPeriodType" [ngModel]="(formData?.interestCompoundingPeriodType) ?? null" (ngModelChange)="formData.interestCompoundingPeriodType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestCompoundingPeriodTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option></select>
                 </td>
-                <td class="width14"><label class="control-label">{{ ('label.input.interestpostingperiod') | translate }}&nbsp;<span class="required">*</span></label></td>
+                <td class="width14"><label class="form-label">{{ ('label.input.interestpostingperiod') | translate }}&nbsp;<span class="required">*</span></label></td>
 
                 <td class="width36 paddedbottom10">
-                    <select id="interestPostingPeriodType" class="form-control width170px" ng-model="formData.interestPostingPeriodType" [ngModel]="(formData?.interestPostingPeriodType) ?? null" (ngModelChange)="formData.interestPostingPeriodType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestPostingPeriodTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                    <select id="interestPostingPeriodType" class="form-select width170px" ng-model="formData.interestPostingPeriodType" [ngModel]="(formData?.interestPostingPeriodType) ?? null" (ngModelChange)="formData.interestPostingPeriodType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestPostingPeriodTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                     </select></td>
             </tr>
             <tr>
-                <td class="width14"><label class="control-label">{{ ('label.input.interestcalculatedusing') | translate }}&nbsp;<span class="required">*</span></label>
+                <td class="width14"><label class="form-label">{{ ('label.input.interestcalculatedusing') | translate }}&nbsp;<span class="required">*</span></label>
                 </td>
                 <td class="width36 paddedbottom10">
-                    <select id="interestCalculationType" class="form-control width170px" ng-model="formData.interestCalculationType" [ngModel]="(formData?.interestCalculationType) ?? null" (ngModelChange)="formData.interestCalculationType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestCalculationTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                    <select id="interestCalculationType" class="form-select width170px" ng-model="formData.interestCalculationType" [ngModel]="(formData?.interestCalculationType) ?? null" (ngModelChange)="formData.interestCalculationType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestCalculationTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                     </select>
                 </td>
-                <td class="width14"><label class="control-label">{{ ('label.input.daysinyears') | translate }}&nbsp;<span class="required">*</span></label></td>
+                <td class="width14"><label class="form-label">{{ ('label.input.daysinyears') | translate }}&nbsp;<span class="required">*</span></label></td>
 
                 <td class="width36 paddedbottom10">
-                    <select id="interestCalculationDaysInYearType" class="form-control width170px" ng-model="formData.interestCalculationDaysInYearType" [ngModel]="(formData?.interestCalculationDaysInYearType) ?? null" (ngModelChange)="formData.interestCalculationDaysInYearType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestCalculationDaysInYearTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                    <select id="interestCalculationDaysInYearType" class="form-select width170px" ng-model="formData.interestCalculationDaysInYearType" [ngModel]="(formData?.interestCalculationDaysInYearType) ?? null" (ngModelChange)="formData.interestCalculationDaysInYearType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let type of data?.interestCalculationDaysInYearTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                     </select>
                 </td>
             </tr>
             <tr>
-                <td class="width14"><label class="control-label">{{ ('label.input.depositamount') | translate }}&nbsp;<span class="required">*</span></label>
+                <td class="width14"><label class="form-label">{{ ('label.input.depositamount') | translate }}&nbsp;<span class="required">*</span></label>
                 </td>
                 <td class="width36 paddedbottom10">
                     <input id="depositAmount" type="text" class="form-control" mifosNumberFormat ng-model="formData.depositAmount" [ngModel]="formData?.depositAmount" (ngModelChange)="formData.depositAmount = $event" [ngModelOptions]="{ standalone: true }">
                 </td>
-                <td class="width14"><label class="control-label">{{ ('label.input.depositperiod') | translate }}&nbsp;</label>
+                <td class="width14"><label class="form-label">{{ ('label.input.depositperiod') | translate }}&nbsp;</label>
                 </td>
 
                 <td class="width36 paddedbottom10">
                     <div class="form-inline">
                         <input id="depositPeriod" class="form-control" type="text" ng-model="formData.depositPeriod" [ngModel]="formData?.depositPeriod" (ngModelChange)="formData.depositPeriod = $event" [ngModelOptions]="{ standalone: true }">
-                        <select id="depositPeriodFrequencyId" class="form-control width170px" ng-model="formData.depositPeriodFrequencyId" [ngModel]="(formData?.depositPeriodFrequencyId) ?? null" (ngModelChange)="formData.depositPeriodFrequencyId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of data?.periodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                        <select id="depositPeriodFrequencyId" class="form-select width170px" ng-model="formData.depositPeriodFrequencyId" [ngModel]="(formData?.depositPeriodFrequencyId) ?? null" (ngModelChange)="formData.depositPeriodFrequencyId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of data?.periodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                             
                         </select></div>
                 </td>
             </tr>
             <tr>
                 <td class="width14">
-                    <label class="control-label">{{ ('label.input.lockinPeriodFrequency') | translate }}</label>
+                    <label class="form-label">{{ ('label.input.lockinPeriodFrequency') | translate }}</label>
                 </td>
                 <td class="width36 paddedbottom10">
                     <div class="form-inline">
                         <input id="lockinPeriodFrequency" type="text" class="form-control" ng-model="formData.lockinPeriodFrequency" [ngModel]="formData?.lockinPeriodFrequency" (ngModelChange)="formData.lockinPeriodFrequency = $event" [ngModelOptions]="{ standalone: true }">&nbsp;
-                        <select id="lockinPeriodFrequencyType" class="form-control width170px" ng-model="formData.lockinPeriodFrequencyType" [ngModel]="(formData?.lockinPeriodFrequencyType) ?? null" (ngModelChange)="formData.lockinPeriodFrequencyType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of data?.lockinPeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                        <select id="lockinPeriodFrequencyType" class="form-select width170px" ng-model="formData.lockinPeriodFrequencyType" [ngModel]="(formData?.lockinPeriodFrequencyType) ?? null" (ngModelChange)="formData.lockinPeriodFrequencyType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of data?.lockinPeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                             
                         </select>
                     </div>
@@ -121,32 +121,32 @@
         <label [class.ng-hide]="!(data)"><strong>{{ ('label.heading.settings') | translate }}</strong></label>
         <table class="width100">
             <tbody><tr>
-                <td colspan="2" class="width50"><label class="control-label">{{ ('label.input.minimumdepositterm') | translate }}:&nbsp;&nbsp;{{ formData?.minDepositTerm }}-{{ data?.minDepositTermType?.value }}</label>
+                <td colspan="2" class="width50"><label class="form-label">{{ ('label.input.minimumdepositterm') | translate }}:&nbsp;&nbsp;{{ formData?.minDepositTerm }}-{{ data?.minDepositTermType?.value }}</label>
                 </td>
                 <td colspan="2" class="width50">
-                    <label class="control-label">{{ ('label.input.inmultiplesof') | translate }}:&nbsp;&nbsp;
+                    <label class="form-label">{{ ('label.input.inmultiplesof') | translate }}:&nbsp;&nbsp;
                         {{ formData?.inMultiplesOfDepositTerm }}-{{ data?.inMultiplesOfDepositTermType?.value }}</label>
                 </td>
             </tr>
             <tr>
-                <td colspan="4"><label class="control-label">{{ ('label.input.maximumdepositterm') | translate }}:&nbsp;&nbsp;{{ formData?.maxDepositTerm }}-{{ data?.maxDepositTermType?.value }}</label>
+                <td colspan="4"><label class="form-label">{{ ('label.input.maximumdepositterm') | translate }}:&nbsp;&nbsp;{{ formData?.maxDepositTerm }}-{{ data?.maxDepositTermType?.value }}</label>
                 </td>
             </tr>
             <tr>
                 <td colspan="2">
-                    <label class="control-label" [class.ng-hide]="!(formData?.preClosurePenalApplicable)">{{ ('label.prematureclosure') | translate }}&nbsp;</label>
+                    <label class="form-label" [class.ng-hide]="!(formData?.preClosurePenalApplicable)">{{ ('label.prematureclosure') | translate }}&nbsp;</label>
                 </td>
             </tr>
             <tr>
                 <td colspan="4">
                     <div class="form-inline" [class.ng-hide]="!(formData?.preClosurePenalApplicable)">
-                        <label class="control-label">{{ ('label.checkbox.applypreclosurepenalinterest') | translate }}&nbsp;&nbsp;{{ (formData?.preClosurePenalInterest) | ngjs:'number' }}&nbsp;&nbsp;-&nbsp;&nbsp;On&nbsp;&nbsp;{{ data?.preClosurePenalInterestOnType?.value }}</label>
+                        <label class="form-label">{{ ('label.checkbox.applypreclosurepenalinterest') | translate }}&nbsp;&nbsp;{{ (formData?.preClosurePenalInterest) | ngjs:'number' }}&nbsp;&nbsp;-&nbsp;&nbsp;On&nbsp;&nbsp;{{ data?.preClosurePenalInterestOnType?.value }}</label>
                     </div>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <label class="control-label">{{ ('label.input.trasfertosavings') | translate }}</label>
+                    <label class="form-label">{{ ('label.input.trasfertosavings') | translate }}</label>
                 </td>
                 <td>
                     <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.transferInterestToSavings" [ngModel]="formData?.transferInterestToSavings" (ngModelChange)="formData.transferInterestToSavings = $event" [ngModelOptions]="{ standalone: true }">
@@ -154,10 +154,10 @@
             </tr>
             <tr>
                 <td>
-                    <label class="control-label">{{ ('label.input.linksavings') | translate }}</label>
+                    <label class="form-label">{{ ('label.input.linksavings') | translate }}</label>
                 </td>
                 <td>
-                    <select id="linkAccountId" class="form-control width170px" ng-model="formData.linkAccountId" [ngModel]="(formData?.linkAccountId) ?? null" (ngModelChange)="formData.linkAccountId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.menu.selectone') | translate }}</option><option *ngFor="let savingaccount of savingsAccounts" [ngValue]="savingaccount?.id">{{ savingaccount?.savingsProductName }}</option>
+                    <select id="linkAccountId" class="form-select width170px" ng-model="formData.linkAccountId" [ngModel]="(formData?.linkAccountId) ?? null" (ngModelChange)="formData.linkAccountId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.menu.selectone') | translate }}</option><option *ngFor="let savingaccount of savingsAccounts" [ngValue]="savingaccount?.id">{{ savingaccount?.savingsProductName }}</option>
                         
                     </select>
                 </td>
@@ -165,20 +165,20 @@
 
             <tr>
                 <td>
-                    <label class="control-label">{{ ('label.input.maturity.instruction') | translate }}</label>
+                    <label class="form-label">{{ ('label.input.maturity.instruction') | translate }}</label>
                 </td>
                 <td>
-                    <select id="depositRollover" class="form-control width170px" ng-model="formData.maturityInstructionId" [ngModel]="(formData?.maturityInstructionId) ?? null" (ngModelChange)="formData.maturityInstructionId = $event; changeMaturityInstruction()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let depositRollover of depositRolloverOptions" [ngValue]="depositRollover?.id">{{ depositRollover?.value }}</option>
+                    <select id="depositRollover" class="form-select width170px" ng-model="formData.maturityInstructionId" [ngModel]="(formData?.maturityInstructionId) ?? null" (ngModelChange)="formData.maturityInstructionId = $event; changeMaturityInstruction()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let depositRollover of depositRolloverOptions" [ngValue]="depositRollover?.id">{{ depositRollover?.value }}</option>
                     </select>
                 </td>
             </tr>
             <tr *ngIf="formData?.maturityInstructionId == 200">
                 <td>
-                    <label class="control-label">{{ ('label.input.transfer.to.account') | translate }}&nbsp;
+                    <label class="form-label">{{ ('label.input.transfer.to.account') | translate }}&nbsp;
                     </label>
                 </td>
                 <td>
-                    <select id="depositRollover" class="form-control width170px" ng-model="formData.transferToSavingsId" [ngModel]="(formData?.transferToSavingsId) ?? null" (ngModelChange)="formData.transferToSavingsId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.menu.selectone') | translate }}</option><option *ngFor="let savingsAccount of savingsAccounts" [ngValue]="savingsAccount?.id">{{ savingsAccount?.accountNo }}</option>
+                    <select id="depositRollover" class="form-select width170px" ng-model="formData.transferToSavingsId" [ngModel]="(formData?.transferToSavingsId) ?? null" (ngModelChange)="formData.transferToSavingsId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.menu.selectone') | translate }}</option><option *ngFor="let savingsAccount of savingsAccounts" [ngValue]="savingsAccount?.id">{{ savingsAccount?.accountNo }}</option>
                     
                 </select>
                 </td>
@@ -186,10 +186,10 @@
 
             <tr [class.ng-hide]="!(data?.taxGroup)">
                 <td colspan="2" class="paddedbottom10">
-                    <input type="checkbox" ng-model="formData.withHoldTax" [ngModel]="formData?.withHoldTax" (ngModelChange)="formData.withHoldTax = $event" [ngModelOptions]="{ standalone: true }"> &nbsp;<span class="control-label">{{ ('label.input.withholdtax') | translate }}&nbsp;</span>
+                    <input type="checkbox" ng-model="formData.withHoldTax" [ngModel]="formData?.withHoldTax" (ngModelChange)="formData.withHoldTax = $event" [ngModelOptions]="{ standalone: true }"> &nbsp;<span class="form-label">{{ ('label.input.withholdtax') | translate }}&nbsp;</span>
                 </td>
                 <td class="width14" [class.ng-hide]="!(formData?.withHoldTax)">
-                    <label class="control-label">{{ ('label.input.taxgroup') | translate }}&nbsp;</label></td>
+                    <label class="form-label">{{ ('label.input.taxgroup') | translate }}&nbsp;</label></td>
                 <td class="width36 paddedbottom10" [class.ng-hide]="!(formData?.withHoldTax)">
                     {{ data?.taxGroup?.name }}
                 </td>
@@ -199,9 +199,9 @@
         <label [class.ng-hide]="!(data)"><strong>{{ ('label.heading.interestchart') | translate }}</strong></label>
         <table class="width100">
             <tbody><tr>
-                <td class="width50"><label class="control-label">{{ ('label.input.interestratechart.valid.from') | translate }}<span class="required">*</span>: {{ (fromDate?.date) | ngjs:'DateFormat' }}</label>
+                <td class="width50"><label class="form-label">{{ ('label.input.interestratechart.valid.from') | translate }}<span class="required">*</span>: {{ (fromDate?.date) | ngjs:'DateFormat' }}</label>
                 </td>
-                <td class="width50"><label class="control-label">{{ ('label.input.interestratechart.valid.to') | translate }}: {{ (endDate?.date) | ngjs:'DateFormat' }}</label>
+                <td class="width50"><label class="form-label">{{ ('label.input.interestratechart.valid.to') | translate }}: {{ (endDate?.date) | ngjs:'DateFormat' }}</label>
                 </td>
             </tr>
             <tr>
@@ -233,8 +233,8 @@
             </tr>
         </tbody></table>
         <hr />
-        <label class="control-label"><strong>{{ ('label.heading.charges') | translate }}</strong></label>
-        <select class="form-control width170px" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (data?.chargeOptions) | ngjs:'filter':data?.currency?.code:strict" [ngValue]="charge?.id">{{ (charge?.name + ',' + charge?.currency?.displaySymbol) }}</option>
+        <label class="form-label"><strong>{{ ('label.heading.charges') | translate }}</strong></label>
+        <select class="form-select width170px" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (data?.chargeOptions) | ngjs:'filter':data?.currency?.code:strict" [ngValue]="charge?.id">{{ (charge?.name + ',' + charge?.currency?.displaySymbol) }}</option>
             
         </select>
         <a (click)="addCharge(chargeId); null"><i class="fa fa-plus "></i></a>
@@ -276,8 +276,8 @@
             </tr>
         </tbody></table>
         </div>
-        <div class="col-md-offset-5 paddedtop">
-            <button id="cancel" (click)="cancel(); null" class="btn btn-default">{{ ('label.button.cancel') | translate }}</button>
+        <div class="offset-md-5 paddedtop">
+            <button id="cancel" (click)="cancel(); null" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</button>
             <button id="save" type="submit" class="btn btn-primary" [class.ng-hide]="!(data)">{{ ('label.button.save') | translate }}
             </button>
         </div>

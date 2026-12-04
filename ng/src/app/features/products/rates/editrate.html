@@ -1,30 +1,30 @@
 <div class="col-md-12">
     <mifos-api-validate />
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/rates">{{ ('label.anchor.rates') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.editcharge') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/rates">{{ ('label.anchor.rates') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.editcharge') | translate }}</li>
     </ul>
-    <form name="editrateform" novalidate class="form-horizontal well" #editrateform="ngForm" (ngSubmit)="attempted['editrateform'] = true; editrateform.valid && (submit())">
+    <form name="editrateform" novalidate class="card card-body bg-light mb-4" #editrateform="ngForm" (ngSubmit)="attempted['editrateform'] = true; editrateform.valid && (submit())">
         <fieldset>
             <legend>{{ ('label.anchor.editrate') | translate }}</legend>
-            <div class="form-group">
-                <label class="control-label col-sm-2">{{ ('label.heading.rateappliesto') | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.heading.rateappliesto') | translate }}</label>
 
                 <div class="col-sm-3">
                     <input type="text" id="productApply" value="{{ (formData?.productApply) | translate }}" [disabled]="true" class="form-control" ng-model="formData.productApply" [ngModel]="formData?.productApply" (ngModelChange)="formData.productApply = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
             <hr />
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="name">{{ ('label.input.name') | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="name">{{ ('label.input.name') | translate }}</label>
 
                 <div class="col-sm-3">
                     <input name="name" [mifosAutofocus]="true" type="text" id="name" class="form-control" [disabled]="true" ng-model="formData.name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" />
                 </div>
             </div>
-            <div class="form-group">
-                <label class="control-label col-sm-2">{{ ('label.input.percentage') | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.percentage') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
                     <input name="percentage" [mifosAutofocus]="true" type="text" id="percentage" mifosNumberFormat class="form-control" required late-Validate ng-model="formData.percentage" [ngModel]="formData?.percentage" (ngModelChange)="formData.percentage = $event" />
@@ -33,18 +33,18 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="active">{{ ('label.input.active') | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="active">{{ ('label.input.active') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <label class="checkbox">
+                    <label class="form-check">
                         <input id="active" type="checkbox" ng-model="formData.active" [ngModel]="formData?.active" (ngModelChange)="formData.active = $event" [ngModelOptions]="{ standalone: true }">
                     </label>
                 </div>
             </div>
 
-            <div class="col-md-offset-3">
-                <a id="cancel" href="#/viewrate/{{ formData?.id }}" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+            <div class="offset-md-3">
+                <a id="cancel" href="#/viewrate/{{ formData?.id }}" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_RATE'">{{ ('label.button.save') | translate }}</button>
             </div>
         </fieldset>

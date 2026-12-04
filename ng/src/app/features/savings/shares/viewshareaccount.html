@@ -1,17 +1,17 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li [class.ng-hide]="!(shareaccountdetails?.clientName)"><a href="#/viewclient/{{ shareaccountdetails?.clientId }}">{{ shareaccountdetails?.clientName }}</a>
-        </li><li class="active">{{ shareaccountdetails?.productName }}({{ shareaccountdetails?.accountNo }})</li>
+        <li [class.ng-hide]="!(shareaccountdetails?.clientName)" class="breadcrumb-item"><a href="#/viewclient/{{ shareaccountdetails?.clientId }}">{{ shareaccountdetails?.clientName }}</a>
+        </li><li class="active breadcrumb-item">{{ shareaccountdetails?.productName }}({{ shareaccountdetails?.accountNo }})</li>
     </ul>
-    <div class="card well">
-        <div class="">
-                <div class="span gray-head">
+    <div class="card card-body mb-4">
+        <div class="row mx-0">
+                <div class="span gray-head px-0">
                     <span style="margin-left: 10px;font-size:24px">
                         <strong><i class="fa fa-stop {{ (shareaccountdetails?.status?.code) | ngjs:'StatusLookup' }}"></i>&nbsp;{{ shareaccountdetails?.productName }}(#{{ shareaccountdetails?.accountNo }})</strong>
                     </span>
                 </div>
                 <div class="col-md-12 ">
-                    <div class="pull-right btn-group">
+                    <div class="float-end btn-group">
                           <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="clickEvent(button.name.replace('button.',''), shareaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
                       <span [class.ng-hide]="!(buttons?.options)" uib-dropdown class="btn-group dropdown">
                           <a class="btn btn-primary" uib-dropdown-toggle>
@@ -20,7 +20,7 @@
                           </a>
                           <ul class="dropdown dropdown-menu">
                               <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
-                                  <a (click)="clickEvent(button.name.replace('button.',''), shareaccountdetails!.id!); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
+                                  <a (click)="clickEvent(button.name.replace('button.',''), shareaccountdetails!.id!); null" [mifosHasPermission]="'{{button.taskPermissionName}}'" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
                               </li>
                           </ul>
                       </span>
@@ -65,7 +65,7 @@
                     </div>
                 </div>
             </div>
-            <div class="paddedleft" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
+            <div class="paddedleft px-0" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
                 <hr class="marginbottom" />
                 <div mifosTabset tabset-name="shareAccountDetails">
                     <ng-template mifosTab [tabHidden]="!(purchasedSharesTableShow)" [tabPermission]="'READ_SHAREACCOUNTPURCHASE'" heading="{{ ('label.heading.purchasedsharesoverview') | translate }}">

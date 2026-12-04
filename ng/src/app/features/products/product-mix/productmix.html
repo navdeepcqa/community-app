@@ -1,11 +1,11 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.productmix') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.productmix') | translate }}</li>
     </ul>
    
-	<div class="card well">
-	<div class="pull-right paddedbottom20">
+	<div class="card card-body mb-4">
+	<div class="float-end paddedbottom20">
         <a href="#/addproductmix" class="btn btn-primary" [mifosHasPermission]="'CREATE_PRODUCTMIX'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.add') | translate }}</a>
     </div>
 	    <br>

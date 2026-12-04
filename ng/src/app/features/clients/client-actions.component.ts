@@ -192,9 +192,9 @@ export const ACTIONS: Record<string, ActionConfig> = {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ cfg().breadcrumbName | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ cfg().breadcrumbName | translate }}</li>
       </ul>
       <div class="wiz-container">
         <div class="row ">
@@ -219,7 +219,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
         <div class="row ">
           <div class="steps col-md-12">
             <div class="step" [class.current]="steps()[0].selected" [class.done]="steps()[0].completed" [class.ng-hide]="!steps()[0].selected">
-              <form name="clientactionform" novalidate="" class="card form-horizontal well" (submit)="$event.preventDefault()">
+              <form name="clientactionform" novalidate="" class="card card-body mb-4" (submit)="$event.preventDefault()">
                 <div [class.ng-hide]="!(submittedDatatables().length > 0)" class="alert alert-success" role="alert">
                   @for (table of submittedDatatables(); track $index) {
                     <span><i class="fa fa-check"></i>Entry in \` {{ table }} \` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br /></span>
@@ -598,39 +598,39 @@ export class ClientActionsComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.transferclient' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.transferclient' | translate }}</li>
       </ul>
       <mifos-api-validate />
-      <form class="card form-horizontal well" (ngSubmit)="submit()">
+      <form class="card card-body mb-4" (ngSubmit)="submit()">
         <br />
         <fieldset>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}:<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.destinationOfficeId" mifosNgOptions [compareWith]="eq" id="destinationOfficeId" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-control">
+              <select ng-model="formData.destinationOfficeId" mifosNgOptions [compareWith]="eq" id="destinationOfficeId" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-select">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }
               </select>
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.transfer.date' | translate }}:<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.transfer.date' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="formData.transferDate" id="transferDate" type="text" name="transferDate" mifosDatePop class="form-control paddedbottom10 paddedtop" [(ngModel)]="formData.transferDate"
                 [minDate]="min2000" [maxDate]="restrictDate" autocomplete="off" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.notes' | translate }}:</label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.notes' | translate }}:</label>
             <div class="col-sm-3">
               <textarea ng-model="formData.note" class="form-control" [attr.name]="'note'" [name]="'note'" [(ngModel)]="formData.note"></textarea>
             </div>
           </div>
-          <div class="col-md-offset-3">
-            <a [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+          <div class="offset-md-3">
+            <a [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
             <button id="save" type="submit" [mifosHasPermission]="'PROPOSETRANSFER_CLIENT'" class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
           </div>
         </fieldset>
@@ -683,9 +683,9 @@ export class ClientTransferComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.clientscreenreport' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.clientscreenreport' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">

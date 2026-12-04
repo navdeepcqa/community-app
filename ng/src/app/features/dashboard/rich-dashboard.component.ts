@@ -159,10 +159,10 @@ export const BAR_MARKUP =
   imports: [TranslatePipe, UrlToStringPipe, LegacyChartComponent],
   template: `
     <div class="content-container">
-      <div id="expertsearch" class="card well">
+      <div id="expertsearch" class="card card-body mb-4">
         <h3 class="paddedleft">
           <strong>{{ 'label.heading.dashboard' | translate }}</strong>
-          <div class="btn-group pull-right">
+          <div class="btn-group float-end">
             <label class="btn btn-primary" (click)="switchToHome()"><i class="fa fa-home"></i>&nbsp;&nbsp;{{ 'label.heading.home' | translate }}</label>
             <label class="btn btn-primary"><i class="fa fa-tachometer"></i>&nbsp;&nbsp;{{ 'label.heading.dashboard' | translate }}</label>
           </div>
@@ -170,11 +170,11 @@ export const BAR_MARKUP =
         <hr />
         <div id="home" class="row">
           <div class="col-md-4">
-            <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title"><i class="fa fa-bolt"></i>&nbsp;{{ 'label.heading.recentactivities' | translate }}</h3>
+            <div class="card border">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa fa-bolt"></i>&nbsp;{{ 'label.heading.recentactivities' | translate }}</h3>
               </div>
-              <div class="panel-body">
+              <div class="card-body">
                 <div class="list-group">
                   @for (recent of recents; track recent) {
                     <a [attr.href]="'#' + recent" class="list-group-item">{{ recent | urlToString | translate }}</a>
@@ -184,11 +184,11 @@ export const BAR_MARKUP =
             </div>
           </div>
           <div class="col-md-4">
-            <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title"><i class="fa fa-laptop"></i>&nbsp;{{ 'label.heading.frequentactivities' | translate }}</h3>
+            <div class="card border">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa fa-laptop"></i>&nbsp;{{ 'label.heading.frequentactivities' | translate }}</h3>
               </div>
-              <div class="panel-body">
+              <div class="card-body">
                 <div class="list-group">
                   @for (freq of frequent; track $index) {
                     <a [attr.href]="'#' + freq" class="list-group-item">{{ freq | urlToString | translate }}</a>
@@ -198,16 +198,16 @@ export const BAR_MARKUP =
             </div>
           </div>
           <div class="col-sm-4 col-md-4">
-            <div class="panel panel-default">
-              <div class="panel-heading">
+            <div class="card border">
+              <div class="card-header">
                 <div class="row paddedbottom10">
                   <div class="col-sm-12 col-md-12">
-                    <h3 class="panel-title">{{ 'label.heading.amountdisbursedfortoday' | translate }}</h3>
+                    <h3 class="card-title">{{ 'label.heading.amountdisbursedfortoday' | translate }}</h3>
                   </div>
                 </div>
                 <div class="row">
                   <div class="col-sm-12 col-md-12">
-                    <select class="form-control input-small-tooltip" name="office2" id="office2" (change)="getDisbursementOffice($any($event.target).value)">
+                    <select class="form-select input-small-tooltip" name="office2" id="office2" (change)="getDisbursementOffice($any($event.target).value)">
                       <option disabled value="">--{{ 'label.menu.office' | translate }}--</option>
                       @for (office of offices(); track office['id']) {
                         <option [value]="office['id']" [selected]="office['id'] == officeIdDisbursed">{{ office['name'] }}</option>
@@ -216,7 +216,7 @@ export const BAR_MARKUP =
                   </div>
                 </div>
               </div>
-              <div class="panel-body">
+              <div class="card-body">
                 <h3 class="required panel-error" [class.ng-hide]="!showDisbursementError()">{{ 'label.nodata' | translate }}</h3>
                 <div [class.ng-hide]="showDisbursementError()" style="margin: -42px 0 0; height: 242px">
                   <mifos-legacy-chart [markup]="pieDisbursedMarkup" [scopeValues]="disbursedScope()" />
@@ -227,16 +227,16 @@ export const BAR_MARKUP =
         </div>
         <div class="row">
           <div class="col-sm-8 col-md-8">
-            <div class="panel panel-default">
-              <div class="panel-heading">
+            <div class="card border">
+              <div class="card-header">
                 <div class="row paddedbottom10">
                   <div class="col-sm-12 col-md-12">
-                    <h3 class="panel-title">{{ 'label.heading.clienttrendsfor' | translate }} {{ bOfficeName() }} ({{ chartType() }})</h3>
+                    <h3 class="card-title">{{ 'label.heading.clienttrendsfor' | translate }} {{ bOfficeName() }} ({{ chartType() }})</h3>
                   </div>
                 </div>
                 <div class="row">
                   <div class="col-sm-12 col-md-12">
-                    <select class="form-control input-small-tooltip" name="office1" id="office1" (change)="officeId = +$any($event.target).value; getDailyData()">
+                    <select class="form-select input-small-tooltip" name="office1" id="office1" (change)="officeId = +$any($event.target).value; getDailyData()">
                       <option disabled value="">--{{ 'label.menu.office' | translate }}--</option>
                       @for (office of offices(); track office['id']) {
                         <option [value]="office['id']" [selected]="office['id'] == officeId">{{ office['name'] }}</option>
@@ -245,11 +245,11 @@ export const BAR_MARKUP =
                   </div>
                 </div>
               </div>
-              <div class="panel-body">
+              <div class="card-body">
                 <div>
-                  <button type="button" class="btn btn-default" (click)="getWeeklyData()"><i class="fa fa-table"></i>&nbsp;{{ 'label.button.week' | translate }}</button>
-                  <button type="button" class="btn btn-default" (click)="getMonthlyData()"><i class="fa fa-table"></i>&nbsp;{{ 'label.button.month' | translate }}</button>
-                  <button type="button" class="btn btn-default" (click)="getDailyData()"><i class="fa fa-table"></i>&nbsp;{{ 'label.button.day' | translate }}</button>
+                  <button type="button" class="btn btn-outline-secondary" (click)="getWeeklyData()"><i class="fa fa-table"></i>&nbsp;{{ 'label.button.week' | translate }}</button>
+                  <button type="button" class="btn btn-outline-secondary" (click)="getMonthlyData()"><i class="fa fa-table"></i>&nbsp;{{ 'label.button.month' | translate }}</button>
+                  <button type="button" class="btn btn-outline-secondary" (click)="getDailyData()"><i class="fa fa-table"></i>&nbsp;{{ 'label.button.day' | translate }}</button>
                 </div>
                 <div style="height: 300px">
                   <mifos-legacy-chart [markup]="barMarkup" [scopeValues]="barScope()" />
@@ -258,16 +258,16 @@ export const BAR_MARKUP =
             </div>
           </div>
           <div class="col-sm-4 col-md-4">
-            <div class="panel panel-default">
-              <div class="panel-heading">
+            <div class="card border">
+              <div class="card-header">
                 <div class="row paddedbottom10">
                   <div class="col-sm-12 col-md-12">
-                    <h3 class="panel-title">{{ 'label.heading.amontcollectedfortoday' | translate }}</h3>
+                    <h3 class="card-title">{{ 'label.heading.amontcollectedfortoday' | translate }}</h3>
                   </div>
                 </div>
                 <div class="row">
                   <div class="col-sm-12 col-md-12">
-                    <select class="form-control input-small-tooltip pull-right" name="office1" id="office1" (change)="getCollectionOffice($any($event.target).value)">
+                    <select class="form-select input-small-tooltip float-end" name="office1" id="office1" (change)="getCollectionOffice($any($event.target).value)">
                       <option disabled value="">--{{ 'label.menu.office' | translate }}--</option>
                       @for (office of offices(); track office['id']) {
                         <option [value]="office['id']" [selected]="office['id'] == officeIdCollection">{{ office['name'] }}</option>
@@ -276,7 +276,7 @@ export const BAR_MARKUP =
                   </div>
                 </div>
               </div>
-              <div class="panel-body" style="min-height: 310px">
+              <div class="card-body" style="min-height: 310px">
                 <h3 class="required panel-error" [class.ng-hide]="!showCollectionError()">{{ 'label.nodata' | translate }}</h3>
                 <div [class.ng-hide]="showCollectionError()" style="margin: -30px 40px 0; height: 310px">
                   <mifos-legacy-chart [markup]="pieCollectedMarkup" [scopeValues]="collectedScope()" />

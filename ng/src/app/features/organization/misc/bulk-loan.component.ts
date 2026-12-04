@@ -27,8 +27,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.bulkloanreassignment' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.bulkloanreassignment' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -36,13 +36,13 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
             <h4>{{ 'label.heading.bulkloanreassignment' | translate }}</h4>
           </div>
           <br />
-          <form class="form-horizontal" (ngSubmit)="submit()">
+          <form (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="office">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="office">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select name="office" id="office" class="form-control" chosen="offices()" [mifosChosen]="offices()" [(ngModel)]="officeIdTemp" (ngModelChange)="getOfficers($event)">
+                  <select name="office" id="office" class="form-select" chosen="offices()" [mifosChosen]="offices()" [(ngModel)]="officeIdTemp" (ngModelChange)="getOfficers($event)">
                     @if (officeIdTemp === unset) {
                       <option [ngValue]="unset" legacyUnknown></option>
                     }
@@ -53,18 +53,18 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   </select>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="assignmentDate">
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="assignmentDate">
                   {{ 'label.input.assignmentdate' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
                   <input ng-model="first.date" id="assignmentDate" name="assignmentDate" type="text" mifosDatePop [(ngModel)]="date" class="form-control" required />
                 </div>
               </div>
-              <div class="form-group" [class.ng-hide]="!officerChoice()">
-                <label class="control-label col-sm-2" for="fromLoanOfficerId">{{ 'label.input.fromloanofficer' | translate }}<span class="required">*</span></label>
+              <div class="row mb-3" [class.ng-hide]="!officerChoice()">
+                <label class="col-form-label text-sm-end col-sm-2" for="fromLoanOfficerId">{{ 'label.input.fromloanofficer' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select ng-model="formData.fromLoanOfficerId" id="fromLoanOfficerId" name="fromLoanOfficerId" class="form-control" chosen="officers()" [mifosChosen]="officers()" [(ngModel)]="fromLoanOfficerId" (ngModelChange)="getOfficerClients($event)">
+                  <select ng-model="formData.fromLoanOfficerId" id="fromLoanOfficerId" name="fromLoanOfficerId" class="form-select" chosen="officers()" [mifosChosen]="officers()" [(ngModel)]="fromLoanOfficerId" (ngModelChange)="getOfficerClients($event)">
                     <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                     @for (o of officers(); track o.id) {
                       <option [ngValue]="o.id">{{ o.displayName }}</option>
@@ -72,10 +72,10 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   </select>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="toLoanOfficerId">{{ 'label.input.toloanofficer' | translate }}<span class="required">*</span></label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="toLoanOfficerId">{{ 'label.input.toloanofficer' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select ng-model="formData.toLoanOfficerId" id="toLoanOfficerId" name="toLoanOfficerId" class="form-control" chosen="toOfficers()" [mifosChosen]="toOfficers()" [(ngModel)]="toLoanOfficerId">
+                  <select ng-model="formData.toLoanOfficerId" id="toLoanOfficerId" name="toLoanOfficerId" class="form-select" chosen="toOfficers()" [mifosChosen]="toOfficers()" [(ngModel)]="toLoanOfficerId">
                     <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                     @for (o of toOfficers(); track o.id) {
                       <option [ngValue]="o.id">{{ o.displayName }}</option>
@@ -83,10 +83,10 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   </select>
                 </div>
               </div>
-              <div class="container">
+              <div class="container row mx-0">
                 <div class="col-sm-6 col-md-6">
-                  <div class="form-group" [class.ng-hide]="!clients()">
-                    <table>
+                  <div class="row mb-3" [class.ng-hide]="!clients()">
+                    <table class="px-0">
                       <thead>
                         <tr><th>{{ 'label.heading.clients' | translate }}</th></tr>
                       </thead>
@@ -102,7 +102,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                                 @for (loan of client.loans ?? []; track loan.id) {
                                   <tr>
                                     <td>
-                                      <input class="pull-left" type="checkbox" [name]="'loan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
+                                      <input class="float-start" type="checkbox" [name]="'loan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
                                     </td>
                                   </tr>
                                 }
@@ -132,7 +132,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                               @for (loan of group.loans ?? []; track loan.id) {
                                 <tr>
                                   <td>
-                                    <input class="pull-left" type="checkbox" [name]="'gloan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
+                                    <input class="float-start" type="checkbox" [name]="'gloan' + loan.id" [(ngModel)]="accounts[loan.id]" [attr.aria-label]="loan.productName + '(' + loan.accountNo + ')'" />&nbsp;&nbsp;{{ loan.productName }}({{ loan.accountNo }})
                                   </td>
                                 </tr>
                               }
@@ -145,9 +145,9 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                   </table>
                 </div>
               </div>
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a href="#/organization">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button type="submit" class="btn btn-primary" [mifosHasPermission]="'BULKREASSIGN_LOAN'">{{ 'label.button.save' | translate }}</button>
               </div>

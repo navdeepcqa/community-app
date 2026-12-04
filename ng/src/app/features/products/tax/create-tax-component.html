@@ -1,16 +1,16 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
-        <li><a href="#/taxcomponents">{{ ('label.anchor.managetaxcomponents') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.createtaxcomponent') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/taxcomponents">{{ ('label.anchor.managetaxcomponents') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.createtaxcomponent') | translate }}</li>
     </ul>
-    <form name="createtaxcomponentform" novalidate="" class="card form-horizontal well" #createtaxcomponentform="ngForm" (ngSubmit)="attempted['createtaxcomponentform'] = true; createtaxcomponentform.valid && (submit())">
+    <form name="createtaxcomponentform" novalidate="" class="card card-body mb-4" #createtaxcomponentform="ngForm" (ngSubmit)="attempted['createtaxcomponentform'] = true; createtaxcomponentform.valid && (submit())">
         <mifos-api-validate />
         <fieldset>
             <legend>{{ ('label.heading.createtaxcomponent') | translate }}</legend>
-            <div class="form-group">
-                <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
                     <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" />
@@ -20,8 +20,8 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label class="control-label col-sm-2">{{ ('label.input.percentage') | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.percentage') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
                     <input id="percentage" type="text" name="percentage" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.percentage" [ngModel]="formData?.percentage" (ngModelChange)="formData.percentage = $event" />
@@ -32,45 +32,45 @@
             </div>
 
 
-            <div class="form-group" [class.ng-hide]="!(false)">
-                <label class="control-label col-sm-2">{{ ('label.input.debitaccounttype') | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(false)">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.debitaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="debitAccountType" class="form-control" ng-model="formData.debitAccountType" [ngModel]="(formData?.debitAccountType) ?? null" (ngModelChange)="formData.debitAccountType = $event; populateDebitAccount()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let accountType of data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option></select>
+                    <select id="debitAccountType" class="form-select" ng-model="formData.debitAccountType" [ngModel]="(formData?.debitAccountType) ?? null" (ngModelChange)="formData.debitAccountType = $event; populateDebitAccount()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let accountType of data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option></select>
                 </div>
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(false)">
-                <label class="control-label col-sm-2">{{ ('label.input.debitaccount') | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(false)">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.debitaccount') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="debitAcountId" class="form-control" chosen="debitaccounts" [mifosChosen]="debitaccounts" ng-model="formData.debitAcountId" [ngModel]="(formData?.debitAcountId) ?? null" (ngModelChange)="formData.debitAcountId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of debitaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
+                    <select id="debitAcountId" class="form-select" chosen="debitaccounts" [mifosChosen]="debitaccounts" ng-model="formData.debitAcountId" [ngModel]="(formData?.debitAcountId) ?? null" (ngModelChange)="formData.debitAcountId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of debitaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
                         
                     </select>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label class="control-label col-sm-2">{{ ('label.input.creditaccounttype') | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.creditaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="creditAccountType" class="form-control" ng-model="formData.creditAccountType" [ngModel]="(formData?.creditAccountType) ?? null" (ngModelChange)="formData.creditAccountType = $event; populateCreditAccount()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let accountType of data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option>
+                    <select id="creditAccountType" class="form-select" ng-model="formData.creditAccountType" [ngModel]="(formData?.creditAccountType) ?? null" (ngModelChange)="formData.creditAccountType = $event; populateCreditAccount()" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let accountType of data?.glAccountTypeOptions" [ngValue]="accountType?.id">{{ accountType?.value }}</option>
                     </select>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label class="control-label col-sm-2">{{ ('label.input.creditaccount') | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.creditaccount') | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select id="creditAcountId" class="form-control" chosen="creditaccounts" [mifosChosen]="creditaccounts" ng-model="formData.creditAcountId" [ngModel]="(formData?.creditAcountId) ?? null" (ngModelChange)="formData.creditAcountId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of creditaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
+                    <select id="creditAcountId" class="form-select" chosen="creditaccounts" [mifosChosen]="creditaccounts" ng-model="formData.creditAcountId" [ngModel]="(formData?.creditAcountId) ?? null" (ngModelChange)="formData.creditAcountId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let account of creditaccounts" [ngValue]="account?.id">{{ account?.name }}</option>
                         
                     </select>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label class="control-label col-sm-2">{{ ('label.input.startdate') | translate }}</label>
+            <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.startdate') | translate }}</label>
 
                 <div class="col-sm-3">
                     <input id="startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="start.date" [ngModel]="start?.date" (ngModelChange)="start.date = $event" [ngModelOptions]="{ standalone: true }" />
@@ -78,9 +78,9 @@
             </div>
 
 
-            <div class="col-md-offset-3">
+            <div class="offset-md-3">
                 <a id="cancel" href="#/taxcomponents">
-                    <button type="reset" class="btn btn-default">{{ ('label.button.cancel') | translate }}</button>
+                    <button type="reset" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</button>
                 </a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_TAXCOMPONENT'">
                     {{ ('label.button.save') | translate }}

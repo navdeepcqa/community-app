@@ -49,16 +49,16 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
-        <li class="active">{{ office()?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ office()?.name }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="overflowhidden marginbottom0 scrollable">
             <ul class="nav nav-tabs" role="tablist">
-              <li [class.active]="activeTab() === null" role="presentation">
-                <a href="" role="tab" [attr.aria-selected]="activeTab() === null" (click)="selectGeneral($event)">{{
+              <li [class.active]="activeTab() === null" role="presentation" class="nav-item">
+                <a href="" role="tab" [attr.aria-selected]="activeTab() === null" (click)="selectGeneral($event)" class="nav-link" [class.active]="activeTab() === null">{{
                   'label.heading.general' | translate
                 }}</a>
               </li>
@@ -66,9 +66,9 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
                 <li
                   [class.active]="activeTab() === table.registeredTableName"
                   role="presentation"
-                  [mifosHasPermission]="'READ_' + table.registeredTableName"
+                  [mifosHasPermission]="'READ_' + table.registeredTableName" class="nav-item"
                 >
-                  <a href="" role="tab" [attr.aria-selected]="activeTab() === table.registeredTableName" (click)="selectTable(table, $event)">{{
+                  <a href="" role="tab" [attr.aria-selected]="activeTab() === table.registeredTableName" (click)="selectTable(table, $event)" class="nav-link" [class.active]="activeTab() === table.registeredTableName">{{
                     table.registeredTableName
                   }}</a>
                 </li>
@@ -77,10 +77,10 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
             <div class="tab-content">
               @if (activeTab() === null) {
                 <div class="tab-pane active">
-                  <div class="container-fluid">
+                  <div class="container-fluid row mx-0">
                     <div class="col-md-12 col-sm-12">
                       <div class="row primarydiv">
-                        <div class="pull-right">
+                        <div class="float-end px-0 ms-auto">
                           <div class="btn-group">
                             <a [attr.href]="'#/editoffice/' + (office()?.id ?? '')" class="btn btn-primary" [mifosHasPermission]="'UPDATE_OFFICE'"
                               ><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.edit' | translate }}</a
@@ -114,7 +114,7 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
                 <div class="tab-pane active">
                   @let t = activeTab()!;
                   @let v = tableView();
-                  <div class="form-group pull-right">
+                  <div class="mb-3 float-end">
                     @if (v?.showAdd) {
                       <a [attr.href]="'#/makedatatableentry/' + t + '/' + office()?.id + '?fromEntity=office'" class="btn btn-primary" [mifosHasPermission]="'CREATE_' + t"
                         ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.add' | translate }}</a

@@ -1,10 +1,10 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.charges') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.charges') | translate }}</li>
     </ul>
     
-    <div class="card well">
+    <div class="card card-body mb-4">
         <div class="toolbar">
         <h4>List of Charges</h4>
         </div>
@@ -14,7 +14,7 @@
                 <input type="text" class="form-control" (keyup)="onFilter()" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
             </div>
             <div class="col-md-2 col-sm-3 paddedbottom20">
-                <a href="#/createcharge" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CHARGE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcharge') | translate }}</a>
+                <a href="#/createcharge" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_CHARGE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcharge') | translate }}</a>
             </div>
         </div>
         <table class="table">

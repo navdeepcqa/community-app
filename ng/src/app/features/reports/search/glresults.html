@@ -63,10 +63,10 @@
             <div [class.ng-hide]="!(client)">
                 <br />
                 <div>
-                    <span class="pull-left">
-                        <i class="fa fa-user fa fa-3x"></i>
+                    <span class="float-start">
+                        <i class="fa fa-user fa-3x"></i>
                     </span>
-                    <span class="pull-left">
+                    <span class="float-start">
                     <h3>
                     &nbsp;{{ entity(client)?.displayName }}&nbsp;
                     <i class="fa fa-circle {{ (entity(client)?.status?.value) | ngjs:'StatusLookup' }}"></i>
@@ -120,10 +120,10 @@
                 <br />
 
                 <div>
-                        <span class="pull-left">
-                          <i class="fa fa-map-marker fa fa-3x"></i>
+                        <span class="float-start">
+                          <i class="fa fa-map-marker fa-3x"></i>
                         </span>
-                        <span class="pull-left">
+                        <span class="float-start">
                           <h3 class="table-font-nav">
                               &nbsp;
                               {{ entity(center)?.name }}
@@ -201,10 +201,10 @@
                 <br />
 
                 <div>
-                            <span class="pull-left">
-                              <i class="fa fa-group fa fa-3x"></i>
+                            <span class="float-start">
+                              <i class="fa fa-group fa-3x"></i>
                             </span>
-                            <span class="pull-left">
+                            <span class="float-start">
                               <h3>
                                   &nbsp;
                                   {{ entity(group)?.name }}

@@ -13,8 +13,8 @@ type Panel = 'office' | 'officer' | 'center' | 'group' | 'client';
 /**
  * Route `#/nav/offices` (S1-R010). Port of views/navigation/offices.html + NavigationController.js: drill down
  * office → loan officer → center → group → client with collapsible lists filtered by name, and the selected entity's
- * summary and accounts on the right. Baseline quirks kept: the Clients header button calls an undefined function
- * (`collapseclientOthers`) and does nothing, and the `isNotClosed` account filter is undefined so all accounts show.
+ * summary and accounts on the right. The Clients header toggles its panel (the original called an undefined function).
+ * Baseline quirk kept: the `isNotClosed` account filter is undefined so all accounts show.
  */
 @Component({
   selector: 'mifos-nav-offices',
@@ -189,9 +189,9 @@ export class NavOfficesComponent implements OnInit {
     this.api.get<Row>(`clients/${clientId}/accounts`).subscribe({ next: (d) => this.clientAccounts.set(d), error: () => undefined });
   }
 
-  /** The Clients header button calls `collapseclientOthers()` in the baseline, which does not exist: no-op. */
+  /** The original called an undefined `collapseclientOthers()`; the Clients header now toggles like the other panels. */
   clientHeaderClicked(): void {
-    return;
+    this.toggle('client');
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

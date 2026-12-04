@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { RolePicker } from './user-roles';
+import { IdName, Staff, UserForm, UsersApi } from './users.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/createuser/` (S3-R010). Port of views/administration/createuser.html + CreateUserController.js. */
 @Component({
@@ -8,73 +11,38 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './user-create.component.html',
 })
-export class UserCreateComponent extends LegacyScreen implements OnInit {
-  offices: Any[] = [];
-  formData: Any = { sendPasswordToEmail: true, roles: [] };
-  available: Any[] = [];
-  selected: Any[] = [];
-  selectedRoles: Any[] = [];
-  availableRoles: Any[] = [];
-  staffs: Any;
+export class UserCreateComponent implements OnInit {
+  private readonly api = inject(UsersApi);
+  private readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
+  /** The legacy name pattern (unanchored test, like AngularJS `ng-pattern` with a regex literal). */
+  readonly namePattern = /(^[A-z])[A-z.'-]*/;
 
-  addRole(): void {
-    for (const i in this.available) {
-      for (const j in this.availableRoles) {
-        if (this.availableRoles[j].id == this.available[i]) {
-          this.selectedRoles.push({ id: this.available[i], name: this.availableRoles[j].name });
-          this.availableRoles.splice(+j, 1);
-        }
-      }
-    }
-    for (const i in this.available) {
-      for (const j in this.selectedRoles) {
-        if (this.selectedRoles[j].id == this.available[i]) {
-          this.available.splice(+i, 1);
-        }
-      }
-    }
-  }
+  offices: IdName[] = [];
+  formData: UserForm = { sendPasswordToEmail: true, roles: [] };
+  readonly roles = new RolePicker();
+  staffs: Staff[] | undefined;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show API errors. */
+  errorDetails: unknown[] | undefined = undefined;
 
-  removeRole(): void {
-    for (const i in this.selected) {
-      for (const j in this.selectedRoles) {
-        if (this.selectedRoles[j].id == this.selected[i]) {
-          this.availableRoles.push({ id: this.selected[i], name: this.selectedRoles[j].name });
-          this.selectedRoles.splice(+j, 1);
-        }
-      }
-    }
-    for (const i in this.selected) {
-      for (const j in this.availableRoles) {
-        if (this.availableRoles[j].id == this.selected[i]) {
-          this.selected.splice(+i, 1);
-        }
-      }
-    }
+  ngOnInit(): void {
+    this.api.template().subscribe((data) => {
+      this.offices = data.allowedOffices;
+      this.roles.availableRoles = data.availableRoles;
+    });
   }
 
   getOfficeStaff(): void {
-    this.resourceFactory.employeeResource
-      .getAllEmployees({ officeId: this.formData.officeId })
-      .subscribe((data: Any) => (this.staffs = data));
-  }
-
-  ngOnInit(): void {
-    this.resourceFactory.userTemplateResource.get().subscribe((data: Any) => {
-      this.offices = data.allowedOffices;
-      this.availableRoles = data.availableRoles;
-    });
+    this.api.staffOfOffice(this.formData.officeId).subscribe((data) => (this.staffs = data));
   }
 
   submit(): void {
-    for (const i in this.selectedRoles) {
-      this.formData.roles.push(this.selectedRoles[i].id);
+    for (const role of this.roles.selectedRoles) {
+      this.formData.roles.push(role.id);
     }
-    this.resourceFactory.userListResource.save({}, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewuser/' + data.resourceId);
-    });
+    this.api.create(this.formData).subscribe((data) => this.nav.go('/viewuser/' + data.resourceId));
   }
 }

@@ -1,7 +1,13 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
-import { LegacyModalService } from '../legacy-modal';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { Job, JobsApi } from './jobs.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogRef, TemplateDialogService } from '../../../shared/template-dialog.service';
+
+interface ErrorDialog {
+  error: string | undefined;
+  cancel(): void;
+}
 
 /** Route `#/jobs` (S3-R022). Port of views/system/schedulerjobs.html + SchedulerJobsController.js. */
 @Component({
@@ -9,25 +15,26 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './job-list.component.html',
 })
-export class JobListComponent extends LegacyScreen implements OnInit {
-  private readonly modal = inject(LegacyModalService);
-  private readonly errorTpl = viewChild.required<TemplateRef<Any>>('tpl_errorlog');
-  private jobIdArray: Any[] = [];
+export class JobListComponent implements OnInit {
+  private readonly api = inject(JobsApi);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
+  private readonly errorTpl = viewChild.required<TemplateRef<{ $implicit: ErrorDialog }>>('tpl_errorlog');
+  private jobIdArray: number[] = [];
   activeall = false;
-  jobs: Any;
-  schedulerstatus: Any;
-  sentForExecution: Any[] | undefined;
-  reverse: Any;
-  id: Any;
+  jobs: Job[] = [];
+  schedulerstatus: 'Active' | 'Standby' | undefined;
+  /** Names of the jobs sent by "Run selected jobs" (shown in the confirmation). */
+  sentForExecution: string[] | undefined;
+  reverse = false;
+  id: number | undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.jobsResource.get().subscribe((data: Any) => (this.jobs = data));
-    this.resourceFactory.schedulerResource.get().subscribe((data: Any) => {
-      this.schedulerstatus = data.active === true ? 'Active' : 'Standby';
-    });
+    this.api.list().subscribe((data) => (this.jobs = data));
+    this.api.scheduler().subscribe((data) => (this.schedulerstatus = data.active === true ? 'Active' : 'Standby'));
   }
 
   selectAll(selectAll: boolean): void {
@@ -45,32 +52,27 @@ export class JobListComponent extends LegacyScreen implements OnInit {
     this.jobIdArray = [...new Set(this.jobIdArray)];
   }
 
-  errorLog(id: Any): void {
+  errorLog(id: number): void {
     this.id = id;
-    let index: Any;
-    for (const i in this.jobs) {
-      if (this.jobs[i].jobId === id) index = i;
-    }
-    const ref = this.modal.open(this.errorTpl(), {
-      $implicit: { error: this.jobs[index].lastRunHistory.jobRunErrorLog, cancel: () => ref.dismiss('close') },
+    const job = [...this.jobs].reverse().find((j) => j.jobId === id);
+    const ref: TemplateDialogRef = this.modal.open(this.errorTpl(), {
+      $implicit: { error: job?.lastRunHistory?.jobRunErrorLog, cancel: () => ref.dismiss('close') },
     });
   }
 
-  routeTo(id: Any): void {
-    this.location.path('/viewschedulerjob/' + id);
+  routeTo(id: number): void {
+    this.nav.go('/viewschedulerjob/' + id);
   }
 
-  runJobSelected(jobId: Any, checkbox: boolean): void {
-    for (const job of this.jobs) {
-      if (job.jobId === jobId) {
-        if (checkbox === true) {
-          job.checkbox = true;
-          this.jobIdArray.push(jobId);
-        } else {
-          job.checkbox = false;
-          this.jobIdArray = this.jobIdArray.filter((id) => id !== job.jobId);
-        }
-        break;
+  runJobSelected(jobId: number, checkbox: boolean | undefined): void {
+    const job = this.jobs.find((j) => j.jobId === jobId);
+    if (job) {
+      if (checkbox === true) {
+        job.checkbox = true;
+        this.jobIdArray.push(jobId);
+      } else {
+        job.checkbox = false;
+        this.jobIdArray = this.jobIdArray.filter((id) => id !== job.jobId);
       }
     }
     if (this.jobIdArray.length === 0) {
@@ -87,19 +89,19 @@ export class JobListComponent extends LegacyScreen implements OnInit {
       }
     }
     for (const id of this.jobIdArray) {
-      this.resourceFactory.jobsResource.save({ jobId: id, command: 'executeJob' }, {}).subscribe();
+      this.api.run(id).subscribe();
     }
   }
 
   suspendJobs(): void {
-    this.resourceFactory.schedulerResource.save({ command: 'stop' }, {}).subscribe(() => this.bridge.reloadRoute());
+    this.api.schedulerCommand('stop').subscribe(() => this.nav.reload());
   }
 
   activeJobs(): void {
-    this.resourceFactory.schedulerResource.save({ command: 'start' }, {}).subscribe(() => this.bridge.reloadRoute());
+    this.api.schedulerCommand('start').subscribe(() => this.nav.reload());
   }
 
   refresh(): void {
-    this.bridge.reloadRoute();
+    this.nav.reload();
   }
 }

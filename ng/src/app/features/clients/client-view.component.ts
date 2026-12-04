@@ -1,10 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, NO_ERRORS_SCHEMA, OnDestroy, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnDestroy, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../../core/api-config';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
@@ -18,6 +17,7 @@ import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { DropdownDirective, DropdownToggleDirective, NgNumberPipe, useTabPersistence } from './s5-ui';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -121,7 +121,6 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, 
     FormsModule,
     NgTemplateOutlet,
@@ -140,8 +139,8 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li>{{ client().officeName }}</li>
-        <li>{{ client().staffName }}</li>
+        <li class="breadcrumb-item">{{ client().officeName }}</li>
+        <li class="breadcrumb-item">{{ client().staffName }}</li>
       </ul>
 
       <ng-template #deleteClientTpl let-d="dismiss">
@@ -286,7 +285,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
           <p>{{ 'label.areyousure' | translate }}</p>
         </div>
         <div class="modal-footer">
-          <span class="pull-right">
+          <span class="float-end">
             <button class="btn btn-warning" (click)="d('cancel')">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="deleteNoteConfirm()">{{ 'label.button.confirm' | translate }}</button>
           </span>
@@ -301,7 +300,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
             [(ngModel)]="editNoteText"></textarea>
         </div>
         <div class="modal-footer">
-          <span class="pull-right">
+          <span class="float-end">
             <button class="btn btn-warning" (click)="d('cancel')">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="editNoteConfirm()">{{ 'label.button.confirm' | translate }}</button>
           </span>
@@ -329,7 +328,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                     @if (savingaccount.depositType?.id == button.type) {
                       <a [ngbTooltip]="'label.' + button.name | translate" [mifosHasPermission]="button.taskPermissionName"
                         (click)="navigateToSavingsOrDepositAccount(button.name.replace('button.', ''), savingaccount.id, savingaccount.depositType?.id)"
-                        class="btn btn-xs btn-primary ng-binding"><i class="{{ button.icon }} "></i>
+                        class="btn btn-sm btn-xs btn-primary ng-binding"><i class="{{ button.icon }} "></i>
                       </a>
                     }
                   </span>
@@ -339,7 +338,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
             @if (savingaccount.status?.submittedAndPendingApproval) {
               <td class="pointer">
                 <a [ngbTooltip]="'label.button.approve' | translate" [mifosHasPermission]="'APPROVE_SAVINGSACCOUNT'" [attr.href]="'#/savingaccount/' + savingaccount.id + '/approve'"
-                  class="btn btn-xs btn-primary ng-binding">
+                  class="btn btn-sm btn-xs btn-primary ng-binding">
                   <i class="fa fa-check "></i>
                 </a>
               </td>
@@ -347,11 +346,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
             @if (!savingaccount.status?.submittedAndPendingApproval && !savingaccount.status?.active) {
               <td class="pointer">
                 <a [ngbTooltip]="'label.button.undoapproval' | translate" [mifosHasPermission]="'APPROVALUNDO_SAVINGSACCOUNT'"
-                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/undoapproval'" class="btn btn-xs btn-primary ng-binding">
+                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/undoapproval'" class="btn btn-sm btn-xs btn-primary ng-binding">
                   <i class="fa fa-undo "></i>
                 </a>
                 <a [ngbTooltip]="'label.button.activate' | translate" [mifosHasPermission]="'ACTIVATE_SAVINGSACCOUNT'"
-                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/activate'" class="btn btn-xs btn-primary ng-binding">
+                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/activate'" class="btn btn-sm btn-xs btn-primary ng-binding">
                   <i class="fa fa-check-circle "></i>
                 </a>
               </td>
@@ -392,102 +391,102 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
           <div class="overflowhidden marginbottom0 scrollable">
             <ul class="nav nav-tabs">
               <li class="uib-tab nav-item" [class.active]="active() === tab.general">
-                <a href="" class="nav-link" (click)="select(tab.general, $event)">{{ 'label.heading.general' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.general, $event)" [class.active]="active() === tab.general">{{ 'label.heading.general' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.address" [class.ng-hide]="!enableAddress()">
-                <a href="" class="nav-link" (click)="select(tab.address, $event)">{{ 'label.heading.address' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.address, $event)" [class.active]="active() === tab.address">{{ 'label.heading.address' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.family">
-                <a href="" class="nav-link" (click)="select(tab.family, $event)">{{ 'label.heading.familymembers' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.family, $event)" [class.active]="active() === tab.family">{{ 'label.heading.familymembers' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.identities" [mifosHasPermission]="'READ_CLIENTIDENTIFIER'">
-                <a href="" class="nav-link" (click)="select(tab.identities, $event)">{{ 'label.heading.identities' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.identities, $event)" [class.active]="active() === tab.identities">{{ 'label.heading.identities' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.documents" [mifosHasPermission]="'READ_DOCUMENT'">
-                <a href="" class="nav-link" (click)="select(tab.documents, $event)">{{ 'label.heading.documents' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.documents, $event)" [class.active]="active() === tab.documents">{{ 'label.heading.documents' | translate }}</a>
               </li>
               @for (clientdatatable of filteredDatatables(); track $index; let i = $index) {
                 <li class="uib-tab nav-item" [class.active]="active() === tab.firstDatatable + i" [mifosHasPermission]="'READ_' + clientdatatable.registeredTableName">
-                  <a href="" class="nav-link" (click)="select(tab.firstDatatable + i, $event)">{{ clientdatatable.registeredTableName }}</a>
+                  <a href="" class="nav-link" (click)="select(tab.firstDatatable + i, $event)" [class.active]="active() === tab.firstDatatable + i">{{ clientdatatable.registeredTableName }}</a>
                 </li>
               }
               <li class="uib-tab nav-item" [class.active]="active() === tab.notes" [mifosHasPermission]="'READ_CLIENTNOTE'">
-                <a href="" class="nav-link" (click)="select(tab.notes, $event)">{{ 'label.heading.notes' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.notes, $event)" [class.active]="active() === tab.notes">{{ 'label.heading.notes' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.credit" [mifosHasPermission]="'READ_CLIENTNOTE'">
-                <a href="" class="nav-link" (click)="select(tab.credit, $event)">{{ 'label.heading.creditreportcheck' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.credit, $event)" [class.active]="active() === tab.credit">{{ 'label.heading.creditreportcheck' | translate }}</a>
               </li>
             </ul>
             <div class="tab-content">
               <!-- General -->
-              <div class="tab-pane" [class.active]="active() === tab.general">
-                <div class="col-md-11 col-sm-11 btn-group row pull-right">
+              <div class="tab-pane row mx-0" [class.active]="active() === tab.general">
+                <div class="col-md-11 col-sm-11 btn-group row float-end">
                   @for (button of singleButtons(); track $index) {
-                    <a [attr.href]="button.href + '/' + client().id + '/' + (button.subhref ?? '')" class="btn btn-primary btn-offset"
+                    <a [attr.href]="button.href + '/' + client().id + '/' + (button.subhref ?? '')" class="btn btn-primary btn-offset col-auto"
                       [mifosHasPermission]="button.taskPermissionName"><i class="{{ button.icon }} icon-white"></i>{{ button.name | translate }}</a>
                   }
-                  <button type="button" class="btn btn-primary" (click)="openModal(deleteClientTpl)" [class.ng-hide]="client().status?.value !== 'Pending'"
+                  <button type="button" class="btn btn-primary col-auto" (click)="openModal(deleteClientTpl)" [class.ng-hide]="client().status?.value !== 'Pending'"
                     [mifosHasPermission]="'DELETE_CLIENT'">
                     <i class="fa fa-trash-o "></i>{{ 'label.button.delete' | translate }}
                   </button>
-                  <a [attr.href]="'#/client/' + client().id + '/updatedefaultaccount'" class="btn btn-primary btn-offset" [class.ng-hide]="!updateDefaultSavings()"
+                  <a [attr.href]="'#/client/' + client().id + '/updatedefaultaccount'" class="btn btn-primary btn-offset col-auto" [class.ng-hide]="!updateDefaultSavings()"
                     [mifosHasPermission]="'UPDATESAVINGSACCOUNT_CLIENT'"><i class="fa fa-edit "></i>{{ 'label.button.updatedefaultsavings' | translate }}
                   </a>
-                  <button type="button" class="btn btn-primary" (click)="openModal(unassignTpl)" [class.ng-hide]="!client().staffId"
+                  <button type="button" class="btn btn-primary col-auto" (click)="openModal(unassignTpl)" [class.ng-hide]="!client().staffId"
                     [mifosHasPermission]="'UNASSIGNSTAFF_CLIENT'">
                     <i class="fa fa-user "></i>{{ 'label.button.unassignstaff' | translate }}
                   </button>
-                  <span mifosDropdown [class.ng-hide]="!client().id" class="btn-group">
+                  <span mifosDropdown [class.ng-hide]="!client().id" class="btn-group col-auto px-0">
                     <a mifosDropdownToggle class="btn btn-primary">
                       {{ 'label.button.more' | translate }}
                       <span class="caret"></span>
                     </a>
-                    <ul class="dropdown dropdown-menu dropdown-menu-right">
+                    <ul class="dropdown dropdown-menu dropdown-menu-end">
                       <li class="">
-                        <a [attr.href]="'#/clientscreenreport/' + client().id" [mifosHasPermission]="''" [class.ng-hide]="client().status?.value === 'Transfer on hold'">{{
+                        <a [attr.href]="'#/clientscreenreport/' + client().id" [mifosHasPermission]="''" [class.ng-hide]="client().status?.value === 'Transfer on hold'" class="dropdown-item">{{
                           'label.button.clientscreenreports' | translate
                         }}</a>
                       </li>
                       <li>
-                        <a (click)="uploadSig()" [mifosHasPermission]="'CREATE_CLIENTIMAGE'" [class.ng-hide]="client().status?.value === 'Transfer on hold'">{{
+                        <a (click)="uploadSig()" [mifosHasPermission]="'CREATE_CLIENTIMAGE'" [class.ng-hide]="client().status?.value === 'Transfer on hold'" class="dropdown-item">{{
                           'label.button.uploadsig' | translate
                         }}</a>
                       </li>
                       <li>
-                        <a (click)="deleteSig()" [mifosHasPermission]="'DELETE_CLIENTIMAGE'">{{ 'label.button.deletesig' | translate }}</a>
+                        <a (click)="deleteSig()" [mifosHasPermission]="'DELETE_CLIENTIMAGE'" class="dropdown-item">{{ 'label.button.deletesig' | translate }}</a>
                       </li>
                       <li [class.ng-hide]="!accounts().savingsAccounts">
-                        <a (click)="viewstandinginstruction()" [mifosHasPermission]="'CREATE_STANDINGINSTRUCTION'">{{ 'label.button.viewstandinginstruction' | translate }}</a>
+                        <a (click)="viewstandinginstruction()" [mifosHasPermission]="'CREATE_STANDINGINSTRUCTION'" class="dropdown-item">{{ 'label.button.viewstandinginstruction' | translate }}</a>
                       </li>
                       <li [class.ng-hide]="!accounts().savingsAccounts">
-                        <a (click)="createstandinginstruction()" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'" [class.ng-hide]="client().status?.value === 'Transfer on hold'">{{
+                        <a (click)="createstandinginstruction()" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'" [class.ng-hide]="client().status?.value === 'Transfer on hold'" class="dropdown-item">{{
                           'label.button.createstandinginstruction' | translate
                         }}</a>
                       </li>
                       <li [class.ng-hide]="client().status?.value !== 'Active'">
-                        <a [attr.href]="'#/createshareaccount/' + client().id" [mifosHasPermission]="'CREATE_SHAREACCOUNT'">{{ 'label.button.newshareaccount' | translate }}</a>
+                        <a [attr.href]="'#/createshareaccount/' + client().id" [mifosHasPermission]="'CREATE_SHAREACCOUNT'" class="dropdown-item">{{ 'label.button.newshareaccount' | translate }}</a>
                       </li>
                       <li [class.ng-hide]="client().status?.value !== 'Active'">
-                        <a [attr.href]="'#/createclientcollateral/' + client().id" [mifosHasPermission]="'CREATE_COLLATERAL'">{{ 'label.button.createcollateral' | translate }}</a>
+                        <a [attr.href]="'#/createclientcollateral/' + client().id" [mifosHasPermission]="'CREATE_COLLATERAL'" class="dropdown-item">{{ 'label.button.createcollateral' | translate }}</a>
                       </li>
                       <li [class.ng-hide]="client().status?.value !== 'Active'">
-                        <a [attr.href]="'#/newclientfixeddepositaccount/' + client().id" [mifosHasPermission]="'CREATE_FIXEDDEPOSITACCOUNT'">{{
+                        <a [attr.href]="'#/newclientfixeddepositaccount/' + client().id" [mifosHasPermission]="'CREATE_FIXEDDEPOSITACCOUNT'" class="dropdown-item">{{
                           'label.newfixeddepositaccount' | translate
                         }}</a>
                       </li>
                       <li [class.ng-hide]="client().status?.value !== 'Active'">
-                        <a [attr.href]="'#/newclientrecurringdepositaccount/' + client().id" [mifosHasPermission]="'CREATE_RECURRINGDEPOSITACCOUNT'">{{
+                        <a [attr.href]="'#/newclientrecurringdepositaccount/' + client().id" [mifosHasPermission]="'CREATE_RECURRINGDEPOSITACCOUNT'" class="dropdown-item">{{
                           'label.newrecurringdepositaccount' | translate
                         }}</a>
                       </li>
                       <li>
-                        <a [attr.href]="'#' + pathToChargeOverview()" [mifosHasPermission]="'READ_CLIENTCHARGE'">{{ 'label.button.chargesoverview' | translate }}</a>
+                        <a [attr.href]="'#' + pathToChargeOverview()" [mifosHasPermission]="'READ_CLIENTCHARGE'" class="dropdown-item">{{ 'label.button.chargesoverview' | translate }}</a>
                       </li>
                       <li class="">
-                        <a [attr.href]="'#/clients/survey/' + client().id">{{ 'label.survey' | translate }}</a>
+                        <a [attr.href]="'#/clients/survey/' + client().id" class="dropdown-item">{{ 'label.survey' | translate }}</a>
                       </li>
                       <li class="">
-                        <a [attr.href]="'#/selfservice/createuser/' + client().id">{{ 'label.createselfserviceuser' | translate }}</a>
+                        <a [attr.href]="'#/selfservice/createuser/' + client().id" class="dropdown-item">{{ 'label.createselfserviceuser' | translate }}</a>
                       </li>
                     </ul>
                   </span>
@@ -495,7 +494,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                 <br />
                 <br />
                 <br />
-                <div class="row">
+                <div class="row px-0">
                   <div class="col-sm-9 col-md-9">
                     <div [class.ng-hide]="client().status?.value !== 'Closed'">
                       <h3>{{ 'label.heading.clientclosed' | translate }}</h3>
@@ -509,7 +508,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                     <br />
                     <div>
                       <mifos-api-validate />
-                      <div class="pull-right" [class.ng-hide]="!charges().length">
+                      <div class="float-end" [class.ng-hide]="!charges().length">
                         <span>
                           <button type="button" class="btn-primary btn btn-sm" (click)="routeToChargeOverview()">
                             {{ 'label.button.chargesoverview' | translate }}
@@ -522,7 +521,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <strong>{{ 'label.heading.upcomingcharges' | translate }}</strong>
                           </span>
                         </div>
-                        <table class="table table-condensed">
+                        <table class="table table-sm">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.name' | translate }}</th>
                             <th>{{ 'label.heading.dueasof' | translate }}</th>
@@ -544,11 +543,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               <td class="pointer" (click)="routeToCharge(charge.id)">{{ charge.amountOutstanding | ngNumber }}</td>
                               <td class="pointer center">
                                 <a [ngbTooltip]="'label.button.paycharge' | translate" [mifosHasPermission]="'PAY_CLIENTCHARGE'"
-                                  [attr.href]="'#/viewclient/' + client().id + '/paycharge/' + charge.id" class="btn btn-xs btn-primary ng-binding">
+                                  [attr.href]="'#/viewclient/' + client().id + '/paycharge/' + charge.id" class="btn btn-sm btn-xs btn-primary ng-binding">
                                   <i class="fa fa-dollar "></i> </a
                                 >&thinsp;
                                 <a [ngbTooltip]="'label.button.waivecharge' | translate" [mifosHasPermission]="'WAIVE_CLIENTCHARGE'" (click)="waiveCharge(charge.id)"
-                                  class="btn btn-xs btn-primary ng-binding">
+                                  class="btn btn-sm btn-xs btn-primary ng-binding">
                                   <i class="fa fa-flag "></i>
                                 </a>
                               </td>
@@ -557,7 +556,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         </table>
                       </div>
                       <br />
-                      <div class="pull-right">
+                      <div class="float-end">
                         <span [class.ng-hide]="!accounts().loanAccounts">
                           <button [class.ng-hide]="!openLoan()" type="button" class="btn-primary btn btn-sm" (click)="openLoan.set(!openLoan())">
                             {{ 'label.button.viewclosedloans' | translate }}
@@ -572,7 +571,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         <span class="span gray-head">
                           <strong>{{ 'label.heading.loanaccoverview' | translate }}</strong>
                         </span>
-                        <table class="table table-condensed" [class.ng-hide]="!openLoan()">
+                        <table class="table table-sm" [class.ng-hide]="!openLoan()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.loanaccount' | translate }}</th>
@@ -607,7 +606,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (loanaccount.status?.active) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.makerepayment' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/repayment'"
-                                    class="btn btn-xs btn-primary ng-binding">
+                                    class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-dollar"></i>
                                   </a>
                                 </td>
@@ -615,7 +614,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (loanaccount.status?.pendingApproval) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.approve' | translate" [mifosHasPermission]="'APPROVE_LOAN'"
-                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/approve'" class="btn btn-xs btn-primary ng-binding">
+                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/approve'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-check"></i>
                                   </a>
                                 </td>
@@ -623,7 +622,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (!loanaccount.status?.pendingApproval && !loanaccount.status?.active && !loanaccount.status?.overpaid) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.disburse' | translate" [mifosHasPermission]="'DISBURSE_LOAN'"
-                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/disburse'" class="btn btn-xs btn-primary ng-binding">
+                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/disburse'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-flag"></i>
                                   </a>
                                 </td>
@@ -631,7 +630,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (!loanaccount.status?.pendingApproval && !loanaccount.status?.active && loanaccount.status?.overpaid) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.transferFunds' | translate" [mifosHasPermission]="'DISBURSE_LOAN'"
-                                    [attr.href]="'#/accounttransfers/fromloans/' + loanaccount.id" class="btn btn-xs btn-primary ng-binding">
+                                    [attr.href]="'#/accounttransfers/fromloans/' + loanaccount.id" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-exchange"></i>
                                   </a>
                                 </td>
@@ -639,7 +638,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             </tr>
                           }</tbody>
                         </table>
-                        <table class="table table-condensed" [class.ng-hide]="openLoan()">
+                        <table class="table table-sm" [class.ng-hide]="openLoan()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.loanaccount' | translate }}</th>
@@ -661,11 +660,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               <td class="pointer" (click)="routeToLoan(loanaccount.id)">{{ loanaccount.amountPaid | ngNumber }}</td>
                               @if (loanaccount.loanType?.value === 'Individual') {
                                 <td class="pointer center" (click)="routeToLoan(loanaccount.id)">
-                                  <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-user fa fa-large"></i>
+                                  <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-user fa-large"></i>
                                 </td>
                               } @else {
                                 <td class="pointer center" (click)="routeToLoan(loanaccount.id)">
-                                  <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-group fa fa-large"></i>
+                                  <i [ngbTooltip]="loanaccount.loanType?.value" class="fa fa-group fa-large"></i>
                                 </td>
                               }
                               <td class="pointer" (click)="routeToLoan(loanaccount.id)">
@@ -676,7 +675,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         </table>
                       </div>
                       <div [class.ng-hide]="!accounts().savingsAccounts">
-                        <div class="pull-right">
+                        <div class="float-end">
                           <span [class.ng-hide]="!accounts().savingsAccounts">
                             <button [class.ng-hide]="!openSaving()" type="button" (click)="openSaving.set(!openSaving())" class="btn-primary btn btn-sm">
                               {{ 'label.button.viewclosedsavings' | translate }}
@@ -691,7 +690,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <strong>{{ 'label.heading.savingsaccoverview' | translate }}</strong>
                           </span>
                         </div>
-                        <table class="table table-condensed" [class.ng-hide]="!openSaving()">
+                        <table class="table table-sm" [class.ng-hide]="!openSaving()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
@@ -701,7 +700,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </tr>
                           <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Savings' }" /></tbody>
                         </table>
-                        <table class="table table-condensed" [class.ng-hide]="openSaving()">
+                        <table class="table table-sm" [class.ng-hide]="openSaving()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
@@ -712,7 +711,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                       </div>
                       <!-- Collateral Overview -->
                       <div [class.ng-hide]="collateralSize() === 0">
-                        <div class="pull-right">
+                        <div class="float-end">
                           <span>
                             <button type="button" (click)="viewCollaterals()" class="btn-primary btn btn-sm">
                               {{ 'label.button.viewcollaterals' | translate }}
@@ -724,7 +723,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <strong>{{ 'label.heading.collaterals' | translate }}</strong>
                           </span>
                         </div>
-                        <table class="table table-condensed">
+                        <table class="table table-sm">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.id' | translate }}</th>
                             <th>{{ 'label.heading.name' | translate }}</th>
@@ -747,7 +746,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                       </div>
                       <!-- Fixed deposits overview -->
                       <div [class.ng-hide]="!showFixed()">
-                        <div class="pull-right">
+                        <div class="float-end">
                           <span [class.ng-hide]="!accounts().savingsAccounts">
                             <button [class.ng-hide]="!openFixed()" type="button" (click)="openFixed.set(!openFixed())" class="btn-primary btn btn-sm">
                               {{ 'label.button.viewclosedfixed' | translate }}
@@ -762,7 +761,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <strong>{{ 'label.heading.fixedaccoverview' | translate }}</strong>
                           </span>
                         </div>
-                        <table class="table table-condensed" [class.ng-hide]="!openFixed()">
+                        <table class="table table-sm" [class.ng-hide]="!openFixed()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
@@ -772,7 +771,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </tr>
                           <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Fixed Deposit' }" /></tbody>
                         </table>
-                        <table class="table table-condensed" [class.ng-hide]="openFixed()">
+                        <table class="table table-sm" [class.ng-hide]="openFixed()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
@@ -783,7 +782,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                       </div>
                       <!-- Recurring deposits overview -->
                       <div [class.ng-hide]="!showRecurring()">
-                        <div class="pull-right">
+                        <div class="float-end">
                           <span [class.ng-hide]="!accounts().savingsAccounts">
                             <button [class.ng-hide]="!openRecurring()" type="button" (click)="openRecurring.set(!openRecurring())" class="btn-primary btn btn-sm">
                               {{ 'label.button.viewclosedrecurring' | translate }}
@@ -798,7 +797,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <strong>{{ 'label.heading.recurringaccoverview' | translate }}</strong>
                           </span>
                         </div>
-                        <table class="table table-condensed" [class.ng-hide]="!openRecurring()">
+                        <table class="table table-sm" [class.ng-hide]="!openRecurring()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
@@ -808,7 +807,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           </tr>
                           <ng-container [ngTemplateOutlet]="savingsActiveRows" [ngTemplateOutletContext]="{ type: 'Recurring Deposit' }" /></tbody>
                         </table>
-                        <table class="table table-condensed" [class.ng-hide]="openRecurring()">
+                        <table class="table table-sm" [class.ng-hide]="openRecurring()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.savingaccount' | translate }}</th>
@@ -818,7 +817,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         </table>
                       </div>
                       <div [class.ng-hide]="!accounts().shareAccounts">
-                        <div class="pull-right">
+                        <div class="float-end">
                           <span [class.ng-hide]="!accounts().shareAccounts">
                             <button [class.ng-hide]="!openShares()" type="button" (click)="openShares.set(!openShares())" class="btn-primary btn btn-sm">
                               {{ 'label.button.viewclosedshares' | translate }}
@@ -833,7 +832,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <strong>{{ 'label.heading.sharesaccoverview' | translate }}</strong>
                           </span>
                         </div>
-                        <table class="table table-condensed" [class.ng-hide]="!openShares()">
+                        <table class="table table-sm" [class.ng-hide]="!openShares()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.shareaccount' | translate }}</th>
@@ -857,7 +856,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                                       @if (shareaccount.depositType?.id == button.type) {
                                         <a [ngbTooltip]="'label.' + button.name | translate" [mifosHasPermission]="button.taskPermissionName"
                                           (click)="navigateToSavingsOrDepositAccount(button.name.replace('button.', ''), shareaccount.id)"
-                                          class="btn btn-xs btn-primary ng-binding"><i class="{{ button.icon }} "></i>
+                                          class="btn btn-sm btn-xs btn-primary ng-binding"><i class="{{ button.icon }} "></i>
                                         </a>
                                       }
                                     </span>
@@ -867,7 +866,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (shareaccount.status?.submittedAndPendingApproval) {
                                 <td class="pointer">
                                   <a [ngbTooltip]="'label.button.approve' | translate" [mifosHasPermission]="'APPROVE_SHAREACCOUNT'"
-                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/approve'" class="btn btn-xs btn-primary ng-binding">
+                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/approve'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-check "></i>
                                   </a>
                                 </td>
@@ -875,11 +874,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (!shareaccount.status?.submittedAndPendingApproval && !shareaccount.status?.active) {
                                 <td class="pointer">
                                   <a [ngbTooltip]="'label.button.undoapproval' | translate" [mifosHasPermission]="'APPROVALUNDO_SHAREACCOUNT'"
-                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/undoapproval'" class="btn btn-xs btn-primary ng-binding">
+                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/undoapproval'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-undo "></i>
                                   </a>
                                   <a [ngbTooltip]="'label.button.activate' | translate" [mifosHasPermission]="'ACTIVATE_SHAREACCOUNT'"
-                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/activate'" class="btn btn-xs btn-primary ng-binding">
+                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/activate'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-check-circle "></i>
                                   </a>
                                 </td>
@@ -887,7 +886,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             </tr>
                           }</tbody>
                         </table>
-                        <table class="table table-condensed" [class.ng-hide]="openShares()">
+                        <table class="table table-sm" [class.ng-hide]="openShares()">
                           <tbody><tr class="graybg">
                             <th>{{ 'label.heading.accnum' | translate }}</th>
                             <th>{{ 'label.heading.shareaccount' | translate }}</th>
@@ -916,11 +915,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                   </div>
                   <br />
                   <div class="col-sm-3 col-md-3">
-                    <div class="thumbnail row">
-                      <h4><strong>{{ client().displayName }}</strong></h4>
-                      <img [class.ng-hide]="client().imagePresent" src="./images/client-image-placeholder.png" alt="Avatar" />
-                      <img [class.ng-hide]="!client().imagePresent" [attr.src]="image() || null" alt="Avatar" (click)="showPicture()" [attr.title]="'label.zoom' | translate" />
-                      <div class="btn-group-xs center">
+                    <div class="img-thumbnail row">
+                      <h4 class="px-0"><strong>{{ client().displayName }}</strong></h4>
+                      <img [class.ng-hide]="client().imagePresent" src="./images/client-image-placeholder.png" alt="Avatar" class="col-auto px-0" />
+                      <img [class.ng-hide]="!client().imagePresent" [attr.src]="image() || null" alt="Avatar" (click)="showPicture()" [attr.title]="'label.zoom' | translate" class="col-auto px-0" />
+                      <div class="btn-group-sm center px-0">
                         <button type="button" class="btn btn-primary" (click)="uploadPic()" [mifosHasPermission]="'CREATE_CLIENTIMAGE'"
                           [ngbTooltip]="'label.button.uploadpic' | translate" [attr.uib-tooltip]="'label.button.uploadpic' | translate">
                           <i class="fa fa-upload"></i>
@@ -934,13 +933,13 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                           <i class="fa fa-trash-o"></i>
                         </button>
                       </div>
-                      <div [class.ng-hide]="!signatureUrl()" class="show-large-picture center" (click)="showSignature()">
+                      <div [class.ng-hide]="!signatureUrl()" class="show-large-picture center px-0" (click)="showSignature()">
                         <a>{{ 'label.showClientSignature' | translate }}</a>
                       </div>
-                      <div [class.ng-hide]="signatureUrl()" class="show-large-picture center" (click)="openModal(withoutSignatureTpl, { size: 'lg' })">
+                      <div [class.ng-hide]="signatureUrl()" class="show-large-picture center px-0" (click)="openModal(withoutSignatureTpl, { size: 'lg' })">
                         <a>{{ 'label.showClientSignature' | translate }}</a>
                       </div>
-                      <table class="table-minified">
+                      <table class="table-minified px-0">
                         <tbody><tr>
                           <th class="table-bold">{{ 'label.input.activationdate' | translate }}</th>
                           <td>
@@ -956,7 +955,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <span class="padded-td" [class.ng-hide]="client().groups">{{ 'label.unassigned' | translate }}</span>
                             @for (group of client().groups ?? []; track $index; let last = $last) {
                               <span class="padded-td">
-                                <a class="list-group-item-text" [attr.href]="'#/viewgroup/' + group.id">{{ group.name }}</a>&nbsp;<span class="ng-hide">{{
+                                <a class="mb-0" [attr.href]="'#/viewgroup/' + group.id">{{ group.name }}</a>&nbsp;<span class="ng-hide">{{
                                   'label.unassigned' | translate
                                 }}</span
                                 ><span [class.ng-hide]="last">|</span>
@@ -1026,7 +1025,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
               <!-- Address -->
               <div class="tab-pane" [class.active]="active() === tab.address">
                 <div [class.ng-hide]="!enableAddress()">
-                  <button class="btn btn-primary pull-right" (click)="routeToAddress()"><i class="icon-plus icon-white"></i>{{ 'label.button.addAddress' | translate }}</button>
+                  <button class="btn btn-primary float-end" (click)="routeToAddress()"><i class="icon-plus icon-white"></i>{{ 'label.button.addAddress' | translate }}</button>
                   <br />
                   @for (address of addresses(); track $index) {
                     <table class="table">
@@ -1040,7 +1039,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                             <button (click)="changeAddressStatus(address.client_id, address.isActive, address.addressId)" [class.ng-hide]="!address.isActive" class="btn btn-primary">
                               {{ 'label.button.disable' | translate }}
                             </button>
-                            <button class="btn btn-primary pull-right" (click)="routeToEditAddress(address.addressTypeId, address.addressId)">
+                            <button class="btn btn-primary float-end" (click)="routeToEditAddress(address.addressTypeId, address.addressId)">
                               <i class="icon-plus icon-white"></i>{{ 'label.button.edit' | translate }}
                             </button>
                           </td>
@@ -1062,7 +1061,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
               <!-- Family members -->
               <div class="tab-pane" [class.active]="active() === tab.family">
                 <div>
-                  <button class="btn btn-primary pull-right" (click)="routeToAddFamilyMember()">
+                  <button class="btn btn-primary float-end" (click)="routeToAddFamilyMember()">
                     <i class="icon-plus icon-white"></i>{{ 'label.button.addfamilymember' | translate }}
                   </button>
                   <br />
@@ -1072,10 +1071,10 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                         <tr class="graybg">
                           <th class="graybg">{{ family.relationship }}</th>
                           <td>
-                            <button class="btn btn-primary pull-right" (click)="deleteFamilyMember(family.id)">
+                            <button class="btn btn-primary float-end" (click)="deleteFamilyMember(family.id)">
                               <i class="icon-plus icon-white"></i>{{ 'label.button.delete' | translate }}
                             </button>
-                            <button class="btn btn-primary pull-right" (click)="editFamilyMember(family.id)">
+                            <button class="btn btn-primary float-end" (click)="editFamilyMember(family.id)">
                               <i class="icon-plus icon-white"></i>{{ 'label.button.edit' | translate }}
                             </button>
                           </td>
@@ -1100,7 +1099,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
 
               <!-- Identities -->
               <div class="tab-pane" [class.active]="active() === tab.identities">
-                <div class="pull-right btn-group">
+                <div class="float-end btn-group">
                   <a [attr.href]="'#/addclientidentifier/' + client().id" class="btn btn-primary" [mifosHasPermission]="'CREATE_CLIENTIDENTIFIER'"
                     ><i class="fa fa-plus "></i>{{ 'label.button.add' | translate }}</a
                   >
@@ -1150,7 +1149,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
 
               <!-- Documents -->
               <div class="tab-pane" [class.active]="active() === tab.documents">
-                <div class="pull-right">
+                <div class="float-end">
                   <a [attr.href]="'#/addclientdocument/' + client().id" class="btn btn-primary" [mifosHasPermission]="'CREATE_DOCUMENT'"
                     ><i class="fa fa-plus "></i> {{ 'label.button.upload' | translate }}</a
                   >
@@ -1193,11 +1192,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
               <div class="tab-pane" [class.active]="active() === tab.notes">
                 <br />
                 <form class="form">
-                  <div class="form-group">
-                    <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
+                  <div class="mb-3 row mx-0">
+                    <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px col-auto px-0" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
                       [(ngModel)]="note"></textarea>
                     <div class="notewrapper col-sm-12 col-md-12">
-                      <span class="pull-right noteaddbuttonwrapper">
+                      <span class="float-end noteaddbuttonwrapper">
                         <button class="btn btn-primary" type="submit" (click)="saveNote()" [mifosHasPermission]="'CREATE_CLIENTNOTE'">
                           {{ 'label.button.add' | translate }}
                         </button>
@@ -1209,7 +1208,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                 @for (clientNote of sortedNotes(); track $index; let i = $index) {
                   <div>
                     <blockquote>
-                      <span class="pull-right noteaddbuttonwrapper btn-group">
+                      <span class="float-end noteaddbuttonwrapper btn-group">
                         <button class="btn btn-primary" type="submit" (click)="showEditNote(clientNote, i)" [mifosHasPermission]="'CREATE_CLIENTNOTE'">
                           <i class="fa fa-edit"></i>{{ 'label.button.edit' | translate }}
                         </button>
@@ -1228,15 +1227,15 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
               <!-- Credit report -->
               <div class="tab-pane" [class.active]="active() === tab.credit">
                 <form class="form">
-                  <div class="form-group">
+                  <div class="mb-3">
                     <label>{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>: </label>
-                    <select ng-model="creditBureauId" mifosNgOptions chosen="creditbureaus" [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-control">
+                    <select ng-model="creditBureauId" mifosNgOptions chosen="creditbureaus" [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-select">
                       @for (cb of creditbureaus(); track $index) {
                         <option [ngValue]="cb.creditBureauId">{{ cb.creditBureauSummary }}</option>
                       }
                     </select>
-                    <a id="creditcheck" class="btn btn-default" (click)="getcreditreport(creditBureauId)">{{ 'label.button.creditcheck' | translate }}</a>
-                    <a id="uploadcreditreport" class="btn btn-default" (click)="uploadReport(creditBureauId)">{{ 'label.button.upload' | translate }}</a>
+                    <a id="creditcheck" class="btn btn-outline-secondary" (click)="getcreditreport(creditBureauId)">{{ 'label.button.creditcheck' | translate }}</a>
+                    <a id="uploadcreditreport" class="btn btn-outline-secondary" (click)="uploadReport(creditBureauId)">{{ 'label.button.upload' | translate }}</a>
                   </div>
                 </form>
               </div>
@@ -1246,8 +1245,8 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                 <div class="tab-pane" [class.active]="active() === tab.firstDatatable + i">
                   <mifos-api-validate />
                   <div>
-                    <div [class.ng-hide]="isClosedClient()" class="btn-group pull-right">
-                      <a [class.ng-hide]="!dt()?.isData" class="btn btn-danger pull-right" (click)="deleteAll(clientdatatable.registeredTableName, client().id)"
+                    <div [class.ng-hide]="isClosedClient()" class="btn-group float-end">
+                      <a [class.ng-hide]="!dt()?.isData" class="btn btn-danger float-end" (click)="deleteAll(clientdatatable.registeredTableName, client().id)"
                         [mifosHasPermission]="'DELETE_' + clientdatatable.registeredTableName"><i class="fa fa-trash-o "></i>{{ 'label.button.deleteall' | translate }}</a
                       >
                       <a [class.ng-hide]="!dt()?.showAdd" [attr.href]="'#/makedatatableentry/' + clientdatatable.registeredTableName + '/' + client().id + '?fromEntity=client'"
@@ -1299,7 +1298,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   readonly clientId = input.required<string>();
 
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly tabs = useTabPersistence('clientTabset');
@@ -1515,38 +1514,37 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   }
 
   routeToChargeOverview(): void {
-    this.bridge.navigate(this.pathToChargeOverview());
+    this.nav.go(this.pathToChargeOverview());
   }
 
   routeToCharge(chargeId: unknown): void {
-    this.bridge.navigate('/viewclient/' + this.client().id + '/charges/' + chargeId);
+    this.nav.go('/viewclient/' + this.client().id + '/charges/' + chargeId);
   }
 
   routeToLoan(id: unknown): void {
-    this.bridge.navigate('/viewloanaccount/' + id);
+    this.nav.go('/viewloanaccount/' + id);
   }
 
   routeToSaving(id: unknown, depositTypeCode: string): void {
     if (depositTypeCode === 'depositAccountType.savingsDeposit') {
-      this.bridge.navigate('/viewsavingaccount/' + id);
+      this.nav.go('/viewsavingaccount/' + id);
     } else if (depositTypeCode === 'depositAccountType.fixedDeposit') {
-      this.bridge.navigate('/viewfixeddepositaccount/' + id);
+      this.nav.go('/viewfixeddepositaccount/' + id);
     } else if (depositTypeCode === 'depositAccountType.recurringDeposit') {
-      this.bridge.navigate('/viewrecurringdepositaccount/' + id);
+      this.nav.go('/viewrecurringdepositaccount/' + id);
     }
   }
 
   routeToShareAccount(id: unknown): void {
-    this.bridge.navigate('/viewshareaccount/' + id);
+    this.nav.go('/viewshareaccount/' + id);
   }
 
   routeToCollateral(id: unknown): void {
-    this.bridge.navigate('/viewclient/' + this.clientId() + '/viewclientcollateral/' + id);
+    this.nav.go('/viewclient/' + this.clientId() + '/viewclientcollateral/' + id);
   }
 
   viewCollaterals(): void {
-    // The original navigates to '/clients/:id/viewallclientcollaterals', a route that does not exist.
-    this.bridge.navigate('/clients/' + this.clientId() + '/viewallclientcollaterals');
+    this.nav.go('/viewclient/' + this.clientId() + '/viewallclientcollaterals');
   }
 
   navigateToSavingsOrDepositAccount(eventName: string, accountId: unknown, savingProductType?: unknown): void {
@@ -1554,14 +1552,14 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     const type = savingProductType as number;
     if (eventName === 'deposit') {
       // eslint-disable-next-line eqeqeq
-      if (type == 100) this.bridge.navigate('/savingaccount/' + accountId + '/deposit');
+      if (type == 100) this.nav.go('/savingaccount/' + accountId + '/deposit');
       // eslint-disable-next-line eqeqeq
-      if (type == 300) this.bridge.navigate('/recurringdepositaccount/' + accountId + '/deposit');
+      if (type == 300) this.nav.go('/recurringdepositaccount/' + accountId + '/deposit');
     } else if (eventName === 'withdraw') {
       // eslint-disable-next-line eqeqeq
-      if (type == 100) this.bridge.navigate('/savingaccount/' + accountId + '/withdrawal');
+      if (type == 100) this.nav.go('/savingaccount/' + accountId + '/withdrawal');
       // eslint-disable-next-line eqeqeq
-      if (type == 300) this.bridge.navigate('/recurringdepositaccount/' + accountId + '/withdrawal');
+      if (type == 300) this.nav.go('/recurringdepositaccount/' + accountId + '/withdrawal');
     }
   }
 
@@ -1569,17 +1567,17 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     // $resource `waive(params, success)` on a POST action: the params object becomes the body (and fills the URL).
     const id = this.clientId();
     this.api.post(['clients', id, 'charges', chargeId as string], { clientId: id, resourceType: chargeId }, { command: 'waive' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   viewstandinginstruction(): void {
-    this.bridge.navigate('/liststandinginstructions/' + this.client().officeId + '/' + this.client().id);
+    this.nav.go('/liststandinginstructions/' + this.client().officeId + '/' + this.client().id);
   }
 
   createstandinginstruction(): void {
-    this.bridge.navigate('/createstandinginstruction/' + this.client().officeId + '/' + this.client().id + '/fromsavings');
+    this.nav.go('/createstandinginstruction/' + this.client().officeId + '/' + this.client().id + '/fromsavings');
   }
 
   // --- modals ---
@@ -1598,7 +1596,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     this.api.delete(['clients', this.clientId()]).subscribe({
       next: () => {
         this.closeModal('delete');
-        this.bridge.navigate('/clients');
+        this.nav.go('/clients');
       },
       error: () => undefined,
     });
@@ -1608,7 +1606,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     this.api.post(['clients', this.clientId()], { staffId: this.client().staffId }, { command: 'unassignstaff' }).subscribe({
       next: () => {
         this.closeModal('unassign');
-        this.bridge.reloadRoute();
+        this.nav.reload();
       },
       error: () => undefined,
     });
@@ -1629,7 +1627,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     }
     this.api.upload(['clients', this.clientId(), 'images'], { file: this.file }).subscribe(() => {
       this.closeModal('upload');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
@@ -1646,7 +1644,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
       .upload(['clients', this.clientId(), 'documents'], { name: 'clientSignature', description: 'client signature', file: this.file })
       .subscribe(() => {
         this.closeModal('upload');
-        this.bridge.reloadRoute();
+        this.nav.reload();
       });
   }
 
@@ -1665,14 +1663,14 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   deleteSigConfirm(): void {
     this.api.delete(['clients', this.clientId(), 'documents', this.modalDocId()]).subscribe(() => {
       this.closeModal('upload');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
   deletePicConfirm(): void {
     this.api.delete(['clients', this.clientId(), 'images']).subscribe(() => {
       this.closeModal('delete');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
@@ -1757,7 +1755,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     this.api.post(['clients', this.clientId(), 'images'], this.picture).subscribe(() => {
       this.stopStream();
       this.closeModal('upload');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
@@ -1788,33 +1786,33 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   // --- address / family ---
 
   routeToAddress(): void {
-    this.bridge.navigate('/address/' + this.clientId());
+    this.nav.go('/address/' + this.clientId());
   }
 
   changeAddressStatus(id: unknown, status: boolean, addressId: unknown): void {
     this.api.put(['client', id as string, 'addresses'], { isActive: !status, addressId }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   routeToEditAddress(clientId: unknown, addressId: unknown): void {
-    this.bridge.navigate('/editAddress/' + clientId + '/' + addressId + '/' + this.clientId());
+    this.nav.go('/editAddress/' + clientId + '/' + addressId + '/' + this.clientId());
   }
 
   deleteFamilyMember(familyId: unknown): void {
     this.api.delete(['clients', this.clientId(), 'familymembers', familyId as string]).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   editFamilyMember(familyId: unknown): void {
-    this.bridge.navigate('/editfamilymember/' + this.clientId() + '/' + familyId);
+    this.nav.go('/editfamilymember/' + this.clientId() + '/' + familyId);
   }
 
   routeToAddFamilyMember(): void {
-    this.bridge.navigate('/addfamilymembers/' + this.clientId());
+    this.nav.go('/addfamilymembers/' + this.clientId());
   }
 
   // --- identities / documents ---
@@ -1900,16 +1898,16 @@ export class ClientViewComponent implements OnInit, OnDestroy {
 
   deleteAll(apptableName: string, entityId: unknown): void {
     this.api.delete(['datatables', apptableName, entityId as string], { genericResultSet: 'true' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   viewDataTable(registeredTableName: string, data: any): void {
     if (this.dt()?.isMultirow) {
-      this.bridge.navigate('/viewdatatableentry/' + registeredTableName + '/' + this.client().id + '/' + data.row[0]);
+      this.nav.go('/viewdatatableentry/' + registeredTableName + '/' + this.client().id + '/' + data.row[0]);
     } else {
-      this.bridge.navigate('/viewsingledatatableentry/' + registeredTableName + '/' + this.client().id);
+      this.nav.go('/viewsingledatatableentry/' + registeredTableName + '/' + this.client().id);
     }
   }
 
@@ -1974,7 +1972,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   getcreditreport(creditBureauId: unknown): void {
     // eslint-disable-next-line eqeqeq
     if (creditBureauId == 1) {
-      this.bridge.navigate('/creditreport/thitsaworkCreditbureau/' + creditBureauId);
+      this.nav.go('/creditreport/thitsaworkCreditbureau/' + creditBureauId);
     } else {
       alert('Please Select Respective integrated Credit Bureau');
     }
@@ -1983,7 +1981,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   uploadReport(creditBureauId: unknown): void {
     // eslint-disable-next-line eqeqeq
     if (creditBureauId == 1) {
-      this.bridge.navigate('/creditreport/thitsaworkUploadCreditbureau/' + this.clientId() + '/' + creditBureauId);
+      this.nav.go('/creditreport/thitsaworkUploadCreditbureau/' + this.clientId() + '/' + creditBureauId);
     }
   }
 }

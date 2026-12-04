@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewsavingaccount/{{ s.savingsId }}">{{ ('label.anchor.viewsavingsaccount') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.holdaccount') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewsavingaccount/{{ savingsId }}">{{ ('label.anchor.viewsavingsaccount') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.holdaccount') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -9,14 +9,14 @@
                 <h4>{{ ('label.heading.hold') | translate }}</h4>
             </div>
             <br />
-            <form class="form-horizontal" name="holdaccountform" novalidate="" #holdaccountform="ngForm" (ngSubmit)="s.submit?.()">
+            <form name="holdaccountform" novalidate="" #holdaccountform="ngForm" (ngSubmit)="submit()">
                 <mifos-api-validate />
                 <fieldset>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="holdOption">{{ ('label.input.hold') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="holdOption">{{ ('label.input.hold') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select mifosSelectUnknown id="holdOption" name="holdOption" class="form-control" ng-model="holdOption" [ngModel]="s.holdOption" (ngModelChange)="s.$set?.('holdOption', $event); s.holdChange?.(s.holdOption)">
+                            <select mifosSelectUnknown id="holdOption" name="holdOption" class="form-select" ng-model="holdOption" [ngModel]="holdOption" (ngModelChange)="holdOption = $event; holdChange(holdOption)">
                                 <option class="displaynone" value="">{{ ('label.selectone') | translate }}</option>
                                 <option value="savingsAccountBlock">{{ ('label.savingsaccountblock') | translate }}</option>
                                 <option value="savingsAccountUnBlock">{{ ('label.savingsaccountunblock') | translate }}</option>
@@ -31,39 +31,39 @@
                             </select>
                         </div>
                     </div>
-                    <div class="form-group" [class.ng-hide]="!(s.showHoldAccount)">
-                        <label class="control-label col-sm-2" for="transactionAmount">{{ ('label.input.transactionamount') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3" [class.ng-hide]="!(showHoldAccount)">
+                        <label class="col-form-label text-sm-end col-sm-2" for="transactionAmount">{{ ('label.input.transactionamount') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="transactionAmount" type="text" name="transactionAmount" required="required" class="form-control" required late-Validate ng-model="formData.transactionAmount" [ngModel]="s.formData?.transactionAmount" (ngModelChange)="s.$set?.('formData.transactionAmount', $event)" />
+                            <input id="transactionAmount" type="text" name="transactionAmount" required="required" class="form-control" required late-Validate ng-model="formData.transactionAmount" [ngModel]="formData?.transactionAmount" (ngModelChange)="formData.transactionAmount = $event" />
                         </div>
 
-                            <label class="control-label col-sm-1" for="lien">{{ ('label.input.Lein') | translate }}  <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.hold.lein') | translate }}" container="body"></i> </label>
+                            <label class="col-form-label text-sm-end col-sm-1" for="lien">{{ ('label.input.Lein') | translate }}  <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.hold.lein') | translate }}" container="body"></i> </label>
                             <div class="col-sm-2">
-                                <label class="checkbox">
-                                    <input id="lien" type="checkbox" ng-model="formData.lien" [ngModel]="s.formData?.lien" (ngModelChange)="s.$set?.('formData.lien', $event)" [ngModelOptions]="{ standalone: true }">
+                                <label class="form-check">
+                                    <input id="lien" type="checkbox" ng-model="formData.lien" [ngModel]="formData?.lien" (ngModelChange)="formData.lien = $event" [ngModelOptions]="{ standalone: true }">
                                 </label>
                             </div>
                     </div>
-                    <div class="form-group" [class.ng-hide]="!(s.showHoldAccount)">
-                        <label class="control-label col-sm-2">{{ ('label.input.transactiondate') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3" [class.ng-hide]="!(showHoldAccount)">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.transactiondate') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="transactiondate" sort type="text" mifosDatePop class="form-control" ng-model="formData.transactionDate" [ngModel]="s.formData?.transactionDate" (ngModelChange)="s.$set?.('formData.transactionDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                            <input id="transactiondate" sort type="text" mifosDatePop class="form-control" ng-model="formData.transactionDate" [ngModel]="formData?.transactionDate" (ngModelChange)="formData.transactionDate = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
-                    <div class="form-group" [class.ng-hide]="!(s.showHoldReasons)">
-                        <label class="control-label col-sm-2" for="reasons">{{ ('label.input.reasons') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3" [class.ng-hide]="!(showHoldReasons)">
+                        <label class="col-form-label text-sm-end col-sm-2" for="reasons">{{ ('label.input.reasons') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <select id="reasons" required="required" class="form-control" ng-model="formData.reasonForBlock" [ngModel]="(s.formData?.reasonForBlock) ?? null" (ngModelChange)="s.$set?.('formData.reasonForBlock', $event)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let reason of s.reasons" [ngValue]="reason?.name">{{ reason?.name }}</option>
+                            <select id="reasons" required="required" class="form-select" ng-model="formData.reasonForBlock" [ngModel]="(formData?.reasonForBlock) ?? null" (ngModelChange)="formData.reasonForBlock = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let reason of reasons" [ngValue]="reason?.name">{{ reason?.name }}</option>
                                 <option style="display:none" value="">{{ ('label.menu.selectone') | translate }}
                             </option></select>
                         </div>
 
                     </div>
-                    <div class="col-md-offset-3">
-                        <button id="cancel" type="reset" class="btn btn-default" (click)="s.cancel?.(); null">{{ ('label.button.cancel') | translate }}
+                    <div class="offset-md-3">
+                        <button id="cancel" type="reset" class="btn btn-outline-secondary" (click)="cancel(); null">{{ ('label.button.cancel') | translate }}
                         </button>
                         <button type="submit" class="btn btn-primary">{{ ('label.button.save') | translate }}
                         </button>

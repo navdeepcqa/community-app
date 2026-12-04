@@ -1,6 +1,17 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { EMAIL_CONFIGS, SMS_CONFIGS, TOKEN_CONFIGS, TwoFactorApi } from './twofactor.api';
+import { NavigationService } from '../../../core/navigation.service';
+
+interface ConfigField {
+  name: string;
+  value: string;
+  type: 'BOOLEAN' | 'MULTILINE' | 'TEXT';
+}
+
+const GROUPS: Record<string, string[]> = { sms: SMS_CONFIGS, email: EMAIL_CONFIGS, token: TOKEN_CONFIGS };
+const BOOLEAN_CONFIGS = ['otp-delivery-sms-enable', 'otp-delivery-email-enable'];
+const MULTILINE_CONFIGS = ['otp-delivery-sms-text', 'otp-delivery-email-body'];
 
 /** Route `#/twofactorconfig/edit/:configType` (S3-R052). Port of views/administration/editTwoFactorConfig.html + EditTwoFactorConfigController.js. */
 @Component({
@@ -8,27 +19,24 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './twofactor-edit.component.html',
 })
-export class TwofactorEditComponent extends LegacyScreen implements OnInit {
+export class TwofactorEditComponent implements OnInit {
   @Input() configType?: string;
-  configs: Any[] = [];
+  private readonly api = inject(TwoFactorApi);
+  private readonly nav = inject(NavigationService);
+  configs: ConfigField[] = [];
   disabledTwoFactor = false;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    const groups: Record<string, string[]> = {
-      sms: ['otp-delivery-sms-enable', 'otp-delivery-sms-provider', 'otp-delivery-sms-text'],
-      email: ['otp-delivery-email-enable', 'otp-delivery-email-subject', 'otp-delivery-email-body'],
-      token: ['otp-token-length', 'access-token-live-time-extended', 'otp-token-live-time', 'access-token-live-time'],
-    };
-    const boolConfigs = ['otp-delivery-sms-enable', 'otp-delivery-email-enable'];
-    const multiLineConfigs = ['otp-delivery-sms-text', 'otp-delivery-email-body'];
-    const typeOf = (name: string) => (boolConfigs.includes(name) ? 'BOOLEAN' : multiLineConfigs.includes(name) ? 'MULTILINE' : 'TEXT');
-    this.resourceFactory.twoFactorConfigResource.getAllConfigs().subscribe({
-      next: (data: Any) => {
+    const typeOf = (name: string): ConfigField['type'] =>
+      BOOLEAN_CONFIGS.includes(name) ? 'BOOLEAN' : MULTILINE_CONFIGS.includes(name) ? 'MULTILINE' : 'TEXT';
+    this.api.get().subscribe({
+      next: (data) => {
         for (const k of Object.keys(data)) {
-          if ((groups[this.configType ?? ''] ?? []).includes(k)) {
+          if ((GROUPS[this.configType ?? ''] ?? []).includes(k)) {
             this.configs.push({ name: k, value: data[k].toString(), type: typeOf(k) });
           }
         }
@@ -38,12 +46,12 @@ export class TwofactorEditComponent extends LegacyScreen implements OnInit {
   }
 
   cancel(): void {
-    this.location.path('/twofactorconfig');
+    this.nav.go('/twofactorconfig');
   }
 
   submit(): void {
-    const formData: Any = {};
+    const formData: Record<string, string> = {};
     for (const c of this.configs) formData[c.name] = c.value;
-    this.resourceFactory.twoFactorConfigResource.put({}, formData).subscribe(() => this.location.path('/twofactorconfig'));
+    this.api.update(formData).subscribe(() => this.nav.go('/twofactorconfig'));
   }
 }

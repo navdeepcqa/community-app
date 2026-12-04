@@ -1,11 +1,11 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
@@ -28,7 +28,7 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
   preserveWhitespaces: true,
   imports: [FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, FormValidateComponent, ...LEGACY_SELECT],
   template: `
-    <form #f="ngForm" name="createdatatablecheckform" tabindex="-1" ngbAutofocus novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
+    <form #f="ngForm" name="createdatatablecheckform" tabindex="-1" ngbAutofocus novalidate="" (submit)="$event.preventDefault()">
       <mifos-api-validate />
       <div class="modal-dialog">
         <div class="modal-header silver">
@@ -36,10 +36,10 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
         </div>
         <br />
         <div class="modal-body">
-          <div class="form-group">
-            <label class="control-label col-sm-3" for="checkEntity">{{ 'label.input.entity' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-3" for="checkEntity">{{ 'label.input.entity' | translate }}<span class="required">*</span></label>
             <div class="col-sm-5">
-              <select ng-model="checkForm.entity" id="checkEntity" name="checkEntity" chosen="entities()" [mifosChosen]="entities()" [(ngModel)]="form.entity" #ent="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.entity' | translate" (ngModelChange)="updateDependencies()">
+              <select ng-model="checkForm.entity" id="checkEntity" name="checkEntity" chosen="entities()" [mifosChosen]="entities()" [(ngModel)]="form.entity" #ent="ngModel" class="form-select" required [attr.data-placeholder]="'label.menu.entity' | translate" (ngModelChange)="updateDependencies()">
                 <option [ngValue]="undefined"></option>
                 @for (e of entities(); track e) {
                   <option [ngValue]="e">{{ e | translate }}</option>
@@ -48,10 +48,10 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
             </div>
             <div class="col-sm-3"><mifos-form-validate [control]="ent.control" [submitted]="false" /></div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-3" for="checkStatus">{{ 'label.input.status' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-3" for="checkStatus">{{ 'label.input.status' | translate }}<span class="required">*</span></label>
             <div class="col-sm-5">
-              <select ng-model="checkForm.status" id="checkStatus" name="checkStatus" chosen="statusList()" [mifosChosen]="statusList()" [(ngModel)]="form.status" #st="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.status' | translate">
+              <select ng-model="checkForm.status" id="checkStatus" name="checkStatus" chosen="statusList()" [mifosChosen]="statusList()" [(ngModel)]="form.status" #st="ngModel" class="form-select" required [attr.data-placeholder]="'label.menu.status' | translate">
                 <option [ngValue]="undefined"></option>
                 @for (s of statusList(); track s.code) {
                   <option [ngValue]="s.code">{{ s.name }}</option>
@@ -60,10 +60,10 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
             </div>
             <div class="col-sm-3"><mifos-form-validate [control]="st.control" [submitted]="false" /></div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-3" for="checkDatatable">{{ 'label.input.datatable' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-3" for="checkDatatable">{{ 'label.input.datatable' | translate }}<span class="required">*</span></label>
             <div class="col-sm-5">
-              <select ng-model="checkForm.datatableName" id="checkDatatable" name="checkDatatable" chosen="filteredDatatables()" [mifosChosen]="filteredDatatables()" [(ngModel)]="form.datatableName" #dt="ngModel" class="form-control" required [attr.data-placeholder]="'label.menu.datatable' | translate">
+              <select ng-model="checkForm.datatableName" id="checkDatatable" name="checkDatatable" chosen="filteredDatatables()" [mifosChosen]="filteredDatatables()" [(ngModel)]="form.datatableName" #dt="ngModel" class="form-select" required [attr.data-placeholder]="'label.menu.datatable' | translate">
                 <option [ngValue]="undefined"></option>
                 @for (d of filteredDatatables(); track d.dataTableName) {
                   <option [ngValue]="d.dataTableName">{{ d.dataTableName }}</option>
@@ -73,10 +73,10 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
             <div class="col-sm-3"><mifos-form-validate [control]="dt.control" [submitted]="false" /></div>
           </div>
           @if (form.entity === 'm_loan' || form.entity === 'm_savings_account') {
-            <div class="form-group">
-              <label class="control-label col-sm-3" for="checkProduct">{{ 'label.input.product' | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-3" for="checkProduct">{{ 'label.input.product' | translate }}<span class="required">*</span></label>
               <div class="col-sm-5">
-                <select ng-model="checkForm.productId" id="checkProduct" name="checkProduct" chosen="products()" [mifosChosen]="products()" [(ngModel)]="form.productId" class="form-control" required [attr.data-placeholder]="'label.menu.product' | translate">
+                <select ng-model="checkForm.productId" id="checkProduct" name="checkProduct" chosen="products()" [mifosChosen]="products()" [(ngModel)]="form.productId" class="form-select" required [attr.data-placeholder]="'label.menu.product' | translate">
                   <option [ngValue]="undefined"></option>
                   @for (p of products(); track p.id) {
                     <option [ngValue]="p.id">{{ p.name }}</option>
@@ -86,8 +86,8 @@ const BASE = API_VERSION_PATH + '/entityDatatableChecks';
               <div class="col-sm-3"><mifos-form-validate [control]="st.control" [submitted]="false" /></div>
             </div>
           }
-          <div class="col-md-offset-4">
-            <button class="btn btn-default" type="button" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
+          <div class="offset-md-4">
+            <button class="btn btn-outline-secondary" type="button" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" type="button" (click)="create()">{{ 'label.button.create' | translate }}</button>
           </div>
         </div>
@@ -152,8 +152,8 @@ export class CreateDatatableCheckComponent implements OnInit {
           <h3 class="bolder">{{ 'label.heading.deleteentitydatatablecheck' | translate }}</h3>
         </div>
         <br />
-        <div class="col-md-offset-4">
-          <button class="btn btn-default" type="button" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
+        <div class="offset-md-4">
+          <button class="btn btn-outline-secondary" type="button" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
           <button class="btn btn-primary" type="button" (click)="remove()">{{ 'label.button.confirm' | translate }}</button>
         </div>
       </div>
@@ -180,10 +180,10 @@ export class DeleteDatatableCheckComponent {
   template: `
     <div class="col-md-12">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.entitydatatablechecks' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.entitydatatablechecks' | translate }}</li>
       </ul>
-      <div class="card well">
+      <div class="card card-body mb-4">
         <input
           [ngModel]="filterText()"
           (ngModelChange)="filterText.set($event)"
@@ -193,7 +193,7 @@ export class DeleteDatatableCheckComponent {
           [attr.placeholder]="'label.input.filterbyname' | translate"
           [attr.aria-label]="'label.input.filterbyname' | translate"
         />
-        <a (click)="createDatatableCheck()" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_ENTITY_DATATABLE_CHECK'"
+        <a (click)="createDatatableCheck()" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_ENTITY_DATATABLE_CHECK'"
           ><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ 'label.button.createdatatablecheck' | translate }}</a
         >
         <table class="table">
@@ -233,9 +233,8 @@ export class EntityDatatableChecksComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly criteria = useSearchCriteria(() => this.host.nativeElement, 'criterias');
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = useSearchCriteria('criterias');
   readonly checks = signal<any[]>([]);
   readonly total = signal(0);
   readonly page = signal(1);
@@ -265,7 +264,7 @@ export class EntityDatatableChecksComponent implements OnInit {
 
   createDatatableCheck(): void {
     openLegacyModal(this.modals, CreateDatatableCheckComponent, this.injector).result.then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }
@@ -274,7 +273,7 @@ export class EntityDatatableChecksComponent implements OnInit {
     const ref = openLegacyModal(this.modals, DeleteDatatableCheckComponent, this.injector);
     ref.componentInstance.checkId = id;
     ref.result.then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }

@@ -1,82 +1,82 @@
 <div class="content-container">
-  <form name="creategadhocqueryform" novalidate="" class="card form-horizontal well" #creategadhocqueryform="ngForm" (ngSubmit)="attempted['creategadhocqueryform'] = true; creategadhocqueryform.valid && (s.submit?.())">
+  <form name="creategadhocqueryform" novalidate="" class="card card-body mb-4" #creategadhocqueryform="ngForm" (ngSubmit)="creategadhocqueryform.valid && submit()">
 		<mifos-api-validate />
 	    <fieldset>
 	        <legend>{{ ('label.heading.createadhocquery') | translate }}</legend>
-	        <div class="form-group">
-	            <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}
+	        <div class="row mb-3">
+	            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.name') | translate }}
 	            </label>
 	            <div class="col-sm-6">
-	                <input id="name" type="text" name="name" class="form-control" ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+	                <input id="name" type="text" name="name" class="form-control" ng-model="formData.name" [(ngModel)]="formData.name" [ngModelOptions]="{ standalone: true }" />
 	            </div>
 				
 	        </div>
 	               
-	        <div class="form-group">
-	        	<label class="control-label col-sm-2" for="description">{{ ('label.input.query') | translate }} </label>
+	        <div class="row mb-3">
+	        	<label class="col-form-label text-sm-end col-sm-2" for="description">{{ ('label.input.query') | translate }} </label>
 	
 	            <div class="col-sm-8">
-	                <textarea id="query" name="query" rows="8" cols="" class="form-control" ng-model="formData.query" [ngModel]="s.formData?.query" (ngModelChange)="s.$set?.('formData.query', $event)"></textarea>
+	                <textarea id="query" name="query" rows="8" cols="" class="form-control" ng-model="formData.query" [(ngModel)]="formData.query" [ngModelOptions]="{ standalone: true }"></textarea>
 	            </div>
 	        </div>
-	        <div class="form-group">
-	            <label class="control-label col-sm-2">{{ ('label.input.tablename') | translate }}
+	        <div class="row mb-3">
+	            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.tablename') | translate }}
 	            		</label>
 	            <div class="col-sm-6">
-	                <input id="tableName" type="text" name="name" class="form-control" ng-model="formData.tableName" [ngModel]="s.formData?.tableName" (ngModelChange)="s.$set?.('formData.tableName', $event)" />
+	                <input id="tableName" type="text" name="name" class="form-control" ng-model="formData.tableName" [(ngModel)]="formData.tableName" [ngModelOptions]="{ standalone: true }" />
 	            </div>
 				
 	        </div>
-	        <div class="form-group">
-	        	<label class="control-label col-sm-2" for="description">{{ ('label.input.tablefields') | translate }}</label>
+	        <div class="row mb-3">
+	        	<label class="col-form-label text-sm-end col-sm-2" for="description">{{ ('label.input.tablefields') | translate }}</label>
 	
 	            <div class="col-sm-8">
-	                <textarea id="tableFields" name="tableFields" rows="8" cols="" class="form-control" ng-model="formData.tableFields" [ngModel]="s.formData?.tableFields" (ngModelChange)="s.$set?.('formData.tableFields', $event)"></textarea>
+	                <textarea id="tableFields" name="tableFields" rows="8" cols="" class="form-control" ng-model="formData.tableFields" [(ngModel)]="formData.tableFields" [ngModelOptions]="{ standalone: true }"></textarea>
 	            </div>
 	        </div>
-	         <div class="form-group">
-	                    <label class="control-label col-sm-2" for="email">{{ ('label.input.email') | translate }}</label>
+	         <div class="row mb-3">
+	                    <label class="col-form-label text-sm-end col-sm-2" for="email">{{ ('label.input.email') | translate }}</label>
 	
 	                    <div class="col-sm-6">
-	                    <input id="email" type="text" name="email" class="form-control" ng-model="formData.email" [ngModel]="s.formData?.email" (ngModelChange)="s.$set?.('formData.email', $event)" />
+	                    <input id="email" type="text" name="email" class="form-control" ng-model="formData.email" [(ngModel)]="formData.email" [ngModelOptions]="{ standalone: true }" />
 	                        
 	                    </div>
 	                
 	            </div>
 
-		<div class="form-group">
-	    <label class="control-label col-sm-2">{{ ('label.input.reportrunfrequncy') | translate }}
+		<div class="row mb-3">
+	    <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.reportrunfrequncy') | translate }}
         <i class="fa fa-question-sign" ngbTooltip="{{ ('label.tooltip.reportrunfrequncy') | translate }}" container="body"></i>
 	    </label>
 	    <div class="col-sm-2">
-        <select id="reportRunFrequency" class="form-control" ng-model="formData.reportRunFrequency" [ngModel]="(s.formData?.reportRunFrequency) ?? null" (ngModelChange)="s.$set?.('formData.reportRunFrequency', $event); s.reportRunFrequencySelected?.(s.formData.reportRunFrequency)" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let reportRunFrequency of s.template?.reportRunFrequencies" [ngValue]="reportRunFrequency?.id">{{ (reportRunFrequency?.value) | translate }}</option>
+        <select id="reportRunFrequency" class="form-select" ng-model="formData.reportRunFrequency" [ngModel]="formData.reportRunFrequency ?? null" (ngModelChange)="formData.reportRunFrequency = $event; reportRunFrequencySelected($event)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let reportRunFrequency of template.reportRunFrequencies" [ngValue]="reportRunFrequency?.id">{{ (reportRunFrequency?.value) | translate }}</option>
 	        
         </select>
 	    </div>
-			<div [class.ng-hide]="!(s.customReportRunFrequencyFieldShow)">
-	      <label class="control-label col-sm-2" for="reportRunEvery">{{ ('label.input.runreportevery') | translate }}</label>
+			<div [class.ng-hide]="!(customReportRunFrequencyFieldShow)" class="row mx-0 px-0">
+	      <label class="col-form-label text-sm-end col-sm-2" for="reportRunEvery">{{ ('label.input.runreportevery') | translate }}</label>
 
 	      <div class="col-sm-1">
-	        <input id="reportRunEvery" type="text" name="reportRunEvery" class="form-control" ng-model="formData.reportRunEvery" [ngModel]="s.formData?.reportRunEvery" (ngModelChange)="s.$set?.('formData.reportRunEvery', $event)" />
+	        <input id="reportRunEvery" type="text" name="reportRunEvery" class="form-control" ng-model="formData.reportRunEvery" [(ngModel)]="formData.reportRunEvery" [ngModelOptions]="{ standalone: true }" />
         </div>
 
-	      <label class="control-label col-sm-1" for="reportRunEvery">{{ ('label.input.runreporteverydays') | translate }}</label>
+	      <label class="col-form-label text-sm-end col-sm-1" for="reportRunEvery">{{ ('label.input.runreporteverydays') | translate }}</label>
 			</div>
     </div>
 
-	        <div class="form-group">
-	            <label class="control-label col-sm-2" for="isActive">Active  {{ ('label.input.isactive') | translate }}</label>
+	        <div class="row mb-3">
+	            <label class="col-form-label text-sm-end col-sm-2" for="isActive">Active  {{ ('label.input.isactive') | translate }}</label>
 	
 	            <div class="col-sm-3">
-	                <label class="checkbox">
-	                    <input id="isActive" type="checkbox" ng-model="formData.isActive" [ngModel]="s.formData?.isActive" (ngModelChange)="s.$set?.('formData.isActive', $event)" [ngModelOptions]="{ standalone: true }">
+	                <label class="form-check">
+	                    <input id="isActive" type="checkbox" ng-model="formData.isActive" [(ngModel)]="formData.isActive" [ngModelOptions]="{ standalone: true }">
 	                </label>
 	            </div>
 	        </div>
 	
 	
-	        <div class="col-md-offset-5">
-	            <a id="cancel" href="#/adhocquery" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+	        <div class="offset-md-5">
+	            <a id="cancel" href="#/adhocquery" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
 	            <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_USER'">{{ ('label.button.save') | translate }} </button>
 	        </div>
 	    </fieldset>

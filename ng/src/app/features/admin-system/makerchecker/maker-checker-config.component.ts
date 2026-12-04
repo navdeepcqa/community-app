@@ -1,6 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { MakerCheckerApi } from './makerchecker.api';
+import { NavigationService } from '../../../core/navigation.service';
+
+interface PermissionGroup {
+  permissions: { code: string }[];
+}
 
 /** Route `#/admin/viewmctasks` (S3-R004). Port of views/administration/makerchecker.html + MakerCheckerController.js. */
 @Component({
@@ -8,20 +13,23 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './maker-checker-config.component.html',
 })
-export class MakerCheckerConfigComponent extends LegacyScreen implements OnInit {
-  permissions: Any = [];
-  groupings: Any[] = [];
-  formData: Any = {};
+export class MakerCheckerConfigComponent implements OnInit {
+  private readonly api = inject(MakerCheckerApi);
+  private readonly nav = inject(NavigationService);
+  /** The permissions of the grouping on screen. */
+  permissions: PermissionGroup | undefined;
+  groupings: string[] = [];
+  formData: Record<string, boolean> = {};
   isDisabled = true;
-  previousGrouping: Any;
-  private tempPermissionUIData: Any = {};
+  previousGrouping: string | undefined;
+  private tempPermissionUIData: Record<string, PermissionGroup> = {};
   private loaded = false;
 
   ngOnInit(): void {
-    this.resourceFactory.permissionResource.get({ makerCheckerable: true }).subscribe((data: Any) => {
+    this.api.permissions().subscribe((data) => {
       let currentGrouping = '';
       for (const p of data) {
         if (p.grouping != currentGrouping) {
@@ -41,13 +49,13 @@ export class MakerCheckerConfigComponent extends LegacyScreen implements OnInit 
   showPermissions(grouping: string): void {
     if (!this.loaded) return;
     if (this.previousGrouping) {
-      this.tempPermissionUIData[this.previousGrouping] = this.permissions;
+      this.tempPermissionUIData[this.previousGrouping] = this.permissions!;
     }
     this.permissions = this.tempPermissionUIData[grouping];
     this.previousGrouping = grouping;
   }
 
-  permissionName(name: string): Any {
+  permissionName(name: string): string | undefined {
     if (!this.loaded) return undefined;
     name = (name || '').replace(/_/g, ' ');
     if (this.previousGrouping == 'report') {
@@ -56,7 +64,7 @@ export class MakerCheckerConfigComponent extends LegacyScreen implements OnInit 
     return name;
   }
 
-  formatName(value: string): Any {
+  formatName(value: string | undefined): string | undefined {
     if (!this.loaded) return undefined;
     let s = value || '';
     if (s.indexOf('portfolio_') > -1) {
@@ -78,8 +86,8 @@ export class MakerCheckerConfigComponent extends LegacyScreen implements OnInit 
   }
 
   submit(): void {
-    this.resourceFactory.permissionResource.update({ makerCheckerable: true }, { permissions: this.formData }).subscribe(() => {
-      this.bridge.reloadRoute();
+    this.api.update(this.formData).subscribe(() => {
+      this.nav.reload();
       this.isDisabled = true;
     });
   }

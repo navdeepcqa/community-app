@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, EnvironmentInjector, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/auth.service';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppEvents } from '../../core/app-events.service';
 
 /**
  * Route `#/login` (S1-R002). Port of views/login.html + LoginFormController (its own sign-in state): a minimal form
@@ -30,7 +30,7 @@ import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 })
 export class LoginRouteComponent implements OnInit, OnDestroy {
   private readonly auth = inject(AuthService);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly events = inject(AppEvents);
   readonly env = inject(EnvironmentInjector);
   readonly username = signal('');
   readonly password = signal('');
@@ -40,12 +40,12 @@ export class LoginRouteComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.offs.push(
-      this.bridge.on('UserAuthenticationFailureEvent', (_e: unknown, _d: unknown, status: number) => {
+      this.events.on('UserAuthenticationFailureEvent', (_data: unknown, status: number) => {
         this.password.set('');
         this.authenticationFailed.set(true);
         this.authenticationErrorMessage.set(status != 401 ? 'error.connection.failed' : 'error.login.failed');
       }),
-      this.bridge.on('UserAuthenticationSuccessEvent', () => {
+      this.events.on('UserAuthenticationSuccessEvent', () => {
         this.authenticationFailed.set(false);
         setTimeout(() => this.password.set(''), 2000);
       }),

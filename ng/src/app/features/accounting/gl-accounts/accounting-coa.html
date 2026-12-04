@@ -1,23 +1,23 @@
 <div id="viewlptop"></div>
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.coa') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.coa') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
             <mifos-api-validate />
             <div class="toolbar">
                 <h4>{{ ('label.heading.chartofaccounts') | translate }}</h4>
-                <div class="pull-right">
-                    <a [class.ng-hide]="!(s.isTreeView)" (click)="s.isTreeView=!s.isTreeView; null" class="btn btn-primary"><i class="fa fa-list "></i>&nbsp;&nbsp;{{ ('label.button.listview') | translate }}</a>
-                    <a [class.ng-hide]="s.isTreeView" (click)="s.isTreeView=!s.isTreeView; null" class="btn btn-primary"><i class="fa fa-sitemap "></i>&nbsp;&nbsp;{{ ('label.button.treeview') | translate }}</a>
+                <div class="float-end">
+                    <a [class.ng-hide]="!(isTreeView)" (click)="isTreeView=!isTreeView; null" class="btn btn-primary"><i class="fa fa-list "></i>&nbsp;&nbsp;{{ ('label.button.listview') | translate }}</a>
+                    <a [class.ng-hide]="isTreeView" (click)="isTreeView=!isTreeView; null" class="btn btn-primary"><i class="fa fa-sitemap "></i>&nbsp;&nbsp;{{ ('label.button.treeview') | translate }}</a>
                     <a href="#/createglaccount" class="btn btn-primary" [mifosHasPermission]="'CREATE_GLACCOUNT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.addaccount') | translate }}</a>
                 </div>
             </div>
-            <div [class.ng-hide]="s.isTreeView">
+            <div [class.ng-hide]="isTreeView">
                 <div class="">
-                    <input type="text" (keyup)="s.onFilter?.()" class="form-control " placeholder="{{ ('label.input.filterbyAccountGlcodeAccounttype') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                    <input type="text" (keyup)="onFilter()" class="form-control " placeholder="{{ ('label.input.filterbyAccountGlcodeAccounttype') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <br>
                 <table class="table">
@@ -32,51 +32,51 @@
                         </tr>
                     </thead>
                     <tbody>
-                    <tr *ngFor="let coadata of ((s.coadatas) | ngjs:'orderBy':['type.value','glCode'] | ngjs:'SearchFilter':s.filterText) | ngjsPage:__pg:(s.ChartsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                        <td class="pointer" (click)="s.routeTo?.(coadata.id); null">{{ coadata?.name }}</td>
-                        <td class="pointer" (click)="s.routeTo?.(coadata.id); null">{{ coadata?.glCode }}</td>
-                        <td class="pointer" (click)="s.routeTo?.(coadata.id); null">{{ coadata?.type?.value }}</td>
-                        <td class="pointer" (click)="s.routeTo?.(coadata.id); null">{{ coadata?.disabled }}</td>
-                        <td class="pointer" (click)="s.routeTo?.(coadata.id); null">{{ coadata?.manualEntriesAllowed }}</td>
-                        <td class="pointer" (click)="s.routeTo?.(coadata.id); null">{{ coadata?.usage?.value }}</td>
+                    <tr *ngFor="let coadata of ((coadatas) | fmtOrderBy:['type.value','glCode'] | searchFilter:filterText) | fmtPage:__pg:(ChartsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                        <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.name }}</td>
+                        <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.glCode }}</td>
+                        <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.type?.value }}</td>
+                        <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.disabled }}</td>
+                        <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.manualEntriesAllowed }}</td>
+                        <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.usage?.value }}</td>
                         </tr>
                     </tbody>
                     <tbody><tr>
                         <td colspan="5">
                         </td>
-                        <td class="pull-right">
-                            <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+                        <td class="float-end">
+                            <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
                         </td>
                     </tr>
                 </tbody></table>
-                <mifos-pagination [page]="__pg" [totalItems]="((s.coadatas) | ngjs:'orderBy':['type.value','glCode'] | ngjs:'SearchFilter':s.filterText)?.length || 0" [itemsPerPage]="s.ChartsPerPage" (pageChange)="__pg = $event" />
+                <mifos-pagination [page]="__pg" [totalItems]="((coadatas) | fmtOrderBy:['type.value','glCode'] | searchFilter:filterText)?.length || 0" [itemsPerPage]="ChartsPerPage" (pageChange)="__pg = $event" />
             </div>
-            <div [class.ng-hide]="!(s.isTreeView)">
-                <div [class.ng-hide]="!(s.$root?.tempNodeID >= 0)" class="col-md-6 divscrollable">
+            <div [class.ng-hide]="!(isTreeView)" class="row mx-0">
+                <div [class.ng-hide]="!(root.tempNodeID >= 0)" class="col-md-6 divscrollable">
                     <table class="table table-bordered table-striped">
                             <tbody><tr>
                                 <td>{{ ('label.heading.glcode') | translate }}</td>
-                                <td *ngFor="let coadata of s.coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id == s.$root?.tempNodeID)">{{ coadata?.glCode }}</td>
+                                <td *ngFor="let coadata of coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id == root.tempNodeID)">{{ coadata?.glCode }}</td>
                             </tr>
                             <tr>
                                 <td>{{ ('label.heading.acctype') | translate }}</td>
-                                <td *ngFor="let coadata of s.coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  s.$root?.tempNodeID)">{{ coadata?.type?.value }}</td>
+                                <td *ngFor="let coadata of coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  root.tempNodeID)">{{ coadata?.type?.value }}</td>
                             </tr>
                             <tr>
                                 <td>{{ ('label.heading.accountusage') | translate }}</td>
-                                <td *ngFor="let coadata of s.coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  s.$root?.tempNodeID)">{{ coadata?.usage?.value }}</td>
+                                <td *ngFor="let coadata of coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  root.tempNodeID)">{{ coadata?.usage?.value }}</td>
                             </tr>
                             <tr>
                                 <td class="width40">{{ ('label.heading.manualentriesallowed') | translate }}</td>
-                                <td *ngFor="let coadata of s.coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  s.$root?.tempNodeID)">{{ coadata?.manualEntriesAllowed }}</td>
+                                <td *ngFor="let coadata of coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  root.tempNodeID)">{{ coadata?.manualEntriesAllowed }}</td>
                             </tr>
                             <tr>
                                 <td>{{ ('label.heading.description') | translate }}</td>
-                                <td *ngFor="let coadata of s.coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  s.$root?.tempNodeID)">{{ coadata?.description }}</td>
+                                <td *ngFor="let coadata of coadatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(coadata?.id ==  root.tempNodeID)">{{ coadata?.description }}</td>
                             </tr>
                     </tbody></table>
                 </div>
-                <div data-angular-treeview="true" data-tree-id="treeview" data-tree-model="treedata" data-node-id="id" data-node-label="name" data-node-children="children" data-node-glCode="glCode"><mifos-acc-treeview [scope]="s" [rootScope]="s.$root" [model]="s.treedata" treeId="treeview" nodeId="id" nodeLabel="name" nodeChildren="children" />
+                <div data-angular-treeview="true" data-tree-id="treeview" data-tree-model="treedata" data-node-id="id" data-node-label="name" data-node-children="children" data-node-glCode="glCode" class="px-0"><mifos-acc-treeview [scope]="treeHost" [rootScope]="root" [model]="treedata" treeId="treeview" nodeId="id" nodeLabel="name" nodeChildren="children" />
                 </div>
             </div>
             <br>

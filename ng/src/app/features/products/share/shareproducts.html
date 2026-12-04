@@ -1,15 +1,15 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.shareproducts') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.shareproducts') | translate }}</li>
     </ul>
-<div class="card well">
+<div class="card card-body mb-4">
     <div class="row">
         <div class="col-md-9">
-            <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+            <input [mifosAutofocus]="true" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
         </div>
         <div class="col-md-3 paddedbottom20">
-            <a href="#/createshareproduct" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_SHAREPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createshareproduct') | translate }}</a>
+            <a href="#/createshareproduct" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_SHAREPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createshareproduct') | translate }}</a>
         </div>
         </div>
         <table class="table">
@@ -21,13 +21,13 @@
             </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let shareproduct of ((s.shareproducts?.pageItems) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.ShareProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-            <td class="pointer" (click)="s.routeTo?.(shareproduct.id); null">{{ shareproduct?.name }}</td>
-            <td class="pointer" (click)="s.routeTo?.(shareproduct.id); null">{{ shareproduct?.shortName }}</td>
-            <td class="pointer" (click)="s.routeTo?.(shareproduct.id); null">{{ shareproduct?.totalShares }}</td>
+        <tr *ngFor="let shareproduct of ((shareproducts?.pageItems) | fmtOrderBy:'name' | fmtFilter:filterText) | fmtPage:page:(ShareProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <td class="pointer" (click)="routeTo(shareproduct.id); null">{{ shareproduct?.name }}</td>
+            <td class="pointer" (click)="routeTo(shareproduct.id); null">{{ shareproduct?.shortName }}</td>
+            <td class="pointer" (click)="routeTo(shareproduct.id); null">{{ shareproduct?.totalShares }}</td>
         </tr>
         </tbody>
         </table>
-        <mifos-pagination [page]="__pg" [totalItems]="((s.shareproducts?.pageItems) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText)?.length || 0" [itemsPerPage]="s.ShareProductsPerPage" (pageChange)="__pg = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((shareproducts?.pageItems) | fmtOrderBy:'name' | fmtFilter:filterText)?.length || 0" [itemsPerPage]="ShareProductsPerPage" (pageChange)="page = $event" />
     </div>
 </div>    

@@ -1,8 +1,8 @@
 <div class="content-container">
 
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li>{{ ('label.anchor.periodicaccrualaccounting') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="breadcrumb-item">{{ ('label.anchor.periodicaccrualaccounting') | translate }}</li>
     </ul>
 
     <div class="card">
@@ -12,17 +12,17 @@
             </div>
             <br />
             <mifos-api-validate />
-            <form class="form-horizontal" name="periodicaccrualform" novalidate="" #periodicaccrualform="ngForm" (ngSubmit)="s.submit?.()">
+            <form name="periodicaccrualform" novalidate="" #periodicaccrualform="ngForm" (ngSubmit)="submit()">
                 <fieldset>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="accrueTill">{{ ('label.periodicaccrual.tilldate') | translate }}<span class="required">*</span></label>
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2" for="accrueTill">{{ ('label.periodicaccrual.tilldate') | translate }}<span class="required">*</span></label>
 
                         <div class="col-sm-3">
-                            <input id="accrueTill" sort type="text" mifosDatePop class="form-control" min="'2000-01-01'" max="restrictDate" ng-model="accrueTill" [ngModel]="s.accrueTill" (ngModelChange)="s.$set?.('accrueTill', $event)" [ngModelOptions]="{ standalone: true }" />
+                            <input id="accrueTill" sort type="text" mifosDatePop class="form-control" min="'2000-01-01'" max="restrictDate" ng-model="accrueTill" [ngModel]="accrueTill" (ngModelChange)="accrueTill = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>
                     </div>
-                    <div class="col-md-offset-3">
-                        <a id="cancel" href="#/accounting" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+                    <div class="offset-md-3">
+                        <a id="cancel" href="#/accounting" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
                         <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'EXECUTE_PERIODICACCRUALACCOUNTING'"><i class="fa fa-play"></i>&nbsp;&nbsp;{{ ('label.button.execute.periodic.accruals') | translate }}</button>
                     </div>
                 </fieldset>

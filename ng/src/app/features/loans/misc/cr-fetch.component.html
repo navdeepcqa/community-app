@@ -1,8 +1,8 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li [class.ng-hide]="!(loandetails?.clientName)"><a href="#/viewclient/{{ loandetails?.clientId }}">{{ loandetails?.clientName }}</a></li>
-            <li><a href="#/clients/">{{ 'label.anchor.client' | translate }}</a></li>
-            <li class="active">{{ 'label.anchor.creditcheck' | translate }}</li>
+            <li [class.ng-hide]="!(loandetails?.clientName)" class="breadcrumb-item"><a href="#/viewclient/{{ loandetails?.clientId }}">{{ loandetails?.clientName }}</a></li>
+            <li class="breadcrumb-item"><a href="#/clients/">{{ 'label.anchor.client' | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.creditcheck' | translate }}</li>
 
 
         </ul>
@@ -24,7 +24,7 @@
         </tr>
         <tr>
             <td class="width5 paddedbottom20">
-                <a id="creditcheck" class="btn btn-default" (click)="getcreditreport(); null">{{ 'label.button.creditcheck' | translate }}</a>
+                <a id="creditcheck" class="btn btn-outline-secondary" (click)="getcreditreport(); null">{{ 'label.button.creditcheck' | translate }}</a>
 
                 <!-- stray </button> of the legacy view (ignored by the browser) -->
 

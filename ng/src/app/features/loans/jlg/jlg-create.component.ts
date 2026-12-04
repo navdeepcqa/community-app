@@ -1,6 +1,22 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import {
+  BatchRequest,
+  BatchResponse,
+  DataTableColumn,
+  DataTableEntry,
+  DynamicJson,
+  EnumOption,
+  JlgCharge,
+  JlgClient,
+  JlgGroup,
+  LoanDataTable,
+  NamedOption,
+} from '../loans.models';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/newjlgloanaccount/:groupId` (S6-R004). Port of newjlgloanaccount.html + NewJLGLoanAccAppController.js (bulk JLG applications as one batch request). */
 @Component({
@@ -11,45 +27,55 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './jlg-create.component.html',
 })
-export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
+export class JlgLoanCreateComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() groupId?: string;
-  response: Any = { success: [], failed: [] };
-  group: Any = { selectedclients: [] };
+  response: { success: BatchResponse[]; failed: BatchResponse[] } = { success: [], failed: [] };
+  group: DynamicJson = { selectedclients: [] };
   staffInSelectedOfficeOnly = true;
   requestIdentifier = 'clientId';
-  inparams: Any = { resourceType: 'template', templateType: 'jlgbulk', lendingStrategy: 300 };
-  selectedProduct: Any = {};
-  loanApplicationCommonData: Any = { submittedOnDate: new Date(), expectedDisbursementDate: new Date(), syncDisbursementWithMeeting: true };
-  datatables: Any = [];
+  inparams: { resourceType: string; templateType: string; lendingStrategy: number; groupId?: string; productId?: number } = {
+    resourceType: 'template',
+    templateType: 'jlgbulk',
+    lendingStrategy: 300,
+  };
+  selectedProduct: DynamicJson = {};
+  loanApplicationCommonData: { submittedOnDate?: Date; expectedDisbursementDate?: Date; syncDisbursementWithMeeting?: boolean; fundId?: number; loanOfficerId?: number } = { submittedOnDate: new Date(), expectedDisbursementDate: new Date(), syncDisbursementWithMeeting: true };
+  datatables: LoanDataTable[] | undefined = [];
   noOfTabs = 1;
   step = '-';
-  formData: Any = { datatables: [] };
-  formDat: Any = { datatables: [] };
+  formData: { datatables?: DataTableEntry[] } = { datatables: [] };
+  formDat: { datatables: DataTableEntry[] } = { datatables: [] };
   tf = 'HH:mm';
-  tempDataTables: Any = [];
+  tempDataTables: LoanDataTable[] = [];
   isAllClientSelected = false;
-  products: Any;
-  productDetails: Any;
-  loanOfficers: Any;
-  funds: Any;
-  caledars: Any;
-  loanPurposes: Any;
-  termFrequency: Any;
-  termPeriodFrequencyType: Any;
-  reverse: Any;
-  columnHeaders: Any;
-  dateFormat: Any;
-  batchRequests: Any[] = [];
+  products!: NamedOption[];
+  productDetails: DynamicJson;
+  loanOfficers!: NamedOption[];
+  funds!: NamedOption[];
+  caledars: DynamicJson;
+  loanPurposes!: NamedOption[];
+  termFrequency: number | undefined;
+  termPeriodFrequencyType: EnumOption | undefined;
+  reverse: boolean | undefined;
+  columnHeaders: DataTableColumn[] = [];
+  dateFormat: string | undefined;
+  batchRequests: BatchRequest[] = [];
   /** `newjlgloanaccountform` is not a form name in the legacy view (the form is `newjlgloanform`), so its messages never show. */
-  newjlgloanaccountform: Any = undefined;
+  newjlgloanaccountform: DynamicJson = undefined;
 
   ngOnInit(): void {
     this.group.id = this.groupId;
     if (this.group.id) {
       this.inparams.groupId = this.group.id;
     }
-    this.resourceFactory.loanResource.get(this.inparams).subscribe((data: Any) => {
-      this.products = data.productOptions;
+    this.api.loanGet(this.inparams).subscribe((data) => {
+      this.products = data.productOptions!;
       this.datatables = data.datatables;
       if (data.group) {
         this.group.name = data.group.name;
@@ -58,15 +84,15 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
     });
   }
 
-  loanProductChange(loanProductId: Any): void {
+  loanProductChange(loanProductId: number): void {
     this.tempDataTables = this.datatables === undefined ? [] : this.datatables;
     this.inparams.productId = loanProductId;
-    this.resourceFactory.loanResource.get(this.inparams).subscribe((data: Any) => {
+    this.api.loanGet<DynamicJson>(this.inparams).subscribe((data) => {
       this.productDetails = data.product;
       console.log('scope', this.productDetails);
-      this.group.clients = data.group.clientMembers.map((client: Any) => {
+      this.group.clients = data.group.clientMembers.map((client: JlgClient) => {
         client.principal = data.product.principal;
-        client.charges = data.product.charges.map((charge: Any) => {
+        client.charges = data.product.charges.map((charge: JlgCharge) => {
           charge.isDeleted = false;
           return { ...charge };
         });
@@ -83,19 +109,19 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
     });
   }
 
-  handleDatatables(datatables: Any): void {
+  handleDatatables(datatables: LoanDataTable[] | undefined | null): void {
     if (datatables !== undefined && datatables !== null && datatables.length > 0) {
       this.formData.datatables = [];
       this.formDat.datatables = [];
       this.noOfTabs = datatables.length + 1;
-      datatables.forEach((datatable: Any, index: number) => {
+      datatables.forEach((datatable, index) => {
         this.updateColumnHeaders(datatable.columnHeaderData);
-        datatable.columnHeaderData.forEach((_c: Any, i: number) => {
+        datatable.columnHeaderData.forEach((_c, i) => {
           if (!this.formDat.datatables[index] || !Object.keys(this.formDat.datatables[index]).length) {
             this.formDat.datatables[index] = { data: {} };
           }
-          if (!this.formData.datatables[index] || !Object.keys(this.formData.datatables[index]).length) {
-            this.formData.datatables[index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.localeCode } };
+          if (!this.formData.datatables![index] || !Object.keys(this.formData.datatables![index]).length) {
+            this.formData.datatables![index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.fmt.localeCode } };
           }
           if (datatable.columnHeaderData[i].columnDisplayType == 'DATETIME') {
             this.formDat.datatables[index].data[datatable.columnHeaderData[i].columnName] = {};
@@ -105,7 +131,7 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
     }
   }
 
-  updateColumnHeaders(columnHeaderData: Any): void {
+  updateColumnHeaders(columnHeaderData: DataTableColumn[]): void {
     let colName = columnHeaderData[0].columnName;
     if (colName == 'id') {
       columnHeaderData.splice(0, 1);
@@ -116,7 +142,7 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
     }
   }
 
-  fieldType(type: Any): string {
+  fieldType(type: string | undefined): string {
     if (!type) return '';
     if (type == 'CODELOOKUP' || type == 'CODEVALUE') return 'SELECT';
     if (type == 'DATE') return 'DATE';
@@ -126,7 +152,7 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
   }
 
   toggleCharge(clientIndex: number, chargeIndex: number): void {
-    const charge = this.group.clients[clientIndex].charges[chargeIndex];
+    const charge = this.group.clients![clientIndex].charges![chargeIndex];
     charge.isDeleted = !charge.isDeleted;
   }
 
@@ -139,7 +165,7 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
     }
   }
 
-  checkerInboxAllCheckBoxesMet(): Any {
+  checkerInboxAllCheckBoxesMet(): boolean | undefined {
     if (this.group.clients !== undefined) {
       let count = 0;
       for (const i in this.group.clients) {
@@ -155,21 +181,21 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
 
   submit(): void {
     if (this.datatables !== undefined && this.datatables !== null && this.datatables.length > 0) {
-      this.datatables.forEach((datatable: Any, index: number) => {
+      this.datatables.forEach((datatable, index) => {
         this.columnHeaders = datatable.columnHeaderData;
-        this.columnHeaders.forEach((_c: Any, i: number) => {
-          this.dateFormat = this.df + ' ' + this.tf;
+        this.columnHeaders.forEach((_c, i) => {
+          this.dateFormat = this.fmt.dateFormat + ' ' + this.tf;
           const col = this.columnHeaders[i];
           const val = this.formDat.datatables[index].data[col.columnName];
           if (col.columnDisplayType == 'DATE') {
             if (val !== undefined) {
-              this.formData.datatables[index].data[col.columnName] = this.dateFilter(val, this.dateFormat);
-              this.formData.datatables[index].data.dateFormat = this.dateFormat;
+              this.formData.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val, this.dateFormat);
+              this.formData.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           } else if (col.columnDisplayType == 'DATETIME') {
             if (val.date !== undefined && val.time !== undefined) {
-              this.formData.datatables[index].data[col.columnName] = this.dateFilter(val.date, this.df) + ' ' + this.dateFilter(val.time, this.tf);
-              this.formData.datatables[index].data.dateFormat = this.dateFormat;
+              this.formData.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val.date, this.fmt.dateFormat) + ' ' + this.fmt.dateOrValue(val.time, this.tf);
+              this.formData.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           }
         });
@@ -179,12 +205,13 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
     }
     this.batchRequests = [];
     const pd = this.productDetails;
-    for (const i in this.group.clients) {
-      const client = this.group.clients[i];
+    const clients = this.group.clients ?? [];
+    for (const i in clients) {
+      const client = clients[Number(i)];
       if (!client.isSelected) continue;
-      const loanApplication: Any = {
-        locale: this.localeCode,
-        dateFormat: this.df,
+      const loanApplication: DynamicJson = {
+        locale: this.fmt.localeCode,
+        dateFormat: this.fmt.dateFormat,
         groupId: this.group.id,
         clientId: client.id,
       };
@@ -207,18 +234,17 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
         graceOnInterestPayment: pd.graceOnInterestPayment,
         transactionProcessingStrategyId: pd.transactionProcessingStrategyId,
         loanTermFrequency: this.termFrequency,
-        loanTermFrequencyType: this.termPeriodFrequencyType.id,
+        loanTermFrequencyType: this.termPeriodFrequencyType!.id,
         loanPurposeId: client.loanPurposeId,
         loanOfficerId: this.loanApplicationCommonData.loanOfficerId,
         principal: client.principal,
-        expectedDisbursementDate: this.dateFilter(this.loanApplicationCommonData.expectedDisbursementDate, this.df),
-        submittedOnDate: this.dateFilter(this.loanApplicationCommonData.submittedOnDate, this.df),
+        expectedDisbursementDate: this.fmt.dateOrValue(this.loanApplicationCommonData.expectedDisbursementDate, this.fmt.dateFormat),
+        submittedOnDate: this.fmt.dateOrValue(this.loanApplicationCommonData.submittedOnDate, this.fmt.dateFormat),
         syncDisbursementWithMeeting: this.loanApplicationCommonData.syncDisbursementWithMeeting,
         charges: [],
       });
-      for (const j in client.charges) {
-        const c = client.charges[j];
-        if (!c.isDeleted && c.chargeTimeType.code != 'chargeTimeType.overdueInstallment') {
+      for (const c of client.charges ?? []) {
+        if (!c.isDeleted && c.chargeTimeType!.code != 'chargeTimeType.overdueInstallment') {
           loanApplication.charges.push({ amount: c.amount, chargeId: c.id });
         }
       }
@@ -227,20 +253,20 @@ export class JlgLoanCreateComponent extends LegacyScreen implements OnInit {
       }
       this.batchRequests.push({ requestId: i, relativeUrl: 'loans', method: 'POST', body: JSON.stringify(loanApplication) });
     }
-    this.resourceFactory.batchResource.post(null, this.batchRequests).subscribe((data: Any) => {
+    this.api.batch(null, this.batchRequests).subscribe((data) => {
       for (let i = 0; i < data.length; i++) {
         if (data[i].statusCode == 200) this.response.success.push(data[i]);
         else this.response.failed.push(data[i]);
       }
       if (this.response.failed.length === 0) {
-        this.location.path('/viewgroup/' + this.group.id);
+        this.nav.navigate('/viewgroup/' + this.group.id);
       }
     });
   }
 
   cancel(): void {
     if (this.group.id) {
-      this.location.path('/viewgroup/' + this.group.id);
+      this.nav.navigate('/viewgroup/' + this.group.id);
     }
   }
 }

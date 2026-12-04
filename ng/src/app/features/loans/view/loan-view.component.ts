@@ -1,11 +1,32 @@
-import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyModalService } from '../../admin-system/legacy-modal';
+import { API_VERSION_PATH, apiHost } from '../../../core/api-config';
 import { legacyPaginate } from '../../admin-system/legacy-paginator';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+
+type LegacyPaginator = ReturnType<typeof legacyPaginate>;
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import {
+  DataTableDetails,
+  DataTableInfo,
+  DialogContext,
+  LoanAccount,
+  LoanButtons,
+  LoanCharge,
+  LoanDocument,
+  LoanNote,
+  StandingInstructionPage,
+  StandingInstructionTemplate,
+  CreditBureauProductConfig,
+  DisbursementDetail,
+  toDate,
+} from '../loans.models';
+import { LoanContext } from '../common/loan-context';
 import { LOANS_IMPORTS } from '../loans-imports';
 import { LOAN_ACTION_ROUTES, loanButtons } from './loan-buttons';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** Route `#/viewloanaccount/:id` (S6-R006). Port of viewloanaccountdetails.html + ViewLoanDetailsController.js. */
 @Component({
@@ -15,90 +36,95 @@ import { LOAN_ACTION_ROUTES, loanButtons } from './loan-buttons';
   preserveWhitespaces: true,
   imports: [...LOANS_IMPORTS],
   // the legacy view uses the obsolete <center> element
-  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './loan-view.component.html',
 })
-export class LoanViewComponent extends LegacyScreen implements OnInit {
+export class LoanViewComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly delChargeTpl = viewChild.required<TemplateRef<Any>>('tpl_delcharge');
-  private readonly delInstructionTpl = viewChild.required<TemplateRef<Any>>('tpl_delInstruction');
+  private readonly delChargeTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_delcharge');
+  private readonly delInstructionTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_delInstruction');
+  private readonly context = inject(LoanContext);
 
-  loandocuments: Any[] = [];
+  loandocuments: DynamicJson = [];
   report = false;
   hidePentahoReport = true;
-  formData: Any = {};
-  date: Any = { payDate: new Date() };
+  formData: { note?: string; outputType?: string } = {};
+  date: { payDate?: Date; fromDate?: Date; toDate?: Date } = { payDate: new Date() };
   hideAccrualTransactions = false;
   isHideAccrualsCheckboxChecked = true;
-  loandetails: Any = [];
-  productId: Any;
-  recalculateInterest: Any;
-  isWaived: Any;
-  status: Any;
-  chargeAction: Any;
-  decimals: Any;
-  charges: Any;
-  chargeTableShow: Any;
-  choice: Any;
-  buttons: Any;
-  standinginstruction: Any;
-  cblpstatuses: Any;
-  cblpstatusactive: Any;
-  cbIsCreditCheckMandatory: Any;
-  displayResults: Any;
-  instructions: Any;
-  isCollapsed: Any;
-  loanNotes: Any;
-  predicate: Any;
-  reverse: Any;
-  loandatatables: Any;
-  datatabledetails: Any;
-  showDataTableAddButton: Any;
-  showDataTableEditButton: Any;
-  singleRow: Any[] = [];
-  printbtn: Any;
-  viewReport: Any;
-  viewLoanReport: Any;
-  viewTransactionReport: Any;
+  // `[]` until the loan arrives, like the legacy scope (template reads `loandetails.x`)
+  loandetails: DynamicJson = [] as unknown as LoanAccount;
+  productId: number | undefined;
+  recalculateInterest: boolean | undefined;
+  isWaived: boolean | undefined;
+  status: string | undefined;
+  chargeAction: boolean | undefined;
+  decimals: number | undefined;
+  charges: DynamicJson;
+  chargeTableShow: boolean | undefined;
+  choice: boolean | undefined;
+  buttons: LoanButtons | undefined;
+  standinginstruction: StandingInstructionTemplate | undefined;
+  cblpstatuses: CreditBureauProductConfig | undefined;
+  cblpstatusactive: boolean | undefined;
+  cbIsCreditCheckMandatory: boolean | undefined;
+  displayResults: boolean | undefined;
+  instructions: LegacyPaginator | undefined;
+  isCollapsed: boolean | undefined;
+  loanNotes!: LoanNote[];
+  predicate: string | undefined;
+  reverse: boolean | undefined;
+  loandatatables: DataTableInfo[] | undefined;
+  datatabledetails: DataTableDetails | undefined;
+  showDataTableAddButton: boolean | undefined;
+  showDataTableEditButton: boolean | undefined;
+  singleRow: { key: string; value: unknown }[] = [];
+  printbtn: boolean | undefined;
+  viewReport: boolean | undefined;
+  viewLoanReport: boolean | undefined;
+  viewTransactionReport: boolean | undefined;
   baseURL = '';
-  startDate: Any;
-  endDate: Any;
+  startDate: string | undefined;
+  endDate: string | undefined;
   viewReportDetails: SafeResourceUrl | null = null;
-  preview: Any;
-  fileUrl: Any;
+  preview: boolean | undefined;
+  fileUrl: string | undefined;
   fileUrlSafe: SafeResourceUrl | null = null;
-  fileType: Any;
-  minDate: Any = undefined;
-  restrictDate: Any = undefined;
+  fileType: string | undefined;
+  minDate: Date | undefined = undefined;
+  restrictDate: Date | undefined = undefined;
   totalDisbursedAmount = 0;
   count = 0;
   transactionSort = { column: 'date', descending: true };
 
   /** `$rootScope.hostUrl` (API host chosen at start-up). */
   get hostUrl(): string {
-    return this.rootScope<string>('hostUrl') ?? '';
+    return apiHost().hostUrl;
   }
 
   ngOnInit(): void {
-    this.resourceFactory.LoanAccountResource.getLoanAccountDetails({ loanId: this.id, associations: 'all', exclude: 'guarantors,futureSchedule' }).subscribe(
-      (data: Any) => {
+    this.api.loanAccount({ loanId: this.id, associations: 'all', exclude: 'guarantors,futureSchedule' }).subscribe(
+      (data) => {
         this.loandetails = data;
         this.productId = data.loanProductId;
         this.convertDateArrayToObject('date');
         this.recalculateInterest = data.recalculateInterest || true;
-        this.isWaived = data.repaymentSchedule.totalWaived > 0;
-        this.date.fromDate = new Date(data.timeline.actualDisbursementDate);
+        this.isWaived = data.repaymentSchedule!.totalWaived! > 0;
+        this.date.fromDate = toDate(data.timeline!.actualDisbursementDate);
         this.date.toDate = new Date();
-        this.status = data.status.value;
-        this.chargeAction = data.status.value == 'Submitted and pending approval' ? true : false;
-        this.decimals = data.currency.decimalPlaces;
+        this.status = data.status!.value;
+        this.chargeAction = data.status!.value == 'Submitted and pending approval' ? true : false;
+        this.decimals = data.currency!.decimalPlaces;
         if (data.charges) {
           this.charges = data.charges;
-          for (const i in this.charges) {
-            const c = this.charges[i];
-            c.actionFlag = !!(c.paid || c.waived || c.chargeTimeType.value == 'Disbursement' || data.status.value != 'Active');
+          for (const c of this.charges) {
+            c.actionFlag = !!(c.paid || c.waived || c.chargeTimeType!.value == 'Disbursement' || data.status!.value != 'Active');
           }
           this.chargeTableShow = true;
         } else {
@@ -109,86 +135,82 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
         }
         this.buttons = loanButtons(data, this.recalculateInterest);
 
-        this.resourceFactory.standingInstructionTemplateResource
-          .get({ fromClientId: data.clientId, fromAccountType: 1, fromAccountId: this.id })
-          .subscribe((response: Any) => {
+        this.api.standingInstructionTemplate({ fromClientId: data.clientId, fromAccountType: 1, fromAccountId: this.id })
+          .subscribe((response) => {
             this.standinginstruction = response;
             this.searchTransaction();
           });
-        this.resourceFactory.creditBureauByLoanProductId.get({ loanProductId: this.productId }).subscribe((cb: Any) => {
+        this.api.creditBureauForProduct({ loanProductId: this.productId }).subscribe((cb) => {
           this.cblpstatuses = cb;
           this.cblpstatusactive = cb.isActive;
           this.cbIsCreditCheckMandatory = cb.isCreditCheckMandatory;
         });
       },
     );
-    this.resourceFactory.loanResource.getAllNotes({ loanId: this.id, resourceType: 'notes' }).subscribe((data: Any) => (this.loanNotes = data));
-    this.resourceFactory.DataTablesResource.getAllDataTables({ apptable: 'm_loan' }).subscribe((data: Any) => (this.loandatatables = data));
+    this.api.loanNotes({ loanId: this.id, resourceType: 'notes' }).subscribe((data) => (this.loanNotes = data));
+    this.api.dataTables({ apptable: 'm_loan' }).subscribe((data) => (this.loandatatables = data));
   }
 
-  routeTo(loanId: Any, transactionId: Any, transactionTypeId: Any): void {
+  routeTo(loanId: number | string, transactionId: number | string, transactionTypeId: number): void {
     if (transactionTypeId == 2 || transactionTypeId == 4 || transactionTypeId == 1) {
-      const rootScope = this.bridge.get<Any>('$rootScope');
-      if (rootScope) {
-        rootScope.rates = this.loandetails.rates;
-      }
-      this.location.path('/viewloantrxn/' + loanId + '/trxnId/' + transactionId);
+      this.context.rates = this.loandetails.rates;
+      this.nav.navigate('/viewloantrxn/' + loanId + '/trxnId/' + transactionId);
     }
   }
 
   convertDateArrayToObject(dateFieldName: string): void {
-    for (const i in this.loandetails.transactions) {
-      this.loandetails.transactions[i][dateFieldName] = new Date(this.loandetails.transactions[i].date);
+    for (const t of this.loandetails.transactions ?? []) {
+      t[dateFieldName] = toDate(t.date as string);
     }
   }
 
-  clickEvent(eventName: Any, accountId: Any): void {
+  clickEvent(eventName: string | undefined, accountId: number | string): void {
     eventName = eventName || '';
     if (eventName === 'delete') {
-      this.resourceFactory.LoanAccountResource.delete({ loanId: accountId }, {}).subscribe((data: Any) => {
+      this.api.loanAccountDelete({ loanId: accountId }, {}).subscribe((data) => {
         let destination = '/viewgroup/' + data.groupId;
         if (data.clientId) destination = '/viewclient/' + data.clientId;
-        this.location.path(destination);
+        this.nav.navigate(destination);
       });
       return;
     }
     if (eventName === 'transferFunds') {
       if (this.loandetails.clientId) {
-        this.location.path('/accounttransfers/fromloans/' + accountId);
+        this.nav.navigate('/accounttransfers/fromloans/' + accountId);
       }
       return;
     }
     const route = LOAN_ACTION_ROUTES[eventName];
     if (route) {
-      this.location.path(route(accountId));
+      this.nav.navigate(route(accountId));
     }
   }
 
-  delCharge(id: Any): void {
+  delCharge(id: number): void {
     const ref = this.modal.open(this.delChargeTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.LoanAccountResource.delete({ loanId: this.id, resourceType: 'charges', chargeId: id }, {}).subscribe(() => {
+          this.api.loanAccountDelete({ loanId: this.id, resourceType: 'charges', chargeId: id }, {}).subscribe(() => {
             ref.close('delete');
-            this.bridge.reloadRoute();
+            this.nav.reload();
           }),
         cancel: () => ref.dismiss('cancel'),
       },
     });
   }
 
-  private fetchFunction = (offset: number, limit: number, callback: (items: Any) => void) => {
-    const params: Any = {
+  private fetchFunction = (offset: number, limit: number, callback: (items: StandingInstructionPage) => void): void => {
+    const params = {
       offset,
       limit,
-      locale: this.localeCode,
+      locale: this.fmt.localeCode,
       fromAccountId: this.id,
       fromAccountType: 1,
       clientId: this.loandetails.clientId,
       clientName: this.loandetails.clientName,
-      dateFormat: this.df,
+      dateFormat: this.fmt.dateFormat,
     };
-    this.resourceFactory.standingInstructionResource.search(params).subscribe(callback);
+    this.api.standingInstructions(params).subscribe(callback);
   };
 
   searchTransaction(): void {
@@ -197,11 +219,11 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     this.isCollapsed = false;
   }
 
-  deletestandinginstruction(id: Any): void {
+  deletestandinginstruction(id: number): void {
     const ref = this.modal.open(this.delInstructionTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.standingInstructionResource.cancel({ standingInstructionId: id }).subscribe(() => {
+          this.api.standingInstructionCancel({ standingInstructionId: id }).subscribe(() => {
             this.searchTransaction();
             ref.close('delete');
           }),
@@ -211,18 +233,18 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
   }
 
   saveNote(): void {
-    this.resourceFactory.loanResource.save({ loanId: this.id, resourceType: 'notes' }, this.formData).subscribe((data: Any) => {
+    this.api.loanSave({ loanId: this.id, resourceType: 'notes' }, this.formData).subscribe((data) => {
       const today = new Date();
       const temp = { id: data.resourceId, note: this.formData.note, createdByUsername: 'test', createdOn: today };
-      this.loanNotes.push(temp);
+      this.loanNotes!.push(temp);
       this.formData.note = '';
       this.predicate = '-id';
     });
   }
 
   getLoanDocuments(): void {
-    this.resourceFactory.LoanDocumentResource.getLoanDocuments({ loanId: this.id }).subscribe((data: Any) => {
-      const tenant = this.rootScope<string>('tenantIdentifier');
+    this.api.loanDocuments({ loanId: this.id }).subscribe((data) => {
+      const tenant = apiHost().tenantIdentifier;
       for (const i in data) {
         data[i].docUrl = API_VERSION_PATH + '/loans/' + data[i].parentEntityId + '/documents/' + data[i].id + '/attachment?tenantIdentifier=' + tenant;
         if (data[i].fileName) {
@@ -237,9 +259,9 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     });
   }
 
-  dataTableChange(datatable: Any): void {
-    this.resourceFactory.DataTablesResource.getTableDetails({ datatablename: datatable.registeredTableName, entityId: this.id, genericResultSet: 'true' }).subscribe(
-      (data: Any) => {
+  dataTableChange(datatable: DataTableInfo): void {
+    this.api.dataTableDetails({ datatablename: datatable.registeredTableName, entityId: this.id, genericResultSet: 'true' }).subscribe(
+      (data) => {
         this.datatabledetails = data;
         console.log(data);
         data.isData = data.data.length > 0 ? true : false;
@@ -251,8 +273,9 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
           if (data.columnHeaders[i].columnCode) {
             for (const j in data.columnHeaders[i].columnValues) {
               for (const k in data.data) {
-                if (data.data[k].row[i] == data.columnHeaders[i].columnValues[j].id) {
-                  data.data[k].row[i] = data.columnHeaders[i].columnValues[j].value;
+                const value = data.columnHeaders[i].columnValues![Number(j)];
+                if (data.data[k].row[Number(i)] == value.id) {
+                  data.data[k].row[Number(i)] = value.value;
                 }
               }
             }
@@ -261,7 +284,7 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
         if (data.isData) {
           for (const i in data.columnHeaders) {
             if (!data.isMultirow) {
-              this.singleRow.push({ key: data.columnHeaders[i].columnName, value: data.data[0].row[i] });
+              this.singleRow.push({ key: data.columnHeaders[i].columnName, value: data.data[0].row[Number(i)] });
             }
           }
         }
@@ -278,7 +301,7 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
   }
 
   viewJournalEntries(): void {
-    this.location.path('/searchtransaction/').search({ loanId: this.loandetails.id });
+    this.nav.navigate('/searchtransaction/', { loanId: this.loandetails.id });
   }
 
   viewLoanDetails(): void {
@@ -287,35 +310,35 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     this.viewReport = false;
   }
 
-  viewLoanCollateral(collateralId: Any): void {
-    this.location.path('/loan/' + this.loandetails.id + '/viewcollateral/' + collateralId).search({ status: this.loandetails.status.value });
+  viewLoanCollateral(collateralId: number): void {
+    this.nav.navigate('/loan/' + this.loandetails.id + '/viewcollateral/' + collateralId, { status: this.loandetails.status!.value });
   }
 
-  viewDataTable(registeredTableName: Any, data: Any): void {
-    if (this.datatabledetails.isMultirow) {
-      this.location.path('/viewdatatableentry/' + registeredTableName + '/' + this.loandetails.id + '/' + data.row[0]);
+  viewDataTable(registeredTableName: string, data: { row: unknown[] }): void {
+    if (this.datatabledetails!.isMultirow) {
+      this.nav.navigate('/viewdatatableentry/' + registeredTableName + '/' + this.loandetails.id + '/' + data.row[0]);
     } else {
-      this.location.path('/viewsingledatatableentry/' + registeredTableName + '/' + this.loandetails.id);
+      this.nav.navigate('/viewsingledatatableentry/' + registeredTableName + '/' + this.loandetails.id);
     }
   }
 
-  viewLoanChargeDetails(chargeId: Any): void {
-    this.location.path('/loan/' + this.loandetails.id + '/viewcharge/' + chargeId).search({ loanstatus: this.loandetails.status.value });
+  viewLoanChargeDetails(chargeId: number): void {
+    this.nav.navigate('/loan/' + this.loandetails.id + '/viewcharge/' + chargeId, { loanstatus: this.loandetails.status!.value });
   }
 
   private reportUrl(reportName: string): string {
-    const tenant = this.rootScope<string>('tenantIdentifier');
+    const tenant = apiHost().tenantIdentifier;
     return (
       this.hostUrl +
       API_VERSION_PATH +
       '/runreports/' +
       encodeURIComponent(reportName) +
       '?output-type=' +
-      encodeURIComponent(this.formData.outputType) +
+      encodeURIComponent(this.formData.outputType as string) +
       '&tenantIdentifier=' +
       tenant +
       '&locale=' +
-      this.localeCode
+      this.fmt.localeCode
     );
   }
 
@@ -326,19 +349,19 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     this.hidePentahoReport = true;
     this.formData.outputType = 'PDF';
     this.baseURL = this.reportUrl('Client Loan Account Schedule');
-    this.startDate = this.dateFilter(this.date.fromDate, 'yyyy-MM-dd');
-    this.endDate = this.dateFilter(this.date.toDate, 'yyyy-MM-dd');
+    this.startDate = this.fmt.dateOrValue(this.date.fromDate, 'yyyy-MM-dd') as string;
+    this.endDate = this.fmt.dateOrValue(this.date.toDate, 'yyyy-MM-dd') as string;
     let reportParams = '';
     reportParams += encodeURIComponent('R_startDate') + '=' + encodeURIComponent(this.startDate) + '&';
     reportParams += encodeURIComponent('R_endDate') + '=' + encodeURIComponent(this.endDate) + '&';
-    reportParams += encodeURIComponent('R_selectLoan') + '=' + encodeURIComponent(this.loandetails.accountNo);
+    reportParams += encodeURIComponent('R_selectLoan') + '=' + encodeURIComponent(this.loandetails.accountNo as string);
     if (reportParams > '') {
       this.baseURL += '&' + reportParams;
     }
     this.viewReportDetails = this.sanitizer.bypassSecurityTrustResourceUrl(this.baseURL);
   }
 
-  viewloantransactionreceipts(transactionId: Any): void {
+  viewloantransactionreceipts(transactionId: number): void {
     this.report = true;
     this.viewTransactionReport = true;
     this.viewLoanReport = false;
@@ -353,17 +376,25 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     this.viewReportDetails = this.sanitizer.bypassSecurityTrustResourceUrl(this.baseURL);
   }
 
-  viewloantransactionjournalentries(id: Any): void {
+  viewloantransactionjournalentries(id: number): void {
     const transactionId = 'L' + id;
     const d = this.loandetails;
     if (d.clientId != null && d.clientId != '') {
-      this.location
-        .path('/viewtransactions/' + transactionId)
-        .search({ productName: d.loanProductName, loanId: d.id, clientId: d.clientId, accountNo: d.accountNo, clientName: d.clientName });
+      this.nav.navigate('/viewtransactions/' + transactionId, {
+        productName: d.loanProductName,
+        loanId: d.id,
+        clientId: d.clientId,
+        accountNo: d.accountNo,
+        clientName: d.clientName,
+      });
     } else {
-      this.location
-        .path('/viewtransactions/' + transactionId)
-        .search({ productName: d.loanProductName, loanId: d.id, accountNo: d.accountNo, groupId: d.group.id, groupName: d.group.name });
+      this.nav.navigate('/viewtransactions/' + transactionId, {
+        productName: d.loanProductName,
+        loanId: d.id,
+        accountNo: d.accountNo,
+        groupId: d.group!.id,
+        groupName: d.group!.name,
+      });
     }
   }
 
@@ -372,14 +403,14 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     window.close();
   }
 
-  deleteAll(apptableName: Any, entityId: Any): void {
-    this.resourceFactory.DataTablesResource.delete({ datatablename: apptableName, entityId, genericResultSet: 'true' }, {}).subscribe(() =>
-      this.bridge.reloadRoute(),
+  deleteAll(apptableName: string, entityId: number | string): void {
+    this.api.dataTableDelete({ datatablename: apptableName, entityId, genericResultSet: 'true' }, {}).subscribe(() =>
+      this.nav.reload(),
     );
   }
 
-  deleteDocument(documentId: Any, index: number): void {
-    this.resourceFactory.LoanDocumentResource.delete({ loanId: this.loandetails.id, documentId }, '').subscribe(() => this.loandocuments.splice(index, 1));
+  deleteDocument(documentId: number, index: number): void {
+    this.api.loanDocumentDelete({ loanId: this.loandetails.id, documentId }, '').subscribe(() => this.loandocuments.splice(index, 1));
   }
 
   previewDocument(url: string, fileName: string): void {
@@ -390,7 +421,7 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     else if (fileName.toLowerCase().indexOf('.jpg') != -1 || fileName.toLowerCase().indexOf('.jpeg') != -1) this.fileType = 'image/jpg';
   }
 
-  downloadDocument(_documentId: Any): void {
+  downloadDocument(_documentId: number): void {
     /* empty in the legacy controller */
   }
 
@@ -404,7 +435,7 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     }
   }
 
-  showEdit(disbursementDetail: Any): boolean {
+  showEdit(disbursementDetail: DisbursementDetail): boolean {
     return (!disbursementDetail.actualDisbursementDate || disbursementDetail.actualDisbursementDate == null) && this.status == 'Approved';
   }
 
@@ -439,9 +470,9 @@ export class LoanViewComponent extends LegacyScreen implements OnInit {
     }
     this.totalDisbursedAmount = 0;
     this.count = 0;
-    for (const i in this.loandetails.disbursementDetails) {
-      if (this.loandetails.disbursementDetails[i].actualDisbursementDate != null) {
-        this.totalDisbursedAmount += this.loandetails.disbursementDetails[i].principal;
+    for (const d of this.loandetails.disbursementDetails ?? []) {
+      if (d.actualDisbursementDate != null) {
+        this.totalDisbursedAmount += d.principal!;
       } else {
         this.count += 1;
       }

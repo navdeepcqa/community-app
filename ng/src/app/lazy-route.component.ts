@@ -49,12 +49,8 @@ export function loadFeatureInjector(parent: EnvironmentInjector): Promise<Enviro
   if (rootHasFeatures) {
     return Promise.resolve(parent);
   }
-  featureInjector ??= Promise.all([import('./features/feature-providers'), import('./core/i18n')]).then(
-    ([{ featureProviders }, { LanguageSyncService }]) => {
-      const injector = createEnvironmentInjector(featureProviders(), parent, 'mifos-features');
-      injector.get(LanguageSyncService).start();
-      return injector;
-    },
+  featureInjector ??= import('./features/feature-providers').then(
+    ({ featureProviders }) => createEnvironmentInjector(featureProviders(), parent, 'mifos-features'),
     (error: unknown) => {
       // Do not cache a failed load: a later attempt (after recovery) must be able to retry.
       featureInjector = null;

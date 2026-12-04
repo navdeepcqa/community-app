@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.managecodes' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.managecodes' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -12,7 +12,7 @@
                     <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
                 </div>
                 <div class="col-md-6">
-                    <a href="#/addcode" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CODE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addcode' | translate }}</a>
+                    <a href="#/addcode" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_CODE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addcode' | translate }}</a>
                 </div>
             </div>
             <hr />
@@ -24,13 +24,13 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr class="pointer-main" *ngFor="let code of (codes | ngjsFilter:{name:filterText} | ngjsPage:pager.page:CodesPerPage); let $index = index">
+                <tr class="pointer-main" *ngFor="let code of (codes | fmtFilter:{name:filterText} | fmtPage:pager.page:CodesPerPage); let $index = index">
                     <td class="pointer" (click)="routeTo(code.id); null">{{ code?.name | translate }}</td>
                     <td class="pointer" (click)="routeTo(code.id); null">{{ code?.systemDefined }}</td>
                 </tr>
                 </tbody>
             </table>
-            <mifos-pagination [page]="pager.page" [totalItems]="(codes | ngjsFilter:{name:filterText})?.length || 0" [itemsPerPage]="CodesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+            <mifos-pagination [page]="pager.page" [totalItems]="(codes | fmtFilter:{name:filterText})?.length || 0" [itemsPerPage]="CodesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
         </div>
     </div>
 </div>

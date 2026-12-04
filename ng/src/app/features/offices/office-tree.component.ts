@@ -36,8 +36,8 @@ class TreeState {
 
 /**
  * Port of the legacy `data-angular-treeview` markup for offices (TreeviewDirective.js, non-holiday template):
- * expand/collapse-all links at the root, collapsed/expanded/normal icons, `(glCode) name` label (offices have no
- * glCode, so the baseline shows "() Head Office"), and click to toggle and select.
+ * expand/collapse-all links at the root, collapsed/expanded/normal icons, the office name as label (the original used
+ * the GL tree's `(glCode) name` label, and offices have no glCode, so it showed "() Head Office"), click to toggle/select.
  */
 @Component({
   selector: 'mifos-office-tree',
@@ -64,7 +64,7 @@ class TreeState {
             <i class="normal"></i>
           }
           @if (node.id >= 0) {
-            <span [class]="node.selected || ''" (click)="selectNodeLabel(node)">() {{ node.name }} </span>
+            <span [class]="node.selected || ''" (click)="selectNodeLabel(node)">{{ node.name }} </span>
           } @else {
             <span [class]="node.selected || ''" (click)="selectNodeLabel(node)">{{ node.name }}</span>
           }

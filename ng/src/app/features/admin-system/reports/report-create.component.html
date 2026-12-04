@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li><a href="#/reports">{{ 'label.anchor.managereports' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.createreport' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/reports">{{ 'label.anchor.managereports' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.createreport' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -10,17 +10,17 @@
             <br />
             <form name="createreportrform" novalidate="" class="" (ngSubmit)="createreportrform.valid && (submit())" #createreportrform="ngForm">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
-                <div class="form-group">
+                <div class="mb-3">
                     <table class="width100">
-                        <tbody><tr class="form-group">
+                        <tbody><tr class="mb-3">
                             <td class="width11">
-                                <label class="control-label col-sm-2"><h4>{{ 'label.heading.reportdetails' | translate }}</h4></label>
+                                <label class="form-label col-sm-2"><h4>{{ 'label.heading.reportdetails' | translate }}</h4></label>
                             </td>
                             <td class="blockquoteresult width86" width="90%">
                                 <table>
                                     <tbody><tr>
                                         <td class="width30 paddedbottom10">
-                                            <label class="control-label">{{ 'label.input.reportname' | translate }}&nbsp;<span class="required">*</span></label>
+                                            <label class="form-label">{{ 'label.input.reportname' | translate }}&nbsp;<span class="required">*</span></label>
 
                                             <div class="form-inline">
                                                 <input ng-model="formData.reportName" id="reportName" type="text" name="reportName" [ngModel]="formData?.reportName" (ngModelChange)="formData.reportName = $event" class="form-control" required late-Validate />
@@ -28,20 +28,20 @@
                                             </div>
                                         </td>
                                         <td class="width20 paddedbottom10">
-                                            <label class="control-label">{{ 'label.input.reporttype' | translate }}&nbsp;<span class="required">*</span></label>
-                                            <select ng-model="formData.reportType" id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.reportType) == null" [ngValue]="null" legacyUnknown></option>
+                                            <label class="form-label">{{ 'label.input.reporttype' | translate }}&nbsp;<span class="required">*</span></label>
+                                            <select ng-model="formData.reportType" id="reportType" [ngModel]="(formData?.reportType) ?? null" [ngModelOptions]="{standalone: true}" class="form-select width170px" (ngModelChange)="formData.reportType = $event" [compareWith]="sameOption"><option *ngIf="(formData?.reportType) == null" [ngValue]="null" legacyUnknown></option>
                                             <option *ngFor="let reportType of reportdetail?.allowedReportTypes" [ngValue]="reportType">{{ reportType }}</option></select>
                                         </td>
                                         <td class="width20 paddedbottom10">
-                                            <label class="control-label">{{ 'label.input.reportsubtype' | translate }}&nbsp;</label>
-                                            <select ng-model="formData.reportSubType" id="reportSubType" [ngModel]="(formData?.reportSubType) ?? null" [ngModelOptions]="{standalone: true}" class="form-control width170px" (ngModelChange)="formData.reportSubType = $event" [compareWith]="ngjsEq">
+                                            <label class="form-label">{{ 'label.input.reportsubtype' | translate }}&nbsp;</label>
+                                            <select ng-model="formData.reportSubType" id="reportSubType" [ngModel]="(formData?.reportSubType) ?? null" [ngModelOptions]="{standalone: true}" class="form-select width170px" (ngModelChange)="formData.reportSubType = $event" [compareWith]="sameOption">
                                                 <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                             <option *ngFor="let reportSubType of reportdetail?.allowedReportSubTypes" [ngValue]="reportSubType">{{ reportSubType }}</option></select>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="width30 paddedbottom10">
-                                            <label class="control-label">{{ 'label.input.reportcategory' | translate }}&nbsp;</label>
+                                            <label class="form-label">{{ 'label.input.reportcategory' | translate }}&nbsp;</label>
 
                                             <div class="form-inline">
                                                 <input ng-model="formData.reportCategory" id="reportCategory" type="text" class="form-control" [ngModel]="formData?.reportCategory" (ngModelChange)="formData.reportCategory = $event" [ngModelOptions]="{standalone: true}">
@@ -50,15 +50,15 @@
                                         <td class="width20">
                                         </td>
                                         <td class="width20 paddedbottom10">
-                                            <label class="control-label">{{ 'label.input.userreportui' | translate }}</label>
-                                            <label class="checkbox margintopminustenpx">
+                                            <label class="form-label">{{ 'label.input.userreportui' | translate }}</label>
+                                            <label class="form-check margintopminustenpx">
                                                 <input ng-model="formData.useReport" type="checkbox" [ngModel]="formData?.useReport" (ngModelChange)="formData.useReport = $event" [ngModelOptions]="{standalone: true}">
                                             </label>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="width30 paddedbottom10">
-                                            <label class="control-label">{{ 'label.input.description' | translate }}</label>
+                                            <label class="form-label">{{ 'label.input.description' | translate }}</label>
                                             <div class="form-inline">
                                             <textarea ng-model="formData.description" id="description" class="form-control" rows="2" [ngModel]="formData?.description" (ngModelChange)="formData.description = $event" [ngModelOptions]="{standalone: true}"></textarea>
                                             </div>
@@ -70,12 +70,12 @@
 
                         <tr class="col-md-1 minheight30px"></tr>
 
-                        <tr class="form-group">
+                        <tr class="mb-3">
                             <td class="width8">
                                 <div [ngSwitch]="'' + (formData?.reportType)">
                                     <div *ngSwitchCase="'Pentaho'"></div>
-                                    <div *ngSwitchDefault>
-                                        <label class="control-label col-sm-2"><h4>{{ 'label.heading.sql' | translate }}</h4></label>
+                                    <div *ngSwitchDefault class="row mx-0">
+                                        <label class="form-label col-sm-2"><h4>{{ 'label.heading.sql' | translate }}</h4></label>
                                     </div>
                                 </div>
                             </td>
@@ -89,7 +89,7 @@
                                             <table class="width100">
                                                 <tbody><tr>
                                                     <td>
-                                                        <label class="control-label">{{ 'label.input.sql' | translate }}<span class="required">*</span></label>
+                                                        <label class="form-label">{{ 'label.input.sql' | translate }}<span class="required">*</span></label>
                                                         <textarea ng-model="formData.reportSql" class="form-control width100" id="reportSql" rows="4" name="sql" [ngModel]="formData?.reportSql" (ngModelChange)="formData.reportSql = $event" required></textarea>
                                                         <mifos-form-validate [control]="createreportrform?.controls?.['sql']" [submitted]="createreportrform?.submitted"></mifos-form-validate>
                                                     </td>
@@ -103,13 +103,13 @@
 
                         <tr class="col-md-1 minheight30px"></tr>
 
-                        <tr class="form-group">
+                        <tr class="mb-3">
                             <td class="width11">
-                                <label class="control-label col-sm-2"><h4>{{ 'label.heading.reportparameters' | translate }}</h4></label>
+                                <label class="form-label col-sm-2"><h4>{{ 'label.heading.reportparameters' | translate }}</h4></label>
                             </td>
                             <td class="blockquoteresult width86">
                                 <!-- legacy nested <form> (dropped by the browser HTML parser, so it never existed on the baseline): form class="form-inline" --><ng-container>
-                                    <select ng-model="allowedParameterId" [ngModel]="(allowedParameterId) ?? ''" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="allowedParameterId = $event">
+                                    <select ng-model="allowedParameterId" [ngModel]="(allowedParameterId) ?? ''" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="allowedParameterId = $event">
                                         <option value="">{{ 'label.selectallowedparameter' | translate }}</option>
                                         <option *ngFor="let allowedParameter of reportdetail?.allowedParameters; let $index = index; let $first = first; let $last = last" value="{{ allowedParameter?.id }}">{{ allowedParameter?.parameterName | translate }}
                                         </option>
@@ -136,8 +136,8 @@
                         </tr>
                     </tbody></table>
                 </div>
-                <div class="col-md-offset-6">
-                    <a id="cancel" href="#/reports" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                <div class="offset-md-6">
+                    <a id="cancel" href="#/reports" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                     <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_REPORT'">{{ 'label.button.save' | translate }}</button>
                 </div>
             </form>

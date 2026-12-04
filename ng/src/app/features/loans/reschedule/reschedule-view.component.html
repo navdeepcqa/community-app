@@ -1,15 +1,15 @@
 <div>
     <div>
         <ul class="breadcrumb">
-            <li><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-            <li class="active">{{ 'label.anchor.reschedulerequest' | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.reschedulerequest' | translate }}</li>
         </ul>
     </div>
-    <form name="viewloanrescheduleform" novalidate="" class="form-horizontal well" (ngSubmit)="viewloanrescheduleform.valid && (submit())" #viewloanrescheduleform="ngForm">
+    <form name="viewloanrescheduleform" novalidate="" class="card card-body bg-light mb-4" (ngSubmit)="viewloanrescheduleform.valid && (submit())" #viewloanrescheduleform="ngForm">
         <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
         <fieldset>
             <legend>{{ 'label.heading.viewreschedulerequest' | translate }}</legend>
-            <div class="btn-group pull-right">
+            <div class="btn-group float-end">
                     <button (click)="reject(); null" type="button" class="btn btn-warning" [mifosHasPermission]="'REJECTRESCHEDULE_LOAN'"><i class="fa fa-times"></i>
                         {{ 'label.button.reject' | translate }}</button>
                     <button id="approve" type="button" (click)="approve(); null" class="btn btn-success" [mifosHasPermission]="'APPROVERESCHEDULE_LOAN'"><i class="fa fa-ok"></i>
@@ -56,46 +56,46 @@
                 </tr>
                 <tr>
                     <td class="paddedtop">
-                        <input ng-model="changeRepaymentDate" type="checkbox" [disabled]="true" [(ngModel)]="changeRepaymentDate" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label"><label>{{ 'label.input.changeRepaymentDate' | translate }}&nbsp;</label></span>
+                        <input ng-model="changeRepaymentDate" type="checkbox" [disabled]="true" [(ngModel)]="changeRepaymentDate" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="col-form-label text-sm-end"><label>{{ 'label.input.changeRepaymentDate' | translate }}&nbsp;</label></span>
                     </td>
                     <td></td>
                 </tr>
                 <tr>
                     <td class="width14" [class.ng-hide]="!(changeRepaymentDate)">
-                        <label class="control-label" style="padding-left: 20px;">{{ 'label.input.installemtrescheduledto' | translate }}&nbsp;</label></td>
+                        <label class="col-form-label text-sm-end" style="padding-left: 20px;">{{ 'label.input.installemtrescheduledto' | translate }}&nbsp;</label></td>
                     <td [class.ng-hide]="!(changeRepaymentDate)">
                         {{ loanRescheduleDetails?.adjustedDueDate | dateFormat }}
                     </td>
                 </tr>
                 <tr>
                     <td class="paddedtop">
-                        <input ng-model="introduceGracePeriods" type="checkbox" [disabled]="true" [(ngModel)]="introduceGracePeriods" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.introduceGracePeriods' | translate }}&nbsp;</span>
+                        <input ng-model="introduceGracePeriods" type="checkbox" [disabled]="true" [(ngModel)]="introduceGracePeriods" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="col-form-label text-sm-end">{{ 'label.input.introduceGracePeriods' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>
                 <tr>
                     <td class="width14" [class.ng-hide]="!(introduceGracePeriods)">
-                        <label class="control-label" style="padding-left: 20px;">{{ 'label.input.graceOnPrincipal' | translate }}&nbsp;</label></td>
+                        <label class="col-form-label text-sm-end" style="padding-left: 20px;">{{ 'label.input.graceOnPrincipal' | translate }}&nbsp;</label></td>
                     <td [class.ng-hide]="!(introduceGracePeriods)">
                         {{ loanRescheduleDetails?.graceOnPrincipal }}
                     </td>
                 </tr>
                 <tr>
                     <td class="width14" [class.ng-hide]="!(introduceGracePeriods)">
-                        <label class="control-label" style="padding-left: 20px;">{{ 'label.input.graceOnInterest' | translate }}&nbsp;</label></td>
+                        <label class="col-form-label text-sm-end" style="padding-left: 20px;">{{ 'label.input.graceOnInterest' | translate }}&nbsp;</label></td>
                     <td [class.ng-hide]="!(introduceGracePeriods)">
                         {{ loanRescheduleDetails?.graceOnInterest }}
                     </td>
                 </tr>
                 <tr>
                     <td class="paddedtop">
-                        <input ng-model="extendRepaymentPeriod" type="checkbox" [disabled]="true" [(ngModel)]="extendRepaymentPeriod" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.extendRepaymentPeriod' | translate }}&nbsp;</span>
+                        <input ng-model="extendRepaymentPeriod" type="checkbox" [disabled]="true" [(ngModel)]="extendRepaymentPeriod" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="col-form-label text-sm-end">{{ 'label.input.extendRepaymentPeriod' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>
                 <tr>
                     <td class="width14" [class.ng-hide]="!(extendRepaymentPeriod)">
-                        <label class="control-label" style="padding-left: 20px;">{{ 'label.input.noofnewrepayments' | translate }}&nbsp;</label></td>
+                        <label class="col-form-label text-sm-end" style="padding-left: 20px;">{{ 'label.input.noofnewrepayments' | translate }}&nbsp;</label></td>
                     <td [class.ng-hide]="!(extendRepaymentPeriod)">
                         {{ loanRescheduleDetails?.extraTerms }}
                     </td>
@@ -103,20 +103,20 @@
 
                 <tr>
                     <td class="paddedtop">
-                        <input ng-model="adjustinterestrates" type="checkbox" [disabled]="true" [(ngModel)]="adjustinterestrates" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.adjustinterestrates' | translate }}&nbsp;</span>
+                        <input ng-model="adjustinterestrates" type="checkbox" [disabled]="true" [(ngModel)]="adjustinterestrates" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="col-form-label text-sm-end">{{ 'label.input.adjustinterestrates' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>
                 <tr>
                     <td class="width14" [class.ng-hide]="!(adjustinterestrates)">
-                        <label class="control-label" style="padding-left: 20px;">{{ 'label.input.newinterestrate' | translate }}&nbsp;</label></td>
+                        <label class="col-form-label text-sm-end" style="padding-left: 20px;">{{ 'label.input.newinterestrate' | translate }}&nbsp;</label></td>
                     <td [class.ng-hide]="!(adjustinterestrates)">
                         {{ loanRescheduleDetails?.interestRate }}
                     </td>
                 </tr>
                 <tr *ngFor="let emi of loanRescheduleDetails?.emichange; let $index = index; let $first = first; let $last = last">
                     <td class="paddedtop">
-                        <input ng-model="changeEMI" type="checkbox" [disabled]="true" [(ngModel)]="changeEMI" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.changeEMI' | translate }}&nbsp;</span>
+                        <input ng-model="changeEMI" type="checkbox" [disabled]="true" [(ngModel)]="changeEMI" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="col-form-label text-sm-end">{{ 'label.input.changeEMI' | translate }}&nbsp;</span>
                     </td>
                     <td>{{ 'label.input.installment.date' | translate }} : {{ emi?.instDate | dateFormat }}, &nbsp;&nbsp;&nbsp;&nbsp;{{ 'label.input.new.emi' | translate }} : {{ emi?.emi }}</td>
                 </tr>  
@@ -130,20 +130,20 @@
                 </tr>-->
                 <tr>
                     <td class="paddedtop">
-                        <input ng-model="changeFixedPrincipalPercentagePerInstallment" type="checkbox" [disabled]="true" [(ngModel)]="changeFixedPrincipalPercentagePerInstallment" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="control-label">{{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}&nbsp;</span>
+                        <input ng-model="changeFixedPrincipalPercentagePerInstallment" type="checkbox" [disabled]="true" [(ngModel)]="changeFixedPrincipalPercentagePerInstallment" [ngModelOptions]="{standalone: true}"> &nbsp;<span class="col-form-label text-sm-end">{{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}&nbsp;</span>
                     </td>
                     <td></td>
                 </tr>
                 <tr>
                     <td class="width14" [class.ng-hide]="!(changeFixedPrincipalPercentagePerInstallment)">
-                        <label class="control-label" style="padding-left: 20px;">{{ 'label.input.new.fixed.principal.percentage.per.installment' | translate }}&nbsp;</label></td>
+                        <label class="col-form-label text-sm-end" style="padding-left: 20px;">{{ 'label.input.new.fixed.principal.percentage.per.installment' | translate }}&nbsp;</label></td>
                     <td [class.ng-hide]="!(changeFixedPrincipalPercentagePerInstallment)">
                         {{ loanRescheduleDetails?.newFixedPrincipalPercentagePerInstallment }}
                     </td>
                 </tr>
             </tbody></table>
                     <div align="center">
-                    <button type="button" (click)="cancel(); null" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                    <button type="button" (click)="cancel(); null" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
 
                     <button type="button" (click)="submit(); null" class="btn btn-primary">
                         {{ 'label.button.newrepaymentschedule' | translate }}

@@ -1,29 +1,20 @@
 import { AfterViewInit, Component, Directive, ElementRef, HostListener, OnDestroy, Pipe, PipeTransform, computed, inject, input, output, signal } from '@angular/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { formatNumber } from '../../shared/format/number-format';
 import { LocalStorageService } from '../../core/local-storage.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /**
- * AngularJS `number` filter (locale aware through the legacy `$filter` while the hybrid runs): null/undefined and
- * non-numeric values render as an empty string, like `{{value | number}}` in the legacy templates.
+ * The `number` format (locale aware, same output as the original app's `number` filter): null,
+ * undefined and non-numeric values render as an empty string, like `{{value | number}}` in the legacy templates.
  */
 @Pipe({ name: 'ngNumber', standalone: true, pure: false })
 export class NgNumberPipe implements PipeTransform {
-  private readonly bridge = inject(LegacyBridgeService);
-
   transform(value: unknown, fractionSize?: number): string {
     if (value === null || value === undefined || value === '' || isNaN(Number(value))) {
       return '';
     }
-    const $filter = this.bridge.get<any>('$filter');
-    if ($filter) {
-      return $filter('number')(value, fractionSize);
-    }
-    const n = Number(value);
-    return fractionSize === undefined
-      ? n.toLocaleString('en-US', { maximumFractionDigits: 3 })
-      : n.toLocaleString('en-US', { minimumFractionDigits: fractionSize, maximumFractionDigits: fractionSize });
+    return formatNumber(value, fractionSize) as string;
   }
 }
 
@@ -33,7 +24,7 @@ export function safeKey(value: unknown): string {
 }
 
 /**
- * Port of `uib-dropdown` (UI Bootstrap 1.3): the host toggles the `open` class, its `[mifosDropdownToggle]` child
+ * Port of `uib-dropdown` (UI Bootstrap 1.3): the host toggles the `show` class (with its `.dropdown-menu`; BS3 used `open`), its `[mifosDropdownToggle]` child
  * gets `dropdown-toggle` + `aria-haspopup`/`aria-expanded`, an outside click or a click on a menu item closes it
  * (autoClose "always"), and Escape closes it.
  */
@@ -49,14 +40,14 @@ export class DropdownDirective implements OnDestroy {
   };
 
   get isOpen(): boolean {
-    return this.el.nativeElement.classList.contains('open');
+    return this.el.nativeElement.classList.contains('show');
   }
 
   toggle(): void {
     if (this.isOpen) {
       this.close();
     } else {
-      this.el.nativeElement.classList.add('open');
+      this.setShown(true);
       this.setExpanded(true);
       setTimeout(() => document.addEventListener('click', this.docClick, true));
     }
@@ -64,7 +55,7 @@ export class DropdownDirective implements OnDestroy {
 
   close(): void {
     document.removeEventListener('click', this.docClick, true);
-    this.el.nativeElement.classList.remove('open');
+    this.setShown(false);
     this.setExpanded(false);
   }
 
@@ -75,6 +66,12 @@ export class DropdownDirective implements OnDestroy {
 
   ngOnDestroy(): void {
     document.removeEventListener('click', this.docClick, true);
+  }
+
+  /** Bootstrap 5 shows a menu with `.dropdown-menu.show` (BS3 used `open` on the wrapper). */
+  private setShown(value: boolean): void {
+    this.el.nativeElement.classList.toggle('show', value);
+    this.el.nativeElement.querySelector(':scope > .dropdown-menu')?.classList.toggle('show', value);
   }
 
   private setExpanded(value: boolean): void {
@@ -147,7 +144,7 @@ export function useTabPersistence(tabsetName: string): { read: () => number | nu
       [style.top.px]="top()" [style.left.px]="left()">
       @for (match of matches(); track $index) {
         <li class="uib-typeahead-match" role="option" [class.active]="$index === active()" (mouseenter)="active.set($index)" (mousedown)="pick(match, $event)">
-          <a href="" tabindex="-1" [innerHTML]="highlight(labelOf(match))" [attr.title]="labelOf(match)" (click)="$event.preventDefault()"></a>
+          <a href="" tabindex="-1" [innerHTML]="highlight(labelOf(match))" [attr.title]="labelOf(match)" (click)="$event.preventDefault()" class="dropdown-item"></a>
         </li>
       }
     </ul>

@@ -1,15 +1,15 @@
 <div class="col-md-12">
     <div>
         <ul class="breadcrumb">
-            <li><a href="#/viewgroup/{{ group?.id }}">{{ group?.name }}</a></li>
-            <li class="active">{{ productName }}({{ groupGLIMAccounts?.accountNumber }})</li>
+            <li class="breadcrumb-item"><a href="#/viewgroup/{{ group?.id }}">{{ group?.name }}</a></li>
+            <li class="active breadcrumb-item">{{ productName }}({{ groupGLIMAccounts?.accountNumber }})</li>
         </ul>
     </div>
 
-    <div class="card">
+    <div class="card row mx-0">
         <br>
         <div class="col-sm-12 col-md-12 primarydiv">
-            <div class="pull-right">
+            <div class="float-end">
                               <span *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last">
                                   <a [class.ng-hide]="!(button?.name)" (click)="clickEvent(button.name.replace('button.',''), groupGLIMAccounts.glimId); null" class="btn btn-primary" [mifosHasPermission]="(button?.taskPermissionName)"><i class="{{ button?.icon }} icon-white"></i>&nbsp;{{ 'label.' + button?.name | translate }}</a>
                               </span>
@@ -20,7 +20,7 @@
                                   </a>
                                   <ul style="margin-left:-95px;" class="dropdown dropdown-menu">
                                       <li class="{{ button?.icon }}" *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last">
-                                          <a (click)="clickEvent(button.name.replace('button.',''), groupGLIMAccounts.glimId); null" [mifosHasPermission]="(button?.taskPermissionName)">{{ 'label.'+
+                                          <a (click)="clickEvent(button.name.replace('button.',''), groupGLIMAccounts.glimId); null" [mifosHasPermission]="(button?.taskPermissionName)" class="dropdown-item">{{ 'label.'+
                                               button?.name | translate }}</a>
                                       </li>
                                   </ul>
@@ -30,13 +30,13 @@
         <hr />
         <br />
 
-        <div class="row">
+        <div class="row px-0">
             <div class="col-sm-1"></div>
             <div class="col-sm-9">
                 <!-- the legacy <span> sits inside <table>: the browser moves it in front of the table -->
                 <span class="span gray-head">
 								      <strong>{{ 'label.heading.glimloanaccoverview' | translate }}</strong>
-								</span><table class="table table-condensed">
+								</span><table class="table table-sm">
                     <tbody><tr class="graybg">
                         <th>{{ 'label.heading.loanId' | translate }}</th>
                         <th>{{ 'label.heading.clientid' | translate }}</th>

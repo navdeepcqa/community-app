@@ -1,20 +1,28 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { TaxComponentController, TaxComponentControllerDeps } from './tax-component.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { TaxApi, TaxComponent } from './tax.api';
+import { NavigationService } from '../../../core/navigation.service';
 
-/**
- * `#/taxcomponents` (S4-R044). Port of `views/products/tax/TaxComponents.html` + TaxComponentController.
- */
+/** `#/taxcomponents` (S4-R044): tax components ordered by name (TaxComponentController.js). */
 @Component({
   selector: 'mifos-p-tax-components',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './tax-components.html',
 })
-export class TaxComponentsComponent extends LegacyScreen {
-  protected readonly controllerFn = TaxComponentController;
-  protected readonly controllerDeps = TaxComponentControllerDeps;
+export class TaxComponentsComponent implements OnInit {
+  private readonly api = inject(TaxApi);
+  private readonly nav = inject(NavigationService);
+
+  taxcomponents: TaxComponent[] = [];
+
+  ngOnInit(): void {
+    this.api.components().subscribe((data) => (this.taxcomponents = data));
+  }
+
+  routeTo(id: number): void {
+    this.nav.go('/viewtaxcomponent/' + id);
+  }
 }

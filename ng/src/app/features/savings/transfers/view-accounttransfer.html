@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewsavingaccount/{{ s.transferData?.toAccount?.id }}">{{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.viewaccounttransferdetails') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewsavingaccount/{{ transferData?.toAccount?.id }}">{{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.viewaccounttransferdetails') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -14,15 +14,15 @@
                     <table width="100%">
                         <tbody><tr>
                             <td width="20%">{{ ('label.heading.transactionamount') | translate }}</td>
-                            <td width="70%">{{ (s.transferData?.transferAmount) | ngjs:'number' }}</td>
+                            <td width="70%">{{ (transferData?.transferAmount) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.transactiondate') | translate }}</td>
-                            <td>{{ (s.transferData?.transferDate) | ngjs:'DateFormat' }}</td>
+                            <td>{{ (transferData?.transferDate) | userDate }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.description') | translate }}</td>
-                            <td>{{ s.transferData?.transferDescription }}</td>
+                            <td>{{ transferData?.transferDescription }}</td>
                         </tr>
                         <tr class="span2"></tr>
                     </tbody></table>
@@ -30,19 +30,19 @@
                     <table width="100%">
                         <tbody><tr>
                             <td width="20%">{{ ('label.heading.office') | translate }}</td>
-                            <td width="70%">{{ s.transferData?.fromOffice?.name }}</td>
+                            <td width="70%">{{ transferData?.fromOffice?.name }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.client') | translate }}</td>
-                            <td>{{ s.transferData?.fromClient?.displayName }}</td>
+                            <td>{{ transferData?.fromClient?.displayName }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.accounttype') | translate }}</td>
-                            <td>{{ s.transferData?.fromAccountType?.value }}</td>
+                            <td>{{ transferData?.fromAccountType?.value }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.accnum') | translate }}</td>
-                            <td>{{ s.transferData?.fromAccount?.accountNo }}</td>
+                            <td>{{ transferData?.fromAccount?.accountNo }}</td>
                         </tr>
                         <tr class="span2"></tr>
                     </tbody></table>
@@ -50,19 +50,19 @@
                     <table width="100%">
                         <tbody><tr>
                             <td width="20%">{{ ('label.heading.office') | translate }}</td>
-                            <td width="70%">{{ s.transferData?.toOffice?.name }}</td>
+                            <td width="70%">{{ transferData?.toOffice?.name }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.client') | translate }}</td>
-                            <td>{{ s.transferData?.toClient?.displayName }}</td>
+                            <td>{{ transferData?.toClient?.displayName }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.accounttype') | translate }}</td>
-                            <td>{{ s.transferData?.toAccountType?.value }}</td>
+                            <td>{{ transferData?.toAccountType?.value }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.accnum') | translate }}</td>
-                            <td>{{ s.transferData?.toAccount?.accountNo }}</td>
+                            <td>{{ transferData?.toAccount?.accountNo }}</td>
                         </tr>
                     </tbody></table>
                 </div>

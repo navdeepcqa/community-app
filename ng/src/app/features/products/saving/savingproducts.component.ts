@@ -1,20 +1,37 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { SavingProductController, SavingProductControllerDeps } from './saving-product.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { SavingProduct, SavingProductsApi } from './saving-products.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 
-/**
- * `#/savingproducts` (S4-R015). Port of `views/products/savingproducts.html` + SavingProductController.
- */
+/** `#/savingproducts` (S4-R015), SavingProductController.js: name filter remembered in `searchCriteria.savingP`. */
 @Component({
   selector: 'mifos-p-savingproducts',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './savingproducts.html',
 })
-export class SavingproductsComponent extends LegacyScreen {
-  protected readonly controllerFn = SavingProductController;
-  protected readonly controllerDeps = SavingProductControllerDeps;
+export class SavingproductsComponent implements OnInit {
+  private readonly api = inject(SavingProductsApi);
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
+
+  readonly SavingsProductsPerPage = 15;
+  page = 1;
+  savingproducts: SavingProduct[] | undefined;
+  filterText = this.criteria.read('savingP');
+
+  ngOnInit(): void {
+    this.api.getAll().subscribe((data) => (this.savingproducts = data));
+  }
+
+  onFilter(): void {
+    this.criteria.write('savingP', this.filterText);
+  }
+
+  routeTo(id: number): void {
+    this.nav.go('/viewsavingproduct/' + id);
+  }
 }

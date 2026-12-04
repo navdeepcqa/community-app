@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { S3_IMPORTS } from '../s3-imports';
+import { TranslatePipe } from '@ngx-translate/core';
+import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 
 /** Route #/organization (S3-R006): port of views/administration/organization.html (static menu, permission-gated links). */
 @Component({
@@ -7,7 +8,7 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [TranslatePipe, HasPermissionDirective],
   templateUrl: './org-hub.component.html',
 })
 export class OrgHubComponent {}

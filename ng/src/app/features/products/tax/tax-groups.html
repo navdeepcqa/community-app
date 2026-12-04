@@ -1,12 +1,12 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.managetaxgroup') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.managetaxgroup') | translate }}</li>
     </ul>
     <div class="clear"></div>
-    <div class="card well">
-        <div class="pull-right">
+    <div class="card card-body mb-4">
+        <div class="float-end">
             <a href="#/createtaxgroup" class="btn btn-primary" [mifosHasPermission]="'CREATE_TAXGROUP'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createtaxgroup') | translate }}</a>
         </div>
         <table class="table">
@@ -16,8 +16,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let taxgroup of (s.taxgroups) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(taxgroup.id); null">{{ taxgroup?.name }}</td>
+            <tr *ngFor="let taxgroup of (taxgroups) | fmtOrderBy:'name'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(taxgroup.id); null">{{ taxgroup?.name }}</td>
             </tr>
             </tbody>
         </table>

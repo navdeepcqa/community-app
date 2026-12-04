@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
 import { OfficeListComponent, matchesFilter, orderByName } from './office-list.component';
 import { OfficeEditComponent } from './office-edit.component';
 import { createOfficeForm, officeCommand } from './office-form';
@@ -83,8 +83,7 @@ describe('offices components', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' }), OfficesApi],
     });
-    const bridge = TestBed.inject(LegacyBridgeService);
-    vi.spyOn(bridge, 'navigate').mockImplementation(navigate);
+    vi.spyOn(TestBed.inject(NavigationService), 'go').mockImplementation(navigate);
     ctrl = TestBed.inject(HttpTestingController);
     navigate.mockReset();
   });

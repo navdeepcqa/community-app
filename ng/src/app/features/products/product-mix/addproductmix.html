@@ -1,46 +1,46 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/productmix">{{ ('label.anchor.productmix') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.addproductmix') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/productmix">{{ ('label.anchor.productmix') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.addproductmix') | translate }}</li>
     </ul>
-	<form name="addproductmixform" novalidate class="card form-horizontal well" #addproductmixform="ngForm" (ngSubmit)="attempted['addproductmixform'] = true; addproductmixform.valid && (s.submit?.())">
+	<form name="addproductmixform" novalidate class="card card-body mb-4" #addproductmixform="ngForm" (ngSubmit)="attempted['addproductmixform'] = true; addproductmixform.valid && (submit())">
 	    <mifos-api-validate />
 	    <fieldset>
 	        <legend>{{ ('label.heading.addproductmix') | translate }}</legend>
-	        <div class="form-group">
-	            <label class="control-label col-sm-2">{{ ('label.input.selectproduct') | translate }}</label>
+	        <div class="row mb-3">
+	            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.selectproduct') | translate }}</label>
 	
 	            <div class="col-sm-3">
-	                <select id="productId" name="product" class="form-control" required ng-model="formData.productId" [ngModel]="(s.formData?.productId) ?? null" (ngModelChange)="s.$set?.('formData.productId', $event); s.productInfo?.(s.formData.productId)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectproduct') | translate }}</option><option *ngFor="let product of s.products" [ngValue]="product?.id">{{ product?.name }}</option>
+	                <select id="productId" name="product" class="form-select" required ng-model="formData.productId" [ngModel]="(formData?.productId) ?? null" (ngModelChange)="formData.productId = $event; productInfo(formData.productId)" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectproduct') | translate }}</option><option *ngFor="let product of products" [ngValue]="product?.id">{{ product?.name }}</option>
 	                    
 	                </select>
 	                <mifos-form-validate [control]="addproductmixform?.controls?.['product'] ?? null" [submitted]="!!(attempted['addproductmixform'] || addproductmixform?.submitted)" />
 	            </div>
 	        </div>
-	        <div class="form-group">
-	            <div class="row" [class.ng-hide]="!(s.formData?.productId)">
-	                <div class="col-sm-3 col-md-3 col-md-offset-1">
-	                    <label class="control-label col-sm-9">{{ ('label.input.allowedproducts') | translate }}</label>
-	                    <select multiple class="form-control clear multiselectmin" ng-model="allowed" [ngModel]="s.allowed" (ngModelChange)="s.$set?.('allowed', $event)" [ngModelOptions]="{ standalone: true }">
-							<option *ngFor="let allowedProduct of s.allowedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ allowedProduct?.id }}">{{ allowedProduct?.name }}</option>
+	        <div class="row mb-3">
+	            <div class="row px-0" [class.ng-hide]="!(formData?.productId)">
+	                <div class="col-sm-3 col-md-3 offset-md-1 row mx-0">
+	                    <label class="col-form-label text-sm-end col-sm-9">{{ ('label.input.allowedproducts') | translate }}</label>
+	                    <select multiple class="form-select clear multiselectmin col-auto px-0" ng-model="allowed" [ngModel]="allowed" (ngModelChange)="allowed = $event" [ngModelOptions]="{ standalone: true }">
+							<option *ngFor="let allowedProduct of allowedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ allowedProduct?.id }}">{{ allowedProduct?.name }}</option>
 	                    </select>
 	                </div>
 	                <div class="col-sm-1 col-md-1 paddedtop25px">
-	                    <button type="button" class="btn btn-primary" (click)="s.restrict?.(); null"><i class="fa fa-angle-double-right"></i></button>
+	                    <button type="button" class="btn btn-primary" (click)="restrict(); null"><i class="fa fa-angle-double-right"></i></button>
 	                    <br />
-	                    <button type="button" class="btn btn-primary" (click)="s.allow?.(); null"><i class="fa fa-angle-double-left"></i></button>
+	                    <button type="button" class="btn btn-primary" (click)="allow(); null"><i class="fa fa-angle-double-left"></i></button>
 	                </div>
-	                <div class="col-sm-3 col-md-3">
-	                    <label class="control-label col-sm-9">{{ ('label.input.restrictedproducts') | translate }}</label>
-	                    <select multiple class="form-control clear multiselectmin" ng-model="restricted" [ngModel]="s.restricted" (ngModelChange)="s.$set?.('restricted', $event)" [ngModelOptions]="{ standalone: true }">
-							<option *ngFor="let restrictedProduct of s.restrictedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ restrictedProduct?.id }}">{{ restrictedProduct?.name }}</option>
+	                <div class="col-sm-3 col-md-3 row mx-0">
+	                    <label class="col-form-label text-sm-end col-sm-9">{{ ('label.input.restrictedproducts') | translate }}</label>
+	                    <select multiple class="form-select clear multiselectmin col-auto px-0" ng-model="restricted" [ngModel]="restricted" (ngModelChange)="restricted = $event" [ngModelOptions]="{ standalone: true }">
+							<option *ngFor="let restrictedProduct of restrictedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" value="{{ restrictedProduct?.id }}">{{ restrictedProduct?.name }}</option>
 	                    </select>
 	                </div>
 	            </div>
 	        </div>
-	        <div class="col-md-offset-3">
-	            <a href="#/productmix" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+	        <div class="offset-md-3">
+	            <a href="#/productmix" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
 	            <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_PRODUCTMIX'">{{ ('label.button.save') | translate }}</button>
 	        </div>
 	    </fieldset>

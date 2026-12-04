@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
@@ -33,9 +33,9 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
-        <li class="active">{{ (isEdit() ? 'label.anchor.editoffice' : 'label.anchor.createoffice') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ (isEdit() ? 'label.anchor.editoffice' : 'label.anchor.createoffice') | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -48,7 +48,6 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
           <form
             [attr.name]="formName()"
             novalidate=""
-            class="form-horizontal"
             [formGroup]="form"
             (ngSubmit)="submit()"
           >
@@ -57,8 +56,8 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
               @if (isEdit()) {
                 <legend>{{ 'label.heading.editoffice' | translate }}</legend>
               }
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="name"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="name"
                   >{{ 'label.input.office' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -78,12 +77,12 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group" [class.ng-hide]="isEdit() && isHeadOffice()">
-                <label class="control-label col-sm-2" for="parentId"
+              <div class="row mb-3" [class.ng-hide]="isEdit() && isHeadOffice()">
+                <label class="col-form-label text-sm-end col-sm-2" for="parentId"
                   >{{ 'label.input.parentoffice' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select id="parentId" class="form-control" formControlName="parentId" chosen="parents()" [mifosChosen]="parents()">
+                  <select id="parentId" class="form-select" formControlName="parentId" chosen="parents()" [mifosChosen]="parents()">
                     @for (office of parents(); track office.id) {
                       <option [ngValue]="office.id">{{ office.name }}</option>
                     }
@@ -91,8 +90,8 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="openingDate"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="openingDate"
                   >{{ 'label.input.openedon' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -108,15 +107,15 @@ import { LEGACY_SELECT } from '../../shared/legacy-select';
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="externalId">{{ 'label.input.externalid' | translate }}</label>
                 <div class="col-sm-3">
                   <input id="externalId" type="text" name="externalId" class="form-control" formControlName="externalId" />
                 </div>
               </div>
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a id="cancel" href="#/offices">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="savePermission()">
                   {{ 'label.button.save' | translate }}
@@ -134,7 +133,7 @@ export class OfficeEditComponent implements OnInit {
   readonly officeId = input<string | number | null>(null);
 
   private readonly api = inject(OfficesApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly storage = inject(LocalStorageService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -192,7 +191,7 @@ export class OfficeEditComponent implements OnInit {
     });
     const request = this.isEdit() ? this.api.update(this.officeId()!, command) : this.api.create(command);
     request.subscribe({
-      next: (data) => this.bridge.navigate('/viewoffice/' + data.resourceId),
+      next: (data) => this.nav.go('/viewoffice/' + data.resourceId),
       // The interceptor already shows the API error (BR-8); like the legacy $resource call, nothing else happens.
       error: () => undefined,
     });
@@ -206,12 +205,12 @@ export class OfficeEditComponent implements OnInit {
     if (typeof value === 'string') {
       return value;
     }
-    return formatFineractDate(value, format, this.bridge.dateFilter());
+    return formatFineractDate(value, format);
   }
 
   /** EditOfficeController: `new Date(dateFilter(openingDate, df))`. */
   private editDate(openingDate: number[]): Date | string {
-    const text = formatFineractDate(openingDate, this.storage.dateFormat(), this.bridge.dateFilter());
+    const text = formatFineractDate(openingDate, this.storage.dateFormat());
     const date = new Date(text);
     return isNaN(date.getTime()) ? text : date;
   }

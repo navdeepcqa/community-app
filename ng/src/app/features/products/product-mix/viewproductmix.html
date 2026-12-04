@@ -1,24 +1,24 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/productmix">{{ ('label.anchor.productmix') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.viewproductmix') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/productmix">{{ ('label.anchor.productmix') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.viewproductmix') | translate }}</li>
     </ul>
-    <div class="well card">
-        <div class="form-group pull-right" [class.ng-hide]="s.center?.status?.value == 'Closed'">
-            <a href="#/editproductmix/{{ s.productmix?.productId }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_PRODUCTMIX'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
-            <button class="btn btn-danger" (click)="s.deleteProductmix?.(); null" [mifosHasPermission]="'DELETE_PRODUCTMIX'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
+    <div class="card-body mb-4 card">
+        <div class="mb-3 float-end">
+            <a href="#/editproductmix/{{ productmix?.productId }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_PRODUCTMIX'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+            <button class="btn btn-danger" (click)="deleteProductmix(); null" [mifosHasPermission]="'DELETE_PRODUCTMIX'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
             </button>
         </div>
         <br />
-        <ng-template mifosModalTemplate="deleteproductmix.html" let-m>
+        <ng-template #deleteproductmix let-m>
             <div class="modal-header silver">
                 <h3 class="bolder">{{ ('label.heading.delete') | translate }}</h3>
             </div>
             <div class="modal-body ">
                 <mifos-api-validate />
                 <br>
-                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
                 <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
             </div>
         </ng-template>
@@ -30,7 +30,7 @@
                         <th colspan="2">{{ ('label.heading.allowedproducts') | translate }}</th>
                     </tr>
                     </thead>
-                    <tbody><tr *ngFor="let allowed of s.productmix?.allowedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tbody><tr *ngFor="let allowed of productmix?.allowedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td class="width40">{{ allowed?.name }}</td>
                     </tr>
                 </tbody></table>
@@ -42,7 +42,7 @@
                         <th colspan="2">{{ ('label.heading.restrictedproducts') | translate }}</th>
                     </tr>
                     </thead>
-                    <tbody><tr *ngFor="let restricted of s.productmix?.restrictedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tbody><tr *ngFor="let restricted of productmix?.restrictedProducts; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td class="width40">{{ restricted?.name }}</td>
                     </tr>
                 </tbody></table>

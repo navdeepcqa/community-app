@@ -4,7 +4,6 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../../core/api-config';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -21,6 +20,7 @@ import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { DropdownDirective, DropdownToggleDirective, TypeaheadComponent } from './s5-ui';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -53,12 +53,12 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
     <div class="content-container">
       @let c = center();
       <ul class="breadcrumb">
-        <li>
+        <li class="breadcrumb-item">
           <a [attr.href]="'#/viewoffice/' + (c.officeId ?? '')">
             {{ c.officeName }}
           </a>
         </li>
-        <li>{{ c.name }}</li>
+        <li class="breadcrumb-item">{{ c.name }}</li>
       </ul>
       <ng-template #deleteTpl let-d="dismiss">
         <div class="modal-header silver">
@@ -101,14 +101,14 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
           <div class="overflowhidden marginbottom0 scrollable">
             <ul class="nav nav-tabs">
               <li class="uib-tab nav-item" [class.active]="active() === 0">
-                <a href="" class="nav-link" (click)="select(0, $event)">{{ 'label.heading.general' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(0, $event)" [class.active]="active() === 0">{{ 'label.heading.general' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === 1" [mifosHasPermission]="'READ_GROUPNOTE'">
-                <a href="" class="nav-link" (click)="select(1, $event)">{{ 'label.heading.notes' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(1, $event)" [class.active]="active() === 1">{{ 'label.heading.notes' | translate }}</a>
               </li>
               @for (t of centerdatatables(); track $index; let i = $index) {
                 <li class="uib-tab nav-item" [class.active]="active() === 2 + i" [mifosHasPermission]="'READ_' + t.registeredTableName">
-                  <a href="" class="nav-link" (click)="select(2 + i, $event)">{{ t.registeredTableName }}</a>
+                  <a href="" class="nav-link" (click)="select(2 + i, $event)" [class.active]="active() === 2 + i">{{ t.registeredTableName }}</a>
                 </li>
               }
             </ul>
@@ -116,7 +116,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
               <div class="tab-pane" [class.active]="active() === 0">
                 <div>
                   <div class="" style="margin-top: 25px; margin-bottom: 25px" [class.ng-hide]="c.status?.value === 'Closed'">
-                    <div class="btn-group pull-right">
+                    <div class="btn-group float-end">
                       <a [attr.href]="'#/editcenter/' + (c.id ?? '') + '?managecode=1'" class="btn btn-primary" [class.ng-hide]="c.status?.value === 'Active'"
                         [mifosHasPermission]="'ACTIVATE_CENTER'"><i class="fa fa-check-sign "></i>{{ 'label.button.activate' | translate }}
                       </a>
@@ -137,38 +137,38 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                           {{ 'label.button.more' | translate }}
                           <span class="caret"></span>
                         </a>
-                        <ul class="dropdown  dropdown-menu-right dropdown-menu">
+                        <ul class="dropdown dropdown-menu-end dropdown-menu">
                           <li>
                             <a [attr.href]="'#/centerattendance?centerId=' + (c.id ?? '') + '&calendarId=' + (meeting()?.id ?? '')" [class.ng-hide]="!c.collectionMeetingCalendar"
-                              [mifosHasPermission]="'SAVEORUPDATEATTENDANCE_MEETING'">
+                              [mifosHasPermission]="'SAVEORUPDATEATTENDANCE_MEETING'" class="dropdown-item">
                               {{ 'label.button.attendance' | translate }}</a
                             >
                           </li>
                           <li>
-                            <a [attr.href]="'#/assignstaff/' + (c.id ?? '') + '/centers'" [class.ng-hide]="c.staffId" [mifosHasPermission]="'ASSIGNSTAFF_GROUP'">{{
+                            <a [attr.href]="'#/assignstaff/' + (c.id ?? '') + '/centers'" [class.ng-hide]="c.staffId" [mifosHasPermission]="'ASSIGNSTAFF_GROUP'" class="dropdown-item">{{
                               'label.button.assignstaff' | translate
                             }}</a>
                           </li>
                           <li>
-                            <a (click)="openModal(unassignTpl)" [class.ng-hide]="!c.staffId" [mifosHasPermission]="'UNASSIGNSTAFF_GROUP'">{{
+                            <a (click)="openModal(unassignTpl)" [class.ng-hide]="!c.staffId" [mifosHasPermission]="'UNASSIGNSTAFF_GROUP'" class="dropdown-item">{{
                               'label.button.unassignstaff' | translate
                             }}</a>
                           </li>
                           <li>
-                            <a (click)="openModal(deleteTpl)" [class.ng-hide]="c.status?.value === 'Active'" [mifosHasPermission]="'DELETE_CENTER'">{{
+                            <a (click)="openModal(deleteTpl)" [class.ng-hide]="c.status?.value === 'Active'" [mifosHasPermission]="'DELETE_CENTER'" class="dropdown-item">{{
                               'label.button.delete' | translate
                             }}</a>
                           </li>
                           <li>
-                            <a [attr.href]="'#/closecenter/' + (c.id ?? '')" [mifosHasPermission]="'CLOSE_CENTER'">{{ 'label.button.close' | translate }}</a>
+                            <a [attr.href]="'#/closecenter/' + (c.id ?? '')" [mifosHasPermission]="'CLOSE_CENTER'" class="dropdown-item">{{ 'label.button.close' | translate }}</a>
                           </li>
                           <li [class.ng-hide]="c.status?.value !== 'Active'">
-                            <a [attr.href]="'#/attachmeeting/' + (c.id ?? '') + '/centers'" [class.ng-hide]="c.collectionMeetingCalendar" [mifosHasPermission]="'CREATE_MEETING'">{{
+                            <a [attr.href]="'#/attachmeeting/' + (c.id ?? '') + '/centers'" [class.ng-hide]="c.collectionMeetingCalendar" [mifosHasPermission]="'CREATE_MEETING'" class="dropdown-item">{{
                               'label.button.attachmeeting' | translate
                             }}</a>
                           </li>
                           <li>
-                            <a (click)="viewStaffAssignmentHistory()" [mifosHasPermission]="'READ_Staff Assignment History'">{{
+                            <a (click)="viewStaffAssignmentHistory()" [mifosHasPermission]="'READ_Staff Assignment History'" class="dropdown-item">{{
                               'label.button.staffassignmenthistory' | translate
                             }}</a>
                           </li>
@@ -184,14 +184,14 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                       </div>
                       <div id="center" class="row">
                         <div class="col-md-6">
-                          <div class="panel panel-default">
-                            <div class="panel-heading">
-                              <h3 class="panel-title ng-binding">{{ 'label.heading.groups' | translate }}</h3>
+                          <div class="card border">
+                            <div class="card-header">
+                              <h3 class="card-title ng-binding">{{ 'label.heading.groups' | translate }}</h3>
                             </div>
-                            <div class="panel-body">
+                            <div class="card-body">
                               <div class="list-group">
                                 @for (group of c.groupMembers ?? []; track $index) {
-                                  <a [attr.href]="'#/viewgroup/' + group.id" class="list-group-item">
+                                  <a [attr.href]="'#/viewgroup/' + group.id" class="list-group-item list-group-item-action">
                                     <i [ngbTooltip]="group.status?.value" class="fa fa-stop {{ group.status?.code | statusLookup }}"></i> {{ group.name }}
                                   </a>
                                 }
@@ -235,7 +235,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                             <strong>{{ 'label.heading.savingsaccoverview' | translate }}</strong>
                           </span>
                         </div>
-                        <table class="table table-condensed">
+                        <table class="table table-sm">
                           <thead>
                             <tr class="graybg">
                               <th>{{ 'label.heading.accnum' | translate }}</th>
@@ -254,27 +254,27 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                                 <td class="pointer" (click)="routeTo(s.id)">{{ s.accountBalance }}</td>
                                 @if (s.status?.active) {
                                   <td class="pointer">
-                                    <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-xs btn-primary ng-binding"
+                                    <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-right "></i></a>
                                     <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/deposit'"
-                                      class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
-                                    <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-xs btn-primary ng-binding"
+                                      class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
+                                    <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-left "></i></a>
                                     <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/withdrawal'"
-                                      class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
+                                      class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
                                   </td>
                                 }
                                 @if (s.status?.submittedAndPendingApproval) {
                                   <td class="pointer">
-                                    <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-xs btn-primary ng-binding"
+                                    <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       ><i class="fa fa-check"></i></a>
                                   </td>
                                 }
                                 @if (!s.status?.submittedAndPendingApproval && !s.status?.active) {
                                   <td class="pointer">
                                     <a [ngbTooltip]="'label.button.undoapproval' | translate" [attr.href]="'#/savingaccount/' + s.id + '/undoapproval'"
-                                      class="btn btn-xs btn-primary ng-binding"><i class="fa fa-undo "></i></a>
-                                    <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-xs btn-primary ng-binding"
+                                      class="btn btn-sm btn-xs btn-primary ng-binding"><i class="fa fa-undo "></i></a>
+                                    <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       ><i class="fa fa-power-off"></i></a>
                                   </td>
                                 }
@@ -285,7 +285,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                       </div>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                      <div class="thumbnail">
+                      <div class="img-thumbnail">
                         <div class="">
                           <h4><strong>{{ c.name }} {{ 'label.heading.details' | translate }}</strong></h4>
                           <table class="table-minified">
@@ -320,12 +320,12 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
               </div>
               <div class="tab-pane" [class.active]="active() === 1">
                 <form (submit)="$event.preventDefault()">
-                  <div class="form-group">
-                    <div class="">
-                      <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
+                  <div class="mb-3">
+                    <div class="row mx-0">
+                      <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px col-auto px-0" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
                         [(ngModel)]="note"></textarea>
                       <div class="notewrapper col-md-12">
-                        <span class="pull-right noteaddbuttonwrapper">
+                        <span class="float-end noteaddbuttonwrapper">
                           <button class="btn btn-primary" type="submit" (click)="saveNote()" [mifosHasPermission]="'CREATE_GROUPNOTE'">{{ 'label.button.add' | translate }}</button>
                         </span>
                       </div>
@@ -348,8 +348,8 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
               </div>
               @for (t of centerdatatables(); track $index; let i = $index) {
                 <div class="tab-pane" [class.active]="active() === 2 + i">
-                  <div [class.ng-hide]="isClosedCenter()" class="btn-group pull-right">
-                    <a [class.ng-hide]="!dt()?.isData" class="btn btn-danger pull-right" (click)="deleteAll(t.registeredTableName, c.id)" [mifosHasPermission]="'DELETE_' + t.registeredTableName"
+                  <div [class.ng-hide]="isClosedCenter()" class="btn-group float-end">
+                    <a [class.ng-hide]="!dt()?.isData" class="btn btn-danger float-end" (click)="deleteAll(t.registeredTableName, c.id)" [mifosHasPermission]="'DELETE_' + t.registeredTableName"
                       ><i class="fa fa-trash "></i>{{ 'label.button.deleteall' | translate }}</a
                     >
                     <a [class.ng-hide]="!dt()?.showAdd" [attr.href]="'#/makedatatableentry/' + t.registeredTableName + '/' + c.id + '?fromEntity=center'" class="btn btn-primary"
@@ -392,7 +392,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
             </div>
           </div>
           <div id="printcontent" class="autowidth">
-            <span class="pull-left">
+            <span class="float-start">
               @if (reportUrl(); as url) {
                 <iframe id="rptLoadingFrame" [src]="url" frameborder="0" width="400%" height="800px"></iframe>
               } @else {
@@ -408,7 +408,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
 export class CenterViewComponent implements OnInit {
   readonly centerId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly sanitizer = inject(DomSanitizer);
@@ -466,7 +466,7 @@ export class CenterViewComponent implements OnInit {
   }
 
   routeTo(id: unknown): void {
-    this.bridge.navigate('/viewsavingaccount/' + id);
+    this.nav.go('/viewsavingaccount/' + id);
   }
 
   openModal(tpl: TemplateRef<unknown>): void {
@@ -478,7 +478,7 @@ export class CenterViewComponent implements OnInit {
     this.api.delete(['centers', this.centerId()]).subscribe({
       next: () => {
         this.ref?.close('activate');
-        this.bridge.navigate('/centers');
+        this.nav.go('/centers');
       },
       error: () => undefined,
     });
@@ -488,7 +488,7 @@ export class CenterViewComponent implements OnInit {
     this.api.post(['groups', this.centerId()], { staffId: this.center().staffId }, { command: 'unassignStaff' }).subscribe({
       next: () => {
         this.ref?.close('activate');
-        this.bridge.reloadRoute();
+        this.nav.reload();
       },
       error: () => undefined,
     });
@@ -523,16 +523,16 @@ export class CenterViewComponent implements OnInit {
 
   deleteAll(table: string, entityId: unknown): void {
     this.api.delete(['datatables', table, entityId as string], { genericResultSet: 'true' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   viewDataTable(table: string, data: any): void {
     if (this.dt()?.isMultirow) {
-      this.bridge.navigate('/viewdatatableentry/' + table + '/' + this.center().id + '/' + data.row[0]);
+      this.nav.go('/viewdatatableentry/' + table + '/' + this.center().id + '/' + data.row[0]);
     } else {
-      this.bridge.navigate('/viewsingledatatableentry/' + table + '/' + this.center().id);
+      this.nav.go('/viewsingledatatableentry/' + table + '/' + this.center().id);
     }
   }
 }
@@ -551,8 +551,8 @@ export class CenterViewComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.createcenter' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.createcenter' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -560,11 +560,11 @@ export class CenterViewComponent implements OnInit {
             <h4>{{ 'label.heading.createcenter' | translate }}</h4>
           </div>
           <hr />
-          <form #f="ngForm" name="createcenterform" novalidate="" class="form-horizontal" (ngSubmit)="rcSubmit(f)">
+          <form #f="ngForm" name="createcenterform" novalidate="" (ngSubmit)="rcSubmit(f)">
             <mifos-api-validate />
             <fieldset>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
                   <input ng-model="formData.name" type="text" id="name" name="name" [(ngModel)]="formData.name" class="form-control" required />
                 </div>
@@ -572,20 +572,20 @@ export class CenterViewComponent implements OnInit {
                   <mifos-form-validate [control]="f.controls['name']" [submitted]="attempted()" />
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
-                  <select ng-model="formData.officeId" mifosNgOptions chosen="offices" [mifosChosen]="offices()" id="officeId" [attr.name]="'officeId'" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-control">
+                  <select ng-model="formData.officeId" mifosNgOptions chosen="offices" [mifosChosen]="offices()" id="officeId" [attr.name]="'officeId'" [name]="'officeId'" [compareWith]="eq" [(ngModel)]="formData.officeId" (ngModelChange)="changeOffice()" class="form-select">
                     @for (o of offices(); track o.id) {
                       <option [ngValue]="o.id">{{ o.name }}</option>
                     }
                   </select>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.staff' | translate }}</label>
                 <div class="col-sm-3">
-                  <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                  <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-select">
                     <option [ngValue]="null">{{ 'label.menu.selectstaff' | translate }}</option>
                     @for (s of staffs(); track s.id) {
                       <option [ngValue]="s.id">{{ s.displayName }}</option>
@@ -593,14 +593,14 @@ export class CenterViewComponent implements OnInit {
                   </select>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="active">{{ 'label.input.active' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.active" type="checkbox" id="active" [name]="'active'" (ngModelChange)="choice.set($event ? 1 : 0)" [(ngModel)]="formData.active" />
                 </div>
                 @if (choice() === 1) {
-                  <div class="form-group">
-                    <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
+                  <div class="row mb-3 px-0">
+                    <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
                       <input id="activationDate" type="text" mifosDatePop [attr.name]="'activationDate'" [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="min2000" [maxDate]="restrictDate"
                         class="form-control" />
@@ -608,25 +608,25 @@ export class CenterViewComponent implements OnInit {
                   </div>
                 }
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.externalId" type="text" id="externalId" [attr.name]="'externalId'" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.submittedon' | translate }}:</label>
                 <div class="col-sm-3">
                   <input ng-model="first.submitondate" id="submittedon" type="text" name="submittedon" mifosDatePop [(ngModel)]="first.submitondate" [minDate]="min2000" [maxDate]="restrictDate"
                     class="form-control" />
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.select.groups' | translate }}:</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.select.groups' | translate }}:</label>
                 <div class="col-sm-9 col-md-9">
                   <div class="row">
                     <div class="col-sm-4 col-md-4">
-                      <select ng-model="available" mifosNgOptions chosen="groups" [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-control">
+                      <select ng-model="available" mifosNgOptions chosen="groups" [mifosChosen]="groups()" id="groupMembers" [name]="'groupMembers'" [ngModel]="available()" (ngModelChange)="viewGroup($event)" class="form-select">
                         <option class="displaynone" [ngValue]="null">{{ 'label.menu.selectgroup' | translate }}</option>
                         @for (g of groups(); track g.id) {
                           <option [ngValue]="g">{{ g.name }}</option>
@@ -634,7 +634,7 @@ export class CenterViewComponent implements OnInit {
                       </select>
                       <div class="row">
                         @for (groupMember of addedGroups(); track $index) {
-                          <div>
+                          <div class="row mx-0 px-0">
                             <div class="col-sm-12 col-md-12 marginbuttontop25px">
                               <input disabled="" class="form-control input-xxlarge" [attr.placeholder]="groupMember.name" type="text" />
                             </div>
@@ -671,8 +671,8 @@ export class CenterViewComponent implements OnInit {
                   </div>
                 </div>
               </div>
-              <div class="col-md-offset-2 paddedleft">
-                <a id="cancel" href="#/centers" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+              <div class="offset-md-2 paddedleft">
+                <a id="cancel" href="#/centers" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_CENTER'">{{ 'label.button.save' | translate }}</button>
               </div>
             </fieldset>
@@ -684,7 +684,7 @@ export class CenterViewComponent implements OnInit {
 })
 export class CenterCreateComponent implements OnInit {
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly eq = eq;
@@ -757,7 +757,7 @@ export class CenterCreateComponent implements OnInit {
     body.dateFormat = this.fmt.df();
     body.active = body.active || false;
     this.api.post(['centers'], body).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewcenter/' + data.resourceId),
+      next: (data: any) => this.nav.go('/viewcenter/' + data.resourceId),
       error: () => undefined,
     });
   }
@@ -778,9 +778,9 @@ export class CenterCreateComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewcenter/' + centerId()">{{ 'label.anchor.viewcenter' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.editcenter' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + centerId()">{{ 'label.anchor.viewcenter' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.editcenter' | translate }}</li>
       </ul>
       <mifos-api-validate />
       <div class="card">
@@ -790,10 +790,10 @@ export class CenterCreateComponent implements OnInit {
           </div>
           <div>
             @if (managecode() == '2') {
-              <form #f="ngForm" name="editcenterform" novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
+              <form #f="ngForm" name="editcenterform" novalidate="" (submit)="$event.preventDefault()">
                 <fieldset>
-                  <div class="form-group">
-                    <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
                       <input ng-model="formData.name" type="text" id="name" name="name" [attr.placeholder]="edit()?.name" [(ngModel)]="formData.name" class="form-control" required />
                     </div>
@@ -801,10 +801,10 @@ export class CenterCreateComponent implements OnInit {
                       <mifos-form-validate [control]="f.controls['name']" [submitted]="false" />
                     </div>
                   </div>
-                  <div class="form-group info">
-                    <label class="control-label col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
+                  <div class="row mb-3 info">
+                    <label class="col-form-label text-sm-end col-sm-2" for="staffId">{{ 'label.input.staff' | translate }}</label>
                     <div class="col-sm-3">
-                      <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                      <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-select">
                         <option [ngValue]="null">{{ 'label.selectstaff' | translate }}</option>
                         @for (s of staffs(); track s.id) {
                           <option [ngValue]="s.id">{{ s.displayName }}</option>
@@ -812,37 +812,37 @@ export class CenterCreateComponent implements OnInit {
                       </select>
                     </div>
                   </div>
-                  <div class="form-group">
-                    <label class="control-label col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2" for="externalid">{{ 'label.input.externalid' | translate }}</label>
                     <div class="col-sm-3">
                       <input ng-model="formData.externalId" type="text" id="externalId" [attr.name]="'externalId'" [name]="'externalId'" [(ngModel)]="formData.externalId" class="form-control" />
                     </div>
                   </div>
-                  <div [class.ng-hide]="edit()?.status?.value === 'Pending'" class="form-group">
-                    <label class="control-label col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
+                  <div [class.ng-hide]="edit()?.status?.value === 'Pending'" class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.activationdate' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
                       <input ng-model="first.date" id="activationDate" type="text" mifosDatePop [attr.name]="'activationDate'" [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="min2000" [maxDate]="restrictDate"
                         class="form-control" readonly />
                     </div>
                   </div>
-                  <div class="col-md-offset-2 paddedleft120">
-                    <a [attr.href]="'#/viewcenter/' + (edit()?.id ?? '')" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                  <div class="offset-md-2 paddedleft120">
+                    <a [attr.href]="'#/viewcenter/' + (edit()?.id ?? '')" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                     <button type="button" class="btn btn-primary" (click)="updateGroup()" [mifosHasPermission]="'UPDATE_CENTER'">{{ 'label.button.save' | translate }}</button>
                   </div>
                 </fieldset>
               </form>
             }
             @if (managecode() == '1') {
-              <form class="form-horizontal" (submit)="$event.preventDefault()">
-                <div class="form-group">
-                  <label class="control-label col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
+              <form (submit)="$event.preventDefault()">
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input ng-model="first.date" class="form-control" type="text" mifosDatePop [attr.name]="'activationDate'" [name]="'activationDate'" [(ngModel)]="first.date" [minDate]="mindate()" [maxDate]="restrictDate" />
                   </div>
                 </div>
-                <div class="form-group">
-                  <div class="col-sm-3 col-md-offset-2">
-                    <a id="cancel" [attr.href]="'#/viewgroup/' + (edit()?.id ?? '')" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+                <div class="row mb-3">
+                  <div class="col-sm-3 offset-md-2">
+                    <a id="cancel" [attr.href]="'#/viewgroup/' + (edit()?.id ?? '')" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                     <button id="save" type="button" class="btn btn-primary" (click)="activate()" [mifosHasPermission]="'ACTIVATE_CENTER'">
                       <i class="fa fa-check-sign "></i>{{ 'label.button.activate' | translate }}
                     </button>
@@ -860,7 +860,7 @@ export class CenterEditComponent implements OnInit {
   readonly centerId = input.required<string>();
   readonly managecode = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly eq = eq;
@@ -894,7 +894,7 @@ export class CenterEditComponent implements OnInit {
     body.locale = this.fmt.locale();
     body.dateFormat = this.fmt.df();
     this.api.put(['centers', this.centerId()], body).subscribe({
-      next: () => this.bridge.navigate('/viewcenter/' + this.centerId()),
+      next: () => this.nav.go('/viewcenter/' + this.centerId()),
       error: () => undefined,
     });
   }
@@ -902,7 +902,7 @@ export class CenterEditComponent implements OnInit {
   activate(): void {
     const body = { activationDate: this.fmt.date(this.first.date), locale: this.fmt.locale(), dateFormat: this.fmt.df() };
     this.api.post(['centers', this.centerId()], body, { command: 'activate' }).subscribe({
-      next: () => this.bridge.navigate('/viewcenter/' + this.centerId()),
+      next: () => this.nav.go('/viewcenter/' + this.centerId()),
       error: () => undefined,
     });
   }
@@ -922,9 +922,9 @@ export class CenterEditComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewcenter/' + centerId()">{{ 'label.anchor.viewcenter' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.managegroups' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + centerId()">{{ 'label.anchor.viewcenter' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.managegroups' | translate }}</li>
       </ul>
       <mifos-api-validate />
       <ng-template #deleteTpl let-d="dismiss">
@@ -940,13 +940,13 @@ export class CenterEditComponent implements OnInit {
       </ng-template>
       <div class="card">
         <div class="content">
-          <form name="managegroupmembers" class="form-horizontal" (submit)="$event.preventDefault()">
-            <fieldset>
-              <div class="row">
+          <form name="managegroupmembers" (submit)="$event.preventDefault()">
+            <fieldset class="row mx-0">
+              <div class="row px-0">
                 <div class="col-md-7">
                   <legend>{{ 'label.heading.associatenewgroups' | translate }}</legend>
-                  <div class="form-group">
-                    <label class="control-label col-sm-4">{{ 'label.input.searchforgroup' | translate }}</label>
+                  <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-4">{{ 'label.input.searchforgroup' | translate }}</label>
                     <div class="col-sm-4 col-md-4">
                       <mifos-typeahead #box inputId="expert" inputClass="col-md-4 form-control" labelKey="name" [minLength]="1" [source]="groupsOptions"
                         (valueChange)="available.set($event)" (selectItem)="group.set($event)" />
@@ -958,8 +958,8 @@ export class CenterEditComponent implements OnInit {
                       </button>
                     </div>
                   </div>
-                  <div class="form-group">
-                    <div [class.ng-hide]="!available()" class="col-md-6 col-md-offset-1">
+                  <div class="row mb-3">
+                    <div [class.ng-hide]="!available()" class="col-md-6 offset-md-1">
                       <p>{{ 'label.heading.groupdetails' | translate }}</p>
                       <table class="table">
                         <tbody><tr>
@@ -981,7 +981,7 @@ export class CenterEditComponent implements OnInit {
                 <div class="col-md-5">
                   <legend>{{ 'label.heading.centermembers' | translate }}</legend>
                   @for (g of groups(); track $index; let i = $index) {
-                    <div class="form-group">
+                    <div class="row mb-3">
                       <div class="col-sm-6 col-md-6">
                         <input disabled="" class="form-control input-xxlarge" [attr.placeholder]="g.name + ' (Id: ' + g.id + ')'" type="text" />
                       </div>
@@ -992,9 +992,9 @@ export class CenterEditComponent implements OnInit {
                   }
                 </div>
               </div>
-              <div class="col-sm-3 col-md-offset-5">
+              <div class="col-sm-3 offset-md-5">
                 <br />
-                <a id="cancel" [attr.href]="'#/viewcenter/' + centerId()" class="btn btn-default"> <i class="fa fa-double-angle-left"></i>{{ 'label.button.back' | translate }}</a>
+                <a id="cancel" [attr.href]="'#/viewcenter/' + centerId()" class="btn btn-outline-secondary"> <i class="fa fa-double-angle-left"></i>{{ 'label.button.back' | translate }}</a>
               </div>
             </fieldset>
           </form>

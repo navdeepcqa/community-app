@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, injec
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
@@ -49,14 +49,14 @@ export const TELLER_STATUSES = [
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.tellers' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.tellers' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="toolbar">
             <div class="row">
-              <div class="col-md-6">
+              <div class="col-md-6 row mx-0">
                 <input
                   [ngModel]="filterText()"
                   (ngModelChange)="filterText.set($event); page.set(1)"
@@ -67,7 +67,7 @@ export const TELLER_STATUSES = [
                 />
               </div>
               <div class="col-md-6">
-                <div class="pull-right">
+                <div class="float-end">
                   <a href="#/createTeller" class="btn btn-primary" [mifosHasPermission]="'CREATE_TELLER'"
                     ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createteller' | translate }}</a
                   >
@@ -124,7 +124,7 @@ export const TELLER_STATUSES = [
 })
 export class TellerListComponent implements OnInit {
   private readonly api = inject(CashMgmtApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly perPage = 15;
   readonly tellers = signal<Teller[]>([]);
@@ -140,18 +140,18 @@ export class TellerListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewtellers/' + id);
+    this.nav.go('/viewtellers/' + id);
   }
 
   routeToCashiers(id: number): void {
-    this.bridge.navigate('/tellers/' + id + '/cashiers/');
+    this.nav.go('/tellers/' + id + '/cashiers');
   }
 
   routeToDelete(id: number): void {
     this.api.deleteTeller(id).subscribe({
       next: () => {
         this.api.tellers().subscribe((d) => this.tellers.set(d));
-        this.bridge.navigate('/tellers');
+        this.nav.go('/tellers');
       },
       error: () => undefined,
     });
@@ -169,15 +169,15 @@ export class TellerListComponent implements OnInit {
     @let teller = data();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
-        <li class="active">{{ teller?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ teller?.name }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="toolbar">
             <h4>{{ teller?.name }}</h4>
-            <div class="pull-right">
+            <div class="float-end">
               <div class="btn-group">
                 <a [attr.href]="'#/editteller/' + (teller?.id ?? '')" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TELLER'"
                   ><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.edit' | translate }}</a
@@ -246,20 +246,20 @@ export class TellerViewComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
-        <li class="active">{{ (isEdit() ? 'label.anchor.editteller' : 'label.anchor.createTeller') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/tellers">{{ 'label.anchor.tellers' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ (isEdit() ? 'label.anchor.editteller' : 'label.anchor.createTeller') | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
-          <form [attr.name]="isEdit() ? 'edittellerform' : 'createtellerform'" novalidate="" class="form-horizontal" [formGroup]="form" (ngSubmit)="submit()">
+          <form [attr.name]="isEdit() ? 'edittellerform' : 'createtellerform'" novalidate="" [formGroup]="form" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
               @if (!isEdit()) {
                 <legend>{{ 'label.heading.cashmgmt.createTeller' | translate }}</legend>
               }
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="name"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="name"
                   >{{ 'label.input.teller.name' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -269,15 +269,15 @@ export class TellerViewComponent implements OnInit {
                   <mifos-form-validate [control]="form.controls.name" [submitted]="attempted()" />
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="officeId"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="officeId"
                   >{{ 'label.input.teller.office' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
                   @if (isEdit()) {
                     {{ officeName() }}
                   } @else {
-                    <select ng-model="formData.officeId" id="officeId" class="form-control" formControlName="officeId" chosen="offices()" [mifosChosen]="offices()">
+                    <select ng-model="formData.officeId" id="officeId" class="form-select" formControlName="officeId" chosen="offices()" [mifosChosen]="offices()">
                       @for (office of offices(); track office.id) {
                         <option [ngValue]="office.id">{{ office.name }}</option>
                       }
@@ -285,8 +285,8 @@ export class TellerViewComponent implements OnInit {
                   }
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="description">{{ 'label.input.teller.description' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="description">{{ 'label.input.teller.description' | translate }}</label>
                 <div class="col-sm-3">
                   @if (isEdit()) {
                     <input ng-model="formData.description" id="description" type="text" name="description" formControlName="description" class="form-control" />
@@ -295,8 +295,8 @@ export class TellerViewComponent implements OnInit {
                   }
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="startDate"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="startDate"
                   >{{ 'label.input.teller.startDate' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -308,18 +308,18 @@ export class TellerViewComponent implements OnInit {
                   </div>
                 }
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="endDate">{{ 'label.input.teller.endDate' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="endDate">{{ 'label.input.teller.endDate' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.endDate" id="endDate" type="text" mifosDatePop formControlName="endDate" class="form-control" />
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="usage"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="usage"
                   >{{ 'label.input.teller.status' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
-                  <select ng-model="formData.status" id="usage" name="usage" formControlName="status" class="form-control">
+                  <select ng-model="formData.status" id="usage" name="usage" formControlName="status" class="form-select">
                     @if (form.controls.status.value === null) {
                       <option [ngValue]="null" legacyUnknown></option>
                     }
@@ -329,9 +329,9 @@ export class TellerViewComponent implements OnInit {
                   </select>
                 </div>
               </div>
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a id="cancel" href="#/tellers">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_TELLER'">
                   {{ 'label.button.save' | translate }}
@@ -348,7 +348,7 @@ export class TellerEditComponent implements OnInit {
   readonly tellerId = input<string | number | null>(null);
   private readonly api = inject(CashMgmtApi);
   private readonly lookups = inject(OrgLookupsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly statuses = TELLER_STATUSES;
   readonly today = new Date();
@@ -409,6 +409,6 @@ export class TellerEditComponent implements OnInit {
       endDate: this.fmt.date(v.endDate),
     });
     const request = this.isEdit() ? this.api.updateTeller(this.tellerId()!, body) : this.api.createTeller(body);
-    request.subscribe({ next: (d) => this.bridge.navigate('/viewtellers/' + d.resourceId), error: () => undefined });
+    request.subscribe({ next: (d) => this.nav.go('/viewtellers/' + d.resourceId), error: () => undefined });
   }
 }

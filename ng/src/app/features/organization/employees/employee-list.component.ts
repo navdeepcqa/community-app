@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { StatusLookupPipe, fieldContains, useSearchCriteria } from '../org-shared';
@@ -24,8 +24,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.manageemployees' | translate }}&nbsp;&nbsp;</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.manageemployees' | translate }}&nbsp;&nbsp;</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -43,7 +43,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
                 />
               </div>
               <div class="col-md-6">
-                <div class="pull-right">
+                <div class="float-end">
                   <a href="#/createemployee" class="btn btn-primary" [mifosHasPermission]="'CREATE_STAFF'"
                     ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createemployee' | translate }}</a
                   >
@@ -55,7 +55,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
             </div>
             <br />
             <div class="row">
-              <div class="pull-right">
+              <div class="float-end row mx-0 px-0 ms-auto">
                 <div class="col-md-12">
                   <form>
                     <input
@@ -121,9 +121,9 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
 })
 export class EmployeeListComponent implements OnInit {
   private readonly api = inject(EmployeesApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly criteria = useSearchCriteria(() => this.host.nativeElement, 'employees');
+  private readonly criteria = useSearchCriteria('employees');
 
   readonly perPage = 15;
   readonly employees = signal<Employee[]>([]);
@@ -159,6 +159,6 @@ export class EmployeeListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewemployee/' + id);
+    this.nav.go('/viewemployee/' + id);
   }
 }

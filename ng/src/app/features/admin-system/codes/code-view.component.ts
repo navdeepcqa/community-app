@@ -1,7 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, Input, viewChild } from '@angular/core';
-import { LegacyModalService } from '../legacy-modal';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { Code, CodeValue, CodeValueForm, CodesApi } from './codes.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
+
+interface ConfirmDialog {
+  delete(): void;
+  cancel(): void;
+}
 
 /** Route `#/viewcode/:id` (S3-R013). Port of views/system/viewcode.html + ViewCodeController.js. */
 @Component({
@@ -9,30 +15,34 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './code-view.component.html',
 })
-export class CodeViewComponent extends LegacyScreen implements OnInit {
-  /** Route `:id` (`$routeParams.id`). */
+export class CodeViewComponent implements OnInit {
+  /** Route `:id`. */
   @Input() id?: string;
-  private readonly modal = inject(LegacyModalService);
-  private readonly deleteCodeTpl = viewChild.required<TemplateRef<Any>>('tpl_deletecode');
-  private readonly deleteCodeValueTpl = viewChild.required<TemplateRef<Any>>('tpl_deletecodevalue');
+  private readonly api = inject(CodesApi);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
+  private readonly deleteCodeTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletecode');
+  private readonly deleteCodeValueTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletecodevalue');
 
-  codevalues: Any[] = [];
-  formData: Any[] = [];
-  newcode: Any = {};
-  codename: Any = {};
-  code: Any;
+  codevalues: CodeValue[] = [];
+  /** Edit buffers per code value id. */
+  formData: Record<number, CodeValueForm> = {};
+  newcode: { edit?: boolean } = {};
+  codename: { name?: string } = {};
+  code: Code | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.codeResources.get({ codeId: this.id }).subscribe((data: Any) => {
+    this.api.get(this.id).subscribe((data) => {
       this.code = data;
       this.codename.name = data.name;
     });
-    this.resourceFactory.codeValueResource.getAllCodeValues({ codeId: this.id }).subscribe((data: Any) => {
+    this.api.values(this.id).subscribe((data) => {
       this.codevalues = data;
-      // AngularJS created `formData[id]` lazily when a hidden edit input was bound; Angular needs the object up front.
+      // AngularJS created `formData[id]` lazily when a hidden edit input was bound; the template needs it up front.
       for (const cv of data) {
         this.formData[cv.id] ??= {};
       }
@@ -43,45 +53,43 @@ export class CodeViewComponent extends LegacyScreen implements OnInit {
     const ref = this.modal.open(this.deleteCodeTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.codeResources.delete({ codeId: this.id }, {}).subscribe(() => {
+          this.api.delete(this.id).subscribe(() => {
             ref.close('delete');
-            this.location.path('/codes');
+            this.nav.go('/codes');
           }),
         cancel: () => ref.dismiss('cancel'),
       },
     });
   }
 
-  showEdit(id: number, name: string, description: string, position: number, cv: Any, isActive: boolean): void {
+  showEdit(id: number, name: string, description: string | undefined, position: number | undefined, cv: CodeValue, isActive: boolean | undefined): void {
     this.formData[id] = { name, description, position, isActive };
     cv.edit = !cv.edit;
   }
 
-  editCodeValue(id: number, cv: Any): void {
-    this.resourceFactory.codeValueResource
-      .update({ codeId: this.id, codevalueId: id }, this.formData[id])
-      .subscribe(() => {
-        cv.edit = !cv.edit;
-        this.bridge.reloadRoute();
-      });
+  editCodeValue(id: number, cv: CodeValue): void {
+    this.api.updateValue(this.id, id, this.formData[id]).subscribe(() => {
+      cv.edit = !cv.edit;
+      this.nav.reload();
+    });
   }
 
   showEditCode(_cancel?: number): void {
     this.newcode.edit = !this.newcode.edit;
-    this.codename.name = this.code.name;
+    this.codename.name = this.code?.name;
   }
 
   updateCode(): void {
-    this.resourceFactory.codeResources.update({ codeId: this.id }, this.codename).subscribe(() => this.bridge.reloadRoute());
+    this.api.update(this.id, this.codename).subscribe(() => this.nav.reload());
   }
 
   deleteCodeValue(cvid: number): void {
     const ref = this.modal.open(this.deleteCodeValueTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.codeValueResource.delete({ codeId: this.id, codevalueId: cvid }, {}).subscribe(() => {
+          this.api.deleteValue(this.id, cvid).subscribe(() => {
             ref.close('delete');
-            this.bridge.reloadRoute();
+            this.nav.reload();
           }),
         cancel: () => ref.dismiss('cancel'),
       },

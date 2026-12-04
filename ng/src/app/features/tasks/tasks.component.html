@@ -1,6 +1,6 @@
 <div class="content-container">
   <ul class="breadcrumb">
-    <li class="active">{{ 'label.anchor.tasks' | translate }}</li>
+    <li class="active breadcrumb-item">{{ 'label.anchor.tasks' | translate }}</li>
   </ul>
   <div class="card">
     <div class="content">
@@ -20,16 +20,16 @@
                     <tr>
                       <th>
                         <div class="form-inline">
-                          <div class="form-group">
+                          <div class="mb-3">
                             <span class="input-append grpinputicons">
                               <input #userInput autocomplete="off" type="text" class="form-control"
                                 [attr.placeholder]="'label.input.searchbyuser' | translate"
                                 [mifosTypeahead]="appUsers()" [itemLabel]="userLabel" (selectItem)="viewUser($event)" />
-                              <button type="button" (click)="isCollapsed.set(!isCollapsed())" class="btn control btn-default"><i class="fa fa-chevron-down"></i></button>
+                              <button type="button" (click)="isCollapsed.set(!isCollapsed())" class="btn control btn-outline-secondary"><i class="fa fa-chevron-down"></i></button>
                               <button type="button" (click)="search()" class="btn btn-primary control"><i class="fa fa-search icon-white"></i></button>
                             </span>
                           </div>
-                          <div class="form-group">
+                          <div class="mb-3">
                             <span>
                               <button type="button" class="btn btn-success" (click)="approveOrRejectChecker('approve')"><i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.approve' | translate }}</button>
                               <button type="button" class="btn btn-danger" (click)="deleteChecker()"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}</button>
@@ -43,37 +43,37 @@
                 </table>
               </div>
               <div [mifosCollapse]="isCollapsed()" class="blockoverlay" style="overflow-y: scroll">
-                <div class="form-group">
+                <div class="mb-3">
                   <input type="text" mifosDatePop [formControl]="dateFrom" class="form-control" [attr.placeholder]="'label.input.fromdate' | translate" />
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <div>
                     <input type="text" mifosDatePop [formControl]="dateTo" class="form-control" [attr.placeholder]="'label.input.todate' | translate" />
                   </div>
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <div>
-                    <select class="form-control" (change)="setFormData('action', $event)">
+                    <select class="form-select" (change)="setFormData('action', $event)">
                       <option value="">{{ 'label.all' | translate }}</option>
-                      <option value="">--{{ 'label.selectaction' | translate }}--</option>
+                      <option value="" [selected]="true">--{{ 'label.selectaction' | translate }}--</option>
                       @for (action of checkerTemplate()?.['actionNames'] ?? []; track $index) {
                         <option [value]="action">{{ action }}</option>
                       }
                     </select>
                   </div>
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <div>
-                    <select class="form-control" (change)="setFormData('entity', $event)">
+                    <select class="form-select" (change)="setFormData('entity', $event)">
                       <option value="">{{ 'label.all' | translate }}</option>
-                      <option value="">--{{ 'label.selectaction' | translate }}--</option>
+                      <option value="" [selected]="true">--{{ 'label.selectaction' | translate }}--</option>
                       @for (entity of checkerTemplate()?.['entityNames'] ?? []; track $index) {
                         <option [value]="entity">{{ entity }}</option>
                       }
                     </select>
                   </div>
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <div>
                     <input type="text" class="form-control" [attr.placeholder]="'label.input.resourceid' | translate" (input)="setFormData('resourceId', $event)" />
                   </div>
@@ -125,7 +125,7 @@
                   <thead>
                     <tr>
                       <th>
-                        <input [value]="filterText()" (input)="filterText.set($any($event.target).value)" type="text" class="input-sm form-control"
+                        <input [value]="filterText()" (input)="filterText.set($any($event.target).value)" type="text" class="form-control-sm form-control"
                           [attr.placeholder]="'label.input.filterbyname' | translate" />
                       </th>
                       <th>
@@ -183,7 +183,7 @@
                   <thead>
                     <tr>
                       <th>
-                        <input [value]="filterText1()" (input)="filterText1.set($any($event.target).value)" type="text" class="input-sm form-control"
+                        <input [value]="filterText1()" (input)="filterText1.set($any($event.target).value)" type="text" class="form-control-sm form-control"
                           [attr.placeholder]="'label.input.filterbyname' | translate" />
                       </th>
                       <th>
@@ -220,7 +220,7 @@
                                 <td><input type="checkbox" [checked]="loanTemplate[loan['id']]" (change)="check(loanTemplate, loan['id'], $event)" /></td>
                                 <td class="pointer"><a [attr.href]="'#/viewclient/' + loan['clientId']">{{ loan['clientName'] }}</a></td>
                                 <td class="pointer"><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['loanProductName'] }}({{ loan['accountNo'] }})</a></td>
-                                <td class="pointer">{{ loan['principal'] | ngNumber }}</td>
+                                <td class="pointer">{{ loan['principal'] | fmtNumber }}</td>
                                 <td class="pointer">{{ loan['loanPurposeName'] }}</td>
                               </tr>
                             }
@@ -243,7 +243,7 @@
                   <thead>
                     <tr>
                       <th>
-                        <input [value]="filterText2()" (input)="filterText2.set($any($event.target).value)" type="text" class="input-sm form-control"
+                        <input [value]="filterText2()" (input)="filterText2.set($any($event.target).value)" type="text" class="form-control-sm form-control"
                           [attr.placeholder]="'label.input.filterbyname' | translate" />
                       </th>
                       <th>
@@ -273,7 +273,7 @@
                         <td><a [attr.href]="'#/viewclient/' + loan['clientId']">{{ loan['clientName'] }}</a></td>
                         <td><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['accountNo'] }}</a></td>
                         <td><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['loanProductName'] }}</a></td>
-                        <td>{{ loan['principal'] | ngNumber }}</td>
+                        <td>{{ loan['principal'] | fmtNumber }}</td>
                       </tr>
                     }
                   </tbody>
@@ -291,7 +291,7 @@
                   <thead>
                     <tr>
                       <th>
-                        <input [value]="filterText2()" (input)="filterText2.set($any($event.target).value)" type="text" class="input-sm form-control"
+                        <input [value]="filterText2()" (input)="filterText2.set($any($event.target).value)" type="text" class="form-control-sm form-control"
                           [attr.placeholder]="'label.input.filterbyname' | translate" />
                       </th>
                       <th>

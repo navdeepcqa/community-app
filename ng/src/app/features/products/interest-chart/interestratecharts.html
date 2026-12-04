@@ -1,28 +1,28 @@
 <div class="content-container">
     
         <ul class="breadcrumb">
-            <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a> </li>
-            <li><a href="{{ '#/' + s.productsLink }}">{{ ('label.anchor.' + s.productsLink) | translate }}</a></li>
-            <li><a href="#/{{ s.viewProductLink }}/{{ s.productId }}">{{ s.productName }}</a> </li>
-            <li class="active">{{ ('label.anchor.interestratecharts') | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a> </li>
+            <li class="breadcrumb-item"><a href="{{ '#/' + productsLink }}">{{ ('label.anchor.' + productsLink) | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/{{ viewProductLink }}/{{ productId() }}">{{ productName() }}</a> </li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.interestratecharts') | translate }}</li>
         </ul>
-    <div class="card well">
-        <div class="pull-right">
-            <a href="#/createinterestratechart/{{ s.productId }}/{{ s.productName }}/{{ s.productType }}" class="btn btn-primary"><i class="fa fa-plus "></i>{{ ('label.button.createinterestratechart') | translate }}</a>
+    <div class="card card-body mb-4">
+        <div class="float-end">
+            <a href="#/createinterestratechart/{{ productId() }}/{{ productName() }}/{{ productType() }}" class="btn btn-primary"><i class="fa fa-plus "></i>{{ ('label.button.createinterestratechart') | translate }}</a>
         </div>
     
 
     <div class="row-fluid">
         <legend>{{ ('label.heading.interestratecharts') | translate }}</legend>
 
-        <div *ngFor="let chart of (s.charts) | ngjs:'orderBy':'fromDate':!s.reverse; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
-            <span>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (chart?.fromDate) | ngjs:'DateFormat' }}</span>
-            &nbsp;&nbsp;<span>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (chart?.endDate) | ngjs:'DateFormat' }}
+        <div *ngFor="let chart of (charts) | fmtOrderBy:'fromDate':true; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+            <span>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (chart?.fromDate) | userDate }}</span>
+            &nbsp;&nbsp;<span>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (chart?.endDate) | userDate }}
     </span>
 
-            <div class="pull-right">
+            <div class="float-end">
                 <div class="btn-group">
-                    <a href="#/editinterestratecharts/{{ chart?.id }}/{{ s.productId }}/{{ s.productName }}/{{ s.productType }}" class="btn btn-primary"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
+                    <a href="#/editinterestratecharts/{{ chart?.id }}/{{ productId() }}/{{ productName() }}/{{ productType() }}" class="btn btn-primary"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
                 </div>
             </div>
             <table width="98%" class="table table-bordered">
@@ -36,21 +36,21 @@
                 </tr>
                 <tr *ngFor="let chartSlab of chart?.chartSlabs; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                     <td [class.ng-hide]="!(chart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
-                    <td [class.ng-hide]="!(chartSlab?.fromPeriod != undefined)">{{ chartSlab?.fromPeriod }} - {{ chartSlab?.toPeriod }} {{ chartSlab?.periodType?.value }}</td>
+                    <td [class.ng-hide]="!(chartSlab?.fromPeriod != undefined)">{{ chartSlab?.fromPeriod }} - {{ chartSlab?.toPeriod }} {{ optionValue(chartSlab?.periodType) }}</td>
                     <td [class.ng-hide]="!(chartSlab?.fromPeriod == undefined)">&nbsp;</td>
                     <td [class.ng-hide]="!(!chart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
                     <td [class.ng-hide]="!(!chart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom == undefined)">&nbsp;</td>
                     <td>{{ chartSlab?.annualInterestRate }}</td>
                     <td>{{ chartSlab?.description }}</td>
                     <td>
-                        <a (click)="s.incentives?.($index,$index); null"><i class=""></i>{{ ('label.incentive.row') | translate }}</a>
+                        <a (click)="incentives($index,$index); null"><i class=""></i>{{ ('label.incentive.row') | translate }}</a>
                     </td>
                 </tr>
             </tbody></table>
             <hr />
 
         </div>
-        <ng-template mifosModalTemplate="incentive.html" let-m>
+        <ng-template #incentive let-m>
             <div class="modal-header silver">
                 <h3 class="bolder">{{ ('label.heading.incentives') | translate }}</h3>
                 <h3 class="bolder">{{ ('label.heading.customerattributes') | translate }}</h3>

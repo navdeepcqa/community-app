@@ -52,14 +52,14 @@ describe('UI Bootstrap accordion look-alike', () => {
   })
   class Host {}
 
-  it('renders the group closed (panel-collapse collapse), opening on click', () => {
+  it('renders the group closed (collapse), opening on click (collapse show)', () => {
     const f = TestBed.createComponent(Host);
     f.detectChanges();
-    const panel = f.nativeElement.querySelector('.panel-group .panel.panel-default .panel-collapse') as HTMLElement;
-    expect(panel.classList.contains('in')).toBe(false);
+    const panel = f.nativeElement.querySelector('.accordion .card.border .panel-collapse') as HTMLElement;
+    expect(panel.classList.contains('show')).toBe(false);
     (f.nativeElement.querySelector('a.accordion-toggle') as HTMLElement).click();
     f.detectChanges();
-    expect(panel.classList.contains('in')).toBe(true);
+    expect(panel.classList.contains('show')).toBe(true);
   });
 });
 

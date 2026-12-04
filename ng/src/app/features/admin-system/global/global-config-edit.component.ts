@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { GlobalConfigApi } from './global.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/configurations/:configId/editconfig` (S3-R042). Port of views/administration/editGlobalConfiguration.html + EditConfigurationController.js. */
 @Component({
@@ -8,26 +9,25 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './global-config-edit.component.html',
 })
-export class GlobalConfigEditComponent extends LegacyScreen implements OnInit {
+export class GlobalConfigEditComponent implements OnInit {
   @Input() configId?: string;
-  formData: Any;
+  private readonly api = inject(GlobalConfigApi);
+  private readonly nav = inject(NavigationService);
+  formData: { value?: number; stringValue?: string } = {};
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.configurationResource.get({ id: this.configId }).subscribe((data: Any) => {
-      this.formData = { value: data.value, stringValue: data.stringValue };
-    });
+    this.api.get(this.configId).subscribe((data) => (this.formData = { value: data.value, stringValue: data.stringValue }));
   }
 
   cancel(): void {
-    this.location.path('/global');
+    this.nav.go('/global');
   }
 
   submit(): void {
-    this.resourceFactory.configurationResource
-      .update({ resourceType: 'configurations', id: this.configId }, this.formData)
-      .subscribe(() => this.location.path('/global'));
+    this.api.updateValue(this.configId, this.formData).subscribe(() => this.nav.go('/global'));
   }
 }

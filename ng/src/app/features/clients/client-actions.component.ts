@@ -4,12 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { API_VERSION_PATH } from '../../core/api-config';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PrettifyDataTableColumnPipe } from '../../shared/pipes';
+import { UserDatePipe } from '../../shared/format/format.pipes';
 import { useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
@@ -17,6 +17,7 @@ import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.direc
 import { S5Api, toParams } from './s5.api';
 import { quiet } from './s5-shared';
 import { fieldType, updateColumnHeaders } from './s5-forms';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -188,13 +189,13 @@ export const ACTIONS: Record<string, ActionConfig> = {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe, UserDatePipe],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ cfg().breadcrumbName | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ cfg().breadcrumbName | translate }}</li>
       </ul>
       <div class="wiz-container">
         <div class="row ">
@@ -219,7 +220,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
         <div class="row ">
           <div class="steps col-md-12">
             <div class="step" [class.current]="steps()[0].selected" [class.done]="steps()[0].completed" [class.ng-hide]="!steps()[0].selected">
-              <form name="clientactionform" novalidate="" class="card form-horizontal well" (submit)="$event.preventDefault()">
+              <form name="clientactionform" novalidate="" class="card card-body mb-4" (submit)="$event.preventDefault()">
                 <div [class.ng-hide]="!(submittedDatatables().length > 0)" class="alert alert-success" role="alert">
                   @for (table of submittedDatatables(); track $index) {
                     <span><i class="fa fa-check"></i>Entry in \` {{ table }} \` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br /></span>
@@ -276,7 +277,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!showTransferDate()">
                   <label class="control-label col-sm-2">{{ 'label.heading.transfer.date' | translate }}</label>
                   <div class="col-sm-5">
-                    <label class="control-label">{{ transferDate() }}</label>
+                    <label class="control-label">{{ transferDate() | userDate }}</label>
                   </div>
                 </div>
                 <div class="form-group" [class.ng-hide]="!cfg().showNoteField">
@@ -397,7 +398,7 @@ export class ClientActionsComponent implements OnInit {
   readonly staffId = input<string | null>(null);
 
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -472,11 +473,13 @@ export class ClientActionsComponent implements OnInit {
       });
     }
     if (cfg.transferDate) {
-      // Legacy `$resource` always yields a (truthy) Resource object here, which the DateFormat filter turns into an
-      // Invalid Date and AngularJS interpolates as "null" — so the row always shows "null" once the call succeeds.
-      this.api.get(['clients', id, 'transferproposaldate']).pipe(quiet()).subscribe(() => {
-        this.transferDate.set('null');
-        this.showTransferDate.set(true);
+      // The original always showed the row with the text "null" (its `$resource` result was a truthy object even for an
+      // empty response); the row now shows the proposed date, and only when Fineract returns one.
+      this.api.get(['clients', id, 'transferproposaldate']).pipe(quiet()).subscribe((date) => {
+        if (date) {
+          this.transferDate.set(date);
+          this.showTransferDate.set(true);
+        }
       });
     }
   }
@@ -519,7 +522,7 @@ export class ClientActionsComponent implements OnInit {
   }
 
   cancel(): void {
-    this.bridge.navigate('/viewclient/' + this.clientId());
+    this.nav.go('/viewclient/' + this.clientId());
   }
 
   private submitDatatable(): void {
@@ -569,7 +572,7 @@ export class ClientActionsComponent implements OnInit {
     if (!cfg.command) {
       return;
     }
-    const done = (data: any) => this.bridge.navigate('/viewclient/' + data.clientId);
+    const done = (data: any) => this.nav.go('/viewclient/' + data.clientId);
     if (this.action() === 'unassignstaff') {
       this.api.post(['clients', id], { staffId: this.staffId() ?? undefined }, { command: 'unassignstaff' }).subscribe({ next: done, error: () => undefined });
       return;
@@ -598,39 +601,39 @@ export class ClientActionsComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.transferclient' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.transferclient' | translate }}</li>
       </ul>
       <mifos-api-validate />
-      <form class="card form-horizontal well" (ngSubmit)="submit()">
+      <form class="card card-body mb-4" (ngSubmit)="submit()">
         <br />
         <fieldset>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}:<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.office' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.destinationOfficeId" mifosNgOptions [compareWith]="eq" id="destinationOfficeId" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-control">
+              <select ng-model="formData.destinationOfficeId" mifosNgOptions [compareWith]="eq" id="destinationOfficeId" [name]="'destinationOfficeId'" [(ngModel)]="formData.destinationOfficeId" class="form-select">
                 @for (office of offices(); track office.id) {
                   <option [ngValue]="office.id">{{ office.name }}</option>
                 }
               </select>
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.transfer.date' | translate }}:<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.transfer.date' | translate }}:<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="formData.transferDate" id="transferDate" type="text" name="transferDate" mifosDatePop class="form-control paddedbottom10 paddedtop" [(ngModel)]="formData.transferDate"
                 [minDate]="min2000" [maxDate]="restrictDate" autocomplete="off" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.notes' | translate }}:</label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.notes' | translate }}:</label>
             <div class="col-sm-3">
               <textarea ng-model="formData.note" class="form-control" [attr.name]="'note'" [name]="'note'" [(ngModel)]="formData.note"></textarea>
             </div>
           </div>
-          <div class="col-md-offset-3">
-            <a [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+          <div class="offset-md-3">
+            <a [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
             <button id="save" type="submit" [mifosHasPermission]="'PROPOSETRANSFER_CLIENT'" class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
           </div>
         </fieldset>
@@ -641,7 +644,7 @@ export class ClientActionsComponent implements OnInit {
 export class ClientTransferComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -663,7 +666,7 @@ export class ClientTransferComponent implements OnInit {
     body.dateFormat = this.fmt.df();
     body.transferDate = this.fmt.date(body.transferDate);
     this.api.post(['clients', this.clientId()], body, { command: 'proposeTransfer' }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -683,9 +686,9 @@ export class ClientTransferComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.clientscreenreport' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.clientscreenreport' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">

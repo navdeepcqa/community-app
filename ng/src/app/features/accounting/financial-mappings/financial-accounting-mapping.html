@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.financialactivity.accountmappings') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.financialactivity.accountmappings') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -12,7 +12,7 @@
             <div class="row">
                 <div class="col-md-6"></div>
                 <div class="col-md-6">
-                    <a href="#/addfinancialmapping" class="pull-right btn btn-primary" [mifosHasPermission]="'CREATE_FINANCIALACTIVITYACCOUNT'">
+                    <a href="#/addfinancialmapping" class="float-end btn btn-primary" [mifosHasPermission]="'CREATE_FINANCIALACTIVITYACCOUNT'">
                         <i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.define.new.financial.mapping') | translate }}</a>
                 </div>
             </div>
@@ -25,9 +25,9 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr *ngFor="let mapping of s.mappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                    <td class="pointer" (click)="s.routeTo?.(mapping.id); null">{{ (mapping?.financialActivityData?.name) | translate }}</td>
-                    <td class="pointer" (click)="s.routeTo?.(mapping.id); null">{{ mapping?.glAccountData?.name }}({{ mapping?.glAccountData?.glCode }})</td>
+                <tr *ngFor="let mapping of mappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                    <td class="pointer" (click)="routeTo(mapping.id); null">{{ (mapping?.financialActivityData?.name) | translate }}</td>
+                    <td class="pointer" (click)="routeTo(mapping.id); null">{{ mapping?.glAccountData?.name }}({{ mapping?.glAccountData?.glCode }})</td>
                 </tr>
                 </tbody>
             </table>

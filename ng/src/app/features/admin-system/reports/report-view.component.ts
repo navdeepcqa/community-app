@@ -1,7 +1,13 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
-import { LegacyModalService } from '../legacy-modal';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { Report, ReportsApi } from './reports.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
+
+interface ConfirmDialog {
+  delete(): void;
+  cancel(): void;
+}
 
 /** Route `#/system/viewreport/:id` (S3-R034). Port of views/system/viewreport.html + ViewReportController.js. */
 @Component({
@@ -9,18 +15,21 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './report-view.component.html',
 })
-export class ReportViewComponent extends LegacyScreen implements OnInit {
+export class ReportViewComponent implements OnInit {
   @Input() id?: string;
-  private readonly modal = inject(LegacyModalService);
-  private readonly deleteTpl = viewChild.required<TemplateRef<Any>>('tpl_deletenoncorereport');
-  report: Any;
-  noncoreReport: Any;
+  private readonly api = inject(ReportsApi);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
+  private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletenoncorereport');
+  report: Report | undefined;
+  noncoreReport: boolean | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.reportsResource.getReportDetails({ id: this.id }).subscribe((data: Any) => {
+    this.api.get(this.id).subscribe((data) => {
       this.report = data;
       this.noncoreReport = data.coreReport == true ? false : true;
     });
@@ -30,9 +39,9 @@ export class ReportViewComponent extends LegacyScreen implements OnInit {
     const ref = this.modal.open(this.deleteTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.reportsResource.delete({ id: this.id }, {}).subscribe(() => {
+          this.api.delete(this.id).subscribe(() => {
             ref.close('delete');
-            this.location.path('/reports');
+            this.nav.go('/reports');
           }),
         cancel: () => ref.dismiss('cancel'),
       },

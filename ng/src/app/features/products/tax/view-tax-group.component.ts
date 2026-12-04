@@ -1,20 +1,23 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { ViewTaxGroupController, ViewTaxGroupControllerDeps } from './view-tax-group.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { TaxApi, TaxGroup } from './tax.api';
 
-/**
- * `#/viewtaxgroup/:taxGroupId` (S4-R049). Port of `views/products/tax/ViewTaxGroup.html` + ViewTaxGroupController.
- */
+/** `#/viewtaxgroup/:taxGroupId` (S4-R049), ViewTaxGroupController.js. */
 @Component({
   selector: 'mifos-p-view-tax-group',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './view-tax-group.html',
 })
-export class ViewTaxGroupComponent extends LegacyScreen {
-  protected readonly controllerFn = ViewTaxGroupController;
-  protected readonly controllerDeps = ViewTaxGroupControllerDeps;
+export class ViewTaxGroupComponent implements OnInit {
+  readonly taxGroupId = input<string | null>(null);
+  private readonly api = inject(TaxApi);
+
+  taxgroup: TaxGroup | null = null;
+
+  ngOnInit(): void {
+    this.api.group(this.taxGroupId(), 'false').subscribe((data) => (this.taxgroup = data));
+  }
 }

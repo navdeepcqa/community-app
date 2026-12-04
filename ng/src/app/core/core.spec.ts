@@ -4,7 +4,9 @@ import { TestBed } from '@angular/core/testing';
 import { computeApiConfig, parseQueryParameters } from './api-config';
 import { ApiErrorStore, errorFields, mapApiError } from './api-errors';
 import { apiInterceptor } from './api.interceptor';
-import { LegacyBridgeService } from './legacy-bridge.service';
+import { AppEvents } from './app-events.service';
+import { BlockUiService } from './block-ui.service';
+import { NavigationService } from './navigation.service';
 import { LocalStorageService, STORAGE_PREFIX } from './local-storage.service';
 import { PermissionService } from './permission.service';
 import { SessionService } from './session.service';
@@ -131,40 +133,51 @@ describe('mapApiError (BR-8)', () => {
 describe('apiInterceptor (BR-1, BR-2, BR-7, BR-8)', () => {
   let http: HttpClient;
   let ctrl: HttpTestingController;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let rootScope: any;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let location: any;
+  let go: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     localStorage.clear();
-    rootScope = { $$phase: '$digest', $broadcast: vi.fn(), $on: vi.fn(() => () => undefined) };
-    location = { path: vi.fn() };
+    go = vi.fn();
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(withInterceptors([apiInterceptor])), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(withInterceptors([apiInterceptor])),
+        provideHttpClientTesting(),
+        { provide: NavigationService, useValue: { go } },
+      ],
     });
-    const services: Record<string, unknown> = {
-      $rootScope: rootScope,
-      $location: location,
-      $http: { defaults: { headers: { common: { Authorization: 'Basic abc' } } } },
-    };
-    TestBed.inject(LegacyBridgeService).attach({ get: (name: string) => services[name] });
+    TestBed.inject(SessionService).setAuthorization('abc');
     http = TestBed.inject(HttpClient);
     ctrl = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => ctrl.verify());
 
-  it('prefixes the API host and adds tenant, auth and content-type headers', () => {
+  it('prefixes the API host and adds tenant, auth and content-type headers; drives the loading overlay', () => {
+    const blockUi = TestBed.inject(BlockUiService);
     http.get('/fineract-provider/api/v1/offices').subscribe();
+    expect(blockUi.active()).toBe(true);
     const req = ctrl.expectOne((r) => r.url.endsWith('/fineract-provider/api/v1/offices'));
     expect(req.request.url).toMatch(/^https:\/\//);
     expect(req.request.headers.get('Fineract-Platform-TenantId')).toBe('default');
     expect(req.request.headers.get('Authorization')).toBe('Basic abc');
     expect(req.request.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
     req.flush([]);
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('_START_REQUEST_');
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('_END_REQUEST_');
+    expect(blockUi.active()).toBe(false);
+  });
+
+  it('sends the two-factor token header once set, and no credentials after sign-out', () => {
+    const session = TestBed.inject(SessionService);
+    session.setTwoFactorAccessToken('t');
+    http.get('/fineract-provider/api/v1/offices').subscribe();
+    const req = ctrl.expectOne(() => true);
+    expect(req.request.headers.get('Fineract-Platform-TFA-Token')).toBe('t');
+    req.flush([]);
+    session.cancelAuthorization();
+    http.get('/fineract-provider/api/v1/offices').subscribe();
+    const req2 = ctrl.expectOne(() => true);
+    expect(req2.request.headers.has('Authorization')).toBe(false);
+    expect(req2.request.headers.has('Fineract-Platform-TFA-Token')).toBe(false);
+    req2.flush([]);
   });
 
   it('leaves non-API requests untouched', () => {
@@ -174,7 +187,7 @@ describe('apiInterceptor (BR-1, BR-2, BR-7, BR-8)', () => {
     req.flush({});
   });
 
-  it('publishes API errors to the store and $rootScope, and marks the field', () => {
+  it('publishes API errors to the store and marks the field; a later success clears them', () => {
     const input = document.createElement('input');
     input.id = 'name';
     document.body.appendChild(input);
@@ -182,16 +195,21 @@ describe('apiInterceptor (BR-1, BR-2, BR-7, BR-8)', () => {
     ctrl
       .expectOne(() => true)
       .flush({ errors: [{ parameterName: 'name', userMessageGlobalisationCode: 'x' }] }, { status: 400, statusText: 'Bad Request' });
-    expect(TestBed.inject(ApiErrorStore).state().details[0][0].code).toBe('x');
-    expect(rootScope.errorDetails[0][0].field).toBe('name');
+    const store = TestBed.inject(ApiErrorStore);
+    expect(store.state().details[0][0].code).toBe('x');
+    expect(store.state().details[0][0].field).toBe('name');
     expect(input.classList.contains('validationerror')).toBe(true);
+    http.get('/fineract-provider/api/v1/offices').subscribe();
+    ctrl.expectOne(() => true).flush([]);
+    expect(store.state().details).toEqual([]);
+    expect(input.classList.contains('validationerror')).toBe(false);
     input.remove();
   });
 
   it('redirects writes that return a maker-checker commandId', () => {
     http.post('/fineract-provider/api/v1/offices', {}).subscribe();
     ctrl.expectOne(() => true).flush({ commandId: 42 });
-    expect(location.path).toHaveBeenCalledWith('/viewMakerCheckerTask/42');
+    expect(go).toHaveBeenCalledWith('/viewMakerCheckerTask/42');
   });
 
   it('does not redirect GETs or maker-checker actions', () => {
@@ -199,39 +217,69 @@ describe('apiInterceptor (BR-1, BR-2, BR-7, BR-8)', () => {
     ctrl.expectOne(() => true).flush({ commandId: 1 });
     http.post('/fineract-provider/api/v1/makercheckers/1', {}).subscribe();
     ctrl.expectOne(() => true).flush({ commandId: 1 });
-    expect(location.path).not.toHaveBeenCalled();
+    expect(go).not.toHaveBeenCalled();
   });
 });
 
 describe('SessionService (BR-2)', () => {
   beforeEach(() => localStorage.clear());
 
-  it('reads the Authorization header from the legacy $http defaults', () => {
-    TestBed.inject(LegacyBridgeService).attach({
-      get: () => ({ defaults: { headers: { common: { Authorization: 'Basic k', 'Fineract-Platform-TFA-Token': 't' } } } }),
-    });
+  it('sign-in stores sessionData and sets the header; renew-password only the header; sign-out clears both', () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
     const session = TestBed.inject(SessionService);
+    const started = session.start({ userId: 1, username: 'mifos', base64EncodedAuthenticationKey: 'k', permissions: ['ALL_FUNCTIONS'] });
+    expect(started?.user?.name).toBe('mifos');
+    expect(JSON.parse(localStorage.getItem('sessionData')!)).toEqual({ userId: 1, authenticationKey: 'k', userPermissions: ['ALL_FUNCTIONS'] });
     expect(session.authorizationHeader()).toBe('Basic k');
-    expect(session.twoFactorHeader()).toBe('t');
+    expect(session.clear()).toEqual({});
+    expect(localStorage.getItem('sessionData')).toBeNull();
+    expect(session.authorizationHeader()).toBeNull();
+    expect(session.start({ userId: 2, base64EncodedAuthenticationKey: 'r', shouldRenewPassword: true })).toBeUndefined();
+    expect(session.authorizationHeader()).toBe('Basic r');
+    expect(localStorage.getItem('sessionData')).toBeNull();
   });
 
-  it('falls back to the stored sessionData without AngularJS', () => {
-    localStorage.setItem('sessionData', JSON.stringify({ authenticationKey: 'xyz' }));
-    expect(TestBed.inject(SessionService).authorizationHeader()).toBe('Basic xyz');
+  it('restores a stored session: header first, then GET /users/:id with the stored permissions', () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    localStorage.setItem('sessionData', JSON.stringify({ userId: 3, authenticationKey: 'xyz', userPermissions: ['P'] }));
+    const session = TestBed.inject(SessionService);
+    let restored: unknown;
+    session.restore((s) => (restored = s));
+    expect(session.authorizationHeader()).toBe('Basic xyz');
+    TestBed.inject(HttpTestingController).expectOne('/fineract-provider/api/v1/users/3').flush({ username: 'u', userId: 3 });
+    expect((restored as { user: { userPermissions: string[] } }).user.userPermissions).toEqual(['P']);
   });
 
-  it('returns null when signed out', () => {
-    expect(TestBed.inject(SessionService).authorizationHeader()).toBeNull();
+  it('returns null when signed out, and an empty session when nothing is stored', () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const session = TestBed.inject(SessionService);
+    expect(session.authorizationHeader()).toBeNull();
+    let restored: unknown;
+    session.restore((s) => (restored = s));
+    expect(restored).toEqual({});
+  });
+});
+
+describe('AppEvents', () => {
+  it('calls the listeners synchronously in order with the event arguments, until they unsubscribe', () => {
+    const events = TestBed.inject(AppEvents);
+    const seen: unknown[] = [];
+    const off = events.on('UserAuthenticationFailureEvent', (data, status) => seen.push([data, status]));
+    events.on('UserAuthenticationFailureEvent', () => seen.push('second'));
+    events.emit('UserAuthenticationFailureEvent', { x: 1 }, 401);
+    off();
+    events.emit('UserAuthenticationFailureEvent', null, 0);
+    expect(seen).toEqual([[{ x: 1 }, 401], 'second', 'second']);
   });
 });
 
 describe('LegacyFilesTranslateLoader (BR-5)', () => {
-  it('reuses the table angular-translate already loaded', async () => {
+  it('loads global-translations/locale-<code>.json', async () => {
     const { LegacyFilesTranslateLoader } = await import('./i18n');
     TestBed.configureTestingModule({ providers: [LegacyFilesTranslateLoader, provideHttpClient(), provideHttpClientTesting()] });
-    TestBed.inject(LegacyBridgeService).attach({ get: () => ({ getTranslationTable: () => ({ 'label.a': 'A' }) }) });
     let result: unknown;
-    TestBed.inject(LegacyFilesTranslateLoader).getTranslation('en').subscribe((t) => (result = t));
+    TestBed.inject(LegacyFilesTranslateLoader).getTranslation('fr').subscribe((t) => (result = t));
+    TestBed.inject(HttpTestingController).expectOne('global-translations/locale-fr.json').flush({ 'label.a': 'A' });
     expect(result).toEqual({ 'label.a': 'A' });
   });
 });

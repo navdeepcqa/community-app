@@ -1,24 +1,24 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-            <li><a href="#/loans/{{ loanId }}/viewreschedulerequest/" class="active">{{ 'label.anchor.reschedulerequest' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ loanId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/loans/{{ loanId }}/viewreschedulerequest/" class="active">{{ 'label.anchor.reschedulerequest' | translate }}</a></li>
         </ul>
     <div class="card">
         <div class="content">
-            <form name="rejectloanrescheduleform" novalidate="" class="form-horizontal" (ngSubmit)="rejectloanrescheduleform.valid && (submit())" #rejectloanrescheduleform="ngForm">
+            <form name="rejectloanrescheduleform" novalidate="" (ngSubmit)="rejectloanrescheduleform.valid && (submit())" #rejectloanrescheduleform="ngForm">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
-                <fieldset>
-                    <legend>{{ 'label.heading.rejectloanreschedule' | translate }}</legend>
+                <fieldset class="row mx-0">
+                    <legend class="px-0">{{ 'label.heading.rejectloanreschedule' | translate }}</legend>
 
-                    <label class="control-label col-sm-2">{{ 'label.input.rejectedOnDate' | translate }}<span class="required">*</span></label>
+                    <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.rejectedOnDate' | translate }}<span class="required">*</span></label>
                     <div class="col-sm-3">
                         <input ng-model="formData.rejectedOnDate" mifosDatePop id="rejectedOnDate" type="text" name="rejectedOnDate" class="form-control paddedbottom10 paddedtop" [ngModel]="formData?.rejectedOnDate" (ngModelChange)="formData.rejectedOnDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" />
                     </div>
                     <br>
                     <br>
                     <br>
-                    <div style="padding-left: 100px;">
-                        <button type="button" (click)="cancel(); null" class="btn btn-default ">{{ 'label.button.cancel' | translate }}</button>
+                    <div style="padding-left: 100px;" class="px-0">
+                        <button type="button" (click)="cancel(); null" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
 
                         <button type="button" (click)="reject(); null" type="submit" class="btn btn-primary" [mifosHasPermission]="'REJECTRESCHEDULE_LOAN'">
                             {{ 'label.button.save' | translate }}

@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/loans/:loanId/rejectreschedulerequest/:requestId` (S6-R031). Port of rejectloanreschedule.html + RejectLoanRescheduleRequestController.js. */
 @Component({
@@ -11,14 +13,19 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './reschedule-reject.component.html',
 })
-export class RescheduleRejectComponent extends LegacyScreen {
+export class RescheduleRejectComponent {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
   @Input() requestId?: string;
-  formData: Any = {};
-  restrictDate: Any = undefined;
+  formData: { rejectedOnDate?: Date | string; note?: string; dateFormat?: string; locale?: string } = {};
+  restrictDate: Date | undefined = undefined;
 
   cancel(): void {
-    this.location.path('/loans/' + this.loanId + '/viewreschedulerequest/' + this.requestId);
+    this.nav.navigate('/loans/' + this.loanId + '/viewreschedulerequest/' + this.requestId);
   }
 
   /** `rc-submit="submit()"`: the legacy scope has no submit(), so submitting the form does nothing. */
@@ -27,11 +34,11 @@ export class RescheduleRejectComponent extends LegacyScreen {
   }
 
   reject(): void {
-    this.formData.dateFormat = this.df;
-    this.formData.locale = this.localeCode;
-    this.formData.rejectedOnDate = this.dateFilter(this.formData.rejectedOnDate, this.df);
-    this.resourceFactory.loanRescheduleResource.reject({ scheduleId: this.requestId }, this.formData).subscribe(() => {
-      this.location.path('/viewloanaccount/' + this.loanId);
+    this.formData.dateFormat = this.fmt.dateFormat;
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.rejectedOnDate = this.fmt.dateOrValue(this.formData.rejectedOnDate, this.fmt.dateFormat);
+    this.api.rescheduleCommand('reject', { scheduleId: this.requestId }, this.formData).subscribe(() => {
+      this.nav.navigate('/viewloanaccount/' + this.loanId);
     });
   }
 }

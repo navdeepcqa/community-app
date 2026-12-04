@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { DataTable, DataTableDetails, Office, OfficesApi } from './offices.api';
@@ -49,16 +49,16 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
-        <li class="active">{{ office()?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/offices">{{ 'label.anchor.manageoffices' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ office()?.name }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="overflowhidden marginbottom0 scrollable">
             <ul class="nav nav-tabs" role="tablist">
-              <li [class.active]="activeTab() === null" role="presentation">
-                <a href="" role="tab" [attr.aria-selected]="activeTab() === null" (click)="selectGeneral($event)">{{
+              <li [class.active]="activeTab() === null" role="presentation" class="nav-item">
+                <a href="" role="tab" [attr.aria-selected]="activeTab() === null" (click)="selectGeneral($event)" class="nav-link" [class.active]="activeTab() === null">{{
                   'label.heading.general' | translate
                 }}</a>
               </li>
@@ -66,9 +66,9 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
                 <li
                   [class.active]="activeTab() === table.registeredTableName"
                   role="presentation"
-                  [mifosHasPermission]="'READ_' + table.registeredTableName"
+                  [mifosHasPermission]="'READ_' + table.registeredTableName" class="nav-item"
                 >
-                  <a href="" role="tab" [attr.aria-selected]="activeTab() === table.registeredTableName" (click)="selectTable(table, $event)">{{
+                  <a href="" role="tab" [attr.aria-selected]="activeTab() === table.registeredTableName" (click)="selectTable(table, $event)" class="nav-link" [class.active]="activeTab() === table.registeredTableName">{{
                     table.registeredTableName
                   }}</a>
                 </li>
@@ -77,10 +77,10 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
             <div class="tab-content">
               @if (activeTab() === null) {
                 <div class="tab-pane active">
-                  <div class="container-fluid">
+                  <div class="container-fluid row mx-0">
                     <div class="col-md-12 col-sm-12">
                       <div class="row primarydiv">
-                        <div class="pull-right">
+                        <div class="float-end px-0 ms-auto">
                           <div class="btn-group">
                             <a [attr.href]="'#/editoffice/' + (office()?.id ?? '')" class="btn btn-primary" [mifosHasPermission]="'UPDATE_OFFICE'"
                               ><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.edit' | translate }}</a
@@ -114,7 +114,7 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
                 <div class="tab-pane active">
                   @let t = activeTab()!;
                   @let v = tableView();
-                  <div class="form-group pull-right">
+                  <div class="mb-3 float-end">
                     @if (v?.showAdd) {
                       <a [attr.href]="'#/makedatatableentry/' + t + '/' + office()?.id + '?fromEntity=office'" class="btn btn-primary" [mifosHasPermission]="'CREATE_' + t"
                         ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.add' | translate }}</a
@@ -176,7 +176,7 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
 export class OfficeViewComponent implements OnInit {
   readonly officeId = input.required<string | number>();
   private readonly api = inject(OfficesApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
 
   readonly office = signal<Office | null>(null);
   readonly dataTables = signal<DataTable[]>([]);
@@ -204,15 +204,15 @@ export class OfficeViewComponent implements OnInit {
 
   deleteAll(name: string, event: Event): void {
     event.preventDefault();
-    this.api.deleteDataTableEntries(name, this.officeId()).subscribe({ next: () => this.bridge.reloadRoute(), error: () => undefined });
+    this.api.deleteDataTableEntries(name, this.officeId()).subscribe({ next: () => this.nav.reload(), error: () => undefined });
   }
 
   viewDataTable(name: string, row: unknown[]): void {
     const id = this.office()?.id;
     if (this.tableView()?.isMultirow) {
-      this.bridge.navigate('/viewdatatableentry/' + name + '/' + id + '/' + row[0]);
+      this.nav.go('/viewdatatableentry/' + name + '/' + id + '/' + row[0]);
     } else {
-      this.bridge.navigate('/viewsingledatatableentry/' + name + '/' + id);
+      this.nav.go('/viewsingledatatableentry/' + name + '/' + id);
     }
   }
 }

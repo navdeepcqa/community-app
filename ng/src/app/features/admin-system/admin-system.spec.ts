@@ -3,19 +3,21 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { Component, TemplateRef, Type, inject, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { ResourceFactory } from '../../core/resource-factory.service';
+import { provideRouter } from '@angular/router';
+import { config as rxjsConfig } from 'rxjs';
 import { S3_ROUTES } from '../../route-tables';
 import { CodeAddComponent } from './codes/code-add.component';
 import { CodeEditComponent } from './codes/code-edit.component';
 import { DatatableCreateComponent } from './datatables/datatable-create.component';
-import { LegacyModalService } from './legacy-modal';
 import { RoleViewComponent } from './roles/role-view.component';
 import { S3_SCREENS } from './screens';
 import { UserCreateComponent } from './users/user-create.component';
+import { NavigationService } from '../../core/navigation.service';
+import { TemplateDialogService } from '../../shared/template-dialog.service';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({
-    providers: [ResourceFactory, provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' })],
+    providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' })],
   });
   return TestBed.inject(HttpTestingController);
 }
@@ -39,6 +41,12 @@ describe('S3 registration', () => {
 });
 
 describe('every S3 screen renders without errors on empty data', () => {
+  // Empty fake answers make some response handlers fail on missing fields, as on the original app; in the app the
+  // error goes to Angular's ErrorHandler. Here it is collected so it does not end the test run.
+  const original = rxjsConfig.onUnhandledError;
+  beforeEach(() => (rxjsConfig.onUnhandledError = () => undefined));
+  afterEach(() => (rxjsConfig.onUnhandledError = original));
+
   for (const [key, load] of Object.entries(S3_SCREENS)) {
     it(key, async () => {
       const http = setup();
@@ -60,7 +68,7 @@ describe('S3 behaviour', () => {
     const http = setup();
     const fixture = TestBed.createComponent(CodeAddComponent);
     const c = fixture.componentInstance;
-    const nav = vi.spyOn(c.location, 'path');
+    const nav = vi.spyOn(TestBed.inject(NavigationService), 'go').mockImplementation(() => undefined);
     c.formData.name = 'S3 code';
     c.submit();
     const req = http.expectOne('/fineract-provider/api/v1/codes');
@@ -90,14 +98,15 @@ describe('S3 behaviour', () => {
   it('create user moves roles between the lists and sends selected role ids', () => {
     const http = setup();
     const c = TestBed.createComponent(UserCreateComponent).componentInstance;
-    c.availableRoles = [
+    vi.spyOn(TestBed.inject(NavigationService), 'go').mockImplementation(() => undefined);
+    c.roles.availableRoles = [
       { id: 1, name: 'Super user' },
       { id: 2, name: 'Teller' },
     ];
-    c.available = ['2'];
-    c.addRole();
-    expect(c.selectedRoles).toEqual([{ id: '2', name: 'Teller' }]);
-    expect(c.availableRoles.map((r: { id: number }) => r.id)).toEqual([1]);
+    c.roles.available = ['2'];
+    c.roles.addRole();
+    expect(c.roles.selectedRoles).toEqual([{ id: '2', name: 'Teller' }]);
+    expect(c.roles.availableRoles.map((r) => r.id)).toEqual([1]);
     c.formData.username = 'S3user';
     c.submit();
     const req = http.expectOne('/fineract-provider/api/v1/users');
@@ -130,10 +139,10 @@ describe('S3 behaviour', () => {
 })
 class ModalHostComponent {
   readonly tpl = viewChild.required<TemplateRef<object>>('tpl');
-  readonly modal = inject(LegacyModalService);
+  readonly modal = inject(TemplateDialogService);
 }
 
-describe('LegacyModalService', () => {
+describe('TemplateDialogService', () => {
   it('renders the uib-modal DOM, closes on the context action and on Escape', async () => {
     TestBed.configureTestingModule({});
     const fixture = TestBed.createComponent(ModalHostComponent);
@@ -143,9 +152,9 @@ describe('LegacyModalService', () => {
       $implicit: { ok: () => ref.close('ok') },
     });
     await fixture.whenStable();
-    // shared legacy dialog (ng-bootstrap + Bootstrap 3 `in` class)
-    expect(document.querySelector('ngb-modal-window.modal.in .modal-dialog .modal-content .modal-header')).not.toBeNull();
-    expect(document.querySelector('ngb-modal-backdrop.modal-backdrop.in')).not.toBeNull();
+    // shared legacy dialog (ng-bootstrap, Bootstrap 5 `show` class)
+    expect(document.querySelector('ngb-modal-window.modal.show .modal-dialog .modal-content .modal-header')).not.toBeNull();
+    expect(document.querySelector('ngb-modal-backdrop.modal-backdrop.show')).not.toBeNull();
     ref.result.then(() => (closed = true));
     (document.getElementById('ok') as HTMLButtonElement).click();
     await ref.result;

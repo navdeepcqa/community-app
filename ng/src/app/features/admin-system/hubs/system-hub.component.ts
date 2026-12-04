@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { S3_IMPORTS } from '../s3-imports';
+import { TranslatePipe } from '@ngx-translate/core';
+import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 
 /** Route #/system (S3-R007): port of views/administration/system.html (static menu, permission-gated links). */
 @Component({
@@ -7,7 +8,7 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [TranslatePipe, HasPermissionDirective],
   templateUrl: './system-hub.component.html',
 })
 export class SystemHubComponent {}

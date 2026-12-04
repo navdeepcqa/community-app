@@ -1,20 +1,96 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../../products/legacy-screen';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DepositApplicationBase } from '../deposit-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
-import { CreateRecurringDepositAccountController, CreateRecurringDepositAccountControllerDeps } from './create-recurring-deposit-account.ctrl';
+import { Params, run } from '../savings-shared';
+import { ApplicationTemplate, formValue } from '../savings.models';
 
 /**
- * `#/newclientrecurringdepositaccount/:clientId` (S7-R035). Port of `views/deposits/recurring/newapplication.html` + CreateRecurringDepositAccountController.
+ * `#/newclientrecurringdepositaccount/:clientId` (S7-R035). Port of `views/deposits/recurring/newapplication.html` +
+ * CreateRecurringDepositAccountController. (The original controller's dependency list was one short, so its `$uibModal`
+ * was undefined and the incentives link did nothing; here it opens the incentives dialog as on the FD application.)
  */
 @Component({
   selector: 'mifos-v-deposits-recurring-newapplication',
   standalone: true,
+  // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './newapplication.html',
 })
-export class NewapplicationComponent extends LegacyScreen {
-  protected readonly controllerFn = CreateRecurringDepositAccountController;
-  protected readonly controllerDeps = CreateRecurringDepositAccountControllerDeps;
+export class NewapplicationComponent extends DepositApplicationBase {
+  protected readonly kind = 'recurringdepositaccounts';
+
+  clientId?: string;
+  groupId?: string;
+  centerEntity = false;
+  clientName?: string;
+  groupName?: string;
+  disabled = true;
+  date: { submittedOnDate?: Date | string } = { submittedOnDate: new Date() };
+  private inparams: Params = {};
+
+  ngOnInit(): void {
+    const p = this.routeParams() ?? {};
+    this.clientId = p['clientId'];
+    this.groupId = p['groupId'];
+    if (p['centerEntity']) {
+      this.centerEntity = true;
+    }
+    if (this.clientId) this.inparams['clientId'] = this.clientId;
+    if (this.groupId) this.inparams['groupId'] = this.groupId;
+    run(this.deposits.template<ApplicationTemplate>(this.kind, { ...this.inparams }), (data) => {
+      this.products = data.productOptions ?? [];
+      this.chargeOptions = data.chargeOptions ?? [];
+      this.clientName = data.clientName;
+      this.groupName = data.groupName;
+    });
+  }
+
+  changeProduct(): void {
+    this.inparams['productId'] = this.formData.productId;
+    run(this.deposits.template<ApplicationTemplate>(this.kind, { ...this.inparams }), (data) => {
+      const f = this.formData;
+      this.data = data;
+      this.templateCharges(data);
+      this.fieldOfficers = data.fieldOfficerOptions ?? [];
+      f.nominalAnnualInterestRate = data.nominalAnnualInterestRate;
+      f.lockinPeriodFrequency = data.lockinPeriodFrequency;
+      f.withHoldTax = data.withHoldTax;
+      this.applyInterestTypes(data, true);
+      if (data.interestFreePeriodApplicable) f.interestFreePeriodApplicable = data.interestFreePeriodApplicable;
+      if (data.preClosurePenalApplicable) f.preClosurePenalApplicable = data.preClosurePenalApplicable;
+      this.disabled = false;
+      this.recurringDetails = { ...structuredClone(f), productName: formValue(this.products, f.productId, 'id', 'name') };
+      this.setChart(data.accountChart);
+      this.applyDepositTerms(data, false);
+      f.isMandatoryDeposit = data.isMandatoryDeposit;
+      f.allowWithdrawal = data.allowWithdrawal;
+      f.adjustAdvanceTowardsFuturePayments = data.adjustAdvanceTowardsFuturePayments;
+    });
+  }
+
+  override addNewRow(): void {
+    super.addNewRow();
+    const slabs = this.chart.chartSlabs!;
+    slabs[slabs.length - 1].incentives = [];
+  }
+
+  submit(): void {
+    const f = this.formData;
+    f.submittedOnDate = this.fmt.date(this.date.submittedOnDate);
+    this.requestBody(false);
+    if (this.clientId) f.clientId = this.clientId;
+    if (this.groupId) f.groupId = this.groupId;
+    const body = this.finishBody();
+    body.isCalendarInherited = body.isCalendarInherited === null || body.isCalendarInherited === undefined ? false : body.isCalendarInherited;
+    if (body.expectedFirstDepositOnDate) {
+      body.expectedFirstDepositOnDate = this.fmt.date(body.expectedFirstDepositOnDate);
+    }
+    run(this.deposits.save(this.kind, {}, body), (data) => this.nav.go('/viewrecurringdepositaccount/' + data.savingsId));
+  }
+
+  cancel(): void {
+    this.cancelTo(this.clientId, this.centerEntity, this.groupId);
+  }
 }

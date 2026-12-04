@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { NavigationService } from '../../../core/navigation.service';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppUser, UsersApi } from './users.api';
 
 /** Route `#/admin/users` (S3-R005). Port of views/administration/users.html + UserController.js. */
 @Component({
@@ -8,20 +9,20 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './admin-users.component.html',
 })
-export class AdminUsersComponent extends LegacyScreen implements OnInit {
-  users: Any[] = [];
+export class AdminUsersComponent implements OnInit {
+  private readonly api = inject(UsersApi);
+  private readonly nav = inject(NavigationService);
+  users: AppUser[] = [];
 
   ngOnInit(): void {
-    this.resourceFactory.userResource
-      .getAllUsers({ fields: 'id,firstname,lastname,username,officeName' })
-      .subscribe((data: Any) => (this.users = data));
+    this.api.list('id,firstname,lastname,username,officeName').subscribe((data) => (this.users = data));
   }
 
-  /** `scope.$broadcast('OpenUserFormDialog')`: no listener exists in the legacy app either. */
+  /** The original broadcast `OpenUserFormDialog`, which nothing handled; the create-user screen is opened instead. */
   newUserFormDialog(): void {
-    this.bridge.broadcast('OpenUserFormDialog', { title: 'New User' });
+    this.nav.go('/createuser');
   }
 }

@@ -5,7 +5,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ApiService } from './core/api.service';
 import { AuthService } from './core/auth.service';
-import { LegacyBridgeService } from './core/legacy-bridge.service';
+import { AppEvents } from './core/app-events.service';
+import { NavigationService } from './core/navigation.service';
+import { SessionService } from './core/session.service';
+import { ShellState } from './shell/shell-state.service';
 import {
   barData,
   countsFor,
@@ -17,7 +20,7 @@ import {
   renderableRecents,
   RichDashboardComponent,
 } from './features/dashboard/rich-dashboard.component';
-import { LegacyChartComponent } from './features/dashboard/legacy-chart.component';
+import { ChartComponent } from './features/dashboard/chart.component';
 import { searchRoute, SEARCH_PARAMS } from './features/home/expert-search';
 import { HomeComponent } from './features/home/home.component';
 import { HelpComponent, HELP_SHORTCUTS } from './features/help/help.component';
@@ -35,43 +38,24 @@ import {
   waitingForDisbursal,
 } from './features/tasks/tasks.component';
 import { LoginFormComponent, LoginResetPasswordComponent, LoginState } from './login/login.components';
-import { LegacyTranslatePipe } from './shared/legacy-translate.pipe';
-import { AngularNumberPipe, angularNumber, statusLookup, urlToString } from './shared/pipes';
+import { angularNumber, statusLookup, urlToString } from './shared/pipes';
 import { ActiveModal, ModalService, highlight, typeaheadMatches } from './shared/ui-bootstrap';
 
 const providers = () => [provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' }), ApiService, AuthService];
 
-/** A fake AngularJS world for the bridge: $rootScope events, $location, $filter, scope lookups. */
-function fakeLegacy(scope: Record<string, unknown> = {}) {
-  const listeners: Record<string, ((...a: unknown[]) => void)[]> = {};
-  const rootScope = {
-    $$phase: '$digest',
-    $broadcast: vi.fn((name: string, ...args: unknown[]) => (listeners[name] ?? []).forEach((l) => l({}, ...args))),
-    $on: vi.fn((name: string, fn: (...a: unknown[]) => void) => {
-      (listeners[name] ??= []).push(fn);
-      return () => undefined;
-    }),
-  };
-  const location = { path: vi.fn() };
-  const route = { reload: vi.fn() };
-  const http = { defaults: { headers: { common: {} } } };
-  const httpService = { setTwoFactorAccessToken: vi.fn(), cancelAuthorization: vi.fn() };
-  const filters: Record<string, (...a: unknown[]) => unknown> = {
-    translate: (k: unknown) => 'T:' + k,
-    number: (v: unknown) => 'N:' + v,
-  };
-  const services: Record<string, unknown> = {
-    $rootScope: rootScope,
-    $location: location,
-    $route: route,
-    $http: http,
-    HttpService: httpService,
-    $filter: (name: string) => filters[name],
-  };
-  const bridge = TestBed.inject(LegacyBridgeService);
-  bridge.attach({ get: (n: string) => services[n] });
-  vi.spyOn(bridge, 'scopeOf').mockReturnValue(scope);
-  return { rootScope, location, route, httpService, bridge };
+/** The app services the screens talk to, observed: events (emit spied, still delivered), navigation, credentials, shell state. */
+function fakeWorld(shell: Partial<ShellState> = {}) {
+  const events = TestBed.inject(AppEvents);
+  const emit = vi.spyOn(events, 'emit');
+  const nav = TestBed.inject(NavigationService);
+  const go = vi.spyOn(nav, 'go').mockImplementation(() => undefined);
+  const reload = vi.spyOn(nav, 'reload').mockImplementation(() => undefined);
+  const session = TestBed.inject(SessionService);
+  const setTwoFactor = vi.spyOn(session, 'setTwoFactorAccessToken');
+  const cancelAuthorization = vi.spyOn(session, 'cancelAuthorization');
+  const state = TestBed.inject(ShellState);
+  Object.assign(state, shell);
+  return { events, emit, go, reload, setTwoFactor, cancelAuthorization, state };
 }
 
 describe('shared S1 helpers', () => {
@@ -95,19 +79,9 @@ describe('shared S1 helpers', () => {
     expect(searchRoute(undefined)).toBe('/home');
   });
 
-  it('legacy pipes use the legacy filters when attached', () => {
-    TestBed.configureTestingModule({});
-    fakeLegacy();
-    TestBed.runInInjectionContext(() => {
-      expect(new LegacyTranslatePipe().transform('label.x')).toBe('T:label.x');
-      expect(new LegacyTranslatePipe().transform('')).toBe('');
-      expect(new AngularNumberPipe().transform(5)).toBe('N:5');
-    });
-  });
-
-  it('notifications map keeps the baseline object types', () => {
+  it('notifications map has a leading slash for every object type', () => {
     expect(OBJECT_TYPE_URLS['client']).toBe('/viewclient/');
-    expect(OBJECT_TYPE_URLS['fixedDeposit']).toBe('viewfixeddepositaccount/');
+    expect(OBJECT_TYPE_URLS['fixedDeposit']).toBe('/viewfixeddepositaccount/');
     expect(HELP_SHORTCUTS.length).toBe(19);
   });
 });
@@ -117,7 +91,7 @@ describe('rich dashboard helpers', () => {
     const locs = ['/', '/home', '/offices', '/clients', '/offices', '/richdashboard', '/tasks'];
     const recents = recentActivities(locs);
     expect(recents.slice(0, 3)).toEqual(['/tasks', '/offices', '/clients']);
-    expect(renderableRecents(recents)).toEqual([]); // undefined duplicates → ngRepeat:dupes in the baseline
+    expect(renderableRecents(recents)).toEqual(['/tasks', '/offices', '/clients']); // empty slots dropped (the original showed nothing)
     expect(renderableRecents(['/a', '/b'])).toEqual(['/a', '/b']);
     expect(frequentActivities(locs)[0]).toBe('/offices');
   });
@@ -125,6 +99,11 @@ describe('rich dashboard helpers', () => {
   it('period labels, counts and bar data', () => {
     expect(lastDays(new Date(2026, 0, 3)).slice(0, 3)).toEqual(['2/1', '1/1', '31/12']);
     expect(lastWeeks(new Date(2026, 11, 1)).length).toBe(12);
+    // early January wraps to the previous year's weeks instead of going to 0 and below
+    const jan = lastWeeks(new Date(2026, 0, 14));
+    expect(jan[0]).toBe(2);
+    expect(jan.slice(0, 4)).toEqual([2, 1, 52, 51]);
+    expect(jan.every((w) => w >= 1 && w <= 52)).toBe(true);
     expect(lastMonths(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], new Date(2026, 1, 1)).slice(0, 3)).toEqual(['b', 'a', 'l']);
     expect(countsFor(['1/1', '2/1'], ['2/1'], [{ count: 4 }], 'count')).toEqual([0, 4]);
     const bars = barData(Array.from({ length: 12 }, (_, i) => i), Array(12).fill(1), Array(12).fill(2));
@@ -156,41 +135,41 @@ describe('AuthService (BR-2)', () => {
   });
 
   it('posts username/password, stores userData and broadcasts success', () => {
-    const { rootScope } = fakeLegacy();
+    const { emit } = fakeWorld();
     TestBed.inject(AuthService).authenticate({ username: 'mifos', password: 'pw' });
     const req = TestBed.inject(HttpTestingController).expectOne('/fineract-provider/api/v1/authentication');
     expect(req.request.body).toEqual({ username: 'mifos', password: 'pw' });
     req.flush({ username: 'mifos', userId: 1 });
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('UserAuthenticationSuccessEvent', { username: 'mifos', userId: 1 });
+    expect(emit).toHaveBeenCalledWith('UserAuthenticationSuccessEvent', { username: 'mifos', userId: 1 });
     expect(localStorage.getItem('mifosX.userData')).toContain('"userId":1');
   });
 
   it('broadcasts failure with data and status', () => {
-    const { rootScope } = fakeLegacy();
+    const { emit } = fakeWorld();
     TestBed.inject(AuthService).authenticate({ username: 'mifos', password: 'bad' });
     TestBed.inject(HttpTestingController).expectOne(() => true).flush({ e: 1 }, { status: 401, statusText: 'Unauthorized' });
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('UserAuthenticationFailureEvent', { e: 1 }, 401);
+    expect(emit).toHaveBeenCalledWith('UserAuthenticationFailureEvent', { e: 1 }, 401);
   });
 
   it('two-factor: requires OTP, reuses a remembered token, validates OTP', () => {
-    const { rootScope, httpService } = fakeLegacy();
+    const { emit, setTwoFactor } = fakeWorld();
     const auth = TestBed.inject(AuthService);
     const ctrl = TestBed.inject(HttpTestingController);
     auth.authenticate({ username: 'u', password: 'p' });
     ctrl.expectOne(() => true).flush({ username: 'u', isTwoFactorAuthenticationRequired: true });
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('UserAuthenticationTwoFactorRequired', expect.anything());
+    expect(emit).toHaveBeenCalledWith('UserAuthenticationTwoFactorRequired', expect.anything());
     auth.validateOTP('123', true);
     const v = ctrl.expectOne((r) => r.url.endsWith('/twofactor/validate'));
     expect(v.request.params.get('token')).toBe('123');
     v.flush({ token: 'T', validTo: Date.now() + 9e7 });
-    expect(httpService.setTwoFactorAccessToken).toHaveBeenCalledWith('T');
+    expect(setTwoFactor).toHaveBeenCalledWith('T');
     expect(localStorage.getItem('mifosX.twofactor')).toContain('"T"');
     auth.authenticate({ username: 'u', password: 'p' });
     ctrl.expectOne(() => true).flush({ username: 'u', isTwoFactorAuthenticationRequired: true });
-    expect(httpService.setTwoFactorAccessToken).toHaveBeenCalledTimes(2);
+    expect(setTwoFactor).toHaveBeenCalledTimes(2);
     auth.validateOTP('bad', false);
     ctrl.expectOne(() => true).flush({}, { status: 403, statusText: 'Forbidden' });
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('TwoFactorAuthenticationFailureEvent', {}, 403);
+    expect(emit).toHaveBeenCalledWith('TwoFactorAuthenticationFailureEvent', {}, 403);
   });
 });
 
@@ -201,11 +180,11 @@ describe('sign-in components', () => {
   });
 
   it('login form: labels via legacy translate, error states and two-factor flow', async () => {
-    const legacy = fakeLegacy({ resetPassword: false });
+    const legacy = fakeWorld({ resetPassword: false });
     const fixture = TestBed.createComponent(LoginFormComponent);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('label[for="uid"]')!.textContent).toContain('T:LABEL.INPUT.USERNAME');
+    expect(el.querySelector('label[for="uid"]')!.textContent).toContain('LABEL.INPUT.USERNAME');
     const state = TestBed.inject(LoginState);
     vi.spyOn(state, 'services').mockResolvedValue({
       auth: { authenticate: vi.fn(), validateOTP: vi.fn() },
@@ -215,12 +194,12 @@ describe('sign-in components', () => {
     el.querySelector('#uid')!.dispatchEvent(new Event('input'));
     (el.querySelector('#login-button') as HTMLButtonElement).click();
     expect(state.load()).toBe(true);
-    legacy.rootScope.$broadcast('UserAuthenticationFailureEvent', {}, 401);
+    legacy.events.emit('UserAuthenticationFailureEvent', {}, 401);
     fixture.detectChanges();
     expect(state.authenticationErrorMessage()).toBe('error.login.failed');
-    legacy.rootScope.$broadcast('UserAuthenticationFailureEvent', {}, 0);
+    legacy.events.emit('UserAuthenticationFailureEvent', {}, 0);
     expect(state.authenticationErrorMessage()).toBe('error.connection.failed');
-    legacy.rootScope.$broadcast('UserAuthenticationTwoFactorRequired', {});
+    legacy.events.emit('UserAuthenticationTwoFactorRequired', {});
     await Promise.resolve();
     await new Promise((r) => setTimeout(r));
     expect(state.deliveryMethods()).toEqual([{ name: 'email' }]);
@@ -229,15 +208,15 @@ describe('sign-in components', () => {
     await new Promise((r) => setTimeout(r));
     expect(state.otpRequested()).toBe(true);
     state.validateOTP();
-    legacy.rootScope.$broadcast('TwoFactorAuthenticationFailureEvent', {}, 403);
+    legacy.events.emit('TwoFactorAuthenticationFailureEvent', {}, 403);
     expect(state.otpErrorMessage()).toBe('error.otp.validate.invalid');
-    legacy.rootScope.$broadcast('UserAuthenticationSuccessEvent', {});
+    legacy.events.emit('UserAuthenticationSuccessEvent', {});
     expect(state.twoFactorRequired()).toBe(false);
     expect(fixture.componentInstance.resetPassword()).toBe(false);
   });
 
   it('reset password: PUTs the new password then signs in again', async () => {
-    const legacy = fakeLegacy({ resetPassword: true, loggedInUserId: 7 });
+    const legacy = fakeWorld({ resetPassword: true, loggedInUserId: 7 });
     const fixture = TestBed.createComponent(LoginResetPasswordComponent);
     fixture.detectChanges();
     const put = vi.fn(() => ({ subscribe: (o: { next: () => void }) => o.next() }));
@@ -251,22 +230,22 @@ describe('sign-in components', () => {
     (el.querySelector('#updatepassword-button') as HTMLButtonElement).click();
     await new Promise((r) => setTimeout(r));
     expect(put).toHaveBeenCalledWith('users/7', { password: 'new', repeatPassword: 'new' });
-    expect(legacy.httpService.cancelAuthorization).toHaveBeenCalled();
+    expect(legacy.cancelAuthorization).toHaveBeenCalled();
     expect(authenticate).toHaveBeenCalled();
   });
 
   it('#/login route form signs in and shows the translated error', () => {
-    const legacy = fakeLegacy();
+    const legacy = fakeWorld();
     const fixture = TestBed.createComponent(LoginRouteComponent);
     fixture.detectChanges();
     const auth = TestBed.inject(AuthService);
     const spy = vi.spyOn(auth, 'authenticate').mockImplementation(() => undefined);
     (fixture.nativeElement.querySelector('#loginButton') as HTMLButtonElement).click();
     expect(spy).toHaveBeenCalled();
-    legacy.rootScope.$broadcast('UserAuthenticationFailureEvent', {}, 401);
+    legacy.events.emit('UserAuthenticationFailureEvent', {}, 401);
     fixture.detectChanges();
     expect(fixture.componentInstance.authenticationErrorMessage()).toBe('error.login.failed');
-    legacy.rootScope.$broadcast('UserAuthenticationSuccessEvent', {});
+    legacy.events.emit('UserAuthenticationSuccessEvent', {});
     fixture.destroy();
   });
 });
@@ -281,20 +260,19 @@ describe('screens', () => {
   });
 
   it('home: signed-out card, role page and activity search', () => {
-    const scope: Record<string, unknown> = {};
-    const legacy = fakeLegacy(scope);
+    const legacy = fakeWorld();
     const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('label.youneedtologintoaccessthisarea');
-    scope['currentSession'] = { user: { name: 'mifos', getHomePageIdentifier: () => 'superuser' } };
+    legacy.state.currentSession = { user: { name: 'mifos', getHomePageIdentifier: () => 'superuser' } as never };
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('mifos');
     expect(fixture.nativeElement.querySelector('#expert')).not.toBeNull();
     fixture.componentInstance.search('offices');
-    expect(legacy.location.path).toHaveBeenCalledWith('/offices');
+    expect(legacy.go).toHaveBeenCalledWith('/offices');
     fixture.componentInstance.switchToDashboard();
-    expect(legacy.location.path).toHaveBeenCalledWith('/richdashboard');
-    scope['currentSession'] = { user: { name: 'x', getHomePageIdentifier: () => 'branchmanager' } };
+    expect(legacy.go).toHaveBeenCalledWith('/richdashboard');
+    legacy.state.currentSession = { user: { name: 'x', getHomePageIdentifier: () => 'branchmanager' } as never };
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('#expert')).toBeNull();
   });
@@ -306,7 +284,7 @@ describe('screens', () => {
   });
 
   it('notifications: first page, next page and navigation', () => {
-    const legacy = fakeLegacy();
+    const legacy = fakeWorld();
     const fixture = TestBed.createComponent(NotificationsComponent);
     fixture.detectChanges();
     ctrl.expectOne((r) => r.url.endsWith('/notifications') && r.params.get('offset') === '0').flush({
@@ -319,7 +297,7 @@ describe('screens', () => {
     fixture.componentInstance.getResultsPage(2);
     ctrl.expectOne((r) => r.params.get('offset') === '15').flush({ pageItems: [] });
     fixture.componentInstance.navigateToAction({ objectType: 'client', objectId: 3 });
-    expect(legacy.location.path).toHaveBeenCalledWith('/viewclient/3');
+    expect(legacy.go).toHaveBeenCalledWith('/viewclient/3');
     const err = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     fixture.componentInstance.navigateToAction({});
     expect(err).toHaveBeenCalled();
@@ -328,8 +306,8 @@ describe('screens', () => {
 
   it('profile: user details and the change-password dialog', async () => {
     localStorage.setItem('mifosX.userData', JSON.stringify({ userId: 1, username: 'mifos', authenticated: true, roles: [{ name: 'Super user', description: 'd' }] }));
-    const scope: Record<string, unknown> = { optlang: { name: 'English' }, logout: vi.fn() };
-    fakeLegacy(scope);
+    const { state } = fakeWorld();
+    const logout = vi.spyOn(state, 'logout').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(ProfileComponent);
     fixture.detectChanges();
     ctrl.expectOne('/fineract-provider/api/v1/users/1').flush({ email: 'a@b' });
@@ -339,14 +317,14 @@ describe('screens', () => {
     expect(text).toContain('English');
     expect(text).toContain('Super user');
     fixture.componentInstance.updatePassword();
-    const modal = document.querySelector('.modal.in mifos-change-password') as HTMLElement;
+    const modal = document.querySelector('.modal.show mifos-change-password') as HTMLElement;
     expect(modal).not.toBeNull();
     (modal.querySelector('#password') as HTMLInputElement).value = 'n';
     modal.querySelector('#password')!.dispatchEvent(new Event('input'));
     (modal.querySelectorAll('button')[1] as HTMLButtonElement).click();
     ctrl.expectOne((r) => r.method === 'PUT').flush({ resourceId: 1 });
-    expect(document.querySelector('.modal.in')).toBeNull();
-    expect(scope['logout']).toHaveBeenCalled();
+    expect(document.querySelector('.modal.show')).toBeNull();
+    expect(logout).toHaveBeenCalled();
   });
 
   it('modal service: Esc and backdrop click dismiss', () => {
@@ -358,15 +336,15 @@ describe('screens', () => {
     const ref = modals.open(Dummy);
     expect(document.body.classList.contains('modal-open')).toBe(true);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    expect(document.querySelector('.modal.in')).toBeNull();
+    expect(document.querySelector('.modal.show')).toBeNull();
     void ref;
     modals.open(Dummy);
-    (document.querySelector('.modal.in') as HTMLElement).click();
-    expect(document.querySelector('.modal.in')).toBeNull();
+    (document.querySelector('.modal.show') as HTMLElement).click();
+    expect(document.querySelector('.modal.show')).toBeNull();
   });
 
   it('nav offices: office → officer → center → group → client drill-down', () => {
-    fakeLegacy();
+    fakeWorld();
     const fixture = TestBed.createComponent(NavOfficesComponent);
     fixture.detectChanges();
     ctrl.expectOne('/fineract-provider/api/v1/offices/0').flush({}, { status: 404, statusText: 'NF' });
@@ -402,7 +380,7 @@ describe('screens', () => {
   });
 
   it('tasks: loads every tab, searches, approves and opens dialogs', async () => {
-    const legacy = fakeLegacy();
+    const legacy = fakeWorld();
     localStorage.setItem('mifosX.Language', JSON.stringify({ code: 'en' }));
     const fixture = TestBed.createComponent(TasksComponent);
     fixture.detectChanges();
@@ -425,39 +403,39 @@ describe('screens', () => {
     s.flush([]);
     c.checkData = { '1': true };
     c.approveOrRejectChecker('approve');
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.expectOne((r) => r.url.endsWith('/makercheckers/1') && r.params.get('command') === 'approve').flush({});
     ctrl.expectOne((r) => r.url.endsWith('/makercheckers')).flush([]);
     c.checkData = { '1': true };
     c.deleteChecker();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.expectOne((r) => r.method === 'DELETE').flush({});
     ctrl.expectOne((r) => r.url.endsWith('/makercheckers')).flush([]);
     c.loanTemplate = { '3': true };
     c.approveLoan();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     const batch = ctrl.expectOne((r) => r.url.endsWith('/batches'));
     expect(batch.request.body[0].relativeUrl).toBe('loans/3?command=approve');
     batch.flush([{ body: JSON.stringify({ loanId: 3 }) }]);
-    expect(legacy.route.reload).toHaveBeenCalled();
+    expect(legacy.reload).toHaveBeenCalled();
     ctrl.match(() => true).forEach((r) => r.flush([]));
     c.loanDisbursalTemplate = { '3': true };
     c.disburseLoan();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.match((r) => r.url.endsWith('/batches')).forEach((r) => r.flush([]));
     c.rescheduleChecks = { '4': true };
     c.approveBulkLoanReschedule();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     ctrl.match((r) => r.url.endsWith('/batches')).forEach((r) => r.flush([]));
     c.approveData = { '7': true };
     c.approveClient();
-    (document.querySelectorAll('.modal.in button')[1] as HTMLButtonElement).click();
+    (document.querySelectorAll('.modal.show button')[1] as HTMLButtonElement).click();
     const clientBatch = ctrl.expectOne((r) => r.url.endsWith('/batches'));
     expect(clientBatch.request.body[0].relativeUrl).toBe('clients/7?command=activate');
     clientBatch.flush([{}]);
     c.routeTo(1);
     c.routeToClient(7);
-    expect(legacy.location.path).toHaveBeenCalledWith('viewclient/7');
+    expect(legacy.go).toHaveBeenCalledWith('viewclient/7');
     c.setPage('inbox', 2);
     expect(c.page('inbox')).toBe(2);
     fixture.destroy();
@@ -465,7 +443,7 @@ describe('screens', () => {
 
   it('rich dashboard: reports, period switches and office changes', () => {
     localStorage.setItem('mifosX.Location', JSON.stringify(['/', '/offices', '/tasks']));
-    const legacy = fakeLegacy();
+    const legacy = fakeWorld();
     const fixture = TestBed.createComponent(RichDashboardComponent);
     fixture.detectChanges();
     const flushAll = (data: object) => ctrl.match(() => true).forEach((r) => r.flush(data));
@@ -491,23 +469,28 @@ describe('screens', () => {
     c.getDisbursementOffice('1');
     flushAll([{ AmountPaid: 1, AmountDue: 1, disbursedAmount: 1, amountToBeDisburse: 1 }]);
     c.switchToHome();
-    expect(legacy.location.path).toHaveBeenCalledWith('/home');
-    expect(c.disbursedScope()['data']).toBeDefined();
+    expect(legacy.go).toHaveBeenCalledWith('/home');
+    expect(c.disbursedPie().rows.length).toBe(2);
+    expect(c.disbursedPie().x({ key: 'Disbursed', y: 1 })).toBe('Disbursed');
     fixture.destroy();
   });
 
-  it('legacy chart wrapper runs the nvd3 directive natively with the markup bindings', () => {
-    const fixture = TestBed.createComponent(LegacyChartComponent);
-    fixture.componentRef.setInput('markup', '<nvd3-pie-chart data="data" id="pie-spec" height="300"><svg height="300"></svg></nvd3-pie-chart>');
-    fixture.componentRef.setInput('scopeValues', { data: [] });
+  it('chart component (Chart.js) renders its container and builds the nvd3-shaped data', () => {
+    const fixture = TestBed.createComponent(ChartComponent);
+    fixture.componentRef.setInput('kind', 'pie');
+    fixture.componentRef.setInput('chartId', 'pie-spec');
+    fixture.componentRef.setInput('height', 300);
+    fixture.componentRef.setInput('pie', { rows: [{ key: 'A', y: 2 }], x: (d: { key: string }) => d.key, y: (d: { y: number }) => d.y });
     fixture.detectChanges();
-    const el = (fixture.nativeElement as HTMLElement).querySelector('nvd3-pie-chart');
-    expect(el?.id).toBe('pie-spec');
-    expect(el?.querySelector('svg')?.getAttribute('height')).toBe('300');
+    const el = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('#pie-spec');
+    expect(el?.style.height).toBe('300px');
+    expect(el?.querySelector('canvas')).not.toBeNull();
+    expect(fixture.componentInstance.config().data.labels).toEqual(['A']);
+    fixture.destroy();
   });
 
   it('change-password dialog without logout when another user', () => {
-    fakeLegacy();
+    fakeWorld();
     const modals = TestBed.inject(ModalService);
     let dialog: ChangePasswordComponent | null = null;
     modals.open(ChangePasswordComponent, (d) => {
@@ -516,6 +499,6 @@ describe('screens', () => {
     });
     dialog!.save();
     ctrl.expectOne(() => true).flush({ resourceId: 2 });
-    expect(document.querySelector('.modal.in')).toBeNull();
+    expect(document.querySelector('.modal.show')).toBeNull();
   });
 });

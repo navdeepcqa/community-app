@@ -2,20 +2,20 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } fro
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe } from '../../shared/pipes';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { StatusLookupPipe, useLegacyFormat } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { NgNumberPipe } from './s5-ui';
+import { NavigationService } from '../../core/navigation.service';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -33,17 +33,17 @@ import { NgNumberPipe } from './s5-ui';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.button.addcharge' | translate }}</li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.button.addcharge' | translate }}</li>
       </ul>
 
-      <form #f="ngForm" name="clientchargeform" novalidate="" class="card form-horizontal" (ngSubmit)="rcSubmit(f)">
+      <form #f="ngForm" name="clientchargeform" novalidate="" class="card" (ngSubmit)="rcSubmit(f)">
         <mifos-api-validate />
         <fieldset class="content">
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.charges' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.charges' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.chargeId" mifosNgOptions [compareWith]="eq" [(ngModel)]="formData.chargeId" id="chargeId" name="charge" (ngModelChange)="chargeSelected($event)" class="form-control" required>
+              <select ng-model="formData.chargeId" mifosNgOptions [compareWith]="eq" [(ngModel)]="formData.chargeId" id="chargeId" name="charge" (ngModelChange)="chargeSelected($event)" class="form-select" required>
                 <option style="display:none" [ngValue]="undefined">{{ 'label.selectcharge' | translate }}</option>
                 @for (charge of chargeOptions(); track charge.id) {
                   <option [ngValue]="charge.id">{{ charge.name + '(' + charge.currency?.name + ')' }}</option>
@@ -54,43 +54,43 @@ import { NgNumberPipe } from './s5-ui';
           </div>
 
           <div [class.ng-hide]="!chargeDetails()">
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
               <div class="col-sm-3">
                 <input ng-model="formData.amount" id="amount" type="text" name="amount" mifosNumberFormat [(ngModel)]="formData.amount" class="form-control" required />
                 <mifos-form-validate [control]="f.controls['amount']" [submitted]="attempted()" />
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.chargecalculation' | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.chargecalculation' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="chargeCalculationType" mifosNgOptions [compareWith]="eq" id="chargeCalculationType" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-control">
+                <select ng-model="chargeCalculationType" mifosNgOptions [compareWith]="eq" id="chargeCalculationType" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-select">
                   @for (o of chargeDetails()?.chargeCalculationTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.chargetimetype' | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.chargetimetype' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="chargeTimeType" mifosNgOptions [compareWith]="eq" id="chargeTimeType" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-control">
+                <select ng-model="chargeTimeType" mifosNgOptions [compareWith]="eq" id="chargeTimeType" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-select">
                   @for (o of chargeDetails()?.chargeTimeTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.dueforcollectedon' | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.dueforcollectedon' | translate }}<span class="required">*</span></label>
               <div class="col-sm-3">
                 <input ng-model="date.specificduedate" sort type="text" mifosDatePop name="specificduedate" [(ngModel)]="specificduedate" class="form-control" />
               </div>
             </div>
           </div>
 
-          <div class="col-md-offset-3">
-            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+          <div class="offset-md-3">
+            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
             <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_CLIENTCHARGE'">{{ 'label.button.save' | translate }}</button>
           </div>
         </fieldset>
@@ -101,7 +101,7 @@ import { NgNumberPipe } from './s5-ui';
 export class ClientChargeAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -138,7 +138,7 @@ export class ClientChargeAddComponent implements OnInit {
       this.formData.dueDate = this.fmt.date(this.specificduedate);
     }
     this.api.post(['clients', this.clientId(), 'charges'], this.formData).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -157,27 +157,27 @@ export class ClientChargeAddComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/viewclient/">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.button.paycharge' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewclient/">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.button.paycharge' | translate }}</li>
       </ul>
-      <form #f="ngForm" name="payclientchargeform" novalidate="" class="card form-horizontal well" (ngSubmit)="rcSubmit(f)">
+      <form #f="ngForm" name="payclientchargeform" novalidate="" class="card card-body mb-4" (ngSubmit)="rcSubmit(f)">
         <mifos-api-validate />
         <fieldset>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="formData.amount" id="amount" type="text" name="amount" [(ngModel)]="formData.amount" class="form-control" mifosNumberFormat required />
               <mifos-form-validate [control]="f.controls['amount']" [submitted]="attempted()" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.transactiondate' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.transactiondate' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="paymentDate" sort type="text" mifosDatePop [name]="'paymentDate'" [(ngModel)]="paymentDate" class="form-control" />
             </div>
           </div>
-          <div class="col-md-offset-3">
-            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+          <div class="offset-md-3">
+            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
             <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'PAY_CLIENTCHARGE'">
               {{ 'label.button.save' | translate }}
             </button>
@@ -191,7 +191,7 @@ export class ClientChargePayComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly chargeId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
 
   readonly attempted = signal(false);
@@ -213,7 +213,7 @@ export class ClientChargePayComponent implements OnInit {
       this.formData.transactionDate = this.fmt.date(this.paymentDate);
     }
     this.api.post(['clients', this.clientId(), 'charges', this.chargeId()], this.formData, { command: 'paycharge' }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -232,14 +232,14 @@ export class ClientChargePayComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewcharge' | translate }}</li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewcharge' | translate }}</li>
       </ul>
-      <div class="card well">
+      <div class="card card-body mb-4">
         @let c = charge();
         <h3 class="bolder">
           <i class="fa fa-stop  {{ !(c?.isWaived || c?.isPaid) | statusLookup }}"></i>&nbsp;&nbsp;{{ c?.name }}
-          <div class="btn-group pull-right">
+          <div class="btn-group float-end">
             <a [ngbTooltip]="'label.button.paycharge' | translate" [class.ng-hide]="!(!c?.isPaid && !c?.isWaived)" [mifosHasPermission]="'PAY_CLIENTCHARGE'"
               [attr.href]="'#/viewclient/' + clientId() + '/paycharge/' + (c?.id ?? '')" class="btn btn-primary">
               <i class="fa fa-dollar ">{{ 'label.button.pay' | translate }}</i>
@@ -297,8 +297,8 @@ export class ClientChargePayComponent implements OnInit {
           </div>
         </div>
         <div class="row">
-          <h3>{{ 'label.heading.transactions' | translate }}</h3>
-          <table id="transactionsTable" [class.ng-hide]="!((c?.clientTransactionDatas?.length ?? 0) > 0)" class="table table-condensed"><tbody>
+          <h3 class="px-0">{{ 'label.heading.transactions' | translate }}</h3>
+          <table id="transactionsTable" [class.ng-hide]="!((c?.clientTransactionDatas?.length ?? 0) > 0)" class="table table-sm px-0"><tbody>
             <tr class="graybg">
               <th>{{ 'label.heading.id' | translate }}</th>
               <th>{{ 'label.heading.officeName' | translate }}</th>
@@ -317,7 +317,7 @@ export class ClientChargePayComponent implements OnInit {
                 <td class="pointer">
                   @if (!transaction.reversed) {
                     <a [ngbTooltip]="'label.button.delete' | translate" [mifosHasPermission]="'UNDOTRANSACTION_CLIENT'" (click)="undoTransaction(transaction.id)"
-                      class="btn btn-xs btn-primary ng-binding">
+                      class="btn btn-sm btn-xs btn-primary ng-binding">
                       <i class="fa fa-trash-o"></i>
                     </a>
                   }
@@ -326,8 +326,8 @@ export class ClientChargePayComponent implements OnInit {
             }</tbody>
           </table>
         </div>
-        <div class="col-md-offset-5">
-          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.back' | translate }}</a>
+        <div class="offset-md-5">
+          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.back' | translate }}</a>
         </div>
       </div>
     </div>
@@ -337,7 +337,7 @@ export class ClientChargeViewComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly chargeId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly charge = signal<any>(null);
 
   ngOnInit(): void {
@@ -347,7 +347,7 @@ export class ClientChargeViewComponent implements OnInit {
   undoTransaction(transactionId: unknown): void {
     const clientId = this.clientId();
     this.api.post(['clients', clientId, 'transactions', transactionId as string], { clientId, transactionId }, { command: 'undo' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
@@ -355,14 +355,14 @@ export class ClientChargeViewComponent implements OnInit {
   waiveCharge(): void {
     const clientId = this.clientId();
     this.api.post(['clients', clientId, 'charges', this.chargeId()], { clientId, resourceType: this.chargeId() }, { command: 'waive' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   deleteCharge(): void {
     this.api.delete(['clients', this.clientId(), 'charges', this.chargeId()], { associations: 'all' }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -378,14 +378,14 @@ export class ClientChargeViewComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
         <!-- The original binds the undefined expression label.heading.charges, so this crumb is empty. -->
-        <li class="active"></li>
+        <li class="active breadcrumb-item"></li>
       </ul>
-      <form novalidate="" class="card form-horizontal well">
+      <form novalidate="" class="card card-body mb-4">
         <h3>{{ 'label.heading.charges' | translate }}</h3>
         <hr />
-        <table id="chargesTable" [class.ng-hide]="!(charges().length > 0)" class="table table-condensed"><tbody>
+        <table id="chargesTable" [class.ng-hide]="!(charges().length > 0)" class="table table-sm"><tbody>
           <tr class="graybg">
             <th>{{ 'label.heading.name' | translate }}</th>
             <th>{{ 'label.heading.dueasof' | translate }}</th>
@@ -408,8 +408,8 @@ export class ClientChargeViewComponent implements OnInit {
           }</tbody>
         </table>
         <mifos-pagination [page]="page()" [totalItems]="total()" [itemsPerPage]="perPage" (pageChange)="load($event)" />
-        <div class="col-md-offset-5">
-          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.back' | translate }}</a>
+        <div class="offset-md-5">
+          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.back' | translate }}</a>
         </div>
       </form>
     </div>
@@ -418,7 +418,7 @@ export class ClientChargeViewComponent implements OnInit {
 export class ClientChargeOverviewComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly perPage = 14;
   readonly charges = signal<any[]>([]);
   readonly total = signal(0);
@@ -437,6 +437,6 @@ export class ClientChargeOverviewComponent implements OnInit {
   }
 
   routeToCharge(chargeId: unknown): void {
-    this.bridge.navigate('/viewclient/' + this.clientId() + '/charges/' + chargeId);
+    this.nav.go('/viewclient/' + this.clientId() + '/charges/' + chargeId);
   }
 }

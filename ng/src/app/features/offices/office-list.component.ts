@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
-import { LocalStorageService } from '../../core/local-storage.service';
+import { NavigationService } from '../../core/navigation.service';
+import { SearchCriteriaService } from '../../core/search-criteria.service';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe } from '../../shared/pipes';
@@ -55,13 +55,13 @@ export const OFFICES_PER_PAGE = 15;
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.manageoffices' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.manageoffices' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="toolbar">
-            <div class="pull-right">
+            <div class="float-end">
               @if (isTreeView()) {
                 <a (click)="showTree(false, $event)" class="btn btn-primary" href=""
                   ><i class="fa fa-list "></i>&nbsp;&nbsp;{{ 'label.button.listview' | translate }}</a
@@ -74,7 +74,7 @@ export const OFFICES_PER_PAGE = 15;
               <a href="#/createoffice" class="btn btn-primary" [mifosHasPermission]="'CREATE_OFFICE'"
                 ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createoffice' | translate }}</a
               >&nbsp;&nbsp;
-              <a href="#/bulkimportoffices" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_OFFICE'"
+              <a href="#/bulkimportoffices" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_OFFICE'"
                 ><i class="fa fa-upload"></i>&nbsp;{{ 'label.button.importoffices' | translate }}</a
               >
             </div>
@@ -130,8 +130,8 @@ export const OFFICES_PER_PAGE = 15;
 })
 export class OfficeListComponent implements OnInit {
   private readonly api = inject(OfficesApi);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly storage = inject(LocalStorageService);
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly perPage = OFFICES_PER_PAGE;
@@ -148,11 +148,7 @@ export class OfficeListComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    const criteria = this.searchCriteria();
-    this.filterText.set(criteria?.['offices'] || '');
-    if (!criteria?.['offices']) {
-      this.saveCriteria(null);
-    }
+    this.filterText.set(this.criteria.read('offices'));
     this.api.getAll().subscribe((data) => {
       this.offices.set(data.map((o) => ({ ...o })));
       this.tree.set(buildOfficeTree(data));
@@ -167,7 +163,7 @@ export class OfficeListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewoffice/' + id);
+    this.nav.go('/viewoffice/' + id);
   }
 
   onFilter(): void {
@@ -175,26 +171,8 @@ export class OfficeListComponent implements OnInit {
     this.saveCriteria(this.filterText());
   }
 
-  private searchCriteria(): Record<string, string | null> | null {
-    const scope = this.bridge.scopeOf(this.host.nativeElement);
-    if (scope?.searchCriteria) {
-      return scope.searchCriteria;
-    }
-    const stored = this.storage.get<Record<string, string | null>>('searchCriteria');
-    return stored && typeof stored === 'object' ? stored : null;
-  }
-
-  /** `scope.searchCriteria.offices = …; scope.saveSC()` through MainController when available. */
+  /** `scope.searchCriteria.offices = …; scope.saveSC()`. */
   private saveCriteria(value: string | null): void {
-    const scope = this.bridge.scopeOf(this.host.nativeElement);
-    if (scope?.searchCriteria && scope.saveSC) {
-      scope.searchCriteria.offices = value;
-      scope.saveSC();
-      return;
-    }
-    const stored = this.storage.get<Record<string, string | null>>('searchCriteria');
-    const criteria = stored && typeof stored === 'object' ? stored : {};
-    criteria['offices'] = value;
-    this.storage.set('searchCriteria', criteria);
+    this.criteria.write('offices', value);
   }
 }

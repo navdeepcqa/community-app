@@ -1,11 +1,11 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.managetaxcomponents') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/taxconfiguration">{{ ('label.anchor.managetaxconfigurations') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.managetaxcomponents') | translate }}</li>
     </ul>
-<div class="card well">
-    <div class="pull-right">
+<div class="card card-body mb-4">
+    <div class="float-end">
         <a href="#/createtaxcomponent" class="btn btn-primary" [mifosHasPermission]="'CREATE_TAXCOMPONENT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createtaxcomponent') | translate }}</a>
     </div>
     <div class="clear"></div>
@@ -18,9 +18,9 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let taxcomponent of (s.taxcomponents) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(taxcomponent.id); null">{{ taxcomponent?.name }}</td>
-                <td class="pointer" (click)="s.routeTo?.(taxcomponent.id); null">{{ (taxcomponent?.percentage) | ngjs:'number' }}</td>
+            <tr *ngFor="let taxcomponent of (taxcomponents) | fmtOrderBy:'name'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(taxcomponent.id); null">{{ taxcomponent?.name }}</td>
+                <td class="pointer" (click)="routeTo(taxcomponent.id); null">{{ (taxcomponent?.percentage) | fmtNumber }}</td>
             </tr>
             </tbody>
         </table>

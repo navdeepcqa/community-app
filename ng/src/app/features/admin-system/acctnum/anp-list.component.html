@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.accountNumberPreferences' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.accountNumberPreferences' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -12,7 +12,7 @@
                     <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
                 </div>
                 <div class="col-md-6">
-                    <a href="#/addaccountnumberpreferences" class="btn btn-primary pull-right" [mifosHasPermission]="'ADD_PREFERENCES'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addpreferences' | translate }}</a>
+                    <a href="#/addaccountnumberpreferences" class="btn btn-primary float-end" [mifosHasPermission]="'ADD_PREFERENCES'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addpreferences' | translate }}</a>
                 </div>
             </div>
             <br />
@@ -25,7 +25,7 @@
                    </tr>
                 </thead>
                 <tbody>
-                   <tr class="pointer-main" *ngFor="let preference of preferences | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                   <tr class="pointer-main" *ngFor="let preference of preferences | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                       <td class="pointer" (click)="routeTo(preference.id); null">{{ preference['accountType']?.value }}</td>
                       <td class="pointer" (click)="routeTo(preference.id); null">{{ preference['prefixType']?.value }}</td>
                    </tr>

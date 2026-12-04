@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { ExternalServicesApi } from './external.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/externalservices/:externalServicesType/editconfig` (S3-R050). Port of views/administration/editExternalServicesConfiguration.html + EditExternalServicesConfigurationController.js. */
 @Component({
@@ -8,17 +9,21 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './ext-service-edit.component.html',
 })
-export class ExtServiceEditComponent extends LegacyScreen implements OnInit {
+export class ExtServiceEditComponent implements OnInit {
   @Input() externalServicesType?: string;
-  formData: Any = [];
-  names: Any[] = [];
+  private readonly api = inject(ExternalServicesApi);
+  private readonly nav = inject(NavigationService);
+  /** Property name → value (the request body). */
+  formData: Record<string, string> = {};
+  names: string[] = [];
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    const nvObject: Any = {};
-    this.resourceFactory.externalServicesResource.get({ id: this.externalServicesType }).subscribe((data: Any) => {
+    const nvObject: Record<string, string> = {};
+    this.api.get(this.externalServicesType).subscribe((data) => {
       for (const item of data ?? []) {
         if (item != null && item.name != null && item.name !== '') {
           nvObject[item.name] = item.value;
@@ -30,12 +35,10 @@ export class ExtServiceEditComponent extends LegacyScreen implements OnInit {
   }
 
   cancel(): void {
-    this.location.path('/externalservices/' + this.externalServicesType);
+    this.nav.go('/externalservices/' + this.externalServicesType);
   }
 
   submit(): void {
-    this.resourceFactory.externalServicesResource
-      .put({ id: this.externalServicesType }, this.formData)
-      .subscribe(() => this.location.path('/externalservices'));
+    this.api.update(this.externalServicesType, this.formData).subscribe(() => this.nav.go('/externalservices'));
   }
 }

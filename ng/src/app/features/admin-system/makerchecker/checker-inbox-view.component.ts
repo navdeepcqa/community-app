@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, inject, Input, viewChild, OnInit } from '@angular/core';
-import { LegacyModalService } from '../legacy-modal';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AuditApi, AuditEntry, commandRows } from '../audit/audit.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
+
+type ActionDialog = Record<string, () => void>;
 
 /** Route `#/viewcheckerinbox/:id` (S3-R045). Port of views/system/viewcheckerinbox.html + ViewCheckerinboxController.js. */
 @Component({
@@ -9,44 +12,40 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './checker-inbox-view.component.html',
 })
-export class CheckerInboxViewComponent extends LegacyScreen implements OnInit {
+export class CheckerInboxViewComponent implements OnInit {
   /** Route `:id` (`$routeParams.id`). */
   @Input() id?: string;
-  private readonly modal = inject(LegacyModalService);
-  private readonly approveTpl = viewChild.required<TemplateRef<Any>>('tpl_approve');
-  private readonly rejectTpl = viewChild.required<TemplateRef<Any>>('tpl_reject');
-  private readonly deleteTpl = viewChild.required<TemplateRef<Any>>('tpl_delete');
+  private readonly api = inject(AuditApi);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
+  private readonly approveTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_approve');
+  private readonly rejectTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_reject');
+  private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_delete');
 
-  details: Any = {};
-  commandAsJson: Any;
-  jsondata: Any[] = [];
+  details: Partial<AuditEntry> = {};
+  commandAsJson: string | undefined;
+  jsondata: { name: string; property: unknown }[] = [];
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.auditResource.get({ templateResource: this.id }).subscribe((data: Any) => {
+    this.api.get(this.id).subscribe((data) => {
       this.details = data;
       this.commandAsJson = data.commandAsJson;
-      const obj = JSON.parse(this.commandAsJson);
-      this.jsondata = [];
-      for (const key of Object.keys(obj ?? {})) {
-        this.jsondata.push({ name: key, property: obj[key] });
-      }
+      this.jsondata = commandRows(this.commandAsJson);
     });
   }
 
-  private act(tpl: TemplateRef<Any>, name: string, command?: string): void {
+  private act(tpl: TemplateRef<{ $implicit: ActionDialog }>, name: string, command?: string): void {
     const ref = this.modal.open(tpl, {
       $implicit: {
         [name]: () => {
-          const call =
-            name === 'delete'
-              ? this.resourceFactory.checkerInboxResource.delete({ templateResource: this.id }, {})
-              : this.resourceFactory.checkerInboxResource.save({ templateResource: this.id, command }, {});
+          const call = name === 'delete' ? this.api.deleteChecker(this.id) : this.api.checkerAction(this.id, command);
           call.subscribe(() => {
             ref.close(name);
-            this.location.path('/checkeractionperformed');
+            this.nav.go('/checkeractionperformed');
           });
         },
         cancel: () => ref.dismiss('cancel'),

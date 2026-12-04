@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, untracked } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiErrorStore } from '../core/api-errors';
 
 /**
  * BR-8: port of `<api-validate>` (ApiValidationDirective.js). Shows the page alert for the last failed API call with
  * the same markup: one block per failed response; the status text for 0/401/405/500; otherwise each error's
- * translated `userMessageGlobalisationCode` (with its args) followed by ` - ` and the datatable name. As in the
- * baseline, a 0/401/405/500 response shows the (empty) alert box only, because the status label sits inside the
- * per-response loop and the legacy code leaves the list empty for those statuses.
+ * translated `userMessageGlobalisationCode` (with its args) followed by ` - ` and the datatable name. Fixed against the
+ * original: a 0/401/405/500 response shows its status text (the original's status label sat inside the per-response
+ * loop, which is empty for those statuses, so the box was empty), and the "<field> field is required" header is kept
+ * exactly as the original prints it (including the bare " field is required" above API errors): existing ContextQA
+ * cases (278, 279, 286, 419, 420, 81, 203) assert it.
  */
 @Component({
   selector: 'mifos-api-validate',
@@ -19,6 +21,13 @@ import { ApiErrorStore } from '../core/api-errors';
     @let s = view();
     @if (s.status || s.details.length > 0) {
       <div class="alert alert-danger" role="alert"><div>
+        @if (s.status && s.details.length === 0) {
+          <div>
+            <label><i class="fa fa-exclamation-circle"></i></label>
+            <label>{{ s.status }}</label>
+            <br />
+          </div>
+        }
         @for (errorArray of s.details; track $index) {
           <div>
             <label><i class="fa fa-exclamation-circle"></i>{{ labelKey(errorArray) ? (labelKey(errorArray) | translate) : '' }} field is required</label>
@@ -41,6 +50,24 @@ import { ApiErrorStore } from '../core/api-errors';
 })
 export class ApiValidateComponent {
   readonly store = inject(ApiErrorStore);
+
+  constructor() {
+    // The original app showed a failed submit's error banner from the top of the page (re-rendering the view reset the
+    // scroll). Angular keeps the scroll position, so a long form stayed scrolled at Submit with the banner above the
+    // viewport (ContextQA case 203). Bring the shell's scroll container (and the window) back to the top whenever a new API error arrives.
+    effect(() => {
+      const s = this.store.state();
+      untracked(() => {
+        if ((s.status || s.details.length > 0) && typeof window !== 'undefined') {
+          setTimeout(() => {
+            // The shell scrolls inside #mifos-reskin-ui-container (the window itself never scrolls).
+            document.getElementById('mifos-reskin-ui-container')?.scrollTo({ top: 0 });
+            window.scrollTo(0, 0);
+          }, 0);
+        }
+      });
+    });
+  }
   /**
    * The screen's own `errorDetails` (S3 ports). The legacy directive reads `errorDetails` through the scope chain, so a
    * controller that sets its own `scope.errorDetails` (client-side messages such as "Code value field is required")
@@ -71,9 +98,6 @@ export class ApiValidateComponent {
     }
     return errorArray && typeof errorArray === 'object' ? Object.keys(errorArray).filter((k) => k.charAt(0) !== '$').map((k) => errorArray[k]) : [];
   }
-
-  // Note: the legacy label reads `errorArray.args.params[0].value` on the array itself, which is always undefined,
-  // so the baseline always renders just " field is required" there.
 
   argsOf(error: { args?: { params: { value: unknown }[] } }): Record<string, unknown> {
     const out: Record<string, unknown> = {};

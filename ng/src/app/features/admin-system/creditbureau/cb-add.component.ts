@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { CreditBureau, CreditBureauApi } from './creditbureau.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/externalservicesCB/CreditBureau/addcb` (S3-R056). Port of views/administration/addNewCreditBureau.html + AddNewCreditBureauController.js. */
 @Component({
@@ -8,29 +10,28 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './cb-add.component.html',
 })
-export class CbAddComponent extends LegacyScreen implements OnInit {
-  /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
-  alias: Any;
-  formData: Any = {};
-  creditbureaus: Any[] = [];
-  localcountry: Any = {};
-  creditBureauId: Any;
+export class CbAddComponent implements OnInit {
+  private readonly api = inject(CreditBureauApi);
+  private readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
+  formData: { alias?: string } = {};
+  creditbureaus: CreditBureau[] = [];
+  creditBureauId: number | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.creditBureauTemplate.get().subscribe((data: Any) => (this.creditbureaus = data));
+    this.api.bureaus().subscribe((data) => (this.creditbureaus = data));
   }
 
+  /** Legacy: `$location.path('#/externalservicesCB/CreditBureau')` (the path keeps the `#`). */
   cancel(): void {
-    // legacy passes '#/externalservicesCB/CreditBureau' to $location.path (kept as is)
-    this.location.path('#/externalservicesCB/CreditBureau');
+    this.nav.go('#/externalservicesCB/CreditBureau');
   }
 
   submit(): void {
-    this.resourceFactory.addOrgCreditBureau
-      .save({ ocbId: this.creditBureauId }, this.formData)
-      .subscribe(() => this.location.path('/externalservicesCB/CreditBureau'));
+    this.api.addOrganisationBureau(this.creditBureauId, this.formData).subscribe(() => this.nav.go('/externalservicesCB/CreditBureau'));
   }
 }

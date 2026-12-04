@@ -1,20 +1,14 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../../products/legacy-screen';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
-import { AccountingClosureController, AccountingClosureControllerDeps } from './accounting-closure.ctrl';
+import { ClosureScreen } from './closure-screen';
 
-/**
- * `#/createclosure` (S8-R022). Port of `views/accounting/createclosure.html` + AccountingClosureController.
- */
+/** `#/createclosure` (S8-R022). Port of `createclosure.html` + AccountingClosureController (see ClosureScreen). */
 @Component({
   selector: 'mifos-a-createclosure',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: ACCOUNTING_IMPORTS,
   templateUrl: './createclosure.html',
 })
-export class CreateclosureComponent extends LegacyScreen {
-  protected readonly controllerFn = AccountingClosureController;
-  protected readonly controllerDeps = AccountingClosureControllerDeps;
-}
+export class CreateclosureComponent extends ClosureScreen {}

@@ -1,13 +1,13 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/rates">{{ ('label.anchor.rates') | translate }}</a></li>
-        <li class="active">{{ s.rate?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/rates">{{ ('label.anchor.rates') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ rate?.name }}</li>
     </ul>
-    <div class="card well">
-        <h3 class="bolder">{{ s.rate?.name }}
-            <div class="btn-group pull-right">
-                <a href="#/editrate/{{ s.rate?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_RATE'"><i class="icon-edit icon-white"></i>{{ ('label.button.edit') | translate }}</a>
+    <div class="card card-body mb-4">
+        <h3 class="bolder">{{ rate?.name }}
+            <div class="btn-group float-end">
+                <a href="#/editrate/{{ rate?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_RATE'"><i class="icon-edit icon-white"></i>{{ ('label.button.edit') | translate }}</a>
 
             </div>
         </h3>
@@ -17,15 +17,15 @@
                 <table class="table table-bordered table-striped">
                     <tbody><tr>
                         <td>{{ ('label.heading.percentage') | translate }}</td>
-                        <td>{{ (s.rate?.percentage) | ngjs:'number' }}</td>
+                        <td>{{ (rate?.percentage) | fmtNumber }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.active') | translate }}</td>
-                        <td>{{ (s.rate?.active) | ngjs:'YesOrNo' | translate }}</td>
+                        <td>{{ (rate?.active) | yesOrNo | translate }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.rateappliesto') | translate }}</td>
-                        <td>{{ (s.rate?.productApply) | translate }}</td>
+                        <td>{{ (rate?.productApply) | translate }}</td>
                     </tr>
 
                 </tbody></table>

@@ -1,8 +1,8 @@
 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
 <div class="content-container">
     <ul class="breadcrumb">
-      <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-      <li class="active">{{ 'label.anchor.globalconfigurations' | translate }}</li>
+      <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+      <li class="active breadcrumb-item">{{ 'label.anchor.globalconfigurations' | translate }}</li>
     </ul>
     <div class="card">
         <div class="toolbar">
@@ -31,7 +31,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr class="pointer-main" *ngFor="let config of ((configs | ngjsOrderBy:'name':reverse) | ngjsFilter:{name:filterText} | ngjsPage:pager.page:GlobalsPerPage); let $index = index">
+                <tr class="pointer-main" *ngFor="let config of ((configs | fmtOrderBy:'name':reverse) | fmtFilter:{name:filterText} | fmtPage:pager.page:GlobalsPerPage); let $index = index">
 
                     <td>
 
@@ -54,6 +54,6 @@
             </tr>
         </tbody>
         </table>
-        <mifos-pagination [page]="pager.page" [totalItems]="((configs | ngjsOrderBy:'name':reverse) | ngjsFilter:{name:filterText})?.length || 0" [itemsPerPage]="GlobalsPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+        <mifos-pagination [page]="pager.page" [totalItems]="((configs | fmtOrderBy:'name':reverse) | fmtFilter:{name:filterText})?.length || 0" [itemsPerPage]="GlobalsPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
     </div>
 </div>

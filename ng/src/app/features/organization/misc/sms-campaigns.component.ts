@@ -1,10 +1,10 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { fieldContains, useSearchCriteria } from '../org-shared';
@@ -26,8 +26,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.smscampaings' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.smscampaings' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -48,8 +48,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
               />
             </div>
             <div class="col-sm-12 col-md-6">
-              <a href="#/createsmscampaign" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_SMSCAMPAIGN'"
-                ><i class="fa fa-plus fa fa-large"></i>&nbsp;&nbsp;{{ 'label.button.createcampaign' | translate }}</a
+              <a href="#/createsmscampaign" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_SMSCAMPAIGN'"
+                ><i class="fa fa-plus fa-large"></i>&nbsp;&nbsp;{{ 'label.button.createcampaign' | translate }}</a
               >
             </div>
           </div>
@@ -86,9 +86,8 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
 })
 export class SmsCampaignsComponent implements OnInit {
   private readonly http = inject(HttpClient);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly criteria = useSearchCriteria(() => this.host.nativeElement, 'criterias');
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = useSearchCriteria('criterias');
   readonly campaigns = signal<any[]>([]);
   readonly total = signal(0);
   readonly page = signal(1);
@@ -119,6 +118,6 @@ export class SmsCampaignsComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewsmscampaign/' + id);
+    this.nav.go('/viewsmscampaign/' + id);
   }
 }

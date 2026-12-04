@@ -1,17 +1,17 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.collaterals') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.collaterals') | translate }}</li>
     </ul>
     
-    <div class="card well">
+    <div class="card card-body mb-4">
         <div class="toolbar">
         <h4>List of Collaterals</h4>
         </div>
         <br>
         <div class="row">
             <div class="col-md-2 col-sm-3 paddedbottom20">
-                <a href="#/createcollateral" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_COLLATERAL'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcollateral') | translate }}</a>
+                <a href="#/createcollateral" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_COLLATERAL'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcollateral') | translate }}</a>
             </div>
         </div>
         <table class="table">
@@ -25,16 +25,16 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let collateral of ((s.collaterals) | ngjs:'orderBy':'name':s.reverse) | ngjsPage:__pg:(s.CollateralsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.name) | translate }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.quality) | translate }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.basePrice }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.pctToBase }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.unitType }}</td>
+            <tr *ngFor="let collateral of ((collaterals) | fmtOrderBy:'name') | fmtPage:page:$any(CollateralsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ (collateral?.name) | translate }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ (collateral?.quality) | translate }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ collateral?.basePrice }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ collateral?.pctToBase }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ collateral?.unitType }}</td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="__pg" [totalItems]="((s.collaterals) | ngjs:'orderBy':'name':s.reverse)?.length || 0" [itemsPerPage]="s.CollateralsPerPage" (pageChange)="__pg = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((collaterals) | fmtOrderBy:'name')?.length || 0" [itemsPerPage]="$any(CollateralsPerPage)" (pageChange)="page = $event" />
     </div>
     
 </div>

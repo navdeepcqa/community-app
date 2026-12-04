@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, input, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { DateFormatPipe } from '../../../shared/pipes';
 import { openConfirm } from '../confirm-modal.component';
@@ -22,15 +22,15 @@ import { Holiday, HolidaysApi } from './holidays.api';
     @let holiday = data();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/holidays">{{ 'label.anchor.manageholidays' | translate }}</a></li>
-        <li class="active">{{ holiday?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/holidays">{{ 'label.anchor.manageholidays' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ holiday?.name }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="">
-            <div class="pull-right">
-              <div class="form-group">
+            <div class="float-end">
+              <div class="mb-3">
                 <a
                   [class.ng-hide]="!pending()"
                   (click)="activate()"
@@ -95,7 +95,7 @@ export class HolidayViewComponent implements OnInit {
   private readonly api = inject(HolidaysApi);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly data = signal<Holiday | null>(null);
   readonly pending = computed(() => this.data()?.status?.value === 'Pending for activation');
   readonly active = computed(() => this.data()?.status?.value === 'Active');
@@ -107,14 +107,14 @@ export class HolidayViewComponent implements OnInit {
 
   activate(): void {
     openConfirm(this.modals, 'label.heading.activateholiday', () => this.api.activate(this.holidayId()!), true, this.injector).then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }
 
   remove(): void {
     openConfirm(this.modals, 'label.heading.deleteholiday', () => this.api.delete(this.holidayId()!), true, this.injector).then(
-      () => this.bridge.navigate('holidays'),
+      () => this.nav.go('holidays'),
       () => undefined,
     );
   }

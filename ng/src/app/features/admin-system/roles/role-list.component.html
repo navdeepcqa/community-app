@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewroles' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewroles' | translate }}</li>
     </ul>
 	<div class="card">
 		<div class="content">
@@ -12,7 +12,7 @@
 		            <input ng-model="filterText" autofocus [(ngModel)]="filterText" [ngModelOptions]="{standalone: true}" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ 'label.input.filterbyname' | translate }}">
 		        </div>
 		        <div class="col-md-6">
-		            <a href="#/admin/addrole" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_ROLE'"><i class="fa fa-plus "></i> {{ 'label.button.addrole' | translate }}</a>
+		            <a href="#/admin/addrole" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_ROLE'"><i class="fa fa-plus "></i> {{ 'label.button.addrole' | translate }}</a>
 		        </div>
 		    </div>
 		    <hr />
@@ -25,7 +25,7 @@
 		        </tr>
 		        </thead>
 		        <tbody>
-		        <tr class="pointer-main" *ngFor="let role of ((roles | ngjsOrderBy:'name':reverse) | ngjsFilter:filterText | ngjsPage:pager.page:RolesPerPage); let $index = index">
+		        <tr class="pointer-main" *ngFor="let role of ((roles | fmtOrderBy:'name':reverse) | fmtFilter:filterText | fmtPage:pager.page:RolesPerPage); let $index = index">
 		            <td class="pointer" (click)="routeTo(role.id); null">{{ role?.name }}</td>
 		            <td class="pointer" (click)="routeTo(role.id); null">{{ role?.description }}</td>
 					<td class="pointer" (click)="routeTo(role.id); null">
@@ -36,6 +36,6 @@
 		        </tbody>
 		    </table>
 	    </div>
-        <mifos-pagination [page]="pager.page" [totalItems]="((roles | ngjsOrderBy:'name':reverse) | ngjsFilter:filterText)?.length || 0" [itemsPerPage]="RolesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+        <mifos-pagination [page]="pager.page" [totalItems]="((roles | fmtOrderBy:'name':reverse) | fmtFilter:filterText)?.length || 0" [itemsPerPage]="RolesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
 	</div>
 </div>

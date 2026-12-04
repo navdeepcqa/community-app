@@ -1,15 +1,14 @@
-import { ChangeDetectionStrategy, Component, ElementRef, NO_ERRORS_SCHEMA, Injector, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { formatDate } from '../../shared/format/date-format';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { useLegacyFormat } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
@@ -17,6 +16,9 @@ import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -37,18 +39,18 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.uploaddocument' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.uploaddocument' | translate }}</li>
       </ul>
-      <form #f="ngForm" name="clientdocumentform" novalidate="" class="card form-horizontal well" (ngSubmit)="rcSubmit(f)">
+      <form #f="ngForm" name="clientdocumentform" novalidate="" class="card card-body mb-4" (ngSubmit)="rcSubmit(f)">
         <mifos-api-validate />
         <fieldset>
           <legend>{{ 'label.heading.uploadclientdocument' | translate }}</legend>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.name" mifosNgOptions [compareWith]="eq" id="name" [attr.name]="'name'" [name]="'name'" [(ngModel)]="formData.name" required="required" class="form-control">
+              <select ng-model="formData.name" mifosNgOptions [compareWith]="eq" id="name" [attr.name]="'name'" [name]="'name'" [(ngModel)]="formData.name" required="required" class="form-select">
                 <option style="display:none" [ngValue]="undefined">{{ 'label.menu.selectone' | translate }}</option>
                 @for (documenttype of documenttypes(); track $index) {
                   <option [ngValue]="documenttype.name">{{ documenttype.name }}</option>
@@ -59,21 +61,21 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
               <mifos-form-validate [control]="f.controls['name']" [submitted]="attempted()" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.description' | translate }}</label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.description' | translate }}</label>
             <div class="col-sm-3">
               <textarea ng-model="formData.description" rows="2" [attr.name]="'description'" [name]="'description'" [(ngModel)]="formData.description" class="form-control"></textarea>
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="file">{{ 'label.input.selectfile' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="file">{{ 'label.input.selectfile' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input type="file" id="file" (change)="onFileSelect($event)" />
             </div>
           </div>
-          <div class="col-md-offset-3">
+          <div class="offset-md-3">
             <a id="cancel" [attr.href]="'#/viewclient/' + clientId()">
-              <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+              <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
             </a>
             <button id="save" type="submit" [mifosHasPermission]="'CREATE_DOCUMENT'" class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
           </div>
@@ -85,7 +87,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
 export class ClientDocumentAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly documenttypes = signal<any[]>([]);
   readonly attempted = signal(false);
@@ -108,7 +110,7 @@ export class ClientDocumentAddComponent implements OnInit {
     }
     this.api
       .upload(['clients', this.clientId(), 'documents'], { name: this.formData.name, description: this.formData.description, file: this.formData.file })
-      .subscribe({ next: () => this.bridge.navigate('/viewclient/' + this.clientId()), error: () => undefined });
+      .subscribe({ next: () => this.nav.go('/viewclient/' + this.clientId()), error: () => undefined });
   }
 }
 
@@ -125,36 +127,36 @@ export class ClientDocumentAddComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.addclientidentities' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.addclientidentities' | translate }}</li>
       </ul>
-      <form #f="ngForm" name="clientidentifierform" novalidate="" class="card form-horizontal well" (ngSubmit)="rcSubmit(f)">
+      <form #f="ngForm" name="clientidentifierform" novalidate="" class="card card-body mb-4" (ngSubmit)="rcSubmit(f)">
         <mifos-api-validate />
         <fieldset>
           <legend>{{ 'label.heading.addclientidentifier' | translate }}</legend>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="documentTypeId">{{ 'label.input.documenttype' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="documentTypeId">{{ 'label.input.documenttype' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.documentTypeId" mifosNgOptions [compareWith]="eq" id="documentTypeId" [name]="'documentTypeId'" [(ngModel)]="formData.documentTypeId" required="required" class="form-control">
+              <select ng-model="formData.documentTypeId" mifosNgOptions [compareWith]="eq" id="documentTypeId" [name]="'documentTypeId'" [(ngModel)]="formData.documentTypeId" required="required" class="form-select">
                 @for (documenttype of documenttypes(); track documenttype.id) {
                   <option [ngValue]="documenttype.id">{{ documenttype.name }}</option>
                 }
               </select>
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="status">{{ 'label.input.status' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="status">{{ 'label.input.status' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.status" mifosNgOptions [compareWith]="eq" id="status" [attr.name]="'status'" [name]="'status'" [(ngModel)]="formData.status" required="required" class="form-control">
+              <select ng-model="formData.status" mifosNgOptions [compareWith]="eq" id="status" [attr.name]="'status'" [name]="'status'" [(ngModel)]="formData.status" required="required" class="form-select">
                 @for (status of statusTypes; track status.id) {
                   <option [ngValue]="status.label">{{ status.label }}</option>
                 }
               </select>
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="documentKey">{{ 'label.input.uniqueidentification' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="documentKey">{{ 'label.input.uniqueidentification' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="formData.documentKey" id="documentKey" type="text" name="identification" [(ngModel)]="formData.documentKey" required="required" class="form-control" required />
             </div>
@@ -162,15 +164,15 @@ export class ClientDocumentAddComponent implements OnInit {
               <mifos-form-validate [control]="f.controls['identification']" [submitted]="attempted()" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
             <div class="col-sm-3">
               <textarea ng-model="formData.description" id="description" rows="2" [attr.name]="'description'" [name]="'description'" [(ngModel)]="formData.description" class="form-control"></textarea>
             </div>
           </div>
-          <div class="col-md-offset-3">
+          <div class="offset-md-3">
             <a id="cancel" [attr.href]="'#/viewclient/' + clientId()">
-              <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+              <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
             </a>
             <button id="save" type="submit" [mifosHasPermission]="'CREATE_CLIENTIDENTIFIER'" class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
           </div>
@@ -182,7 +184,7 @@ export class ClientDocumentAddComponent implements OnInit {
 export class ClientIdentifierAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly statusTypes = [
     { id: 1, label: 'Active' },
@@ -205,7 +207,7 @@ export class ClientIdentifierAddComponent implements OnInit {
       return;
     }
     this.api.post(['clients', this.clientId(), 'identifiers'], this.formData).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewclient/' + data.clientId),
+      next: (data: any) => this.nav.go('/viewclient/' + data.clientId),
       error: () => undefined,
     });
   }
@@ -225,35 +227,35 @@ export class ClientIdentifierAddComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.uploaddocument' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.uploaddocument' | translate }}</li>
       </ul>
-      <form #f="ngForm" name="clientidentifierform" novalidate="" class="card form-horizontal well" (ngSubmit)="noop()">
+      <form #f="ngForm" name="clientidentifierform" novalidate="" class="card card-body mb-4" (ngSubmit)="noop()">
         <mifos-api-validate />
         <fieldset>
           <legend>{{ 'label.heading.uploadclientdocument' | translate }}</legend>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="formData.name" id="name" type="text" name="name" [(ngModel)]="formData.name" class="form-control" required />
             </div>
             <div class="col-sm-3">
               <span [class.ng-hide]="!f.controls['name']?.invalid">
-                <!-- The original tests a 'req' error that is never set, so the message stays hidden. -->
-                <small class="error ng-hide"> Required Field </small>
+                <!-- Shown once the empty name was touched (Save stays disabled); the original tested an unset 'req' error. -->
+                <small class="error" [class.ng-hide]="!f.controls['name']?.touched"> Required Field </small>
               </span>
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="file">{{ 'label.input.selectfile' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="file">{{ 'label.input.selectfile' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="picFile" type="file" id="file" (change)="pick($event)" />
             </div>
           </div>
-          <div class="col-md-offset-3">
+          <div class="offset-md-3">
             <a id="cancel" [attr.href]="'#/viewclient/' + clientId()">
-              <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+              <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
             </a>
             <button id="save" type="submit" (click)="uploadPic()" [disabled]="!f.valid" class="btn btn-primary" [mifosHasPermission]="'CREATE_CLIENTIDENTIFIER'">
               {{ 'label.button.save' | translate }}
@@ -268,7 +270,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly resourceId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   formData: any = {};
   private file: File | null = null;
@@ -288,7 +290,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
 
   uploadPic(): void {
     this.api.upload(['client_identifiers', this.resourceId(), 'documents'], { ...this.formData, file: this.file ?? undefined }).subscribe({
-      next: () => this.bridge.navigate('/viewclient/' + this.clientId()),
+      next: () => this.nav.go('/viewclient/' + this.clientId()),
       error: () => undefined,
     });
   }
@@ -304,23 +306,23 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, PlainElementsDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.survey' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.survey' | translate }}</li>
       </ul>
       <mifos-api-validate />
 
-      <div class="card row well">
-        <legend>{{ 'label.heading.Survey' | translate }}</legend>
+      <div class="card row card-body mb-4">
+        <legend class="px-0">{{ 'label.heading.Survey' | translate }}</legend>
         <div class="col-md-12">
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.surveyName' | translate }}<span class="required">*</span></label>
+          <div class="mb-3 row mx-0">
+            <label class="form-label col-sm-2">{{ 'label.surveyName' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="survey" mifosNgOptions id="surveyname" [name]="'survey'" [ngModel]="survey()" (ngModelChange)="surveySelected($event)" class="form-control">
+              <select ng-model="survey" mifosNgOptions id="surveyname" [name]="'survey'" [ngModel]="survey()" (ngModelChange)="surveySelected($event)" class="form-select">
                 @if (survey() === unset) {
                   <option [ngValue]="unset" legacyUnknown></option>
                 }
@@ -333,16 +335,16 @@ export class ClientIdentifierDocumentComponent implements OnInit {
           </div>
           <br />
           <hr />
-          <div class="form-horizontal">
+          <div>
             <ui-tabset class="marginbottom0" ui-tabset-name="surveyTabset">
               @for (component of componentGroups(); track $index) {
                 <tab [attr.heading]="component[0]?.componentKey ? component[0].componentKey : 'Questions'">
                   @for (question of component; track question.id) {
-                    <div class="form-group">
-                      <label class="control-label col-sm-3">{{ question.text }}</label>
+                    <div class="row mb-3">
+                      <label class="col-form-label text-sm-end col-sm-3">{{ question.text }}</label>
                       <div class="col-sm-9">
                         @for (option of question.responseDatas; track $index) {
-                          <div class="radio">
+                          <div class="form-check">
                             <label>
                               <input type="radio" [name]="'q' + question.id" [checked]="question.answer === option" (change)="answer(question, option)" />
                               {{ option.text }}
@@ -356,8 +358,8 @@ export class ClientIdentifierDocumentComponent implements OnInit {
               }
             </ui-tabset>
 
-            <div class="col-md-offset-3">
-              <button id="cancel" type="reset" (click)="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+            <div class="offset-md-3">
+              <button id="cancel" type="reset" (click)="cancel()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
               <button id="save" type="submit" (click)="submit()" [disabled]="noResponse()" class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
             </div>
           </div>
@@ -365,12 +367,11 @@ export class ClientIdentifierDocumentComponent implements OnInit {
       </div>
     </div>
   `,
-  schemas: [NO_ERRORS_SCHEMA],
 })
 export class ClientSurveyComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly storage = inject(LocalStorageService);
   readonly surveys = signal<any[]>([]);
   /**
@@ -436,13 +437,13 @@ export class ClientSurveyComponent implements OnInit {
       }
     }
     this.api.post(['surveys', 'scorecards', this.surveyData.id], body).subscribe({
-      next: () => this.bridge.navigate('/clients/survey/' + this.clientId()),
+      next: () => this.nav.go('/clients/survey/' + this.clientId()),
       error: () => undefined,
     });
   }
 
   cancel(): void {
-    this.bridge.navigate(this.clientId() ? '/clients/survey/' + this.clientId() : '/clients');
+    this.nav.go(this.clientId() ? '/clients/survey/' + this.clientId() : '/clients');
   }
 }
 
@@ -465,14 +466,14 @@ export class ClientSurveyComponent implements OnInit {
             <h4>{{ (isEdit() ? 'label.heading.editcollateral' : 'label.heading.createcollateral') | translate }}</h4>
           </div>
           <br />
-          <form #f="ngForm" class="form-horizontal" (ngSubmit)="submit()">
+          <form #f="ngForm" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
               @if (!isEdit()) {
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="collateralId">{{ 'label.input.collateralSelection' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="collateralId">{{ 'label.input.collateralSelection' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <select ng-model="formData.collateralId" mifosNgOptions [compareWith]="eq" id="collateralId" [name]="'collateralId'" [(ngModel)]="formData.collateralId" class="form-control"
+                    <select ng-model="formData.collateralId" mifosNgOptions [compareWith]="eq" id="collateralId" [name]="'collateralId'" [(ngModel)]="formData.collateralId" class="form-select"
                       (ngModelChange)="collateralProductChange($event)">
                       @for (c of collaterals(); track c.id) {
                         <option [ngValue]="c.id">{{ c.name }}</option>
@@ -481,67 +482,64 @@ export class ClientSurveyComponent implements OnInit {
                   </div>
                 </div>
               }
-              <div class="form-group" [class.ng-hide]="!shown()">
-                <label class="control-label col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+              <div class="row mb-3" [class.ng-hide]="!shown()">
+                <label class="col-form-label text-sm-end col-sm-2" for="name">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
                 <div class="col-sm-3">
                   <input ng-model="formData.name" id="name" name="name" type="text" class="form-control" [(ngModel)]="formData.name" required disabled />
                 </div>
               </div>
               @if (shown() && !isEdit()) {
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="type">{{ 'label.input.type' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="type">{{ 'label.input.type' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input id="type" name="type" type="text" class="form-control" [(ngModel)]="formData.type" disabled />
                   </div>
                 </div>
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="unitType">{{ 'label.input.unittype' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="unitType">{{ 'label.input.unittype' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input id="unitType" name="unitType" class="form-control" [(ngModel)]="formData.unitType" disabled />
                   </div>
                 </div>
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="basePrice">{{ 'label.input.baseprice' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="basePrice">{{ 'label.input.baseprice' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input id="basePrice" name="basePrice" type="text" [(ngModel)]="formData.basePrice" class="form-control" mifosNumberFormat disabled />
                   </div>
                 </div>
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="pctToBase">{{ 'label.input.pcttobase' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="pctToBase">{{ 'label.input.pcttobase' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input id="pctToBase" name="pctToBase" type="text" [(ngModel)]="formData.pctToBase" class="form-control" mifosNumberFormat disabled />
                   </div>
                 </div>
               }
               @if (shown()) {
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="quantity">{{ 'label.input.quantity' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="quantity">{{ 'label.input.quantity' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input id="quantity" name="quantity" type="text" [(ngModel)]="formData.quantity" (ngModelChange)="updateValues()" class="form-control"
                       mifosNumberFormat required />
                   </div>
                   <div class="col-sm-2">
-                    <!-- The edit page points this message at a form that does not exist, so it never shows there. -->
-                    @if (!isEdit()) {
-                      <mifos-form-validate [control]="f.controls['quantity']" [submitted]="f.submitted" />
-                    }
+                    <mifos-form-validate [control]="f.controls['quantity']" [submitted]="f.submitted" />
                   </div>
                 </div>
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="total">{{ 'label.input.total' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="total">{{ 'label.input.total' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input id="total" name="total" type="text" [(ngModel)]="formData.total" class="form-control" mifosNumberFormat [required]="!isEdit()" disabled />
                   </div>
                 </div>
-                <div class="form-group">
-                  <label class="control-label col-sm-2" for="totalCollateral">{{ 'label.input.totalCollateralValue' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2" for="totalCollateral">{{ 'label.input.totalCollateralValue' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input id="totalCollateral" name="totalCollateral" type="text" [(ngModel)]="formData.totalCollateral" class="form-control" mifosNumberFormat
                       [required]="!isEdit()" disabled />
                   </div>
                 </div>
-                <div class="col-md-offset-3">
-                  <button id="cancel" type="reset" class="btn btn-default" (click)="cancel()">{{ 'label.button.cancel' | translate }}</button>
+                <div class="offset-md-3">
+                  <button id="cancel" type="reset" class="btn btn-outline-secondary" (click)="cancel()">{{ 'label.button.cancel' | translate }}</button>
                   <button id="save" type="submit" [mifosHasPermission]="'CREATE_CLIENT_COLLATERAL'" class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
                 </div>
               }
@@ -556,7 +554,7 @@ export class ClientCollateralEditComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly collateralId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isEdit = computed(() => !!this.collateralId());
@@ -604,7 +602,7 @@ export class ClientCollateralEditComponent implements OnInit {
   }
 
   cancel(): void {
-    this.bridge.navigate('/viewclient/' + this.clientId());
+    this.nav.go('/viewclient/' + this.clientId());
   }
 
   submit(): void {
@@ -612,7 +610,7 @@ export class ClientCollateralEditComponent implements OnInit {
     if (this.isEdit()) {
       const body = { collateralId: this.collateralId(), quantity: this.formData.quantity, locale: this.fmt.locale() };
       this.api.put(['clients', id, 'collaterals', this.collateralId()!], body).subscribe({
-        next: (data: any) => this.bridge.navigate('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
+        next: (data: any) => this.nav.go('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
         error: () => undefined,
       });
       return;
@@ -623,7 +621,7 @@ export class ClientCollateralEditComponent implements OnInit {
       delete body[key];
     }
     this.api.post(['clients', id, 'collaterals'], body).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
+      next: (data: any) => this.nav.go('/viewclient/' + id + '/viewclientcollateral/' + data.resourceId),
       error: () => undefined,
     });
   }
@@ -642,14 +640,14 @@ export class ClientCollateralEditComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.clientcollateral' | translate }}</a></li>
-        <li class="active">{{ collateralId() }}</li>
+        <li class="breadcrumb-item"><a href="#/clients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.clientcollateral' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ collateralId() }}</li>
       </ul>
-      <div class="card well">
+      <div class="card card-body mb-4">
         <h3 class="bolder">
           {{ collateral()?.name }}
-          <div class="form-group pull-right">
+          <div class="mb-3 float-end">
             <a [attr.href]="'#/viewclient/' + clientId() + '/editclientcollateral/' + collateralId()" class="btn btn-primary"
               [mifosHasPermission]="'UPDATE_CLIENT_COLLATERAL_PRODUCT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.edit' | translate }}</a
             >
@@ -693,9 +691,9 @@ export class ClientCollateralEditComponent implements OnInit {
           </div>
         </div>
         <div class="row">
-          <h3 class="bolder">Transaction Details</h3>
+          <h3 class="bolder px-0">Transaction Details</h3>
           <hr />
-          <table class="table">
+          <table class="table px-0">
             <thead>
               <tr class="graybg">
                 <th>{{ 'label.heading.id' | translate }}</th>
@@ -724,7 +722,7 @@ export class ClientCollateralViewComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly collateralId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   readonly collateral = signal<any>(null);
@@ -750,8 +748,7 @@ export class ClientCollateralViewComponent implements OnInit {
     if (!value) {
       return '';
     }
-    const $filter = this.bridge.get<any>('$filter');
-    return $filter ? $filter('date')(value) : new Date(value as Date).toDateString();
+    return formatDate(value) as string;
   }
 
   openDelete(): void {
@@ -763,7 +760,7 @@ export class ClientCollateralViewComponent implements OnInit {
     this.api.delete(['clients', this.clientId(), 'collaterals', this.collateralId()]).subscribe({
       next: () => {
         this.ref?.close('delete');
-        this.bridge.navigate('/viewclient/' + this.clientId());
+        this.nav.go('/viewclient/' + this.clientId());
       },
       error: () => undefined,
     });
@@ -785,17 +782,17 @@ export class ClientCollateralViewComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/viewclients">{{ 'label.anchor.clients' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.collaterals' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewclients">{{ 'label.anchor.clients' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.collaterals' | translate }}</li>
       </ul>
-      <div class="card well">
+      <div class="card card-body mb-4">
         <div class="toolbar">
           <h4>List of Collaterals</h4>
         </div>
         <br />
         <div class="row">
           <div class="col-md-2 col-sm-3 paddedbottom20">
-            <a href="#/createclientcollateral/" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_CLIENT_COLLATERAL'"
+            <a href="#/createclientcollateral/" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_CLIENT_COLLATERAL'"
               ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createclientcollateral' | translate }}</a
             >
           </div>
@@ -847,30 +844,30 @@ export class ClientCollateralsComponent implements OnInit {
   imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule,TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective],
   template: `
     <div>
-      <form name="familymemberInfo" novalidate="" class="form-horizontal well" (submit)="$event.preventDefault()">
+      <form name="familymemberInfo" novalidate="" class="card card-body bg-light mb-4" (submit)="$event.preventDefault()">
         <mifos-api-validate />
         <fieldset>
           @for (field of textFields; track field.key) {
-            <div class="form-group">
-              <label class="control-label col-sm-2" [attr.for]="field.key">{{ field.label | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2" [attr.for]="field.key">{{ field.label | translate }}</label>
               <div class="col-sm-3">
                 <input type="text" [attr.ng-model]="'formData.' + field.key" [id]="field.key" [name]="field.key" [(ngModel)]="formData[field.key]" class="form-control" />
               </div>
             </div>
           }
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="isDependent">{{ 'label.input.isDependent' | translate }}</label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="isDependent">{{ 'label.input.isDependent' | translate }}</label>
             <div class="col-sm-3">
               <input ng-model="formData.isDependent" type="checkbox" class="input-mini-small" id="isDependent" name="isDependent" [(ngModel)]="formData.isDependent" />
             </div>
           </div>
           @for (sel of selects; track sel.key; let first = $first) {
-            <div class="form-group">
-              <div class="control-label col-sm-2">
+            <div class="row mb-3">
+              <div class="col-form-label text-sm-end col-sm-2">
                 <label>{{ sel.label | translate }}</label>
               </div>
               <div class="col-sm-3">
-                <select [attr.ng-model]="'formData.' + sel.key" mifosNgOptions [compareWith]="eq" chosen="options()[sel.options]" [mifosChosen]="options()[sel.options]" [id]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-control">
+                <select [attr.ng-model]="'formData.' + sel.key" mifosNgOptions [compareWith]="eq" chosen="options()[sel.options]" [mifosChosen]="options()[sel.options]" [id]="sel.id" [name]="sel.id" [(ngModel)]="formData[sel.key]" class="form-select">
                   @for (o of options()[sel.options] ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.name }}</option>
                   }
@@ -881,13 +878,13 @@ export class ClientCollateralsComponent implements OnInit {
               <div></div>
             }
           }
-          <div class="form-group">
-            <label class="control-label col-sm-2" for="dateofbirth">{{ 'label.input.dateofbirth' | translate }}</label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2" for="dateofbirth">{{ 'label.input.dateofbirth' | translate }}</label>
             <div class="col-sm-3">
               <input ng-model="date.dateOfBirth" id="dateofbirth" type="text" name="dateofbirth" mifosDatePop [(ngModel)]="dateOfBirth" [maxDate]="restrictDate" class="form-control" />
             </div>
           </div>
-          <div class="col-md-offset-3">
+          <div class="offset-md-3">
             <button id="cancel" (click)="routeTo()" class="btn btn-primary">{{ 'label.button.cancel' | translate }}</button>
             <button id="edit" (click)="save()" class="btn btn-primary">{{ (isEdit() ? 'label.button.edit' : 'label.button.submit') | translate }}</button>
           </div>
@@ -900,7 +897,7 @@ export class FamilyMemberEditComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly familyMemberId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isEdit = computed(() => !!this.familyMemberId());
@@ -938,7 +935,7 @@ export class FamilyMemberEditComponent implements OnInit {
   }
 
   routeTo(): void {
-    this.bridge.navigate('/viewclient/' + this.clientId());
+    this.nav.go('/viewclient/' + this.clientId());
   }
 
   save(): void {

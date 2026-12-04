@@ -25,7 +25,7 @@ import { openLegacyModal } from '../../shared/legacy-modal';
         <mifos-api-validate />
       }
       <br />
-      <button class="btn btn-default" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
+      <button class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
       <button class="btn btn-primary" (click)="confirm()">{{ 'label.button.confirm' | translate }}</button>
     </div>
   `,

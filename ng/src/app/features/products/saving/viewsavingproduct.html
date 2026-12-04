@@ -1,17 +1,17 @@
 <div class="content-container">
 <div id="viewlptop"></div>
         <ul class="breadcrumb">
-            <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-            <li><a href="#/savingproducts">{{ ('label.anchor.savingproducts') | translate }}</a></li>
-            <li class="active">{{ s.savingproduct?.name }}</li>
+            <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/savingproducts">{{ ('label.anchor.savingproducts') | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ savingproduct?.name }}</li>
         </ul>
 
 <div class="card">
     <div class="content">
-    <legend>{{ s.savingproduct?.name }}
-        <div class="pull-right">
+    <legend>{{ savingproduct?.name }}
+        <div class="float-end">
             <div class="btn-group">
-                <a href="#/editsavingproduct/{{ s.savingproduct?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SAVINGSPRODUCT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+                <a href="#/editsavingproduct/{{ savingproduct?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SAVINGSPRODUCT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
             </div>
         </div>
     </legend>
@@ -23,11 +23,11 @@
         </tr>
         <tr>
             <td>{{ ('label.heading.description') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.description }}</td>
+            <td colspan="3">{{ savingproduct?.description }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.shortname') | translate }} :</td>
-            <td colspan="3">{{ s.savingproduct?.shortName }}</td>
+            <td colspan="3">{{ savingproduct?.shortName }}</td>
         </tr>
         <tr>
             <td colspan="4"><br /></td>
@@ -37,35 +37,35 @@
         </tr>
         <tr>
             <td>{{ ('label.heading.currency') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.currency?.name }}</td>
+            <td colspan="3">{{ savingproduct?.currency?.name }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.decimalplaces') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.currency?.decimalPlaces }}</td>
+            <td colspan="3">{{ savingproduct?.currency?.decimalPlaces }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.currencyinmultiplesof') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.currency?.inMultiplesOf }}</td>
+            <td colspan="3">{{ savingproduct?.currency?.inMultiplesOf }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.nominalannualinterestrate') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.nominalAnnualInterestRate }}</td>
+            <td colspan="3">{{ savingproduct?.nominalAnnualInterestRate }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.interestcompoundingperiod') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.interestCompoundingPeriodType?.value }}</td>
+            <td colspan="3">{{ savingproduct?.interestCompoundingPeriodType?.value }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.interestpostingperiod') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.interestPostingPeriodType?.value }}</td>
+            <td colspan="3">{{ savingproduct?.interestPostingPeriodType?.value }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.interestcalculatedusing') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.interestCalculationType?.value }}</td>
+            <td colspan="3">{{ savingproduct?.interestCalculationType?.value }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.daysinyears') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.interestCalculationDaysInYearType?.value }}</td>
+            <td colspan="3">{{ savingproduct?.interestCalculationDaysInYearType?.value }}</td>
         </tr>
         <tr>
             <td colspan="4"><br /></td>
@@ -75,75 +75,75 @@
         </tr>
         <tr>
             <td>{{ ('label.heading.minimumopeningbalance') | translate }}</td>
-            <td colspan="3">{{ (s.savingproduct?.minRequiredOpeningBalance) | ngjs:'number' }}</td>
+            <td colspan="3">{{ (savingproduct?.minRequiredOpeningBalance) | fmtNumber }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.lockinPeriodFrequency') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.lockinPeriodFrequency }} {{ s.savingproduct?.lockinPeriodFrequencyType?.value }}</td>
+            <td colspan="3">{{ savingproduct?.lockinPeriodFrequency }} {{ savingproduct?.lockinPeriodFrequencyType?.value }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.withdrawalfeefortransfers') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.withdrawalFeeForTransfers }}</td>
+            <td colspan="3">{{ savingproduct?.withdrawalFeeForTransfers }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.allowoverdraft') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.allowOverdraft }}</td>
+            <td colspan="3">{{ savingproduct?.allowOverdraft }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.allowOverdraft)">
+        <tr [class.ng-hide]="!(savingproduct?.allowOverdraft)">
             <td>{{ ('label.heading.overdraftlimit') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.overdraftLimit }}</td>
+            <td colspan="3">{{ savingproduct?.overdraftLimit }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.allowOverdraft)">
+        <tr [class.ng-hide]="!(savingproduct?.allowOverdraft)">
             <td>{{ ('label.heading.nominalannualinterestrateoverdraft') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.nominalAnnualInterestRateOverdraft }}</td>
+            <td colspan="3">{{ savingproduct?.nominalAnnualInterestRateOverdraft }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.allowOverdraft)">
+        <tr [class.ng-hide]="!(savingproduct?.allowOverdraft)">
             <td>{{ ('label.heading.minoverdraftforinterestcalculation') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.minOverdraftForInterestCalculation }}</td>
+            <td colspan="3">{{ savingproduct?.minOverdraftForInterestCalculation }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.lienAllowed') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.lienAllowed }}</td>
+            <td colspan="3">{{ savingproduct?.lienAllowed }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.lienAllowed)">
+        <tr [class.ng-hide]="!(savingproduct?.lienAllowed)">
             <td>{{ ('label.heading.maxAllowedLienLimit') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.maxAllowedLienLimit }}</td>
+            <td colspan="3">{{ savingproduct?.maxAllowedLienLimit }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.minbalanceforinterestcalculation') | translate }}</td>
-            <td colspan="3">{{ (s.savingproduct?.minBalanceForInterestCalculation) | ngjs:'number' }}</td>
+            <td colspan="3">{{ (savingproduct?.minBalanceForInterestCalculation) | fmtNumber }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.enforceMinRequiredBalance') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.enforceMinRequiredBalance }}</td>
+            <td colspan="3">{{ savingproduct?.enforceMinRequiredBalance }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.minRequiredBalance') | translate }}</td>
-            <td colspan="3">{{ (s.savingproduct?.minRequiredBalance) | ngjs:'number' }}</td>
+            <td colspan="3">{{ (savingproduct?.minRequiredBalance) | fmtNumber }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.withholdtax') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.withHoldTax }}</td>
+            <td colspan="3">{{ savingproduct?.withHoldTax }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.withHoldTax)">
+        <tr [class.ng-hide]="!(savingproduct?.withHoldTax)">
             <td>{{ ('label.heading.withholdtaxgroup') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.taxGroup?.name }}</td>
+            <td colspan="3">{{ savingproduct?.taxGroup?.name }}</td>
         </tr>
         <tr>
             <td>{{ ('label.heading.isDormancyTrackingActive') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.isDormancyTrackingActive }}</td>
+            <td colspan="3">{{ savingproduct?.isDormancyTrackingActive }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.isDormancyTrackingActive)">
+        <tr [class.ng-hide]="!(savingproduct?.isDormancyTrackingActive)">
             <td>{{ ('label.heading.daysToInactive') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.daysToInactive }}</td>
+            <td colspan="3">{{ savingproduct?.daysToInactive }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.isDormancyTrackingActive)">
+        <tr [class.ng-hide]="!(savingproduct?.isDormancyTrackingActive)">
             <td>{{ ('label.heading.daysToDormancy') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.daysToDormancy }}</td>
+            <td colspan="3">{{ savingproduct?.daysToDormancy }}</td>
         </tr>
-        <tr [class.ng-hide]="!(s.savingproduct?.isDormancyTrackingActive)">
+        <tr [class.ng-hide]="!(savingproduct?.isDormancyTrackingActive)">
             <td>{{ ('label.heading.daysToEscheat') | translate }}</td>
-            <td colspan="3">{{ s.savingproduct?.daysToEscheat }}</td>
+            <td colspan="3">{{ savingproduct?.daysToEscheat }}</td>
         </tr>
         <tr>
             <td colspan="4"><br /></td>
@@ -157,10 +157,10 @@
             <td>{{ ('label.heading.amount') | translate }}</td>
             <td>{{ ('label.heading.collectedon') | translate }}</td>
         </tr>
-        <tr *ngFor="let charge of s.savingproduct?.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+        <tr *ngFor="let charge of savingproduct?.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
             <td>{{ charge?.name }}</td>
             <td>{{ charge?.chargeCalculationType?.value }}</td>
-            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+            <td>{{ (charge?.amount) | fmtNumber }}</td>
             <td>{{ charge?.chargeTimeType?.value }}</td>
         </tr>
         <tr>
@@ -168,58 +168,58 @@
         </tr>
         <tr>
             <td><strong>{{ ('label.heading.accounting') | translate }}</strong></td>
-            <td colspan="3"><span [class.ng-hide]="s.hasAccounting">{{ ('label.none') | translate }}</span></td>
+            <td colspan="3"><span [class.ng-hide]="hasAccounting">{{ ('label.none') | translate }}</span></td>
         </tr>
         <tr>
             <td colspan="4">
-                <table width="100%" [class.ng-hide]="!(s.hasAccounting)">
+                <table width="100%" [class.ng-hide]="!(hasAccounting)">
                     <tbody><tr>
                         <td>{{ ('label.heading.savingsreference') | translate }}({{ ('label.heading.assets') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.savingsReferenceAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.savingsReferenceAccount?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.input.overdraftportfoliocontrol') | translate }}({{ ('label.heading.assets') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.overdraftPortfolioControl?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.overdraftPortfolioControl?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.savingscontrol') | translate }}({{ ('label.heading.liabilities') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.savingsControlAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.savingsControlAccount?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.transfersinsuspenpense') | translate }}({{ ('label.heading.liabilities') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.transfersInSuspenseAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.transfersInSuspenseAccount?.name }}</td>
                     </tr>
-                    <tr [class.ng-hide]="!(s.savingproduct?.isDormancyTrackingActive)">
+                    <tr [class.ng-hide]="!(savingproduct?.isDormancyTrackingActive)">
                         <td>{{ ('label.heading.escheatLiability') | translate }}({{ ('label.heading.liabilities') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.escheatLiabilityAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.escheatLiabilityAccount?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.interestonsavings') | translate }}({{ ('label.heading.expenses') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.interestOnSavingsAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.interestOnSavingsAccount?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.input.writeOff') | translate }}({{ ('label.heading.expenses') | translate }})</td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.writeOffAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.writeOffAccount?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.incomefromfee') | translate }}({{ ('label.heading.income') | translate }})</td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.incomeFromFeeAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.incomeFromFeeAccount?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.incomefrompenalties') | translate }}({{ ('label.heading.income') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.incomeFromPenaltyAccount?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.incomeFromPenaltyAccount?.name }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.input.interest.on.overdrafts') | translate }}({{ ('label.heading.income') | translate }})
                         </td>
-                        <td colspan="3">{{ s.savingproduct?.accountingMappings?.incomeFromInterest?.name }}</td>
+                        <td colspan="3">{{ savingproduct?.accountingMappings?.incomeFromInterest?.name }}</td>
                     </tr>
 
                     <tr>
@@ -238,7 +238,7 @@
                         <td>{{ ('label.heading.paymenttype') | translate }}</td>
                         <td colspan="3">{{ ('label.heading.fundsource') | translate }}</td>
                     </tr>
-                    <tr *ngFor="let paymentChannel of s.savingproduct?.paymentChannelToFundSourceMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tr *ngFor="let paymentChannel of savingproduct?.paymentChannelToFundSourceMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>{{ paymentChannel?.paymentType?.name }}</td>
                         <td colspan="3">{{ paymentChannel?.fundSourceAccount?.name }}</td>
                     </tr>
@@ -252,7 +252,7 @@
                         <td>{{ ('label.heading.fees') | translate }}</td>
                         <td colspan="3">{{ ('label.heading.incomeaccount') | translate }}</td>
                     </tr>
-                    <tr *ngFor="let feeToIncomeAccount of s.savingproduct?.feeToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tr *ngFor="let feeToIncomeAccount of savingproduct?.feeToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>{{ feeToIncomeAccount?.charge?.name }}</td>
                         <td colspan="3">{{ feeToIncomeAccount?.incomeAccount?.name }}</td>
                     </tr>
@@ -266,7 +266,7 @@
                         <td>{{ ('label.heading.penalty') | translate }}</td>
                         <td colspan="3">{{ ('label.heading.incomeaccount') | translate }}</td>
                     </tr>
-                    <tr *ngFor="let penaltyToIncomeAccount of s.savingproduct?.penaltyToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tr *ngFor="let penaltyToIncomeAccount of savingproduct?.penaltyToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>{{ penaltyToIncomeAccount?.charge?.name }}</td>
                         <td colspan="3">{{ penaltyToIncomeAccount?.incomeAccount?.name }}</td>
                     </tr>
@@ -277,8 +277,8 @@
         <tr>
             <td colspan="3">
             </td>
-            <td class="pull-right">
-                <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+            <td class="float-end">
+                <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
             </td>
         </tr>
     </tbody></table>

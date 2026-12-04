@@ -1,4 +1,4 @@
-/* Variables */
+/* Variables used by the app partials */
 $brand-primary:rgba(79,153,237,1);
 $brand-success:#1abc9c;
 $state-success-text:#1abc9c;
@@ -8,20 +8,20 @@ $state-success-text:#1abc9c;
 
 /* Load External Stylesheets */
 
-// Slice S0b: libraries come from npm (ng/node_modules, Sass include path) and are compiled by the Angular CLI.
-// The Compass build hoisted three plain-CSS @imports to the top of the stylesheet. Only chosen.css was served
-// (ui-bootstrap-csp.css and ng-scrollbar.css returned 404 and never applied), so chosen.css is inlined first, in
-// the same cascade position, and the other two are dropped to keep the rendered styles identical.
-@import "chosen-js/chosen";
-// Font URLs are resolved by the Angular CLI relative to this file and emitted with the build (no more 404 for the
-// Glyphicons font, which the Bower build never served).
-// (resolved relative to this file; Font Awesome keeps its own default, relative to its partials.)
-$icon-font-path: "../../node_modules/bootstrap-sass/assets/fonts/bootstrap/";
-// bootstrap-sass was imported twice by the Compass build; one import gives the same selectors and cascade.
-@import "bootstrap-sass/assets/stylesheets/bootstrap";
+// S11 B2: Chosen's stylesheet is vendored (the jQuery plugin and the chosen-js package are gone; the markup is rendered by
+// shared/chosen-select.ts). Kept first, in the cascade position the Compass build gave it.
+@import "./main/chosen-vendor";
+
+// S11 B2: Bootstrap 5 (npm `bootstrap`), configured with the Bootstrap 3 metrics the app was designed with (14px text,
+// 1.428 line height, 30px gutter, 768/992/1200 breakpoints, 34px controls, BS3 state colours), so the screens keep their
+// density and layout. See main/_bootstrap5-config.scss and the small main/_bs3-compat.scss for the few BS3 behaviours
+// that Bootstrap 5 dropped and the markup still relies on.
+@import "bootstrap/scss/functions";
+@import "./main/bootstrap5-config";
+@import "bootstrap/scss/bootstrap";
+// Font Awesome 4.7 (was 4.1): same `fa fa-*` classes and font family, a superset of the 4.1 icons.
 @import "font-awesome/scss/font-awesome";
-
-
+@import "./main/bs3-compat";
 
 /* Load style components */
 @import "./main/components/alerts";
@@ -35,14 +35,4 @@ $icon-font-path: "../../node_modules/bootstrap-sass/assets/fonts/bootstrap/";
 @import "./main/components/chosen";
 @import "./main/components/notifications";
 @import "./main/components/report";
-@import "./main/components/nv.d3";
 @import "./main/components/loader";
-
-// S10: ngbTooltip renders Bootstrap 5 classes (`show`, `bs-tooltip-<side>`). Bootstrap 3 only shows `.tooltip` with
-// `.in` and places it and its arrow by `.top/.bottom/.left/.right`, so the tooltips were in the DOM but invisible
-// (opacity 0). Map the classes so they show like the legacy uib-tooltip.
-.tooltip.show { opacity: .9; filter: alpha(opacity=90); }
-.tooltip.bs-tooltip-top { @extend .top; }
-.tooltip.bs-tooltip-bottom { @extend .bottom; }
-.tooltip.bs-tooltip-start, .tooltip.bs-tooltip-left { @extend .left; }
-.tooltip.bs-tooltip-end, .tooltip.bs-tooltip-right { @extend .right; }

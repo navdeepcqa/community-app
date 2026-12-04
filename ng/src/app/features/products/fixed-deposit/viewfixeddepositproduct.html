@@ -1,20 +1,20 @@
 <div class="content-container">
 <div id="viewlptop"></div>
         <ul class="breadcrumb">
-            <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-            <li><a href="#/fixeddepositproducts">{{ ('label.anchor.fixeddepositproducts') | translate }}</a></li>
-            <li class="active">{{ s.depositproduct?.name }}</li>
+            <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+            <li class="breadcrumb-item"><a href="#/fixeddepositproducts">{{ ('label.anchor.fixeddepositproducts') | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ depositproduct?.name }}</li>
         </ul>
     
 <div class="card">
     <div class="content">
-    <div class="pull-right">
+    <div class="float-end">
         <div class="btn-group">
-            <a href="#/editfixeddepositproduct/{{ s.depositproduct?.id }}" class="btn btn-primary"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+            <a href="#/editfixeddepositproduct/{{ depositproduct?.id }}" class="btn btn-primary"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
         </div>
     </div>
 
-    <legend>{{ s.depositproduct?.name }}</legend>
+    <legend>{{ depositproduct?.name }}</legend>
     <table class="width100">
     <tbody><tr>
         <td>
@@ -28,11 +28,11 @@
     </tr>
     <tr class="toppadding">
         <td>{{ ('label.heading.description') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.description }}</td>
+        <td colspan="3">{{ depositproduct?.description }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.shortname') | translate }} :</td>
-        <td colspan="3">{{ s.depositproduct?.shortName }}</td>
+        <td colspan="3">{{ depositproduct?.shortName }}</td>
     </tr>
     <tr>
         <td colspan="4"><br /></td>
@@ -42,27 +42,27 @@
     </tr>
     <tr class="toppadding">
         <td>{{ ('label.heading.currency') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.currency?.name }}</td>
+        <td colspan="3">{{ depositproduct?.currency?.name }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.decimalplaces') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.currency?.decimalPlaces }}</td>
+        <td colspan="3">{{ depositproduct?.currency?.decimalPlaces }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.currencyinmultiplesof') | translate }}</td>
-        <td colspan="3">{{ (s.depositproduct?.currency?.inMultiplesOf) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.currency?.inMultiplesOf) | fmtNumber }}</td>
     </tr>
     <tr>
         <td>{{ ('label.input.minDepositAmount') | translate }}</td>
-        <td colspan="3">{{ (s.depositproduct?.minDepositAmount) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.minDepositAmount) | fmtNumber }}</td>
     </tr>
     <tr>
         <td>{{ ('label.input.default.deposit.amount') | translate }}</td>
-        <td colspan="3">{{ (s.depositproduct?.depositAmount) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.depositAmount) | fmtNumber }}</td>
     </tr>
     <tr>
         <td>{{ ('label.input.maxDepositAmount') | translate }}</td>
-        <td colspan="3">{{ (s.depositproduct?.maxDepositAmount) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.maxDepositAmount) | fmtNumber }}</td>
     </tr>
     <!--<tr>
         <td>{{'label.heading.nominalannualinterestrate' | translate}}</td>
@@ -70,19 +70,19 @@
     </tr>-->
     <tr>
         <td>{{ ('label.heading.interestcompoundingperiod') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.interestCompoundingPeriodType?.value }}</td>
+        <td colspan="3">{{ depositproduct?.interestCompoundingPeriodType?.value }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.interestpostingperiod') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.interestPostingPeriodType?.value }}</td>
+        <td colspan="3">{{ depositproduct?.interestPostingPeriodType?.value }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.interestcalculatedusing') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.interestCalculationType?.value }}</td>
+        <td colspan="3">{{ depositproduct?.interestCalculationType?.value }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.daysinyears') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.interestCalculationDaysInYearType?.value }}</td>
+        <td colspan="3">{{ depositproduct?.interestCalculationDaysInYearType?.value }}</td>
     </tr>
     <tr>
         <td colspan="4"><br /></td>
@@ -92,20 +92,20 @@
     </tr>
     <tr>
         <td>{{ ('label.heading.lockinPeriodFrequency') | translate }}</td>
-        <td>{{ s.depositproduct?.lockinPeriodFrequency }} {{ s.depositproduct?.lockinPeriodFrequencyType?.value }}</td>
+        <td>{{ depositproduct?.lockinPeriodFrequency }} {{ depositproduct?.lockinPeriodFrequencyType?.value }}</td>
         &nbsp;
     </tr>
     <tr>
         <td>{{ ('label.heading.minimumdepositterm') | translate }}</td>
-        <td>{{ s.depositproduct?.minDepositTerm }} &nbsp; {{ s.depositproduct?.minDepositTermType?.value }}</td>
+        <td>{{ depositproduct?.minDepositTerm }} &nbsp; {{ depositproduct?.minDepositTermType?.value }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.maximumdepositterm') | translate }}</td>
-        <td>{{ s.depositproduct?.maxDepositTerm }} &nbsp; {{ s.depositproduct?.maxDepositTermType?.value }}</td>
+        <td>{{ depositproduct?.maxDepositTerm }} &nbsp; {{ depositproduct?.maxDepositTermType?.value }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.inmultiplesofdeposit') | translate }}</td>
-        <td>{{ s.depositproduct?.inMultiplesOfDepositTerm }} - {{ s.depositproduct?.inMultiplesOfDepositTermType?.value }}</td>
+        <td>{{ depositproduct?.inMultiplesOfDepositTerm }} - {{ depositproduct?.inMultiplesOfDepositTermType?.value }}</td>
     </tr>
     <!--<tr>
         <td>{{'label.heading.interestfreeperiodapplicable' | translate}}</td>
@@ -113,19 +113,19 @@
             &nbsp; &nbsp; {{depositproduct.interestFreePeriodFrequencyType.value}}
         </td>
     </tr>-->
-    <tr [class.ng-hide]="!(s.depositproduct?.preClosurePenalInterest)">
+    <tr [class.ng-hide]="!(depositproduct?.preClosurePenalInterest)">
         <td>{{ ('label.heading.preclosurepenalapplicable') | translate }}</td>
-        <td>{{ (s.depositproduct?.preClosurePenalInterest) | ngjs:'number' }} &nbsp; &nbsp; % &nbsp; &nbsp; On &nbsp;&nbsp;
-            {{ s.depositproduct?.preClosurePenalInterestOnType?.value }}
+        <td>{{ (depositproduct?.preClosurePenalInterest) | fmtNumber }} &nbsp; &nbsp; % &nbsp; &nbsp; On &nbsp;&nbsp;
+            {{ depositproduct?.preClosurePenalInterestOnType?.value }}
         </td>
     </tr>
     <tr>
         <td>{{ ('label.heading.withholdtax') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.withHoldTax }}</td>
+        <td colspan="3">{{ depositproduct?.withHoldTax }}</td>
     </tr>
-    <tr [class.ng-hide]="!(s.depositproduct?.withHoldTax)">
+    <tr [class.ng-hide]="!(depositproduct?.withHoldTax)">
         <td>{{ ('label.heading.withholdtaxgroup') | translate }}</td>
-        <td colspan="3">{{ s.depositproduct?.taxGroup?.name }}</td>
+        <td colspan="3">{{ depositproduct?.taxGroup?.name }}</td>
     </tr>
     <tr>
         <td colspan="4"><br /></td>
@@ -135,36 +135,36 @@
     </tr>
     <tr>
         <td colspan="4">
-            <div class="pull-right">
-                <a href="#/interestratecharts/{{ s.depositproduct?.id }}/{{ s.depositproduct?.name }}/fixeddepositproduct">{{ ('label.anchor.interestratechartviewedit') | translate }}</a>
+            <div class="float-end">
+                <a href="#/interestratecharts/{{ depositproduct?.id }}/{{ depositproduct?.name }}/fixeddepositproduct">{{ ('label.anchor.interestratechartviewedit') | translate }}</a>
             </div>
         </td>
     </tr>
     <tr>
-        <td>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (s.depositproduct?.activeChart?.fromDate) | ngjs:'DateFormat' }}
+        <td>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (depositproduct?.activeChart?.fromDate) | userDate }}
         </td>
-        <td>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (s.depositproduct?.activeChart?.endDate) | ngjs:'DateFormat' }}
+        <td>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (depositproduct?.activeChart?.endDate) | userDate }}
         </td>
         &nbsp;
     </tr>
     <tr class="bottomborder graybg">
-        <td [class.ng-hide]="!(s.depositproduct?.activeChart?.isPrimaryGroupingByAmount)">{{ ('label.heading.interestratedetails.amount.range') | translate }}</td>
+        <td [class.ng-hide]="!(depositproduct?.activeChart?.isPrimaryGroupingByAmount)">{{ ('label.heading.interestratedetails.amount.range') | translate }}</td>
         <td>{{ ('label.heading.interestratedetails.period.from.to') | translate }}</td>
-        <td [class.ng-hide]="s.depositproduct?.activeChart?.isPrimaryGroupingByAmount">{{ ('label.heading.interestratedetails.amount.range') | translate }}</td>
+        <td [class.ng-hide]="depositproduct?.activeChart?.isPrimaryGroupingByAmount">{{ ('label.heading.interestratedetails.amount.range') | translate }}</td>
         <td>{{ ('label.heading.interestratedetails.interest') | translate }}</td>
         <td>{{ ('label.heading.interestratedetails.description') | translate }}</td>
         <td>&nbsp;</td>
     </tr>
-    <tr *ngFor="let chartSlab of s.depositproduct?.activeChart?.chartSlabs; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
-        <td [class.ng-hide]="!(s.depositproduct?.activeChart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
-        <td [class.ng-hide]="!(chartSlab?.fromPeriod != undefined)">{{ chartSlab?.fromPeriod }} - {{ chartSlab?.toPeriod }} {{ chartSlab?.periodType?.value }}</td>
+    <tr *ngFor="let chartSlab of depositproduct?.activeChart?.chartSlabs; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+        <td [class.ng-hide]="!(depositproduct?.activeChart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
+        <td [class.ng-hide]="!(chartSlab?.fromPeriod != undefined)">{{ chartSlab?.fromPeriod }} - {{ chartSlab?.toPeriod }} {{ optionValue(chartSlab?.periodType) }}</td>
         <td [class.ng-hide]="!(chartSlab?.fromPeriod == undefined)">&nbsp;</td>
-        <td [class.ng-hide]="!(!s.depositproduct?.activeChart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
-        <td [class.ng-hide]="!(!s.depositproduct?.activeChart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom == undefined)">&nbsp;</td>
+        <td [class.ng-hide]="!(!depositproduct?.activeChart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom != undefined)">{{ chartSlab?.amountRangeFrom }} - {{ chartSlab?.amountRangeTo }}</td>
+        <td [class.ng-hide]="!(!depositproduct?.activeChart?.isPrimaryGroupingByAmount && chartSlab?.amountRangeFrom == undefined)">&nbsp;</td>
         <td>{{ chartSlab?.annualInterestRate }}</td>
         <td>{{ chartSlab?.description }}</td>
         <td>
-            <a (click)="s.incentives?.($index); null"><i class=""></i>{{ ('label.incentive.row') | translate }}</a>
+            <a (click)="incentives($index); null"><i class=""></i>{{ ('label.incentive.row') | translate }}</a>
         </td>
     </tr>
     <tr>
@@ -179,10 +179,10 @@
         <td>{{ ('label.heading.amount') | translate }}</td>
         <td>{{ ('label.heading.collectedon') | translate }}</td>
     </tr>
-    <tr *ngFor="let charge of s.depositproduct?.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+    <tr *ngFor="let charge of depositproduct?.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
         <td>{{ charge?.name }}</td>
         <td>{{ charge?.chargeCalculationType?.value }}</td>
-        <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+        <td>{{ (charge?.amount) | fmtNumber }}</td>
         <td>{{ charge?.chargeTimeType?.value }}</td>
     </tr>
     <tr>
@@ -190,35 +190,35 @@
     </tr>
     <tr class="bottomborder">
         <td><strong>{{ ('label.heading.accounting') | translate }}</strong></td>
-        <td colspan="3"><span [class.ng-hide]="s.hasAccounting">{{ ('label.none') | translate }}</span></td>
+        <td colspan="3"><span [class.ng-hide]="hasAccounting">{{ ('label.none') | translate }}</span></td>
     </tr>
     <tr>
         <td colspan="4">
-            <table class="width100" [class.ng-hide]="!(s.hasAccounting)">
+            <table class="width100" [class.ng-hide]="!(hasAccounting)">
                 <tbody><tr class="toppadding">
                     <td>{{ ('label.heading.savingsreference') | translate }}({{ ('label.heading.assets') | translate }})</td>
-                    <td colspan="3">{{ s.depositproduct?.accountingMappings?.savingsReferenceAccount?.name }}</td>
+                    <td colspan="3">{{ depositproduct?.accountingMappings?.savingsReferenceAccount?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.savingscontrol') | translate }}({{ ('label.heading.liabilities') | translate }})</td>
-                    <td colspan="3">{{ s.depositproduct?.accountingMappings?.savingsControlAccount?.name }}</td>
+                    <td colspan="3">{{ depositproduct?.accountingMappings?.savingsControlAccount?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.transfersinsuspenpense') | translate }}({{ ('label.heading.liabilities') | translate }})
                     </td>
-                    <td colspan="3">{{ s.depositproduct?.accountingMappings?.transfersInSuspenseAccount?.name }}</td>
+                    <td colspan="3">{{ depositproduct?.accountingMappings?.transfersInSuspenseAccount?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.interestonsavings') | translate }}({{ ('label.heading.expenses') | translate }})</td>
-                    <td colspan="3">{{ s.depositproduct?.accountingMappings?.interestOnSavingsAccount?.name }}</td>
+                    <td colspan="3">{{ depositproduct?.accountingMappings?.interestOnSavingsAccount?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.incomefromfee') | translate }}({{ ('label.heading.income') | translate }})</td>
-                    <td colspan="3">{{ s.depositproduct?.accountingMappings?.incomeFromFeeAccount?.name }}</td>
+                    <td colspan="3">{{ depositproduct?.accountingMappings?.incomeFromFeeAccount?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.incomefrompenalties') | translate }}({{ ('label.heading.income') | translate }})</td>
-                    <td colspan="3">{{ s.depositproduct?.accountingMappings?.incomeFromPenaltyAccount?.name }}</td>
+                    <td colspan="3">{{ depositproduct?.accountingMappings?.incomeFromPenaltyAccount?.name }}</td>
                 </tr>
 
                 <tr>
@@ -237,7 +237,7 @@
                     <td>{{ ('label.heading.paymenttype') | translate }}</td>
                     <td colspan="3">{{ ('label.heading.fundsource') | translate }}</td>
                 </tr>
-                <tr *ngFor="let paymentChannel of s.depositproduct?.paymentChannelToFundSourceMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                <tr *ngFor="let paymentChannel of depositproduct?.paymentChannelToFundSourceMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                     <td>{{ paymentChannel?.paymentType?.name }}</td>
                     <td colspan="3">{{ paymentChannel?.fundSourceAccount?.name }}</td>
                 </tr>
@@ -251,7 +251,7 @@
                     <td>{{ ('label.heading.fees') | translate }}</td>
                     <td colspan="3">{{ ('label.heading.incomeaccount') | translate }}</td>
                 </tr>
-                <tr *ngFor="let feeToIncomeAccount of s.depositproduct?.feeToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                <tr *ngFor="let feeToIncomeAccount of depositproduct?.feeToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                     <td>{{ feeToIncomeAccount?.charge?.name }}</td>
                     <td colspan="3">{{ feeToIncomeAccount?.incomeAccount?.name }}</td>
                 </tr>
@@ -265,7 +265,7 @@
                     <td>{{ ('label.heading.penalty') | translate }}</td>
                     <td colspan="3">{{ ('label.heading.incomeaccount') | translate }}</td>
                 </tr>
-                <tr *ngFor="let penaltyToIncomeAccount of s.depositproduct?.penaltyToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                <tr *ngFor="let penaltyToIncomeAccount of depositproduct?.penaltyToIncomeAccountMappings; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                     <td>{{ penaltyToIncomeAccount?.charge?.name }}</td>
                     <td colspan="3">{{ penaltyToIncomeAccount?.incomeAccount?.name }}</td>
                 </tr>
@@ -276,13 +276,13 @@
     <tr>
         <td colspan="3">
         </td>
-        <td class="pull-right">
-            <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+        <td class="float-end">
+            <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
         </td>
     </tr>
     </tbody></table>
 
-    <ng-template mifosModalTemplate="incentive.html" let-m>
+    <ng-template #incentive let-m>
         <div class="modal-header silver">
             <h3 class="bolder">{{ ('label.heading.incentives') | translate }}</h3>
             <h3 class="bolder">{{ ('label.heading.customerattributes') | translate }}</h3>
@@ -299,7 +299,7 @@
                     <td>{{ (incentiveData?.conditionType?.code) | translate }} </td>
                     <td>{{ incentiveData?.attributeValueDesc }} </td>
                     <td>{{ (incentiveData?.incentiveType?.code) | translate }} </td>
-                    <td>{{ (incentiveData?.amount) | ngjs:'number' }}</td>
+                    <td>{{ (incentiveData?.amount) | fmtNumber }}</td>
                 </tr>
             </tbody></table>
         </div>

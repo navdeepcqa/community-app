@@ -1,19 +1,19 @@
-import { ChangeDetectionStrategy, Component, Injector, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { objectMatches } from '../cashmgmt/tellers.component';
 import { openConfirm } from '../confirm-modal.component';
-import { NumberFormatDirective } from '../number-format.directive';
 import { useLegacyFormat, useSearchCriteria } from '../org-shared';
 import { ProvisioningApi } from './provisioning.api';
 import { LEGACY_SELECT } from '../../../shared/legacy-select';
+import { NumberFormatDirective } from '../../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -43,8 +43,8 @@ export function orderByKey<T>(list: T[], key: string): T[] {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.provisioningcriteria' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.provisioningcriteria' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -62,7 +62,7 @@ export function orderByKey<T>(list: T[], key: string): T[] {
                 />
               </div>
               <div class="col-md-6">
-                <a href="#/createprovisioningcriteria" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_PROVISIONING_CRITERIA'"
+                <a href="#/createprovisioningcriteria" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_PROVISIONING_CRITERIA'"
                   ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.createprovisioningcriteria' | translate }}</a
                 >
               </div>
@@ -92,9 +92,8 @@ export function orderByKey<T>(list: T[], key: string): T[] {
 })
 export class ProvisioningListComponent implements OnInit {
   private readonly api = inject(ProvisioningApi);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly criteria = useSearchCriteria(() => this.host.nativeElement, 'criterias');
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = useSearchCriteria('criterias');
   readonly criterias = signal<any[]>([]);
   readonly filterText = signal('');
   readonly page = signal(1);
@@ -112,7 +111,7 @@ export class ProvisioningListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewprovisioningcriteria/' + id);
+    this.nav.go('/viewprovisioningcriteria/' + id);
   }
 }
 
@@ -126,20 +125,20 @@ export class ProvisioningListComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/viewallprovisionings">{{ 'label.anchor.provisioningcriteria' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewprovisioningcriteria' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/viewallprovisionings">{{ 'label.anchor.provisioningcriteria' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewprovisioningcriteria' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
-          <form name="createprovisioningcriteriaform" novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
-            <fieldset>
-              <div class="row">
+          <form name="createprovisioningcriteriaform" novalidate="" (submit)="$event.preventDefault()">
+            <fieldset class="row mx-0">
+              <div class="row px-0">
                 <div class="col-md-6">
                   <h3><strong>{{ data()?.criteriaName }}</strong></h3>
                 </div>
                 <div class="col-md-6">
-                  <div class="pull-right">
+                  <div class="float-end">
                     <a
                       [attr.href]="'#/editprovisioningcriteria/' + (data()?.criteriaId ?? '')"
                       class="btn btn-primary"
@@ -153,11 +152,11 @@ export class ProvisioningListComponent implements OnInit {
                 </div>
               </div>
               <hr />
-              <label class="control-label col-sm-2" for="loanproducts">{{ 'label.input.loanproduct' | translate }}</label>
+              <label class="col-form-label text-sm-end col-sm-2" for="loanproducts">{{ 'label.input.loanproduct' | translate }}</label>
               <div class="col-sm-8">
                 <textarea id="loanproducts" rows="3" name="loanproducts" class="form-control" disabled [value]="productNames()"></textarea>
               </div>
-              <table class="table" [class.ng-hide]="!(defs().length > 0)">
+              <table class="table px-0" [class.ng-hide]="!(defs().length > 0)">
                 <tbody>
 <tr class="graybg">
                   <th>{{ 'label.heading.provisioningcategory' | translate }}</th>
@@ -191,7 +190,7 @@ export class ProvisioningViewComponent implements OnInit {
   private readonly api = inject(ProvisioningApi);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly data = signal<any>(null);
   readonly defs = computed(() => orderByKey<any>(this.data()?.definitions ?? [], 'categoryId'));
   readonly productNames = computed(() => (this.data()?.loanProducts ?? []).map((p: any) => p.name).join(', '));
@@ -202,7 +201,7 @@ export class ProvisioningViewComponent implements OnInit {
 
   remove(): void {
     openConfirm(this.modals, 'label.heading.delete', () => this.api.delete(this.data()?.criteriaId), true, this.injector).then(
-      () => this.bridge.navigate('/viewallprovisionings/'),
+      () => this.nav.go('/viewallprovisionings/'),
       () => undefined,
     );
   }
@@ -222,17 +221,17 @@ export class ProvisioningViewComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/viewallprovisionings">{{ 'label.anchor.provisioningcriteria' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.createprovisioningcriteria' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/viewallprovisionings">{{ 'label.anchor.provisioningcriteria' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.createprovisioningcriteria' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
-          <form #f="ngForm" novalidate="" class="form-horizontal" (ngSubmit)="submit(f)">
+          <form #f="ngForm" novalidate="" (ngSubmit)="submit(f)">
             <mifos-api-validate />
             <fieldset>
-              <div class="form-group">
-                <label class="control-label col-sm-2" [attr.for]="isEdit() ? 'criteriaName' : 'name'"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" [attr.for]="isEdit() ? 'criteriaName' : 'name'"
                   >{{ 'label.input.provisioningcriteria' | translate }}<span class="required">*</span></label
                 >
                 <div class="col-sm-3">
@@ -242,10 +241,10 @@ export class ProvisioningViewComponent implements OnInit {
                   <mifos-form-validate [control]="nameCtl.control" [submitted]="attempted()" />
                 </div>
               </div>
-              <div class="form-group">
-                <div class="col-sm-3 col-md-3 col-md-offset-1">
-                  <label class="control-label col-sm-9" for="available">{{ 'label.input.allproducts' | translate }}</label>
-                  <select ng-model="available" id="available" name="available" class="form-control multiselectmin" multiple [(ngModel)]="available">
+              <div class="row mb-3">
+                <div class="col-sm-3 col-md-3 offset-md-1 row mx-0">
+                  <label class="col-form-label text-sm-end col-sm-9" for="available">{{ 'label.input.allproducts' | translate }}</label>
+                  <select ng-model="available" id="available" name="available" class="form-select multiselectmin col-auto px-0" multiple [(ngModel)]="available">
                     @for (p of allProducts(); track p.id) {
                       <option [value]="'' + p.id">
                         {{ p.name }}
@@ -258,9 +257,9 @@ export class ProvisioningViewComponent implements OnInit {
                   <br />
                   <button type="button" class="btn btn-primary" (click)="removeLoanProduct()" aria-label="Remove"><i class="fa fa-angle-double-left"></i></button>
                 </div>
-                <div class="col-sm-3 col-md-3">
-                  <label class="control-label col-sm-9" for="selected">{{ 'label.input.selectedproducts' | translate }}</label>
-                  <select ng-model="selected" id="selected" name="selected" class="form-control multiselectmin" multiple [(ngModel)]="selected">
+                <div class="col-sm-3 col-md-3 row mx-0">
+                  <label class="col-form-label text-sm-end col-sm-9" for="selected">{{ 'label.input.selectedproducts' | translate }}</label>
+                  <select ng-model="selected" id="selected" name="selected" class="form-select multiselectmin col-auto px-0" multiple [(ngModel)]="selected">
                     @for (p of selectedProducts(); track p.id) {
                       <option [value]="'' + p.id">
                         {{ p.name }}
@@ -295,7 +294,7 @@ export class ProvisioningViewComponent implements OnInit {
                       <span class="error" [class.ng-hide]="!(attempted() && pctCtl.errors?.['required'])">{{ 'label.requirefield' | translate }}</span>
                     </td>
                     <td>
-                      <select ng-model="provisioningcategory.liabilityAccount" id="liabilitaccont" [attr.name]="'liabilitaccont'" [name]="'liabilitaccont' + i" [(ngModel)]="c.liabilityAccount" #liaCtl="ngModel" class="form-control" required [attr.aria-label]="'label.heading.provisioningliabilityaccount' | translate">
+                      <select ng-model="provisioningcategory.liabilityAccount" id="liabilitaccont" [attr.name]="'liabilitaccont'" [name]="'liabilitaccont' + i" [(ngModel)]="c.liabilityAccount" #liaCtl="ngModel" class="form-select" required [attr.aria-label]="'label.heading.provisioningliabilityaccount' | translate">
                         <option [ngValue]="undefined">{{ 'label.selectliabilitiaccount' | translate }}</option>
                         @for (a of liability(); track a.id) {
                           <option [ngValue]="a.id">{{ a.name }}</option>
@@ -304,7 +303,7 @@ export class ProvisioningViewComponent implements OnInit {
                       <span class="error" [class.ng-hide]="!(attempted() && liaCtl.errors?.['required'])">{{ 'label.requirefield' | translate }}</span>
                     </td>
                     <td>
-                      <select ng-model="provisioningcategory.expenseAccount" id="expenseaccount" [attr.name]="'expenseaccount'" [name]="'expenseaccount' + i" [(ngModel)]="c.expenseAccount" #expCtl="ngModel" class="form-control" required [attr.aria-label]="'label.heading.provisioningexpenseaccount' | translate">
+                      <select ng-model="provisioningcategory.expenseAccount" id="expenseaccount" [attr.name]="'expenseaccount'" [name]="'expenseaccount' + i" [(ngModel)]="c.expenseAccount" #expCtl="ngModel" class="form-select" required [attr.aria-label]="'label.heading.provisioningexpenseaccount' | translate">
                         <option [ngValue]="undefined">{{ 'label.selectexpenseaccount' | translate }}</option>
                         @for (a of expense(); track a.id) {
                           <option [ngValue]="a.id">{{ a.name }}</option>
@@ -316,9 +315,9 @@ export class ProvisioningViewComponent implements OnInit {
                 }
 </tbody>
               </table>
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a id="cancel" href="#/viewallprovisionings">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_PROVISIONINGCRITERIA'">
                   {{ 'label.button.save' | translate }}
@@ -334,7 +333,7 @@ export class ProvisioningViewComponent implements OnInit {
 export class ProvisioningEditComponent implements OnInit {
   readonly criteriaId = input<string | number | null>(null);
   private readonly api = inject(ProvisioningApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly isEdit = computed(() => this.criteriaId() !== null && this.criteriaId() !== undefined && this.criteriaId() !== '');
   readonly attempted = signal(false);
@@ -425,6 +424,6 @@ export class ProvisioningEditComponent implements OnInit {
     body['loanProducts'] = this.selectedProducts();
     body['definitions'] = this.definitions();
     const call = this.isEdit() ? this.api.update(this.criteriaId()!, body) : this.api.create(body);
-    call.subscribe({ next: (d) => this.bridge.navigate('/viewprovisioningcriteria/' + d.resourceId), error: () => undefined });
+    call.subscribe({ next: (d) => this.nav.go('/viewprovisioningcriteria/' + d.resourceId), error: () => undefined });
   }
 }

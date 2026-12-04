@@ -1,20 +1,33 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { ViewSavingProductController, ViewSavingProductControllerDeps } from './view-saving-product.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { SavingProduct, SavingProductsApi } from './saving-products.api';
+import { NavigationService } from '../../../core/navigation.service';
 
-/**
- * `#/viewsavingproduct/:id` (S4-R020). Port of `views/products/viewsavingproduct.html` + ViewSavingProductController.
- */
+/** `#/viewsavingproduct/:id` (S4-R020), ViewSavingProductController.js. */
 @Component({
   selector: 'mifos-p-viewsavingproduct',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './viewsavingproduct.html',
 })
-export class ViewsavingproductComponent extends LegacyScreen {
-  protected readonly controllerFn = ViewSavingProductController;
-  protected readonly controllerDeps = ViewSavingProductControllerDeps;
+export class ViewsavingproductComponent implements OnInit {
+  readonly id = input<string | null>(null);
+  private readonly api = inject(SavingProductsApi);
+  private readonly nav = inject(NavigationService);
+
+  savingproduct: SavingProduct | null = null;
+  hasAccounting = false;
+
+  ngOnInit(): void {
+    this.api.get(this.id()).subscribe((data) => {
+      this.savingproduct = data;
+      this.hasAccounting = data.accountingRule?.id == 2;
+    });
+  }
+
+  scrollto(link: string): void {
+    this.nav.scrollTo(link);
+  }
 }

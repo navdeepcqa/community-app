@@ -1,20 +1,35 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { ViewFloatingRateController, ViewFloatingRateControllerDeps } from './view-floating-rate.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { FloatingRatesApi, RatePeriod } from './floating-rates.api';
 
-/**
- * `#/viewfloatingrate/:floatingRateId` (S4-R013). Port of `views/products/floatingrates/ViewFloatingRate.html` + ViewFloatingRateController.
- */
+/** `#/viewfloatingrate/:floatingRateId` (S4-R013), ViewFloatingRateController.js. */
 @Component({
   selector: 'mifos-p-view-floating-rate',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './view-floating-rate.html',
 })
-export class ViewFloatingRateComponent extends LegacyScreen {
-  protected readonly controllerFn = ViewFloatingRateController;
-  protected readonly controllerDeps = ViewFloatingRateControllerDeps;
+export class ViewFloatingRateComponent implements OnInit {
+  readonly floatingRateId = input<string | null>(null);
+  private readonly api = inject(FloatingRatesApi);
+
+  id: number | undefined;
+  name: string | undefined;
+  isBaseLendingRate: boolean | undefined;
+  isActive: boolean | undefined;
+  createdBy: string | undefined;
+  ratePeriods: RatePeriod[] | undefined;
+
+  ngOnInit(): void {
+    this.api.get(this.floatingRateId()).subscribe((data) => {
+      this.id = data.id;
+      this.name = data.name;
+      this.isBaseLendingRate = data.isBaseLendingRate;
+      this.isActive = data.isActive;
+      this.createdBy = data.createdBy;
+      this.ratePeriods = data.ratePeriods;
+    });
+  }
 }

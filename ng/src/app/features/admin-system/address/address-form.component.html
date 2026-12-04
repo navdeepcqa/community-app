@@ -1,23 +1,23 @@
 <div>
 
 
-    <form name="FieldConfiguration" novalidate="" class="form-horizontal well" #FieldConfiguration="ngForm">
+    <form name="FieldConfiguration" novalidate="" class="card card-body bg-light mb-4" #FieldConfiguration="ngForm">
         <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
         <fieldset>
 
 
-            <div class="form-group" [class.ng-hide]="!(addressType)">
-                <div class="control-label col-sm-2">
+            <div class="row mb-3" [class.ng-hide]="!(enabled.addressType)">
+                <div class="col-form-label text-sm-end col-sm-2">
                     <label>{{ 'label.input.addressType' | translate }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <select ng-model="addressTypeId" chosen="addressTypes" [mifosChosen]="addressTypes" id="addressType" (ngModelChange)="addressTypeId = $event; isEditRequired(addressTypeId)" [ngModel]="(addressTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" [compareWith]="ngjsEq"><option *ngIf="(addressTypeId) == null || !(addressTypes || []).includes(addressTypeId)" [ngValue]="addressTypeId" legacyUnknown></option><option *ngFor="let addressType of addressTypes" [ngValue]="addressType.id">{{ addressType?.name }}</option></select>
+                    <select ng-model="addressTypeId" chosen="addressTypes" [mifosChosen]="addressTypes" id="addressType" (ngModelChange)="addressTypeId = $event; isEditRequired(addressTypeId)" [ngModel]="(addressTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" [compareWith]="sameOption"><option *ngIf="isUnknownType()" [ngValue]="addressTypeId" legacyUnknown></option><option *ngFor="let addressType of addressTypes" [ngValue]="addressType.id">{{ addressType?.name }}</option></select>
 
                 </div>
             </div>
             
-			<div class="form-group" [class.ng-hide]="!(street)">
-				<label class="control-label col-sm-2" for="street">{{ 'label.input.street' | translate }}<span class="required">*</span>
+			<div class="row mb-3" [class.ng-hide]="!(enabled.street)">
+				<label class="col-form-label text-sm-end col-sm-2" for="street">{{ 'label.input.street' | translate }}<span class="required">*</span>
 				</label>
 
 				<div class="col-sm-3">
@@ -28,8 +28,8 @@
             
 
 
-            <div class="form-group" [class.ng-hide]="!(addressLine1)">
-                <label class="control-label col-sm-2" for="addressline1">{{ 'label.input.addressline1' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.addressLine1)">
+                <label class="col-form-label text-sm-end col-sm-2" for="addressline1">{{ 'label.input.addressline1' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.addressLine1" type="text" id="addressline1" name="addressline1" [ngModel]="formData?.addressLine1" (ngModelChange)="formData.addressLine1 = $event" class="form-control">
@@ -38,8 +38,8 @@
             </div>
 
 
-            <div class="form-group" [class.ng-hide]="!(addressLine2)">
-                <label class="control-label col-sm-2" for="addressline2">{{ 'label.input.addressline2' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.addressLine2)">
+                <label class="col-form-label text-sm-end col-sm-2" for="addressline2">{{ 'label.input.addressline2' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.addressLine2" type="text" id="addressline2" name="addressline2" [ngModel]="formData?.addressLine2" (ngModelChange)="formData.addressLine2 = $event" class="form-control">
@@ -47,8 +47,8 @@
 
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(addressLine3)">
-                <label class="control-label col-sm-2" for="addressline3">{{ 'label.input.addressline3' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.addressLine3)">
+                <label class="col-form-label text-sm-end col-sm-2" for="addressline3">{{ 'label.input.addressline3' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.addressLine3" type="text" id="addressline3" name="addressline3" [ngModel]="formData?.addressLine3" (ngModelChange)="formData.addressLine3 = $event" class="form-control">
@@ -57,8 +57,8 @@
             </div>
 
 
-            <div class="form-group" [class.ng-hide]="!(city)">
-                <label class="control-label col-sm-2" for="city">{{ 'label.input.city' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.city)">
+                <label class="col-form-label text-sm-end col-sm-2" for="city">{{ 'label.input.city' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.city" type="text" id="city" name="city" [ngModel]="formData?.city" (ngModelChange)="formData.city = $event" class="form-control">
@@ -68,8 +68,8 @@
 
 
 
-            <div class="form-group" [class.ng-hide]="!(townVillage)">
-                <label class="control-label col-sm-2" for="town_village">{{ 'label.input.town_village' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.townVillage)">
+                <label class="col-form-label text-sm-end col-sm-2" for="town_village">{{ 'label.input.town_village' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.townVillage" type="text" id="town_village" name="town_village" [ngModel]="formData?.townVillage" (ngModelChange)="formData.townVillage = $event" class="form-control">
@@ -77,8 +77,8 @@
 
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(countyDistrict)">
-                <label class="control-label col-sm-2" for="county_district">{{ 'label.input.county_district' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.countyDistrict)">
+                <label class="col-form-label text-sm-end col-sm-2" for="county_district">{{ 'label.input.county_district' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.countyDistrict" type="text" id="county_district" name="county_district" [ngModel]="formData?.countyDistrict" (ngModelChange)="formData.countyDistrict = $event" class="form-control">
@@ -86,29 +86,29 @@
 
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(stateProvinceId)">
-                <div class="control-label col-sm-2">
+            <div class="row mb-3" [class.ng-hide]="!(enabled.stateProvinceId)">
+                <div class="col-form-label text-sm-end col-sm-2">
                     <label>{{ 'label.input.state_province' | translate }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <select ng-model="formData.stateProvinceId" chosen="stateOptions" [mifosChosen]="stateOptions" id="stateOption" [ngModel]="(formData?.stateProvinceId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.stateProvinceId = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.stateProvinceId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let stateOption of stateOptions" [ngValue]="stateOption.id">{{ stateOption?.name }}</option></select>
+                    <select ng-model="formData.stateProvinceId" chosen="stateOptions" [mifosChosen]="stateOptions" id="stateOption" [ngModel]="(formData?.stateProvinceId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.stateProvinceId = $event" [compareWith]="sameOption"><option *ngIf="(formData?.stateProvinceId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let stateOption of stateOptions" [ngValue]="stateOption.id">{{ stateOption?.name }}</option></select>
                 </div>
             </div>
             <div>
 
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(countryId)">
-                <div class="control-label col-sm-2">
+            <div class="row mb-3" [class.ng-hide]="!(enabled.countryId)">
+                <div class="col-form-label text-sm-end col-sm-2">
                     <label>{{ 'label.input.country' | translate }}</label>
                 </div>
                 <div class="col-sm-3">
-                    <select ng-model="formData.countryId" chosen="countryOptions" [mifosChosen]="countryOptions" id="countryOption" [ngModel]="(formData?.countryId) ?? null" [ngModelOptions]="{standalone: true}" class="form-control" (ngModelChange)="formData.countryId = $event" [compareWith]="ngjsEq"><option *ngIf="(formData?.countryId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let countryOption of countryOptions" [ngValue]="countryOption.id">{{ countryOption?.name }}</option></select>
+                    <select ng-model="formData.countryId" chosen="countryOptions" [mifosChosen]="countryOptions" id="countryOption" [ngModel]="(formData?.countryId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.countryId = $event" [compareWith]="sameOption"><option *ngIf="(formData?.countryId) == null" [ngValue]="null" legacyUnknown></option><option *ngFor="let countryOption of countryOptions" [ngValue]="countryOption.id">{{ countryOption?.name }}</option></select>
                 </div>
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(postalCode)">
-                <label class="control-label col-sm-2" for="postal_code">{{ 'label.input.postal_code' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.postalCode)">
+                <label class="col-form-label text-sm-end col-sm-2" for="postal_code">{{ 'label.input.postal_code' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.postalCode" type="text" id="postal_code" name="postal_code" [ngModel]="formData?.postalCode" (ngModelChange)="formData.postalCode = $event" class="form-control">
@@ -116,8 +116,8 @@
 
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(latitude)">
-                <label class="control-label col-sm-2" for="latitude">{{ 'label.input.latitude' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.latitude)">
+                <label class="col-form-label text-sm-end col-sm-2" for="latitude">{{ 'label.input.latitude' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.latitude" type="text" id="latitude" name="latitude" [ngModel]="formData?.latitude" (ngModelChange)="formData.latitude = $event" class="form-control">
@@ -125,8 +125,8 @@
 
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(longitude)">
-                <label class="control-label col-sm-2" for="longitude">{{ 'label.input.longitude' | translate }}</label>
+            <div class="row mb-3" [class.ng-hide]="!(enabled.longitude)">
+                <label class="col-form-label text-sm-end col-sm-2" for="longitude">{{ 'label.input.longitude' | translate }}</label>
 
                 <div class="col-sm-3">
                     <input ng-model="formData.longitude" type="text" id="longitude" name="longitude" [ngModel]="formData?.longitude" (ngModelChange)="formData.longitude = $event" class="form-control">
@@ -137,7 +137,7 @@
 
 
 
-            <div class="col-md-offset-3">
+            <div class="offset-md-3">
                 <button id="cancel" (click)="routeTo(); null" class="btn btn-primary">{{ 'label.button.cancel' | translate }}
                 </button>
 

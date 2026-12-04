@@ -1,3 +1,4 @@
+import { NavigationService } from './core/navigation.service';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -6,7 +7,6 @@ import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ApiErrorStore, mapApiError } from './core/api-errors';
-import { LegacyBridgeService } from './core/legacy-bridge.service';
 import { OfficeTreeComponent, buildOfficeTree } from './features/offices/office-tree.component';
 import { OfficeViewComponent } from './features/offices/office-view.component';
 import { OfficesApi } from './features/offices/offices.api';
@@ -20,19 +20,19 @@ const translate = () => provideTranslateService({ fallbackLang: 'en' });
 
 describe('OfficeViewComponent', () => {
   let ctrl: HttpTestingController;
-  let bridge: LegacyBridgeService;
+  let nav: NavigationService;
 
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem('mifosX.userPermissions', JSON.stringify(['ALL_FUNCTIONS']));
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), translate(), OfficesApi] });
     ctrl = TestBed.inject(HttpTestingController);
-    bridge = TestBed.inject(LegacyBridgeService);
+    nav = TestBed.inject(NavigationService);
   });
 
   it('shows the general tab and a data table tab, and navigates rows', () => {
-    const navigate = vi.spyOn(bridge, 'navigate').mockImplementation(() => undefined);
-    const reload = vi.spyOn(bridge, 'reloadRoute').mockImplementation(() => undefined);
+    const navigate = vi.spyOn(nav, 'go').mockImplementation(() => undefined);
+    const reload = vi.spyOn(nav, 'reload').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(OfficeViewComponent);
     fixture.componentRef.setInput('officeId', '2');
     fixture.detectChanges();
@@ -79,7 +79,8 @@ describe('OfficeTreeComponent', () => {
     fixture.componentRef.setInput('root', true);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.textContent).toContain('() Head Office');
+    expect(el.textContent).toContain('Head Office');
+    expect(el.textContent).not.toContain('() Head Office');
     expect(el.querySelector('i.collapsed')).not.toBeNull();
     (el.querySelector('i.collapsed') as HTMLElement).click();
     fixture.detectChanges();
@@ -98,6 +99,27 @@ describe('OfficeTreeComponent', () => {
 describe('ApiValidateComponent', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [translate()] }));
 
+  it('scrolls to the top when a new API error arrives (the original showed the banner from the top)', async () => {
+    vi.useFakeTimers();
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const container = document.createElement('div');
+    container.id = 'mifos-reskin-ui-container';
+    container.scrollTo = vi.fn() as unknown as typeof container.scrollTo;
+    document.body.appendChild(container);
+    const fixture = TestBed.createComponent(ApiValidateComponent);
+    fixture.detectChanges();
+    const store = TestBed.inject(ApiErrorStore);
+    scroll.mockClear();
+    store.set(mapApiError(new HttpErrorResponse({ status: 400, error: { errors: [{ userMessageGlobalisationCode: 'error.msg.x' }] } }), '/x'));
+    fixture.detectChanges();
+    await vi.runAllTimersAsync();
+    expect(scroll).toHaveBeenCalledWith(0, 0);
+    expect(container.scrollTo).toHaveBeenCalledWith({ top: 0 });
+    container.remove();
+    vi.useRealTimers();
+    scroll.mockRestore();
+  });
+
   it('renders nothing without errors and the legacy alert with them', () => {
     const fixture = TestBed.createComponent(ApiValidateComponent);
     fixture.detectChanges();
@@ -106,11 +128,23 @@ describe('ApiValidateComponent', () => {
     store.set(mapApiError(new HttpErrorResponse({ status: 403, error: { errors: [{ userMessageGlobalisationCode: 'error.msg.x' }] } }), '/x'));
     fixture.detectChanges();
     const alert = fixture.nativeElement.querySelector('.alert.alert-danger');
-    expect(alert.textContent).toContain('field is required');
+    expect(alert.textContent).toContain(' field is required'); // kept like the original: existing ContextQA cases assert it
     expect(alert.textContent).toContain('error.msg.x -');
     store.clear();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.alert')).toBeNull();
+  });
+
+  it('shows the status text for a 500 and the field name for client-side required messages', () => {
+    const fixture = TestBed.createComponent(ApiValidateComponent);
+    const store = TestBed.inject(ApiErrorStore);
+    store.set(mapApiError(new HttpErrorResponse({ status: 500 }), '/x'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.alert.alert-danger').textContent).toContain('Internal Server Error [500].');
+    store.clear();
+    fixture.componentRef.setInput('details', [{ args: { params: [{ value: 'label.input.codevalue' }] } }]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.alert.alert-danger').textContent).toContain('label.input.codevalue field is required');
   });
 });
 
@@ -167,40 +201,17 @@ describe('shared directives', () => {
     expect(fixture2.nativeElement.querySelector('#p').style.display).toBe('');
   });
 
-  it('chosen: leaves the native select when jQuery Chosen is absent; pagination emits pages', () => {
+  it('chosen: renders the Chosen combobox next to the (hidden) native select; pagination emits pages', () => {
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('#s')).not.toBeNull();
+    const select = fixture.nativeElement.querySelector('#s') as HTMLSelectElement;
+    expect(select).not.toBeNull();
+    expect(select.style.display).toBe('none');
+    expect(fixture.nativeElement.querySelector('#s_chosen.chosen-container .chosen-single')).not.toBeNull();
     const links = fixture.nativeElement.querySelectorAll('ul.pagination a');
     (links[3] as HTMLElement).click(); // page 2
     expect(fixture.componentInstance.page).toBe(2);
     fixture.destroy();
-  });
-});
-
-describe('LegacyBridgeService', () => {
-  it('is a no-op without AngularJS and uses $location/$route/$rootScope when attached', () => {
-    const bridge = TestBed.inject(LegacyBridgeService);
-    expect(bridge.attached).toBe(false);
-    expect(bridge.get('$rootScope')).toBeNull();
-    expect(bridge.on('x', () => undefined)()).toBeUndefined();
-    bridge.broadcast('x');
-    expect(bridge.dateFilter()).toBeNull();
-
-    const rootScope = { $$phase: null, $applyAsync: vi.fn((fn: () => void) => fn()), $broadcast: vi.fn(), $on: vi.fn(() => () => 'off') };
-    const location = { path: vi.fn() };
-    const route = { reload: vi.fn() };
-    const services: Record<string, unknown> = { $rootScope: rootScope, $location: location, $route: route };
-    bridge.attach({ get: (n: string) => services[n] });
-    expect(bridge.attached).toBe(true);
-    bridge.navigate('/offices');
-    expect(location.path).toHaveBeenCalledWith('/offices');
-    bridge.reloadRoute();
-    expect(route.reload).toHaveBeenCalled();
-    bridge.broadcast('evt', 1);
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('evt', 1);
-    expect(bridge.on('evt', () => undefined)()).toBe('off');
-    expect(bridge.scopeOf(document.body)).toBeNull();
   });
 });
 

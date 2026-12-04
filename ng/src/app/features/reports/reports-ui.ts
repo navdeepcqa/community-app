@@ -24,8 +24,24 @@ import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/f
 import { Editor, NgxEditorComponent, NgxEditorMenuComponent } from 'ngx-editor';
 import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { CollapseDirective, TabDirective, TabsetComponent, TypeaheadDirective } from '../../shared/ui-bootstrap';
-import { LegacyChartComponent } from '../dashboard/legacy-chart.component';
-import { PRODUCT_IMPORTS } from '../products/product-imports';
+import { ChartComponent } from '../dashboard/chart.component';
+import { CommonModule } from '@angular/common';
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ApiValidateComponent } from '../../shared/api-validate.component';
+import { ChosenDirective } from '../../shared/chosen.directive';
+import { DatePopDirective } from '../../shared/date-pop.directive';
+import { FormValidateComponent } from '../../shared/form-validate.component';
+import { HasPermissionDirective } from '../../shared/has-permission.directive';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
+import { NgTrimDirective } from '../../shared/ng-trim.directive';
+import { FORMAT_PIPES } from '../../shared/format/format.pipes';
+import { PaginationComponent } from '../../shared/pagination.component';
+import { ShowHideDirective } from '../../shared/show-hide.directive';
+import { ReportModalTemplateDirective } from './reports-common';
+import { AutofocusDirective } from '../../shared/autofocus.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -33,8 +49,8 @@ import { PRODUCT_IMPORTS } from '../products/product-imports';
  * Slice S9 (Reports & misc.) UI pieces with no shared equivalent yet. Each reproduces the DOM and behaviour of the
  * legacy AngularJS directive it replaces (UI Bootstrap 1.3.2 accordion, ng-csv, the `scroll` directive, the CKEditor
  * template editor → ngx-editor), so the ported templates render the same markup as the baseline. Tabs, collapse,
- * typeahead (shared/ui-bootstrap.ts), ng-show+ng-hide (shared/show-hide.directive.ts) and nvd3 charts
- * (features/dashboard/legacy-chart.component.ts) are the shared versions.
+ * typeahead (shared/ui-bootstrap.ts), ng-show+ng-hide (shared/show-hide.directive.ts) and the charts
+ * (features/dashboard/chart.component.ts, Chart.js since S11 B2) are the shared versions.
  */
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -44,7 +60,7 @@ import { PRODUCT_IMPORTS } from '../products/product-imports';
 @Component({
   selector: 'uib-accordion',
   standalone: true,
-  template: '<div role="tablist" class="panel-group"><ng-content /></div>',
+  template: '<div role="tablist" class="accordion"><ng-content /></div>',
 })
 export class UibAccordionComponent {
   readonly closeOthers = input<unknown>(undefined, { alias: 'close-others' });
@@ -76,14 +92,14 @@ let accordionSeq = 0;
 @Component({
   selector: 'uib-accordion-group',
   standalone: true,
-  template: `<div class="panel panel-default">
-  <div role="tab" [id]="headingId" [attr.aria-selected]="isOpen" class="panel-heading" (keypress)="onKey($event)">
-    <h4 class="panel-title">
+  template: `<div class="card border">
+  <div role="tab" [id]="headingId" [attr.aria-selected]="isOpen" class="card-header" (keypress)="onKey($event)">
+    <h4 class="card-title">
       <a role="button" data-toggle="collapse" href="" [attr.aria-expanded]="isOpen" [attr.aria-controls]="panelId" tabindex="0" class="accordion-toggle" (click)="toggle($event)"><span>{{ heading() }}</span></a>
     </h4>
   </div>
-  <div [id]="panelId" [attr.aria-labelledby]="headingId" [attr.aria-hidden]="!isOpen" role="tabpanel" class="panel-collapse collapse" [class.in]="isOpen" [attr.aria-expanded]="isOpen">
-    <div class="panel-body"><ng-content /></div>
+  <div [id]="panelId" [attr.aria-labelledby]="headingId" [attr.aria-hidden]="!isOpen" role="tabpanel" class="panel-collapse collapse" [class.show]="isOpen" [attr.aria-expanded]="isOpen">
+    <div class="card-body"><ng-content /></div>
   </div>
 </div>`,
 })
@@ -171,32 +187,39 @@ export class ScrollTopDirective implements AfterViewInit, OnDestroy {
   private timer: any;
 
   ngAfterViewInit(): void {
-    const $ = (window as any).jQuery;
-    if (!$) {
-      return;
-    }
-    const element = $(this.el.nativeElement);
-    const anchor = element.find('[data-anchor]');
-    let lastWidth = anchor.width();
-    element.wrapInner("<div class='div2' />");
-    element.wrapInner("<div class='wrapper2' />");
-    element.prepend("<br/><div class='wrapper1'><div class='div1'></div></div>");
-    const $wrapper1 = element.find('.wrapper1');
-    const $div1 = element.find('.div1');
-    const $wrapper2 = element.find('.wrapper2');
-    const $div2 = element.find('.div2');
-    $wrapper1.css({ float: 'left', width: '100%', border: 'none 0px rgba(0, 0, 0, 0)', overflowX: 'scroll', overflowY: 'hidden', height: '20px' });
-    $div1.css({ height: '20px' });
-    $wrapper2.css({ width: '100%', overflowX: 'scroll' });
+    // Same DOM as the jQuery version: the content is wrapped in `.wrapper2 > .div2`, and `<br/>` + `.wrapper1 > .div1`
+    // (the top scrollbar) are prepended; both scroll containers are kept in sync.
+    const element = this.el.nativeElement;
+    const anchor = element.querySelector<HTMLElement>('[data-anchor]');
+    const width = (el: HTMLElement | null) => (el ? el.getBoundingClientRect().width : 0);
+    let lastWidth = width(anchor);
+    const wrap = (cls: string) => {
+      const div = document.createElement('div');
+      div.className = cls;
+      while (element.firstChild) div.appendChild(element.firstChild);
+      element.appendChild(div);
+      return div;
+    };
+    const div2 = wrap('div2');
+    const wrapper2 = wrap('wrapper2');
+    const wrapper1 = document.createElement('div');
+    wrapper1.className = 'wrapper1';
+    const div1 = document.createElement('div');
+    div1.className = 'div1';
+    wrapper1.appendChild(div1);
+    element.prepend(document.createElement('br'), wrapper1);
+    Object.assign(wrapper1.style, { float: 'left', width: '100%', border: 'none 0px rgba(0, 0, 0, 0)', overflowX: 'scroll', overflowY: 'hidden', height: '20px' });
+    div1.style.height = '20px';
+    Object.assign(wrapper2.style, { width: '100%', overflowX: 'scroll' });
+    wrapper1.addEventListener('scroll', () => (wrapper2.scrollLeft = wrapper1.scrollLeft));
+    wrapper2.addEventListener('scroll', () => (wrapper1.scrollLeft = wrapper2.scrollLeft));
     const update = () => {
-      $div2.width(anchor.width() + 1);
-      $div1.width($div2.width());
-      $wrapper1.scroll(() => $wrapper2.scrollLeft($wrapper1.scrollLeft()));
-      $wrapper2.scroll(() => $wrapper1.scrollLeft($wrapper2.scrollLeft()));
+      div2.style.width = `${width(anchor) + 1}px`;
+      div1.style.width = div2.style.width;
     };
     this.timer = setInterval(() => {
-      if (anchor.width() !== lastWidth) {
-        lastWidth = anchor.width();
+      if (width(anchor) !== lastWidth) {
+        lastWidth = width(anchor);
         update();
       }
     }, 650);
@@ -248,15 +271,29 @@ export class RichTextComponent implements ControlValueAccessor, OnDestroy {
   constructor() {
     effect(() => {
       CKEDITOR.instances[this.editorId()] = {
-        setData: (h: string) => {
-          this.html = h ?? '';
-          this.editor.setContent(this.html);
-        },
-        getData: () => this.html,
-        insertText: (t: string) => this.editor.commands.focus().insertText(t).exec(),
-        insertHtml: (h: string) => this.editor.commands.focus().insertHTML(h ?? '').exec(),
+        setData: (h: string) => this.setData(h),
+        getData: () => this.getData(),
+        insertText: (t: string) => this.insertText(t),
+        insertHtml: (h: string) => this.insertHtml(h),
       };
     });
+  }
+
+  setData(h: string): void {
+    this.html = h ?? '';
+    this.editor.setContent(this.html);
+  }
+
+  getData(): string {
+    return this.html;
+  }
+
+  insertText(t: string): void {
+    this.editor.commands.focus().insertText(t).exec();
+  }
+
+  insertHtml(h: string): void {
+    this.editor.commands.focus().insertHTML(h ?? '').exec();
   }
 
   changed(v: string): void {
@@ -308,15 +345,32 @@ export class LegacyTrustedHtmlPipe implements PipeTransform {
   }
 }
 
-/** Everything the ported S9 templates use: the S4 set plus the pieces above. */
+/** Everything the S9 screens' templates use (S11: shared helpers only, no compatibility base). */
 export const REPORT_IMPORTS = [
-  ...PRODUCT_IMPORTS,
+  CommonModule,
+  FormsModule,
+  TranslatePipe,
+  NgbTooltip,
+  ...FORMAT_PIPES,
+  ApiValidateComponent,
+  FormValidateComponent,
+  HasPermissionDirective,
+  ChosenDirective,
+  DatePopDirective,
+  NumberFormatDirective,
+  NgTrimDirective,
+  PaginationComponent,
+  ShowHideDirective,
+  ...LEGACY_SELECT,
+  NgOptionsUnknownDirective,
+  AutofocusDirective,
+  ReportModalTemplateDirective,
   // shared (S1/S3): ui-bootstrap tabs, collapse and typeahead; nvd3 charts through the legacy directives
   TabsetComponent,
   TabDirective,
   CollapseDirective,
   TypeaheadDirective,
-  LegacyChartComponent,
+  ChartComponent,
   SelectUnknownDirective,
   // S9 only
   UibAccordionComponent,

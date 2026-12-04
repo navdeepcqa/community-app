@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewloanaccount/{{ transaction?.accountId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewtransaction' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ transaction?.accountId }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewtransaction' | translate }}</li>
     </ul>
     <ng-template #tpl_undotransaction let-m>
         <div class="modal-header silver">
@@ -18,7 +18,7 @@
         <div class="content">
             <div class="toolbar">
                 <h4>{{ 'label.heading.details' | translate }}</h4>
-                <div [class.ng-hide]="transaction?.type?.contra" class="btn-group pull-right">
+                <div [class.ng-hide]="transaction?.type?.contra" class="btn-group float-end">
                     <a href="#/loanaccount/{{ transaction?.accountId }}/modifytransaction?transactionId={{ transaction?.id }}"
                     class="btn btn-primary" [mifosHasPermission]="'ADJUST_LOAN'"><i class="fa fa-pencil "></i>{{ 'label.button.edit' | translate }}</a>
                     <a (click)="undo(transaction.accountId, transaction.id); null" class="btn btn-danger" [mifosHasPermission]="'ADJUST_LOAN'"><i class="fa fa-trash "></i>{{ 'label.button.undo' | translate }}</a>
@@ -44,7 +44,7 @@
                     </tr>
                     <tr>
                         <td>{{ 'label.heading.amount' | translate }}</td>
-                        <td>{{ transaction?.amount | ngjsNumber }}</td>
+                        <td>{{ transaction?.amount | fmtNumber }}</td>
                     </tr>
                     <tr class="span2"></tr>
                 </tbody></table>

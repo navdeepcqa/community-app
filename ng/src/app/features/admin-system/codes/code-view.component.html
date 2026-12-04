@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li><a href="#/codes">{{ 'label.anchor.managecodes' | translate }}</a></li>
-        <li class="active">{{ code?.name | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/codes">{{ 'label.anchor.managecodes' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ code?.name | translate }}</li>
     </ul>
     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
     <div class="card">
@@ -11,28 +11,28 @@
                 <h4>{{ code?.name | translate }}</h4>
             </div>
             <br />
-            <div class="form-horizontal">
+            <div>
                 <div class="row">
                     <div class="col-md-6"></div>
                     <div class="col-md-6">
-                        <div class="pull-right">
+                        <div class="float-end">
                             <button type="button" [class.ng-hide]="code?.systemDefined" (click)="showEditCode(); null" class="btn btn-primary" [mifosHasPermission]="'UPDATE_CODE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.editcode' | translate }}
                             </button>
                             <a href="#/editcode/{{ code?.id }}" class="btn btn-primary" [mifosHasPermission]="'CREATE_CODEVALUE'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.addcodevalues' | translate }}</a>
-                            <a (click)="delCode(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_CODE'" [class.ng-hide]="!(code?.systemDefined == false)"><i class="fa fa fa-trash-o"></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}</a>
+                            <a (click)="delCode(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_CODE'" [class.ng-hide]="!(code?.systemDefined == false)"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}</a>
                         </div>
                     </div>
                 </div>
                 <hr>
                 <br>
-                <div [class.ng-hide]="!(newcode?.edit)">
-                    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
+                <div [class.ng-hide]="!(newcode?.edit)" class="row mx-0">
+                    <mifos-api-validate [details]="errorDetails" class="col-auto px-0"></mifos-api-validate>
                     <div class="col-sm-3">
                         <input data-ng-model="codename.name" type="text" [ngModel]="codename?.name" (ngModelChange)="codename.name = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
                     </div>
-                    <button type="button" class="btn btn-default" (click)="showEditCode(1); null">{{ 'label.button.cancel' | translate }}
+                    <button type="button" class="btn btn-outline-secondary col-auto" (click)="showEditCode(1); null">{{ 'label.button.cancel' | translate }}
                     </button>
-                    <button type="button" class="btn btn-primary" (click)="updateCode(); null" [mifosHasPermission]="'UPDATE_CODE'">{{ 'label.button.save' | translate }}
+                    <button type="button" class="btn btn-primary col-auto" (click)="updateCode(); null" [mifosHasPermission]="'UPDATE_CODE'">{{ 'label.button.save' | translate }}
                     </button>
                     <hr />
                 </div>
@@ -86,7 +86,7 @@
         <div class="modal-body ">
 
             <br>
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>
@@ -97,7 +97,7 @@
         <div class="modal-body ">
 
             <br>
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>

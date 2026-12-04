@@ -3,14 +3,13 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ChangeDetectionStrategy, Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { ResourceFactory } from '../../core/resource-factory.service';
+import { provideRouter } from '@angular/router';
 import { S6_ROUTES } from '../../route-tables';
 import { LoanActionsComponent } from './actions/loan-actions.component';
 import { LoanChargeAddComponent } from './charges/charge-add.component';
 import { LoanCreateComponent } from './create/loan-create.component';
 import { JlgLoanCreateComponent } from './jlg/jlg-create.component';
 import { StatusLookupPipe } from '../../shared/pipes';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { RescheduleCreateComponent } from './reschedule/reschedule-create.component';
 import { S6_SCREENS } from './screens';
 import { LOAN_ACTION_ROUTES, loanButtons } from './view/loan-buttons';
@@ -20,10 +19,12 @@ import { NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
+import { NavigationService } from '../../core/navigation.service';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({
-    providers: [ResourceFactory, provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' })],
+    providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideTranslateService({ fallbackLang: 'en' })],
   });
   return TestBed.inject(HttpTestingController);
 }
@@ -61,15 +62,15 @@ describe('every S6 screen renders without errors on empty data', () => {
 describe('S6 behaviour', () => {
   it('loan buttons follow the loan status like the legacy controller', () => {
     const pending = loanButtons({ status: { value: 'Submitted and pending approval' }, isVariableInstallmentsAllowed: true }, true);
-    expect(pending.singlebuttons.map((b: { name: string }) => b.name)).toEqual([
+    expect(pending.singlebuttons!.map((b: { name: string }) => b.name)).toEqual([
       'button.addloancharge',
       'button.approve',
       'button.modifyapplication',
       'button.reject',
     ]);
-    expect(pending.options.at(-1).name).toBe('button.adjustrepaymentschedule');
+    expect(pending.options!.at(-1)!.name).toBe('button.adjustrepaymentschedule');
     const active = loanButtons({ status: { value: 'Active' }, canDisburse: false, loanOfficerName: 'X' }, true);
-    expect(active.singlebuttons.map((b: { name: string }) => b.name)).toEqual([
+    expect(active.singlebuttons!.map((b: { name: string }) => b.name)).toEqual([
       'button.addloancharge',
       'button.prepayment',
       'button.foreclosure',
@@ -94,7 +95,7 @@ describe('S6 behaviour', () => {
     });
     expect(c.formData.paymentTypeId).toBe(3);
     expect(c.formData.transactionAmount).toBe(150.5);
-    const nav = vi.spyOn(c.location, 'path');
+    const nav = vi.spyOn(TestBed.inject(NavigationService), 'navigate').mockImplementation(() => undefined);
     c.submit();
     const req = http.expectOne((r) => r.method === 'POST' && r.urlWithParams.includes('/loans/12/transactions?'));
     expect(req.request.urlWithParams).toContain('command=repayment');

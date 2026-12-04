@@ -1,16 +1,16 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.savingproducts') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.savingproducts') | translate }}</li>
     </ul>
     
-    <div class="card well">
+    <div class="card card-body mb-4">
         <div class="row">
             <div class="col-md-9">
-                <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                <input [mifosAutofocus]="true" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
             </div>
             <div class="col-md-3 paddedbottom20">
-                <a href="#/createsavingproduct" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_SAVINGSPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createsavingproduct') | translate }}</a>
+                <a href="#/createsavingproduct" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_SAVINGSPRODUCT'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createsavingproduct') | translate }}</a>
             </div>
         </div>
         <table class="table">
@@ -21,12 +21,12 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let savingproduct of ((s.savingproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.SavingsProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(savingproduct.id); null">{{ savingproduct?.name }}</td>
-                <td class="pointer" (click)="s.routeTo?.(savingproduct.id); null">{{ savingproduct?.shortName }}</td>
+            <tr *ngFor="let savingproduct of ((savingproducts) | fmtOrderBy:'name' | fmtFilter:filterText) | fmtPage:page:(SavingsProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(savingproduct.id); null">{{ savingproduct?.name }}</td>
+                <td class="pointer" (click)="routeTo(savingproduct.id); null">{{ savingproduct?.shortName }}</td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="__pg" [totalItems]="((s.savingproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText)?.length || 0" [itemsPerPage]="s.SavingsProductsPerPage" (pageChange)="__pg = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((savingproducts) | fmtOrderBy:'name' | fmtFilter:filterText)?.length || 0" [itemsPerPage]="SavingsProductsPerPage" (pageChange)="page = $event" />
     </div>
 </div>

@@ -1,26 +1,26 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li [class.ng-hide]="!(s.shareaccountdetails?.clientName)"><a href="#/viewclient/{{ s.shareaccountdetails?.clientId }}">{{ s.shareaccountdetails?.clientName }}</a>
-        </li><li class="active">{{ s.shareaccountdetails?.productName }}({{ s.shareaccountdetails?.accountNo }})</li>
+        <li [class.ng-hide]="!(shareaccountdetails?.clientName)" class="breadcrumb-item"><a href="#/viewclient/{{ shareaccountdetails?.clientId }}">{{ shareaccountdetails?.clientName }}</a>
+        </li><li class="active breadcrumb-item">{{ shareaccountdetails?.productName }}({{ shareaccountdetails?.accountNo }})</li>
     </ul>
-    <div class="card well">
-        <div class="">
-                <div class="span gray-head">
+    <div class="card card-body mb-4">
+        <div class="row mx-0">
+                <div class="span gray-head px-0">
                     <span style="margin-left: 10px;font-size:24px">
-                        <strong><i class="fa fa-stop {{ (s.shareaccountdetails?.status?.code) | ngjs:'StatusLookup' }}"></i>&nbsp;{{ s.shareaccountdetails?.productName }}(#{{ s.shareaccountdetails?.accountNo }})</strong>
+                        <strong><i class="fa fa-stop {{ (shareaccountdetails?.status?.code) | statusLookup }}"></i>&nbsp;{{ shareaccountdetails?.productName }}(#{{ shareaccountdetails?.accountNo }})</strong>
                     </span>
                 </div>
                 <div class="col-md-12 ">
-                    <div class="pull-right btn-group">
-                          <a *ngFor="let button of s.buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="s.clickEvent?.(button.name.replace('button.',''), s.shareaccountdetails.id); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
-                      <span [class.ng-hide]="!(s.buttons?.options)" uib-dropdown class="btn-group dropdown">
+                    <div class="float-end btn-group">
+                          <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" [mifosHasPermission]="button.taskPermissionName ?? ''" (click)="clickEvent(button.name.replace('button.',''), shareaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
+                      <span [class.ng-hide]="!(buttons?.options)" uib-dropdown class="btn-group dropdown">
                           <a class="btn btn-primary" uib-dropdown-toggle>
                               {{ ('label.button.more') | translate }}
                               <span class="caret"></span>
                           </a>
                           <ul class="dropdown dropdown-menu">
-                              <li *ngFor="let button of s.buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
-                                  <a (click)="s.clickEvent?.(button.name.replace('button.',''), s.shareaccountdetails.id); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
+                              <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
+                                  <a (click)="clickEvent(button.name.replace('button.',''), shareaccountdetails!.id!); null" [mifosHasPermission]="button.taskPermissionName ?? ''" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
                               </li>
                           </ul>
                       </span>
@@ -33,21 +33,21 @@
                         <table class="table table-striped table-bordered">
                             <tbody><tr>
                                 <td>{{ ('label.heading.activatedon') | translate }}</td>
-                                <td>{{ (s.shareaccountdetails?.timeline?.activatedDate) | ngjs:'DateFormat' }}<span [class.ng-hide]="s.shareaccountdetails?.timeline?.activatedDate">{{ ('label.notactivated') | translate }}</span>
+                                <td>{{ (shareaccountdetails?.timeline?.activatedDate) | userDate }}<span [class.ng-hide]="shareaccountdetails?.timeline?.activatedDate">{{ ('label.notactivated') | translate }}</span>
                                 </td>
 
                             </tr>
                             <tr>
                                 <td>{{ ('label.heading.currency') | translate }}</td>
-                                <td>{{ s.shareaccountdetails?.currency?.name }}</td>
+                                <td>{{ shareaccountdetails?.currency?.name }}</td>
                             </tr>
                             <tr>
                                 <td>{{ ('label.heading.externalid') | translate }}</td>
-                                <td>{{ s.shareaccountdetails?.externalId }}</td>
+                                <td>{{ shareaccountdetails?.externalId }}</td>
                             </tr>
                             <tr>
                                 <td>{{ ('label.heading.linkedsavingsaccountnumber') | translate }}</td>
-                                <td>{{ s.shareaccountdetails?.savingsAccountNumber }}</td>
+                                <td>{{ shareaccountdetails?.savingsAccountNumber }}</td>
                             </tr>
                         </tbody></table>
                     </div>
@@ -55,20 +55,20 @@
                         <table class="table table-bordered table-striped">
                             <tbody><tr>
                                 <td>{{ ('label.heading.approvedshares') | translate }}</td>
-                                <td>{{ (s.shareaccountdetails?.summary?.totalApprovedShares) | ngjs:'number' }}</td>
+                                <td>{{ (shareaccountdetails?.summary?.totalApprovedShares) | fmtNumber }}</td>
                             </tr>
                             <tr>
                                 <td>{{ ('label.heading.pendingforapproval') | translate }}</td>
-                                <td>{{ (s.shareaccountdetails?.summary?.totalPendingForApprovalShares) | ngjs:'number' }}</td>
+                                <td>{{ (shareaccountdetails?.summary?.totalPendingForApprovalShares) | fmtNumber }}</td>
                             </tr>
                         </tbody></table>
                     </div>
                 </div>
             </div>
-            <div class="paddedleft" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
+            <div class="paddedleft px-0" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
                 <hr class="marginbottom" />
                 <div mifosTabset tabset-name="shareAccountDetails">
-                    <ng-template mifosTab [tabHidden]="!(s.purchasedSharesTableShow)" [tabPermission]="'READ_SHAREACCOUNTPURCHASE'" heading="{{ ('label.heading.purchasedsharesoverview') | translate }}">
+                    <ng-template mifosTab [tabHidden]="!(purchasedSharesTableShow)" [tabPermission]="'READ_SHAREACCOUNTPURCHASE'" heading="{{ ('label.heading.purchasedsharesoverview') | translate }}">
                      <br>
                         <table class="table width100">
                             <tbody><tr class="graybg">
@@ -81,23 +81,23 @@
                                 <th>{{ ('label.heading.chargeamount') | translate }}</th>
                                 <th>{{ ('label.heading.amountreceivedorreturned') | translate }}</th>
                             </tr>
-                            <tr *ngFor="let purchasedShare of s.purchasedShares; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                                <td>{{ (purchasedShare?.purchasedDate) | ngjs:'DateFormat' }}</td>
+                            <tr *ngFor="let purchasedShare of purchasedShares; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                                <td>{{ (purchasedShare?.purchasedDate) | userDate }}</td>
                                 <td [class.ng-hide]="!(purchasedShare?.type?.value=='Charge Payment')">{{ purchasedShare?.type?.value }}</td>
                                 <td [class.ng-hide]="!(!(purchasedShare?.type?.value=='Charge Payment'))">{{ purchasedShare?.type?.value }} ({{ purchasedShare?.status?.value }})</td>
-                                <td>{{ (purchasedShare?.numberOfShares) | ngjs:'number' }}</td>
+                                <td>{{ (purchasedShare?.numberOfShares) | fmtNumber }}</td>
                                 <td></td>
-                                <td [class.ng-hide]="!(purchasedShare?.purchasedPrice)">{{ s.shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.purchasedPrice) | ngjs:'number' }}</td>
+                                <td [class.ng-hide]="!(purchasedShare?.purchasedPrice)">{{ shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.purchasedPrice) | fmtNumber }}</td>
                                 <td [class.ng-hide]="!(!purchasedShare?.purchasedPrice)"></td>
                                 <td></td>
-                                <td [class.ng-hide]="!(!(purchasedShare?.type?.value=='Charge Payment'))">{{ s.shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.chargeAmount) | ngjs:'number' }}</td>
-                                <td [class.ng-hide]="!(purchasedShare?.type?.value=='Charge Payment')">{{ s.shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.amount) | ngjs:'number' }}</td>
-                                <td>{{ s.shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.amount) | ngjs:'number' }}</td>
+                                <td [class.ng-hide]="!(!(purchasedShare?.type?.value=='Charge Payment'))">{{ shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.chargeAmount) | fmtNumber }}</td>
+                                <td [class.ng-hide]="!(purchasedShare?.type?.value=='Charge Payment')">{{ shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.amount) | fmtNumber }}</td>
+                                <td>{{ shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.amount) | fmtNumber }}</td>
                             </tr>
                         </tbody></table>
                     </ng-template>
 
-                    <ng-template mifosTab [tabHidden]="!(s.chargeTableShow)" [tabPermission]="'READ_SHAREACCOUNTCHARGE'" heading="{{ ('label.heading.charges') | translate }}">
+                    <ng-template mifosTab [tabHidden]="!(chargeTableShow)" [tabPermission]="'READ_SHAREACCOUNTCHARGE'" heading="{{ ('label.heading.charges') | translate }}">
                         <br>
                         <table class="table width100">
                             <tbody><tr class="graybg">
@@ -114,7 +114,7 @@
                                 <th>{{ ('label.heading.outstanding') | translate }}</th>
                                 <th></th>
                             </tr>
-                            <tr *ngFor="let charge of (s.charges) | ngjs:'filter':{isActive:s.showActiveCharges}; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                            <tr *ngFor="let charge of (charges) | fmtFilter:{isActive:showActiveCharges}; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                                 <td class="pointer">{{ charge?.name }}</td>
                                 <td class="pointer" [class.ng-hide]="!($any('charge.penalty')==true)">{{ "penalty" }}</td>
                                 <td class="pointer" [class.ng-hide]="$any('charge.penalty')==true">{{ "fee" }}</td>
@@ -123,16 +123,16 @@
                                 <td class="pointer"></td>
                                 <td class="pointer">{{ charge?.chargeCalculationType?.value }}</td>
                                 <td class="pointer"></td>
-                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amount) | ngjs:'number' }}</td>
-                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amountPaid) | ngjs:'number' }}</td>
-                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amountWaived) | ngjs:'number' }}</td>
-                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amountOutstanding) | ngjs:'number' }}</td>
+                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amount) | fmtNumber }}</td>
+                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amountPaid) | fmtNumber }}</td>
+                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amountWaived) | fmtNumber }}</td>
+                                <td class="pointer">{{ charge?.currency?.displaySymbol }}{{ (charge?.amountOutstanding) | fmtNumber }}</td>
                                 <td class="pointer"></td>
                                 <td></td>
                             </tr>
                         </tbody></table>
                     </ng-template>
-                    <ng-template mifosTab [tabHidden]="!(s.showDividends)" [tabPermission]="'READ_SHAREACCOUNTDIVIDENDS'" heading="{{ ('label.heading.dividends') | translate }}">
+                    <ng-template mifosTab [tabHidden]="!(showDividends)" [tabPermission]="'READ_SHAREACCOUNTDIVIDENDS'" heading="{{ ('label.heading.dividends') | translate }}">
                         <br>
                         <table class="table width100">
                             <tbody><tr class="graybg">
@@ -142,9 +142,9 @@
                                 <th>{{ ('label.heading.status') | translate }}</th>
 
                             </tr>
-                            <tr *ngFor="let dividend of s.dividends; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                                <td>{{ (dividend?.postedDate) | ngjs:'DateFormat' }}</td>
-                                <td>{{ s.shareaccountdetails?.currency?.displaySymbol }}{{ (dividend?.amount) | ngjs:'number' }}</td>
+                            <tr *ngFor="let dividend of dividends; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                                <td>{{ (dividend?.postedDate) | userDate }}</td>
+                                <td>{{ shareaccountdetails?.currency?.displaySymbol }}{{ (dividend?.amount) | fmtNumber }}</td>
                                 <td>{{ dividend?.savingsTransactionId }}</td>
                                 <td>{{ dividend?.status?.value }}</td>
                             </tr>

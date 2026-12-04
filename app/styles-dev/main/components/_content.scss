@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "sass:math";
 body{
   -webkit-font-smoothing: antialiased;
   color: #666F73;
@@ -49,6 +51,7 @@ div.scrollable {
   }
 
   > ul.nav-tabs {
+    flex-wrap: nowrap; // S11 B2: BS5 .nav wraps; the scrollable strip stays on one line
     overflow: hidden;
     padding-left: 28px;
     white-space: nowrap;
@@ -241,7 +244,7 @@ span.required {
     color: $incomplete;
     display: block;
     &:hover {
-      color: darken($incomplete, $darken-amount);
+      color: color.adjust($incomplete, $lightness: -$darken-amount);
     }
   }
   > li .bubble {
@@ -251,7 +254,7 @@ span.required {
     background-color: $incomplete;
     display: block;
     margin: 0 auto 0.5em auto;
-    border-bottom: $border-thickness solid darken($incomplete, 20%);
+    border-bottom: $border-thickness solid color.adjust($incomplete, $lightness: -20%);
   }
 
   // line connectors
@@ -260,7 +263,7 @@ span.required {
   > li .bubble:after {
     display: block;
     position: absolute;
-    top: $bubble-size / 2 - $border-thickness;
+    top: math.div($bubble-size, 2) - $border-thickness;
     width: 100%;
     height: $bubble-line-thickness;
     content: '';
@@ -354,7 +357,7 @@ span.required {
     > li .bubble:before,
     > li .bubble:after {
       left: 50%;
-      margin-left: -$bubble-line-thickness / 2;
+      margin-left: math.div(-$bubble-line-thickness, 2);
       width: $bubble-line-thickness;
       height: 100%;
     }
@@ -379,7 +382,7 @@ span.required {
     }
     > li .bubble:before,
     > li .bubble:after {
-      left: $bubble-size / 2;
+      left: math.div($bubble-size, 2);
     }
     .stacked-text {
       width: auto !important;
@@ -508,13 +511,13 @@ span.required {
           border-left:1px solid #e5e5e5;
         }
 
-        &.btn-default:hover{
+        &.btn-outline-secondary:hover{
           background:#f5f5f5;
           color:$brand-info;
         }
       }
 
-      &.open .dropdown-toggle{
+      &.show .dropdown-toggle, .dropdown-toggle.show{
         -webkit-box-shadow: none;
         -moz-box-shadow: none;
         box-shadow: none;

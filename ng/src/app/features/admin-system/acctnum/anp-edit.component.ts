@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AccountNumberApi, AccountNumberForm } from './acctnum.api';
+import { PrefixState } from './prefix-options';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/editaccountnumberpreferences/:id` (S3-R040). Port of views/system/editaccountnumberpreferences.html + EditAccountNumberPreferencesController.js. */
 @Component({
@@ -8,29 +11,34 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './anp-edit.component.html',
 })
-export class AnpEditComponent extends LegacyScreen implements OnInit {
+export class AnpEditComponent implements OnInit {
   @Input() id?: string;
-  resourceId: Any;
+  private readonly api = inject(AccountNumberApi);
+  private readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
+  readonly prefix = new PrefixState();
+  resourceId: string | undefined;
   addPrefix = false;
-  accountType: Any;
-  formData: Any;
-  prefixCharacter: Any;
-  prefixTypeValue: Any;
+  accountType: string | undefined;
+  formData: AccountNumberForm = {};
+  prefixCharacter: string | undefined;
+  prefixTypeValue: string | undefined;
+  errorDetails: unknown[] | undefined = undefined;
 
   ngOnInit(): void {
     this.resourceId = this.id;
-    this.loadMaxLength();
-    this.resourceFactory.accountNumberResources.getPrefixType({ accountNumberFormatId: this.resourceId }).subscribe((data: Any) => {
-      this.accountType = data['accountType'].value;
-      this.formData = { prefixType: data.prefixType.id, prefixCharacter: data.prefixCharacter };
-      this.prefixTypeOptions = data.prefixTypeOptions[data['accountType'].code];
+    this.prefix.loadMaxLength();
+    this.api.get(this.resourceId, true).subscribe((data) => {
+      this.accountType = data.accountType.value;
+      this.formData = { prefixType: data.prefixType?.id, prefixCharacter: data.prefixCharacter };
+      this.prefix.prefixTypeOptions = data.prefixTypeOptions?.[data.accountType.code];
       this.prefixCharacter = data.prefixCharacter;
-      this.prefixTypeValue = data['prefixType'].value;
+      this.prefixTypeValue = data.prefixType?.value;
       if (this.prefixTypeValue == 'PREFIX_SHORT_NAME') {
-        this.addCharacter = true;
+        this.prefix.addCharacter = true;
       }
       if (this.formData.prefixType != null) {
         this.addPrefix = true;
@@ -39,31 +47,10 @@ export class AnpEditComponent extends LegacyScreen implements OnInit {
   }
 
   submit(): void {
-    this.resourceFactory.accountNumberResources.put({ accountNumberFormatId: this.resourceId }, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewaccountnumberpreferences/' + data.resourceId);
-    });
-  }
-  isMaxlengthEnable: Any;
-  maxlength: Any;
-  prefixTypeOptions: Any;
-  addCharacter: Any = false;
-
-  protected loadMaxLength(): void {
-    this.resourceFactory.configurationResource.get({ id: 40 }).subscribe((data: Any) => {
-      this.isMaxlengthEnable = data.enabled;
-      this.maxlength = this.isMaxlengthEnable == true ? data.value - 1 : 8;
-    });
-  }
-
-  accountNumberPrefix(prefixType: Any): void {
-    for (const option of this.prefixTypeOptions ?? []) {
-      if (prefixType === option.id) {
-        this.addCharacter = option.value == 'PREFIX_SHORT_NAME';
-      }
-    }
+    this.api.update(this.resourceId, this.formData).subscribe((data) => this.nav.go('/viewaccountnumberpreferences/' + data.resourceId));
   }
 
   cancel(): void {
-    this.location.path('/accountnumberpreferences');
+    this.nav.go('/accountnumberpreferences');
   }
 }

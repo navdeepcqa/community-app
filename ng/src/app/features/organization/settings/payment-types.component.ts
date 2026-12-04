@@ -3,7 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
@@ -22,15 +22,15 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.paymentTypes' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.paymentTypes' | translate }}</li>
       </ul>
       <mifos-api-validate />
       <div class="card">
         <div class="content">
           <div class="toolbar">
             <h4>{{ 'label.anchor.paymentTypes' | translate }}</h4>
-            <div class="pull-right">
+            <div class="float-end">
               <div class="btn-group">
                 <a href="#/createPaymentType/" class="btn btn-primary" [mifosHasPermission]="'CREATE_PAYMENTTYPE'"
                   ><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ 'label.button.paymenttype' | translate }}</a
@@ -98,7 +98,7 @@ export class PaymentTypeListComponent implements OnInit {
   private readonly api = inject(SettingsApi);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly paymentTypes = signal<PaymentType[]>([]);
 
   ngOnInit(): void {
@@ -106,12 +106,12 @@ export class PaymentTypeListComponent implements OnInit {
   }
 
   showEdit(id: number): void {
-    this.bridge.navigate('/editPaymentType/' + id);
+    this.nav.go('/editPaymentType/' + id);
   }
 
   deletePaymentType(id: number): void {
     openConfirm(this.modals, 'label.heading.delete', () => this.api.deletePaymentType(id), false, this.injector).then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }
@@ -132,13 +132,13 @@ export class PaymentTypeListComponent implements OnInit {
     <div class="content-container">
       <ul class="breadcrumb">
         @if (isEdit()) {
-          <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-          <li><a href="#/viewpaymenttype">{{ 'label.heading.paymenttype' | translate }}</a></li>
-          <li class="active">{{ 'label.anchor.editpaymenttype' | translate }} </li>
+          <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+          <li class="breadcrumb-item"><a href="#/viewpaymenttype">{{ 'label.heading.paymenttype' | translate }}</a></li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.editpaymenttype' | translate }} </li>
         } @else {
-          <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a> </li>
-          <li><a href="#/viewpaymenttype">{{ 'label.anchor.paymentTypes' | translate }}</a></li>
-          <li class="active">{{ 'label.anchor.createpaymenttype' | translate }} </li>
+          <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a> </li>
+          <li class="breadcrumb-item"><a href="#/viewpaymenttype">{{ 'label.anchor.paymentTypes' | translate }}</a></li>
+          <li class="active breadcrumb-item">{{ 'label.anchor.createpaymenttype' | translate }} </li>
         }
       </ul>
       <div class="card">
@@ -149,11 +149,11 @@ export class PaymentTypeListComponent implements OnInit {
             </div>
             <br />
           }
-          <form name="createpaymenttype" novalidate="" class="form-horizontal" [formGroup]="form" (ngSubmit)="submit()">
+          <form name="createpaymenttype" novalidate="" [formGroup]="form" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="name"
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="name"
                   >{{ 'label.anchor.paymentTypes' | translate }}@if (!isEdit()) {<span class="required">*</span>}</label
                 >
                 <div class="col-sm-3">
@@ -165,26 +165,26 @@ export class PaymentTypeListComponent implements OnInit {
                   </div>
                 }
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="description">{{ 'label.input.description' | translate }}</label>
                 <div class="col-sm-3">
                   <textarea ng-model="formData.description" id="description" name="description" formControlName="description" class="form-control"></textarea>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="iscashpayment">{{ 'label.input.iscashpayment' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="iscashpayment">{{ 'label.input.iscashpayment' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.isCashPayment" type="checkbox" id="iscashpayment" formControlName="isCashPayment" />
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2" for="position">{{ 'label.input.position' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2" for="position">{{ 'label.input.position' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.position" type="text" id="position" name="position" formControlName="position" class="form-control" />
                 </div>
               </div>
-              <div class="col-md-offset-2 paddedleft">
-                <a id="cancel" href="#/viewpaymenttype" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+              <div class="offset-md-2 paddedleft">
+                <a id="cancel" href="#/viewpaymenttype" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                 <button
                   id="save"
                   type="submit"
@@ -204,7 +204,7 @@ export class PaymentTypeListComponent implements OnInit {
 export class PaymentTypeEditComponent implements OnInit {
   readonly paymentTypeId = input<string | number | null>(null);
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly attempted = signal(false);
   readonly isEdit = computed(() => this.paymentTypeId() !== null && this.paymentTypeId() !== undefined && this.paymentTypeId() !== '');
 
@@ -241,6 +241,6 @@ export class PaymentTypeEditComponent implements OnInit {
     const request = this.isEdit()
       ? this.api.updatePaymentType(this.paymentTypeId()!, body)
       : this.api.createPaymentType(body);
-    request.subscribe({ next: () => this.bridge.navigate('/viewpaymenttype/'), error: () => undefined });
+    request.subscribe({ next: () => this.nav.go('/viewpaymenttype/'), error: () => undefined });
   }
 }

@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { Datatable, DatatablesApi } from './datatables.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { injectFilterMemory } from '../../../core/search-criteria.service';
 
 /** Route `#/datatables` (S3-R014). Port of views/system/datatables.html + DataTableController.js. */
 @Component({
@@ -8,30 +10,29 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './datatable-list.component.html',
 })
-export class DatatableListComponent extends LegacyScreen implements OnInit {
-  datatables: Any;
+export class DatatableListComponent implements OnInit {
+  private readonly api = inject(DatatablesApi);
+  private readonly nav = inject(NavigationService);
+  private readonly memory = injectFilterMemory('datatables');
+  datatables: Datatable[] = [];
   filterText = '';
-  reverse: Any;
+  reverse = false;
   readonly DataTablesPerPage = 15;
+  pager = { page: 1 };
 
   ngOnInit(): void {
-    if (!this.searchCriteria['datatables']) {
-      this.searchCriteria['datatables'] = null;
-      this.saveSC();
-    }
-    this.filterText = this.searchCriteria['datatables'] || '';
-    this.resourceFactory.DataTablesResource.getAllDataTables().subscribe((data: Any) => (this.datatables = data));
+    this.filterText = this.memory.read();
+    this.api.list().subscribe((data) => (this.datatables = data));
   }
 
-  routeTo(id: string): void {
-    this.location.path('/viewdatatable/' + id);
+  routeTo(name: string): void {
+    this.nav.go('/viewdatatable/' + name);
   }
 
   onFilter(): void {
-    this.searchCriteria['datatables'] = this.filterText;
-    this.saveSC();
+    this.memory.write(this.filterText);
   }
 }

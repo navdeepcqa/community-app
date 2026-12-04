@@ -1,9 +1,11 @@
 import { LowerCasePipe, UpperCasePipe } from '@angular/common';
 import { recoverFromStaleChunk } from '../core/stale-chunk';
-import { Component, ElementRef, EnvironmentInjector, Injectable, OnInit, inject, signal } from '@angular/core';
-import { LegacyBridgeService } from '../core/legacy-bridge.service';
+import { Component, EnvironmentInjector, Injectable, OnInit, inject, signal } from '@angular/core';
+import { AppEvents } from '../core/app-events.service';
+import { SessionService } from '../core/session.service';
+import { ShellState } from '../shell/shell-state.service';
 import { loadFeatureInjector } from '../lazy-route.component';
-import { LegacyTranslatePipe } from '../shared/legacy-translate.pipe';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Sign-in (S1-R002 and the login part of index.html), migrated from LoginFormController.js.
@@ -36,7 +38,7 @@ export class LoginState {
   readonly otpErrorMessage = signal('');
   readonly otpRequestData = signal<{ deliveryMethod?: unknown; expireDate?: Date }>({});
 
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly events = inject(AppEvents);
   private readonly env = inject(EnvironmentInjector);
   private listening = false;
 
@@ -60,13 +62,13 @@ export class LoginState {
       return;
     }
     this.listening = true;
-    this.bridge.on('UserAuthenticationFailureEvent', (_e: unknown, _data: unknown, status: number) => {
+    this.events.on('UserAuthenticationFailureEvent', (_data: unknown, status: number) => {
       this.password.set('');
       this.authenticationFailed.set(true);
       this.authenticationErrorMessage.set(status != 401 ? 'error.connection.failed' : 'error.login.failed');
       this.load.set(false);
     });
-    this.bridge.on('UserAuthenticationSuccessEvent', () => {
+    this.events.on('UserAuthenticationSuccessEvent', () => {
       this.load.set(false);
       this.authenticationFailed.set(false);
       this.twoFactorRequired.set(false);
@@ -76,14 +78,14 @@ export class LoginState {
       this.otpTokenError.set(false);
       this.rememberMe.set(false);
     });
-    this.bridge.on('UserAuthenticationTwoFactorRequired', () => {
+    this.events.on('UserAuthenticationTwoFactorRequired', () => {
       this.load.set(false);
       this.twoFactorRequired.set(true);
       this.services().then(({ api }) =>
         api.get('twofactor').subscribe({ next: (d: { name: string }[]) => this.deliveryMethods.set(d), error: () => undefined }),
       );
     });
-    this.bridge.on('TwoFactorAuthenticationFailureEvent', (_e: unknown, _data: unknown, status: number) => {
+    this.events.on('TwoFactorAuthenticationFailureEvent', (_data: unknown, status: number) => {
       this.load.set(false);
       this.otpToken.set('');
       this.otpErrorMessage.set(status == 403 ? 'error.otp.validate.invalid' : 'error.otp.validate.other');
@@ -131,32 +133,32 @@ export class LoginState {
 @Component({
   selector: 'mifos-login-form',
   standalone: true,
-  imports: [LegacyTranslatePipe, UpperCasePipe, LowerCasePipe],
+  imports: [TranslatePipe, UpperCasePipe, LowerCasePipe],
   template: `
     <div>
       <div class="row" [class.ng-hide]="resetPassword() || s.twoFactorRequired()">
-        <div class="col-sm-4 col-sm-offset-4">
+        <div class="col-sm-4 offset-sm-4">
           <div class="alert alert-danger" [class.ng-hide]="!s.authenticationFailed()" role="alert">
-            {{ s.authenticationErrorMessage() | legacyTranslate }}
+            {{ s.authenticationErrorMessage() | translate }}
           </div>
           <form class="form" (submit)="$event.preventDefault()">
-            <div class="form-group">
-              <label for="uid">{{ 'label.input.username' | legacyTranslate | uppercase }}</label>
+            <div class="mb-3">
+              <label for="uid">{{ 'label.input.username' | translate | uppercase }}</label>
               <input type="text" name="username" id="uid" class="form-control" required
                 [value]="s.username()" (input)="s.username.set($any($event.target).value)"
-                [attr.placeholder]="'label.input.username' | legacyTranslate | lowercase" />
+                [attr.placeholder]="'label.input.username' | translate | lowercase" />
             </div>
-            <div class="form-group">
-              <label for="pwd">{{ 'label.input.password' | legacyTranslate | uppercase }}</label>
+            <div class="mb-3">
+              <label for="pwd">{{ 'label.input.password' | translate | uppercase }}</label>
               <input type="password" name="password" id="pwd" class="form-control" autocomplete="new-password" required
                 [value]="s.password()" (input)="s.password.set($any($event.target).value)"
-                [attr.placeholder]="'label.input.password' | legacyTranslate | lowercase" />
+                [attr.placeholder]="'label.input.password' | translate | lowercase" />
             </div>
-            <div class="form-group">
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.login()" id="login-button">
-                {{ 'label.button.signin' | legacyTranslate }}
+            <div class="mb-3">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.login()" id="login-button">
+                {{ 'label.button.signin' | translate }}
               </button>
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="!s.load()">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="!s.load()">
                 <img src="images/ring.svg" alt="" /> <b>loading...</b>
               </button>
             </div>
@@ -165,33 +167,33 @@ export class LoginState {
       </div>
 
       <div class="row" [class.ng-hide]="!(s.twoFactorRequired() && !s.otpRequested())">
-        <div class="col-sm-4 col-sm-offset-4">
-          <h4>{{ 'label.heading.twofactor' | legacyTranslate }}</h4>
+        <div class="col-sm-4 offset-sm-4">
+          <h4>{{ 'label.heading.twofactor' | translate }}</h4>
           <hr />
-          <p>{{ 'label.otp.delivery.info' | legacyTranslate }}</p>
+          <p>{{ 'label.otp.delivery.info' | translate }}</p>
           <form class="form" (submit)="$event.preventDefault()">
-            <div class="form-group">
+            <div class="mb-3">
               @for (method of s.deliveryMethods(); track method.name) {
-                <div class="radio form-group">
+                <div class="form-check mb-3">
                   <label [attr.for]="method.name">
                     <input type="radio" [id]="method.name" name="otpDeliveryMethods" [value]="method.name"
                       [checked]="s.selectedDeliveryMethodName() === method.name" (change)="s.selectedDeliveryMethodName.set(method.name)" />
-                    {{ 'label.otp.delivery.select.' + method.name | legacyTranslate: method }}</label>
+                    {{ 'label.otp.delivery.select.' + method.name | translate: method }}</label>
                 </div>
               }
-              <div class="checkbox form-group">
+              <div class="form-check mb-3">
                 <label for="twofactorRememberMe">
                   <input type="checkbox" id="twofactorRememberMe" name="twofactorRememberMe"
                     [checked]="s.rememberMe()" (change)="s.rememberMe.set($any($event.target).checked)" />
-                  {{ 'label.button.tfa.remember_me' | legacyTranslate }}
+                  {{ 'label.button.tfa.remember_me' | translate }}
                 </label>
               </div>
             </div>
-            <div class="form-group">
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.requestOTP()" id="otp-request-button">
-                {{ 'label.button.otp.request' | legacyTranslate }}
+            <div class="mb-3">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.requestOTP()" id="otp-request-button">
+                {{ 'label.button.otp.request' | translate }}
               </button>
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="!s.load()">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="!s.load()">
                 <img src="images/ring.svg" alt="" /> <b>loading...</b>
               </button>
             </div>
@@ -200,22 +202,22 @@ export class LoginState {
       </div>
 
       <div class="row" [class.ng-hide]="!s.otpRequested()">
-        <div class="col-sm-4 col-sm-offset-4">
+        <div class="col-sm-4 offset-sm-4">
           <hr />
-          <h4>{{ 'label.heading.twofactor' | legacyTranslate }}</h4>
-          <p>{{ 'label.otp.verify.info' | legacyTranslate }}</p>
-          <div class="alert alert-danger" [class.ng-hide]="!s.otpTokenError()">{{ s.otpErrorMessage() | legacyTranslate }}</div>
+          <h4>{{ 'label.heading.twofactor' | translate }}</h4>
+          <p>{{ 'label.otp.verify.info' | translate }}</p>
+          <div class="alert alert-danger" [class.ng-hide]="!s.otpTokenError()">{{ s.otpErrorMessage() | translate }}</div>
           <form class="form" (submit)="$event.preventDefault()">
-            <div class="form-group">
-              <label for="otpToken">{{ 'label.otp.token' | legacyTranslate }}</label>
+            <div class="mb-3">
+              <label for="otpToken">{{ 'label.otp.token' | translate }}</label>
               <input type="text" id="otpToken" name="otpDeliveryMethods" class="form-control"
                 [value]="s.otpToken()" (input)="s.otpToken.set($any($event.target).value)" />
             </div>
-            <div class="form-group">
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.validateOTP()" id="otp-verify-button">
-                {{ 'label.button.signin' | legacyTranslate }}
+            <div class="mb-3">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="s.load()" (click)="s.validateOTP()" id="otp-verify-button">
+                {{ 'label.button.signin' | translate }}
               </button>
-              <button class="btn btn-block btn-primary" type="submit" [class.ng-hide]="!s.load()">
+              <button class="btn d-block w-100 btn-primary" type="submit" [class.ng-hide]="!s.load()">
                 <img src="images/ring.svg" alt="" /> <b>loading...</b>
               </button>
             </div>
@@ -227,8 +229,7 @@ export class LoginState {
 })
 export class LoginFormComponent implements OnInit {
   readonly s = inject(LoginState);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly shell = inject(ShellState);
 
   ngOnInit(): void {
     this.s.listen();
@@ -236,7 +237,7 @@ export class LoginFormComponent implements OnInit {
 
   /** MainController sets `resetPassword` from `shouldRenewPassword` after sign-in. */
   resetPassword(): boolean {
-    return !!this.bridge.scopeOf(this.host.nativeElement)?.resetPassword;
+    return !!this.shell.resetPassword;
   }
 }
 
@@ -244,21 +245,21 @@ export class LoginFormComponent implements OnInit {
 @Component({
   selector: 'mifos-login-reset-password',
   standalone: true,
-  imports: [LegacyTranslatePipe],
+  imports: [TranslatePipe],
   template: `
     <div [class.ng-hide]="!resetPassword()">
-      <form class="form-inline pull-right" role="form" (submit)="$event.preventDefault()">
-        <label><strong>{{ 'label.message.password.expired' | legacyTranslate }}</strong></label>
-        <div class="form-group">
-          <input type="password" [attr.placeholder]="'label.input.password' | legacyTranslate" class="input-sm form-control" required id="password"
+      <form class="form-inline float-end" role="form" (submit)="$event.preventDefault()">
+        <label><strong>{{ 'label.message.password.expired' | translate }}</strong></label>
+        <div class="mb-3">
+          <input type="password" [attr.placeholder]="'label.input.password' | translate" class="form-control-sm form-control" required id="password"
             [value]="password()" (input)="password.set($any($event.target).value)" />
         </div>
-        <div class="form-group">
-          <input type="password" [attr.placeholder]="'label.input.repeatpassword' | legacyTranslate" class="input-sm form-control" required id="repeatPassword"
+        <div class="mb-3">
+          <input type="password" [attr.placeholder]="'label.input.repeatpassword' | translate" class="form-control-sm form-control" required id="repeatPassword"
             [value]="repeatPassword()" (input)="repeatPassword.set($any($event.target).value)" />
         </div>
         <button class="btn btn-success" type="submit" (click)="updatePassword()" id="updatepassword-button">
-          {{ 'label.button.resetPassword' | legacyTranslate }}
+          {{ 'label.button.resetPassword' | translate }}
         </button>
       </form>
     </div>
@@ -268,28 +269,22 @@ export class LoginResetPasswordComponent {
   readonly password = signal('');
   readonly repeatPassword = signal('');
   private readonly s = inject(LoginState);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  private scope(): any {
-    return this.bridge.scopeOf(this.host.nativeElement);
-  }
+  private readonly shell = inject(ShellState);
+  private readonly session = inject(SessionService);
 
   resetPassword(): boolean {
-    return !!this.scope()?.resetPassword;
+    return !!this.shell.resetPassword;
   }
 
   updatePassword(): void {
-    const userId = this.scope()?.loggedInUserId;
+    const userId = this.shell.loggedInUserId;
     const body: Record<string, string> = {};
     if (this.password()) body['password'] = this.password();
     if (this.repeatPassword()) body['repeatPassword'] = this.repeatPassword();
     this.s.services().then(({ api, auth }) =>
       api.put(`users/${userId}`, body).subscribe({
         next: () => {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          this.bridge.get<any>('HttpService')?.cancelAuthorization();
+          this.session.cancelAuthorization();
           this.s.authenticationFailed.set(false);
           this.s.password.set(this.password());
           auth.authenticate({ username: trimmedUsername(this.s.username()), password: this.password() || undefined });

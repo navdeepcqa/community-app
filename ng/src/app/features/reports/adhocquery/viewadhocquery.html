@@ -1,62 +1,62 @@
 <div class="col-md-12">
     <ul class="breadcrumb">
-        <li><a href="#/adhocquery">{{ ('label.anchor.adhoc') | translate }}</a></li>
-        <li class="active">{{ s.adhocquery?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/adhocquery">{{ ('label.anchor.adhoc') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ adhocquery?.name }}</li>
     </ul>
-    <ng-template mifosModalTemplate="deleteadhocquery.html" let-m>
+    <ng-template #deleteDialog mifosModalTemplate="deleteadhocquery.html" let-m>
         <div class="modal-header silver">
             <h3 class="bolder">{{ ('label.heading.delete') | translate }}</h3>
         </div>
-        <div class="modal-body ">
-            <mifos-api-validate />
+        <div class="modal-body row mx-0">
+            <mifos-api-validate class="col-auto px-0" />
             <br>
-			<label class="control-label col-sm-4" for="repeatPassword">Are you sure to delete the data</label>
+			<label class="form-label col-sm-4" for="repeatPassword">Are you sure to delete the data</label>
 
-            <button class="btn btn-warning" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
-            <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
+            <button class="btn btn-warning col-auto" (click)="m.cancel()">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-primary col-auto" (click)="m.delete()">{{ ('label.button.confirm') | translate }}</button>
         </div>
     </ng-template>
-    <div class="well">
-        <div class="pull-right">
+    <div class="card card-body bg-light mb-4">
+        <div class="float-end">
             <div class="btn-group">
-                <a href="#/editadhocquery/{{ s.adhocquery?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ADHOC'"><i class="icon-edit icon-white"></i>
+                <a href="#/editadhocquery/{{ adhocquery?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_ADHOC'"><i class="icon-edit icon-white"></i>
                     {{ ('label.button.edit') | translate }}</a>
-                <button type="button" (click)="s.deleteadhocquery?.(); null" class="btn btn-primary" [mifosHasPermission]="'DELETE_ADHOC'">
+                <button type="button" (click)="deleteadhocquery()" class="btn btn-primary" [mifosHasPermission]="'DELETE_ADHOC'">
                     <i class="icon-trash icon-white"></i>{{ ('label.button.delete') | translate }}
                 </button>
             </div>
         </div>
-        <h3 class="bolder">{{ s.adhocquery?.name }}</h3>
+        <h3 class="bolder">{{ adhocquery?.name }}</h3>
         <div class="row">
 	        <div class="col-md-5">
 		        <table class="table table-bordered table-striped">
 		            <tbody><tr>
 		                <td>{{ ('label.heading.queryname') | translate }}:</td>
-		                <td>{{ s.adhocquery?.name }}</td>
+		                <td>{{ adhocquery?.name }}</td>
 		            </tr>
 		            <tr>
 		                <td>{{ ('label.heading.query') | translate }}:</td>
-		                <td>{{ s.adhocquery?.query }}</td>
+		                <td>{{ adhocquery?.query }}</td>
 		            </tr>
 		            <tr>
 		                <td>{{ ('label.heading.tableaffected') | translate }}:</td>
-		                <td>{{ s.adhocquery?.tableName }}</td>
+		                <td>{{ adhocquery?.tableName }}</td>
 		            </tr>
 		            <tr>
 		                <td>{{ ('label.heading.reportrunfrequncy') | translate }}:</td>
-		                <td>{{ (s.adhocquery?.reportRunFrequency) | translate }}</td>
+		                <td>{{ $any(adhocquery?.reportRunFrequency) | translate }}</td>
 		            </tr>
-		            <tr [class.ng-hide]="!(s.customReportRunFrequencyFieldShow)">
+		            <tr [class.ng-hide]="!(customReportRunFrequencyFieldShow)">
 		                <td>{{ ('label.input.runreportevery') | translate }}:</td>
-		                <td>{{ (s.adhocquery?.reportRunEvery) | translate }} {{ ('label.input.runreporteverydays') | translate }}</td>
+		                <td>{{ $any(adhocquery?.reportRunEvery) | translate }} {{ ('label.input.runreporteverydays') | translate }}</td>
 		            </tr>
 		            <tr>
 		                <td>{{ ('label.heading.isactive') | translate }}:</td>
-		                <td>{{ s.adhocquery?.isActive }}</td>
+		                <td>{{ adhocquery?.isActive }}</td>
 		            </tr>
 		            <tr>
 		                <td>{{ ('label.heading.createdby') | translate }}:</td>
-		                <td>{{ s.adhocquery?.createdBy }}</td>
+		                <td>{{ adhocquery?.createdBy }}</td>
 		            </tr>
 		            		        
 		     </tbody></table>

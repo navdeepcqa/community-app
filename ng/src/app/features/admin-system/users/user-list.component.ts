@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { AppUser, UsersApi } from './users.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/users/` (S3-R009). Port of views/administration/userslist.html + UserListController.js. */
 @Component({
@@ -8,21 +9,25 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './user-list.component.html',
 })
-export class UserListComponent extends LegacyScreen implements OnInit {
-  users: Any[] = [];
-  filterText: Any;
-  reverse: Any;
+export class UserListComponent implements OnInit {
+  private readonly api = inject(UsersApi);
+  private readonly nav = inject(NavigationService);
+  users: AppUser[] = [];
+  filterText = '';
+  reverse = false;
   readonly UsersPerPage = 15;
+  /** dir-paginate current page (1-based). */
+  pager = { page: 1 };
 
   ngOnInit(): void {
-    this.resourceFactory.userListResource.getAllUsers().subscribe((data: Any) => (this.users = data));
+    this.api.list().subscribe((data) => (this.users = data));
   }
 
   routeTo(id: number): void {
-    this.location.path('/viewuser/' + id);
+    this.nav.go('/viewuser/' + id);
   }
 
   /** The legacy filter-memory code is commented out in UserListController.js, so keyup calls nothing. */

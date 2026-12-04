@@ -4,7 +4,7 @@ import { NgbTypeahead, NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-boot
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { Observable, OperatorFunction, map } from 'rxjs';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { useLegacyFormat } from '../org-shared';
@@ -37,58 +37,58 @@ export function recurrenceOf(days: { value: boolean }[]): string {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.workingDays' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.workingDays' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
-          <form class="form-horizontal" (ngSubmit)="submit()">
+          <form (ngSubmit)="submit()">
             <mifos-api-validate />
-            <fieldset>
-              <legend>{{ 'label.heading.workingDays' | translate }}</legend>
-              <label class="control-label col-sm-2 width20">{{ 'label.input.workingDays' | translate }}</label>
+            <fieldset class="row mx-0">
+              <legend class="px-0">{{ 'label.heading.workingDays' | translate }}</legend>
+              <label class="col-form-label text-sm-end col-sm-2 width20">{{ 'label.input.workingDays' | translate }}</label>
               @for (workingDay of workingDays(); track workingDay.day) {
-                <div class="form-group">
+                <div class="row mb-3 px-0">
                   <label
-                    class="control-label col-sm-2 width20"
+                    class="col-form-label text-sm-end col-sm-2 width20"
                     [class.ng-hide]="workingDay.day === 'Monday'"
                     style="padding-right: 214px;"
                   ></label>
                   <input ng-model="workingDay.value"
-                    class="control-label"
+                    class="col-form-label text-sm-end col-auto px-0"
                     id="workingDay.value"
                     type="checkbox"
                     [name]="'day' + $index"
                     [(ngModel)]="workingDay.value"
                     [attr.aria-label]="workingDay.code | translate"
                   />
-                  <label>{{ '' + workingDay.code + '' | translate }}</label>
+                  <label class="col-auto px-0">{{ '' + workingDay.code + '' | translate }}</label>
                   <br />
                 </div>
               }
-              <div class="form-group">
-                <label class="control-label col-sm-2 width20" for="repaymentReschedule">{{
+              <div class="row mb-3 px-0">
+                <label class="col-form-label text-sm-end col-sm-2 width20" for="repaymentReschedule">{{
                   'label.input.paymentsDueOnHolidays' | translate
                 }}</label>
                 <div class="col-sm-3">
-                  <select ng-model="selectedRepaymentType" id="repaymentReschedule" name="repaymentReschedule" class="form-control" [(ngModel)]="selectedRepaymentType">
+                  <select ng-model="selectedRepaymentType" id="repaymentReschedule" name="repaymentReschedule" class="form-select" [(ngModel)]="selectedRepaymentType">
                     @for (o of options(); track o.id) {
                       <option [ngValue]="o.id">{{ o.code | translate }}</option>
                     }
                   </select>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2 width20" for="extendTerm">{{
+              <div class="row mb-3 px-0">
+                <label class="col-form-label text-sm-end col-sm-2 width20" for="extendTerm">{{
                   'label.input.extendTermForDailyRepayments' | translate
                 }}</label>
                 <div class="col-sm-3">
                   <input id="extendTerm" type="checkbox" name="extendTerm" [(ngModel)]="extendTermForDailyRepayments" />
                 </div>
               </div>
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a href="#/organization">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_WORKINGDAYS'">
                   {{ 'label.button.save' | translate }}
@@ -103,7 +103,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
 })
 export class WorkingDaysComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly workingDays = signal<{ day: string; code: string; value: boolean }[]>([]);
   readonly options = signal<WorkingDays['repaymentRescheduleOptions']>([]);
@@ -127,7 +127,7 @@ export class WorkingDaysComponent implements OnInit {
       locale: this.fmt.locale(),
       extendTermForDailyRepayments: this.extendTermForDailyRepayments,
     };
-    this.api.updateWorkingDays(body).subscribe({ next: () => this.bridge.navigate('/organization/'), error: () => undefined });
+    this.api.updateWorkingDays(body).subscribe({ next: () => this.nav.go('/organization/'), error: () => undefined });
   }
 }
 
@@ -141,8 +141,8 @@ export class WorkingDaysComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.passwordPreferences' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.passwordPreferences' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -150,7 +150,7 @@ export class WorkingDaysComponent implements OnInit {
             <h4>{{ 'label.heading.passwordPreferences' | translate }}</h4>
           </div>
           <br />
-          <form class="form-horizontal" (ngSubmit)="submit()">
+          <form (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
               @for (data of dataOptions(); track data.id) {
@@ -166,9 +166,9 @@ export class WorkingDaysComponent implements OnInit {
                   {{ 'label.' + data.key | translate }}
                 </div>
               }
-              <div class="col-md-offset-3">
+              <div class="offset-md-3">
                 <a href="#/organization">
-                  <button type="reset" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+                  <button type="reset" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
                 </a>
                 <button type="submit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_PASSWORD_VALIDATION_POLICY'">
                   {{ 'label.button.save' | translate }}
@@ -183,7 +183,7 @@ export class WorkingDaysComponent implements OnInit {
 })
 export class PasswordPreferencesComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly dataOptions = signal<PasswordPolicy[]>([]);
   /**
    * A number from the template; a string once a radio is clicked (`value={{data.id}}`), as in the baseline body.
@@ -206,7 +206,7 @@ export class PasswordPreferencesComponent implements OnInit {
   submit(): void {
     const body = this.validationPolicyId === undefined ? {} : { validationPolicyId: this.validationPolicyId };
     this.api.updatePasswordPreference(body).subscribe({
-      next: () => this.bridge.navigate('/organization/'),
+      next: () => this.nav.go('/organization/'),
       error: () => undefined,
     });
   }
@@ -230,12 +230,12 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.currencyconfig' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.currencyconfig' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
-          <div class="pull-right">
+          <div class="float-end">
             <a
               (click)="hideview.set(true)"
               [class.ng-hide]="hideview()"
@@ -262,10 +262,10 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
               }
             </tbody>
           </table>
-          <div [class.ng-hide]="!hideview()">
+          <div [class.ng-hide]="!hideview()" class="row mx-0">
             <br />
-            <div class="col-md-12">
-              <mifos-api-validate />
+            <div class="col-md-12 row mx-0">
+              <mifos-api-validate class="col-auto px-0" />
               <br />
               <div class="col-sm-4 col-md-4">
                 <input ng-model="selected"
@@ -294,9 +294,9 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
                   <i class="fa fa-plus"></i>
                 </button>
               </div>
-              <div class="clear"></div>
+              <div class="clear px-0"></div>
               @for (currency of selected(); track currency.code) {
-                <div>
+                <div class="row mx-0 px-0">
                   <div class="col-sm-4 col-md-4">
                     <input disabled="" class="form-control input-xxlarge" [attr.placeholder]="currency.displayLabel" type="text" />&nbsp;&nbsp;
                   </div>
@@ -308,8 +308,8 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
                 </div>
               }
             </div>
-            <div class="col-md-offset-5">
-              <button id="cancel" type="reset" (click)="cancel()" class="btn btn-default">
+            <div class="offset-md-5">
+              <button id="cancel" type="reset" (click)="cancel()" class="btn btn-outline-secondary">
                 {{ 'label.button.cancel' | translate }}
               </button>
               <button id="save" type="submit" (click)="submit()" [mifosHasPermission]="'UPDATE_CURRENCY'" class="btn btn-primary">
@@ -324,7 +324,7 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
 })
 export class CurrencyConfigComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly hideview = signal(false);
   readonly selected = signal<Currency[]>([]);
   private all: Currency[] = [];
@@ -370,11 +370,11 @@ export class CurrencyConfigComponent implements OnInit {
   submit(): void {
     this.api
       .updateCurrencies({ currencies: this.selected().map((c) => c.code) })
-      .subscribe({ next: () => this.bridge.reloadRoute(), error: () => undefined });
+      .subscribe({ next: () => this.nav.reload(), error: () => undefined });
   }
 
   cancel(): void {
-    this.bridge.reloadRoute();
+    this.nav.reload();
   }
 }
 
@@ -388,16 +388,16 @@ export class CurrencyConfigComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.managefunds' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.managefunds' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <form name="managefundform" class="" novalidate (submit)="$event.preventDefault()">
             <legend>{{ 'label.heading.managefunds' | translate }}</legend>
             <div class="row">
-              <div class="form-group">
-                <div class="col-md-12">
+              <div class="mb-3 row mx-0 px-0">
+                <div class="col-md-12 row mx-0">
                   <div class="col-md-7">
                     <input
                       name="fund"
@@ -423,8 +423,8 @@ export class CurrencyConfigComponent implements OnInit {
                   </div>
                 </div>
                 @for (fund of funds(); track fund.id) {
-                  <div>
-                    <div class="col-md-6">
+                  <div class="row mx-0 px-0">
+                    <div class="col-md-6 row mx-0">
                       <div class="col-md-7">
                         <input [class.ng-hide]="fund.edit" disabled="" class="form-control" [attr.placeholder]="fund.name" type="text" />
                         <input
@@ -470,7 +470,7 @@ export class CurrencyConfigComponent implements OnInit {
 })
 export class ManageFundsComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly funds = signal<(Fund & { edit?: boolean })[]>([]);
   readonly addfunderror = signal(false);
   formData: Record<number, string> = {};
@@ -493,7 +493,7 @@ export class ManageFundsComponent implements OnInit {
   saveFund(id: number): void {
     if (this.formData[id]) {
       this.funderror[id] = false;
-      this.api.updateFund(id, this.formData[id]).subscribe({ next: () => this.bridge.navigate('/managefunds'), error: () => undefined });
+      this.api.updateFund(id, this.formData[id]).subscribe({ next: () => this.nav.go('/managefunds'), error: () => undefined });
     } else {
       this.funderror[id] = true;
     }
@@ -502,7 +502,7 @@ export class ManageFundsComponent implements OnInit {
   addFund(): void {
     if (this.newfund !== undefined && this.newfund !== '') {
       this.addfunderror.set(false);
-      this.api.createFund(this.newfund).subscribe({ next: () => this.bridge.navigate('/managefunds'), error: () => undefined });
+      this.api.createFund(this.newfund).subscribe({ next: () => this.nav.go('/managefunds'), error: () => undefined });
     } else {
       this.addfunderror.set(true);
     }

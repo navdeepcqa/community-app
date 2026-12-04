@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { Any, LegacyScreen } from '../legacy-screen';
-import { S3_IMPORTS } from '../s3-imports';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ADMIN_IMPORTS } from '../admin-imports';
+import { CodesApi } from './codes.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/addcode` (S3-R021). Port of views/system/addcode.html + AddCodeController.js. */
 @Component({
@@ -8,15 +9,16 @@ import { S3_IMPORTS } from '../s3-imports';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [...S3_IMPORTS],
+  imports: [...ADMIN_IMPORTS],
   templateUrl: './code-add.component.html',
 })
-export class CodeAddComponent extends LegacyScreen {
-  formData: Any = {};
+export class CodeAddComponent {
+  private readonly api = inject(CodesApi);
+  private readonly nav = inject(NavigationService);
+  formData: { name?: string } = {};
+  errorDetails: unknown[] | undefined = undefined;
 
   submit(): void {
-    this.resourceFactory.codeResources.save({}, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewcode/' + data.resourceId);
-    });
+    this.api.create(this.formData).subscribe((data) => this.nav.go('/viewcode/' + data.resourceId));
   }
 }

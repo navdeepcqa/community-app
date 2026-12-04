@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { ApiErrorStore } from '../../core/api-errors';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -16,6 +16,8 @@ import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.direc
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { TypeaheadComponent } from './s5-ui';
+import { NavigationService } from '../../core/navigation.service';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -66,25 +68,25 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
   template: `
     <div class="content-container">
       <ul class="breadcrumb" [class.ng-hide]="view().entityType !== 'groups'">
-        <li><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewgroup/' + view().id">{{ 'label.anchor.viewgroup' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.attachmeeting' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewgroup/' + view().id">{{ 'label.anchor.viewgroup' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.attachmeeting' | translate }}</li>
       </ul>
       <ul class="breadcrumb" [class.ng-hide]="view().entityType !== 'centers'">
-        <li><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
-        <li><a [attr.href]="'#/viewcenter/' + view().id">{{ 'label.anchor.viewcenter' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.attachmeeting' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + view().id">{{ 'label.anchor.viewcenter' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.attachmeeting' | translate }}</li>
       </ul>
       <mifos-api-validate />
       <div class="card">
         <div class="content">
           <form (ngSubmit)="submit()">
-            <div class="form-group">
-              <label class="control-label offset2"><h3>{{ 'label.heading.attachmeeting' | translate }}</h3></label>
-              <table class="form-horizontal width40">
+            <div class="mb-3">
+              <label class="form-label offset2"><h3>{{ 'label.heading.attachmeeting' | translate }}</h3></label>
+              <table class="width40">
                 <tbody><tr>
                   <td class="width40">
-                    <label class="control-label">{{ 'label.input.meetingstartdate' | translate }} <span class="required">*</span></label>
+                    <label class="col-form-label text-sm-end">{{ 'label.input.meetingstartdate' | translate }} <span class="required">*</span></label>
                   </td>
                   <td class="width60">
                     <input ng-model="first.date" id="startDate" type="text" mifosDatePop [attr.name]="'startDate'" [name]="'startDate'" [(ngModel)]="startDate" [minDate]="min2000" [maxDate]="max2050" class="form-control" />
@@ -92,7 +94,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                 </tr>
                 <tr>
                   <td>
-                    <label class="control-label">{{ 'label.input.repeat' | translate }} </label>
+                    <label class="col-form-label text-sm-end">{{ 'label.input.repeat' | translate }} </label>
                   </td>
                   <td>
                     <input ng-model="formData.repeating" type="checkbox" [checked]="formData.repeating === true" (change)="formData.repeating = $any($event.target).checked" />
@@ -100,21 +102,21 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                 </tr></tbody>
               </table>
               <span [class.ng-hide]="!formData.repeating"
-                ><label class="control-label offset2 paddedtop"><h4 class="paddedleft paddedtop">{{ 'label.heading.repeatdetails' | translate }}</h4></label></span
+                ><label class="form-label offset2 paddedtop"><h4 class="paddedleft paddedtop">{{ 'label.heading.repeatdetails' | translate }}</h4></label></span
               >
               <table class="width40" [class.ng-hide]="!formData.repeating">
                 <tbody><tr>
                   <td class="width30">
-                    <label class="control-label">{{ 'label.input.repeats' | translate }} </label>
-                    <select ng-model="formData.frequency" mifosNgOptions class="input-sm form-control" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
+                    <label class="form-label">{{ 'label.input.repeats' | translate }} </label>
+                    <select ng-model="formData.frequency" mifosNgOptions class="form-select-sm form-select" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
                       @for (o of repeatsOptions(); track o.id) {
                         <option [ngValue]="o.id">{{ o.value }}</option>
                       }
                     </select>
                   </td>
                   <td class="width30 paddedleft">
-                    <label class="control-label">{{ 'label.input.repeatsevery' | translate }} </label>
-                    <select ng-model="formData.interval" mifosNgOptions class="input-sm form-control" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
+                    <label class="form-label">{{ 'label.input.repeatsevery' | translate }} </label>
+                    <select ng-model="formData.interval" mifosNgOptions class="form-select-sm form-select" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
                       @for (o of repeatsEveryOptions(); track o) {
                         <option [ngValue]="o">{{ o }}</option>
                       }
@@ -137,9 +139,9 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
                 </tr></tbody>
               </table>
             </div>
-            <div class="col-md-offset-1">
-              <a [class.ng-hide]="view().entityType !== 'groups'" [attr.href]="'#/viewgroup/' + view().id" class="btn btn-default">{{ 'label.button.cancel' | translate }} </a>
-              <a id="cancel" [class.ng-hide]="view().entityType !== 'centers'" [attr.href]="'#/viewcenter/' + view().id" class="btn btn-default">{{ 'label.button.cancel' | translate }} </a>
+            <div class="offset-md-1">
+              <a [class.ng-hide]="view().entityType !== 'groups'" [attr.href]="'#/viewgroup/' + view().id" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }} </a>
+              <a id="cancel" [class.ng-hide]="view().entityType !== 'centers'" [attr.href]="'#/viewcenter/' + view().id" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }} </a>
               <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_MEETING'">
                 {{ 'label.button.save' | translate }}
               </button>
@@ -156,7 +158,7 @@ export class AttachMeetingComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId`: set only once the template loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; id: string }>({ entityType: '', id: '' });
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -208,7 +210,7 @@ export class AttachMeetingComponent implements OnInit {
       back = '/viewcenter/';
     }
     this.api.post([this.entityType(), this.id(), 'calendars'], body).subscribe({
-      next: () => this.bridge.navigate(back + this.id()),
+      next: () => this.nav.go(back + this.id()),
       error: () => undefined,
     });
   }
@@ -225,54 +227,53 @@ export class AttachMeetingComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective, PlainElementsDirective],
   template: `
     <div class="col-md-12">
       <ul class="breadcrumb">
-        <li><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
-        <li [class.ng-hide]="view().entityType !== 'groups'"><a [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.anchor.viewgroup' | translate }}</a></li>
-        <li [class.ng-hide]="view().entityType !== 'centers'"><a [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.anchor.viewcenter' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.editmeeting' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
+        <li [class.ng-hide]="view().entityType !== 'groups'" class="breadcrumb-item"><a [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.anchor.viewgroup' | translate }}</a></li>
+        <li [class.ng-hide]="view().entityType !== 'centers'" class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.anchor.viewcenter' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.editmeeting' | translate }}</li>
       </ul>
       <mifos-api-validate />
-      <form (ngSubmit)="submit()" class="well form-horizontal">
+      <form (ngSubmit)="submit()" class="card card-body bg-light mb-4">
         <fieldset>
           <legend>
             {{ 'label.heading.editmeeting' | translate }}
-            <span class="pull-right ">
+            <span class="float-end">
               <a class="btn btn-primary" [attr.href]="'#/editcalendarbasedonmeetingdates/' + view().entityType + '/' + view().groupOrCenterId + '/' + view().calendarId">{{
                 'label.button.editcalendarbasedonmeetingdates' | translate
               }}</a></span
             >
           </legend>
-          <div class="form-group">
-            <alert type="danger">{{ 'warning.msg.calendar.update.note' | translate }} </alert>
+          <div class="row mb-3">
+            <alert type="danger" class="px-0">{{ 'warning.msg.calendar.update.note' | translate }} </alert>
           </div>
-          <div class="form-group" [class.ng-hide]="!formData.repeating">
-            <label class="control-label col-sm-2">{{ 'label.heading.meetingdetails' | translate }}</label>
-            <div class="col-sm-10">
-              <label class="control-label col-md-1">{{ 'label.input.repeats' | translate }}</label>
+          <div class="row mb-3" [class.ng-hide]="!formData.repeating">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.heading.meetingdetails' | translate }}</label>
+            <div class="col-sm-10 row mx-0">
+              <label class="col-form-label text-sm-end col-md-1">{{ 'label.input.repeats' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="formData.frequency" mifosNgOptions class="input-sm form-control" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
+                <select ng-model="formData.frequency" mifosNgOptions class="form-select-sm form-select" [name]="'frequency'" [compareWith]="eq" [(ngModel)]="formData.frequency" (ngModelChange)="selectedPeriod($event)">
                   @for (o of repeatsOptions(); track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
                 </select>
               </div>
-              <label class="control-label col-md-2">{{ 'label.input.repeatsevery' | translate }}</label>
+              <label class="col-form-label text-sm-end col-md-2">{{ 'label.input.repeatsevery' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="formData.interval" mifosNgOptions class="input-sm form-control" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
+                <select ng-model="formData.interval" mifosNgOptions class="form-select-sm form-select" [name]="'interval'" [compareWith]="eq" [(ngModel)]="formData.interval">
                   @for (o of repeatsEveryOptions(); track o) {
                     <option [ngValue]="o">{{ o }}</option>
                   }
                 </select>
               </div>
-              <label class="control-label col-md-1">{{ periodValue() }}</label>
+              <label class="col-form-label text-sm-end col-md-1">{{ periodValue() }}</label>
             </div>
           </div>
-          <div class="form-group" [class.ng-hide]="!formData.repeating">
-            <div class="col-md-6 col-md-offset-2">
+          <div class="row mb-3" [class.ng-hide]="!formData.repeating">
+            <div class="col-md-6 offset-md-2 row mx-0">
               @for (o of repeatsOnOptions(); track o.value) {
                 <div [class.ng-hide]="formData.frequency != 2" class="col-md-1">
                   <input type="radio" name="repeatsOnDay" [checked]="formData.repeatsOnDay == o.value" (change)="formData.repeatsOnDay = o.value" />
@@ -282,15 +283,15 @@ export class AttachMeetingComponent implements OnInit {
             </div>
           </div>
           <br />
-          <div class="form-group">
-            <label class="control-label col-sm-4">{{ 'label.input.calendar.changes.effective.from' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-4">{{ 'label.input.calendar.changes.effective.from' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="first.date" id="startDate" type="text" mifosDatePop [attr.name]="'startDate'" [name]="'startDate'" [(ngModel)]="startDate" [minDate]="min2000" [maxDate]="restrictDate" class="form-control" />
             </div>
           </div>
-          <div class="col-md-offset-2">
-            <a id="cancel" [class.ng-hide]="view().entityType !== 'groups'" class="btn btn-default" [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
-            <a [class.ng-hide]="view().entityType === 'groups'" class="btn btn-default" [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
+          <div class="offset-md-2">
+            <a id="cancel" [class.ng-hide]="view().entityType !== 'groups'" class="btn btn-outline-secondary" [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
+            <a [class.ng-hide]="view().entityType === 'groups'" class="btn btn-outline-secondary" [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
             <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_MEETING'">{{ 'label.button.save' | translate }}</button>
           </div>
         </fieldset>
@@ -305,7 +306,7 @@ export class EditMeetingComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId/calendarId`: set only once the calendar loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; groupOrCenterId: string; calendarId: string }>({ entityType: '', groupOrCenterId: '', calendarId: '' });
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -374,7 +375,7 @@ export class EditMeetingComponent implements OnInit {
       body.interval = Math.abs(body.interval);
     }
     this.api.put([this.entityType(), this.groupOrCenterId(), 'calendars', this.calendarId()], body).subscribe({
-      next: () => this.bridge.navigate(this.backPath()),
+      next: () => this.nav.go(this.backPath()),
       error: () => undefined,
     });
   }
@@ -400,32 +401,32 @@ export class EditMeetingComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
-        <li [class.ng-hide]="view().entityType !== 'groups'"><a [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.anchor.viewgroup' | translate }}</a></li>
-        <li [class.ng-hide]="view().entityType !== 'centers'"><a [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.anchor.viewcenter' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.editmeeting' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/groups">{{ 'label.anchor.groups' | translate }}</a></li>
+        <li [class.ng-hide]="view().entityType !== 'groups'" class="breadcrumb-item"><a [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.anchor.viewgroup' | translate }}</a></li>
+        <li [class.ng-hide]="view().entityType !== 'centers'" class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.anchor.viewcenter' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.editmeeting' | translate }}</li>
       </ul>
       <mifos-api-validate />
       <div class="card">
         <div class="content">
-          <form (ngSubmit)="submit()" class="form-horizontal">
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.existingmeetingdates' | translate }}</label>
+          <form (ngSubmit)="submit()">
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.existingmeetingdates' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="formData.presentMeetingDate" mifosNgOptions id="presentmeetingdateId" [name]="'presentMeetingDate'" [(ngModel)]="formData.presentMeetingDate" class="form-control">
+                <select ng-model="formData.presentMeetingDate" mifosNgOptions id="presentmeetingdateId" [name]="'presentMeetingDate'" [(ngModel)]="formData.presentMeetingDate" class="form-select">
                   @for (d of presentmeetingdates(); track $index) {
                     <option [ngValue]="d">{{ d }}</option>
                   }
                 </select>
               </div>
-              <label class="control-label col-sm-2">{{ 'label.input.revisedmeetingdates' | translate }}</label>
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.revisedmeetingdates' | translate }}</label>
               <div class="col-sm-3">
                 <input ng-model="formData.newMeetingDate" id="newmeetingdateId" type="text" name="newmeetingdate" mifosDatePop [(ngModel)]="formData.newMeetingDate" class="form-control" />
               </div>
             </div>
-            <div class="col-md-offset-2">
-              <a id="cancel" [class.ng-hide]="view().entityType !== 'groups'" class="btn btn-default" [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
-              <a [class.ng-hide]="view().entityType === 'groups'" class="btn btn-default" [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
+            <div class="offset-md-2">
+              <a id="cancel" [class.ng-hide]="view().entityType !== 'groups'" class="btn btn-outline-secondary" [attr.href]="'#/viewgroup/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
+              <a [class.ng-hide]="view().entityType === 'groups'" class="btn btn-outline-secondary" [attr.href]="'#/viewcenter/' + view().groupOrCenterId">{{ 'label.button.cancel' | translate }}</a>
               <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_MEETING'">{{ 'label.button.save' | translate }}</button>
             </div>
           </form>
@@ -441,7 +442,7 @@ export class EditMeetingDatesComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId/calendarId`: set only once the calendar loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; groupOrCenterId: string; calendarId: string }>({ entityType: '', groupOrCenterId: '', calendarId: '' });
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly presentmeetingdates = signal<string[]>([]);
   formData: any = {};
@@ -464,7 +465,7 @@ export class EditMeetingDatesComponent implements OnInit {
     this.api.put([this.entityType(), this.groupOrCenterId(), 'calendars', this.calendarId()], body).subscribe({
       next: () => {
         const type = this.entityType();
-        this.bridge.navigate(type === 'groups' ? '/viewgroup/' + this.groupOrCenterId() : type === 'centers' ? '/viewcenter/' + this.groupOrCenterId() : '/');
+        this.nav.go(type === 'groups' ? '/viewgroup/' + this.groupOrCenterId() : type === 'centers' ? '/viewcenter/' + this.groupOrCenterId() : '/');
       },
       error: () => undefined,
     });
@@ -486,14 +487,14 @@ export class EditMeetingDatesComponent implements OnInit {
     <div class="content-container">
       @if (isGroup()) {
         <ul class="breadcrumb">
-          <li><a [attr.href]="'#/viewgroup/' + entityId()">{{ entity()?.name }}</a></li>
-          <li class="active">{{ 'label.heading.attendance' | translate }}</li>
+          <li class="breadcrumb-item"><a [attr.href]="'#/viewgroup/' + entityId()">{{ entity()?.name }}</a></li>
+          <li class="active breadcrumb-item">{{ 'label.heading.attendance' | translate }}</li>
         </ul>
       } @else {
         <ul class="breadcrumb">
-          <li><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
-          <li><a [attr.href]="'#/viewcenter/' + entityId()">{{ entity()?.name }}</a></li>
-          <li class="active">attendance</li>
+          <li class="breadcrumb-item"><a href="#/centers">{{ 'label.anchor.centers' | translate }}</a></li>
+          <li class="breadcrumb-item"><a [attr.href]="'#/viewcenter/' + entityId()">{{ entity()?.name }}</a></li>
+          <li class="active breadcrumb-item">attendance</li>
         </ul>
       }
       <div class="card">
@@ -504,21 +505,21 @@ export class EditMeetingDatesComponent implements OnInit {
           @if (isGroup()) {
             <br />
           }
-          <form #f="ngForm" novalidate="" class="form-horizontal" (submit)="$event.preventDefault()">
+          <form #f="ngForm" novalidate="" (submit)="$event.preventDefault()">
             <mifos-api-validate />
             @if (!isGroup()) {
               <div class="error" [class.ng-hide]="!errorStatus()">{{ errorStatus() }}</div>
             }
             <fieldset>
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.meetingdate' | translate }}<span class="required">*</span></label>
-                <div class="col-sm-3">
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.meetingdate' | translate }}<span class="required">*</span></label>
+                <div class="col-sm-3 row mx-0">
                   @if (isGroup()) {
-                    <input ng-model="first.date" type="text" mifosDatePop [name]="'meetingDate'" [(ngModel)]="meetingDate" class="form-control" />{{ 'label.nextmettingon' | translate }}:{{
+                    <input ng-model="first.date" type="text" mifosDatePop [name]="'meetingDate'" [(ngModel)]="meetingDate" class="form-control col-auto px-0" />{{ 'label.nextmettingon' | translate }}:{{
                       meeting()?.nextTenRecurringDates?.[0] | dateFormat
                     }}
                   } @else {
-                    <input ng-model="first.date" type="text" mifosDatePop id="date" name="date" [(ngModel)]="meetingDate" class="form-control" required />
+                    <input ng-model="first.date" type="text" mifosDatePop id="date" name="date" [(ngModel)]="meetingDate" class="form-control col-auto px-0" required />
                     <span class="col-sm-12">
                       <mifos-form-validate [control]="f.controls['date']" [submitted]="false" />
                     </span>
@@ -541,7 +542,7 @@ export class EditMeetingDatesComponent implements OnInit {
                           </td>
                           <td>
                             <div>
-                              <select [attr.ng-model]="isGroup() ? 'client.attendanceType' : 'tempData[client.id]'" mifosNgOptions [attr.id]="isGroup() ? null : 'attendanceId'" [name]="'a' + client.id" [compareWith]="eq" [(ngModel)]="attendance[client.id]" class="form-control">
+                              <select [attr.ng-model]="isGroup() ? 'client.attendanceType' : 'tempData[client.id]'" mifosNgOptions [attr.id]="isGroup() ? null : 'attendanceId'" [name]="'a' + client.id" [compareWith]="eq" [(ngModel)]="attendance[client.id]" class="form-select">
                                 @for (o of options(); track o.id) {
                                   <option [ngValue]="o.id">{{ o.value }}</option>
                                 }
@@ -554,8 +555,8 @@ export class EditMeetingDatesComponent implements OnInit {
                   </table>
                 </div>
               </div>
-              <div [class]="isGroup() ? 'col-md-offset-5' : 'col-md-offset-2 paddedleft120'">
-                <a id="cancel" [attr.href]="(isGroup() ? '#/viewgroup/' : '#/viewcenter/') + (entity()?.id ?? '')" class="btn btn-default">{{
+              <div [class]="isGroup() ? 'offset-md-5' : 'offset-md-2 paddedleft120'">
+                <a id="cancel" [attr.href]="(isGroup() ? '#/viewgroup/' : '#/viewcenter/') + (entity()?.id ?? '')" class="btn btn-outline-secondary">{{
                   'label.button.cancel' | translate
                 }}</a>
                 <button id="save" type="button" class="btn btn-primary" (click)="attendanceUpdate()" [mifosHasPermission]="isGroup() ? 'SAVEORUPDATEATTENDANCE_MEETING' : 'CREATE_MEETING'">
@@ -576,7 +577,8 @@ export class AttendanceComponent implements OnInit {
   readonly centerId = input<string | null>(null);
   readonly calendarId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
+  private readonly apiErrors = inject(ApiErrorStore);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isGroup = computed(() => this.kind() === 'groups');
@@ -586,7 +588,7 @@ export class AttendanceComponent implements OnInit {
   readonly clients = signal<any[]>([]);
   readonly options = signal<any[]>([]);
   readonly localError = signal<string | null>(null);
-  readonly errorStatus = computed(() => this.localError() ?? this.bridge.get<any>('$rootScope')?.errorStatus ?? '');
+  readonly errorStatus = computed(() => this.localError() ?? this.apiErrors.state().status ?? '');
   attendance: Record<string, unknown> = {};
   meetingDate: unknown = new Date();
 
@@ -622,7 +624,7 @@ export class AttendanceComponent implements OnInit {
     }
     const query = this.isGroup() ? { calenderId: this.calendarId() } : { calendarId: this.calendarId() };
     this.api.post([this.kind(), this.entityId(), 'meetings'], body, query).subscribe({
-      next: () => this.bridge.navigate((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + this.entityId()),
+      next: () => this.nav.go((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + this.entityId()),
       error: (response: { status?: number }) => {
         if (!this.isGroup()) {
           this.localError.set(!response?.status ? 'Attendance already exist' : '');
@@ -654,22 +656,22 @@ export class AttendanceComponent implements OnInit {
           } @else {
             <hr />
           }
-          <form class="form-horizontal" (submit)="$event.preventDefault()">
+          <form (submit)="$event.preventDefault()">
             <mifos-api-validate />
             <fieldset>
               <div [class]="isGroup() ? 'paddedleft' : ''">
-                <div class="form-group">
-                  <label class="control-label col-sm-2">{{ 'label.input.closuredate' | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.closuredate' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <input ng-model="first.date" id="closureDate" [class]="isGroup() ? 'date-disable form-control col-sm-3' : 'form-control'" type="text" mifosDatePop [attr.name]="'closureDate'" [name]="'closureDate'"
                       [(ngModel)]="closureDate" [minDate]="min2000" [maxDate]="restrictDate" [readonly]="isGroup()" />
                   </div>
                 </div>
-                <div class="form-group">
-                  <label class="control-label col-sm-2">{{ (isGroup() ? 'label.input.closurereasons' : 'label.input.closurereason') | translate }}<span class="required">*</span></label>
+                <div class="row mb-3">
+                  <label class="col-form-label text-sm-end col-sm-2">{{ (isGroup() ? 'label.input.closurereasons' : 'label.input.closurereason') | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
                     <select ng-model="formData.closureReasonId" mifosNgOptions id="closureReasonId" [name]="'closureReasonId'" [compareWith]="eq" [(ngModel)]="formData.closureReasonId"
-                      [class]="isGroup() ? 'form-control' : 'form-control col-sm-3'">
+                      [class]="isGroup() ? 'form-select' : 'form-control col-sm-3'">
                       @for (r of reasons(); track r.id) {
                         <option [ngValue]="r.id">{{ r.name }}</option>
                       }
@@ -677,8 +679,8 @@ export class AttendanceComponent implements OnInit {
                   </div>
                 </div>
                 <br />
-                <div class="col-md-offset-2 paddedleft">
-                  <a id="cancel" [attr.href]="(isGroup() ? '#/viewgroup/' : '#/viewcenter/') + (entity()?.id ?? '')" [class]="isGroup() ? 'btn btn-default' : 'btn btn-default paddedleft'">{{
+                <div class="offset-md-2 paddedleft">
+                  <a id="cancel" [attr.href]="(isGroup() ? '#/viewgroup/' : '#/viewcenter/') + (entity()?.id ?? '')" [class]="isGroup() ? 'btn btn-outline-secondary' : 'btn btn-outline-secondary paddedleft'">{{
                     'label.button.cancel' | translate
                   }}</a>
                   <button id="save" type="button" class="btn btn-primary" (click)="close()" [mifosHasPermission]="isGroup() ? 'CLOSE_GROUP' : 'CLOSE_CENTER'">
@@ -697,7 +699,7 @@ export class CloseGroupingComponent implements OnInit {
   readonly kind = input.required<string>();
   readonly entityId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -725,7 +727,7 @@ export class CloseGroupingComponent implements OnInit {
     body.locale = this.fmt.locale();
     body.dateFormat = this.fmt.df();
     this.api.post([this.kind(), this.entityId()], body, { command: 'close' }).subscribe({
-      next: (data: any) => this.bridge.navigate((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + data.resourceId),
+      next: (data: any) => this.nav.go((this.isGroup() ? '/viewgroup/' : '/viewcenter/') + data.resourceId),
       error: () => undefined,
     });
   }
@@ -739,24 +741,24 @@ export class CloseGroupingComponent implements OnInit {
   preserveWhitespaces: true,
   imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective],
   template: `
-    <form class="form-horizontal" (submit)="$event.preventDefault()">
+    <form (submit)="$event.preventDefault()">
       <mifos-api-validate />
       <div class="paddedleft">
         <h3>{{ 'label.heading.addrole' | translate }}</h3>
-        <div class="form-group">
-          <label class="control-label col-sm-2">{{ 'label.input.client' | translate }}<span class="required">*</span></label>
+        <div class="row mb-3">
+          <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.client' | translate }}<span class="required">*</span></label>
           <div class="col-sm-3">
-            <select ng-model="formData.clientId" mifosNgOptions id="clientId" [name]="'clientId'" [compareWith]="eq" [(ngModel)]="formData.clientId" class="form-control">
+            <select ng-model="formData.clientId" mifosNgOptions id="clientId" [name]="'clientId'" [compareWith]="eq" [(ngModel)]="formData.clientId" class="form-select">
               @for (c of clients(); track c.id) {
                 <option [ngValue]="c.id">{{ c.displayName }}</option>
               }
             </select>
           </div>
         </div>
-        <div class="form-group">
-          <label class="control-label col-sm-2">{{ 'label.input.role' | translate }}<span class="required">*</span></label>
+        <div class="row mb-3">
+          <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.role' | translate }}<span class="required">*</span></label>
           <div class="col-sm-3">
-            <select ng-model="formData.role" mifosNgOptions id="role" [attr.name]="'role'" [name]="'role'" [compareWith]="eq" [(ngModel)]="formData.role" class="form-control">
+            <select ng-model="formData.role" mifosNgOptions id="role" [attr.name]="'role'" [name]="'role'" [compareWith]="eq" [(ngModel)]="formData.role" class="form-select">
               @for (r of roles(); track r.id) {
                 <option [ngValue]="r.id">{{ r.name }}</option>
               }
@@ -764,8 +766,8 @@ export class CloseGroupingComponent implements OnInit {
           </div>
         </div>
         <br />
-        <div class="col-md-offset-1">
-          <a [attr.href]="'#/viewgroup/' + (group()?.id ?? '')" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+        <div class="offset-md-1">
+          <a [attr.href]="'#/viewgroup/' + (group()?.id ?? '')" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
           <button type="button" class="btn btn-primary" (click)="addrole()" [mifosHasPermission]="'ASSIGNROLE_GROUP'">{{ 'label.button.add' | translate }}</button>
         </div>
       </div>
@@ -776,7 +778,7 @@ export class CloseGroupingComponent implements OnInit {
 export class GroupAddRoleComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly group = signal<any>(null);
   readonly clients = signal<any[]>([]);
@@ -795,7 +797,7 @@ export class GroupAddRoleComponent implements OnInit {
 
   addrole(): void {
     this.api.post(['groups', this.groupId()], this.formData, { command: 'assignRole' }).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewgroup/' + data.groupId),
+      next: (data: any) => this.nav.go('/viewgroup/' + data.groupId),
       error: () => undefined,
     });
   }
@@ -816,21 +818,21 @@ export class GroupAddRoleComponent implements OnInit {
       <mifos-api-validate />
       <div class="card">
         <div class="content">
-          <form class="form-horizontal" (submit)="$event.preventDefault()">
+          <form (submit)="$event.preventDefault()">
             <legend>{{ 'label.heading.assignstaff' | translate }}</legend>
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.staff' | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.staff' | translate }}<span class="required">*</span></label>
               <div class="col-sm-3">
-                <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-control">
+                <select ng-model="formData.staffId" mifosNgOptions chosen="staffs" [mifosChosen]="staffs()" id="staffId" [attr.name]="'staffId'" [name]="'staffId'" [compareWith]="eq" [(ngModel)]="formData.staffId" class="form-select">
                   @for (s of staffs(); track s.id) {
                     <option [ngValue]="s.id">{{ s.displayName }}</option>
                   }
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <div class="col-sm-3 col-md-offset-2">
-                <a id="cancel" [attr.href]="'#/viewgroup/' + (group()?.id ?? '')" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+            <div class="row mb-3">
+              <div class="col-sm-3 offset-md-2">
+                <a id="cancel" [attr.href]="'#/viewgroup/' + (group()?.id ?? '')" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                 <button id="save" type="button" class="btn btn-primary" (click)="assignStaff()" [mifosHasPermission]="'ASSIGNSTAFF_GROUP'">{{ 'label.button.save' | translate }}</button>
               </div>
             </div>
@@ -844,7 +846,7 @@ export class AssignStaffComponent implements OnInit {
   readonly id = input.required<string>();
   readonly entityType = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly group = signal<any>(null);
   readonly staffs = signal<any[]>([]);
@@ -861,7 +863,7 @@ export class AssignStaffComponent implements OnInit {
   assignStaff(): void {
     const back = this.entityType() === 'groups' ? '/viewgroup/' : this.entityType() === 'centers' ? '/viewcenter/' : '/undefined';
     this.api.post(['groups', this.id()], this.formData, { command: 'assignStaff' }).subscribe({
-      next: (data: any) => this.bridge.navigate(back + data.groupId),
+      next: (data: any) => this.nav.go(back + data.groupId),
       error: () => undefined,
     });
   }
@@ -887,13 +889,13 @@ export class AssignStaffComponent implements OnInit {
             <h4>{{ 'label.heading.transferclientsbetweengroups' | translate }}</h4>
           </div>
           <br />
-          <form name="tranferclientsform" class="form-horizontal" novalidate="" (submit)="rcSubmit($event)">
+          <form name="tranferclientsform" novalidate="" (submit)="rcSubmit($event)">
             <div class="">
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.clients' | translate }}</label>
-                <div class="col-sm-3 col-md-3">
-                  <label class="control-label col-sm-12 center">{{ 'label.input.availableclients' | translate }}</label>
-                  <select ng-model="availableClients" multiple #avail class="form-control clear" (change)="availableClients = selectedValues(avail)">
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.clients' | translate }}</label>
+                <div class="col-sm-3 col-md-3 row mx-0">
+                  <label class="col-form-label text-sm-end col-sm-12 center">{{ 'label.input.availableclients' | translate }}</label>
+                  <select ng-model="availableClients" multiple #avail class="form-select clear col-auto px-0" (change)="availableClients = selectedValues(avail)">
                     @for (member of allMembers(); track member.id) {
                       <option [value]="member.id">{{ member.accountNo }} | {{ member.displayName }}</option>
                     }
@@ -903,23 +905,23 @@ export class AssignStaffComponent implements OnInit {
                   <button type="button" class="btn btn-primary" (click)="addClient()"><i class="fa fa-angle-double-right"></i></button>
                   <button type="button" class="btn btn-primary" (click)="removeClient()"><i class="fa fa-angle-double-left"></i></button>
                 </div>
-                <div class="col-sm-3 col-md-3">
-                  <label class="control-label col-sm-12 center">{{ 'label.input.selectedclients' | translate }}</label>
-                  <select ng-model="selectedClients" multiple #sel class="form-control clear" (change)="selectedClients = selectedValues(sel)">
+                <div class="col-sm-3 col-md-3 row mx-0">
+                  <label class="col-form-label text-sm-end col-sm-12 center">{{ 'label.input.selectedclients' | translate }}</label>
+                  <select ng-model="selectedClients" multiple #sel class="form-select clear col-auto px-0" (change)="selectedClients = selectedValues(sel)">
                     @for (member of selectedMembers(); track member.id) {
                       <option [value]="member.id">{{ member.accountNo }} | {{ member.displayName }}</option>
                     }
                   </select>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.inheritgrouploanofficer' | translate }}</label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.inheritgrouploanofficer' | translate }}</label>
                 <div class="col-sm-3">
                   <input ng-model="formData.inheritDestinationGroupLoanOfficer" type="checkbox" [name]="'inherit'" [(ngModel)]="formData.inheritDestinationGroupLoanOfficer" />
                 </div>
               </div>
-              <div class="form-group">
-                <label class="control-label col-sm-2">{{ 'label.input.destinationgroup' | translate }}<span class="required">*</span></label>
+              <div class="row mb-3">
+                <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.destinationgroup' | translate }}<span class="required">*</span></label>
                 <div class="col-md-3">
                   <mifos-typeahead inputClass="form-control" labelKey="name" [minLength]="3" [required]="true" [source]="groups"
                     (valueChange)="destinationGroup.set($event)" (selectItem)="viewgroup($event)" />
@@ -957,8 +959,8 @@ export class AssignStaffComponent implements OnInit {
                 }
               </div>
               <br />
-              <div class="col-md-offset-3">
-                <a id="cancel" [attr.href]="'#/viewgroup/' + groupId()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+              <div class="offset-md-3">
+                <a id="cancel" [attr.href]="'#/viewgroup/' + groupId()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
                 <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'TRANSFERCLIENTS_GROUP'">{{ 'label.button.save' | translate }}</button>
               </div>
             </div>
@@ -972,7 +974,7 @@ export class AssignStaffComponent implements OnInit {
 export class TransferClientsComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly allMembers = signal<any[]>([]);
   readonly selectedMembers = signal<any[]>([]);
@@ -1047,7 +1049,7 @@ export class TransferClientsComponent implements OnInit {
     body.destinationGroupId = this.destinationGroup()?.id;
     body.inheritDestinationGroupLoanOfficer = body.inheritDestinationGroupLoanOfficer || false;
     this.api.post(['groups', this.groupId()], body, { command: 'transferClients' }).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewgroup/' + data.resourceId),
+      next: (data: any) => this.nav.go('/viewgroup/' + data.resourceId),
       error: () => undefined,
     });
   }

@@ -75,6 +75,16 @@ describe('NavigationService', () => {
     expect(spy).toHaveBeenLastCalledWith('/viewsavingaccount/5?a=1&b=x+y');
   });
 
+  it('go drops a trailing slash from the path (ngRoute ignored it) and keeps the query', () => {
+    const nav = TestBed.inject(NavigationService);
+    nav.go('/tellers/212/cashiers/57/actions/allocate/');
+    expect(spy).toHaveBeenLastCalledWith('/tellers/212/cashiers/57/actions/allocate');
+    nav.go('/viewtellers/?x=1');
+    expect(spy).toHaveBeenLastCalledWith('/viewtellers?x=1');
+    nav.go('/');
+    expect(spy).toHaveBeenLastCalledWith('/');
+  });
+
   it('search() and currentPath() read the hash address', () => {
     const nav = TestBed.inject(NavigationService);
     const before = window.location.hash;

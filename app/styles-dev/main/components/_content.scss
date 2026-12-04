@@ -51,6 +51,7 @@ div.scrollable {
   }
 
   > ul.nav-tabs {
+    flex-wrap: nowrap; // S11 B2: BS5 .nav wraps; the scrollable strip stays on one line
     overflow: hidden;
     padding-left: 28px;
     white-space: nowrap;

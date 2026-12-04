@@ -82,3 +82,6 @@ th { text-align: left; }
     .form-check { display: inline-block; margin-top: 0; margin-bottom: 0; vertical-align: middle; }
   }
 }
+
+// BS3 button groups were floats and wrapped on narrow screens; BS5's inline-flex group would overflow instead.
+.btn-group { flex-wrap: wrap; }

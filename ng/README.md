@@ -9,27 +9,36 @@ spec MIFOS-NG-MIGRATION) is kept below for reference.
 
 ```bash
 npm ci
+npm start              # ng serve: development server on http://localhost:4200 (add ?baseApiUrl=…&tenantIdentifier=…)
 npm run build          # ng build --configuration production → dist/mifos-ng/browser
 npm test               # Angular unit tests (Vitest)
 npm run test:tools     # build-tool tests (node --test ng/tools/*.test.mjs)
+./build.sh             # npm ci + build + tool tests + build stamp (what `gradle war` runs)
 docker build --build-arg GIT_SHA=$(git rev-parse --short=8 HEAD) -t mifos-community-app .
+gradle war             # build/libs/community-app-<version>.war (dist/mifos-ng/browser + WEB-INF/web.xml)
 ```
+
+CI (`.github/workflows/ci.yml`, Node 22): `npm ci`, `npm run build`, `npm test`, `npm run test:tools`,
+`npm audit --omit=dev --audit-level=high`, Docker image build (no push), on pushes and pull requests to `develop`/`master`.
 
 | Output | Source |
 |---|---|
 | `polyfills.js`, `main-*.js`, lazy `chunk-*.js` | The app (`ng/src/main.ts`, `ng/src/app`) |
-| `scripts.js` | Plain global libraries the ported screens still use: underscore 1.8.3, jQuery 2.2.1, Chosen 1.0.0 (`ng/vendor/chosen`), d3 3.3.13 and nvd3 1.1.15-beta (`ng/vendor`) |
+| `scripts.js` | Plain global libraries the ported screens still use: underscore, jQuery 2.2.1, Chosen 1.0.0 (`ng/vendor/chosen`), d3 3.3.13 and nvd3 1.1.15-beta (`ng/vendor`) |
 | `styles.css` | `app/styles-dev/styles.scss` (npm `bootstrap-sass` 3, `font-awesome`, `chosen-js` CSS) |
-| `styles/legacy-runtime.css` | The CSS AngularJS 1.8.3 and UI Bootstrap 1.3.2 used to inject at run time (`ng-hide`, UIB widgets), verbatim |
-| `views/`, `global-translations/`, `images/`, `fonts/`, `angular/i18n/locale_*.json`, `scripts/config/*.json`, `release.json` | Copied from `app/` at the same URLs |
+| `styles/fontawesome.css`, `styles/legacy-runtime.css` | Font Awesome 3 class names; the CSS AngularJS 1.8.3 and UI Bootstrap 1.3.2 used to inject at run time (`ng-hide`, UIB widgets), still used by the templates |
+| `global-translations/`, `images/`, `fonts/`, `angular/i18n/locale_*.json`, `scripts/config/*.json`, `release.json` | Copied from `app/` at the same URLs (all read at run time) |
 | `index.html`, `version.json` | `app/index.html`, stamped by `ng/tools/patch-legacy-index.mjs` (build marker, hashed bundle names, `version.json` with `"hybrid": false`) |
+
+S11 removed the legacy AngularJS templates (`app/views`, 357 files, 4.3 MB of build output): no screen requests them
+any more (every template is compiled into the bundles). Production output is now ~18.9 MB / 460 files (was 23.3 MB / 816).
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `src/main.ts`, `src/app/app.config.ts` | `bootstrapApplication(ShellComponent)`; providers (HttpClient + interceptors, ngx-translate, router with `withHashLocation()`); start-up (`startNative`: native legacy services, filters, locale, translations). |
-| `src/app/app.routes.ts`, `route-tables.ts`, `legacy-route-paths.ts` | One Angular route per legacy `#/` path (369, from the S1–S9 tables). Path and query parameters reach the screen as `routeParams`, like `$routeParams`; trailing-slash paths match with or without the slash; unknown paths show the 404 view. |
+| `src/app/app.routes.ts`, `route-tables.ts`, `legacy-route-paths.ts` | One Angular route per legacy `#/` path (369, from the S1–S9 tables). Path and query parameters reach the screen as `routeParams`, like `$routeParams`; trailing-slash paths match with or without the slash; unknown paths, and the 6 paths whose view never existed on the original app (`DEAD_PATHS`), show the 404 page (`not-found.html`) with a link to `#/home`. |
 | `src/app/shell/` | The application shell (top/left navigation, search, notifications, idle logout) ported from `index.html` + MainController/NotificationsController with the legacy-port runtime. |
 | `src/app/core/` | API config and interceptors, auth/session, permissions, translations, storage; `legacy-services.ts` + `native-services.ts` provide the AngularJS services the ported controllers call (`$http`, `$q`, `$timeout`, `$translate`, `$idle`, SessionManager, …) without AngularJS; `LegacyBridgeService` serves them by name. |
 | `src/app/shared/ng-core-lite.ts`, `ng-app-filters.ts` | Vendored angular.js 1.8.3 pieces (MIT): `$parse`, the built-in filters, `$locale`; the app's own filters. |
@@ -42,12 +51,14 @@ Libraries that are not on npm go under `ng/vendor/<name>/<version>/` with their 
 See `factory/MIFOS-NG-MIGRATION/build-s10.md` §2. In short: Bootstrap 3 markup and CSS stay (D3 deferred, no visual
 change); jQuery, Chosen, underscore and d3/nvd3 stay as plain global libraries; nvd3 charts are drawn by the vendored
 angularjs-nvd3-directives code run natively (`LegacyChartComponent`), so the SVG is unchanged; dialogs close on
-navigation; the `window.onunload` logout is removed; routes whose view never existed render an empty page.
+navigation; the `window.onunload` logout is removed; routes whose view never existed render an empty page
+(S11: they now show the 404 page instead).
 
 ---
 
 The sections below describe the hybrid slices (S1–S9) as they were built. Mentions of ngRoute, `UpgradeModule`,
-`s*-registration.ts`, `legacy-loader.ts`, `app/scripts/**` or the `ng/tools/legacy-port` converter are historical.
+`s*-registration.ts`, `legacy-loader.ts`, `app/scripts/**`, `app/views/**` or the `ng/tools/legacy-port` converter are historical
+(those files no longer exist).
 
 # Slice S1: migrated screens
 

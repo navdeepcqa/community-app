@@ -64,7 +64,12 @@ export class ScreenNav {
   private readonly router = inject(Router);
 
   go(path: string, query?: Readonly<Record<string, string | number | boolean | null | undefined>>): void {
-    const p = path.startsWith('/') ? path : '/' + path;
+    // like the hash-change navigation of `$location.path()` (Location.path() strips a trailing slash; the
+    // trailing-slash parity handler puts it back for the routes declared with one)
+    let p = path.startsWith('/') ? path : '/' + path;
+    if (p.length > 1 && p.endsWith('/')) {
+      p = p.slice(0, -1);
+    }
     let url = p;
     if (query) {
       const q = new URLSearchParams();

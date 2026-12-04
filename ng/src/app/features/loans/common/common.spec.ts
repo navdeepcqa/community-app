@@ -105,6 +105,13 @@ describe('ScreenNav', () => {
     expect(spy).toHaveBeenCalledWith('/viewtransactions/L1?productName=A+B&clientId=3');
   });
 
+  it('drops a trailing slash before navigating (the route table has none)', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    TestBed.inject(ScreenNav).go('/searchtransaction/', { loanId: 83 });
+    expect(spy).toHaveBeenCalledWith('/searchtransaction?loanId=83');
+  });
+
   it('ngjsEq treats undefined, null and empty string as the placeholder', () => {
     expect(ngjsEq(undefined, '')).toBe(true);
     expect(ngjsEq(null, undefined)).toBe(true);

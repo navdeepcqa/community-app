@@ -1,8 +1,6 @@
-import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { API_VERSION_PATH } from '../../../core/api-config';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { LoansApi } from '../loans.api';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/loanscreenreport/:loanId` (S6-R015). Port of loanscreenreport.html + LoanScreenReportController.js. */
@@ -14,12 +12,12 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './screen-report.component.html',
 })
-export class LoanScreenReportComponent extends LegacyScreen implements OnInit {
+export class LoanScreenReportComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
   @Input() loanId?: string;
-  private readonly http = inject(HttpClient);
   private readonly sanitizer = inject(DomSanitizer);
-  loanTemplateData: Any;
-  selectedTemplate: Any;
+  loanTemplateData: { id: number; name?: string }[] | undefined;
+  selectedTemplate: number | string | undefined;
   template: SafeHtml | undefined;
   private rawTemplate = '';
 
@@ -28,10 +26,10 @@ export class LoanScreenReportComponent extends LegacyScreen implements OnInit {
   }
 
   ngOnInit(): void {
-    this.resourceFactory.templateResource.get({ entityId: 1, typeId: 0 }).subscribe((data: Any) => (this.loanTemplateData = data));
+    this.api.templates<{ id: number; name?: string }[]>({ entityId: 1, typeId: 0 }).subscribe((data) => (this.loanTemplateData = data));
   }
 
-  print(_template?: Any): void {
+  print(_template?: unknown): void {
     const templateWindow = window.open('', 'Screen Report', 'height=400,width=600');
     if (!templateWindow) {
       return;
@@ -44,10 +42,9 @@ export class LoanScreenReportComponent extends LegacyScreen implements OnInit {
     templateWindow.close();
   }
 
-  getLoanTemplate(templateId: Any): void {
+  getLoanTemplate(templateId: number | string): void {
     this.selectedTemplate = templateId;
-    this.http
-      .post(`${API_VERSION_PATH}/templates/${templateId}?loanId=${this.loanId}`, {}, { responseType: 'text' })
+    this.api.renderTemplate(templateId, this.loanId)
       .subscribe({
         next: (html) => {
           this.rawTemplate = html;

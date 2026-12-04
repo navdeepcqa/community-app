@@ -1,8 +1,7 @@
-import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { LoansApi } from '../loans.api';
+import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
-import { legacyUpload } from '../upload';
 
 /** Route `#/addloandocument/:loanId` (S6-R023). Port of addloandocument.html + LoanDocumentController.js. */
 @Component({
@@ -13,23 +12,26 @@ import { legacyUpload } from '../upload';
   imports: [...LOANS_IMPORTS],
   templateUrl: './loan-document.component.html',
 })
-export class LoanDocumentComponent extends LegacyScreen {
+export class LoanDocumentComponent {
+  protected readonly api = inject(LoansApi);
+  protected readonly nav = inject(ScreenNav);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
-  private readonly http = inject(HttpClient);
   /** The legacy controller never initialises `formData`: AngularJS creates it on the first keystroke. */
-  formData: Any = {};
+  formData: { name?: string; description?: string; file?: File } = {};
 
   onFileSelect(files: FileList | null): void {
     this.formData.file = files?.[0];
   }
 
   submit(): void {
-    legacyUpload(this.http, '/loans/' + this.loanId + '/documents', {
+    this.api.upload('/loans/' + this.loanId + '/documents', {
       name: this.formData.name,
       description: this.formData.description,
       file: this.formData.file,
     }).subscribe({
-      next: () => this.location.path('/viewloanaccount/' + this.loanId),
+      next: () => this.nav.go('/viewloanaccount/' + this.loanId),
       error: () => undefined,
     });
   }

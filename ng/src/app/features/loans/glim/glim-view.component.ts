@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import { FineractDate, GlimChildLoan, GlimGroupAccount, LoanAccount, LoanButtons } from '../loans.models';
+import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/viewglimaccount/:groupId/:id/:glimId` (S6-R007). Port of viewglimaccount.html + ViewGLIMAccountController.js. */
@@ -11,33 +14,35 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './glim-view.component.html',
 })
-export class GlimViewComponent extends LegacyScreen implements OnInit {
+export class GlimViewComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly nav = inject(ScreenNav);
   @Input() groupId?: string;
   /** Parent loan account number. */
   @Input() id?: string;
   @Input() glimId?: string;
-  groupGLIMAccounts: Any = {};
+  groupGLIMAccounts: DynamicJson = {};
   productName = '';
-  buttons: Any = {};
-  glimAccounts: Any;
-  group: Any;
-  submittedOnDate: Any;
-  value: Any;
-  loandetails: Any;
-  private parentglimid: Any = 0;
+  buttons: LoanButtons = {};
+  glimAccounts: DynamicJson;
+  group: DynamicJson;
+  submittedOnDate: FineractDate | undefined;
+  value: string | undefined;
+  loandetails: LoanAccount | undefined;
+  private parentglimid: number | undefined = 0;
 
   ngOnInit(): void {
-    this.resourceFactory.glimLoanTemplate.get({ glimId: this.glimId }).subscribe((data: Any) => {
+    this.api.glimChildren({ glimId: this.glimId }).subscribe((data) => {
       this.glimAccounts = data;
       // the legacy loop then pushes to an undefined `approvalArray` and stops with a TypeError; nothing else is shown
     });
-    this.resourceFactory.groupGLIMAccountResource.get({ groupId: this.groupId, parentLoanAccountNo: this.id }).subscribe((data: Any) => {
+    this.api.groupGlimAccounts({ groupId: this.groupId, parentLoanAccountNo: this.id }).subscribe((data) => {
       this.groupGLIMAccounts = data[0];
-      const child = data[0].childGLIMAccounts[0];
-      this.productName = child.productName;
+      const child = data[0].childGLIMAccounts![0];
+      this.productName = child.productName as string;
       this.parentglimid = child.id;
-      this.submittedOnDate = child.timeline.submittedOnDate;
-      this.value = child.status.value;
+      this.submittedOnDate = child.timeline?.submittedOnDate;
+      this.value = child.status?.value;
       if (this.groupGLIMAccounts.loanStatus === 'SUBMITTED_AND_PENDING_APPROVAL') {
         this.buttons = {
           singlebuttons: [
@@ -63,28 +68,28 @@ export class GlimViewComponent extends LegacyScreen implements OnInit {
         };
       }
     });
-    this.resourceFactory.groupResource.get({ groupId: this.groupId, associations: 'all' }).subscribe((data: Any) => (this.group = data));
+    this.api.group<Record<string, unknown>>({ groupId: this.groupId, associations: 'all' }).subscribe((data) => (this.group = data));
   }
 
-  routeToLoan(id: Any): void {
-    this.location.path('/viewloanaccount/' + id);
+  routeToLoan(id: number | string): void {
+    this.nav.go('/viewloanaccount/' + id);
   }
 
-  clickEvent(eventName: Any, accountId: Any): void {
+  clickEvent(eventName: string | undefined, accountId: number | string | undefined): void {
     eventName = eventName || '';
-    const glim = (action: string) => this.location.path('/glimloanaccount/' + this.id + '/' + action + '/' + accountId + '/' + this.groupId);
+    const glim = (action: string) => this.nav.go('/glimloanaccount/' + this.id + '/' + action + '/' + accountId + '/' + this.groupId);
     switch (eventName) {
       case 'addloancharge':
-        this.location.path('/addloancharge/' + accountId);
+        this.nav.go('/addloancharge/' + accountId);
         return;
       case 'addcollateral':
-        this.location.path('/addcollateral/' + accountId);
+        this.nav.go('/addcollateral/' + accountId);
         return;
       case 'assignloanofficer':
-        this.location.path('/assignloanofficer/' + accountId);
+        this.nav.go('/assignloanofficer/' + accountId);
         return;
       case 'modifyapplication':
-        this.location.path('/editloanaccount/' + this.parentglimid);
+        this.nav.go('/editloanaccount/' + this.parentglimid);
         return;
       case 'approve':
         glim('glimApprove');
@@ -93,13 +98,13 @@ export class GlimViewComponent extends LegacyScreen implements OnInit {
         glim('reject');
         return;
       case 'withdrawnbyclient':
-        this.location.path('/loanaccount/' + accountId + '/withdrawnByApplicant');
+        this.nav.go('/loanaccount/' + accountId + '/withdrawnByApplicant');
         return;
       case 'delete':
-        this.resourceFactory.LoanAccountResource.delete({ loanId: accountId }, {}).subscribe((data: Any) => {
+        this.api.loanAccountDelete({ loanId: accountId }, {}).subscribe((data) => {
           let destination = '/viewgroup/' + data.groupId;
           if (data.clientId) destination = '/viewclient/' + data.clientId;
-          this.location.path(destination);
+          this.nav.go(destination);
         });
         return;
       case 'undoapproval':
@@ -115,10 +120,10 @@ export class GlimViewComponent extends LegacyScreen implements OnInit {
         glim('glimrepayment');
         return;
       case 'transferFunds':
-        if (this.loandetails?.clientId) this.location.path('/accounttransfers/fromloans/' + accountId);
+        if (this.loandetails?.clientId) this.nav.go('/accounttransfers/fromloans/' + accountId);
         return;
       case 'foreclosure':
-        this.location.path('/loanforeclosure/' + accountId);
+        this.nav.go('/loanforeclosure/' + accountId);
         return;
       default: {
         const simple: Record<string, string> = {
@@ -137,7 +142,7 @@ export class GlimViewComponent extends LegacyScreen implements OnInit {
           reschedule: '/loans/' + accountId + '/reschedule',
           adjustrepaymentschedule: '/adjustrepaymentschedule/' + accountId,
         };
-        if (simple[eventName]) this.location.path(simple[eventName]);
+        if (simple[eventName]) this.nav.go(simple[eventName]);
       }
     }
   }

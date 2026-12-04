@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { LegacyModalService } from '../../admin-system/legacy-modal';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import { CommandResult, DialogContext, InstallmentChange, LoanAccount, LoanSchedule, SchedulePeriod } from '../loans.models';
+import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/adjustrepaymentschedule/:accountId` (S6-R008). Port of AdjustRepaymentSchdule.html + AdjustRepaymentSchedule.js. */
@@ -14,23 +17,29 @@ import { LOANS_IMPORTS } from '../loans-imports';
   schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './adjust-schedule.component.html',
 })
-export class AdjustRepaymentScheduleComponent extends LegacyScreen implements OnInit {
+export class AdjustRepaymentScheduleComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  readonly ngjsEq = ngjsEq;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() accountId?: string;
   private readonly modal = inject(LegacyModalService);
-  private readonly patternTpl = viewChild.required<TemplateRef<Any>>('tpl_pattern');
-  private readonly resetTpl = viewChild.required<TemplateRef<Any>>('tpl_resetschedule');
-  formData: Any = {};
+  private readonly patternTpl = viewChild.required<TemplateRef<{ $implicit: PatternDialog }>>('tpl_pattern');
+  private readonly resetTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_resetschedule');
+  formData: { exceptions?: ScheduleExceptions; locale?: string; dateFormat?: string } = {};
   enablePrincipal = false;
   enableInstallment = false;
-  newinstallments: Any[] = [];
-  deletedinstallments: Any[] = [];
-  modifiedinstallments: Any[] = [];
+  newinstallments: SchedulePeriod[] = [];
+  deletedinstallments: { dueDate: string | Date | number[] | undefined }[] = [];
+  modifiedinstallments: InstallmentChange[] = [];
   days: number[] = Array.from({ length: 31 }, (_, i) => i + 1);
   months: number[] = Array.from({ length: 12 }, (_, i) => i + 1);
-  loandetails: Any;
-  decimals: Any;
-  restrictDate: Any = undefined;
-  visitValidation: Any;
+  loandetails: DynamicJson;
+  decimals: number | undefined;
+  restrictDate: Date | undefined = undefined;
+  visitValidation: unknown;
 
   ngOnInit(): void {
     this.loadData();
@@ -40,32 +49,32 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
     this.newinstallments.splice(0);
     this.deletedinstallments.splice(0);
     this.modifiedinstallments.splice(0);
-    this.resourceFactory.LoanAccountResource.getLoanAccountDetails({ loanId: this.accountId, associations: 'repaymentSchedule', exclude: 'guarantors' }).subscribe(
-      (data: Any) => {
-        this.loandetails = data;
-        this.decimals = data.currency.decimalPlaces;
-        const periods = data.repaymentSchedule.periods;
+    this.api.loanAccount({ loanId: this.accountId, associations: 'repaymentSchedule', exclude: 'guarantors' }).subscribe(
+      (data) => {
+        this.loandetails = data as AdjustScheduleLoan;
+        this.decimals = data.currency!.decimalPlaces;
+        const periods = this.loandetails!.repaymentSchedule.periods;
         let i = 0;
         while (i < periods.length) {
           if (periods[i].period) {
             const p = periods[i];
-            p.dueDate = new Date(p.dueDate);
+            p.dueDate = new Date(p.dueDate as string);
             p.originalDueDate = p.dueDate;
             p.oroginalPrincipalDue = p.principalDue;
             p.originaltotalInstallmentAmountForPeriod = p.totalInstallmentAmountForPeriod;
-            p.formattedDueDate = this.dateFilter(p.dueDate, this.df);
+            p.formattedDueDate = this.fmt.date(p.dueDate, this.fmt.df) as string;
             i++;
           } else {
             periods.splice(i, 1);
           }
         }
-        if (data.interestType.code == 'interestType.flat') {
+        if (data.interestType!.code == 'interestType.flat') {
           this.enablePrincipal = true;
           this.enableInstallment = false;
-        } else if (data.interestType.code == 'interestType.declining.balance') {
-          if (data.amortizationType.code == 'amortizationType.equal.principal') {
+        } else if (data.interestType!.code == 'interestType.declining.balance') {
+          if (data.amortizationType!.code == 'amortizationType.equal.principal') {
             this.enablePrincipal = true;
-          } else if (data.amortizationType.code == 'amortizationType.equal.installments') {
+          } else if (data.amortizationType!.code == 'amortizationType.equal.installments') {
             this.enableInstallment = true;
           }
         } else {
@@ -77,8 +86,8 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
   }
 
   pattern(): void {
-    const ctx: Any = {
-      periods: this.loandetails.repaymentSchedule.periods,
+    const ctx: PatternDialog = {
+      periods: this.loandetails!.repaymentSchedule.periods,
       enablePrincipal: this.enablePrincipal,
       enableInstallment: this.enableInstallment,
       months: this.months,
@@ -90,8 +99,8 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
       $implicit: Object.assign(ctx, {
         submit: () => {
           const ad = ctx.adjustmentData;
-          const t1 = ad.fromDate.getTime();
-          let t2 = ad.fromDate.getTime();
+          const t1 = ad.fromDate!.getTime();
+          let t2 = ad.fromDate!.getTime();
           if (ad.toDate) {
             t2 = ad.toDate.getTime();
             if (t1 > t2) {
@@ -101,25 +110,26 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
           }
           ctx.invaliddaterangeerror = false;
           ref.close(ad);
-          for (const i in this.loandetails.repaymentSchedule.periods) {
-            const p = this.loandetails.repaymentSchedule.periods[i];
-            if (p.dueDate.getTime() >= t1 && p.dueDate.getTime() <= t2) {
+          for (const i in this.loandetails!.repaymentSchedule.periods) {
+            const p = this.loandetails!.repaymentSchedule.periods[i];
+            const due = p.dueDate as Date;
+            if (due.getTime() >= t1 && due.getTime() <= t2) {
               if (ctx.enableInstallment && ad.totalInstallmentAmountForPeriod) {
                 p.totalInstallmentAmountForPeriod = ad.totalInstallmentAmountForPeriod;
               } else if (ctx.enablePrincipal && ad.principalDue) {
                 p.principalDue = ad.principalDue;
               }
               if (ad.month || ad.day) {
-                const tempDate = new Date(p.dueDate);
+                const tempDate = new Date(due);
                 if (ad.month) {
-                  tempDate.setMonth(parseInt(ad.month) + p.dueDate.getMonth());
+                  tempDate.setMonth(parseInt(String(ad.month)) + due.getMonth());
                 }
                 if (ad.day) {
-                  const uiday = parseInt(ad.day);
+                  const uiday = parseInt(String(ad.day));
                   tempDate.setDate(numberOfDays(tempDate.getFullYear(), tempDate.getMonth() + 1, uiday));
                 }
                 p.dueDate = new Date(tempDate);
-                p.formattedDueDate = this.dateFilter(p.dueDate, this.df);
+                p.formattedDueDate = this.fmt.date(p.dueDate, this.fmt.df) as string;
               }
             }
           }
@@ -130,15 +140,15 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
   }
 
   addInstallment(index: number): void {
-    const installment = {};
-    this.loandetails.repaymentSchedule.periods.splice(index + 1, 0, installment);
+    const installment: SchedulePeriod = {};
+    this.loandetails!.repaymentSchedule.periods.splice(index + 1, 0, installment);
     this.newinstallments.push(installment);
   }
 
   deleteInstallment(index: number): void {
-    const periods = this.loandetails.repaymentSchedule.periods;
+    const periods = this.loandetails!.repaymentSchedule.periods;
     if (periods[index].period) {
-      this.deletedinstallments.push({ dueDate: this.dateFilter(periods[index].dueDate, this.df) });
+      this.deletedinstallments.push({ dueDate: this.fmt.date(periods[index].dueDate, this.fmt.df) as string });
     } else {
       const i = this.newinstallments.indexOf(periods[index]);
       if (i >= 0) {
@@ -148,17 +158,17 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
     periods.splice(index, 1);
   }
 
-  private getNewInstallments(): Any[] {
-    return this.newinstallments.map((n: Any) => {
-      const t: Any = { dueDate: this.dateFilter(n.dueDate, this.df) };
+  private getNewInstallments(): InstallmentChange[] {
+    return this.newinstallments.map((n) => {
+      const t: InstallmentChange = { dueDate: this.fmt.date(n.dueDate, this.fmt.df) as string };
       if (this.enablePrincipal) t.principal = n.principalDue;
       if (this.enableInstallment) t.installmentAmount = n.totalInstallmentAmountForPeriod;
       return t;
     });
   }
 
-  private constructRequestData(): Any {
-    const exceptions: Any = {};
+  private constructRequestData(): ScheduleExceptions {
+    const exceptions: ScheduleExceptions = {};
     const modified = this.getUpdatedInstallments();
     if (modified.length > 0) exceptions.modifiedinstallments = modified;
     const newinstalls = this.getNewInstallments();
@@ -167,26 +177,26 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
     return exceptions;
   }
 
-  private getUpdatedInstallments(): Any[] {
-    const modified: Any[] = [];
+  private getUpdatedInstallments(): InstallmentChange[] {
+    const modified: InstallmentChange[] = [];
     let modifiedIndex = 0;
     this.modifiedinstallments.splice(0);
-    for (const i in this.loandetails.repaymentSchedule.periods) {
-      const p = this.loandetails.repaymentSchedule.periods[i];
+    for (const i in this.loandetails!.repaymentSchedule.periods) {
+      const p = this.loandetails!.repaymentSchedule.periods[i];
       if (!p.period) continue;
-      const dateModified = p.originalDueDate.getTime() != p.dueDate.getTime();
+      const dateModified = p.originalDueDate!.getTime() != (p.dueDate as Date).getTime();
       if (!p.principalDue) p.principalDue = 0;
       const principalModified = p.oroginalPrincipalDue != p.principalDue;
       if (!p.totalInstallmentAmountForPeriod) p.totalInstallmentAmountForPeriod = 0;
       const installmentModified = p.originaltotalInstallmentAmountForPeriod != p.totalInstallmentAmountForPeriod;
       if (dateModified || principalModified || installmentModified) {
-        const modifiedInstallment: Any = {};
+        const modifiedInstallment: InstallmentChange = {};
         this.modifiedinstallments.push({});
-        modifiedInstallment.dueDate = this.dateFilter(p.originalDueDate, this.df);
+        modifiedInstallment.dueDate = this.fmt.date(p.originalDueDate, this.fmt.df);
         this.modifiedinstallments[modifiedIndex].dueDate = p.originalDueDate;
         if (dateModified) {
-          modifiedInstallment.modifiedDueDate = this.dateFilter(p.dueDate, this.df);
-          this.modifiedinstallments[modifiedIndex].modifiedDueDate = p.dueDate;
+          modifiedInstallment.modifiedDueDate = this.fmt.date(p.dueDate, this.fmt.df) as string;
+          this.modifiedinstallments[modifiedIndex].modifiedDueDate = p.dueDate as Date;
         }
         if (this.enablePrincipal && principalModified) {
           modifiedInstallment.principal = p.principalDue;
@@ -209,7 +219,7 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
     const ref = this.modal.open(this.resetTpl(), {
       $implicit: {
         delete: () =>
-          this.resourceFactory.variableinstallments.deleteVariations({ loanId: this.accountId }).subscribe(() => {
+          this.api.scheduleCommand('deleteVariations', { loanId: this.accountId }).subscribe(() => {
             ref.close('Close');
             this.loadData();
           }),
@@ -219,38 +229,39 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
   }
 
   private validateBeforesendingdata(): boolean {
-    return this.loandetails.repaymentSchedule.periods.some((p: Any) => !p.dueDate);
+    return this.loandetails!.repaymentSchedule.periods.some((p: SchedulePeriod) => !p.dueDate);
   }
 
-  validate(): Any {
+  validate(): boolean | undefined {
     if (this.validateBeforesendingdata()) return true;
     this.formData.exceptions = this.constructRequestData();
     const ex = this.formData.exceptions;
     if (!ex.modifiedinstallments && !ex.newinstallments && !ex.deletedinstallments) {
       return undefined;
     }
-    this.formData.locale = this.localeCode;
-    this.formData.dateFormat = this.df;
-    this.resourceFactory.variableinstallments.validate({ loanId: this.accountId }, this.formData).subscribe((data: Any) => {
+    this.formData.locale = this.fmt.locale;
+    this.formData.dateFormat = this.fmt.df;
+    this.api.scheduleCommand('calculateLoanSchedule', { loanId: this.accountId }, this.formData).subscribe((schedule) => {
+      const data = schedule as LoanSchedule & { periods: SchedulePeriod[] };
       for (const i in data.periods) {
         const vp = data.periods[i];
-        let index: Any = -1;
-        const date = new Date(vp.dueDate);
+        let index: number | string = -1;
+        const date = new Date(vp.dueDate as string);
         for (const j in this.modifiedinstallments) {
           const mi = this.modifiedinstallments[j];
-          if (mi.dueDate && mi.dueDate.getTime() == date.getTime()) {
+          if (mi.dueDate && (mi.dueDate as Date).getTime() == date.getTime()) {
             index = j;
             break;
           }
-          if (mi.modifiedDueDate && mi.modifiedDueDate.getTime() == date.getTime()) {
+          if (mi.modifiedDueDate && (mi.modifiedDueDate as Date).getTime() == date.getTime()) {
             index = j;
             break;
           }
         }
         vp.dueDate = date;
-        if (index > -1) {
-          const mi = this.modifiedinstallments[index];
-          vp.originalDueDate = mi.modifiedDueDate ? mi.dueDate : vp.dueDate;
+        if ((index as number) > -1) {
+          const mi = this.modifiedinstallments[index as number];
+          vp.originalDueDate = (mi.modifiedDueDate ? mi.dueDate : vp.dueDate) as Date;
           vp.oroginalPrincipalDue = mi.principal ? mi.oroginalPrincipalDue : vp.principalDue;
           vp.originaltotalInstallmentAmountForPeriod = mi.installmentAmount ? mi.originaltotalInstallmentAmountForPeriod : vp.totalInstallmentAmountForPeriod;
         } else {
@@ -258,21 +269,50 @@ export class AdjustRepaymentScheduleComponent extends LegacyScreen implements On
           vp.oroginalPrincipalDue = vp.principalDue;
           vp.originaltotalInstallmentAmountForPeriod = vp.totalInstallmentAmountForPeriod;
         }
-        vp.formattedDueDate = this.dateFilter(vp.dueDate, this.df);
+        vp.formattedDueDate = this.fmt.date(vp.dueDate, this.fmt.df) as string;
       }
-      this.loandetails.repaymentSchedule = data;
+      this.loandetails!.repaymentSchedule = data;
     });
     return undefined;
   }
 
   submit(): void {
-    this.formData.locale = this.localeCode;
-    this.formData.dateFormat = this.df;
+    this.formData.locale = this.fmt.locale;
+    this.formData.dateFormat = this.fmt.df;
     this.formData.exceptions = this.constructRequestData();
-    this.resourceFactory.variableinstallments.addVariations({ loanId: this.accountId }, this.formData).subscribe((data: Any) => {
-      this.location.path('/viewloanaccount/' + data.loanId);
+    this.api.scheduleCommand<CommandResult>('addVariations', { loanId: this.accountId }, this.formData).subscribe((data) => {
+      this.nav.go('/viewloanaccount/' + data.loanId);
     });
   }
+}
+
+type AdjustScheduleLoan = LoanAccount & { repaymentSchedule: LoanSchedule & { periods: SchedulePeriod[] } };
+
+/** Exceptions sent with `POST loans/:id/schedule` (calculateLoanSchedule / addVariations). */
+interface ScheduleExceptions {
+  modifiedinstallments?: InstallmentChange[];
+  newinstallments?: InstallmentChange[];
+  deletedinstallments?: { dueDate: string | Date | number[] | undefined }[];
+}
+
+/** Scope of the "pattern" dialog. */
+interface PatternDialog {
+  periods: SchedulePeriod[];
+  enablePrincipal: boolean;
+  enableInstallment: boolean;
+  months: number[];
+  days: number[];
+  adjustmentData: {
+    fromDate?: Date;
+    toDate?: Date;
+    principalDue?: number;
+    totalInstallmentAmountForPeriod?: number;
+    month?: number | string;
+    day?: number | string;
+  };
+  invaliddaterangeerror: boolean;
+  submit?: () => void;
+  cancel?: () => void;
 }
 
 /** Last day of the month when the requested day does not exist (31 → 30 in April). */

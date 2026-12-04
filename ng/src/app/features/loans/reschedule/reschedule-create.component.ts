@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import { NamedOption, RescheduleForm } from '../loans.models';
+import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/loans/:loanId/reschedule/` (S6-R028). Port of rescheduleloans.html + RescheduleLoansRequestController.js. */
@@ -11,46 +13,52 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './reschedule-create.component.html',
 })
-export class RescheduleCreateComponent extends LegacyScreen implements OnInit {
+export class RescheduleCreateComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  readonly ngjsEq = ngjsEq;
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
-  formData: Any = { submittedOnDate: new Date() };
-  rejectData: Any = {};
-  codes: Any;
-  comments: Any;
-  restrictDate: Any = undefined;
-  changeRepaymentDate: Any;
-  introduceGracePeriods: Any;
-  extendRepaymentPeriod: Any;
-  adjustinterestrates: Any;
-  changeEMI: Any;
-  changeFixedPrincipalPercentagePerInstallment: Any;
+  formData: RescheduleForm = { submittedOnDate: new Date() };
+  rejectData: Record<string, never> = {};
+  codes: NamedOption[] | undefined;
+  comments: string | undefined;
+  restrictDate: Date | undefined = undefined;
+  changeRepaymentDate: boolean | undefined;
+  introduceGracePeriods: boolean | undefined;
+  extendRepaymentPeriod: boolean | undefined;
+  adjustinterestrates: boolean | undefined;
+  changeEMI: boolean | undefined;
+  changeFixedPrincipalPercentagePerInstallment: boolean | undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.loanRescheduleResource.template({ scheduleId: 'template' }).subscribe((data: Any) => {
+    this.api.rescheduleTemplate({ scheduleId: 'template' }).subscribe((data) => {
       // the legacy check reads `data.length` of an object (always undefined), so no reason is preselected
-      if (data.length > 0) {
-        this.formData.rescheduleReasonId = data.rescheduleReasons[0].id;
+      if ((data.length as number) > 0) {
+        this.formData.rescheduleReasonId = data.rescheduleReasons![0].id;
       }
       this.codes = data.rescheduleReasons;
     });
   }
 
   cancel(): void {
-    this.location.path('/viewloanaccount/' + this.loanId);
+    this.nav.go('/viewloanaccount/' + this.loanId);
   }
 
   submit(): void {
     const f = this.formData;
     f.loanId = this.loanId;
-    f.dateFormat = this.df;
-    f.locale = this.localeCode;
-    f.rescheduleFromDate = this.dateFilter(f.rescheduleFromDate, this.df);
-    f.adjustedDueDate = this.dateFilter(f.adjustedDueDate, this.df);
-    f.submittedOnDate = this.dateFilter(f.submittedOnDate, this.df);
-    f.endDate = this.dateFilter(f.endDate, this.df);
+    f.dateFormat = this.fmt.df;
+    f.locale = this.fmt.locale;
+    f.rescheduleFromDate = this.fmt.date(f.rescheduleFromDate, this.fmt.df);
+    f.adjustedDueDate = this.fmt.date(f.adjustedDueDate, this.fmt.df);
+    f.submittedOnDate = this.fmt.date(f.submittedOnDate, this.fmt.df);
+    f.endDate = this.fmt.date(f.endDate, this.fmt.df);
     f.rescheduleReasonComment = this.comments;
-    this.resourceFactory.loanRescheduleResource.put({}, f).subscribe((data: Any) => {
-      this.location.path('/loans/' + this.loanId + '/viewreschedulerequest/' + data.resourceId);
+    this.api.rescheduleCommand('reschedule', {}, f).subscribe((data) => {
+      this.nav.go('/loans/' + this.loanId + '/viewreschedulerequest/' + data.resourceId);
     });
   }
 }

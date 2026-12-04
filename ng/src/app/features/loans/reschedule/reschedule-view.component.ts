@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import type { DynamicJson } from '../loans.models';
+import { RescheduleRequest, RescheduleRequestView } from '../loans.models';
+import { LegacyFormat, ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
 
 /** Route `#/loans/:loanId/viewreschedulerequest/:requestId` (S6-R029). Port of viewreschedulerequest.html + ViewRescheduleRequestController.js. */
@@ -11,32 +14,36 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './reschedule-view.component.html',
 })
-export class RescheduleViewComponent extends LegacyScreen implements OnInit {
+export class RescheduleViewComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(ScreenNav);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
   @Input() requestId?: string;
-  loanRescheduleDetails: Any;
-  loanTermVariationsData: Any;
-  rescheduleFromDate: Any;
-  submittedOnDate: Any;
-  changeRepaymentDate: Any;
-  introduceGracePeriods: Any;
-  extendRepaymentPeriod: Any;
-  adjustinterestrates: Any;
-  changeFixedPrincipalPercentagePerInstallment: Any;
-  changeEMI: Any;
+  loanRescheduleDetails: DynamicJson;
+  loanTermVariationsData: RescheduleRequest['loanTermVariationsData'];
+  rescheduleFromDate: string | undefined;
+  submittedOnDate: string | undefined;
+  changeRepaymentDate: boolean | undefined;
+  introduceGracePeriods: boolean | undefined;
+  extendRepaymentPeriod: boolean | undefined;
+  adjustinterestrates: boolean | undefined;
+  changeFixedPrincipalPercentagePerInstallment: boolean | undefined;
+  changeEMI: boolean | undefined;
 
   ngOnInit(): void {
-    this.resourceFactory.loanRescheduleResource.get({ scheduleId: this.requestId }).subscribe((data: Any) => {
+    this.api.reschedule<RescheduleRequestView>({ scheduleId: this.requestId }).subscribe((data) => {
       this.loanRescheduleDetails = data;
       this.loanTermVariationsData = data.loanTermVariationsData;
-      this.rescheduleFromDate = this.dateFilter(new Date(data.rescheduleFromDate), 'dd MMMM yyyy');
-      this.submittedOnDate = this.dateFilter(new Date(data.timeline.submittedOnDate), 'dd MMMM yyyy');
+      this.rescheduleFromDate = <string>this.fmt.date(new Date(data.rescheduleFromDate as number[] & string), 'dd MMMM yyyy');
+      this.submittedOnDate = <string>this.fmt.date(new Date(data.timeline!.submittedOnDate as number[] & string), 'dd MMMM yyyy');
       data.emichange = [];
-      for (const i in this.loanTermVariationsData) {
-        const v = this.loanTermVariationsData[i];
+      for (const v of this.loanTermVariationsData ?? []) {
         switch (v.termType.value) {
           case 'dueDate':
-            data.adjustedDueDate = this.dateFilter(v.dateValue, 'dd MMMM yyyy');
+            data.adjustedDueDate = this.fmt.date(v.dateValue, 'dd MMMM yyyy') as string;
             this.changeRepaymentDate = true;
             break;
           case 'graceOnPrincipal':
@@ -60,7 +67,7 @@ export class RescheduleViewComponent extends LegacyScreen implements OnInit {
             this.changeFixedPrincipalPercentagePerInstallment = true;
             break;
           case 'emiAmount':
-            data.emichange.push({ emi: v.decimalValue, instDate: this.dateFilter(v.dateValue, 'dd MMMM yyyy') });
+            data.emichange!.push({ emi: v.decimalValue, instDate: this.fmt.date(v.dateValue, 'dd MMMM yyyy') as string });
             this.changeEMI = true;
             break;
         }
@@ -69,18 +76,18 @@ export class RescheduleViewComponent extends LegacyScreen implements OnInit {
   }
 
   reject(): void {
-    this.location.path('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
+    this.nav.go('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
   }
 
   approve(): void {
-    this.location.path('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
+    this.nav.go('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
   }
 
   cancel(): void {
-    this.location.path('/loans/' + this.loanId + '/reschedule/');
+    this.nav.go('/loans/' + this.loanId + '/reschedule/');
   }
 
   submit(): void {
-    this.location.path('/loans/' + this.loanId + '/previewloanrepaymentschedule/' + this.requestId);
+    this.nav.go('/loans/' + this.loanId + '/previewloanrepaymentschedule/' + this.requestId);
   }
 }

@@ -1,6 +1,15 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
-import { Any, LegacyScreen } from '../../admin-system/legacy-screen';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { LoansApi } from '../loans.api';
+import { CreditBureauProductConfig, LoanAccount } from '../loans.models';
+import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+
+/**
+ * The credit bureau report (`creditBureauReportData`) is the bureau's own JSON (ThitsaWorks): its sections are
+ * strings or objects whose fields depend on the bureau, so they stay dynamic.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type BureauJson = any;
 
 /**
  * Routes `#/creditreport/thitsaworkCreditbureau/:cbId` and `#/creditreport/thitsaworkCreditbureau/:lpId/:cbId`
@@ -14,56 +23,60 @@ import { LOANS_IMPORTS } from '../loans-imports';
   imports: [...LOANS_IMPORTS],
   templateUrl: './cr-fetch.component.html',
 })
-export class CreditReportFetchComponent extends LegacyScreen implements OnInit {
+export class CreditReportFetchComponent implements OnInit {
+  protected readonly api = inject(LoansApi);
+  protected readonly nav = inject(ScreenNav);
+  /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
+  errorDetails: string[] | undefined = undefined;
   @Input() lpId?: string;
   @Input() cbId?: string;
   /** `$routeParams.productId` / `.id` (not part of these routes, so undefined like on the baseline). */
   @Input() productId?: string;
   @Input() id?: string;
-  formData: Any = {};
-  creditbureaus: Any[] = [];
-  loanproductId: Any;
-  creditbureauidvalue: Any;
-  localcountry: Any = {};
-  nrc: Any = null;
-  accountid: Any;
-  map: Any = {};
+  formData: Record<string, never> = {};
+  creditbureaus: unknown[] = [];
+  loanproductId: string | undefined;
+  creditbureauidvalue: string | undefined;
+  localcountry: Record<string, never> = {};
+  nrc: string | null = null;
+  accountid: undefined;
+  map: Record<string, never> = {};
   thitnrc = '';
-  thitsaworknrc: Any;
-  creditchecks: Any;
-  creditReportData: Any;
-  info: Any;
-  borrowerInfo: Any;
-  NRC: Any;
-  Name: Any;
-  Dob: Any;
-  Gender: Any;
-  Address: Any;
-  FatherName: Any;
-  creditScores: Any;
-  openAccounts: Any;
-  closedAccounts: Any;
-  creditBureauByLoanProduct: Any;
-  loandetails: Any;
+  thitsaworknrc: string | undefined;
+  creditchecks: BureauJson;
+  creditReportData: BureauJson;
+  info: BureauJson;
+  borrowerInfo: BureauJson;
+  NRC: BureauJson;
+  Name: BureauJson;
+  Dob: BureauJson;
+  Gender: BureauJson;
+  Address: BureauJson;
+  FatherName: BureauJson;
+  creditScores: BureauJson;
+  openAccounts: BureauJson;
+  closedAccounts: BureauJson;
+  creditBureauByLoanProduct: CreditBureauProductConfig | undefined;
+  loandetails: LoanAccount | undefined;
   private creditReportJson = '';
 
   ngOnInit(): void {
     this.creditbureauidvalue = this.cbId;
-    this.accountid = this.rootScope('id');
+    // `$rootScope.id` is never set anywhere in the app: always undefined
+    this.accountid = undefined;
     // the legacy controller overwrites routeParams.lpId with routeParams.productId
     this.loanproductId = this.productId;
-    this.resourceFactory.creditBureauByLoanProductId.get({ loanProductId: this.loanproductId }).subscribe((data: Any) => {
+    this.api.creditBureauForProduct({ loanProductId: this.loanproductId }).subscribe((data) => {
       this.creditBureauByLoanProduct = data;
-      this.cbId = data.organisationCreditBureauId;
-      this.lpId = data.loanProductId;
+      this.cbId = data.organisationCreditBureauId as unknown as string;
+      this.lpId = data.loanProductId as unknown as string;
     });
   }
 
   getcreditreport(): void {
     this.thitsaworknrc = this.thitnrc;
-    this.resourceFactory.creditBureauGeneric
-      .post(null, { loanProductID: this.loanproductId, NRC: this.thitsaworknrc, creditBureauID: this.creditbureauidvalue })
-      .subscribe((data: Any) => {
+    this.api.creditReport<BureauJson>({}, { loanProductID: this.loanproductId, NRC: this.thitsaworknrc, creditBureauID: this.creditbureauidvalue })
+      .subscribe((data: BureauJson) => {
         this.creditchecks = data.creditBureauReportData;
         this.creditReportJson = JSON.stringify(this.creditchecks);
         this.creditReportData = fromJson(this.creditchecks);
@@ -80,18 +93,17 @@ export class CreditReportFetchComponent extends LegacyScreen implements OnInit {
         this.openAccounts = fromJson('[' + active + ']');
         const paid = this.creditchecks.closedAccounts.toString().replace(/^\|\$/, '');
         this.closedAccounts = fromJson('[' + paid + ']');
-        this.resourceFactory.saveCreditReport
-          .post(null, { apiRequestBodyAsJson: this.creditReportJson, creditBureauId: this.creditbureauidvalue, nationalId: this.thitsaworknrc })
+        this.api.saveCreditReport({}, { apiRequestBodyAsJson: this.creditReportJson, creditBureauId: this.creditbureauidvalue, nationalId: this.thitsaworknrc })
           .subscribe();
       });
   }
 
   cancel(): void {
-    this.location.path('/creditBureauSummary/' + this.id + '/' + this.lpId);
+    this.nav.go('/creditBureauSummary/' + this.id + '/' + this.lpId);
   }
 }
 
 /** `angular.fromJson`: parses strings, returns other values unchanged. */
-function fromJson(value: Any): Any {
+function fromJson(value: BureauJson): BureauJson {
   return typeof value === 'string' ? JSON.parse(value) : value;
 }

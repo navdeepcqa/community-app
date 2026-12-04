@@ -45,19 +45,19 @@
     </tr>
     <tr>
         <td>{{ ('label.heading.currencyinmultiplesof') | translate }}</td>
-        <td colspan="3">{{ (depositproduct?.currency?.inMultiplesOf) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.currency?.inMultiplesOf) | fmtNumber }}</td>
     </tr>
     <tr>
         <td>{{ ('label.input.minDepositAmount') | translate }}</td>
-        <td colspan="3">{{ (depositproduct?.minDepositAmount) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.minDepositAmount) | fmtNumber }}</td>
     </tr>
     <tr>
         <td>{{ ('label.input.default.deposit.amount') | translate }}</td>
-        <td colspan="3">{{ (depositproduct?.depositAmount) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.depositAmount) | fmtNumber }}</td>
     </tr>
     <tr>
         <td>{{ ('label.input.maxDepositAmount') | translate }}</td>
-        <td colspan="3">{{ (depositproduct?.maxDepositAmount) | ngjs:'number' }}</td>
+        <td colspan="3">{{ (depositproduct?.maxDepositAmount) | fmtNumber }}</td>
     </tr>
     <!--<tr>
         <td>{{'label.heading.nominalannualinterestrate' | translate}}</td>
@@ -133,7 +133,7 @@
     </tr>
     <tr [class.ng-hide]="!(depositproduct?.minBalanceForInterestCalculation)">
         <td>{{ ('label.heading.minbalanceforinterestcalculation') | translate }}</td>
-        <td>{{ (depositproduct?.minBalanceForInterestCalculation) | ngjs:'number' }}</td>
+        <td>{{ (depositproduct?.minBalanceForInterestCalculation) | fmtNumber }}</td>
     </tr>
     <tr>
         <td>{{ ('label.heading.withholdtax') | translate }}</td>
@@ -158,9 +158,9 @@
         </td>
     </tr>
     <tr>
-        <td>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (depositproduct?.activeChart?.fromDate) | ngjs:'DateFormat' }}
+        <td>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (depositproduct?.activeChart?.fromDate) | userDate }}
         </td>
-        <td>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (depositproduct?.activeChart?.endDate) | ngjs:'DateFormat' }}
+        <td>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (depositproduct?.activeChart?.endDate) | userDate }}
         </td>
         &nbsp;
     </tr>
@@ -197,7 +197,7 @@
     <tr *ngFor="let charge of depositproduct?.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
         <td>{{ charge?.name }}</td>
         <td>{{ charge?.chargeCalculationType?.value }}</td>
-        <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+        <td>{{ (charge?.amount) | fmtNumber }}</td>
         <td>{{ charge?.chargeTimeType?.value }}</td>
     </tr>
     <tr>
@@ -313,7 +313,7 @@
                     <td>{{ (incentiveData?.conditionType?.code) | translate }} </td>
                     <td>{{ incentiveData?.attributeValueDesc }} </td>
                     <td>{{ (incentiveData?.incentiveType?.code) | translate }} </td>
-                    <td>{{ (incentiveData?.amount) | ngjs:'number' }}</td>
+                    <td>{{ (incentiveData?.amount) | fmtNumber }}</td>
                 </tr>
             </tbody></table>
         </div>

@@ -1,13 +1,12 @@
-// @ts-nocheck
 /**
- * S10: angularjs-nvd3-directives (app/scripts/modules/angularjs-nvd3-directives.js) included verbatim; a tiny module
+ * Vendored angularjs-nvd3-directives (app/scripts/modules/angularjs-nvd3-directives.js), kept as plain JavaScript; a tiny module
  * shim records each directive definition so LegacyChartComponent can run its controller + link functions natively
  * (no AngularJS), producing exactly the baseline's nvd3 SVG.
  */
 /* eslint-disable */
-export const NVD3_DIRECTIVES: Record<string, any> = {};
-const moduleShim: any = { directive: (name, spec) => { NVD3_DIRECTIVES[name] = spec; return moduleShim; } };
-const angular: any = {
+export const NVD3_DIRECTIVES = {};
+const moduleShim = { directive: (name, spec) => { NVD3_DIRECTIVES[name] = spec; return moduleShim; } };
+const angular = {
   module: () => moduleShim,
   isArray: Array.isArray,
   isDefined: (v) => typeof v !== 'undefined',

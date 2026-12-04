@@ -1,23 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import {
-  AccountName,
-  SavingsAccountingMappings,
-  SummaryMappingRow,
-  ChargeAccountMapping,
-  ChargeSummary,
-  CommandResult,
-  CurrencyOption,
-  EnumOption,
-  FormValue,
-  Id,
-  NamedOption,
-  PaymentChannelMapping,
-  apiUrl,
-  seg,
-} from '../common/product-http';
+import { AccountName, SavingsAccountingMappings, SummaryMappingRow, ChargeAccountMapping, ChargeSummary, CurrencyOption, EnumOption, FormValue, Id, NamedOption, PaymentChannelMapping, seg } from '../common/product-http';
 import { ProductFormMappings, ProductFormSource } from '../common/product-form';
+import { CommandResult, apiPath } from '../../../core/api-url';
 
 /** `GET /savingsproducts/template` (also part of `?template=true`). */
 export interface SavingProductTemplate extends ProductFormSource {
@@ -135,23 +121,23 @@ export class SavingProductsApi {
   private readonly http = inject(HttpClient);
 
   getAll(): Observable<SavingProduct[]> {
-    return this.http.get<SavingProduct[]>(apiUrl('/savingsproducts'));
+    return this.http.get<SavingProduct[]>(apiPath('/savingsproducts'));
   }
 
   get(id: Id): Observable<SavingProduct> {
-    return this.http.get<SavingProduct>(apiUrl('/savingsproducts' + seg(id), { template: 'true' }));
+    return this.http.get<SavingProduct>(apiPath('/savingsproducts' + seg(id), { template: 'true' }));
   }
 
   template(): Observable<SavingProductTemplate> {
-    return this.http.get<SavingProductTemplate>(apiUrl('/savingsproducts/template'));
+    return this.http.get<SavingProductTemplate>(apiPath('/savingsproducts/template'));
   }
 
   create(body: SavingProductForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/savingsproducts'), body);
+    return this.http.post<CommandResult>(apiPath('/savingsproducts'), body);
   }
 
   update(id: Id, body: SavingProductForm): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/savingsproducts' + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/savingsproducts' + seg(id)), body);
   }
 }
 

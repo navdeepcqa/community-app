@@ -1,24 +1,23 @@
 import { FormControl, Validators } from '@angular/forms';
 import { TestBed } from '@angular/core/testing';
-import { ChangeDetectorRef } from '@angular/core';
-import { LegacyBridgeService } from '../core/legacy-bridge.service';
-import { LEGACY_TRANSLATE_EVENTS, LegacyTranslatePipe } from './legacy-translate.pipe';
 import { provideTranslateService } from '@ngx-translate/core';
 import { parseTyped, toStruct } from './date-pop.directive';
 import { FormValidateComponent } from './form-validate.component';
 import { pageList } from './pagination.component';
 import { dotRemove, formatFineractDate, prettifyDataTableColumn } from './pipes';
+import { EN_US, setLocaleData } from './format/locale-data';
 
 describe('pipes', () => {
   it('formats Fineract date arrays with the given format', () => {
-    expect(formatFineractDate([2024, 1, 5], 'dd MMMM yyyy', null)).toBe('05 January 2024');
-    expect(formatFineractDate(null, 'dd MMMM yyyy', null)).toBe('');
+    expect(formatFineractDate([2024, 1, 5], 'dd MMMM yyyy')).toBe('05 January 2024');
+    expect(formatFineractDate(null, 'dd MMMM yyyy')).toBe('');
+    expect(formatFineractDate('not a date', 'dd MMMM yyyy')).toBe('');
   });
 
-  it('delegates to the legacy dateFilter when available', () => {
-    const filter = vi.fn(() => '05 janvier 2024');
-    expect(formatFineractDate([2024, 1, 5], 'dd MMMM yyyy', filter)).toBe('05 janvier 2024');
-    expect(filter).toHaveBeenCalled();
+  it('uses the locale data of the user language (month names)', () => {
+    setLocaleData({ ...EN_US, DATETIME_FORMATS: { ...EN_US.DATETIME_FORMATS, MONTH: ['janvier', ...(EN_US.DATETIME_FORMATS['MONTH'] as string[]).slice(1)] } });
+    expect(formatFineractDate([2024, 1, 5], 'dd MMMM yyyy')).toBe('05 janvier 2024');
+    setLocaleData(null);
   });
 
   it('removes dots like DotRemove', () => {
@@ -72,38 +71,6 @@ describe('FormValidateComponent', () => {
     fixture.componentRef.setInput('submitted', true);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('small.error').textContent).toContain('label.requirefield');
-  });
-});
-
-describe('LegacyTranslatePipe (raw key until the table loads — S1 regression, ContextQA run 917 case 570)', () => {
-  it('marks its view for check when angular-translate reports the table loaded', () => {
-    const handlers: Record<string, () => void> = {};
-    let table: Record<string, string> = {};
-    const rootScope = {
-      $on: (event: string, fn: () => void) => {
-        handlers[event] = fn;
-        return () => delete handlers[event];
-      },
-    };
-    const $filter = () => (key: string) => table[key] ?? key;
-    const bridge = new LegacyBridgeService();
-    bridge.attach({ get: (name: string) => (name === '$rootScope' ? rootScope : name === '$filter' ? $filter : null) });
-    const cdr = { markForCheck: vi.fn(), detectChanges: vi.fn() };
-    TestBed.configureTestingModule({
-      providers: [
-        { provide: LegacyBridgeService, useValue: bridge },
-        { provide: ChangeDetectorRef, useValue: cdr },
-      ],
-    });
-    const pipe = TestBed.runInInjectionContext(() => new LegacyTranslatePipe());
-    expect(pipe.transform('label.button.signin')).toBe('label.button.signin');
-    expect(Object.keys(handlers).sort()).toEqual([...LEGACY_TRANSLATE_EVENTS].sort());
-    table = { 'label.button.signin': 'Sign In' };
-    handlers['$translateLoadingSuccess']();
-    expect(cdr.markForCheck).toHaveBeenCalled();
-    expect(pipe.transform('label.button.signin')).toBe('Sign In');
-    pipe.ngOnDestroy();
-    expect(Object.keys(handlers)).toEqual([]);
   });
 });
 

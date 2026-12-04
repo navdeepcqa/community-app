@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import { CreditBureauProductConfig, LoanAccount } from '../loans.models';
-import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { NavigationService } from '../../../core/navigation.service';
 
 /**
  * The credit bureau report (`creditBureauReportData`) is the bureau's own JSON (ThitsaWorks): its sections are
@@ -25,7 +25,7 @@ type BureauJson = any;
 })
 export class CreditReportFetchComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() lpId?: string;
@@ -99,7 +99,7 @@ export class CreditReportFetchComponent implements OnInit {
   }
 
   cancel(): void {
-    this.nav.go('/creditBureauSummary/' + this.id + '/' + this.lpId);
+    this.nav.navigate('/creditBureauSummary/' + this.id + '/' + this.lpId);
   }
 }
 

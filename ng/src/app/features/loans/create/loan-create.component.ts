@@ -16,9 +16,12 @@ import {
   LoanTemplate,
   NamedOption,
 } from '../loans.models';
-import { LegacyFormat, ScreenNav, UiDisplayConfig, UiDisplayConfigService, ngjsEq } from '../common/screen-support';
 import { TranslateService } from '@ngx-translate/core';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { UiConfig, UiConfigService } from '../../../core/ui-config.service';
+import { sameOption } from '../../../shared/forms';
 
 /**
  * Routes `#/newclientloanaccount/:clientId`, `#/newgrouploanaccount/:groupId` and
@@ -37,12 +40,12 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanCreateComponent implements OnInit, DoCheck {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
-  private readonly uiConfig = inject(UiDisplayConfigService);
+  private readonly uiConfig = inject(UiConfigService);
   private readonly translateService = inject(TranslateService);
   reverse: boolean | undefined;
   strict: boolean | undefined;
@@ -134,7 +137,7 @@ export class LoanCreateComponent implements OnInit, DoCheck {
         this.groupName = data.group.name;
       }
     });
-    this.uiConfig.appendTo((config) => (this.response = config));
+    this.uiConfig.whenEnabled((config) => (this.response = config));
   }
 
   /** `scope.$watch('formData', …, true)`: the review step mirrors the form (deep watch). */
@@ -183,7 +186,7 @@ export class LoanCreateComponent implements OnInit, DoCheck {
             this.formDat.datatables[index] = { data: {} };
           }
           if (isEmpty(this.formData.datatables![index])) {
-            this.formData.datatables![index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.fmt.locale } };
+            this.formData.datatables![index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.fmt.localeCode } };
           }
           if (datatable.columnHeaderData[i].columnDisplayType == 'DATETIME') {
             this.formDat.datatables[index].data[datatable.columnHeaderData[i].columnName] = {};
@@ -370,16 +373,16 @@ export class LoanCreateComponent implements OnInit, DoCheck {
     if (f.datatables === undefined || f.datatables.length == 0) {
       delete f.datatables;
     }
-    const reqFirstDate = this.fmt.date(this.date.first, this.fmt.df);
-    const reqSecondDate = this.fmt.date(this.date.second, this.fmt.df);
-    const reqThirdDate = this.fmt.date(this.date.third, this.fmt.df);
-    const reqFourthDate = this.fmt.date(this.date.fourth, this.fmt.df);
+    const reqFirstDate = this.fmt.dateOrValue(this.date.first, this.fmt.dateFormat);
+    const reqSecondDate = this.fmt.dateOrValue(this.date.second, this.fmt.dateFormat);
+    const reqThirdDate = this.fmt.dateOrValue(this.date.third, this.fmt.dateFormat);
+    const reqFourthDate = this.fmt.dateOrValue(this.date.fourth, this.fmt.dateFormat);
     if (this.charges.length > 0) {
-      f.charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amount, dueDate: this.fmt.date(c.dueDate, this.fmt.df) }));
+      f.charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amount, dueDate: this.fmt.dateOrValue(c.dueDate, this.fmt.dateFormat) }));
     }
     if (f.disbursementData!.length > 0) {
       for (const d of f.disbursementData ?? []) {
-        d.expectedDisbursementDate = this.fmt.date(d.expectedDisbursementDate, this.fmt.df);
+        d.expectedDisbursementDate = this.fmt.dateOrValue(d.expectedDisbursementDate, this.fmt.dateFormat);
       }
     }
     if (this.collaterals.length > 0) {
@@ -392,8 +395,8 @@ export class LoanCreateComponent implements OnInit, DoCheck {
     delete f.syncRepaymentsWithMeeting;
     f.interestChargedFromDate = reqThirdDate;
     f.repaymentsStartingFromDate = reqFourthDate;
-    f.locale = this.fmt.locale;
-    f.dateFormat = this.fmt.df;
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.loanType = this.inparams.templateType;
     f.expectedDisbursementDate = reqSecondDate;
     f.submittedOnDate = reqFirstDate;
@@ -423,16 +426,16 @@ export class LoanCreateComponent implements OnInit, DoCheck {
     const f = this.formData;
     delete f.charges;
     delete f.collateral;
-    const reqFirstDate = this.fmt.date(this.date.first, this.fmt.df);
-    const reqSecondDate = this.fmt.date(this.date.second, this.fmt.df);
-    const reqThirdDate = this.fmt.date(this.date.third, this.fmt.df);
-    const reqFourthDate = this.fmt.date(this.date.fourth, this.fmt.df);
+    const reqFirstDate = this.fmt.dateOrValue(this.date.first, this.fmt.dateFormat);
+    const reqSecondDate = this.fmt.dateOrValue(this.date.second, this.fmt.dateFormat);
+    const reqThirdDate = this.fmt.dateOrValue(this.date.third, this.fmt.dateFormat);
+    const reqFourthDate = this.fmt.dateOrValue(this.date.fourth, this.fmt.dateFormat);
     if (this.charges.length > 0) {
-      f.charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amount, dueDate: this.fmt.date(c.dueDate, this.fmt.df) }));
+      f.charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amount, dueDate: this.fmt.dateOrValue(c.dueDate, this.fmt.dateFormat) }));
     }
     if (f.disbursementData!.length > 0) {
       for (const d of f.disbursementData ?? []) {
-        d.expectedDisbursementDate = this.fmt.date(d.expectedDisbursementDate, this.fmt.df);
+        d.expectedDisbursementDate = this.fmt.dateOrValue(d.expectedDisbursementDate, this.fmt.dateFormat);
       }
     }
     if (this.collaterals.length > 0) {
@@ -444,17 +447,17 @@ export class LoanCreateComponent implements OnInit, DoCheck {
     delete f.syncRepaymentsWithMeeting;
     f.interestChargedFromDate = reqThirdDate;
     f.repaymentsStartingFromDate = reqFourthDate;
-    f.locale = this.fmt.locale;
-    f.dateFormat = this.fmt.df;
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.loanType = this.inparams.templateType;
     f.expectedDisbursementDate = reqSecondDate;
     f.submittedOnDate = reqFirstDate;
     f.createStandingInstructionAtDisbursement = f.createStandingInstructionAtDisbursement;
     if (this.date.recalculationRestFrequencyDate) {
-      f.recalculationRestFrequencyDate = this.fmt.date(this.date.recalculationRestFrequencyDate, this.fmt.df);
+      f.recalculationRestFrequencyDate = this.fmt.dateOrValue(this.date.recalculationRestFrequencyDate, this.fmt.dateFormat);
     }
     if (this.date.recalculationCompoundingFrequencyDate) {
-      f.recalculationCompoundingFrequencyDate = this.fmt.date(this.date.recalculationCompoundingFrequencyDate, this.fmt.df);
+      f.recalculationCompoundingFrequencyDate = this.fmt.dateOrValue(this.date.recalculationCompoundingFrequencyDate, this.fmt.dateFormat);
     }
     if (f.interestCalculationPeriodType == 0) {
       f.allowPartialPeriodInterestCalcualtion = false;
@@ -463,17 +466,17 @@ export class LoanCreateComponent implements OnInit, DoCheck {
       this.datatables.forEach((datatable: LoanDataTable, index: number) => {
         this.columnHeaders = datatable.columnHeaderData;
         this.columnHeaders.forEach((_c, i) => {
-          this.dateFormat = this.fmt.df + ' ' + this.tf;
+          this.dateFormat = this.fmt.dateFormat + ' ' + this.tf;
           const col = this.columnHeaders[i];
           const val = this.formDat.datatables[index].data[col.columnName];
           if (col.columnDisplayType == 'DATE') {
             if (val !== undefined) {
-              f.datatables![index].data[col.columnName] = this.fmt.date(val, this.dateFormat);
+              f.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val, this.dateFormat);
               f.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           } else if (col.columnDisplayType == 'DATETIME') {
             if (val.date !== undefined && val.time !== undefined) {
-              f.datatables![index].data[col.columnName] = this.fmt.date(val.date, this.fmt.df) + ' ' + this.fmt.date(val.time, this.tf);
+              f.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val.date, this.fmt.dateFormat) + ' ' + this.fmt.dateOrValue(val.time, this.tf);
               f.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           }
@@ -483,14 +486,14 @@ export class LoanCreateComponent implements OnInit, DoCheck {
       delete f.datatables;
     }
     // loanResource.save(formData): a single object is the request body
-    this.api.loanSave(null, f).subscribe((data) => this.nav.go('/viewloanaccount/' + data.loanId));
+    this.api.loanSave(null, f).subscribe((data) => this.nav.navigate('/viewloanaccount/' + data.loanId));
   }
 
   cancel(): void {
     if (this.groupId) {
-      this.nav.go('/viewgroup/' + this.groupId);
+      this.nav.navigate('/viewgroup/' + this.groupId);
     } else if (this.clientId) {
-      this.nav.go('/viewclient/' + this.clientId);
+      this.nav.navigate('/viewclient/' + this.clientId);
     }
   }
 }

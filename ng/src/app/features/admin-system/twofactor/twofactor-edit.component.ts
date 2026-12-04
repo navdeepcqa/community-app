@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { EMAIL_CONFIGS, SMS_CONFIGS, TOKEN_CONFIGS, TwoFactorApi } from './twofactor.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 interface ConfigField {
   name: string;
@@ -25,7 +25,7 @@ const MULTILINE_CONFIGS = ['otp-delivery-sms-text', 'otp-delivery-email-body'];
 export class TwofactorEditComponent implements OnInit {
   @Input() configType?: string;
   private readonly api = inject(TwoFactorApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   configs: ConfigField[] = [];
   disabledTwoFactor = false;
   errorDetails: unknown[] | undefined = undefined;

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { Code, CodesApi } from '../codes/codes.api';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { ENTITY_ID_COLUMNS } from './datatable-entry';
 import { ColumnForm, Datatable, DatatableForm, DatatablesApi } from './datatables.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/editdatatable/:tableName` (S3-R017). Port of views/system/editdatatable.html + EditDataTableController.js. */
 @Component({
@@ -20,7 +20,7 @@ export class DatatableEditComponent implements OnInit {
   @Input() tableName?: string;
   private readonly api = inject(DatatablesApi);
   private readonly codesApi = inject(CodesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   columns: ColumnForm[] = [];
   dropColumns: { name: string }[] = [];

@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgbDate, NgbDatepicker, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
-import { LegacyBridgeService } from '../core/legacy-bridge.service';
 import { LocalStorageService } from '../core/local-storage.service';
 import { formatFineractDate } from './pipes';
 
@@ -73,7 +72,6 @@ export class DatePopDirective implements ControlValueAccessor, OnDestroy {
   private readonly el = inject<ElementRef<HTMLInputElement>>(ElementRef);
   private readonly vcr = inject(ViewContainerRef);
   private readonly storage = inject(LocalStorageService);
-  private readonly bridge = inject(LegacyBridgeService);
   private popup: ComponentRef<NgbDatepicker> | null = null;
   private value: Date | string | null = null;
   private onChange: (value: Date | string | null) => void = () => undefined;
@@ -136,7 +134,7 @@ export class DatePopDirective implements ControlValueAccessor, OnDestroy {
     if (typeof value === 'string') {
       return value;
     }
-    return formatFineractDate(value, this.storage.dateFormat(), this.bridge.dateFilter());
+    return formatFineractDate(value, this.storage.dateFormat());
   }
 
   private open(): void {

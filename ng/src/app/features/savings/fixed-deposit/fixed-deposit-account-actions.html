@@ -42,7 +42,7 @@
                             <label class="control-label col-sm-2" for="maturityAmount">{{ ('label.account.maturity.amount') | translate }}<span class="required">*</span></label>
 
                             <div class="col-sm-3">
-                                <span class="padded-td">{{ currency?.displaySymbol }}&nbsp;{{ (maturityAmount) | ngjs:'number' }}</span>
+                                <span class="padded-td">{{ currency?.displaySymbol }}&nbsp;{{ (maturityAmount) | fmtNumber }}</span>
                             </div>
                             
                         </div>

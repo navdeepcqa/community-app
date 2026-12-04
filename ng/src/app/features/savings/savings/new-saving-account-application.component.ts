@@ -15,8 +15,11 @@ import {
 } from '../account-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { AccountApplicationForm, ApplicationTemplate, ProductOption, SavingsCharge, StaffOption, formValue } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /**
  * `#/new_client_saving_application/:clientId` (S7-R008), `#/new_group_saving_application/:groupId[/:centerEntity]`
@@ -39,8 +42,8 @@ export class NewSavingAccountApplicationComponent implements OnInit {
   @ViewChild(WizardComponent) private wizard?: WizardComponent;
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
   readonly formValue = formValue;
   readonly fieldType = fieldType;
@@ -125,7 +128,7 @@ export class NewSavingAccountApplicationComponent implements OnInit {
       if (data.lockinPeriodFrequencyType) f.lockinPeriodFrequencyType = data.lockinPeriodFrequencyType.id;
       if (data.withdrawalFeeType) f.withdrawalFeeType = data.withdrawalFeeType.id;
       this.datatables = data.datatables ?? [];
-      this.noOfTabs = handleDatatables(data.datatables, this.fmt.locale(), this.formData, this.formDat);
+      this.noOfTabs = handleDatatables(data.datatables, this.fmt.localeCode, this.formData, this.formDat);
       this.disabled = false;
       this.savingdetails = {
         ...structuredClone(this.formData),
@@ -158,8 +161,8 @@ export class NewSavingAccountApplicationComponent implements OnInit {
   submit(): void {
     const f = this.formData;
     f.submittedOnDate = this.fmt.date(this.date.submittedOnDate);
-    f.locale = this.fmt.locale();
-    f.dateFormat = this.fmt.df();
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.monthDayFormat = 'dd MMM';
     f.charges = [];
     if (this.clientId) f.clientId = this.clientId;

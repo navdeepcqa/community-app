@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { LegacyModalRef, LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
 import { Job, JobsApi } from './jobs.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 interface ErrorDialog {
   error: string | undefined;
@@ -20,7 +20,7 @@ interface ErrorDialog {
 })
 export class JobListComponent implements OnInit {
   private readonly api = inject(JobsApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly modal = inject(LegacyModalService);
   private readonly errorTpl = viewChild.required<TemplateRef<{ $implicit: ErrorDialog }>>('tpl_errorlog');
   private jobIdArray: number[] = [];

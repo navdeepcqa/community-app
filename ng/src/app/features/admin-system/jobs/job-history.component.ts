@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { LegacyModalRef, LegacyModalService } from '../legacy-modal';
-import { OffsetPager } from '../support/offset-pager';
 import { JobRun, JobsApi } from './jobs.api';
+import { OffsetPager } from '../../../shared/offset-pager';
 
 interface ErrorDialog {
   error: string | undefined;

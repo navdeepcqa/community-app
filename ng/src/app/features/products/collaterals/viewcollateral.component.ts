@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductDialogs, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS, ProductDialogs } from '../common/product-ui';
 import { Collateral, CollateralsApi } from './collaterals.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/viewcollateral/:id` (S4-R010), ViewCollateralController.js: details and the delete confirmation dialog. */
 @Component({
@@ -14,7 +15,7 @@ import { Collateral, CollateralsApi } from './collaterals.api';
 export class ViewcollateralComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(CollateralsApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
   private readonly dialogs = inject(ProductDialogs);
 
   @ViewChild('deletecollateralprod') private deleteTemplate!: TemplateRef<unknown>;

@@ -3,9 +3,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { LoansApi } from '../loans.api';
-import { ResourceHttp } from './resource-http';
-import { encodeUriQuery, resourceUrl, serializeQuery } from './resource-url';
-import { ScreenNav, ngjsEq } from './screen-support';
+import { ResourceHttp } from '../../../core/resource-http';
+import { encodeUriQuery, resourceUrl, serializeQuery } from '../../../core/api-url';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 const API = '/fineract-provider/api/v1';
 
@@ -96,12 +97,12 @@ describe('LoansApi requests', () => {
   });
 });
 
-describe('ScreenNav', () => {
+describe('NavigationService', () => {
   it('navigates with a URLSearchParams query like $location.search(obj)', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const router = TestBed.inject(Router);
     const spy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
-    TestBed.inject(ScreenNav).go('viewtransactions/L1', { productName: 'A B', clientId: 3, groupId: undefined });
+    TestBed.inject(NavigationService).navigate('viewtransactions/L1', { productName: 'A B', clientId: 3, groupId: undefined });
     expect(spy).toHaveBeenCalledWith('/viewtransactions/L1?productName=A+B&clientId=3');
   });
 
@@ -110,7 +111,7 @@ describe('ScreenNav', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     const before = window.location.hash;
     window.location.hash = '#/loanaccount/83/modifytransaction?transactionId=122';
-    TestBed.inject(ScreenNav).go('/viewloanaccount/81');
+    TestBed.inject(NavigationService).navigate('/viewloanaccount/81');
     window.location.hash = before;
     expect(spy).toHaveBeenCalledWith('/viewloanaccount/81?transactionId=122');
   });
@@ -118,13 +119,13 @@ describe('ScreenNav', () => {
   it('drops a trailing slash before navigating (the route table has none)', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    TestBed.inject(ScreenNav).go('/searchtransaction/', { loanId: 83 });
+    TestBed.inject(NavigationService).navigate('/searchtransaction/', { loanId: 83 });
     expect(spy).toHaveBeenCalledWith('/searchtransaction?loanId=83');
   });
 
-  it('ngjsEq treats undefined, null and empty string as the placeholder', () => {
-    expect(ngjsEq(undefined, '')).toBe(true);
-    expect(ngjsEq(null, undefined)).toBe(true);
-    expect(ngjsEq(1, '1')).toBe(false);
+  it('sameOption treats undefined, null and empty string as the placeholder', () => {
+    expect(sameOption(undefined, '')).toBe(true);
+    expect(sameOption(null, undefined)).toBe(true);
+    expect(sameOption(1, '1')).toBe(false);
   });
 });

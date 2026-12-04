@@ -85,9 +85,9 @@
                                 <td>{{ data?.actionName }}</td>
                                 <td>{{ data?.entityName }}</td>
                                 <td>{{ data?.officeName }}</td>
-                                <td>{{ data?.madeOnDate | ngjsDate:'d MMM y h:mm:ss' }}</td>
+                                <td>{{ data?.madeOnDate | fmtDate:'d MMM y h:mm:ss' }}</td>
                                 <td>{{ data?.checker }}</td>
-                                <td>{{ data?.checkedOnDate | ngjsDate:'d MMM y h:mm:ss' }}</td>
+                                <td>{{ data?.checkedOnDate | fmtDate:'d MMM y h:mm:ss' }}</td>
                             </tr>
                             </tbody>
                         </table>

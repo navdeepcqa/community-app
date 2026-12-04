@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { LocalStorageService } from '../../../core/local-storage.service';
-import { ShellState } from '../../../shell/shell-state.service';
+import { LocaleService } from '../../../core/locale.service';
 import { REPORT_IMPORTS } from '../reports-ui';
 import { LegacyDates, ReportsNavigation, legacyCompare, quiet } from '../reports-common';
 import {
@@ -52,7 +52,7 @@ export class IndividualcollectionsheetComponent implements OnInit {
   private readonly nav = inject(ReportsNavigation);
   private readonly dates = inject(LegacyDates);
   private readonly storage = inject(LocalStorageService);
-  private readonly shell = inject(ShellState);
+  private readonly locale = inject(LocaleService);
   readonly cmp = legacyCompare;
 
   offices: IdNameItem[] = [];
@@ -93,9 +93,9 @@ export class IndividualcollectionsheetComponent implements OnInit {
   }
 
   previewCollectionSheet(): void {
-    this.formData = { dateFormat: this.shell.df, locale: this.storage.languageCode() };
+    this.formData = { dateFormat: this.locale.df, locale: this.storage.languageCode() };
     if (this.date.transactionDate) {
-      this.formData.transactionDate = this.dates.format(this.date.transactionDate, this.shell.df);
+      this.formData.transactionDate = this.dates.format(this.date.transactionDate, this.locale.df);
     }
     this.formData.staffId = this.loanOfficerId;
     this.formData.officeId = this.officeId;
@@ -111,9 +111,9 @@ export class IndividualcollectionsheetComponent implements OnInit {
   }
 
   submit(): void {
-    const data: Record<string, unknown> = { dateFormat: this.shell.df, locale: this.storage.languageCode() };
+    const data: Record<string, unknown> = { dateFormat: this.locale.df, locale: this.storage.languageCode() };
     if (this.date.transactionDate) {
-      data['transactionDate'] = this.dates.format(this.date.transactionDate, this.shell.df);
+      data['transactionDate'] = this.dates.format(this.date.transactionDate, this.locale.df);
     }
     data['actualDisbursementDate'] = this.formData.transactionDate;
     data['bulkDisbursementTransactions'] = [];

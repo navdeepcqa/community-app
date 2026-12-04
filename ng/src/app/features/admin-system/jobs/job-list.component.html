@@ -40,13 +40,13 @@
     		            </tr>
     		        </thead>
     		        <tbody>
-    		            <tr *ngFor="let job of jobs | ngjsOrderBy:'displayName':reverse; let $index = index; let $first = first; let $last = last" class="pointer-main">
+    		            <tr *ngFor="let job of jobs | fmtOrderBy:'displayName':reverse; let $index = index; let $first = first; let $last = last" class="pointer-main">
     		                <td><input ng-model="job.checkbox" type="checkbox" [ngModel]="job?.checkbox" (ngModelChange)="job.checkbox = $event" [ngModelOptions]="{standalone: true}" (ngModelChange)="runJobSelected(job.jobId, job.checkbox)" /></td>
     		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.displayName }}</td>
     		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.nextRunTime }}</td>
     		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.lastRunHistory?.jobRunStartTime }}</td>
     		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.lastRunHistory?.status }}</td>
-    		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.currentlyRunning | ngjsYesOrNo }}</td>
+    		                <td class="pointer" (click)="routeTo(job.jobId); null">{{ job?.currentlyRunning | yesOrNo }}</td>
     		                <td><button [class.ng-hide]="!(job?.lastRunHistory?.jobRunErrorLog)" class="btn btn-warning" (click)="errorLog(job.jobId); null"><i class="fa fa-exclamation"></i></button></td>
     		            </tr>
     		        </tbody>

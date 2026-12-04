@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export interface Role {
   id: number;
@@ -23,7 +24,7 @@ export interface RolePermissions extends Role {
 /** `/roles` and `/roles/:id/permissions` (legacy `roleResource`, `rolePermissionResource`). */
 @Injectable({ providedIn: 'root' })
 export class RolesApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<Role[]> {
     return this.http.get<Role[]>(['roles']);

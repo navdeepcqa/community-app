@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, injec
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
@@ -124,7 +124,7 @@ export const TELLER_STATUSES = [
 })
 export class TellerListComponent implements OnInit {
   private readonly api = inject(CashMgmtApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly perPage = 15;
   readonly tellers = signal<Teller[]>([]);
@@ -140,18 +140,18 @@ export class TellerListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewtellers/' + id);
+    this.nav.go('/viewtellers/' + id);
   }
 
   routeToCashiers(id: number): void {
-    this.bridge.navigate('/tellers/' + id + '/cashiers/');
+    this.nav.go('/tellers/' + id + '/cashiers/');
   }
 
   routeToDelete(id: number): void {
     this.api.deleteTeller(id).subscribe({
       next: () => {
         this.api.tellers().subscribe((d) => this.tellers.set(d));
-        this.bridge.navigate('/tellers');
+        this.nav.go('/tellers');
       },
       error: () => undefined,
     });
@@ -348,7 +348,7 @@ export class TellerEditComponent implements OnInit {
   readonly tellerId = input<string | number | null>(null);
   private readonly api = inject(CashMgmtApi);
   private readonly lookups = inject(OrgLookupsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly statuses = TELLER_STATUSES;
   readonly today = new Date();
@@ -409,6 +409,6 @@ export class TellerEditComponent implements OnInit {
       endDate: this.fmt.date(v.endDate),
     });
     const request = this.isEdit() ? this.api.updateTeller(this.tellerId()!, body) : this.api.createTeller(body);
-    request.subscribe({ next: (d) => this.bridge.navigate('/viewtellers/' + d.resourceId), error: () => undefined });
+    request.subscribe({ next: (d) => this.nav.go('/viewtellers/' + d.resourceId), error: () => undefined });
   }
 }

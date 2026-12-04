@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { Page } from '../support/offset-pager';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { Page } from '../../../shared/offset-pager';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export interface JobRun {
   version?: number;
@@ -34,7 +35,7 @@ export interface JobForm {
 /** `/jobs` and `/scheduler` (legacy `jobsResource`, `schedulerResource`). */
 @Injectable({ providedIn: 'root' })
 export class JobsApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<Job[]> {
     return this.http.get<Job[]>(['jobs']);

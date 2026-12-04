@@ -4,7 +4,6 @@ import { ChangeDetectionStrategy, Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideRouter } from '@angular/router';
-import { ScreenNav } from './common/screen-support';
 import { S6_ROUTES } from '../../route-tables';
 import { LoanActionsComponent } from './actions/loan-actions.component';
 import { LoanChargeAddComponent } from './charges/charge-add.component';
@@ -21,6 +20,7 @@ import { NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
+import { NavigationService } from '../../core/navigation.service';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({
@@ -95,7 +95,7 @@ describe('S6 behaviour', () => {
     });
     expect(c.formData.paymentTypeId).toBe(3);
     expect(c.formData.transactionAmount).toBe(150.5);
-    const nav = vi.spyOn(TestBed.inject(ScreenNav), 'go').mockImplementation(() => undefined);
+    const nav = vi.spyOn(TestBed.inject(NavigationService), 'navigate').mockImplementation(() => undefined);
     c.submit();
     const req = http.expectOne((r) => r.method === 'POST' && r.urlWithParams.includes('/loans/12/transactions?'));
     expect(req.request.urlWithParams).toContain('command=repayment');

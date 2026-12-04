@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import { LoanCharge } from '../loans.models';
-import { LegacyFormat, ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/loan/:loanId/editcharge/:id` (S6-R021). Port of editloancharge.html + EditLoanChargeController.js. */
 @Component({
@@ -15,8 +16,8 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanChargeEditComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
@@ -31,13 +32,13 @@ export class LoanChargeEditComponent implements OnInit {
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.loanId);
+    this.nav.navigate('/viewloanaccount/' + this.loanId);
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale;
+    this.formData.locale = this.fmt.localeCode;
     this.api.loanPut({ resourceType: 'charges', resourceId: this.id, loanId: this.loanId }, this.formData).subscribe((data) => {
-      this.nav.go('/viewloanaccount/' + data.loanId);
+      this.nav.navigate('/viewloanaccount/' + data.loanId);
     });
   }
 }

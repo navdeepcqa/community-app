@@ -27,7 +27,7 @@ export abstract class DepositProductFormBase extends ProductFormBase<DepositProd
   protected editor!: ChartEditor;
 
   protected createEditor(options: ChartEditorOptions): void {
-    this.editor = new ChartEditor(options, (v) => this.fmt.date(v), () => this.fmt.locale(), () => this.fmt.df());
+    this.editor = new ChartEditor(options, (v) => this.fmt.date(v), () => this.fmt.localeCode, () => this.fmt.dateFormat);
   }
 
   get chart(): InterestChart {

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { ProductMix, ProductMixApi } from './product-mix.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/productmix` (S4-R038), ProductMixController.js. */
 @Component({
@@ -13,7 +14,7 @@ import { ProductMix, ProductMixApi } from './product-mix.api';
 })
 export class ProductmixComponent implements OnInit {
   private readonly api = inject(ProductMixApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
   productmixes: ProductMix[] = [];
 

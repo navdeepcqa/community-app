@@ -1,8 +1,8 @@
 import { Directive, TemplateRef, ViewChild } from '@angular/core';
 import { ChartScreen } from './chart-screen';
 import { ChartEditor, ChartEditorOptions, InterestChart, optionId, setOptionId } from './deposit-chart';
-import { ngOptionsCompare } from '../common/product-ui';
 import { depositKind } from '../common/deposit-products.api';
+import { sameValue } from '../../../shared/forms';
 
 /**
  * Create/EditInterestRateChartController.js: the chart form with its slab rows and incentive dialogs. Saving sends
@@ -12,7 +12,7 @@ import { depositKind } from '../common/deposit-products.api';
 export abstract class ChartForm extends ChartScreen {
   @ViewChild('incentive') private incentiveTemplate?: TemplateRef<unknown>;
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   readonly optionId = optionId;
   readonly setOptionId = setOptionId;
   readonly restrictDate = new Date();
@@ -20,7 +20,7 @@ export abstract class ChartForm extends ChartScreen {
   protected editor!: ChartEditor;
 
   protected createEditor(options: ChartEditorOptions): ChartEditor {
-    return new ChartEditor(options, (v) => this.fmt.date(v), () => this.fmt.locale(), () => this.fmt.df());
+    return new ChartEditor(options, (v) => this.fmt.date(v), () => this.fmt.localeCode, () => this.fmt.dateFormat);
   }
 
   get chart(): InterestChart {

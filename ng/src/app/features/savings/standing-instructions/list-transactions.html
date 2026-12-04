@@ -44,8 +44,8 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let transaction of transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                                    <td>{{ (transaction?.transferDate) | ngjs:'DateFormat' }}</td>
-                                    <td>{{ (transaction?.transferAmount) | ngjs:'number' }}</td>
+                                    <td>{{ (transaction?.transferDate) | userDate }}</td>
+                                    <td>{{ (transaction?.transferAmount) | fmtNumber }}</td>
                                     <td>{{ transaction?.transferDescription }}</td>
                                     <td [class.ng-hide]="!(transaction?.reversed)">{{ ('label.heading.yes') | translate }}</td>
                                     <td [class.ng-hide]="transaction?.reversed">{{ ('label.heading.no') | translate }}</td>

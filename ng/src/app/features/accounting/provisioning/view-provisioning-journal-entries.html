@@ -30,7 +30,7 @@
                     <tr *ngFor="let transaction of transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                         <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ transaction?.id }}</td>
                         <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ transaction?.officeName }}</td>
-                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ (transaction?.transactionDate) | ngjs:'DateFormat' }}
+                        <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ (transaction?.transactionDate) | userDate }}
                         </td>
                         <td class="pointer" (click)="routeTo(transaction.transactionId); null">{{ transaction?.transactionId }}
                         </td>
@@ -46,12 +46,12 @@
                         </td>
                         <td class="pointer" (click)="routeTo(transaction.transactionId); null">
                             <div [class.ng-hide]="!(transaction?.entryType?.value == 'DEBIT')">
-                                {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
+                                {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | fmtNumber }}
                             </div>
                         </td>
                         <td class="pointer" (click)="routeTo(transaction.transactionId); null">
                             <div [class.ng-hide]="!(transaction?.entryType?.value == 'CREDIT')">
-                                {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | ngjs:'number' }}
+                                {{ transaction?.currency?.displaySymbol }}&nbsp;{{ (transaction?.amount) | fmtNumber }}
                             </div>
                         </td>
                     </tr>

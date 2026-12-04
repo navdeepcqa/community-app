@@ -24,13 +24,13 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr class="pointer-main" *ngFor="let datatable of ((datatables | ngjsOrderBy:'registeredTableName':reverse) | ngjsFilter:{registeredTableName:filterText} | ngjsPage:pager.page:DataTablesPerPage); let $index = index">
+                <tr class="pointer-main" *ngFor="let datatable of ((datatables | fmtOrderBy:'registeredTableName':reverse) | fmtFilter:{registeredTableName:filterText} | fmtPage:pager.page:DataTablesPerPage); let $index = index">
                     <td class="pointer" (click)="routeTo(datatable.registeredTableName); null">{{ datatable?.registeredTableName }}</td>
                     <td class="pointer" (click)="routeTo(datatable.registeredTableName); null">{{ datatable?.applicationTableName }}</td>
                 </tr>
                 </tbody>
             </table>
-            <mifos-pagination [page]="pager.page" [totalItems]="((datatables | ngjsOrderBy:'registeredTableName':reverse) | ngjsFilter:{registeredTableName:filterText})?.length || 0" [itemsPerPage]="DataTablesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+            <mifos-pagination [page]="pager.page" [totalItems]="((datatables | fmtOrderBy:'registeredTableName':reverse) | fmtFilter:{registeredTableName:filterText})?.length || 0" [itemsPerPage]="DataTablesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
         </div>
     </div>
 </div>

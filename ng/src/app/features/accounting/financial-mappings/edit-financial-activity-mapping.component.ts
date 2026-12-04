@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS, optionEq } from '../accounting-imports';
 import { FinancialActivityMappingTemplate, GlAccountOptionsByType, NamedItem } from '../accounting.models';
 import { accountOptionsFor } from './mapping-options';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/editfinancialactivitymapping/:mappingId` (S8-R023). Port of `edit_financial_activity_mapping.html` + EditFinancialActivityMappingController. */
 @Component({
@@ -17,7 +17,7 @@ import { accountOptionsFor } from './mapping-options';
 export class EditFinancialActivityMappingComponent implements OnInit {
   readonly mappingId = input<string | null>(null);
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
+  private readonly nav = inject(NavigationService);
   readonly cmp = optionEq;
   attempted: Record<string, boolean> = {};
 
@@ -46,6 +46,6 @@ export class EditFinancialActivityMappingComponent implements OnInit {
   }
 
   submit(): void {
-    this.api.updateMapping({ mappingId: this.mappingId() }, this.formData).subscribe((data) => this.nav.go('/viewfinancialactivitymapping/' + data.resourceId));
+    this.api.updateMapping({ mappingId: this.mappingId() }, this.formData).subscribe((data) => this.nav.navigate('/viewfinancialactivitymapping/' + data.resourceId));
   }
 }

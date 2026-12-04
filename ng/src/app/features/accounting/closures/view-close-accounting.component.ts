@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, input, viewChild } from '@angular/core';
 import { LegacyModalService } from '../../admin-system/legacy-modal';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { DialogContext } from '../../loans/loans.models';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 import { AccountingClosure } from '../accounting.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/view_close_accounting/:id` (S8-R011). Port of `view_close_accounting.html` + ViewAccountingClosureController. */
 @Component({
@@ -18,7 +18,7 @@ import { AccountingClosure } from '../accounting.models';
 export class ViewCloseAccountingComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
+  private readonly nav = inject(NavigationService);
   private readonly modal = inject(LegacyModalService);
   private readonly deleteTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_deleteacc');
   accountClosure: AccountingClosure & { lastUpdatedByUsername?: string; lastUpdatedDate?: number[]; createdDate?: number[] } = {};
@@ -34,7 +34,7 @@ export class ViewCloseAccountingComponent implements OnInit {
         delete: () =>
           this.api.deleteClosure({ accId: this.id() }).subscribe(() => {
             ref.close('delete');
-            this.nav.go('/accounts_closure');
+            this.nav.navigate('/accounts_closure');
           }),
         cancel: () => ref.dismiss('cancel'),
       },

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { CreditBureauApi, CreditBureauMapping, OrgCreditBureau } from './creditbureau.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/externalservicesCB/CreditBureau` (S3-R055). Port of views/administration/CreditBureauSummary.html + ViewCreditBureauSummaryController.js. */
 @Component({
@@ -14,7 +14,7 @@ import { CreditBureauApi, CreditBureauMapping, OrgCreditBureau } from './creditb
 })
 export class CbSummaryComponent implements OnInit {
   private readonly api = inject(CreditBureauApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   Configs: OrgCreditBureau[] = [];
   CBConfigs: CreditBureauMapping[] = [];
 

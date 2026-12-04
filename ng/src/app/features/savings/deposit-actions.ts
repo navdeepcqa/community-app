@@ -1,7 +1,10 @@
 import { Directive, OnInit, inject, input } from '@angular/core';
 import { DepositApi, DepositKind, SavingsApi } from './savings.api';
-import { EnumOption, LegacyFormat, Params, SavingsNav, run, sameValue } from './savings-shared';
+import { EnumOption, Params, run } from './savings-shared';
 import { AccountOption, Currency, PaymentType, SavingsCharge, SavingsTransaction, TransactionTemplate } from './savings.models';
+import { FormatService } from '../../shared/format/format.service';
+import { NavigationService } from '../../core/navigation.service';
+import { sameValue } from '../../shared/forms';
 
 export interface DepositActionForm {
   approvedOnDate?: Date | string;
@@ -51,8 +54,8 @@ export abstract class DepositActionsBase implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   protected readonly deposits = inject(DepositApi);
   protected readonly savings = inject(SavingsApi);
-  protected readonly nav = inject(SavingsNav);
-  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(NavigationService);
+  protected readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
 
   protected abstract readonly kind: DepositKind;
@@ -264,8 +267,8 @@ export abstract class DepositActionsBase implements OnInit {
     const chargeParams = { accountId: this.p['id'], resourceType: 'charges', chargeId: this.p['chargeId'] };
     let params: Params = { command: action };
     if (action != 'undoapproval') {
-      f.locale = this.fmt.locale();
-      f.dateFormat = this.fmt.df();
+      f.locale = this.fmt.localeCode;
+      f.dateFormat = this.fmt.dateFormat;
     }
     if (action == 'deposit' || action == 'withdrawal' || action == 'modifytransaction') {
       if (f.transactionDate && action != 'modifytransaction') {

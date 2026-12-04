@@ -14,8 +14,11 @@ import {
 } from '../account-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { AccountApplicationForm, ApplicationTemplate, ClientOption, ProductOption, SavingsCharge, StaffOption } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** One GSIM member application (the shared form plus the GSIM flags). */
 interface GsimApplication extends AccountApplicationForm {
@@ -47,8 +50,8 @@ export class GsimapplicationComponent implements OnInit {
   @ViewChild(WizardComponent) private wizard?: WizardComponent;
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
   readonly fieldType = fieldType;
   /** The comparator of the legacy `filter:currency.code:strict` (never defined, so a substring match). */
@@ -108,7 +111,7 @@ export class GsimapplicationComponent implements OnInit {
 
   private setDatatables(datatables: EntityDatatable[] | undefined): void {
     this.datatables = datatables;
-    this.noOfTabs = handleDatatables(datatables, this.fmt.locale(), this.formData1, this.formDat);
+    this.noOfTabs = handleDatatables(datatables, this.fmt.localeCode, this.formData1, this.formDat);
   }
 
   goNext(form: NgForm): void {
@@ -182,8 +185,8 @@ export class GsimapplicationComponent implements OnInit {
   submit(): void {
     const f = this.formData1;
     f.submittedOnDate = this.fmt.date(this.date.submittedOnDate);
-    f.locale = this.fmt.locale();
-    f.dateFormat = this.fmt.df();
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.monthDayFormat = 'dd MMM';
     f.charges = chargeRequests(this.fmt, this.charges, true);
     if (this.datatables && this.datatables.length > 0) {

@@ -23,19 +23,19 @@
 
                             </div>
                             <div *ngSwitchDefault>
-                                <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}account/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}
+                                <a href="#/view{{ (result?.entityType) | fmtLowercase }}account/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}
                             </div>
                           </div>                        
 
                     </span>
                     <span [class.ng-hide]="!(result?.entityType  == 'CLIENT')">
-                        <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}
+                        <a href="#/view{{ (result?.entityType) | fmtLowercase }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;|&nbsp;#{{ result?.entityAccountNo }}
                     </span>
                     <span [class.ng-hide]="!(result?.entityType  == 'GROUP')">
-                        <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;
+                        <a href="#/view{{ (result?.entityType) | fmtLowercase }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;
                     </span>
                     <span [class.ng-hide]="!(result?.entityType  == 'CENTER')">
-                        <a href="#/view{{ (result?.entityType) | ngjs:'lowercase' }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;
+                        <a href="#/view{{ (result?.entityType) | fmtLowercase }}/{{ result?.entityId }}">{{ result?.entityName }}</a>&nbsp;
                     </span>
                     <span [class.ng-hide]="!(result?.entityType  == 'CLIENTIDENTIFIER')">
                         <a href="#/viewclient/{{ result?.parentId }}">{{ result?.entityName }}</a>&nbsp;
@@ -69,7 +69,7 @@
                     <span class="pull-left">
                     <h3>
                     &nbsp;{{ entity(client)?.displayName }}&nbsp;
-                    <i class="fa fa-circle {{ (entity(client)?.status?.value) | ngjs:'StatusLookup' }}"></i>
+                    <i class="fa fa-circle {{ (entity(client)?.status?.value) | statusLookup }}"></i>
                     &nbsp;</h3>
                     </span>
                 </div>
@@ -82,7 +82,7 @@
                         <th>{{ ('label.heading.status') | translate }}</th>
                         <th></th>
                     </tr>
-                    <tr *ngFor="let loanaccount of (clientAccounts?.loanAccounts) | ngjs:'filter':isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tr *ngFor="let loanaccount of (clientAccounts?.loanAccounts) | fmtFilter:isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>
                             {{ loanaccount?.productName }}
                         </td>
@@ -91,7 +91,7 @@
                         </td>
                         <td>{{ loanaccount?.loanType?.value }}</td>
                         <td>{{ loanaccount?.status?.value }}</td>
-                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | ngjs:'StatusLookup' }}"></i></td>
+                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | statusLookup }}"></i></td>
                     </tr>
                     <tr>
                         <td colspan="5">&nbsp;</td>
@@ -108,10 +108,10 @@
                             {{ savingaccount?.productName }}
                         </td>
                         <td>{{ savingaccount?.accountNo }}</td>
-                        <td>{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                        <td>{{ (savingaccount?.accountBalance) | fmtNumber }}</td>
                         <td>{{ savingaccount?.status?.value }}</td>
                         <td>
-                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | statusLookup }}"></i>
                         </td>
                     </tr>
                 </tbody></table>
@@ -128,7 +128,7 @@
                               &nbsp;
                               {{ entity(center)?.name }}
                               &nbsp;
-                              <i class="fa fa-circle {{ (entity(center)?.status?.value) | ngjs:'StatusLookup' }}"></i>
+                              <i class="fa fa-circle {{ (entity(center)?.status?.value) | statusLookup }}"></i>
                               &nbsp;
                           </h3>
                         </span>
@@ -142,7 +142,7 @@
                         <th>{{ ('label.heading.status') | translate }}</th>
                         <th></th>
                     </tr>
-                    <tr *ngFor="let loanaccount of (centerAccounts?.loanAccounts) | ngjs:'filter':isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tr *ngFor="let loanaccount of (centerAccounts?.loanAccounts) | fmtFilter:isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>
                             {{ loanaccount?.productName }}
                         </td>
@@ -151,7 +151,7 @@
                         </td>
                         <td>{{ loanaccount?.loanType?.value }}</td>
                         <td>{{ loanaccount?.status?.value }}</td>
-                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | ngjs:'StatusLookup' }}"></i></td>
+                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | statusLookup }}"></i></td>
                     </tr>
                     <tr>
                         <td colspan="5">&nbsp;</td>
@@ -168,10 +168,10 @@
                             {{ savingaccount?.productName }}
                         </td>
                         <td>{{ savingaccount?.accountNo }}</td>
-                        <td>{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                        <td>{{ (savingaccount?.accountBalance) | fmtNumber }}</td>
                         <td>{{ savingaccount?.status?.value }}</td>
                         <td>
-                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | statusLookup }}"></i>
                         </td>
                     </tr>
                     <tr>
@@ -189,10 +189,10 @@
                             {{ shareaccount?.productName }}
                         </td>
                         <td>{{ shareaccount?.accountNo }}</td>
-                        <td>{{ (shareaccount?.totalApprovedShares) | ngjs:'number' }}</td>
+                        <td>{{ (shareaccount?.totalApprovedShares) | fmtNumber }}</td>
                         <td>{{ shareaccount?.status?.value }}</td>
                         <td>
-                            <i class="icon-stop {{ (shareaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                            <i class="icon-stop {{ (shareaccount?.status?.code) | statusLookup }}"></i>
                         </td>
                     </tr>
                 </tbody></table>
@@ -209,7 +209,7 @@
                                   &nbsp;
                                   {{ entity(group)?.name }}
                                   &nbsp;
-                                  <i class="fa fa-circle {{ (entity(group)?.status?.value) | ngjs:'StatusLookup' }}"></i>
+                                  <i class="fa fa-circle {{ (entity(group)?.status?.value) | statusLookup }}"></i>
                                   &nbsp;
                               </h3>
                             </span>
@@ -223,7 +223,7 @@
                         <th>{{ ('label.heading.status') | translate }}</th>
                         <th></th>
                     </tr>
-                    <tr *ngFor="let loanaccount of (groupAccounts?.loanAccounts) | ngjs:'filter':isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                    <tr *ngFor="let loanaccount of (groupAccounts?.loanAccounts) | fmtFilter:isNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                         <td>
                             {{ loanaccount?.productName }}
                         </td>
@@ -232,7 +232,7 @@
                         </td>
                         <td>{{ loanaccount?.loanType?.value }}</td>
                         <td>{{ loanaccount?.status?.value }}</td>
-                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | ngjs:'StatusLookup' }}"></i></td>
+                        <td><i class="fa fa-stop {{ (loanaccount?.status?.code) | statusLookup }}"></i></td>
                     </tr>
                     <tr>
                         <td colspan="5">&nbsp;</td>
@@ -249,10 +249,10 @@
                             {{ savingaccount?.productName }}
                         </td>
                         <td>{{ savingaccount?.accountNo }}</td>
-                        <td>{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                        <td>{{ (savingaccount?.accountBalance) | fmtNumber }}</td>
                         <td>{{ savingaccount?.status?.value }}</td>
                         <td>
-                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                            <i class="fa fa-stop {{ (savingaccount?.status?.code) | statusLookup }}"></i>
                         </td>
                     </tr>
                 </tbody></table>

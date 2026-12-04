@@ -1,13 +1,13 @@
 import { Component, ElementRef, OnDestroy, OnInit, effect, inject, input } from '@angular/core';
-import { ngEquals, ngCopy, ngFilter, ngParse } from '../../shared/ng-core-lite';
+import { deepEquals, filterList, limitTo, orderByList } from '../../shared/format/collections';
 import { NVD3_DIRECTIVES } from './nvd3-directives';
 
 /**
  * Renders an nvd3 chart from the legacy directive markup (`<nvd3-pie-chart data="data" …><svg height="300"></svg>`).
  *
- * S10: no AngularJS. The angularjs-nvd3-directives code runs natively: the markup's attributes are normalised and
- * bound to an isolate scope exactly like AngularJS does (`@` text, `=` value, `&` expression), then the directive's own
- * controller and link functions draw with the global d3/nv libraries. The SVG is therefore the baseline's.
+ * The angularjs-nvd3-directives code runs natively: the markup's attributes are normalised and bound to an isolate
+ * scope the way AngularJS did (`@` text, `=` value, `&` expression), then the directive's own controller and link
+ * functions draw with the global d3/nv libraries. The SVG is therefore the baseline's.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
@@ -15,6 +15,66 @@ type Any = any;
 /** AngularJS attribute normalisation (`data-show-legend` → `showLegend`). */
 export function normalizeAttr(name: string): string {
   return name.replace(/^(x[:\-_]|data[:\-_])/i, '').replace(/[:\-_]+(.)/g, (_m, c: string) => c.toUpperCase());
+}
+
+/**
+ * The expressions the chart markup and the nvd3 directives use: a property path (`data`, `a.b`), a call
+ * (`xFunction()`), a literal (number, quoted string, true/false/null) or `a + b` (as `width + height`).
+ */
+export function evaluate(expr: string, scope: Any, locals?: Any): Any {
+  const parts = expr.split('+').map((p) => p.trim());
+  if (parts.length > 1) {
+    return parts.map((p) => term(p, scope, locals)).reduce((a, b) => (a === undefined ? 0 : a) + (b === undefined ? 0 : b));
+  }
+  return term(expr.trim(), scope, locals);
+}
+
+function term(text: string, scope: Any, locals?: Any): Any {
+  if (/^-?\d+(\.\d+)?$/.test(text)) return Number(text);
+  if (text === 'true' || text === 'false') return text === 'true';
+  if (text === 'null') return null;
+  if (text === '' || text === 'undefined') return undefined;
+  const quoted = /^'([^']*)'$|^"([^"]*)"$/.exec(text);
+  if (quoted) return quoted[1] ?? quoted[2];
+  const call = text.endsWith('()');
+  const path = (call ? text.slice(0, -2) : text).split('.');
+  const root = locals && path[0] in locals ? locals : scope;
+  let owner: Any = undefined;
+  let value: Any = root;
+  for (const key of path) {
+    owner = value;
+    value = value === null || value === undefined ? undefined : value[key];
+  }
+  if (call) {
+    return typeof value === 'function' ? value.call(owner) : undefined;
+  }
+  return value;
+}
+
+/** A deep copy for the directive watchers (`angular.copy`: arrays, plain objects and dates). */
+function deepCopy<T>(value: T): T {
+  if (Array.isArray(value)) return value.map((v) => deepCopy(v)) as T;
+  if (value instanceof Date) return new Date(value.getTime()) as T;
+  if (value && typeof value === 'object') {
+    const out: Any = {};
+    for (const [k, v] of Object.entries(value)) out[k] = deepCopy(v);
+    return out;
+  }
+  return value;
+}
+
+/** The list filters a directive can ask for by name (`filtername` attribute). */
+function filterByName(name: string): (...args: Any[]) => Any {
+  switch (name) {
+    case 'filter':
+      return filterList;
+    case 'orderBy':
+      return orderByList;
+    case 'limitTo':
+      return limitTo;
+    default:
+      return (input: Any) => input;
+  }
 }
 
 interface Watch {
@@ -66,7 +126,7 @@ export class LegacyChartComponent implements OnInit, OnDestroy {
       return;
     }
     const factory = Array.isArray(spec) ? spec[spec.length - 1] : spec;
-    const deps = (Array.isArray(spec) ? spec.slice(0, -1) : []).map((d: string) => (d === '$filter' ? ngFilter : null));
+    const deps = (Array.isArray(spec) ? spec.slice(0, -1) : []).map((d: string) => (d === '$filter' ? filterByName : null));
     const def = factory(...deps);
 
     const attrs: Record<string, string> = {};
@@ -76,11 +136,11 @@ export class LegacyChartComponent implements OnInit, OnDestroy {
     const values = () => this.scopeValues() as Any;
     const scope: Any = {
       $watch: (expr: Any, fn: (n: Any, o: Any) => void, eq = false) => {
-        const get = typeof expr === 'function' ? () => expr(scope) : () => ngParse(expr)(scope);
+        const get = typeof expr === 'function' ? () => expr(scope) : () => evaluate(expr, scope);
         this.watchers.push({ get, fn, eq: !!eq, last: undefined, init: true });
       },
       $on: () => () => undefined,
-      $eval: (expr: Any, locals?: Any) => (typeof expr === 'function' ? expr(scope, locals) : ngParse(expr)(scope, locals)),
+      $eval: (expr: Any, locals?: Any) => (typeof expr === 'function' ? expr(scope, locals) : evaluate(expr, scope, locals)),
       $evalAsync: (fn: Any) => queueMicrotask(() => (typeof fn === 'function' ? fn(scope) : undefined)),
       $apply: (fn?: Any) => (typeof fn === 'function' ? fn() : undefined),
     };
@@ -94,11 +154,11 @@ export class LegacyChartComponent implements OnInit, OnDestroy {
       if (kind === '@') {
         scope[key] = attrs[attr];
       } else if (kind === '=') {
-        const bind = () => (scope[key] = ngParse(attrs[attr])(values()));
+        const bind = () => (scope[key] = evaluate(attrs[attr], values()));
         bind();
         this.bindings.push(bind);
       } else if (kind === '&') {
-        scope[key] = (locals?: Any) => ngParse(attrs[attr])(values(), locals);
+        scope[key] = (locals?: Any) => evaluate(attrs[attr], values(), locals);
       }
     }
     this.scope = scope;
@@ -122,12 +182,12 @@ export class LegacyChartComponent implements OnInit, OnDestroy {
         } catch {
           value = undefined;
         }
-        const changed = w.init || (w.eq ? !ngEquals(value, w.last) : !Object.is(value, w.last));
+        const changed = w.init || (w.eq ? !deepEquals(value, w.last) : !Object.is(value, w.last));
         if (changed) {
           dirty = true;
           const old = w.init ? value : w.last;
           w.init = false;
-          w.last = w.eq ? ngCopy(value) : value;
+          w.last = w.eq ? deepCopy(value) : value;
           w.fn(value, old);
         }
       }

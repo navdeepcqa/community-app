@@ -176,7 +176,7 @@
                                                 </tr>
                                                 <tr [class.ng-hide]="!(data?.minBalanceForInterestCalculation)">
                                                     <td> {{ ('label.heading.minbalanceforinterestcalculation') | translate }}</td>
-                                                    <td>{{ (data?.minBalanceForInterestCalculation) | ngjs:'number' }}</td>
+                                                    <td>{{ (data?.minBalanceForInterestCalculation) | fmtNumber }}</td>
                                                 </tr>
                                                 <tr [class.ng-hide]="!(data?.taxGroup)">
                                                     <td colspan="2" class="paddedbottom10">
@@ -223,7 +223,7 @@
 
                                             <hr />
                                             <label class="control-label"><h4>{{ ('label.heading.charges') | translate }}</h4></label>
-                                            <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | ngjs:'filter':data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
+                                            <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | fmtFilter:data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
                                                 
                                             </select>
                                             <a (click)="addCharge(chargeId); null"><i class="icon-plus icon-white"></i></a>
@@ -282,7 +282,7 @@
                                     <h3><strong>{{ datatable?.registeredTableName }}</strong></h3>
                                     <hr />
                                     <div *ngFor="let columnHeader of datatable?.columnHeaderData; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group">
-                                        <label class="control-label col-sm-3">{{ (columnHeader?.columnName) | ngjs:'prettifyDataTableColumn' }}
+                                        <label class="control-label col-sm-3">{{ (columnHeader?.columnName) | prettifyDataTableColumn }}
                                             <span [class.ng-hide]="!(!columnHeader?.isColumnNullable)" class="required">*</span>
                                         </label>
 

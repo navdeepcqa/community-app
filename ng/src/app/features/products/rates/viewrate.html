@@ -17,11 +17,11 @@
                 <table class="table table-bordered table-striped">
                     <tbody><tr>
                         <td>{{ ('label.heading.percentage') | translate }}</td>
-                        <td>{{ (rate?.percentage) | ngjs:'number' }}</td>
+                        <td>{{ (rate?.percentage) | fmtNumber }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.active') | translate }}</td>
-                        <td>{{ (rate?.active) | ngjs:'YesOrNo' | translate }}</td>
+                        <td>{{ (rate?.active) | yesOrNo | translate }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.rateappliesto') | translate }}</td>

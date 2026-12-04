@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation, ProductSearchCriteria } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { SavingProduct, SavingProductsApi } from './saving-products.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 
 /** `#/savingproducts` (S4-R015), SavingProductController.js: name filter remembered in `searchCriteria.savingP`. */
 @Component({
@@ -13,8 +15,8 @@ import { SavingProduct, SavingProductsApi } from './saving-products.api';
 })
 export class SavingproductsComponent implements OnInit {
   private readonly api = inject(SavingProductsApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly criteria = inject(ProductSearchCriteria);
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
 
   readonly SavingsProductsPerPage = 15;
   page = 1;
@@ -26,7 +28,7 @@ export class SavingproductsComponent implements OnInit {
   }
 
   onFilter(): void {
-    this.criteria.save('savingP', this.filterText);
+    this.criteria.write('savingP', this.filterText);
   }
 
   routeTo(id: number): void {

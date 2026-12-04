@@ -3,8 +3,10 @@ import { map } from 'rxjs';
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { GuarantorBody, GuarantorForm, GuarantorTemplate, NamedOption } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/guarantor/:id` (S6-R025). Port of guarantor.html + GuarantorController.js. */
 @Component({
@@ -17,9 +19,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class GuarantorAddComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
@@ -81,11 +83,11 @@ export class GuarantorAddComponent implements OnInit {
 
   submit(): void {
     const guarantor: GuarantorBody = {};
-    const reqDate = this.fmt.date(this.date.first, this.fmt.df);
+    const reqDate = this.fmt.dateOrValue(this.date.first, this.fmt.dateFormat);
     const f = this.formData;
     if (this.temp == true) {
       guarantor.guarantorTypeId = this.template.guarantorTypeOptions![0].id;
-      guarantor.locale = this.fmt.locale;
+      guarantor.locale = this.fmt.localeCode;
       if (f) {
         guarantor.clientRelationshipTypeId = f.relationship;
       }
@@ -100,8 +102,8 @@ export class GuarantorAddComponent implements OnInit {
       guarantor.city = f.city;
       guarantor.dob = reqDate;
       guarantor.zip = f.zip;
-      guarantor.dateFormat = this.fmt.df;
-      guarantor.locale = this.fmt.locale;
+      guarantor.dateFormat = this.fmt.dateFormat;
+      guarantor.locale = this.fmt.localeCode;
       guarantor.firstname = f.firstname;
       guarantor.lastname = f.lastname;
       guarantor.mobileNumber = f.mobile;
@@ -111,7 +113,7 @@ export class GuarantorAddComponent implements OnInit {
     }
     this.api.guarantorSave({ loanId: this.id }, guarantor).subscribe(() => {
       // legacy: location.path('viewloanaccount/' + id) — no leading slash, $location adds it
-      this.nav.go('/viewloanaccount/' + this.id);
+      this.nav.navigate('/viewloanaccount/' + this.id);
     });
   }
 }

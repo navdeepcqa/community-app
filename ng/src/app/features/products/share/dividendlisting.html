@@ -26,11 +26,11 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let dividend of (dividendTransactions?.currentPageItems) | ngjs:'orderBy':'name' | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let dividend of (dividendTransactions?.currentPageItems) | fmtOrderBy:'name' | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ dividend?.productData?.name }}</td>
-                <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ (dividend?.dividendPeriodStartDate) | ngjs:'DateFormat' }}</td>
-                <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ (dividend?.dividendPeriodEndDate) | ngjs:'DateFormat' }}</td>
-                <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ (dividend?.amount) | ngjs:'number' }}</td>
+                <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ (dividend?.dividendPeriodStartDate) | userDate }}</td>
+                <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ (dividend?.dividendPeriodEndDate) | userDate }}</td>
+                <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ (dividend?.amount) | fmtNumber }}</td>
                 <td class="pointer" (click)="routeTo(dividend.id, dividend.status.value); null">{{ dividend?.status?.value }}</td>
             </tr>
             </tbody>

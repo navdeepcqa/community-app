@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ShellState } from '../../../shell/shell-state.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 import { REPORT_IMPORTS } from '../reports-ui';
 import { ReportsNavigation, quiet } from '../reports-common';
 import { ReportListEntry, ReportsApi } from './reports.api';
@@ -44,12 +44,12 @@ export class ViewReportsComponent implements OnInit {
   readonly reportType = input<string | null>(null, { alias: 'type' });
   private readonly api = inject(ReportsApi);
   private readonly nav = inject(ReportsNavigation);
-  private readonly shell = inject(ShellState);
+  private readonly criteria = inject(SearchCriteriaService);
   private readonly translate = inject(TranslateService);
 
   reports: ReportListEntry[] = [];
   type = '';
-  filterText = this.shell.criteria('reports');
+  filterText = this.criteria.read('reports');
   readonly ReportsPerPage = 15;
   readonly reverse: boolean | undefined = undefined;
   page = 1;
@@ -93,6 +93,6 @@ export class ViewReportsComponent implements OnInit {
   }
 
   onFilter(): void {
-    this.shell.saveCriteria('reports', this.filterText);
+    this.criteria.write('reports', this.filterText);
   }
 }

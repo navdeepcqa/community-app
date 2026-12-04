@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
-import { LegacyFormat, Page, Paginator } from '../savings-shared';
+import { Page, Paginator } from '../savings-shared';
 import { StandingInstruction, StandingInstructionTransfer } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
 
 /** `#/listaccounttransactions/:instructionId` (S7-R005). Port of `views/accounttransfers/list_transactions.html` + ListTransactionsController. */
 @Component({
@@ -18,7 +19,7 @@ import { StandingInstruction, StandingInstructionTransfer } from '../savings.mod
 export class ListTransactionsComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(TransfersApi);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly fmt = inject(FormatService);
 
   attempted: Record<string, boolean> = {};
   standingInstructionId = '';
@@ -31,8 +32,8 @@ export class ListTransactionsComponent implements OnInit {
       const params = {
         offset,
         limit,
-        locale: this.fmt.locale(),
-        dateFormat: this.fmt.df(),
+        locale: this.fmt.localeCode,
+        dateFormat: this.fmt.dateFormat,
         standingInstructionId: this.standingInstructionId,
         associations: 'transactions',
       };

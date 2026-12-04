@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { UgdOption, fillHookForm, smsTemplateEntities, smsTemplatesOf } from './hook-form';
 import { HookEntity, HookEvent, HookForm, HookGrouping, HookTemplate, HooksApi, UgdTemplate, UgdTemplateEntity } from './hooks.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/addhook` (S3-R030). Port of views/system/addhook.html + CreateHookController.js. */
 @Component({
@@ -16,7 +16,7 @@ import { HookEntity, HookEvent, HookForm, HookGrouping, HookTemplate, HooksApi, 
 })
 export class HookCreateComponent implements OnInit {
   private readonly api = inject(HooksApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
 
   templates: HookTemplate[] = [];

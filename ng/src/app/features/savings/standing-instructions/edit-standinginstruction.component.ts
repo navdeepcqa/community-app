@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
-import { LegacyFormat, SavingsNav, run, sameValue } from '../savings-shared';
+import { run } from '../savings-shared';
 import { StandingInstruction } from '../savings.models';
 import { StandingInstructionForm } from './si-form';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /**
  * `#/editstandinginstruction/:instructionId/:from` (S7-R002). Port of `views/accounttransfers/edit_standinginstruction.html`
@@ -22,8 +25,8 @@ import { StandingInstructionForm } from './si-form';
 export class EditStandinginstructionComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(TransfersApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
 
   readonly restrictDate = new Date();
@@ -73,8 +76,8 @@ export class EditStandinginstructionComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     if (this.formData.validFrom) {
       this.formData.validFrom = this.fmt.date(this.formData.validFrom);
     }

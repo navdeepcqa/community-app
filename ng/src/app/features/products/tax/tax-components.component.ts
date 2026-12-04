@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { TaxApi, TaxComponent } from './tax.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/taxcomponents` (S4-R044): tax components ordered by name (TaxComponentController.js). */
 @Component({
@@ -13,7 +14,7 @@ import { TaxApi, TaxComponent } from './tax.api';
 })
 export class TaxComponentsComponent implements OnInit {
   private readonly api = inject(TaxApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
   taxcomponents: TaxComponent[] = [];
 

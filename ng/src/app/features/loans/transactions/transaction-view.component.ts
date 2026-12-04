@@ -3,9 +3,10 @@ import { LegacyModalRef, LegacyModalService } from '../../admin-system/legacy-mo
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { LoanRate, LoanTransactionDetails, TransactionDetailRow } from '../loans.models';
-import { LegacyFormat, ScreenNav } from '../common/screen-support';
 import { LoanContext } from '../common/loan-context';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/viewloantrxn/:accountId/trxnId/:id` (S6-R024). Port of view_loan_transaction.html + ViewLoanTransactionController.js. */
 @Component({
@@ -18,8 +19,8 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanTransactionViewComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() accountId?: string;
@@ -67,14 +68,14 @@ export class LoanTransactionViewComponent implements OnInit {
         undoTransaction: () => {
           const params = { loanId: accountId, transactionId, command: 'undo' };
           const formData: { dateFormat: string; locale: string; transactionAmount: number; transactionDate?: string } = {
-            dateFormat: this.fmt.df,
-            locale: this.fmt.locale,
+            dateFormat: this.fmt.dateFormat,
+            locale: this.fmt.localeCode,
             transactionAmount: 0,
           };
-          formData.transactionDate = this.fmt.date(new Date(), this.fmt.df) as string;
+          formData.transactionDate = this.fmt.dateOrValue(new Date(), this.fmt.dateFormat) as string;
           this.api.transactionSave(params, formData).subscribe((data) => {
             ref.close('delete');
-            this.nav.go('/viewloanaccount/' + data.loanId);
+            this.nav.navigate('/viewloanaccount/' + data.loanId);
           });
         },
         cancel: () => ref.dismiss('cancel'),

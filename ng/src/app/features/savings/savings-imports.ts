@@ -11,14 +11,14 @@ import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { LateValidateDirective } from '../../shared/late-validate.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
-import { NgjsPipe } from '../../shared/ngjs-pipes';
+import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { WizardComponent, WzStepComponent } from '../../shared/wizard.component';
 import { NumberFormatDirective } from '../organization/number-format.directive';
 import { SelectSameValueGuardDirective } from './legacy-select-guard';
-import { DropdownDirective, DropdownToggleDirective } from './legacy-dropdown';
+import { DropdownDirective, DropdownToggleDirective } from '../../shared/dropdown.directive';
 import { TAB_IMPORTS } from './legacy-tabs';
 import { CollapseDirective, NgjsResourceUrlPipe, TypeaheadDirective } from './legacy-widgets';
 
@@ -35,7 +35,7 @@ export const SAVINGS_IMPORTS = [
   FormsModule,
   TranslatePipe,
   NgbTooltip,
-  NgjsPipe,
+  ...FORMAT_PIPES,
   ApiValidateComponent,
   FormValidateComponent,
   HasPermissionDirective,

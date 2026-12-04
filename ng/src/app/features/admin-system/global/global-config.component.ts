@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { injectFilterMemory } from '../support/shell-context';
 import { GlobalConfigApi, GlobalConfiguration } from './global.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { injectFilterMemory } from '../../../core/search-criteria.service';
 
 /** A row of the configuration list: a global configuration, or the "Is Cache Enabled" row. */
 interface ConfigRow extends GlobalConfiguration {
@@ -22,7 +22,7 @@ const CACHE_ROW = 'Is Cache Enabled';
 })
 export class GlobalConfigComponent implements OnInit {
   private readonly api = inject(GlobalConfigApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly memory = injectFilterMemory('config');
   configs: ConfigRow[] = [];
   readonly GlobalsPerPage = 15;

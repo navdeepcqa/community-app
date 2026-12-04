@@ -340,7 +340,7 @@
 <hr>
 <div class="form-group">
     <div class="col-sm-3">
-        <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':formData?.currencyCode" [ngValue]="charge?.id">{{ charge?.name }}</option>
+        <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | fmtFilter:formData?.currencyCode" [ngValue]="charge?.id">{{ charge?.name }}</option>
             
         </select>
     </div>
@@ -360,7 +360,7 @@
         <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
             <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
             <td>{{ charge?.chargeCalculationType?.value }}</td>
-            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+            <td>{{ (charge?.amount) | fmtNumber }}</td>
             <td>{{ charge?.chargeTimeType?.value }}</td>
             <td><a href="" (click)="deleteCharge($index); null"><i class="fa fa-times-circle fa-2x"></i></a></td>
         </tr>

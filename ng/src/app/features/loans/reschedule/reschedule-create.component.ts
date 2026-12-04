@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import { NamedOption, RescheduleForm } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/loans/:loanId/reschedule/` (S6-R028). Port of rescheduleloans.html + RescheduleLoansRequestController.js. */
 @Component({
@@ -15,9 +17,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class RescheduleCreateComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
@@ -44,21 +46,21 @@ export class RescheduleCreateComponent implements OnInit {
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.loanId);
+    this.nav.navigate('/viewloanaccount/' + this.loanId);
   }
 
   submit(): void {
     const f = this.formData;
     f.loanId = this.loanId;
-    f.dateFormat = this.fmt.df;
-    f.locale = this.fmt.locale;
-    f.rescheduleFromDate = this.fmt.date(f.rescheduleFromDate, this.fmt.df);
-    f.adjustedDueDate = this.fmt.date(f.adjustedDueDate, this.fmt.df);
-    f.submittedOnDate = this.fmt.date(f.submittedOnDate, this.fmt.df);
-    f.endDate = this.fmt.date(f.endDate, this.fmt.df);
+    f.dateFormat = this.fmt.dateFormat;
+    f.locale = this.fmt.localeCode;
+    f.rescheduleFromDate = this.fmt.dateOrValue(f.rescheduleFromDate, this.fmt.dateFormat);
+    f.adjustedDueDate = this.fmt.dateOrValue(f.adjustedDueDate, this.fmt.dateFormat);
+    f.submittedOnDate = this.fmt.dateOrValue(f.submittedOnDate, this.fmt.dateFormat);
+    f.endDate = this.fmt.dateOrValue(f.endDate, this.fmt.dateFormat);
     f.rescheduleReasonComment = this.comments;
     this.api.rescheduleCommand('reschedule', {}, f).subscribe((data) => {
-      this.nav.go('/loans/' + this.loanId + '/viewreschedulerequest/' + data.resourceId);
+      this.nav.navigate('/loans/' + this.loanId + '/viewreschedulerequest/' + data.resourceId);
     });
   }
 }

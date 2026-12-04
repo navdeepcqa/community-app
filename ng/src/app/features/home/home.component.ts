@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
+import { ShellState } from '../../shell/shell-state.service';
 import { TypeaheadDirective } from '../../shared/ui-bootstrap';
 import { SEARCH_PARAMS, searchRoute } from './expert-search';
 
@@ -73,14 +74,10 @@ import { SEARCH_PARAMS, searchRoute } from './expert-search';
   `,
 })
 export class HomeComponent implements OnInit {
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly shell = inject(ShellState);
   readonly searchParams = SEARCH_PARAMS;
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  private scope(): any {
-    return this.bridge.scopeOf(this.host.nativeElement);
-  }
 
   ngOnInit(): void {
     // ng-autofocus="true" on the activity search
@@ -89,7 +86,7 @@ export class HomeComponent implements OnInit {
 
   /** null when signed out; otherwise the role home page identifier. */
   homePage(): string | null {
-    const user = this.scope()?.currentSession?.user;
+    const user = this.shell.currentSession?.user;
     if (!user) {
       return null;
     }
@@ -101,20 +98,19 @@ export class HomeComponent implements OnInit {
   }
 
   userName(): string {
-    return this.scope()?.currentSession?.user?.name ?? '';
+    return this.shell.currentSession?.user?.name ?? '';
   }
 
   /** MainController's white-label logo (`isLargeLogoPath`/`largeLogoPath`). */
   largeLogo(): string | null {
-    const s = this.scope();
-    return s?.isLargeLogoPath ? s.largeLogoPath : null;
+    return this.shell.logo.largeLogo || null;
   }
 
   search(activity: string): void {
-    this.bridge.navigate(searchRoute(activity));
+    this.nav.go(searchRoute(activity));
   }
 
   switchToDashboard(): void {
-    this.bridge.navigate('/richdashboard');
+    this.nav.go('/richdashboard');
   }
 }

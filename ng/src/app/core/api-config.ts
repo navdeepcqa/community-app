@@ -67,3 +67,9 @@ export function computeApiConfig(pageUrl: string, search: string): ApiConfig {
 export function currentApiConfig(): ApiConfig {
   return computeApiConfig(window.location.href, window.location.search);
 }
+
+/** The API host and tenant chosen at start-up, as the original app kept them on `$rootScope`. */
+export function apiHost(): { hostUrl: string; tenantIdentifier: string } {
+  const api = currentApiConfig();
+  return { hostUrl: api.host, tenantIdentifier: api.tenantId };
+}

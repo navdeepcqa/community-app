@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { CurrencyOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { Collateral, CollateralForm, CollateralsApi } from './collaterals.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/editcollateral/:id` (S4-R036), EditCollateralController.js. */
 @Component({
@@ -15,10 +18,10 @@ import { Collateral, CollateralForm, CollateralsApi } from './collaterals.api';
 export class EditcollateralComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(CollateralsApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   collateralId: string | null = null;
   currencyOptions: CurrencyOption[] | undefined;
@@ -46,7 +49,7 @@ export class EditcollateralComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     this.api.update(this.collateralId, this.formData).subscribe(() => this.nav.go('/viewcollateral/' + this.collateralId));
   }
 }

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation, ProductSearchCriteria } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { Charge, ChargesApi } from './charges.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 
 /** `#/charges` (S4-R007), ChargeController.js: name filter remembered in `searchCriteria.charges`, 15 rows per page. */
 @Component({
@@ -13,8 +15,8 @@ import { Charge, ChargesApi } from './charges.api';
 })
 export class ChargesComponent implements OnInit {
   private readonly api = inject(ChargesApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly criteria = inject(ProductSearchCriteria);
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
 
   readonly ChargesPerPage = 15;
   page = 1;
@@ -26,7 +28,7 @@ export class ChargesComponent implements OnInit {
   }
 
   onFilter(): void {
-    this.criteria.save('charges', this.filterText);
+    this.criteria.write('charges', this.filterText);
   }
 
   routeTo(id: number): void {

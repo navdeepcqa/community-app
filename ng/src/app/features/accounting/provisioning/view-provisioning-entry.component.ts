@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS, optionEq } from '../accounting-imports';
 import { DynamicJson, NamedItem, ProvisioningEntry } from '../accounting.models';
 import { Paginator } from '../paginator';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/viewprovisioningentry/:entryId` (S8-R020). Port of `ViewProvisioningEntry.html` + ViewProvisioningEntryController. */
 @Component({
@@ -17,7 +17,7 @@ import { Paginator } from '../paginator';
 export class ViewProvisioningEntryComponent implements OnInit {
   readonly entryId = input<string | null>(null);
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
+  private readonly nav = inject(NavigationService);
   readonly cmp = optionEq;
   attempted: Record<string, boolean> = {};
   charge: unknown[] = [];
@@ -71,6 +71,6 @@ export class ViewProvisioningEntryComponent implements OnInit {
   }
 
   submit(): void {
-    this.api.provisioningCommand('createjournalentry', { entryId: this.entryId() }, this.formData).subscribe(() => this.nav.go('/viewprovisioningentries/'));
+    this.api.provisioningCommand('createjournalentry', { entryId: this.entryId() }, this.formData).subscribe(() => this.nav.navigate('/viewprovisioningentries/'));
   }
 }

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { Code, CodeValue, CodeValueForm, CodesApi } from './codes.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/editcode/:id` (S3-R027, "add code values"). Port of views/system/editcode.html + EditCodeController.js. */
 @Component({
@@ -16,7 +16,7 @@ export class CodeEditComponent implements OnInit {
   /** Route `:id`. */
   @Input() id?: string;
   private readonly api = inject(CodesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   codevalues: CodeValue[] = [];
   newEle: CodeValueForm = { isActive: true };
   /** Client-side messages shown by `<mifos-api-validate>` (`[]` = none). */

@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
-import { SavingsNav, run } from '../savings-shared';
+import { run } from '../savings-shared';
 import { StandingInstruction } from '../savings.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/viewstandinginstruction/:instructionId` (S7-R003). Port of `views/accounttransfers/view_standinginstruction.html` + ViewStandingInstructionController. */
 @Component({
@@ -18,7 +19,7 @@ import { StandingInstruction } from '../savings.models';
 export class ViewStandinginstructionComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(TransfersApi);
-  private readonly nav = inject(SavingsNav);
+  private readonly nav = inject(NavigationService);
 
   attempted: Record<string, boolean> = {};
   standinginstruction?: StandingInstruction;

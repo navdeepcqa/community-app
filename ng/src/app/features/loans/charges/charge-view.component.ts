@@ -3,8 +3,8 @@ import { LegacyModalService } from '../../admin-system/legacy-modal';
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { DialogContext, LoanCharge } from '../loans.models';
-import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/loan/:loanId/viewcharge/:id` (S6-R020). Port of viewloancharge.html + ViewLoanChargeController.js. */
 @Component({
@@ -17,7 +17,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanChargeViewComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
@@ -50,7 +50,7 @@ export class LoanChargeViewComponent implements OnInit {
         delete: () =>
           this.api.loanDelete({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }, {}).subscribe(() => {
             ref.close('delete');
-            this.nav.go('/viewloanaccount/' + this.loanId);
+            this.nav.navigate('/viewloanaccount/' + this.loanId);
           }),
         cancel: () => ref.dismiss('cancel'),
       },
@@ -59,7 +59,7 @@ export class LoanChargeViewComponent implements OnInit {
 
   waiveCharge(): void {
     this.api.loanSave({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id }, {}).subscribe(() => {
-      this.nav.go('/viewloanaccount/' + this.loanId);
+      this.nav.navigate('/viewloanaccount/' + this.loanId);
     });
   }
 }

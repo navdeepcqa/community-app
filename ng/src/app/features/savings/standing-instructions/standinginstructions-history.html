@@ -61,7 +61,7 @@
                         <td>{{ transaction?.fromAccount?.productName }}({{ transaction?.fromAccount?.id }})</td>
                         <td>{{ transaction?.toClient?.displayName }}({{ transaction?.toClient?.id }})</td>
                         <td>{{ transaction?.toAccount?.productName }}({{ transaction?.toAccount?.id }})</td>
-                        <td>{{ (transaction?.executionTime) | ngjs:'DateFormat' }}</td>
+                        <td>{{ (transaction?.executionTime) | userDate }}</td>
                         <td>{{ transaction?.amount }}</td>
                         <td>{{ transaction?.status }}</td>
                         <td>

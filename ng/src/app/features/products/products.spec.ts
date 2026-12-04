@@ -7,15 +7,15 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { describe, expect, it } from 'vitest';
 import { lateValidity } from '../../shared/late-validate.directive';
 import { EmptyHrefDirective } from '../../shared/empty-href.directive';
-import { NgjsEntriesPipe, NgjsPagePipe } from '../../shared/ngjs-pipes';
+import { EntriesPipe, PagePipe } from '../../shared/format/format.pipes';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { WizardComponent } from '../../shared/wizard.component';
 import { ChargesApi, chargeCalculationFilter, withoutSecondOption } from './charges/charges.api';
 import { CollateralsApi } from './collaterals/collaterals.api';
 import { DepositProductsApi } from './common/deposit-products.api';
 import { toggleShowOrHide } from './common/product-accounting';
-import { apiUrl, ngQuery, seg } from './common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat } from './common/product-ui';
+import { seg } from './common/product-http';
+import { PRODUCT_UI_IMPORTS } from './common/product-ui';
 import { setSummary, setSummaryValue } from './common/product-wizard';
 import { FloatingRatesApi } from './floating-rates/floating-rates.api';
 import { ChartEditor, setOptionId } from './interest-chart/deposit-chart';
@@ -28,6 +28,8 @@ import { SavingProductsApi } from './saving/saving-products.api';
 import { OffsetPaginator, ShareProductsApi } from './share/share-products.api';
 import { CreateTaxGroupComponent } from './tax/create-tax-group.component';
 import { TaxApi } from './tax/tax.api';
+import { apiPath, serializeQuery } from '../../core/api-url';
+import { FormatService } from '../../shared/format/format.service';
 
 const API = '/fineract-provider/api/v1';
 
@@ -58,11 +60,11 @@ describe('products route table (S4 routes, S11 typed inputs)', () => {
 
 describe('product request URLs (same bytes as the legacy $resource calls)', () => {
   it('sorts and encodes query parameters like $httpParamSerializer; missing path parameters drop the segment', () => {
-    expect(ngQuery({ template: 'true', associations: 'chartSlabs', productId: 3, x: null, y: undefined })).toBe('associations=chartSlabs&productId=3&template=true');
-    expect(ngQuery({ q: 'a b@c:d' })).toBe('q=a+b@c:d');
-    expect(ngQuery({ get: { method: 'GET' } })).toBe('get=%7B%22method%22:%22GET%22%7D');
+    expect(serializeQuery({ template: 'true', associations: 'chartSlabs', productId: 3, x: null, y: undefined })).toBe('associations=chartSlabs&productId=3&template=true');
+    expect(serializeQuery({ q: 'a b@c:d' })).toBe('q=a+b@c:d');
+    expect(serializeQuery({ get: { method: 'GET' } })).toBe('get=%7B%22method%22:%22GET%22%7D');
     expect(seg(null) + seg('') + seg(4)).toBe('/4');
-    expect(apiUrl('/charges' + seg(7), { template: true })).toBe(API + '/charges/7?template=true');
+    expect(apiPath('/charges' + seg(7), { template: true })).toBe(API + '/charges/7?template=true');
   });
 
   it('TaxApi: components, groups, templates and writes', () => {
@@ -217,7 +219,7 @@ describe('product screen logic', () => {
 
   it('create tax group: rows become {taxComponentId, startDate} and the view opens on success', () => {
     const http = setup();
-    const fmt = TestBed.inject(ProductFormat);
+    const fmt = TestBed.inject(FormatService);
     fmt.date = () => '01 December 2026';
     const f = TestBed.createComponent(CreateTaxGroupComponent);
     f.detectChanges();
@@ -250,10 +252,10 @@ describe('S4 template helpers', () => {
   });
 
   it('dir-paginate page slice and ng-repeat object entries keep legacy order', () => {
-    const page = new NgjsPagePipe();
+    const page = new PagePipe();
     expect(page.transform([1, 2, 3, 4, 5], 2, 2)).toEqual([3, 4]);
     expect(page.transform(null as never, 1, 2)).toEqual([]);
-    expect(new NgjsEntriesPipe().transform({ b: 1, a: 2 })).toEqual([
+    expect(new EntriesPipe().transform({ b: 1, a: 2 })).toEqual([
       { key: 'b', value: 1 },
       { key: 'a', value: 2 },
     ]);

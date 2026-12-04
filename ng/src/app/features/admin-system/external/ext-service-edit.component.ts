@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { ExternalServicesApi } from './external.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/externalservices/:externalServicesType/editconfig` (S3-R050). Port of views/administration/editExternalServicesConfiguration.html + EditExternalServicesConfigurationController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { ExternalServicesApi } from './external.api';
 export class ExtServiceEditComponent implements OnInit {
   @Input() externalServicesType?: string;
   private readonly api = inject(ExternalServicesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   /** Property name → value (the request body). */
   formData: Record<string, string> = {};
   names: string[] = [];

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { ShellState } from '../../../shell/shell-state.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 import { REPORT_IMPORTS } from '../reports-ui';
 import { ReportsNavigation, quiet } from '../reports-common';
 import { TemplateData, TemplatesApi } from './templates.api';
@@ -19,17 +19,17 @@ import { TemplateData, TemplatesApi } from './templates.api';
 export class TemplatesComponent implements OnInit {
   private readonly api = inject(TemplatesApi);
   private readonly nav = inject(ReportsNavigation);
-  private readonly shell = inject(ShellState);
+  private readonly criteria = inject(SearchCriteriaService);
 
   templates: TemplateData[] | undefined;
-  filterText = this.shell.criteria('templates');
+  filterText = this.criteria.read('templates');
 
   ngOnInit(): void {
     quiet(this.api.getAll(), (data) => (this.templates = data));
   }
 
   onFilter(): void {
-    this.shell.saveCriteria('templates', this.filterText);
+    this.criteria.write('templates', this.filterText);
   }
 
   routeTo(id: number): void {

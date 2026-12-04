@@ -3,9 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { AppNav } from '../admin-system/support/app-nav';
 import { CenterListComponent, ClientListComponent, GroupListComponent } from './lists.component';
 import { S5Api } from './s5.api';
+import { NavigationService } from '../../core/navigation.service';
 
 const API = '/fineract-provider/api/v1';
 
@@ -38,7 +38,7 @@ describe('client/group/center lists (composed EntityListState)', () => {
 
   it('group list remembers the filter text and opens the group view', () => {
     const http = setup();
-    const go = vi.spyOn(TestBed.inject(AppNav), 'go').mockImplementation(() => undefined);
+    const go = vi.spyOn(TestBed.inject(NavigationService), 'go').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(GroupListComponent);
     fixture.detectChanges();
     http.expectOne(`${API}/groups?limit=15&offset=0&orderBy=name&paged=true&sortOrder=ASC`).flush({ totalFilteredRecords: 0, pageItems: [] });

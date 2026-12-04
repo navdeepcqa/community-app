@@ -3,7 +3,6 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -19,6 +18,7 @@ import { quiet } from './s5-shared';
 import { DatatableEntry, buildDatatablesPayload, fieldType, initDatatableModels, updateColumnHeaders } from './s5-forms';
 import { TypeaheadComponent } from './s5-ui';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -305,7 +305,7 @@ export class GroupCreateComponent implements OnInit {
   readonly groupId = input<string | null>(null);
 
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly fieldType = fieldType;
@@ -828,7 +828,7 @@ export class GroupEditComponent implements OnInit {
   readonly groupId = input.required<string>();
   readonly managecode = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly fieldType = fieldType;

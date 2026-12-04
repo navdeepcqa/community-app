@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { AddressFieldFlags, AddressFields } from './address-fields';
 import { AddressApi, AddressForm, ClientAddress, CodeOption } from './address.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Fields copied from the address into the form (when enabled). Latitude is never copied: the legacy check reads a misspelt `latitue`. */
 const COPIED_FIELDS = [
@@ -34,7 +34,7 @@ export class AddressEditComponent implements OnInit {
   @Input() addrId?: string;
   @Input() clientId?: string;
   private readonly api = inject(AddressApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   readonly fields = new AddressFields();
   formData: AddressForm = {};

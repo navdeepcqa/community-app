@@ -13,8 +13,8 @@
                 <mifos-api-validate />
                 <fieldset>
                     <h3 class="bolder">{{ ('label.heading.createdby') | translate }} {{ ':  ' }} {{ createdby }} &nbsp;&nbsp;&nbsp;&nbsp;
-                        {{ ('label.heading.createdon') | translate }} {{ ':  ' }} {{ (createdDate) | ngjs:'DateFormat' }}&nbsp;&nbsp;&nbsp;&nbsp;
-                        {{ ('label.heading.amounttobereserved') | translate }} {{ ':  ' }} {{ (totalReservedAmount) | ngjs:'number' }}
+                        {{ ('label.heading.createdon') | translate }} {{ ':  ' }} {{ (createdDate) | userDate }}&nbsp;&nbsp;&nbsp;&nbsp;
+                        {{ ('label.heading.amounttobereserved') | translate }} {{ ':  ' }} {{ (totalReservedAmount) | fmtNumber }}
 
                     </h3>
                     <hr>
@@ -56,7 +56,7 @@
                             <td>{{ provisioningentry?.productName }}</td>
                             <td>{{ provisioningentry?.currencyCode }}</td>
                             <td>{{ provisioningentry?.categoryName }}</td>
-                            <td>{{ (provisioningentry?.amountreserved) | ngjs:'number' }}</td>
+                            <td>{{ (provisioningentry?.amountreserved) | fmtNumber }}</td>
                             <td>{{ provisioningentry?.liabilityAccountName }}</td>
                             <td>{{ provisioningentry?.expenseAccountName }}</td>
                         </tr>

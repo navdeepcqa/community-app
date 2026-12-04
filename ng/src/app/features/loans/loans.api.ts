@@ -2,8 +2,6 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { API_VERSION_PATH } from '../../core/api-config';
-import { ApiObservable, ResourceHttp, ResourceSpec } from './common/resource-http';
-import { QueryParams } from './common/resource-url';
 import {
   BatchRequest,
   BatchResponse,
@@ -36,6 +34,8 @@ import {
   StandingInstructionPage,
   StandingInstructionTemplate,
 } from './loans.models';
+import { QueryParams, QuietObservable } from '../../core/api-url';
+import { ResourceHttp, ResourceSpec } from '../../core/resource-http';
 
 /** The Fineract resources of the loan screens (paths and `$resource` parameter defaults of ResourceFactoryProvider.js). */
 const R = {
@@ -93,241 +93,241 @@ export class LoansApi {
 
   // ----- loanResource -----
   /** `loanResource.get` (loan, loan template, charge or collateral of a loan, …). */
-  loanGet<T = LoanTemplate>(params: QueryParams): ApiObservable<T> {
+  loanGet<T = LoanTemplate>(params: QueryParams): QuietObservable<T> {
     return this.rh.get<T>(R.loan, params);
   }
   /** `loanResource.getAllNotes`. */
-  loanNotes(params: QueryParams): ApiObservable<LoanNote[]> {
+  loanNotes(params: QueryParams): QuietObservable<LoanNote[]> {
     return this.rh.get<LoanNote[]>(R.loan, params);
   }
   /** `loanResource.save` (POST). */
-  loanSave<T = CommandResult>(params: QueryParams | null, body: unknown): ApiObservable<T> {
+  loanSave<T = CommandResult>(params: QueryParams | null, body: unknown): QuietObservable<T> {
     return this.rh.post<T>(R.loan, params ?? {}, body);
   }
   /** `loanResource.put`. */
-  loanPut(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  loanPut(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.put<CommandResult>(R.loan, params, body);
   }
   /** `loanResource.delete`. */
-  loanDelete(params: QueryParams, body?: unknown): ApiObservable<CommandResult> {
+  loanDelete(params: QueryParams, body?: unknown): QuietObservable<CommandResult> {
     return this.rh.delete<CommandResult>(R.loan, params, body);
   }
 
   // ----- LoanAccountResource -----
   /** `LoanAccountResource.getLoanAccountDetails`. */
-  loanAccount(params: QueryParams): ApiObservable<LoanAccount> {
+  loanAccount(params: QueryParams): QuietObservable<LoanAccount> {
     return this.rh.get<LoanAccount>(R.loanAccount, params);
   }
   /** `LoanAccountResource.get` (a loan charge). */
-  loanAccountCharge(params: QueryParams): ApiObservable<LoanCharge> {
+  loanAccountCharge(params: QueryParams): QuietObservable<LoanCharge> {
     return this.rh.get<LoanCharge>(R.loanAccount, params);
   }
   /** `LoanAccountResource.save` (loan commands, charge commands). */
-  loanAccountSave(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  loanAccountSave(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.post<CommandResult>(R.loanAccount, params, body);
   }
   /** `LoanAccountResource.update`. */
-  loanAccountUpdate(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  loanAccountUpdate(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.put<CommandResult>(R.loanAccount, params, body);
   }
   /** `LoanAccountResource.delete`. */
-  loanAccountDelete(params: QueryParams, body?: unknown): ApiObservable<CommandResult> {
+  loanAccountDelete(params: QueryParams, body?: unknown): QuietObservable<CommandResult> {
     return this.rh.delete<CommandResult>(R.loanAccount, params, body);
   }
 
   // ----- transactions -----
   /** `loanTrxnsTemplateResource.get`. */
-  transactionTemplate(params: QueryParams): ApiObservable<LoanTransactionTemplate> {
+  transactionTemplate(params: QueryParams): QuietObservable<LoanTransactionTemplate> {
     return this.rh.get<LoanTransactionTemplate>(R.loanTrxnsTemplate, params);
   }
   /** `loanTrxnsResource.get`. */
-  transaction(params: QueryParams): ApiObservable<LoanTransaction> {
+  transaction(params: QueryParams): QuietObservable<LoanTransaction> {
     return this.rh.get<LoanTransaction>(R.loanTrxns, params);
   }
   /** `loanTrxnsResource.save`. */
-  transactionSave(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  transactionSave(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.post<CommandResult>(R.loanTrxns, params, body);
   }
   /** `loanTemplateResource.get`. */
-  loanActionTemplate(params: QueryParams): ApiObservable<LoanTemplate> {
+  loanActionTemplate(params: QueryParams): QuietObservable<LoanTemplate> {
     return this.rh.get<LoanTemplate>(R.loanTemplate, params);
   }
   /** `LoanEditDisburseResource.update`. */
-  editDisbursement(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  editDisbursement(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.put<CommandResult>(R.editDisburse, params, body);
   }
   /** `LoanAddTranchesResource.update`. */
-  editDisbursements(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  editDisbursements(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.put<CommandResult>(R.addTranches, params, body);
   }
 
   // ----- GLIM -----
   /** `glimLoan.post` / `glimLoan.save` (both POST). */
-  glimCommand(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  glimCommand(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.post<CommandResult>(R.glimLoan, params, body);
   }
   /** `glimLoanTemplate.get`. */
-  glimChildren(params: QueryParams): ApiObservable<GlimChildLoan[]> {
+  glimChildren(params: QueryParams): QuietObservable<GlimChildLoan[]> {
     return this.rh.get<GlimChildLoan[]>(R.glimLoanTemplate, params);
   }
   /** `groupGLIMAccountResource.get`. */
-  groupGlimAccounts(params: QueryParams): ApiObservable<GlimGroupAccount[]> {
+  groupGlimAccounts(params: QueryParams): QuietObservable<GlimGroupAccount[]> {
     return this.rh.get<GlimGroupAccount[]>(R.groupGlimAccounts, params);
   }
   /** `groupGSIMAccountResource.get`. */
-  groupGsimAccounts(params: QueryParams): ApiObservable<GsimAccount[]> {
+  groupGsimAccounts(params: QueryParams): QuietObservable<GsimAccount[]> {
     return this.rh.get<GsimAccount[]>(R.groupGsimAccounts, params);
   }
   /** `groupResource.get`. */
-  group<T>(params: QueryParams): ApiObservable<T> {
+  group<T>(params: QueryParams): QuietObservable<T> {
     return this.rh.get<T>(R.group, params);
   }
   /** `batchResource.post`. */
-  batch(params: QueryParams | null, requests: BatchRequest[]): ApiObservable<BatchResponse[]> {
+  batch(params: QueryParams | null, requests: BatchRequest[]): QuietObservable<BatchResponse[]> {
     return this.rh.post<BatchResponse[]>(R.batch, params ?? {}, requests);
   }
 
   // ----- charges, collateral -----
   /** `chargeResource.get`. */
-  charge(params: QueryParams): ApiObservable<ChargeTemplate> {
+  charge(params: QueryParams): QuietObservable<ChargeTemplate> {
     return this.rh.get<ChargeTemplate>(R.charge, params);
   }
   /** `loanChargeTemplateResource.get`. */
-  loanChargeTemplate(params: QueryParams): ApiObservable<LoanChargeTemplateData> {
+  loanChargeTemplate(params: QueryParams): QuietObservable<LoanChargeTemplateData> {
     return this.rh.get<LoanChargeTemplateData>(R.loanChargeTemplate, params);
   }
   /** `clientcollateralTemplateResource.getAllCollaterals` (action default `prodId: '@prodId'`). */
-  clientCollaterals(params: QueryParams): ApiObservable<ClientCollateralOption[]> {
+  clientCollaterals(params: QueryParams): QuietObservable<ClientCollateralOption[]> {
     return this.rh.get<ClientCollateralOption[]>(R.clientCollateralTemplate, params, { prodId: '@prodId' });
   }
   /** `loanCollateralTemplateResource.get`. */
-  loanCollateralTemplate(params: QueryParams): ApiObservable<LoanCollateralTemplate> {
+  loanCollateralTemplate(params: QueryParams): QuietObservable<LoanCollateralTemplate> {
     return this.rh.get<LoanCollateralTemplate>(R.loanCollateralTemplate, params);
   }
   /** `loancollateralResource.get`. */
-  loanCollateral(params: QueryParams): ApiObservable<LoanCollateral> {
+  loanCollateral(params: QueryParams): QuietObservable<LoanCollateral> {
     return this.rh.get<LoanCollateral>(R.loanCollateral, params);
   }
 
   // ----- guarantors -----
   /** `guarantorResource.get`. */
-  guarantor<T = GuarantorTemplate>(params: QueryParams): ApiObservable<T> {
+  guarantor<T = GuarantorTemplate>(params: QueryParams): QuietObservable<T> {
     return this.rh.get<T>(R.guarantor, params);
   }
   /** `guarantorResource.save`. */
-  guarantorSave(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  guarantorSave(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.post<CommandResult>(R.guarantor, params, body);
   }
   /** `guarantorResource.update`. */
-  guarantorUpdate(params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  guarantorUpdate(params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.put<CommandResult>(R.guarantor, params, body);
   }
   /** `guarantorResource.delete` (action default `guarantorFundingId: '@guarantorFundingId'`). */
-  guarantorDelete(params: QueryParams, body?: unknown): ApiObservable<CommandResult> {
+  guarantorDelete(params: QueryParams, body?: unknown): QuietObservable<CommandResult> {
     return this.rh.delete<CommandResult>(R.guarantor, params, body, { guarantorFundingId: '@guarantorFundingId' });
   }
   /** `guarantorAccountResource.get` (action default `clientId: '@clientId'`). */
-  guarantorAccounts(params: QueryParams): ApiObservable<GuarantorAccountTemplate> {
+  guarantorAccounts(params: QueryParams): QuietObservable<GuarantorAccountTemplate> {
     return this.rh.get<GuarantorAccountTemplate>(R.guarantorAccount, params, { clientId: '@clientId' });
   }
   /** `clientTemplateResource.get`. */
-  clientTemplate<T>(params: QueryParams = {}): ApiObservable<T> {
+  clientTemplate<T>(params: QueryParams = {}): QuietObservable<T> {
     return this.rh.get<T>(R.clientTemplate, params);
   }
   /** `clientResource.getAllClientsWithoutLimit` / `clientResource.get`. */
-  clients<T>(params: QueryParams): ApiObservable<T> {
+  clients<T>(params: QueryParams): QuietObservable<T> {
     return this.rh.get<T>(R.client, params);
   }
   /** `clientResource.getAllClients` (action defaults `limit: 1000`, `status: '@status'`). */
-  clientsLimited<T>(params: QueryParams): ApiObservable<T> {
+  clientsLimited<T>(params: QueryParams): QuietObservable<T> {
     return this.rh.get<T>(R.client, params, { limit: 1000, status: '@status' });
   }
 
   // ----- schedule -----
   /** `variableinstallments.validate` / `.addVariations` / `.deleteVariations`. */
-  scheduleCommand<T = LoanSchedule>(command: 'calculateLoanSchedule' | 'addVariations' | 'deleteVariations', params: QueryParams, body?: unknown): ApiObservable<T> {
+  scheduleCommand<T = LoanSchedule>(command: 'calculateLoanSchedule' | 'addVariations' | 'deleteVariations', params: QueryParams, body?: unknown): QuietObservable<T> {
     return this.rh.post<T>(R.variableInstallments, params, body, { command });
   }
 
   // ----- reschedule -----
   /** `loanRescheduleResource.get` / `.template`. */
-  reschedule<T = RescheduleRequest>(params: QueryParams): ApiObservable<T> {
+  reschedule<T = RescheduleRequest>(params: QueryParams): QuietObservable<T> {
     return this.rh.get<T>(R.reschedule, params);
   }
   /** `loanRescheduleResource.preview` (action default `command: 'previewLoanReschedule'`). */
-  reschedulePreview(params: QueryParams): ApiObservable<LoanSchedule> {
+  reschedulePreview(params: QueryParams): QuietObservable<LoanSchedule> {
     return this.rh.get<LoanSchedule>(R.reschedule, params, { command: 'previewLoanReschedule' });
   }
   /** `loanRescheduleResource.put` / `.approve` / `.reject` (all POST with their `command`). */
-  rescheduleCommand(command: 'reschedule' | 'approve' | 'reject', params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  rescheduleCommand(command: 'reschedule' | 'approve' | 'reject', params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return this.rh.post<CommandResult>(R.reschedule, params, body, { command });
   }
   /** `loanRescheduleResource.template`. */
-  rescheduleTemplate(params: QueryParams): ApiObservable<RescheduleTemplate> {
+  rescheduleTemplate(params: QueryParams): QuietObservable<RescheduleTemplate> {
     return this.rh.get<RescheduleTemplate>(R.reschedule, params);
   }
 
   // ----- data tables, entity checks, configuration -----
   /** `DataTablesResource.getAllDataTables`. */
-  dataTables(params: QueryParams): ApiObservable<DataTableInfo[]> {
+  dataTables(params: QueryParams): QuietObservable<DataTableInfo[]> {
     return this.rh.get<DataTableInfo[]>(R.dataTables, params);
   }
   /** `DataTablesResource.getTableDetails`. */
-  dataTableDetails(params: QueryParams): ApiObservable<DataTableDetails> {
+  dataTableDetails(params: QueryParams): QuietObservable<DataTableDetails> {
     return this.rh.get<DataTableDetails>(R.dataTables, params);
   }
   /** `DataTablesResource.save` (POST) / `.update` (PUT). */
-  dataTableWrite(action: 'save' | 'update', params: QueryParams, body: unknown): ApiObservable<CommandResult> {
+  dataTableWrite(action: 'save' | 'update', params: QueryParams, body: unknown): QuietObservable<CommandResult> {
     return action === 'save' ? this.rh.post<CommandResult>(R.dataTables, params, body) : this.rh.put<CommandResult>(R.dataTables, params, body);
   }
   /** `DataTablesResource.delete`. */
-  dataTableDelete(params: QueryParams, body?: unknown): ApiObservable<CommandResult> {
+  dataTableDelete(params: QueryParams, body?: unknown): QuietObservable<CommandResult> {
     return this.rh.delete<CommandResult>(R.dataTables, params, body);
   }
   /** `entityDatatableChecksResource.getAll`. */
-  entityDatatableChecks(params: QueryParams): ApiObservable<EntityDatatableCheckPage> {
+  entityDatatableChecks(params: QueryParams): QuietObservable<EntityDatatableCheckPage> {
     return this.rh.get<EntityDatatableCheckPage>(R.entityDatatableChecks, params);
   }
   /** `configurationResource.get`. */
-  configurations<T>(params: QueryParams = {}): ApiObservable<T> {
+  configurations<T>(params: QueryParams = {}): QuietObservable<T> {
     return this.rh.get<T>(R.configuration, params);
   }
 
   // ----- documents, standing instructions, templates, credit bureau -----
   /** `LoanDocumentResource.getLoanDocuments`. */
-  loanDocuments(params: QueryParams): ApiObservable<LoanDocument[]> {
+  loanDocuments(params: QueryParams): QuietObservable<LoanDocument[]> {
     return this.rh.get<LoanDocument[]>(R.loanDocument, params);
   }
   /** `LoanDocumentResource.delete`. */
-  loanDocumentDelete(params: QueryParams, body?: unknown): ApiObservable<CommandResult> {
+  loanDocumentDelete(params: QueryParams, body?: unknown): QuietObservable<CommandResult> {
     return this.rh.delete<CommandResult>(R.loanDocument, params, body);
   }
   /** `standingInstructionTemplateResource.get`. */
-  standingInstructionTemplate(params: QueryParams): ApiObservable<StandingInstructionTemplate> {
+  standingInstructionTemplate(params: QueryParams): QuietObservable<StandingInstructionTemplate> {
     return this.rh.get<StandingInstructionTemplate>(R.standingInstructionTemplate, params);
   }
   /** `standingInstructionResource.search`. */
-  standingInstructions(params: QueryParams): ApiObservable<StandingInstructionPage> {
+  standingInstructions(params: QueryParams): QuietObservable<StandingInstructionPage> {
     return this.rh.get<StandingInstructionPage>(R.standingInstruction, params);
   }
   /** `standingInstructionResource.cancel` (PUT, action default `command: 'delete'`). */
-  standingInstructionCancel(params: QueryParams): ApiObservable<CommandResult> {
+  standingInstructionCancel(params: QueryParams): QuietObservable<CommandResult> {
     return this.rh.put<CommandResult>(R.standingInstruction, params, undefined, { command: 'delete' });
   }
   /** `templateResource.get`. */
-  templates<T>(params: QueryParams): ApiObservable<T> {
+  templates<T>(params: QueryParams): QuietObservable<T> {
     return this.rh.get<T>(R.template, params);
   }
   /** `creditBureauByLoanProductId.get`. */
-  creditBureauForProduct(params: QueryParams): ApiObservable<CreditBureauProductConfig> {
+  creditBureauForProduct(params: QueryParams): QuietObservable<CreditBureauProductConfig> {
     return this.rh.get<CreditBureauProductConfig>(R.creditBureauByLoanProduct, params);
   }
   /** `creditBureauGeneric.post`. */
-  creditReport<T>(params: QueryParams, body: unknown): ApiObservable<T> {
+  creditReport<T>(params: QueryParams, body: unknown): QuietObservable<T> {
     return this.rh.post<T>(R.creditBureauGeneric, params, body);
   }
   /** `saveCreditReport.post`. */
-  saveCreditReport<T>(params: QueryParams, body: unknown): ApiObservable<T> {
+  saveCreditReport<T>(params: QueryParams, body: unknown): QuietObservable<T> {
     return this.rh.post<T>(R.saveCreditReport, params, body);
   }
 

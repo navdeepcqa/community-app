@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation, ProductSearchCriteria } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { ShareProductPage, ShareProductsApi } from './share-products.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 
 /**
  * `#/shareproducts` (S4-R016), ShareProductController.js: the name filter shares the `searchCriteria.savingP` key with
@@ -16,8 +18,8 @@ import { ShareProductPage, ShareProductsApi } from './share-products.api';
 })
 export class ShareproductsComponent implements OnInit {
   private readonly api = inject(ShareProductsApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly criteria = inject(ProductSearchCriteria);
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
 
   readonly ShareProductsPerPage = 15;
   page = 1;
@@ -29,7 +31,7 @@ export class ShareproductsComponent implements OnInit {
   }
 
   onFilter(): void {
-    this.criteria.save('savingP', this.filterText);
+    this.criteria.write('savingP', this.filterText);
   }
 
   routeTo(id: number): void {

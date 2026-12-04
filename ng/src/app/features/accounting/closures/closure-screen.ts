@@ -1,8 +1,9 @@
 import { Directive, OnInit, inject } from '@angular/core';
-import { LegacyFormat, ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { optionEq } from '../accounting-imports';
 import { AccountingClosure, NamedItem } from '../accounting.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /**
  * AccountingClosureController.js, shared by `#/accounts_closure` and `#/createclosure`.
@@ -15,8 +16,8 @@ import { AccountingClosure, NamedItem } from '../accounting.models';
 @Directive()
 export abstract class ClosureScreen implements OnInit {
   protected readonly api = inject(AccountingApi);
-  protected readonly nav = inject(ScreenNav);
-  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(NavigationService);
+  protected readonly fmt = inject(FormatService);
   readonly cmp = optionEq;
   attempted: Record<string, boolean> = {};
 
@@ -33,7 +34,7 @@ export abstract class ClosureScreen implements OnInit {
   }
 
   routeTo(id: number | undefined): void {
-    this.nav.go('/view_close_accounting/' + id);
+    this.nav.navigate('/view_close_accounting/' + id);
   }
 
   /** `location.hash(link); anchorScroll()` with the mismatched injection: no scrolling happens. */
@@ -45,10 +46,10 @@ export abstract class ClosureScreen implements OnInit {
     // `dateFilter(first.date, df)` was `$anchorScroll(first.date, df)`: scrolls to the top and returns nothing
     window.scrollTo(0, 0);
     const reqDate = undefined;
-    this.formData.locale = this.fmt.locale;
-    this.formData.dateFormat = this.fmt.df;
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.closingDate = reqDate;
-    this.api.createClosure(this.formData).subscribe((data) => this.nav.go('/view_close_accounting/' + data.resourceId));
+    this.api.createClosure(this.formData).subscribe((data) => this.nav.navigate('/view_close_accounting/' + data.resourceId));
   }
 
   updateLastClosed(officeId: number | undefined): void {

@@ -140,7 +140,7 @@
         </tbody></table>
         <hr />
         <label class="control-label"><h4>{{ ('label.heading.charges') | translate }}</h4></label>
-        <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | ngjs:'filter':data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
+        <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | fmtFilter:data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
             
         </select>
         <a (click)="addCharge(chargeId); null"><i class="fa fa-plus "></i></a>

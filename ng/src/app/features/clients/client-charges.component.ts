@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } fro
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
@@ -16,6 +15,7 @@ import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.direc
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { NgNumberPipe } from './s5-ui';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -101,7 +101,7 @@ import { NgNumberPipe } from './s5-ui';
 export class ClientChargeAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -191,7 +191,7 @@ export class ClientChargePayComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly chargeId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
 
   readonly attempted = signal(false);
@@ -337,7 +337,7 @@ export class ClientChargeViewComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly chargeId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly charge = signal<any>(null);
 
   ngOnInit(): void {
@@ -418,7 +418,7 @@ export class ClientChargeViewComponent implements OnInit {
 export class ClientChargeOverviewComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly perPage = 14;
   readonly charges = signal<any[]>([]);
   readonly total = signal(0);

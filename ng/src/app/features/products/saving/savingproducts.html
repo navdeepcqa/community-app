@@ -21,12 +21,12 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let savingproduct of ((savingproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText) | ngjsPage:page:(SavingsProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let savingproduct of ((savingproducts) | fmtOrderBy:'name' | fmtFilter:filterText) | fmtPage:page:(SavingsProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(savingproduct.id); null">{{ savingproduct?.name }}</td>
                 <td class="pointer" (click)="routeTo(savingproduct.id); null">{{ savingproduct?.shortName }}</td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="page" [totalItems]="((savingproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText)?.length || 0" [itemsPerPage]="SavingsProductsPerPage" (pageChange)="page = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((savingproducts) | fmtOrderBy:'name' | fmtFilter:filterText)?.length || 0" [itemsPerPage]="SavingsProductsPerPage" (pageChange)="page = $event" />
     </div>
 </div>

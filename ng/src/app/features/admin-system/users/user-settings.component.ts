@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { Lang, UserPrefs, injectShell, sameOption } from '../support/shell-context';
+import { Lang, LocaleService } from '../../../core/locale.service';
+import { sameOption } from '../../../shared/forms';
 
 /**
  * Route `#/usersetting` (S3-R008). Port of views/administration/usersettings.html + UserSettingController.js.
@@ -16,8 +17,7 @@ import { Lang, UserPrefs, injectShell, sameOption } from '../support/shell-conte
   templateUrl: './user-settings.component.html',
 })
 export class UserSettingsComponent implements OnInit {
-  private readonly shell = injectShell();
-  private readonly prefs = inject(UserPrefs);
+  private readonly locale = inject(LocaleService);
   readonly sameOption = sameOption;
   readonly dates = [
     'dd MMMM yyyy',
@@ -30,26 +30,26 @@ export class UserSettingsComponent implements OnInit {
     'MM-dd-yy',
     'yyyy-MM-dd',
   ];
-  langs: Lang[] = this.shell?.langs ?? [];
+  langs: Lang[] = this.locale.langs;
   optlang: Lang | undefined;
   selectedDf: string | undefined;
 
   readonly sameLang = (a: Lang | null, b: Lang | null): boolean => a === b || (!!a && !!b && a.code === b.code);
 
   ngOnInit(): void {
-    this.optlang = this.shell?.optlang ?? this.langs.find((l) => l.code === this.prefs.localeCode);
-    this.selectedDf = this.shell?.df ?? this.prefs.df;
+    this.optlang = this.locale.optlang;
+    this.selectedDf = this.locale.df;
   }
 
   changeLang(lang: Lang | undefined): void {
     if (lang) {
-      this.shell?.changeLang?.(lang);
+      this.locale.changeLang(lang);
     }
   }
 
   updateDf(df: string | undefined): void {
     if (df !== undefined) {
-      this.shell?.updateDf?.(df);
+      this.locale.updateDf(df);
     }
   }
 }

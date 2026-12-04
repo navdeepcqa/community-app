@@ -220,7 +220,7 @@
                                 <td><input type="checkbox" [checked]="loanTemplate[loan['id']]" (change)="check(loanTemplate, loan['id'], $event)" /></td>
                                 <td class="pointer"><a [attr.href]="'#/viewclient/' + loan['clientId']">{{ loan['clientName'] }}</a></td>
                                 <td class="pointer"><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['loanProductName'] }}({{ loan['accountNo'] }})</a></td>
-                                <td class="pointer">{{ loan['principal'] | ngNumber }}</td>
+                                <td class="pointer">{{ loan['principal'] | fmtNumber }}</td>
                                 <td class="pointer">{{ loan['loanPurposeName'] }}</td>
                               </tr>
                             }
@@ -273,7 +273,7 @@
                         <td><a [attr.href]="'#/viewclient/' + loan['clientId']">{{ loan['clientName'] }}</a></td>
                         <td><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['accountNo'] }}</a></td>
                         <td><a [attr.href]="'#/viewloanaccount/' + loan['id']">{{ loan['loanProductName'] }}</a></td>
-                        <td>{{ loan['principal'] | ngNumber }}</td>
+                        <td>{{ loan['principal'] | fmtNumber }}</td>
                       </tr>
                     }
                   </tbody>

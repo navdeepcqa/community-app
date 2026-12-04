@@ -20,7 +20,7 @@
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.transactiondate') | translate }}</td>
-                        <td>{{ (transaction?.date) | ngjs:'DateFormat' }}</td>
+                        <td>{{ (transaction?.date) | userDate }}</td>
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.currency') | translate }}</td>
@@ -28,7 +28,7 @@
                     </tr>
                     <tr>
                         <td>{{ ('label.heading.amount') | translate }}</td>
-                        <td>{{ (transaction?.amount) | ngjs:'number' }}</td>
+                        <td>{{ (transaction?.amount) | fmtNumber }}</td>
                     </tr>
                     <tr class="span2"></tr>
                 </tbody></table>

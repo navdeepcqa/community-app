@@ -25,7 +25,7 @@
                     <td>{{ transaction?.id }}</td>
                     <td>{{ transaction?.accountNo }}</td>
                     <td>{{ (transaction?.reasonForBlock) | translate }}</td>
-                    <td>{{ (transaction?.date) | ngjs:'DateFormat' }}</td>
+                    <td>{{ (transaction?.date) | userDate }}</td>
                     <td>{{ transaction?.amount }}</td>
                     
 

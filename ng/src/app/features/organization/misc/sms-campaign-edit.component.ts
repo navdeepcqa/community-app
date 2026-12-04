@@ -6,7 +6,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { API_VERSION_PATH } from '../../../core/api-config';
 import { ApiErrorStore } from '../../../core/api-errors';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
@@ -505,7 +505,7 @@ interface WizardStep {
 })
 export class SmsCampaignCreateComponent implements OnInit {
   private readonly http = inject(HttpClient);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly errors = inject(ApiErrorStore);
   private readonly fmt = useLegacyFormat();
   readonly rp = new ReportParams(this.http);
@@ -652,7 +652,7 @@ export class SmsCampaignCreateComponent implements OnInit {
       ['providerId'],
     );
     this.http.post<{ resourceId: number }>(`${V}/smscampaigns`, body).subscribe({
-      next: (d) => this.bridge.navigate('/viewsmscampaign/' + d.resourceId),
+      next: (d) => this.nav.go('/viewsmscampaign/' + d.resourceId),
       error: () => undefined,
     });
   }
@@ -835,7 +835,7 @@ export class SmsCampaignCreateComponent implements OnInit {
 export class SmsCampaignEditComponent implements OnInit {
   readonly campaignId = input<string | number | null>(null);
   private readonly http = inject(HttpClient);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly rp = new ReportParams(this.http);
   readonly triggerTypeOptions = signal<any[]>([]);
@@ -926,7 +926,7 @@ export class SmsCampaignEditComponent implements OnInit {
       ['providerId'],
     );
     this.http.put(`${V}/smscampaigns/${this.campaignId()}`, body).subscribe({
-      next: () => this.bridge.navigate('/viewsmscampaign/' + this.campaignId()),
+      next: () => this.nav.go('/viewsmscampaign/' + this.campaignId()),
       error: () => undefined,
     });
   }

@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { injectShell } from '../admin-system/support/shell-context';
+import { BlockUiService } from '../../core/block-ui.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -7,12 +7,12 @@ import { injectShell } from '../admin-system/support/shell-context';
 export const TIME_FORMAT = 'HH:mm';
 
 /**
- * The application's `blockUI` flag (set by the request pipeline while a call is in flight, read through the shell):
+ * The application's `blockUI` flag (set by the request pipeline while a call is in flight):
  * Save buttons hide and a "Processing" button shows, like `ng-hide="blockUI"` / `ng-show="blockUI"` in the legacy forms.
  */
 export function useBlockUi(): () => boolean {
-  const shell = injectShell();
-  return () => !!shell?.blockUI;
+  const blockUi = inject(BlockUiService);
+  return () => blockUi.active();
 }
 
 /** `scope.fieldType(type)` from the client/group/center controllers. */

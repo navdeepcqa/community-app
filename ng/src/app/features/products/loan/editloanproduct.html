@@ -318,7 +318,7 @@
 					</tr>
 					<tr *ngFor="let rate of formData?.rates; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
 						<td>{{ rate?.name }}</td>
-						<td>{{ (rate?.percentage) | ngjs:'number' }}</td>
+						<td>{{ (rate?.percentage) | fmtNumber }}</td>
 						<td></td>
 						<td><a (click)="deleteRate($index); null"><i class="fa fa-times"></i></a></td>
 					</tr>
@@ -765,7 +765,7 @@
 	<hr>
 	<div class="form-group">
 	    <div class="col-sm-3">
-	        <select id="chargeId" class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':formData?.currencyCode" [ngValue]="charge?.id">{{ charge?.name }}</option>
+	        <select id="chargeId" class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | fmtFilter:formData?.currencyCode" [ngValue]="charge?.id">{{ charge?.name }}</option>
 	            
 	        </select>
 	    </div>
@@ -792,7 +792,7 @@
 	            <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
 	            <td>{{ charge?.chargeCalculationType?.value }}</td>
 	            <td></td>
-	            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+	            <td>{{ (charge?.amount) | fmtNumber }}</td>
 	            <td></td>
 	            <td>{{ charge?.chargeTimeType?.value }}</td>
 	            <td></td>
@@ -806,7 +806,7 @@
 	<hr>
 	<div class="form-group">
 	    <div class="col-sm-3">
-	        <select id="penalityId" class="form-control" ng-model="penalityId" [ngModel]="(penalityId) ?? null" (ngModelChange)="penalityId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoverduecharge') | translate }}</option><option *ngFor="let penality of (overduecharges) | ngjs:'filter':formData?.currencyCode" [ngValue]="penality?.id">{{ penality?.name }}</option>
+	        <select id="penalityId" class="form-control" ng-model="penalityId" [ngModel]="(penalityId) ?? null" (ngModelChange)="penalityId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoverduecharge') | translate }}</option><option *ngFor="let penality of (overduecharges) | fmtFilter:formData?.currencyCode" [ngValue]="penality?.id">{{ penality?.name }}</option>
 	            
 	        </select>
 	    </div>
@@ -833,7 +833,7 @@
 	            <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
 	            <td>{{ charge?.chargeCalculationType?.value }}</td>
 	            <td></td>
-	            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+	            <td>{{ (charge?.amount) | fmtNumber }}</td>
 	            <td></td>
 	            <td>{{ charge?.chargeTimeType?.value }}</td>
 	            <td></td>

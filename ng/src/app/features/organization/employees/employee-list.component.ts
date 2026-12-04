@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { StatusLookupPipe, fieldContains, useSearchCriteria } from '../org-shared';
@@ -121,9 +121,9 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
 })
 export class EmployeeListComponent implements OnInit {
   private readonly api = inject(EmployeesApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly criteria = useSearchCriteria(() => this.host.nativeElement, 'employees');
+  private readonly criteria = useSearchCriteria('employees');
 
   readonly perPage = 15;
   readonly employees = signal<Employee[]>([]);
@@ -159,6 +159,6 @@ export class EmployeeListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewemployee/' + id);
+    this.nav.go('/viewemployee/' + id);
   }
 }

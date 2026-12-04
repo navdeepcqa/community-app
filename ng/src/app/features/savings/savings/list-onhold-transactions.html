@@ -6,7 +6,7 @@
     <mifos-api-validate />
     <div class="card">
         <div class="toolbar"></div>
-        <form *ngFor="let transaction of (transactions?.currentPageItems) | ngjs:'limitTo':1; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" name="onholdtransactionform" novalidate="" class="form-horizontal" #onholdtransactionform="ngForm">
+        <form *ngFor="let transaction of (transactions?.currentPageItems) | fmtLimitTo:1; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" name="onholdtransactionform" novalidate="" class="form-horizontal" #onholdtransactionform="ngForm">
             <fieldset>
                 <label class="col-sm-2" [class.ng-hide]="!(fromPath === 'viewsavingaccount')">{{ ('label.heading.clientname') | translate }}:</label>
                 <div class="col-sm-3" [class.ng-hide]="!(fromPath === 'viewsavingaccount')">{{ transaction?.savingsClientName }}</div>
@@ -42,7 +42,7 @@
                         <td [class.ng-hide]="!(fromPath === 'viewsavingaccount')"><a href="#/viewloanaccount/{{ transaction?.loanId }}"> {{ transaction?.loanAccountNo }}</a></td>
                         <td [class.ng-hide]="!(fromPath === 'viewsavingaccount')">{{ transaction?.loanClientName }}</td>
                         <td>{{ (transaction?.transactionType?.code) | translate }}</td>
-                        <td>{{ (transaction?.transactionDate) | ngjs:'DateFormat' }}</td>
+                        <td>{{ (transaction?.transactionDate) | userDate }}</td>
                         <td>{{ transaction?.amount }}</td>
                     </tr>
                     </tbody>

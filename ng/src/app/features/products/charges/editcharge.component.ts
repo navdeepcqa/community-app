@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { EnumOption, NamedOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { Charge, ChargeForm, ChargesApi, PaymentType, accountMappingFor, chargeCalculationFilter, withoutSecondOption } from './charges.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /**
  * `#/editcharge/:id` (S4-R035), EditChargeController.js: the form is filled from the charge; which lists and fields
@@ -18,10 +21,10 @@ import { Charge, ChargeForm, ChargesApi, PaymentType, accountMappingFor, chargeC
 export class EditchargeComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(ChargesApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   template: Charge | null = null;
   formData: ChargeForm = {};
@@ -191,7 +194,7 @@ export class EditchargeComponent implements OnInit {
       f.feeFrequency = null;
       f.feeInterval = null;
     }
-    f.locale = this.fmt.locale();
+    f.locale = this.fmt.localeCode;
     f.active = f.active || false;
     f.enableFreeWithdrawalCharge = f.enableFreeWithdrawalCharge || false;
     f.enablePaymentType = f.enablePaymentType || false;

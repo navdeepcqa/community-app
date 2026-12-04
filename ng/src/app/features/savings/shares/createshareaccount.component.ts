@@ -3,8 +3,11 @@ import { NgForm } from '@angular/forms';
 import { WizardComponent } from '../../../shared/wizard.component';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SharesApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { ProductOption, SavingsCharge, ShareAccount, ShareAccountForm, formValue } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** What the review step shows besides the form: the chosen product, savings account and period type names. */
 interface ShareReview extends ShareAccountForm {
@@ -33,8 +36,8 @@ export class CreateshareaccountComponent implements OnInit {
   @ViewChild(WizardComponent) private wizard?: WizardComponent;
   private readonly api = inject(SharesApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
   readonly formValue = formValue;
   /** The comparator of the legacy `filter:currency.code:strict` (never defined, so a substring match). */
@@ -108,8 +111,8 @@ export class CreateshareaccountComponent implements OnInit {
   submit(): void {
     this.formData.submittedDate = this.fmt.date(this.formData.submittedDate);
     this.formData.applicationDate = this.fmt.date(this.formData.applicationDate);
-    this.formData.locale = this.fmt.locale();
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.charges = [];
     if (this.clientId) {
       this.formData.clientId = this.clientId;

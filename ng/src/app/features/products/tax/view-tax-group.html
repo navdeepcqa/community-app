@@ -32,10 +32,10 @@
                     {{ taxgroup?.taxComponent?.name }}
                 </div>
                 <div class="col-sm-4">
-                    {{ (taxgroup?.startDate) | ngjs:'DateFormat' }}
+                    {{ (taxgroup?.startDate) | userDate }}
                 </div>
                 <div class="col-sm-4">
-                    {{ (taxgroup?.endDate) | ngjs:'DateFormat' }}
+                    {{ (taxgroup?.endDate) | userDate }}
                 </div>
             </div>
 

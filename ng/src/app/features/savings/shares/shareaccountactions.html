@@ -25,12 +25,12 @@
                                 <th>{{ ('label.heading.approve') | translate }}</th>
                             </tr>
                             <tr *ngFor="let purchasedShare of purchasedShares; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                                <td>{{ (purchasedShare?.purchasedDate) | ngjs:'DateFormat' }}</td>
-                                <td>{{ (purchasedShare?.numberOfShares) | ngjs:'number' }}</td>
+                                <td>{{ (purchasedShare?.purchasedDate) | userDate }}</td>
+                                <td>{{ (purchasedShare?.numberOfShares) | fmtNumber }}</td>
                                 <td></td>
-                                <td>{{ shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.purchasedPrice) | ngjs:'number' }}</td>
+                                <td>{{ shareaccountdetails?.currency?.displaySymbol }}{{ (purchasedShare?.purchasedPrice) | fmtNumber }}</td>
                                 <td></td>
-                                <td><i placement="right" ngbTooltip="{{ purchasedShare?.status?.code }}" class="fa fa-stop {{ (purchasedShare?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                                <td><i placement="right" ngbTooltip="{{ purchasedShare?.status?.code }}" class="fa fa-stop {{ (purchasedShare?.status?.code) | statusLookup }}"></i>
                                 </td>
                                 <td></td>
                                 <td> <input id="approverequest" type="checkbox" [attr.name]="'approverequest'" [name]="'approverequest_' + $index" ng-model="purchasedShare.isApproved" [ngModel]="purchasedShare?.isApproved" (ngModelChange)="purchasedShare.isApproved = $event" /></td>

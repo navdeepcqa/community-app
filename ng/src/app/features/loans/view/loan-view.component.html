@@ -106,9 +106,9 @@
                         </tr>
                     </tbody></table>
                     <div [class.ng-hide]="!(loandetails?.summary)">
-                        <h3>{{ 'label.heading.currentBalance' | translate }}: {{ loandetails?.currency?.displaySymbol }} {{ loandetails?.summary?.totalOutstanding | ngjsNumber }}</h3>
+                        <h3>{{ 'label.heading.currentBalance' | translate }}: {{ loandetails?.currency?.displaySymbol }} {{ loandetails?.summary?.totalOutstanding | fmtNumber }}</h3>
                         <br>
-                    <b>{{ 'label.heading.arrearsby' | translate }}: <span class="padded-td">{{ loandetails?.summary?.totalOverdue | ngjsNumber }}<span [class.ng-hide]="loandetails?.summary?.totalOverdue>=0">{{ 'label.heading.notprovided' | translate }}</span></span></b>
+                    <b>{{ 'label.heading.arrearsby' | translate }}: <span class="padded-td">{{ loandetails?.summary?.totalOverdue | fmtNumber }}<span [class.ng-hide]="loandetails?.summary?.totalOverdue>=0">{{ 'label.heading.notprovided' | translate }}</span></span></b>
                     <br>
                         <br>
                     <!--<b>{{ 'label.heading.amountDue' | translate }}(as of dd/mm/yyyy): <span class="padded-td">{{ 'label.heading.notprovided' | translate }}</span></b>-->
@@ -130,51 +130,51 @@
                             <tbody>
                             <tr>
                                 <th>{{ 'label.heading.principal' | translate }}</th>
-                                <td>{{ loandetails?.summary?.principalDisbursed | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.principalPaid | ngjsNumber }}</td>
+                                <td>{{ loandetails?.summary?.principalDisbursed | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.principalPaid | fmtNumber }}</td>
                                 <td>&nbsp;</td>
-                                <td>{{ loandetails?.summary?.principalWrittenOff | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.principalOutstanding | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.principalOverdue | ngjsNumber }}</td>
+                                <td>{{ loandetails?.summary?.principalWrittenOff | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.principalOutstanding | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.principalOverdue | fmtNumber }}</td>
                             </tr>
                             <tr>
                                 <th>{{ 'label.heading.interest' | translate }}</th>
-                                <td>{{ loandetails?.summary?.interestCharged | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.interestPaid | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.interestWaived | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.interestWrittenOff | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.interestOutstanding | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.interestOverdue | ngjsNumber }}</td>
+                                <td>{{ loandetails?.summary?.interestCharged | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.interestPaid | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.interestWaived | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.interestWrittenOff | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.interestOutstanding | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.interestOverdue | fmtNumber }}</td>
                             </tr>
                             <tr>
                                 <th>{{ 'label.heading.fees' | translate }}</th>
-                                <td>{{ loandetails?.summary?.feeChargesCharged | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.feeChargesPaid | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.feeChargesWaived | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.feeChargesWrittenOff | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.feeChargesOutstanding | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.feeChargesOverdue | ngjsNumber }}</td>
+                                <td>{{ loandetails?.summary?.feeChargesCharged | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.feeChargesPaid | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.feeChargesWaived | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.feeChargesWrittenOff | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.feeChargesOutstanding | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.feeChargesOverdue | fmtNumber }}</td>
                             </tr>
 
                             <tr>
                                 <th>{{ 'label.heading.penalties' | translate }}</th>
-                                <td>{{ loandetails?.summary?.penaltyChargesCharged | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.penaltyChargesPaid | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.penaltyChargesWaived | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.penaltyChargesWrittenOff | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.penaltyChargesOutstanding | ngjsNumber }}</td>
-                                <td>{{ loandetails?.summary?.penaltyChargesOverdue | ngjsNumber }}</td>
+                                <td>{{ loandetails?.summary?.penaltyChargesCharged | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.penaltyChargesPaid | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.penaltyChargesWaived | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.penaltyChargesWrittenOff | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.penaltyChargesOutstanding | fmtNumber }}</td>
+                                <td>{{ loandetails?.summary?.penaltyChargesOverdue | fmtNumber }}</td>
                             </tr>
                             </tbody>
                             <tfoot>
                             <tr>
                                 <th>{{ 'label.heading.total' | translate }}</th>
-                                <th>{{ loandetails?.summary?.totalExpectedRepayment | ngjsNumber }}</th>
-                                <th>{{ loandetails?.summary?.totalRepayment | ngjsNumber }}</th>
-                                <th>{{ loandetails?.summary?.totalWaived | ngjsNumber }}</th>
-                                <th>{{ loandetails?.summary?.totalWrittenOff | ngjsNumber }}</th>
-                                <th>{{ loandetails?.summary?.totalOutstanding | ngjsNumber }}</th>
-                                <th>{{ loandetails?.summary?.totalOverdue | ngjsNumber }}</th>
+                                <th>{{ loandetails?.summary?.totalExpectedRepayment | fmtNumber }}</th>
+                                <th>{{ loandetails?.summary?.totalRepayment | fmtNumber }}</th>
+                                <th>{{ loandetails?.summary?.totalWaived | fmtNumber }}</th>
+                                <th>{{ loandetails?.summary?.totalWrittenOff | fmtNumber }}</th>
+                                <th>{{ loandetails?.summary?.totalOutstanding | fmtNumber }}</th>
+                                <th>{{ loandetails?.summary?.totalOverdue | fmtNumber }}</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -190,19 +190,19 @@
                         </tr>
                         <tr>
                             <th class="table-bold-loan">{{ 'label.heading.proposedamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.proposedPrincipal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.proposedPrincipal | fmtNumber }}</span></td>
                         </tr>
                         <tr [class.ng-hide]="!(showApprovedAmountBasedOnStatus())">
                             <th class="table-bold-loan">{{ 'label.heading.approvedamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.approvedPrincipal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.approvedPrincipal | fmtNumber }}</span></td>
                         </tr>
                         <tr [class.ng-hide]="!(showDisbursedAmountBasedOnStatus())">
                             <th class="table-bold-loan">{{ 'label.heading.disburseamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.principal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.principal | fmtNumber }}</span></td>
                         </tr>
                         <tr>
                             <th class="table-bold-loan">{{ 'label.heading.arrearsby' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.summary?.totalOverdue | ngjsNumber }}<span [class.ng-hide]="loandetails?.summary?.totalOverdue>=0">{{ 'label.heading.notprovided' | translate }}</span></span>
+                            <td><span class="padded-td">{{ loandetails?.summary?.totalOverdue | fmtNumber }}<span [class.ng-hide]="loandetails?.summary?.totalOverdue>=0">{{ 'label.heading.notprovided' | translate }}</span></span>
                             </td>
                         </tr>
                     </tbody></table>
@@ -240,15 +240,15 @@
                         </tr>
                         <tr>
                             <th class="table-bold-loan">{{ 'label.heading.proposedamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.proposedPrincipal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.proposedPrincipal | fmtNumber }}</span></td>
                         </tr>
                         <tr [class.ng-hide]="!(showApprovedAmountBasedOnStatus())">
                             <th class="table-bold-loan">{{ 'label.heading.approvedamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.approvedPrincipal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.approvedPrincipal | fmtNumber }}</span></td>
                         </tr>
                         <tr [class.ng-hide]="!(showDisbursedAmountBasedOnStatus())">
                             <th class="table-bold-loan">{{ 'label.heading.disburseamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.principal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.principal | fmtNumber }}</span></td>
                         </tr>
                     </tbody></table>
                     <table class="table table-striped table-bordered" [class.ng-hide]="!(loandetails?.summary)">
@@ -257,7 +257,7 @@
                         </tr>
                         <tr>
                             <th>{{ 'label.heading.numberOfRepayments' | translate }}</th>
-                            <td>{{ loandetails?.numberOfRepayments | ngjsNumber }}</td>
+                            <td>{{ loandetails?.numberOfRepayments | fmtNumber }}</td>
                         </tr>
                         <!--<tr>-->
                             <!--<th>{{ 'label.heading.numberOfMissedPayments' | translate }}</th>-->
@@ -369,7 +369,7 @@
                             </tr>
                             <tr [class.ng-hide]="!(loandetails?.canDefineInstallmentAmount)">
                                 <td>{{ 'label.input.fixedemiamount' | translate }}</td>
-                                <td><span class="padded-td">{{ loandetails?.fixedEmiAmount | ngjsNumber }}</span></td>
+                                <td><span class="padded-td">{{ loandetails?.fixedEmiAmount | fmtNumber }}</span></td>
                             </tr>
                             <tr [class.ng-hide]="!(loandetails?.isTopup)">
                                 <td>{{ 'label.input.isTopup' | translate }}</td>
@@ -377,15 +377,15 @@
                             </tr>
                             <tr [class.ng-hide]="!(loandetails?.isTopup)">
                                 <td>{{ 'label.heading.loanIdToClose' | translate }}</td>
-                                <td><span class="padded-td"><a href="#/viewloanaccount/{{ loandetails?.closureLoanId | ngjsNumber }}">{{ loandetails?.closureLoanAccountNo }}</a></span></td>
+                                <td><span class="padded-td"><a href="#/viewloanaccount/{{ loandetails?.closureLoanId | fmtNumber }}">{{ loandetails?.closureLoanAccountNo }}</a></span></td>
                             </tr>
                             <tr [class.ng-hide]="!(loandetails?.isTopup)">
                                 <td>{{ 'label.heading.topupAmount' | translate }}</td>
-                                <td><span class="padded-td">{{ loandetails?.topupAmount | ngjsNumber }}</span></td>
+                                <td><span class="padded-td">{{ loandetails?.topupAmount | fmtNumber }}</span></td>
                             </tr>
                             <tr>
                                 <td>{{ 'label.input.recalculateinterest' | translate }}</td>
-                                <td><span class="padded-td">{{ loandetails?.isInterestRecalculationEnabled | ngjsYesOrNo }}</span></td>
+                                <td><span class="padded-td">{{ loandetails?.isInterestRecalculationEnabled | yesOrNo }}</span></td>
                             </tr>
                             <tr>
                                 <td>{{ 'label.input.daysinyears' | translate }}</td>
@@ -453,23 +453,23 @@
                             <tr *ngFor="let period of loandetails?.originalSchedule?.periods; let $index = index; let $first = first; let $last = last">
                                 <td>{{ period?.dueDate | dateFormat }}</td>
 
-                                <td>{{ period?.principalDue | ngjsNumber }}</td>
-                                <td>{{ period?.principalLoanBalanceOutstanding | ngjsNumber }}</td>
-                                <td>{{ period?.interestOriginalDue | ngjsNumber }}</td>
-                                <td>{{ period?.feeChargesDue | ngjsNumber }}</td>
-                                <td>{{ period?.penaltyChargesDue | ngjsNumber }}</td>
-                                <td>{{ period?.totalOutstandingForPeriod | ngjsNumber }}</td>
+                                <td>{{ period?.principalDue | fmtNumber }}</td>
+                                <td>{{ period?.principalLoanBalanceOutstanding | fmtNumber }}</td>
+                                <td>{{ period?.interestOriginalDue | fmtNumber }}</td>
+                                <td>{{ period?.feeChargesDue | fmtNumber }}</td>
+                                <td>{{ period?.penaltyChargesDue | fmtNumber }}</td>
+                                <td>{{ period?.totalOutstandingForPeriod | fmtNumber }}</td>
                             </tr>
                             </tbody>
                             <tfoot class="ui-widget-header">
                             <tr>
                                 <th>{{ 'label.heading.total' | translate }}</th>
-                                <th>{{ loandetails?.originalSchedule?.totalPrincipalExpected | ngjsNumber }}</th>
+                                <th>{{ loandetails?.originalSchedule?.totalPrincipalExpected | fmtNumber }}</th>
                                 <th>&nbsp;</th>
-                                <th>{{ loandetails?.originalSchedule?.totalInterestCharged | ngjsNumber }}</th>
-                                <th>{{ loandetails?.originalSchedule?.totalFeeChargesCharged | ngjsNumber }}</th>
-                                <th>{{ loandetails?.originalSchedule?.totalPenaltyChargesCharged | ngjsNumber }}</th>
-                                <th>{{ loandetails?.originalSchedule?.totalRepaymentExpected | ngjsNumber }}</th>
+                                <th>{{ loandetails?.originalSchedule?.totalInterestCharged | fmtNumber }}</th>
+                                <th>{{ loandetails?.originalSchedule?.totalFeeChargesCharged | fmtNumber }}</th>
+                                <th>{{ loandetails?.originalSchedule?.totalPenaltyChargesCharged | fmtNumber }}</th>
+                                <th>{{ loandetails?.originalSchedule?.totalRepaymentExpected | fmtNumber }}</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -519,18 +519,18 @@
                                     <div [class.ng-hide]="!(period?.obligationsMetOnDate)"><i class="fa fa-check "></i></div>
                                 </td>
 
-                                <td>{{ period?.principalDue | ngjsNumber }}</td>
-                                <td>{{ period?.principalLoanBalanceOutstanding | ngjsNumber }}</td>
-                                <td>{{ period?.interestOriginalDue | ngjsNumber }}</td>
-                                <td>{{ period?.feeChargesDue | ngjsNumber }}</td>
-                                <td>{{ period?.penaltyChargesDue | ngjsNumber }}</td>
+                                <td>{{ period?.principalDue | fmtNumber }}</td>
+                                <td>{{ period?.principalLoanBalanceOutstanding | fmtNumber }}</td>
+                                <td>{{ period?.interestOriginalDue | fmtNumber }}</td>
+                                <td>{{ period?.feeChargesDue | fmtNumber }}</td>
+                                <td>{{ period?.penaltyChargesDue | fmtNumber }}</td>
 
-                                <td>{{ period?.totalDueForPeriod | ngjsNumber }}</td>
-                                <td>{{ period?.totalPaidForPeriod | ngjsNumber }}</td>
-                                <td>{{ period?.totalPaidInAdvanceForPeriod | ngjsNumber }}</td>
-                                <td>{{ period?.totalPaidLateForPeriod | ngjsNumber }}</td>
-                                <td [class.ng-hide]="!(isWaived)">{{ period?.totalWaivedForPeriod | ngjsNumber }}</td>
-                                <td>{{ period?.totalOutstandingForPeriod | ngjsNumber }}</td>
+                                <td>{{ period?.totalDueForPeriod | fmtNumber }}</td>
+                                <td>{{ period?.totalPaidForPeriod | fmtNumber }}</td>
+                                <td>{{ period?.totalPaidInAdvanceForPeriod | fmtNumber }}</td>
+                                <td>{{ period?.totalPaidLateForPeriod | fmtNumber }}</td>
+                                <td [class.ng-hide]="!(isWaived)">{{ period?.totalWaivedForPeriod | fmtNumber }}</td>
+                                <td>{{ period?.totalOutstandingForPeriod | fmtNumber }}</td>
                             </tr>
                             </tbody>
                             <tfoot class="ui-widget-header">
@@ -539,18 +539,18 @@
                                 <th>{{ loandetails?.repaymentSchedule?.loanTermInDays }}</th>
                                 <th colspan="3">{{ 'label.heading.total' | translate }}</th>
 
-                                <th>{{ loandetails?.repaymentSchedule?.totalPrincipalExpected | ngjsNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalPrincipalExpected | fmtNumber }}</th>
                                 <th>&nbsp;</th>
-                                <th>{{ loandetails?.repaymentSchedule?.totalInterestCharged | ngjsNumber }}</th>
-                                <th>{{ loandetails?.repaymentSchedule?.totalFeeChargesCharged | ngjsNumber }}</th>
-                                <th>{{ loandetails?.repaymentSchedule?.totalPenaltyChargesCharged | ngjsNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalInterestCharged | fmtNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalFeeChargesCharged | fmtNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalPenaltyChargesCharged | fmtNumber }}</th>
 
-                                <th>{{ loandetails?.repaymentSchedule?.totalRepaymentExpected | ngjsNumber }}</th>
-                                <th>{{ loandetails?.repaymentSchedule?.totalRepayment | ngjsNumber }}</th>
-                                <th>{{ loandetails?.repaymentSchedule?.totalPaidInAdvance | ngjsNumber }}</th>
-                                <th>{{ loandetails?.repaymentSchedule?.totalPaidLate | ngjsNumber }}</th>
-                                <th [class.ng-hide]="!(isWaived)">{{ loandetails?.repaymentSchedule?.totalWaived | ngjsNumber }}</th>
-                                <th>{{ loandetails?.repaymentSchedule?.totalOutstanding | ngjsNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalRepaymentExpected | fmtNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalRepayment | fmtNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalPaidInAdvance | fmtNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalPaidLate | fmtNumber }}</th>
+                                <th [class.ng-hide]="!(isWaived)">{{ loandetails?.repaymentSchedule?.totalWaived | fmtNumber }}</th>
+                                <th>{{ loandetails?.repaymentSchedule?.totalOutstanding | fmtNumber }}</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -585,13 +585,13 @@
                             <tr *ngFor="let period of loandetails?.repaymentSchedule?.futurePeriods; let $index = index; let $first = first; let $last = last">
                                 <td>{{ period?.dueDate | dateFormat }}</td>
 
-                                <td>{{ period?.principalDue | ngjsNumber }}</td>
-                                <td>{{ period?.principalLoanBalanceOutstanding | ngjsNumber }}</td>
-                                <td>{{ period?.interestOriginalDue | ngjsNumber }}</td>
-                                <td>{{ period?.feeChargesDue | ngjsNumber }}</td>
-                                <td>{{ period?.penaltyChargesDue | ngjsNumber }}</td>
+                                <td>{{ period?.principalDue | fmtNumber }}</td>
+                                <td>{{ period?.principalLoanBalanceOutstanding | fmtNumber }}</td>
+                                <td>{{ period?.interestOriginalDue | fmtNumber }}</td>
+                                <td>{{ period?.feeChargesDue | fmtNumber }}</td>
+                                <td>{{ period?.penaltyChargesDue | fmtNumber }}</td>
 
-                                <td>{{ period?.totalOutstandingForPeriod | ngjsNumber }}</td>
+                                <td>{{ period?.totalOutstandingForPeriod | fmtNumber }}</td>
                             </tr>
                             </tbody>
                         </table>
@@ -634,7 +634,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="pointer-main" [ngClass]="{strikeoff : transaction?.manuallyReversed==true}" *ngFor="let transaction of loandetails?.transactions | ngjsOrderBy:transactionSort?.column:transactionSort?.descending; let $index = index; let $first = first; let $last = last" [class.ng-hide]="hideAccrualTransactions && transaction?.type?.accrual">
+                                <tr class="pointer-main" [ngClass]="{strikeoff : transaction?.manuallyReversed==true}" *ngFor="let transaction of loandetails?.transactions | fmtOrderBy:transactionSort?.column:transactionSort?.descending; let $index = index; let $first = first; let $last = last" [class.ng-hide]="hideAccrualTransactions && transaction?.type?.accrual">
                                     <td class="pointer" (click)="routeTo(loandetails.id,transaction.id,transaction.type.id); null">
                                         {{ transaction?.id }}
                                     </td>
@@ -648,22 +648,22 @@
                                         {{ transaction?.type?.value }}
                                     </td>
                                     <td class="pointer" (click)="routeTo(loandetails.id,transaction.id,transaction.type.id); null">
-                                        {{ transaction?.amount | ngjsNumber }}
+                                        {{ transaction?.amount | fmtNumber }}
                                     </td>
                                     <td class="pointer" (click)="routeTo(loandetails.id,transaction.id,transaction.type.id); null">
-                                        {{ transaction?.principalPortion | ngjsNumber }}
+                                        {{ transaction?.principalPortion | fmtNumber }}
                                     </td>
                                     <td class="pointer" (click)="routeTo(loandetails.id,transaction.id,transaction.type.id); null">
-                                        {{ transaction?.interestPortion | ngjsNumber }}
+                                        {{ transaction?.interestPortion | fmtNumber }}
                                     </td>
                                     <td class="pointer" (click)="routeTo(loandetails.id,transaction.id,transaction.type.id); null">
-                                        {{ transaction?.feeChargesPortion | ngjsNumber }}
+                                        {{ transaction?.feeChargesPortion | fmtNumber }}
                                     </td>
                                     <td class="pointer" (click)="routeTo(loandetails.id,transaction.id,transaction.type.id); null">
-                                        {{ transaction?.penaltyChargesPortion | ngjsNumber }}
+                                        {{ transaction?.penaltyChargesPortion | fmtNumber }}
                                     </td>
                                     <td class="pointer" (click)="routeTo(loandetails.id,transaction.id,transaction.type.id); null">
-                                        {{ transaction?.outstandingLoanBalance | ngjsNumber }}
+                                        {{ transaction?.outstandingLoanBalance | fmtNumber }}
                                     </td>
 
                                     <td> <span title="{{ 'label.heading.viewreceipts' | translate }}" *ngIf="transaction?.manuallyReversed!=true" (click)="viewloantransactionreceipts(transaction.id); null">
@@ -697,9 +697,9 @@
                             <tbody>
                             <tr *ngFor="let collateral of loandetails?.collateral; let $index = index; let $first = first; let $last = last" class="pointer-main">
                                 <td class="pointer" (click)="viewLoanCollateral(collateral.id); null">{{ collateral?.id }}</td>
-                                <td class="pointer" (click)="viewLoanCollateral(collateral.id); null">{{ collateral?.quantity | ngjsNumber }}</td>
-                                <td class="pointer" (click)="viewLoanCollateral(collateral.id); null">{{ collateral?.total | ngjsNumber }}</td>
-                                <td class="pointer" (click)="viewLoanCollateral(collateral.id); null">{{ collateral?.totalCollateral | ngjsNumber }}</td>
+                                <td class="pointer" (click)="viewLoanCollateral(collateral.id); null">{{ collateral?.quantity | fmtNumber }}</td>
+                                <td class="pointer" (click)="viewLoanCollateral(collateral.id); null">{{ collateral?.total | fmtNumber }}</td>
+                                <td class="pointer" (click)="viewLoanCollateral(collateral.id); null">{{ collateral?.totalCollateral | fmtNumber }}</td>
                             </tr>
                             </tbody>
                         </table>
@@ -710,7 +710,7 @@
 
                             <tbody><tr>
                                 <td>
-                                    {{ 'label.input.outstandingloanbalance' | translate }} : &nbsp;{{ loandetails?.maxOutstandingLoanBalance | ngjsNumber }}&nbsp;
+                                    {{ 'label.input.outstandingloanbalance' | translate }} : &nbsp;{{ loandetails?.maxOutstandingLoanBalance | fmtNumber }}&nbsp;
                                 </td>
                             </tr>
                             <tr>
@@ -737,7 +737,7 @@
                             <tr *ngFor="let disbursementDetail of loandetails?.disbursementDetails; let $index = index; let $first = first; let $last = last">
                                 <td>{{ disbursementDetail?.expectedDisbursementDate | dateFormat }}</td>
                                 <td>{{ disbursementDetail?.actualDisbursementDate | dateFormat }}</td>
-                                <td>{{ disbursementDetail?.principal | ngjsNumber }}</td>
+                                <td>{{ disbursementDetail?.principal | fmtNumber }}</td>
                                 <td>
                                     <div [class.ng-hide]="!(disbursementDetail?.actualDisbursementDate != null)"><i class="fa fa-check "></i>
                                     </div>
@@ -776,7 +776,7 @@
                             <tr *ngFor="let charge of loandetails?.overdueCharges; let $index = index; let $first = first; let $last = last">
                                 <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
                                 <td>{{ charge?.chargeCalculationType?.value }}</td>
-                                <td>{{ charge?.amount | ngjsNumber }}</td>
+                                <td>{{ charge?.amount | fmtNumber }}</td>
                                 <td>{{ charge?.chargeTimeType?.value }}</td>
                             </tr>
                         </tbody></table>
@@ -817,10 +817,10 @@
                                 <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.chargeTimeType?.value }}</td>
                                 <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.dueDate | dateFormat }}</td>
                                 <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.chargeCalculationType?.value }}</td>
-                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amount | ngjsNumber }}</td>
-                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amountPaid | ngjsNumber }}</td>
-                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amountWaived | ngjsNumber }}</td>
-                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amountOutstanding | ngjsNumber }}</td>
+                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amount | fmtNumber }}</td>
+                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amountPaid | fmtNumber }}</td>
+                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amountWaived | fmtNumber }}</td>
+                                <td class="pointer" (click)="viewLoanChargeDetails(charge.id); null">{{ charge?.currency?.displaySymbol }}{{ charge?.amountOutstanding | fmtNumber }}</td>
                                 <td>
                                     <a title="{{ 'label.edit' | translate }}" class="btn btn-primary" [class.ng-hide]="!(status=='Submitted and pending approval')" href="#/loanaccountcharge/{{ loandetails?.id }}/editcharge/{{ charge?.id }}"><i class="fa fa-edit "></i></a>
                                     <a title="{{ 'label.delete' | translate }}" class="btn btn-primary" [class.ng-hide]="!(status=='Submitted and pending approval')" (click)="delCharge(charge.id); null"><i class="fa fa-trash-o "></i></a>
@@ -879,7 +879,7 @@
                         </form>
                         <div class="col-md-12">
                             <br />
-                            <div *ngFor="let loanNote of loanNotes | ngjsOrderBy:predicate:reverse; let $index = index; let $first = first; let $last = last">
+                            <div *ngFor="let loanNote of loanNotes | fmtOrderBy:predicate:reverse; let $index = index; let $first = first; let $last = last">
                                 <blockquote>
                                     <p>{{ loanNote?.note }}</p>
                                     {{ loanNote?.id }}
@@ -913,7 +913,7 @@
 
                                 </td>
                                 <td>{{ instruction?.toAccount?.accountNo }}({{ instruction?.toAccountType?.value }})</td>
-                                <td>{{ instruction?.instructionType?.value }}/{{ instruction?.amount | ngjsNumber }}</td>
+                                <td>{{ instruction?.instructionType?.value }}/{{ instruction?.amount | fmtNumber }}</td>
                                 <td>{{ instruction?.validFrom | dateFormat }} to {{ instruction?.validTill | dateFormat }}</td>
                                 <td class="select-row:selection">
                                     <a type="button" class="btn btn-primary" title="{{ 'label.tooltip.editInstruction' | translate }}" [mifosHasPermission]="'UPDATE_STANDINGINSTRUCTION'" [class.ng-hide]="!(instruction?.status?.value!='Deleted')" href="#/editstandinginstruction/{{ instruction?.id }}/list">

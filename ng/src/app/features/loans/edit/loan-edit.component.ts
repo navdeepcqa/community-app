@@ -12,8 +12,11 @@ import {
   LoanTemplate,
   NamedOption,
 } from '../loans.models';
-import { LegacyFormat, ScreenNav, UiDisplayConfig, UiDisplayConfigService, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { UiConfig, UiConfigService } from '../../../core/ui-config.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/editloanaccount/:id` (S6-R014). Port of editloanaccount.html + EditLoanAccAppController.js. */
 @Component({
@@ -27,12 +30,12 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanEditComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
-  private readonly uiConfig = inject(UiDisplayConfigService);
+  private readonly uiConfig = inject(UiConfigService);
   reverse: boolean | undefined;
   strict: boolean | undefined;
   /** Scope values read by the ported template. */
@@ -104,7 +107,7 @@ export class LoanEditComponent implements OnInit {
         this.previewClientLoanAccInfo();
         this.ratesEnabled = this.loanaccountinfo!.isRatesEnabled;
       });
-    this.uiConfig.appendTo((config) => (this.response = config));
+    this.uiConfig.whenEnabled((config) => (this.response = config));
   }
 
   loanProductChange(loanProductId: number): void {
@@ -284,13 +287,13 @@ export class LoanEditComponent implements OnInit {
   }
 
   private dates(f: LoanApplicationForm): void {
-    f.locale = this.fmt.locale;
-    f.dateFormat = this.fmt.df;
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.loanType = this.templateType;
-    f.expectedDisbursementDate = this.fmt.date(f.expectedDisbursementDate, this.fmt.df);
-    f.submittedOnDate = this.fmt.date(f.submittedOnDate, this.fmt.df);
-    f.interestChargedFromDate = this.fmt.date(f.interestChargedFromDate, this.fmt.df);
-    f.repaymentsStartingFromDate = this.fmt.date(f.repaymentsStartingFromDate, this.fmt.df);
+    f.expectedDisbursementDate = this.fmt.dateOrValue(f.expectedDisbursementDate, this.fmt.dateFormat);
+    f.submittedOnDate = this.fmt.dateOrValue(f.submittedOnDate, this.fmt.dateFormat);
+    f.interestChargedFromDate = this.fmt.dateOrValue(f.interestChargedFromDate, this.fmt.dateFormat);
+    f.repaymentsStartingFromDate = this.fmt.dateOrValue(f.repaymentsStartingFromDate, this.fmt.dateFormat);
   }
 
   previewRepayments(): void {
@@ -298,10 +301,10 @@ export class LoanEditComponent implements OnInit {
     delete f.charges;
     delete f.collateral;
     if (this.charges.length > 0) {
-      f.charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.fmt.date(c.dueDate, this.fmt.df) }));
+      f.charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.fmt.dateOrValue(c.dueDate, this.fmt.dateFormat) }));
     }
     for (const d of f.disbursementData ?? []) {
-      d.expectedDisbursementDate = this.fmt.date(d.expectedDisbursementDate, this.fmt.df);
+      d.expectedDisbursementDate = this.fmt.dateOrValue(d.expectedDisbursementDate, this.fmt.dateFormat);
     }
     if (f.syncRepaymentsWithMeeting) {
       if (this.loanaccountinfo!.calendarOptions) {
@@ -327,9 +330,9 @@ export class LoanEditComponent implements OnInit {
     delete f.charges;
     delete f.collateral;
     for (const d of f.disbursementData ?? []) {
-      d.expectedDisbursementDate = this.fmt.date(d.expectedDisbursementDate, this.fmt.df);
+      d.expectedDisbursementDate = this.fmt.dateOrValue(d.expectedDisbursementDate, this.fmt.dateFormat);
     }
-    f.charges = this.charges.map((c: FormCharge) => ({ id: c.id, chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.fmt.date(c.dueDate, this.fmt.df) }));
+    f.charges = this.charges.map((c: FormCharge) => ({ id: c.id, chargeId: c.chargeId, amount: c.amountOrPercentage, dueDate: this.fmt.dateOrValue(c.dueDate, this.fmt.dateFormat) }));
     if (this.collaterals.length > 0) {
       f.collateral = this.collaterals.map((c: FormCollateral) => ({ clientCollateralId: c.collateralId, quantity: c.quantity! * 1.0 }));
       if (this.loanaccountinfo!.collateral) {
@@ -352,18 +355,18 @@ export class LoanEditComponent implements OnInit {
     }
     this.dates(f);
     if (this.date.recalculationRestFrequencyDate) {
-      f.recalculationRestFrequencyDate = this.fmt.date(this.date.recalculationRestFrequencyDate, this.fmt.df);
+      f.recalculationRestFrequencyDate = this.fmt.dateOrValue(this.date.recalculationRestFrequencyDate, this.fmt.dateFormat);
     }
     if (this.date.recalculationCompoundingFrequencyDate) {
-      f.recalculationCompoundingFrequencyDate = this.fmt.date(this.date.recalculationCompoundingFrequencyDate, this.fmt.df);
+      f.recalculationCompoundingFrequencyDate = this.fmt.dateOrValue(this.date.recalculationCompoundingFrequencyDate, this.fmt.dateFormat);
     }
     if (f.interestCalculationPeriodType == 0) {
       f.allowPartialPeriodInterestCalcualtion = false;
     }
-    this.api.loanPut({ loanId: this.id }, f).subscribe((data) => this.nav.go('/viewloanaccount/' + data.loanId));
+    this.api.loanPut({ loanId: this.id }, f).subscribe((data) => this.nav.navigate('/viewloanaccount/' + data.loanId));
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.id);
+    this.nav.navigate('/viewloanaccount/' + this.id);
   }
 }

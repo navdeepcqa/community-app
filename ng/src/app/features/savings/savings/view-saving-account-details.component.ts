@@ -225,7 +225,7 @@ export class ViewSavingAccountDetailsComponent extends AccountDetailsBase {
     this.formData.outputType = 'PDF';
     const api = currentApiConfig();
     let url = api.host + API_VERSION_PATH + '/runreports/' + encodeURIComponent(reportName);
-    url += '?output-type=' + encodeURIComponent(this.formData.outputType) + '&tenantIdentifier=' + api.tenantId + '&locale=' + this.fmt.locale();
+    url += '?output-type=' + encodeURIComponent(this.formData.outputType) + '&tenantIdentifier=' + api.tenantId + '&locale=' + this.fmt.localeCode;
     if (reportParams > '') {
       url += '&' + reportParams;
     }

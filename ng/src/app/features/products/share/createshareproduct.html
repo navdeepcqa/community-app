@@ -292,7 +292,7 @@
                     <hr>
                     <div class="form-group">
                         <div class="col-sm-3">
-                            <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
+                            <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | fmtFilter:formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
                                 
                             </select>
                         </div>
@@ -316,7 +316,7 @@
                                 <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
                                 <td>{{ charge?.chargeCalculationType?.value }}</td>
                                 <td></td>
-                                <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+                                <td>{{ (charge?.amount) | fmtNumber }}</td>
                                 <td></td>
                                 <td>{{ charge?.chargeTimeType?.value }}</td>
                                 <td></td>
@@ -445,19 +445,19 @@
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.totalshares') | translate }}</td>
-                            <td colspan="3">{{ (shareproduct?.totalShares) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (shareproduct?.totalShares) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.totalsharestobeissued') | translate }}</td>
-                            <td colspan="3">{{ (shareproduct?.sharesIssued) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (shareproduct?.sharesIssued) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.sharenominalprice') | translate }}</td>
-                            <td colspan="3">{{ (shareproduct?.unitPrice) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (shareproduct?.unitPrice) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.sharecapitalvalue') | translate }}</td>
-                            <td colspan="3">{{ (shareproduct?.shareCapital) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (shareproduct?.shareCapital) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td colspan="4"><br /></td>
@@ -468,9 +468,9 @@
 
                         <tr>
                             <td>{{ ('label.heading.shareperclient') | translate }}:</td>
-                            <td colspan="3">{{ (shareproduct?.nominalShares) | ngjs:'number' }}&nbsp;&nbsp;&nbsp;(
-                                Min:{{ (shareproduct?.minimumShares) | ngjs:'number' }}&nbsp;, Max
-                                :{{ (shareproduct?.maximumShares) | ngjs:'number' }} )
+                            <td colspan="3">{{ (shareproduct?.nominalShares) | fmtNumber }}&nbsp;&nbsp;&nbsp;(
+                                Min:{{ (shareproduct?.minimumShares) | fmtNumber }}&nbsp;, Max
+                                :{{ (shareproduct?.maximumShares) | fmtNumber }} )
                             </td>
                         </tr>
 
@@ -499,8 +499,8 @@
                             <td>{{ ('label.heading.sharenominalprice') | translate }}</td>
                         </tr>
                         <tr *ngFor="let marketPriceData of shareproduct?.marketPricePeriods; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
-                            <td>{{ (marketPriceData?.fromDate) | ngjs:'DateFormat' }}</td>
-                            <td>{{ (marketPriceData?.shareValue) | ngjs:'FormatNumber' }}</td>
+                            <td>{{ (marketPriceData?.fromDate) | userDate }}</td>
+                            <td>{{ (marketPriceData?.shareValue) | formatAmount }}</td>
                         </tr>
 
                         <tr>
@@ -518,7 +518,7 @@
                         <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td>{{ charge?.name }}</td>
                             <td>{{ charge?.chargeCalculationType?.value }}</td>
-                            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+                            <td>{{ (charge?.amount) | fmtNumber }}</td>
                             <td>{{ charge?.chargeTimeType?.value }}</td>
                         </tr>
                         <tr>

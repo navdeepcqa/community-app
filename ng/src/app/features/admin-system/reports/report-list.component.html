@@ -29,7 +29,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr class="pointer-main" *ngFor="let report of ((reports | ngjsOrderBy:'reportName':reverse) | ngjsFilter:{reportName:filterText} | ngjsPage:pager.page:ReportsPerPage); let $index = index">
+                <tr class="pointer-main" *ngFor="let report of ((reports | fmtOrderBy:'reportName':reverse) | fmtFilter:{reportName:filterText} | fmtPage:pager.page:ReportsPerPage); let $index = index">
                     <td class="pointer" (click)="routeTo(report.id); null">{{ report?.reportName }}</td>
                     <td class="pointer" (click)="routeTo(report.id); null">{{ report?.reportType }}</td>
                     <td class="pointer" (click)="routeTo(report.id); null">{{ report?.reportSubType }}</td>
@@ -39,7 +39,7 @@
                 </tr>
                 </tbody>
             </table>
-            <mifos-pagination [page]="pager.page" [totalItems]="((reports | ngjsOrderBy:'reportName':reverse) | ngjsFilter:{reportName:filterText})?.length || 0" [itemsPerPage]="ReportsPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+            <mifos-pagination [page]="pager.page" [totalItems]="((reports | fmtOrderBy:'reportName':reverse) | fmtFilter:{reportName:filterText})?.length || 0" [itemsPerPage]="ReportsPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
         </div>
     </div>
 </div>

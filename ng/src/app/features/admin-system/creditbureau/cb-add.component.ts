@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { CreditBureau, CreditBureauApi } from './creditbureau.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/externalservicesCB/CreditBureau/addcb` (S3-R056). Port of views/administration/addNewCreditBureau.html + AddNewCreditBureauController.js. */
 @Component({
@@ -16,7 +16,7 @@ import { CreditBureau, CreditBureauApi } from './creditbureau.api';
 })
 export class CbAddComponent implements OnInit {
   private readonly api = inject(CreditBureauApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   /** The template reads `alias.controls` (a form that does not exist under that name): no message, as on the baseline. */
   alias: NgForm | undefined;

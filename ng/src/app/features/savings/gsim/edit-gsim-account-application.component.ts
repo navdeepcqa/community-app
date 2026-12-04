@@ -2,8 +2,11 @@ import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, i
 import { ApplicationCharge, chargeRequests, legacyDate, prepareAccountCharges, prepareAddedCharge } from '../account-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { AccountApplicationForm, ApplicationTemplate, ProductOption, StaffOption } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /**
  * `#/editgsimaccount/:parentGSIMId/:gsimChildAccountId/:groupId/:gsimAccountNumber` (S7-R019). Port of
@@ -24,8 +27,8 @@ export class EditGsimAccountApplicationComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
   /** The comparator of the legacy `filter:currency.code:strict` (never defined, so a substring match). */
   readonly strict = undefined;
@@ -140,8 +143,8 @@ export class EditGsimAccountApplicationComponent implements OnInit {
   submit(): void {
     const f = this.formData;
     if (f.submittedOnDate) f.submittedOnDate = this.fmt.date(f.submittedOnDate);
-    f.locale = this.fmt.locale();
-    f.dateFormat = this.fmt.df();
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.monthDayFormat = 'dd MMM';
     f.charges = chargeRequests(this.fmt, this.charges, false);
     run(this.api.updateGsim({ parentAccountId: this.parentAccountId }, f), (data) => this.nav.go('/viewsavingaccount/' + data.savingsId));

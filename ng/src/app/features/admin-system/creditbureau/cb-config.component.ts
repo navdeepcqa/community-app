@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { CreditBureau, CreditBureauApi } from './creditbureau.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/externalservicesCB/CreditBureau/configuration` (S3-R057). Port of views/administration/CreditBureauConfiguration.html + CreditBureauConfigurationController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { CreditBureau, CreditBureauApi } from './creditbureau.api';
 })
 export class CbConfigComponent implements OnInit {
   private readonly api = inject(CreditBureauApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   creditbureaus: CreditBureau[] | undefined;
   creditBureauId: number | undefined;

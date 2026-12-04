@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { injectFilterMemory } from '../support/shell-context';
 import { Hook, HooksApi } from './hooks.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { injectFilterMemory } from '../../../core/search-criteria.service';
 
 /** Route `#/hooks` (S3-R028). Port of views/system/hooks.html + HookController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { Hook, HooksApi } from './hooks.api';
 })
 export class HookListComponent implements OnInit {
   private readonly api = inject(HooksApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly memory = injectFilterMemory('hooks');
   hooks: Hook[] = [];
   filterText = '';

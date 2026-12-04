@@ -2,8 +2,10 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angu
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { GuarantorForm, GuarantorTemplate } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/editguarantor/:id/:loanId` (S6-R027). Port of editguarantor.html + EditGuarantorController.js. */
 @Component({
@@ -16,9 +18,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class GuarantorEditComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
@@ -47,7 +49,7 @@ export class GuarantorEditComponent implements OnInit {
         this.formData.relationshipType = data.clientRelationshipType.id;
       }
       if (data.dob) {
-        this.date.first = new Date(this.fmt.date(data.dob, this.fmt.df) as string);
+        this.date.first = new Date(this.fmt.dateOrValue(data.dob, this.fmt.dateFormat) as string);
       }
     });
   }
@@ -58,10 +60,10 @@ export class GuarantorEditComponent implements OnInit {
       addressLine1: f.addressLine1,
       addressLine2: f.addressLine2,
       city: f.city,
-      dob: this.fmt.date(this.date.first, this.fmt.df),
+      dob: this.fmt.dateOrValue(this.date.first, this.fmt.dateFormat),
       zip: f.zip,
-      dateFormat: this.fmt.df,
-      locale: this.fmt.locale,
+      dateFormat: this.fmt.dateFormat,
+      locale: this.fmt.localeCode,
       firstname: f.firstname,
       lastname: f.lastname,
       mobileNumber: f.mobile,
@@ -70,7 +72,7 @@ export class GuarantorEditComponent implements OnInit {
       guarantorTypeId: 3,
     };
     this.api.guarantorUpdate({ loanId: this.loanId, templateResource: this.id }, guarantor).subscribe(() => {
-      this.nav.go('/listguarantors/' + this.loanId);
+      this.nav.navigate('/listguarantors/' + this.loanId);
     });
   }
 }

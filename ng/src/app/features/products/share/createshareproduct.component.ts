@@ -1,12 +1,15 @@
 import { ChangeDetectionStrategy, Component, DoCheck, OnInit, ViewChild, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ChargeSummary, NamedOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { deepCopy, extendSummary, setSummary } from '../common/product-wizard';
 import { ChargesApi } from '../charges/charges.api';
 import { WizardComponent } from '../../../shared/wizard.component';
 import { ShareProductForm, ShareProductPreview, ShareProductTemplate } from './share-product.model';
 import { ShareProductsApi } from './share-products.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/createshareproduct` (S4-R017), CreateShareProductController.js: the share product wizard with its summary step. */
 @Component({
@@ -20,12 +23,12 @@ import { ShareProductsApi } from './share-products.api';
 export class CreateshareproductComponent implements OnInit, DoCheck {
   private readonly api = inject(ShareProductsApi);
   private readonly chargesApi = inject(ChargesApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
   @ViewChild(WizardComponent) private wizard?: WizardComponent;
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   readonly setSummary = setSummary;
   attempted: Record<string, boolean> = {};
   visitValidation = false;
@@ -73,7 +76,7 @@ export class CreateshareproductComponent implements OnInit, DoCheck {
   }
 
   addMarketPricePeriod(): void {
-    this.formData.marketPricePeriods.push({ locale: this.fmt.locale(), dateFormat: this.fmt.df() });
+    this.formData.marketPricePeriods.push({ locale: this.fmt.localeCode, dateFormat: this.fmt.dateFormat });
   }
 
   deleteMarketPricePeriod(index: number): void {
@@ -102,7 +105,7 @@ export class CreateshareproductComponent implements OnInit, DoCheck {
       period.fromDate = this.fmt.date(period.fromDate);
     }
     this.formData.chargesSelected = this.charges.map((c) => ({ id: c.id }));
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     this.api.create(this.formData).subscribe((data) => this.nav.go('/viewshareproduct/' + data.resourceId));
   }
 }

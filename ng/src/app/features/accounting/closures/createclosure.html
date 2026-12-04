@@ -20,7 +20,7 @@
     		                
     		            </select>
                         <mifos-form-validate [control]="createclosureform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['createclosureform'] || createclosureform?.submitted)" />
-    		            <span [class.ng-hide]="!(lastClosed)">{{ ('label.input.previouslyclosedon') | translate }} - {{ (lastClosed) | ngjs:'DateFormat' }}</span>
+    		            <span [class.ng-hide]="!(lastClosed)">{{ ('label.input.previouslyclosedon') | translate }} - {{ (lastClosed) | userDate }}</span>
     		        </div>
     		    </div>
     		

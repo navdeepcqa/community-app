@@ -2,7 +2,9 @@ import { Directive, inject } from '@angular/core';
 import { ChargesApi } from '../charges/charges.api';
 import { ChargeIncomeRow, FundSourceRow, chargeIds, chargeIncomeMappings, fundSourceMappings, toggleShowOrHide } from './product-accounting';
 import { AccountingMappingOptions, ChargeAccountMapping, ChargeSummary, FormValue, NamedOption, PaymentChannelMapping } from './product-http';
-import { ProductFormat, ProductNavigation, ngOptionsCompare } from './product-ui';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** What the shared form part reads from a product template / product. */
 export interface ProductFormSource {
@@ -32,10 +34,10 @@ export interface ProductFormMappings {
 @Directive()
 export abstract class ProductFormBase<P extends ProductFormSource, F extends ProductFormMappings> {
   private readonly chargesApi = inject(ChargesApi);
-  protected readonly nav = inject(ProductNavigation);
-  protected readonly fmt = inject(ProductFormat);
+  protected readonly nav = inject(NavigationService);
+  protected readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   abstract formData: F;
   product: P | null = null;
@@ -165,6 +167,6 @@ export abstract class ProductFormBase<P extends ProductFormSource, F extends Pro
     f.feeToIncomeAccountMappings = chargeIncomeMappings(this.specificIncomeaccounts);
     f.penaltyToIncomeAccountMappings = chargeIncomeMappings(this.penaltySpecificIncomeaccounts);
     f.charges = chargeIds(this.charges);
-    f.locale = this.fmt.locale();
+    f.locale = this.fmt.localeCode;
   }
 }

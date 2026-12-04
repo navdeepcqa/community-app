@@ -4,7 +4,8 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { forkJoin } from 'rxjs';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { formatNumber } from '../../../shared/format/number-format';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
@@ -158,7 +159,7 @@ export class CashierListComponent implements OnInit {
   readonly tellerId = input<string | number | null>(null);
   private readonly api = inject(CashMgmtApi);
   private readonly settings = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly cashiersForTeller = signal<any>(null);
@@ -176,16 +177,16 @@ export class CashierListComponent implements OnInit {
   }
 
   transactions(tellerId: number, cashierId: number): void {
-    this.bridge.navigate('/tellers/' + tellerId + '/cashiers/' + cashierId + '/txns/' + this.currencyCode);
+    this.nav.go('/tellers/' + tellerId + '/cashiers/' + cashierId + '/txns/' + this.currencyCode);
   }
 
   go(tellerId: number, cashierId: number, suffix: string): void {
-    this.bridge.navigate('/tellers/' + tellerId + '/cashiers/' + cashierId + suffix);
+    this.nav.go('/tellers/' + tellerId + '/cashiers/' + cashierId + suffix);
   }
 
   remove(tellerId: number, cashierId: number): void {
     this.api.deleteCashier(tellerId, cashierId).subscribe({
-      next: () => this.bridge.navigate('/tellers/' + tellerId + '/cashiers/'),
+      next: () => this.nav.go('/tellers/' + tellerId + '/cashiers/'),
       error: () => undefined,
     });
   }
@@ -428,7 +429,7 @@ export class CashierEditComponent implements OnInit {
   readonly tellerId = input<string | number | null>(null);
   readonly cashierId = input<string | number | null>(null);
   private readonly api = inject(CashMgmtApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly today = new Date();
   readonly attempted = signal(false);
@@ -501,12 +502,12 @@ export class CashierEditComponent implements OnInit {
     });
     if (this.isEdit()) {
       this.api.updateCashier(this.tellerId()!, this.cashierId()!, body).subscribe({
-        next: () => this.bridge.navigate('/tellers/' + this.cashier()?.tellerId + '/cashiers'),
+        next: () => this.nav.go('/tellers/' + this.cashier()?.tellerId + '/cashiers'),
         error: () => undefined,
       });
     } else {
       this.api.createCashier(this.tellerId()!, body).subscribe({
-        next: () => this.bridge.navigate('tellers/' + this.tellerId() + '/cashiers'),
+        next: () => this.nav.go('tellers/' + this.tellerId() + '/cashiers'),
         error: () => undefined,
       });
     }
@@ -613,7 +614,7 @@ export class CashierTransactionsComponent implements OnInit {
   readonly currency = input<string | null>(null);
   private readonly api = inject(CashMgmtApi);
   private readonly settings = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly perPage = 15;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly summary = signal<any>(null);
@@ -634,14 +635,12 @@ export class CashierTransactionsComponent implements OnInit {
     this.getResultsPage(1);
   }
 
-  /** The AngularJS `number` filter (locale grouping, 3 decimals max) through the legacy `$filter`. */
+  /** The `number` format (locale grouping, 3 decimals max). */
   num(v: unknown): string {
     if (v === null || v === undefined || v === '') {
       return '';
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const $filter = this.bridge.get<any>('$filter');
-    return $filter ? $filter('number')(v) : Number(v).toLocaleString('en-US', { maximumFractionDigits: 3 });
+    return formatNumber(v) as string;
   }
 
   getResultsPage(pageNumber: number): void {
@@ -660,12 +659,12 @@ export class CashierTransactionsComponent implements OnInit {
   }
 
   route(action: 'allocate' | 'settle'): void {
-    this.bridge.navigate('tellers/' + this.tellerId() + '/cashiers/' + this.cashierId() + '/actions/' + action);
+    this.nav.go('tellers/' + this.tellerId() + '/cashiers/' + this.cashierId() + '/actions/' + action);
   }
 
   routeToTxn(): void {
-    this.bridge.reloadRoute();
-    this.bridge.navigate('/tellers/' + this.tellerId() + '/cashiers/' + this.cashierId() + '/txns/' + this.currencyCode);
+    this.nav.reload();
+    this.nav.go('/tellers/' + this.tellerId() + '/cashiers/' + this.cashierId() + '/txns/' + this.currencyCode);
   }
 }
 
@@ -767,7 +766,7 @@ export class CashierFundsComponent implements OnInit {
   readonly cashierId = input<string | number | null>(null);
   readonly action = input<string | null>(null);
   private readonly api = inject(CashMgmtApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly template = signal<any>(null);
@@ -799,7 +798,7 @@ export class CashierFundsComponent implements OnInit {
     });
     const call = kind === 'allocate' ? this.api.allocate(this.tellerId()!, this.cashierId()!, body) : this.api.settle(this.tellerId()!, this.cashierId()!, body);
     call.subscribe({
-      next: () => this.bridge.navigate('tellers/' + this.tellerId() + '/cashiers/' + this.cashierId() + '/txns/' + v.currencyCode),
+      next: () => this.nav.go('tellers/' + this.tellerId() + '/cashiers/' + this.cashierId() + '/txns/' + v.currencyCode),
       error: () => undefined,
     });
   }

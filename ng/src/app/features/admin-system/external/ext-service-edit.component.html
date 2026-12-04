@@ -8,7 +8,7 @@
         <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
         <fieldset>
             <legend>{{ 'label.anchor.editExternalServicesConfiguration' | translate }}</legend>
-            <div class="form-group" *ngFor="let __kv of (formData | ngjsEntries)">
+            <div class="form-group" *ngFor="let __kv of (formData | fmtEntries)">
                         <label class="control-label col-sm-2" for="configname">{{ __kv.key }}</label>
 
                         <div class="col-sm-3">

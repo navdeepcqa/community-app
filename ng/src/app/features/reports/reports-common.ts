@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
 import { openLegacyModal } from '../../shared/legacy-modal';
-import { NgjsPipe } from '../../shared/ngjs-pipes';
+import { formatDate } from '../../shared/format/date-format';
 
 /**
  * S11 (reports): small Angular-native helpers shared by the Reports & misc. screens, replacing what the S4
@@ -128,21 +128,6 @@ export class ReportDialogs {
   }
 }
 
-/** Port of directives/AutofocusDirective.js (`ng-autofocus="true"`). */
-@Directive({ selector: '[mifosAutofocus]', standalone: true })
-export class ReportAutofocusDirective {
-  readonly mifosAutofocus = input<unknown>(false);
-  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  constructor() {
-    effect(() => {
-      if (this.mifosAutofocus() === true) {
-        setTimeout(() => this.el.nativeElement.focus());
-      }
-    });
-  }
-}
-
 /** Fineract local date `[y, m, d]` → `Date` (months are 1-based in the API). */
 export function fromLocalDate(value: number[] | null | undefined): Date | null {
   return Array.isArray(value) && value.length >= 3 ? new Date(value[0], value[1] - 1, value[2]) : null;
@@ -154,15 +139,10 @@ export function fromLocalDate(value: number[] | null | undefined): Date | null {
  */
 export const legacyCompare = (a: unknown, b: unknown): boolean => a === b || (a == null && b == null);
 
-/**
- * AngularJS `dateFilter(value, format)` with the app's locale data (through the shared `ngjs` pipe), for request
- * bodies and values the controllers formatted in code.
- */
+/** `dateFilter(value, format)` with the user's locale data, for request bodies and values formatted in code. */
 @Injectable({ providedIn: 'root' })
 export class LegacyDates {
-  private readonly pipe = new NgjsPipe();
-
   format(value: unknown, format: string): string {
-    return this.pipe.transform(value, 'date', format);
+    return formatDate(value, format) as string;
   }
 }

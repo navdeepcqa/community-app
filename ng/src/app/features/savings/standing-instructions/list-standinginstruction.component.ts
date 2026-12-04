@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
-import { LegacyFormat, Page, Paginator, Params, SavingsDialogs, run, sameValue } from '../savings-shared';
+import { Page, Paginator, Params, SavingsDialogs, run } from '../savings-shared';
 import { StandingInstruction } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { sameValue } from '../../../shared/forms';
 
 interface SearchForm {
   fromOfficeId?: number;
@@ -31,7 +33,7 @@ export class ListStandinginstructionComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   @ViewChild('deleteDialog') private deleteDialog?: TemplateRef<unknown>;
   private readonly api = inject(TransfersApi);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly fmt = inject(FormatService);
   private readonly dialogs = inject(SavingsDialogs);
   readonly cmp = sameValue;
 
@@ -65,7 +67,7 @@ export class ListStandinginstructionComponent implements OnInit {
   searchTransaction(): void {
     this.displayResults = true;
     this.instructions = new Paginator<StandingInstruction>((offset, limit, done) => {
-      const params: Params = { offset, limit, locale: this.fmt.locale(), dateFormat: this.fmt.df() };
+      const params: Params = { offset, limit, locale: this.fmt.localeCode, dateFormat: this.fmt.dateFormat };
       if (this.formData.transferType) {
         params['transferType'] = this.formData.transferType;
       }

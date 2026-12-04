@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, injec
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 import { LocalStorageService } from '../../../core/local-storage.service';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
@@ -118,7 +119,8 @@ export function orderByFromDate(list: Holiday[]): Holiday[] {
 export class HolidayListComponent implements OnInit {
   private readonly api = inject(HolidaysApi);
   private readonly lookups = inject(OrgLookupsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
+  private readonly searchCriteria = inject(SearchCriteriaService);
   private readonly storage = inject(LocalStorageService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -168,26 +170,15 @@ export class HolidayListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewholiday/' + id);
+    this.nav.go('/viewholiday/' + id);
   }
 
   private criteria(): (string | number | null)[] | null {
-    const scope = this.bridge.scopeOf(this.host.nativeElement);
-    const all = scope?.searchCriteria ?? this.storage.get<Record<string, unknown>>('searchCriteria');
-    const value = all && typeof all === 'object' ? (all as Record<string, unknown>)['holidays'] : null;
+    const value = this.searchCriteria.get('holidays');
     return Array.isArray(value) ? value : null;
   }
 
   private saveCriteria(value: (string | number | null)[]): void {
-    const scope = this.bridge.scopeOf(this.host.nativeElement);
-    if (scope?.searchCriteria && scope.saveSC) {
-      scope.searchCriteria.holidays = value;
-      scope.saveSC();
-      return;
-    }
-    const stored = this.storage.get<Record<string, unknown>>('searchCriteria');
-    const all = stored && typeof stored === 'object' ? stored : {};
-    all['holidays'] = value;
-    this.storage.set('searchCriteria', all);
+    this.searchCriteria.write('holidays', value);
   }
 }

@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { LegacyFormat, SavingsNav, run, sameValue } from '../savings-shared';
+import { run } from '../savings-shared';
 import { CodeValue } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 interface HoldForm {
   transactionAmount?: string;
@@ -43,8 +46,8 @@ export class HoldSavingsAccountComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
 
   savingsId = '';
@@ -72,8 +75,8 @@ export class HoldSavingsAccountComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.lien = this.formData.lien || false;
     this.formData.transactionDate = this.fmt.date(this.formData.transactionDate);
     const option = this.holdOption ? HOLD_OPTIONS[this.holdOption] : undefined;

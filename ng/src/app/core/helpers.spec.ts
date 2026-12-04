@@ -3,12 +3,14 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { AppNav } from './app-nav';
-import { LegacyHttp, QuietObservable, apiUrl, encodeUriSegment, serializeQuery, toJsonBody } from './legacy-http';
-import { OffsetPager } from './offset-pager';
-import { SearchCriteriaStore, injectFilterMemory, sameOption } from './shell-context';
+import { NavigationService } from './navigation.service';
+import { ApiHttp } from './resource-http';
+import { QuietObservable, apiUrl, encodeUriSegment, serializeQuery, toJsonBody } from './api-url';
+import { OffsetPager } from '../shared/offset-pager';
+import { SearchCriteriaService, injectFilterMemory } from './search-criteria.service';
+import { sameOption } from '../shared/forms';
 
-describe('legacy-http (the $resource wire format)', () => {
+describe('api-url / ApiHttp (the $resource wire format)', () => {
   it('serialises the query like $httpParamSerializer: sorted keys, null/undefined dropped, AngularJS encoding', () => {
     expect(serializeQuery({ paged: true, offset: 0, limit: 14, makerId: null, entityName: undefined })).toBe('limit=14&offset=0&paged=true');
     expect(serializeQuery({ fields: 'id,firstname,lastname', q: 'a b@c:d' })).toBe('fields=id,firstname,lastname&q=a+b@c:d');
@@ -30,7 +32,7 @@ describe('legacy-http (the $resource wire format)', () => {
 
   it('sends method, URL and body; failures without an error handler are swallowed', () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
-    const http = TestBed.inject(LegacyHttp);
+    const http = TestBed.inject(ApiHttp);
     const ctrl = TestBed.inject(HttpTestingController);
     http.post(['roles', '3'], { roleId: '3', command: 'disable' }, { command: 'disable' }).subscribe();
     const req = ctrl.expectOne('/fineract-provider/api/v1/roles/3?command=disable');
@@ -47,12 +49,12 @@ describe('legacy-http (the $resource wire format)', () => {
   });
 });
 
-describe('AppNav', () => {
+describe('NavigationService', () => {
   it('navigates like $location.path (leading slash added) and reloads through __reload', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const router = TestBed.inject(Router);
     const spy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
-    const nav = TestBed.inject(AppNav);
+    const nav = TestBed.inject(NavigationService);
     nav.go('viewaudit/5');
     expect(spy).toHaveBeenCalledWith('/viewaudit/5');
     nav.reload();
@@ -71,16 +73,18 @@ describe('search criteria memory', () => {
     expect(JSON.parse(localStorage.getItem('mifosX.searchCriteria')!)).toEqual({ codes: null });
     memory.write('Gender');
     expect(JSON.parse(localStorage.getItem('mifosX.searchCriteria')!)).toEqual({ codes: 'Gender' });
-    expect(TestBed.inject(SearchCriteriaStore).criteria(null)['codes']).toBe('Gender');
+    expect(TestBed.inject(SearchCriteriaService).all()['codes']).toBe('Gender');
   });
 
-  it('uses the shell search memory when there is a shell', () => {
+  it('is one object per page load: the shell and the screens share it, every change is stored whole', () => {
+    localStorage.setItem('mifosX.searchCriteria', JSON.stringify({ hooks: 'x' }));
     TestBed.configureTestingModule({});
-    const store = TestBed.inject(SearchCriteriaStore);
-    const shell = { searchCriteria: { hooks: 'x' }, saveSC: vi.fn() };
-    expect(store.criteria(shell)).toBe(shell.searchCriteria);
-    store.save(shell);
-    expect(shell.saveSC).toHaveBeenCalled();
+    const store = TestBed.inject(SearchCriteriaService);
+    expect(store.read('hooks')).toBe('x');
+    store.all()['offices'] = 'Head';
+    store.write('codes', 'G');
+    expect(JSON.parse(localStorage.getItem('mifosX.searchCriteria')!)).toEqual({ hooks: 'x', offices: 'Head', codes: 'G' });
+    expect(store.get('codes')).toBe('G');
   });
 });
 

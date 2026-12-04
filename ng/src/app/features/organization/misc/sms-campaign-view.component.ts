@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
@@ -309,7 +309,7 @@ export class SmsCampaignViewComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly tabs = SMS_TABS;
   readonly campaign = signal<any>(null);
@@ -379,7 +379,7 @@ export class SmsCampaignViewComponent implements OnInit {
     ref.componentInstance.command = command;
     ref.componentInstance.campaignId = this.campaignId() ?? '';
     ref.result.then(
-      () => (command === 'delete' ? this.bridge.navigate('/smscampaigns') : this.bridge.reloadRoute()),
+      () => (command === 'delete' ? this.nav.go('/smscampaigns') : this.nav.reload()),
       () => undefined,
     );
   }

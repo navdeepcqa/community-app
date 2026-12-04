@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { Collateral, CollateralsApi } from './collaterals.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/collaterals` (S4-R009), CollateralController.js. */
 @Component({
@@ -13,7 +14,7 @@ import { Collateral, CollateralsApi } from './collaterals.api';
 })
 export class CollateralsComponent implements OnInit {
   private readonly api = inject(CollateralsApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
   /**
    * The legacy view pages by `CollateralsPerPage` while its controller set `CollateralPerPage`, so the page size was

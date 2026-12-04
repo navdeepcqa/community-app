@@ -2,10 +2,12 @@ import { ChangeDetectionStrategy, Component, ElementRef, OnInit, inject } from '
 import { tap } from 'rxjs';
 import { TypeaheadDirective } from '../../../shared/ui-bootstrap';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { OffsetPager } from '../support/offset-pager';
-import { SearchCriteriaStore, autofocus, injectLegacyDate, injectShell, sameOption } from '../support/shell-context';
 import { AuditApi, AuditEntry, AuditSearch, AuditSearchTemplate } from './audit.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
+import { OffsetPager } from '../../../shared/offset-pager';
+import { autofocus, sameOption } from '../../../shared/forms';
+import { injectDateFormatter } from '../../../shared/format/format.service';
 
 /** The search filters (`formData`) of the audit screen. */
 interface AuditFilters {
@@ -31,11 +33,10 @@ type AuditMemory = (string | number | null)[];
 })
 export class AuditListComponent implements OnInit {
   private readonly api = inject(AuditApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly shell = injectShell();
-  private readonly criteria = inject(SearchCriteriaStore);
-  private readonly formatDate = injectLegacyDate();
+  private readonly criteria = inject(SearchCriteriaService);
+  private readonly formatDate = injectDateFormatter();
   readonly sameOption = sameOption;
   formData: AuditFilters = {};
   isCollapsed = true;
@@ -58,10 +59,10 @@ export class AuditListComponent implements OnInit {
       this.template = data;
       this.usernames = (data?.appUsers ?? []).map((u) => u.username);
     });
-    const sc = this.criteria.criteria(this.shell);
+    const sc = this.criteria.all();
     if (!sc['audit']) {
       sc['audit'] = [null, null, null, null, null, null, null, null, null, null];
-      this.criteria.save(this.shell);
+      this.criteria.save();
     }
     const a = sc['audit'] as AuditMemory;
     this.formData.user = a[0];
@@ -100,7 +101,7 @@ export class AuditListComponent implements OnInit {
     // date format not used here since the underlying api does not support localization of dates
     const d = (v: unknown) => this.formatDate(v, 'yyyy-MM-dd');
     const params: AuditSearch = { offset, limit, paged: true };
-    const a = this.criteria.criteria(this.shell)['audit'] as AuditMemory;
+    const a = this.criteria.all()['audit'] as AuditMemory;
     if (this.formData.user) {
       if (this.formData.user != parseInt(String(this.formData.user), 10)) {
         for (const u of this.template?.appUsers ?? []) {
@@ -146,7 +147,7 @@ export class AuditListComponent implements OnInit {
       params.checkerId = this.formData.checkedBy;
       a[9] = params.checkerId;
     } else a[9] = null;
-    this.criteria.save(this.shell);
+    this.criteria.save();
     return this.api.search(params).pipe(
       tap((data) => {
         this.searchData.pageItems = data.pageItems;

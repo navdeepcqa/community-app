@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation, ProductSearchCriteria } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { LoanProductsApi } from './loan-products.api';
 import { LoanProduct } from './loan-product.model';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 
 /** `#/loanproducts` (S4-R006), LoanProductController.js: name filter remembered in `searchCriteria.loanP`. */
 @Component({
@@ -14,8 +16,8 @@ import { LoanProduct } from './loan-product.model';
 })
 export class LoanproductsComponent implements OnInit {
   private readonly api = inject(LoanProductsApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly criteria = inject(ProductSearchCriteria);
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
 
   readonly LoanProductsPerPage = 15;
   page = 1;
@@ -27,7 +29,7 @@ export class LoanproductsComponent implements OnInit {
   }
 
   onFilter(): void {
-    this.criteria.save('loanP', this.filterText);
+    this.criteria.write('loanP', this.filterText);
   }
 
   routeTo(id: number): void {

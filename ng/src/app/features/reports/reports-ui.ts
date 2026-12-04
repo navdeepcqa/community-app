@@ -36,11 +36,12 @@ import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
-import { NgjsPagePipe, NgjsPipe } from '../../shared/ngjs-pipes';
+import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { NumberFormatDirective } from '../organization/number-format.directive';
-import { ReportAutofocusDirective, ReportModalTemplateDirective } from './reports-common';
+import { ReportModalTemplateDirective } from './reports-common';
+import { AutofocusDirective } from '../../shared/autofocus.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -343,8 +344,7 @@ export const REPORT_IMPORTS = [
   FormsModule,
   TranslatePipe,
   NgbTooltip,
-  NgjsPipe,
-  NgjsPagePipe,
+  ...FORMAT_PIPES,
   ApiValidateComponent,
   FormValidateComponent,
   HasPermissionDirective,
@@ -356,7 +356,7 @@ export const REPORT_IMPORTS = [
   ShowHideDirective,
   ...LEGACY_SELECT,
   NgOptionsUnknownDirective,
-  ReportAutofocusDirective,
+  AutofocusDirective,
   ReportModalTemplateDirective,
   // shared (S1/S3): ui-bootstrap tabs, collapse and typeahead; nvd3 charts through the legacy directives
   TabsetComponent,

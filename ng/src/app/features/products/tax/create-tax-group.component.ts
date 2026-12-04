@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { TaxApi, TaxGroupForm, TaxGroupTemplate } from './tax.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 interface NewTaxComponentRow {
   taxComponentId?: number;
@@ -18,10 +21,10 @@ interface NewTaxComponentRow {
 })
 export class CreateTaxGroupComponent implements OnInit {
   private readonly api = inject(TaxApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   data: TaxGroupTemplate | null = null;
   taxComponents: NewTaxComponentRow[] = [];
@@ -40,12 +43,12 @@ export class CreateTaxGroupComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     this.formData.taxComponents = this.taxComponents.map((row) => ({
       taxComponentId: row.taxComponentId,
       startDate: this.fmt.date(row.date),
     }));
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.api.createGroup(this.formData).subscribe((data) => this.nav.go('/viewtaxgroup/' + data.resourceId));
   }
 }

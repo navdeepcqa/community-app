@@ -13,8 +13,10 @@ import {
   LoanDataTable,
   NamedOption,
 } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/newjlgloanaccount/:groupId` (S6-R004). Port of newjlgloanaccount.html + NewJLGLoanAccAppController.js (bulk JLG applications as one batch request). */
 @Component({
@@ -27,9 +29,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class JlgLoanCreateComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() groupId?: string;
@@ -119,7 +121,7 @@ export class JlgLoanCreateComponent implements OnInit {
             this.formDat.datatables[index] = { data: {} };
           }
           if (!this.formData.datatables![index] || !Object.keys(this.formData.datatables![index]).length) {
-            this.formData.datatables![index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.fmt.locale } };
+            this.formData.datatables![index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.fmt.localeCode } };
           }
           if (datatable.columnHeaderData[i].columnDisplayType == 'DATETIME') {
             this.formDat.datatables[index].data[datatable.columnHeaderData[i].columnName] = {};
@@ -182,17 +184,17 @@ export class JlgLoanCreateComponent implements OnInit {
       this.datatables.forEach((datatable, index) => {
         this.columnHeaders = datatable.columnHeaderData;
         this.columnHeaders.forEach((_c, i) => {
-          this.dateFormat = this.fmt.df + ' ' + this.tf;
+          this.dateFormat = this.fmt.dateFormat + ' ' + this.tf;
           const col = this.columnHeaders[i];
           const val = this.formDat.datatables[index].data[col.columnName];
           if (col.columnDisplayType == 'DATE') {
             if (val !== undefined) {
-              this.formData.datatables![index].data[col.columnName] = this.fmt.date(val, this.dateFormat);
+              this.formData.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val, this.dateFormat);
               this.formData.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           } else if (col.columnDisplayType == 'DATETIME') {
             if (val.date !== undefined && val.time !== undefined) {
-              this.formData.datatables![index].data[col.columnName] = this.fmt.date(val.date, this.fmt.df) + ' ' + this.fmt.date(val.time, this.tf);
+              this.formData.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val.date, this.fmt.dateFormat) + ' ' + this.fmt.dateOrValue(val.time, this.tf);
               this.formData.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           }
@@ -208,8 +210,8 @@ export class JlgLoanCreateComponent implements OnInit {
       const client = clients[Number(i)];
       if (!client.isSelected) continue;
       const loanApplication: DynamicJson = {
-        locale: this.fmt.locale,
-        dateFormat: this.fmt.df,
+        locale: this.fmt.localeCode,
+        dateFormat: this.fmt.dateFormat,
         groupId: this.group.id,
         clientId: client.id,
       };
@@ -236,8 +238,8 @@ export class JlgLoanCreateComponent implements OnInit {
         loanPurposeId: client.loanPurposeId,
         loanOfficerId: this.loanApplicationCommonData.loanOfficerId,
         principal: client.principal,
-        expectedDisbursementDate: this.fmt.date(this.loanApplicationCommonData.expectedDisbursementDate, this.fmt.df),
-        submittedOnDate: this.fmt.date(this.loanApplicationCommonData.submittedOnDate, this.fmt.df),
+        expectedDisbursementDate: this.fmt.dateOrValue(this.loanApplicationCommonData.expectedDisbursementDate, this.fmt.dateFormat),
+        submittedOnDate: this.fmt.dateOrValue(this.loanApplicationCommonData.submittedOnDate, this.fmt.dateFormat),
         syncDisbursementWithMeeting: this.loanApplicationCommonData.syncDisbursementWithMeeting,
         charges: [],
       });
@@ -257,14 +259,14 @@ export class JlgLoanCreateComponent implements OnInit {
         else this.response.failed.push(data[i]);
       }
       if (this.response.failed.length === 0) {
-        this.nav.go('/viewgroup/' + this.group.id);
+        this.nav.navigate('/viewgroup/' + this.group.id);
       }
     });
   }
 
   cancel(): void {
     if (this.group.id) {
-      this.nav.go('/viewgroup/' + this.group.id);
+      this.nav.navigate('/viewgroup/' + this.group.id);
     }
   }
 }

@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export interface HookSchemaField {
   fieldName: string;
@@ -74,7 +75,7 @@ export interface HookForm {
 /** `/hooks` and the document templates they can use (legacy `hookResources`, `hookTemplateResource`, `templateResource`). */
 @Injectable({ providedIn: 'root' })
 export class HooksApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<Hook[]> {
     return this.http.get<Hook[]>(['hooks']);

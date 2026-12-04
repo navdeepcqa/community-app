@@ -7,7 +7,7 @@
         <div class="content">
             <table class="table">
                 <tbody>
-                    <tr class="pointer-main" *ngFor="let entityMapping of entityMappings | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                    <tr class="pointer-main" *ngFor="let entityMapping of entityMappings | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                         <td class="pointer" class="col-md-5" (click)="showFilters(entityMapping.id); null"><div>{{ entityMapping?.mappingTypes | translate }}</div></td>
                     </tr>
                 </tbody>
@@ -123,7 +123,7 @@
 
                                     </tr>
                                     </thead>
-                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                                         <td>{{ entityMappingItem?.fromEntity }}</td>&nbsp;
                                         <td>{{ entityMappingItem?.toEntity }}</td>
                                         <td>{{ entityMappingItem?.startDate | dateFormat }}</td>
@@ -149,7 +149,7 @@
                                         <button class="btn btn-primary pull-right" (click)="showAddScreen(selectedMappingType); null"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ 'label.button.add' | translate }}</button>
                                     </tr>
                                     </thead>
-                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                                         <td>{{ entityMappingItem?.fromEntity }}</td>&nbsp;
                                         <td>{{ entityMappingItem?.toEntity }}</td>
                                         <td>{{ entityMappingItem?.startDate | dateFormat }}</td>
@@ -175,7 +175,7 @@
                                         <button class="btn btn-primary pull-right" (click)="showAddScreen(selectedMappingType); null"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ 'label.button.add' | translate }}</button>
                                     </tr>
                                     </thead>
-                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                                         <td>{{ entityMappingItem?.fromEntity }}</td>&nbsp;
                                         <td>{{ entityMappingItem?.toEntity }}</td>
                                         <td>{{ entityMappingItem?.startDate | dateFormat }}</td>
@@ -200,7 +200,7 @@
                                         <button class="btn btn-primary pull-right" (click)="showAddScreen(selectedMappingType); null"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ 'label.button.add' | translate }}</button>
                                     </tr>
                                     </thead>
-                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                                         <td>{{ entityMappingItem?.fromEntity }}</td>&nbsp;
                                         <td>{{ entityMappingItem?.toEntity }}</td>
                                         <td>{{ entityMappingItem?.startDate | dateFormat }}</td>
@@ -226,7 +226,7 @@
                                         <button class="btn btn-primary pull-right" (click)="showAddScreen(selectedMappingType); null"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ 'label.button.add' | translate }}</button>
                                     </tr>
                                     </thead>
-                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                                    <tbody><tr *ngFor="let entityMappingItem of entityMappingsList | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                                         <td>{{ entityMappingItem?.fromEntity }}</td>&nbsp;
                                         <td>{{ entityMappingItem?.toEntity }}</td>
                                         <td>{{ entityMappingItem?.startDate | dateFormat }}</td>

@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { CurrencyOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { CollateralForm, CollateralsApi } from './collaterals.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/createcollateral` (S4-R034), CreateCollateralController.js. */
 @Component({
@@ -14,10 +17,10 @@ import { CollateralForm, CollateralsApi } from './collaterals.api';
 })
 export class CreatecollateralComponent implements OnInit {
   private readonly api = inject(CollateralsApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   currencyOptions: CurrencyOption[] = [];
   formData: CollateralForm = {};
@@ -31,7 +34,7 @@ export class CreatecollateralComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     this.api.create(this.formData).subscribe((data) => this.nav.go('/viewcollateral/' + data.resourceId));
   }
 }

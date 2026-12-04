@@ -66,7 +66,7 @@
                 <label class="text-right  col-sm-2">{{ ('label.input.startdate') | translate }}</label>
 
                 <div class="col-sm-3">
-                    {{ (taxComponent?.startDate) | ngjs:'DateFormat' }}
+                    {{ (taxComponent?.startDate) | userDate }}
                 </div>
             </div>
 

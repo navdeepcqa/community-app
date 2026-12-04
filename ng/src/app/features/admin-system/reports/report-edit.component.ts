@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { Report, ReportForm, ReportParameter, ReportsApi } from './reports.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/editreport/:id` (S3-R036). Port of views/system/editreport.html + EditReportController.js. */
 @Component({
@@ -17,7 +17,7 @@ import { Report, ReportForm, ReportParameter, ReportsApi } from './reports.api';
 export class ReportEditComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(ReportsApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   formData: ReportForm = {};
   /** Read by the template (a form name that does not exist): no message, as on the baseline. */

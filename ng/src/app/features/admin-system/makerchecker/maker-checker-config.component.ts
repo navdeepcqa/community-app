@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { MakerCheckerApi } from './makerchecker.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 interface PermissionGroup {
   permissions: { code: string }[];
@@ -18,7 +18,7 @@ interface PermissionGroup {
 })
 export class MakerCheckerConfigComponent implements OnInit {
   private readonly api = inject(MakerCheckerApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   /** The permissions of the grouping on screen. */
   permissions: PermissionGroup | undefined;
   groupings: string[] = [];

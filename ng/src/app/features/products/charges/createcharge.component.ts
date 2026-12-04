@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { EnumOption, NamedOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import {
   ChargeForm,
   ChargeTemplate,
@@ -10,6 +10,9 @@ import {
   chargeCalculationFilter,
   withoutSecondOption,
 } from './charges.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /**
  * `#/createcharge` (S4-R033), CreateChargeController.js: the "applies to" choice switches the calculation/time type
@@ -26,10 +29,10 @@ import {
 })
 export class CreatechargeComponent implements OnInit {
   private readonly api = inject(ChargesApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   template: ChargeTemplate = {};
   formData: ChargeForm = {};
@@ -161,7 +164,7 @@ export class CreatechargeComponent implements OnInit {
     f.active = f.active || false;
     f.enableFreeWithdrawalCharge = f.enableFreeWithdrawalCharge || false;
     f.enablePaymentType = f.enablePaymentType || false;
-    f.locale = this.fmt.locale();
+    f.locale = this.fmt.localeCode;
     f.monthDayFormat = 'dd MMM';
     this.api.create(f).subscribe((data) => this.nav.go('/viewcharge/' + data.resourceId));
   }

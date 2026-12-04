@@ -278,8 +278,8 @@ export class EditloanproductComponent extends LoanProductFormBase implements OnI
     const f = this.formData;
     this.addMappings();
     f.allowAttributeOverrides = this.attributeOverrides();
-    f.dateFormat = this.fmt.df();
-    f.locale = this.fmt.locale();
+    f.dateFormat = this.fmt.dateFormat;
+    f.locale = this.fmt.localeCode;
     f.startDate = reqFirstDate;
     f.closeDate = reqSecondDate;
     this.cleanUp();

@@ -1,7 +1,9 @@
 import { Directive, OnInit, inject, input } from '@angular/core';
 import { DepositApi, DepositKind } from './savings.api';
-import { LegacyFormat, SavingsNav, run } from './savings-shared';
+import { run } from './savings-shared';
 import { SavingsTransaction } from './savings.models';
+import { FormatService } from '../../shared/format/format.service';
+import { NavigationService } from '../../core/navigation.service';
 
 /**
  * A fixed or recurring deposit transaction (ViewFixedDepositTransactionController / ViewRecurringDepositTransactionController):
@@ -11,8 +13,8 @@ import { SavingsTransaction } from './savings.models';
 export abstract class DepositTransactionBase implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(DepositApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
   protected abstract readonly kind: DepositKind;
   protected abstract readonly accountView: string;
@@ -31,7 +33,7 @@ export abstract class DepositTransactionBase implements OnInit {
   }
 
   undoTransaction(accountId: number | undefined, transactionId: number): void {
-    const body = { dateFormat: this.fmt.df(), locale: this.fmt.locale(), transactionAmount: 0, transactionDate: this.fmt.date(new Date()) };
+    const body = { dateFormat: this.fmt.dateFormat, locale: this.fmt.localeCode, transactionAmount: 0, transactionDate: this.fmt.date(new Date()) };
     run(this.api.saveTransaction<{ savingsId?: number }>(this.kind, { savingsId: accountId, transactionId, command: 'undo' }, body), (data) => {
       this.nav.go(this.accountView + data.savingsId);
     });

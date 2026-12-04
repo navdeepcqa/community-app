@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { LegacyModalRef, LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
 import { AccountNumberApi } from './acctnum.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -21,7 +21,7 @@ interface ConfirmDialog {
 export class AnpViewComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(AccountNumberApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly modal = inject(LegacyModalService);
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletepreferences');
   resourceId: string | undefined;

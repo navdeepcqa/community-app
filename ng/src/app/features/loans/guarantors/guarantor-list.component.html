@@ -47,15 +47,15 @@
                         </tr>
                         <tr>
                             <th class="table-bold-loan">{{ 'label.heading.approvedamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.approvedPrincipal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.approvedPrincipal | fmtNumber }}</span></td>
                         </tr>
                         <tr>
                             <th class="table-bold-loan">{{ 'label.heading.disburseamount' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.principal | ngjsNumber }}</span></td>
+                            <td><span class="padded-td">{{ loandetails?.principal | fmtNumber }}</span></td>
                         </tr>
                         <tr>
                             <th class="table-bold-loan">{{ 'label.heading.arrearsby' | translate }}</th>
-                            <td><span class="padded-td">{{ loandetails?.summary?.totalOverdue | ngjsNumber }}<span [class.ng-hide]="loandetails?.summary?.totalOverdue>=0">{{ 'label.heading.notprovided' | translate }}</span></span>
+                            <td><span class="padded-td">{{ loandetails?.summary?.totalOverdue | fmtNumber }}<span [class.ng-hide]="loandetails?.summary?.totalOverdue>=0">{{ 'label.heading.notprovided' | translate }}</span></span>
                             </td>
                         </tr>
                     </tbody></table>
@@ -85,7 +85,7 @@
                         <th></th>
                     </tr>
                     </thead>
-                    <tbody *ngFor="let guarantor of guarantorDetails | ngjsFilter:{status:hideDeletedGuarantors}; let gi = index">
+                    <tbody *ngFor="let guarantor of guarantorDetails | fmtFilter:{status:hideDeletedGuarantors}; let gi = index">
                     <tr [class.ng-hide]="!(guarantor?.guarantorFundingDetails)" *ngFor="let guarantorfund of guarantor?.guarantorFundingDetails; let $index = index; let $first = first; let $last = last">
                         <td>{{ guarantor?.firstname }} &nbsp; {{ guarantor?.lastname }}</td>
                         <td>
@@ -95,8 +95,8 @@
                         </td>
                         <td>{{ guarantor?.guarantorType?.code | translate }}</td>
                         <td>{{ guarantorfund?.savingsAccount?.accountNo }}</td>
-                        <td>{{ guarantorfund?.amount | ngjsNumber }}</td>
-                        <td>{{ guarantorfund?.amountRemaining | ngjsNumber }}</td>
+                        <td>{{ guarantorfund?.amount | fmtNumber }}</td>
+                        <td>{{ guarantorfund?.amountRemaining | fmtNumber }}</td>
                         <td>{{ guarantorfund?.status?.code | translate }}</td>
                         <td>
                             <button class="btn btn-info" (click)="showDetails(gi,$index); null"><i class="fa fa-eye "></i></button>
@@ -174,7 +174,7 @@
                             </tr>
                             <tr [class.ng-hide]="!(guarantorFundDetail && guarantorFundDetail?.amount)">
                                 <td>{{ 'label.heading.guarantee.amount' | translate }}</td>
-                                <td>{{ guarantorFundDetail?.amount | ngjsNumber }}</td>
+                                <td>{{ guarantorFundDetail?.amount | fmtNumber }}</td>
                             </tr>
                             <tr [class.ng-hide]="!(guarantorFundDetail && guarantorFundDetail?.amountReleased)">
                                 <td>{{ 'label.heading.guarantee.amount.released' | translate }}</td>
@@ -182,7 +182,7 @@
                             </tr>
                             <tr [class.ng-hide]="!(guarantorFundDetail && guarantorFundDetail?.amountRemaining)">
                                 <td>{{ 'label.heading.guarantee.amount.remaining' | translate }}</td>
-                                <td>{{ guarantorFundDetail?.amountRemaining | ngjsNumber }}</td>
+                                <td>{{ guarantorFundDetail?.amountRemaining | fmtNumber }}</td>
                             </tr>
                             <tr [class.ng-hide]="!(guarantorFundDetail && guarantorFundDetail?.status)">
                                 <td>{{ 'label.heading.guarantee.status' | translate }}</td>

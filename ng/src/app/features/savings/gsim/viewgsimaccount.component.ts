@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, i
 import { AccountButtons, AccountDetails } from '../account-details';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { SavingsNav, run } from '../savings-shared';
+import { run } from '../savings-shared';
 import { GsimAccount, SavingsCharge } from '../savings.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /**
  * `#/viewgsimaccount/:groupId/:gsimAccountNumber` (S7-R007). Port of `views/savings/viewgsimaccount.html` +
@@ -23,7 +24,7 @@ export class ViewgsimaccountComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
+  private readonly nav = inject(NavigationService);
 
   groupId = '';
   gsimAccountNumber = '';

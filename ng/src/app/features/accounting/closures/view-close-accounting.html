@@ -36,7 +36,7 @@
     		                </tr>
     		                <tr>
     		                    <td><strong>{{ ('label.heading.closuredate') | translate }}:</strong></td>
-    		                    <td>{{ (accountClosure?.closingDate) | ngjs:'DateFormat' }}</td>
+    		                    <td>{{ (accountClosure?.closingDate) | userDate }}</td>
     		                </tr>
     		                <tr>
     		                    <td><strong>{{ ('label.heading.closedby') | translate }}:</strong></td>
@@ -48,11 +48,11 @@
     		                </tr>
     		                <tr>
     		                    <td><strong>{{ ('label.heading.updatedon') | translate }}:</strong></td>
-    		                    <td>{{ (accountClosure?.lastUpdatedDate) | ngjs:'DateFormat' }}</td>
+    		                    <td>{{ (accountClosure?.lastUpdatedDate) | userDate }}</td>
     		                </tr>
     		                <tr>
     		                    <td><strong>{{ ('label.heading.closurecreationdate') | translate }}:</strong></td>
-    		                    <td>{{ (accountClosure?.createdDate) | ngjs:'DateFormat' }}</td>
+    		                    <td>{{ (accountClosure?.createdDate) | userDate }}</td>
     		                </tr>
     		                <tr>
     		                    <td><strong>{{ ('label.heading.comments') | translate }}:</strong></td>

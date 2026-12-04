@@ -14,8 +14,8 @@
             <div class="span gray-head" style="margin-left:0%;">
                 <div class="col-xs-1"></div>
                 <span style="...">
-                        <strong><i [class.ng-hide]="!(savingaccountdetails?.subStatus?.id==0)" class="fa fa-stop {{ (savingaccountdetails?.status?.code) | ngjs:'StatusLookup' }}"></i>
-                            <i [class.ng-hide]="savingaccountdetails?.subStatus?.id==0" class="fa fa-stop {{ ($any(savingaccountdetails?.status?.code)+savingaccountdetails?.subStatus?.value) | ngjs:'StatusLookup' }}"></i>&nbsp;{{ savingaccountdetails?.savingsProductName }}(#{{ groupAccounts?.accountNumber }})
+                        <strong><i [class.ng-hide]="!(savingaccountdetails?.subStatus?.id==0)" class="fa fa-stop {{ (savingaccountdetails?.status?.code) | statusLookup }}"></i>
+                            <i [class.ng-hide]="savingaccountdetails?.subStatus?.id==0" class="fa fa-stop {{ ($any(savingaccountdetails?.status?.code)+savingaccountdetails?.subStatus?.value) | statusLookup }}"></i>&nbsp;{{ savingaccountdetails?.savingsProductName }}(#{{ groupAccounts?.accountNumber }})
                         </strong>
                  </span>
                 <br>
@@ -69,14 +69,14 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr *ngFor="let savingaccount of (groupAccounts?.childGSIMAccounts) | ngjs:'orderBy':'productName':reverse | ngjs:'filter':isSavingNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                            <tr *ngFor="let savingaccount of (groupAccounts?.childGSIMAccounts) | fmtOrderBy:'productName':reverse | fmtFilter:isSavingNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                                 <td class="pointer" (click)="routeToSaving(savingaccount.id, savingaccount.depositType.code); null"> {{ savingaccount?.displayName }}</td>
                                 <td class="pointer" (click)="routeToSaving(savingaccount.id, savingaccount.depositType.code); null">
-                                    <i placement="right" ngbTooltip="{{ savingaccount?.status?.value }}" class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                                    <i placement="right" ngbTooltip="{{ savingaccount?.status?.value }}" class="fa fa-stop {{ (savingaccount?.status?.code) | statusLookup }}"></i>
                                     {{ savingaccount?.accountNo }}
                                 </td>
                                 <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ savingaccount?.productName }}</td>
-                                <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                                <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ (savingaccount?.accountBalance) | fmtNumber }}</td>
                                 <td *ngIf="savingaccount?.status?.active" class="pointer">
                                     <a ngbTooltip="{{ ('label.button.deposit') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/deposit" class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="!($any(savingaccount?.depositType?.id) == '100')">
                                         <i class="fa fa-arrow-right "></i>

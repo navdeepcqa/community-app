@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { UgdOption, fillHookForm, smsTemplateEntities, smsTemplatesOf } from './hook-form';
 import { Hook, HookEntity, HookEvent, HookForm, HookGrouping, HookTemplate, HooksApi, UgdTemplate, UgdTemplateEntity } from './hooks.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/edithook/:id` (S3-R031). Port of views/system/edithook.html + EditHookController.js. */
 @Component({
@@ -17,7 +17,7 @@ import { Hook, HookEntity, HookEvent, HookForm, HookGrouping, HookTemplate, Hook
 export class HookEditComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(HooksApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
 
   /** Read by the breadcrumb; the legacy controller never sets it (renders empty, as on the baseline). */

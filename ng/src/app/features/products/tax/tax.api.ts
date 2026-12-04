@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiDate, CommandResult, EnumOption, NamedOption, apiUrl, Id, seg } from '../common/product-http';
+import { ApiDate, EnumOption, NamedOption, Id, seg } from '../common/product-http';
+import { CommandResult, apiPath } from '../../../core/api-url';
 
 export interface GlAccountOptions {
   assetAccountOptions?: NamedOption[];
@@ -79,42 +80,42 @@ export class TaxApi {
   private readonly http = inject(HttpClient);
 
   components(): Observable<TaxComponent[]> {
-    return this.http.get<TaxComponent[]>(apiUrl('/taxes/component'));
+    return this.http.get<TaxComponent[]>(apiPath('/taxes/component'));
   }
 
   component(id: Id, template: 'true' | 'false'): Observable<TaxComponent> {
-    return this.http.get<TaxComponent>(apiUrl('/taxes/component' + seg(id), { template }));
+    return this.http.get<TaxComponent>(apiPath('/taxes/component' + seg(id), { template }));
   }
 
   componentTemplate(): Observable<TaxComponentTemplate> {
-    return this.http.get<TaxComponentTemplate>(apiUrl('/taxes/component/template'));
+    return this.http.get<TaxComponentTemplate>(apiPath('/taxes/component/template'));
   }
 
   createComponent(body: TaxComponentForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/taxes/component'), body);
+    return this.http.post<CommandResult>(apiPath('/taxes/component'), body);
   }
 
   updateComponent(id: Id, body: TaxComponentForm): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/taxes/component' + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/taxes/component' + seg(id)), body);
   }
 
   groups(): Observable<TaxGroup[]> {
-    return this.http.get<TaxGroup[]>(apiUrl('/taxes/group'));
+    return this.http.get<TaxGroup[]>(apiPath('/taxes/group'));
   }
 
   group(id: Id, template: 'true' | 'false'): Observable<TaxGroup> {
-    return this.http.get<TaxGroup>(apiUrl('/taxes/group' + seg(id), { template }));
+    return this.http.get<TaxGroup>(apiPath('/taxes/group' + seg(id), { template }));
   }
 
   groupTemplate(): Observable<TaxGroupTemplate> {
-    return this.http.get<TaxGroupTemplate>(apiUrl('/taxes/group/template'));
+    return this.http.get<TaxGroupTemplate>(apiPath('/taxes/group/template'));
   }
 
   createGroup(body: TaxGroupForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/taxes/group'), body);
+    return this.http.post<CommandResult>(apiPath('/taxes/group'), body);
   }
 
   updateGroup(id: Id, body: TaxGroupForm): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/taxes/group' + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/taxes/group' + seg(id)), body);
   }
 }

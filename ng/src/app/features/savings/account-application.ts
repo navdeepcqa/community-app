@@ -1,5 +1,6 @@
-import { EnumOption, LegacyFormat } from './savings-shared';
+import { EnumOption } from './savings-shared';
 import { SavingsCharge } from './savings.models';
+import { FormatService } from '../../shared/format/format.service';
 
 /**
  * Shared logic of the savings, fixed deposit, recurring deposit and GSIM application forms (create, edit, add member):
@@ -23,12 +24,12 @@ export interface ChargeRequest {
 }
 
 /** `new Date(dateFilter(value, df))`: the date filter leaves Fineract arrays as they are, which `Date` then parses. */
-export function legacyDate(fmt: LegacyFormat, value: unknown): Date {
+export function legacyDate(fmt: FormatService, value: unknown): Date {
   return new Date(String(fmt.date(value)));
 }
 
 /** `feeOnMonthDay.push(2013); feeOnMonthDay = new Date(dateFilter(feeOnMonthDay, df))`. */
-export function monthDayToDate(fmt: LegacyFormat, charge: ApplicationCharge, year: number | string = 2013): void {
+export function monthDayToDate(fmt: FormatService, charge: ApplicationCharge, year: number | string = 2013): void {
   if (Array.isArray(charge.feeOnMonthDay)) {
     charge.feeOnMonthDay.push(year);
   }
@@ -36,7 +37,7 @@ export function monthDayToDate(fmt: LegacyFormat, charge: ApplicationCharge, yea
 }
 
 /** The product template's charges (changeProduct): annual fees with a month-day get a date. */
-export function prepareTemplateCharges(fmt: LegacyFormat, charges: ApplicationCharge[] | undefined): ApplicationCharge[] {
+export function prepareTemplateCharges(fmt: FormatService, charges: ApplicationCharge[] | undefined): ApplicationCharge[] {
   for (const charge of charges ?? []) {
     if (charge.chargeTimeType?.value === 'Annual Fee' && charge.feeOnMonthDay) {
       monthDayToDate(fmt, charge, '2013');
@@ -46,7 +47,7 @@ export function prepareTemplateCharges(fmt: LegacyFormat, charges: ApplicationCh
 }
 
 /** A charge added from the charge list (addCharge): annual and monthly fees with a month-day get a date. */
-export function prepareAddedCharge(fmt: LegacyFormat, data: ApplicationCharge): ApplicationCharge {
+export function prepareAddedCharge(fmt: FormatService, data: ApplicationCharge): ApplicationCharge {
   data.chargeId = data.id;
   const type = data.chargeTimeType?.value;
   if ((type == 'Annual Fee' || type == 'Monthly Fee') && data.feeOnMonthDay) {
@@ -56,7 +57,7 @@ export function prepareAddedCharge(fmt: LegacyFormat, data: ApplicationCharge): 
 }
 
 /** The account's charges when editing: month-days and due dates become dates (weekly due dates too when `weekly`). */
-export function prepareAccountCharges(fmt: LegacyFormat, charges: ApplicationCharge[], weekly: boolean): ApplicationCharge[] {
+export function prepareAccountCharges(fmt: FormatService, charges: ApplicationCharge[], weekly: boolean): ApplicationCharge[] {
   for (const charge of charges) {
     const type = charge.chargeTimeType?.value;
     if (type == 'Annual Fee' || type == 'Monthly Fee') {
@@ -69,7 +70,7 @@ export function prepareAccountCharges(fmt: LegacyFormat, charges: ApplicationCha
 }
 
 /** The `charges` of the request: month-day, due date and interval by charge time (weekly fees only when `weekly`). */
-export function chargeRequests(fmt: LegacyFormat, charges: ApplicationCharge[], weekly: boolean): ChargeRequest[] {
+export function chargeRequests(fmt: FormatService, charges: ApplicationCharge[], weekly: boolean): ChargeRequest[] {
   return charges.map((c) => {
     const type = c.chargeTimeType?.value;
     const base = { chargeId: c.chargeId, amount: c.amount };
@@ -152,9 +153,9 @@ export function handleDatatables(datatables: EntityDatatable[] | undefined, loca
 }
 
 /** Submit: DATE and DATETIME column values formatted into the request entries (with their `dateFormat`). */
-export function formatDatatableDates(fmt: LegacyFormat, datatables: EntityDatatable[], formData: { datatables?: DatatableEntry[] }, formDat: { datatables: DatatableEntry[] }): void {
+export function formatDatatableDates(fmt: FormatService, datatables: EntityDatatable[], formData: { datatables?: DatatableEntry[] }, formDat: { datatables: DatatableEntry[] }): void {
   const tf = 'HH:mm';
-  const dateFormat = fmt.df() + ' ' + tf;
+  const dateFormat = fmt.dateFormat + ' ' + tf;
   datatables.forEach((datatable, index) => {
     for (const col of datatable.columnHeaderData) {
       const entered = formDat.datatables[index]?.data[col.columnName];
@@ -234,7 +235,7 @@ function idOf(v: EnumOption | string | undefined): unknown {
 }
 
 /** `copyChartData`: the chart of the request (empty values removed). */
-export function chartRequest(fmt: LegacyFormat, chart: InterestRateChart, fromDate: Date | undefined, endDate: Date | undefined): Loose {
+export function chartRequest(fmt: FormatService, chart: InterestRateChart, fromDate: Date | undefined, endDate: Date | undefined): Loose {
   const slabs = (chart.chartSlabs ?? []).map((slab) => {
     const data: Loose = {
       id: slab.id,
@@ -244,7 +245,7 @@ export function chartRequest(fmt: LegacyFormat, chart: InterestRateChart, fromDa
       amountRangeFrom: slab.amountRangeFrom,
       amountRangeTo: slab.amountRangeTo,
       annualInterestRate: slab.annualInterestRate,
-      locale: fmt.locale(),
+      locale: fmt.localeCode,
       incentives: (slab.incentives ?? []).map((i) => ({
         id: i.id,
         entityType: i.entityType,
@@ -268,8 +269,8 @@ export function chartRequest(fmt: LegacyFormat, chart: InterestRateChart, fromDa
     fromDate: fmt.date(fromDate),
     endDate: fmt.date(endDate),
     isPrimaryGroupingByAmount: chart.isPrimaryGroupingByAmount,
-    dateFormat: fmt.df(),
-    locale: fmt.locale(),
+    dateFormat: fmt.dateFormat,
+    locale: fmt.localeCode,
     chartSlabs: slabs,
     isActiveChart: 'true',
   };

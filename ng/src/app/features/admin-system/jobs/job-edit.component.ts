@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { Job, JobForm, JobsApi } from './jobs.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/editschedulerjob/:id` (S3-R024). Port of views/system/editschedulerjob.html + EditSchedulerJobController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { Job, JobForm, JobsApi } from './jobs.api';
 export class JobEditComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(JobsApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   job: Job | undefined;
   formData: JobForm = {};
   errorDetails: unknown[] | undefined = undefined;

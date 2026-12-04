@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { FloatingRateForm, FloatingRatesApi } from './floating-rates.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /**
  * `#/editfloatingrate/:floatingRateId` (S4-R014), EditFloatingRateController.js: only future rate periods are shown and
@@ -17,8 +19,8 @@ import { FloatingRateForm, FloatingRatesApi } from './floating-rates.api';
 export class EditFloatingRateComponent implements OnInit {
   readonly floatingRateId = input<string | null>(null);
   private readonly api = inject(FloatingRatesApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
   attempted: Record<string, boolean> = {};
   visitValidation = false;
@@ -53,8 +55,8 @@ export class EditFloatingRateComponent implements OnInit {
       delete period.createdOn;
       delete period.modifiedBy;
       delete period.modifiedOn;
-      period.locale = this.fmt.locale();
-      period.dateFormat = this.fmt.df();
+      period.locale = this.fmt.localeCode;
+      period.dateFormat = this.fmt.dateFormat;
       period.fromDate = this.fmt.date(period.fromDate);
     }
     this.api.update(this.floatingRateId(), this.formData).subscribe((data) => this.nav.go('/viewfloatingrate/' + data.resourceId));

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 import { FinancialActivityMapping } from '../accounting.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/financialactivityaccountmappings` (S8-R025). Port of `financial_accounting_mapping.html` + FinancialActivityMappingsController. */
 @Component({
@@ -15,7 +15,7 @@ import { FinancialActivityMapping } from '../accounting.models';
 })
 export class FinancialAccountingMappingComponent implements OnInit {
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
+  private readonly nav = inject(NavigationService);
   mappings: FinancialActivityMapping[] | undefined;
 
   ngOnInit(): void {
@@ -23,6 +23,6 @@ export class FinancialAccountingMappingComponent implements OnInit {
   }
 
   routeTo(resourceId: number | undefined): void {
-    this.nav.go('/viewfinancialactivitymapping/' + resourceId);
+    this.nav.navigate('/viewfinancialactivitymapping/' + resourceId);
   }
 }

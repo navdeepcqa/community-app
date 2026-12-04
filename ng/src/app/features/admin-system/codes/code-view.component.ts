@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
 import { Code, CodeValue, CodeValueForm, CodesApi } from './codes.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -22,7 +22,7 @@ export class CodeViewComponent implements OnInit {
   /** Route `:id`. */
   @Input() id?: string;
   private readonly api = inject(CodesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly modal = inject(LegacyModalService);
   private readonly deleteCodeTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletecode');
   private readonly deleteCodeValueTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletecodevalue');

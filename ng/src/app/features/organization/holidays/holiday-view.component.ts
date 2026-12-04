@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, input, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { DateFormatPipe } from '../../../shared/pipes';
 import { openConfirm } from '../confirm-modal.component';
@@ -95,7 +95,7 @@ export class HolidayViewComponent implements OnInit {
   private readonly api = inject(HolidaysApi);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly data = signal<Holiday | null>(null);
   readonly pending = computed(() => this.data()?.status?.value === 'Pending for activation');
   readonly active = computed(() => this.data()?.status?.value === 'Active');
@@ -107,14 +107,14 @@ export class HolidayViewComponent implements OnInit {
 
   activate(): void {
     openConfirm(this.modals, 'label.heading.activateholiday', () => this.api.activate(this.holidayId()!), true, this.injector).then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }
 
   remove(): void {
     openConfirm(this.modals, 'label.heading.deleteholiday', () => this.api.delete(this.holidayId()!), true, this.injector).then(
-      () => this.bridge.navigate('holidays'),
+      () => this.nav.go('holidays'),
       () => undefined,
     );
   }

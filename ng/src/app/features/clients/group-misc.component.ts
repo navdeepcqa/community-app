@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, computed,
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiErrorStore } from '../../core/api-errors';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
@@ -17,6 +16,7 @@ import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.direc
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { TypeaheadComponent } from './s5-ui';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -157,7 +157,7 @@ export class AttachMeetingComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId`: set only once the template loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; id: string }>({ entityType: '', id: '' });
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -306,7 +306,7 @@ export class EditMeetingComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId/calendarId`: set only once the calendar loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; groupOrCenterId: string; calendarId: string }>({ entityType: '', groupOrCenterId: '', calendarId: '' });
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -442,7 +442,7 @@ export class EditMeetingDatesComponent implements OnInit {
   /** `scope.entityType/groupOrCenterId/calendarId`: set only once the calendar loads, as in the legacy controller. */
   readonly view = signal<{ entityType: string; groupOrCenterId: string; calendarId: string }>({ entityType: '', groupOrCenterId: '', calendarId: '' });
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly presentmeetingdates = signal<string[]>([]);
   formData: any = {};
@@ -577,7 +577,7 @@ export class AttendanceComponent implements OnInit {
   readonly centerId = input<string | null>(null);
   readonly calendarId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly apiErrors = inject(ApiErrorStore);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
@@ -699,7 +699,7 @@ export class CloseGroupingComponent implements OnInit {
   readonly kind = input.required<string>();
   readonly entityId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly min2000 = MIN_2000;
@@ -778,7 +778,7 @@ export class CloseGroupingComponent implements OnInit {
 export class GroupAddRoleComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly group = signal<any>(null);
   readonly clients = signal<any[]>([]);
@@ -846,7 +846,7 @@ export class AssignStaffComponent implements OnInit {
   readonly id = input.required<string>();
   readonly entityType = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly group = signal<any>(null);
   readonly staffs = signal<any[]>([]);
@@ -974,7 +974,7 @@ export class AssignStaffComponent implements OnInit {
 export class TransferClientsComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly allMembers = signal<any[]>([]);
   readonly selectedMembers = signal<any[]>([]);

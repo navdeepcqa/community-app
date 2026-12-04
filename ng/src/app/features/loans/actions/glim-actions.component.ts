@@ -17,8 +17,10 @@ import {
   NamedOption,
   TrancheRow,
 } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /**
  * Route `#/glimloanaccount/:id/:action/:glimId/:groupId` (S6-R010). Port of glimloanaccountactions.html +
@@ -36,9 +38,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class GlimActionsComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   showpaymentDescriptionField: boolean | undefined;
@@ -492,7 +494,7 @@ export class GlimActionsComponent implements OnInit {
     this.taskPermissionName = permission;
   }
 
-  private toGlimAccount = (): void => this.nav.go('/viewglimaccount/' + this.groupId + '/' + this.id + '/' + this.glimId);
+  private toGlimAccount = (): void => this.nav.navigate('/viewglimaccount/' + this.groupId + '/' + this.id + '/' + this.glimId);
 
   cancel(): void {
     this.toGlimAccount();
@@ -515,7 +517,7 @@ export class GlimActionsComponent implements OnInit {
     const out: TrancheRow[] = [];
     for (const i in this.disbursementDetails) {
       const d = this.disbursementDetails[i];
-      out.push({ id: d.id, principal: d.principal, expectedDisbursementDate: this.fmt.date(d.expectedDisbursementDate, this.fmt.df) as string, loanChargeId: d.loanChargeId });
+      out.push({ id: d.id, principal: d.principal, expectedDisbursementDate: this.fmt.dateOrValue(d.expectedDisbursementDate, this.fmt.dateFormat) as string, loanChargeId: d.loanChargeId });
     }
     return out;
   }
@@ -526,10 +528,10 @@ export class GlimActionsComponent implements OnInit {
     const rf = this.api;
     const a: string = this.action;
     const params: LoanCommandParams = { command: a };
-    const toLoan = (data: CommandResult) => this.nav.go('/viewloanaccount/' + data.loanId);
+    const toLoan = (data: CommandResult) => this.nav.navigate('/viewloanaccount/' + data.loanId);
     if (a == 'recoverguarantee') params.command = 'recoverGuarantees';
     if (a == 'approve') {
-      f.expectedDisbursementDate = this.fmt.date(this.expectedDisbursementDate, this.fmt.df) as string;
+      f.expectedDisbursementDate = this.fmt.dateOrValue(this.expectedDisbursementDate, this.fmt.dateFormat) as string;
       if (this.disbursementDetails != null) f.disbursementData = this.disbursementData();
       if (f.approvedLoanAmount == null) f.approvedLoanAmount = this.showTrancheAmountTotal;
     }
@@ -540,24 +542,24 @@ export class GlimActionsComponent implements OnInit {
       for (let j = 0; j < this.glimAccounts.length; j++) {
         approvalFormData[j] = {
           loanId: this.approvalArray[j].childLoanId,
-          approvedOnDate: this.fmt.date(f['approvedOnDate'], this.fmt.df),
+          approvedOnDate: this.fmt.dateOrValue(f['approvedOnDate'], this.fmt.dateFormat),
           approvedLoanAmount: this.approvalArray[j].approvedLoanAmount,
-          expectedDisbursementDate: this.fmt.date(this.expectedDisbursementDate, this.fmt.df) as string,
-          locale: this.fmt.locale,
-          dateFormat: this.fmt.df,
+          expectedDisbursementDate: this.fmt.dateOrValue(this.expectedDisbursementDate, this.fmt.dateFormat) as string,
+          locale: this.fmt.localeCode,
+          dateFormat: this.fmt.dateFormat,
         };
         f.glimPrincipal += parseFloat(approvalFormData[j].approvedLoanAmount as unknown as string);
       }
-      f.locale = this.fmt.locale;
+      f.locale = this.fmt.localeCode;
       f.approvedLoanAmount = parseFloat(f.glimPrincipal as unknown as string);
       f.approvalFormData = approvalFormData;
       if (this.disbursementDetails != null) f.disbursementData = this.disbursementData();
       if (f.approvedLoanAmount == null) f.approvedLoanAmount = this.showTrancheAmountTotal;
     }
-    if (f[this.modelName!]) f[this.modelName!] = this.fmt.date(f[this.modelName!], this.fmt.df);
+    if (f[this.modelName!]) f[this.modelName!] = this.fmt.dateOrValue(f[this.modelName!], this.fmt.dateFormat);
     if ((a != 'glimApprove' && a != 'undoapproval' && a != 'undodisbursal') || (a as string) === 'paycharge') {
-      f.locale = this.fmt.locale;
-      f.dateFormat = this.fmt.df;
+      f.locale = this.fmt.localeCode;
+      f.dateFormat = this.fmt.dateFormat;
     }
     if (['repayment', 'waiveinterest', 'writeoff', 'close-rescheduled', 'close', 'modifytransaction', 'recoverypayment', 'prepayloan'].includes(a)) {
       if (a == 'modifytransaction') {
@@ -571,43 +573,43 @@ export class GlimActionsComponent implements OnInit {
     } else if (a === 'waivecharge') {
       rf.loanAccountSave({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'waive' }, f).subscribe(toLoan);
     } else if (a === 'paycharge') {
-      f.transactionDate = this.fmt.date(f.transactionDate, this.fmt.df);
+      f.transactionDate = this.fmt.dateOrValue(f.transactionDate, this.fmt.dateFormat);
       rf.loanAccountSave({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'pay' }, f).subscribe(toLoan);
     } else if (a === 'editcharge') {
-      f.dueDate = this.fmt.date(f.dueDate, this.fmt.df);
+      f.dueDate = this.fmt.dateOrValue(f.dueDate, this.fmt.dateFormat);
       rf.loanAccountUpdate({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId }, f).subscribe(toLoan);
     } else if (a === 'editdisbursedate') {
-      f.expectedDisbursementDate = this.fmt.date(f.expectedDisbursementDate, this.fmt.df);
+      f.expectedDisbursementDate = this.fmt.dateOrValue(f.expectedDisbursementDate, this.fmt.dateFormat);
       for (const i in this.disbursementDetails) {
         if (this.disbursementDetails[i].id == this.editedDisbursementId) {
           this.disbursementDetails[i].principal = f.updatedPrincipal;
-          this.disbursementDetails[i].expectedDisbursementDate = this.fmt.date(f.updatedExpectedDisbursementDate, this.fmt.df);
+          this.disbursementDetails[i].expectedDisbursementDate = this.fmt.dateOrValue(f.updatedExpectedDisbursementDate, this.fmt.dateFormat);
         }
       }
-      f.updatedExpectedDisbursementDate = this.fmt.date(f.updatedExpectedDisbursementDate, this.fmt.df);
-      f.expectedDisbursementDate = this.fmt.date(this.expectedDisbursementDate, this.fmt.df) as string;
+      f.updatedExpectedDisbursementDate = this.fmt.dateOrValue(f.updatedExpectedDisbursementDate, this.fmt.dateFormat);
+      f.expectedDisbursementDate = this.fmt.dateOrValue(this.expectedDisbursementDate, this.fmt.dateFormat) as string;
       f.disbursementData = this.disbursementData();
       rf.editDisbursement({ loanId: this.id, disbursementId: this.disbursementId }, f).subscribe(toLoan);
     } else if (a === 'adddisbursedetails' || a === 'deletedisbursedetails') {
       f.disbursementData = this.disbursementData();
-      f.expectedDisbursementDate = this.fmt.date(this.expectedDisbursementDate, this.fmt.df) as string;
+      f.expectedDisbursementDate = this.fmt.dateOrValue(this.expectedDisbursementDate, this.fmt.dateFormat) as string;
       rf.editDisbursements({ loanId: this.id }, f).subscribe(toLoan);
     } else if (a == 'Approve') {
       // unreachable branch of the legacy controller (actions are lower case): prepares the body, sends nothing
-      f.expectedDisbursementDate = this.fmt.date(this.expectedDisbursementDate, this.fmt.df) as string;
+      f.expectedDisbursementDate = this.fmt.dateOrValue(this.expectedDisbursementDate, this.fmt.dateFormat) as string;
     } else if (a == 'glimApprove') {
       rf.glimCommand({ glimId: this.glimId, command: 'approve' }, f).subscribe(this.toGlimAccount);
     } else if (a == 'glimDisburse') {
       rf.glimCommand({ glimId: this.glimId, command: 'disburse' }, f).subscribe(this.toGlimAccount);
     } else if (a == 'undoapproval' || a == 'undodisbursal') {
-      rf.glimCommand({ glimId: this.glimId, command: a }, f).subscribe(() => this.nav.go('/viewloanaccount/' + this.id));
+      rf.glimCommand({ glimId: this.glimId, command: a }, f).subscribe(() => this.nav.navigate('/viewloanaccount/' + this.id));
     } else if (a == 'glimrepayment') {
       f.formDataArray = this.repaymentArray.map((r) => ({
         paymentTypeId: f.paymentTypeId,
         transactionAmount: r.transactionAmount,
         transactionDate: f['transactionDate'],
-        locale: this.fmt.locale,
-        dateFormat: this.fmt.df,
+        locale: this.fmt.localeCode,
+        dateFormat: this.fmt.dateFormat,
         loanId: r.childLoanId,
       }));
       rf.glimCommand({ glimId: this.glimId, command: 'glimrepayment' }, f).subscribe(this.toGlimAccount);
@@ -620,9 +622,9 @@ export class GlimActionsComponent implements OnInit {
   onDateChange(): void {
     if (this.processDate) {
       const params = {
-        locale: this.fmt.locale,
-        dateFormat: this.fmt.df,
-        transactionDate: this.fmt.date(this.formData.transactionDate, this.fmt.df),
+        locale: this.fmt.localeCode,
+        dateFormat: this.fmt.dateFormat,
+        transactionDate: this.fmt.dateOrValue(this.formData.transactionDate, this.fmt.dateFormat),
         loanId: this.id,
         command: 'prepayLoan',
       };

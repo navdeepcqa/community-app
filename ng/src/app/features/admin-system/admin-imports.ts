@@ -7,10 +7,10 @@ import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
-import { NGJS_PIPES } from '../../shared/ngjs-pipes';
+import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe } from '../../shared/pipes';
-import { MaxLengthValidatorDirective } from './support/max-length.directive';
+import { MaxLengthValidatorDirective } from '../../shared/max-length.directive';
 
 /** Template building blocks of the Admin & System screens (template-driven forms, shared directives and pipes). */
 export const ADMIN_IMPORTS = [
@@ -37,6 +37,6 @@ export const ADMIN_IMPORTS = [
   DateFormatPipe,
   DotRemovePipe,
   PrettifyDataTableColumnPipe,
-  ...NGJS_PIPES,
+  ...FORMAT_PIPES,
   MaxLengthValidatorDirective,
 ];

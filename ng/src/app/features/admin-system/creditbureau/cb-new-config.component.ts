@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { CreditBureau, CreditBureauApi } from './creditbureau.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /**
  * Route `#/externalservicesCB/CreditBureau/newconfiguration/` (S3-R058). Port of
@@ -21,7 +21,7 @@ import { CreditBureau, CreditBureauApi } from './creditbureau.api';
 export class CbNewConfigComponent implements OnInit {
   @Input() creditbureauId?: string;
   private readonly api = inject(CreditBureauApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   bureauId: string | undefined;
   formdata: { configkey?: string; value?: string; description?: string } = {};

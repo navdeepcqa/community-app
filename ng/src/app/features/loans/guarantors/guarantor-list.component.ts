@@ -3,8 +3,8 @@ import { LegacyModalService } from '../../admin-system/legacy-modal';
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { DialogContext, Guarantor, LoanAccount } from '../loans.models';
-import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/listguarantors/:id` (S6-R026). Port of list_guarantor.html + ListGuarantorController.js. */
 @Component({
@@ -17,7 +17,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class GuarantorListComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;

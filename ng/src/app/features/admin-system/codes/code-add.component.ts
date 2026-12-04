@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { CodesApi } from './codes.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/addcode` (S3-R021). Port of views/system/addcode.html + AddCodeController.js. */
 @Component({
@@ -14,7 +14,7 @@ import { CodesApi } from './codes.api';
 })
 export class CodeAddComponent {
   private readonly api = inject(CodesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   formData: { name?: string } = {};
   errorDetails: unknown[] | undefined = undefined;
 

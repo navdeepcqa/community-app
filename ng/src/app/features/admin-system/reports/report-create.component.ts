@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { Report, ReportForm, ReportParameter, ReportsApi } from './reports.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/createreport` (S3-R035). Port of views/system/createreport.html + CreateReportController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { Report, ReportForm, ReportParameter, ReportsApi } from './reports.api';
 })
 export class ReportCreateComponent implements OnInit {
   private readonly api = inject(ReportsApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   formData: ReportForm = {};
   reportParameters: ReportParameter[] = [];

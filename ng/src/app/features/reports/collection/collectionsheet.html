@@ -36,7 +36,7 @@
 				        <label class="control-label col-sm-2">{{ ('label.input.staff') | translate }}<span class="required">*</span></label>
 
 				        <div class="col-sm-3">
-				            <select chosen="loanOfficers" [mifosChosen]="loanOfficers" id="loanOfficerId" name="loanOfficer" class="form-control" required ng-model="loanOfficerId" [ngModel]="(loanOfficerId) ?? null" (ngModelChange)="loanOfficerId = $event; loanOfficerSelected(loanOfficerId)" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectloanofficer') | translate }}</option><option *ngFor="let loanOfficer of (loanOfficers) | ngjs:'filter':'true'" [ngValue]="loanOfficer?.id">{{ loanOfficer?.displayName }}</option>
+				            <select chosen="loanOfficers" [mifosChosen]="loanOfficers" id="loanOfficerId" name="loanOfficer" class="form-control" required ng-model="loanOfficerId" [ngModel]="(loanOfficerId) ?? null" (ngModelChange)="loanOfficerId = $event; loanOfficerSelected(loanOfficerId)" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectloanofficer') | translate }}</option><option *ngFor="let loanOfficer of (loanOfficers) | fmtFilter:'true'" [ngValue]="loanOfficer?.id">{{ loanOfficer?.displayName }}</option>
 				                
 				            </select>
 				        </div>
@@ -193,7 +193,7 @@
 				    </strong>
 
 				    <div *ngFor="let loanDueTotalCollection of totalDueCollection; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="templatekeys" style="background-color:#8585FF!important">
-				        {{ (loanDueTotalCollection?.dueAmount) | ngjs:'number' }}&nbsp;&nbsp;
+				        {{ (loanDueTotalCollection?.dueAmount) | fmtNumber }}&nbsp;&nbsp;
 				        {{ loanDueTotalCollection?.currencySymbol }}
 				    </div>
 				</div>

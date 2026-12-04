@@ -12,7 +12,7 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isPortfolio; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | fmtFilter:isPortfolio; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a ngbTooltip="{{ mixtaxonomy?.description }}" placement="right"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>
@@ -26,7 +26,7 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isBalanceSheet; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | fmtFilter:isBalanceSheet; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a ngbTooltip="{{ mixtaxonomy?.description }}" placement="right"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>
@@ -39,7 +39,7 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isIncome; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | fmtFilter:isIncome; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a placement="right" ngbTooltip="{{ mixtaxonomy?.description }}"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>
@@ -52,7 +52,7 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isExpense; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | fmtFilter:isExpense; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a ngbTooltip="{{ mixtaxonomy?.description }}" placement="right"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>

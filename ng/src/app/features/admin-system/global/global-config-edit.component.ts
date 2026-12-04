@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { GlobalConfigApi } from './global.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/configurations/:configId/editconfig` (S3-R042). Port of views/administration/editGlobalConfiguration.html + EditConfigurationController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { GlobalConfigApi } from './global.api';
 export class GlobalConfigEditComponent implements OnInit {
   @Input() configId?: string;
   private readonly api = inject(GlobalConfigApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   formData: { value?: number; stringValue?: string } = {};
   errorDetails: unknown[] | undefined = undefined;
 

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject,
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { AuditApi, AuditEntry, commandRows } from '../audit/audit.api';
 import { LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
+import { NavigationService } from '../../../core/navigation.service';
 
 type ActionDialog = Record<string, () => void>;
 
@@ -19,7 +19,7 @@ export class CheckerInboxViewComponent implements OnInit {
   /** Route `:id` (`$routeParams.id`). */
   @Input() id?: string;
   private readonly api = inject(AuditApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly modal = inject(LegacyModalService);
   private readonly approveTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_approve');
   private readonly rejectTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_reject');

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { injectFilterMemory } from '../support/shell-context';
 import { Datatable, DatatablesApi } from './datatables.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { injectFilterMemory } from '../../../core/search-criteria.service';
 
 /** Route `#/datatables` (S3-R014). Port of views/system/datatables.html + DataTableController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { Datatable, DatatablesApi } from './datatables.api';
 })
 export class DatatableListComponent implements OnInit {
   private readonly api = inject(DatatablesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly memory = injectFilterMemory('datatables');
   datatables: Datatable[] = [];
   filterText = '';

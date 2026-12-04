@@ -27,7 +27,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let template of templates | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <tr *ngFor="let template of templates | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                     <td class="pointer" (click)="routeTo(template.id)">{{ template?.entity }}</td>
                     <td class="pointer" (click)="routeTo(template.id)">{{ template?.type }}</td>
                     <td class="pointer" (click)="routeTo(template.id)">{{ template?.name }}</td>

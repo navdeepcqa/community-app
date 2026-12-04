@@ -362,7 +362,7 @@
                     </tr>
                     <tr *ngFor="let rate of rates; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                       <td>{{ rate?.name }}</td>
-                      <td>{{ (rate?.percentage) | ngjs:'number' }}</td>
+                      <td>{{ (rate?.percentage) | fmtNumber }}</td>
                       <td></td>
                       <td><a (click)="deleteRate($index); null"><i class="fa fa-times icon-white"></i></a>
                       </td>
@@ -920,7 +920,7 @@
             <hr>
             <div class="form-group">
                 <div class="col-sm-3">
-                    <select id="chargeId" class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':filterCharges(formData?.currencyCode, formData?.multiDisburseLoan)" [ngValue]="charge?.id">{{ charge?.name }}</option>
+                    <select id="chargeId" class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | fmtFilter:filterCharges(formData?.currencyCode, formData?.multiDisburseLoan)" [ngValue]="charge?.id">{{ charge?.name }}</option>
                         
                     </select>
                 </div>
@@ -961,7 +961,7 @@
             <hr>
             <div class="form-group">
                 <div class="col-sm-3">
-                    <select id="penalityId" class="form-control" ng-model="penalityId" [ngModel]="(penalityId) ?? null" (ngModelChange)="penalityId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoverduecharge') | translate }}</option><option *ngFor="let penality of (overduecharges) | ngjs:'filter':formData?.currencyCode" [ngValue]="penality?.id">{{ penality?.name }}</option>
+                    <select id="penalityId" class="form-control" ng-model="penalityId" [ngModel]="(penalityId) ?? null" (ngModelChange)="penalityId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoverduecharge') | translate }}</option><option *ngFor="let penality of (overduecharges) | fmtFilter:formData?.currencyCode" [ngValue]="penality?.id">{{ penality?.name }}</option>
                         
                     </select>
                 </div>
@@ -1267,11 +1267,11 @@
                 </tr>
                 <tr [class.ng-hide]="!(date?.first)">
                     <td>{{ ('label.heading.startdate') | translate }}:</td>
-                    <td colspan="3">{{ (date?.first) | ngjs:'DateFormat' }}</td>
+                    <td colspan="3">{{ (date?.first) | userDate }}</td>
                 </tr>
                 <tr [class.ng-hide]="!(date?.second)">
                     <td>{{ ('label.heading.closedate') | translate }}:</td>
-                    <td colspan="3">{{ (date?.second) | ngjs:'DateFormat' }}</td>
+                    <td colspan="3">{{ (date?.second) | userDate }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.includeborrowercycle') | translate }} :</td>
@@ -1311,8 +1311,8 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.principal') | translate }}:</td>
-                    <td colspan="3">{{ (loanproduct?.principal) | ngjs:'number' }}&nbsp;&nbsp;&nbsp;( Min:{{ (loanproduct?.minPrincipal) | ngjs:'number' }}&nbsp;, Max
-                        :{{ (loanproduct?.maxPrincipal) | ngjs:'number' }} )
+                    <td colspan="3">{{ (loanproduct?.principal) | fmtNumber }}&nbsp;&nbsp;&nbsp;( Min:{{ (loanproduct?.minPrincipal) | fmtNumber }}&nbsp;, Max
+                        :{{ (loanproduct?.maxPrincipal) | fmtNumber }} )
                     </td>
                 </tr>
                 <tr>
@@ -1327,8 +1327,8 @@
                 </tr>
                 <tr [class.ng-hide]="!(!loanproduct?.isLinkedToFloatingInterestRates)">
                     <td>{{ ('label.heading.nominalinterestrate') | translate }}:</td>
-                    <td colspan="3">{{ (loanproduct?.interestRatePerPeriod) | ngjs:'number' }}&nbsp;&nbsp;&nbsp;(
-                        Min:{{ (loanproduct?.minInterestRatePerPeriod) | ngjs:'number' }}&nbsp;, Max:{{ (loanproduct?.maxInterestRatePerPeriod) | ngjs:'number' }})&nbsp;&nbsp;{{ loanproduct?.interestRateFrequencyOption?.value }}
+                    <td colspan="3">{{ (loanproduct?.interestRatePerPeriod) | fmtNumber }}&nbsp;&nbsp;&nbsp;(
+                        Min:{{ (loanproduct?.minInterestRatePerPeriod) | fmtNumber }}&nbsp;, Max:{{ (loanproduct?.maxInterestRatePerPeriod) | fmtNumber }})&nbsp;&nbsp;{{ loanproduct?.interestRateFrequencyOption?.value }}
                     </td>
                 </tr>
                 <tr [class.ng-hide]="!(loanproduct?.isLinkedToFloatingInterestRates)">
@@ -1429,7 +1429,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.arrearstolerance') | translate }}</td>
-                    <td colspan="3">{{ (loanproduct?.inArrearsTolerance) | ngjs:'number' }}</td>
+                    <td colspan="3">{{ (loanproduct?.inArrearsTolerance) | fmtNumber }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.repaymentstrategy') | translate }}</td>
@@ -1453,7 +1453,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.input.loan.account.moves.out.of.npa.only.on.arrears.completion') | translate }}</td>
-                    <td colspan="3">{{ (loanproduct?.accountMovesOutOfNPAOnlyOnArrearsCompletion) | ngjs:'YesOrNo' }}</td>
+                    <td colspan="3">{{ (loanproduct?.accountMovesOutOfNPAOnlyOnArrearsCompletion) | yesOrNo }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.input.daysinyears') | translate }}</td>
@@ -1469,7 +1469,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.input.candefineinstallmentamount') | translate }}</td>
-                    <td colspan="3">{{ (loanproduct?.canDefineInstallmentAmount) | ngjs:'YesOrNo' }}</td>
+                    <td colspan="3">{{ (loanproduct?.canDefineInstallmentAmount) | yesOrNo }}</td>
                 </tr>
 
                 <tr [class.ng-hide]="!(loanproduct?.allowVariableInstallments)">
@@ -1479,7 +1479,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.input.canUseForTopup') | translate }}</td>
-                    <td colspan="3">{{ (loanproduct?.canUseForTopup) | ngjs:'YesOrNo' }}</td>
+                    <td colspan="3">{{ (loanproduct?.canUseForTopup) | yesOrNo }}</td>
                 </tr>
 
                 <tr>
@@ -1490,7 +1490,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.input.recalculateinterest') | translate }}</td>
-                    <td colspan="3">{{ (loanproduct?.isInterestRecalculationEnabled) | ngjs:'YesOrNo' }}</td>
+                    <td colspan="3">{{ (loanproduct?.isInterestRecalculationEnabled) | yesOrNo }}</td>
                 </tr>
 
                 <tr [class.ng-hide]="!(loanproduct?.isInterestRecalculationEnabled)">
@@ -1545,7 +1545,7 @@
 
                 <tr [class.ng-hide]="!(loanproduct?.isInterestRecalculationEnabled)">
                     <td>{{ ('label.input.arrearsbasedonoriginalschedule') | translate }}</td>
-                    <td colspan="3">{{ (loanproduct?.isArrearsBasedOnOriginalSchedule) | ngjs:'YesOrNo' }}</td>
+                    <td colspan="3">{{ (loanproduct?.isArrearsBasedOnOriginalSchedule) | yesOrNo }}</td>
                 </tr>
 
                 <tr>
@@ -1556,7 +1556,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.input.holdguaranteefunds') | translate }}</td>
-                    <td colspan="3">{{ (loanproduct?.holdGuaranteeFunds) | ngjs:'YesOrNo' }}</td>
+                    <td colspan="3">{{ (loanproduct?.holdGuaranteeFunds) | yesOrNo }}</td>
                 </tr>
                 <tr [class.ng-hide]="!(loanproduct?.holdGuaranteeFunds)">
                     <td>{{ ('label.input.mandatory.guarantee') | translate }}</td>
@@ -1643,7 +1643,7 @@
                 <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="charge?.penalty">
                     <td>{{ charge?.name }}</td>
                     <td>{{ charge?.chargeCalculationType?.value }}</td>
-                    <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+                    <td>{{ (charge?.amount) | fmtNumber }}</td>
                     <td>{{ charge?.chargeTimeType?.value }}</td>
                 </tr>
                 <tr>
@@ -1661,7 +1661,7 @@
                 <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(charge?.penalty)">
                     <td>{{ charge?.name }}</td>
                     <td>{{ charge?.chargeCalculationType?.value }}</td>
-                    <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+                    <td>{{ (charge?.amount) | fmtNumber }}</td>
                     <td>{{ charge?.chargeTimeType?.value }}</td>
                 </tr>
                 <tr>

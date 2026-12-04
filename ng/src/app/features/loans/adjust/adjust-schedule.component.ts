@@ -3,8 +3,10 @@ import { LegacyModalService } from '../../admin-system/legacy-modal';
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { CommandResult, DialogContext, InstallmentChange, LoanAccount, LoanSchedule, SchedulePeriod } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/adjustrepaymentschedule/:accountId` (S6-R008). Port of AdjustRepaymentSchdule.html + AdjustRepaymentSchedule.js. */
 @Component({
@@ -19,9 +21,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class AdjustRepaymentScheduleComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() accountId?: string;
@@ -62,7 +64,7 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
             p.originalDueDate = p.dueDate;
             p.oroginalPrincipalDue = p.principalDue;
             p.originaltotalInstallmentAmountForPeriod = p.totalInstallmentAmountForPeriod;
-            p.formattedDueDate = this.fmt.date(p.dueDate, this.fmt.df) as string;
+            p.formattedDueDate = this.fmt.dateOrValue(p.dueDate, this.fmt.dateFormat) as string;
             i++;
           } else {
             periods.splice(i, 1);
@@ -129,7 +131,7 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
                   tempDate.setDate(numberOfDays(tempDate.getFullYear(), tempDate.getMonth() + 1, uiday));
                 }
                 p.dueDate = new Date(tempDate);
-                p.formattedDueDate = this.fmt.date(p.dueDate, this.fmt.df) as string;
+                p.formattedDueDate = this.fmt.dateOrValue(p.dueDate, this.fmt.dateFormat) as string;
               }
             }
           }
@@ -148,7 +150,7 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
   deleteInstallment(index: number): void {
     const periods = this.loandetails!.repaymentSchedule.periods;
     if (periods[index].period) {
-      this.deletedinstallments.push({ dueDate: this.fmt.date(periods[index].dueDate, this.fmt.df) as string });
+      this.deletedinstallments.push({ dueDate: this.fmt.dateOrValue(periods[index].dueDate, this.fmt.dateFormat) as string });
     } else {
       const i = this.newinstallments.indexOf(periods[index]);
       if (i >= 0) {
@@ -160,7 +162,7 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
 
   private getNewInstallments(): InstallmentChange[] {
     return this.newinstallments.map((n) => {
-      const t: InstallmentChange = { dueDate: this.fmt.date(n.dueDate, this.fmt.df) as string };
+      const t: InstallmentChange = { dueDate: this.fmt.dateOrValue(n.dueDate, this.fmt.dateFormat) as string };
       if (this.enablePrincipal) t.principal = n.principalDue;
       if (this.enableInstallment) t.installmentAmount = n.totalInstallmentAmountForPeriod;
       return t;
@@ -192,10 +194,10 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
       if (dateModified || principalModified || installmentModified) {
         const modifiedInstallment: InstallmentChange = {};
         this.modifiedinstallments.push({});
-        modifiedInstallment.dueDate = this.fmt.date(p.originalDueDate, this.fmt.df);
+        modifiedInstallment.dueDate = this.fmt.dateOrValue(p.originalDueDate, this.fmt.dateFormat);
         this.modifiedinstallments[modifiedIndex].dueDate = p.originalDueDate;
         if (dateModified) {
-          modifiedInstallment.modifiedDueDate = this.fmt.date(p.dueDate, this.fmt.df) as string;
+          modifiedInstallment.modifiedDueDate = this.fmt.dateOrValue(p.dueDate, this.fmt.dateFormat) as string;
           this.modifiedinstallments[modifiedIndex].modifiedDueDate = p.dueDate as Date;
         }
         if (this.enablePrincipal && principalModified) {
@@ -239,8 +241,8 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
     if (!ex.modifiedinstallments && !ex.newinstallments && !ex.deletedinstallments) {
       return undefined;
     }
-    this.formData.locale = this.fmt.locale;
-    this.formData.dateFormat = this.fmt.df;
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.api.scheduleCommand('calculateLoanSchedule', { loanId: this.accountId }, this.formData).subscribe((schedule) => {
       const data = schedule as LoanSchedule & { periods: SchedulePeriod[] };
       for (const i in data.periods) {
@@ -269,7 +271,7 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
           vp.oroginalPrincipalDue = vp.principalDue;
           vp.originaltotalInstallmentAmountForPeriod = vp.totalInstallmentAmountForPeriod;
         }
-        vp.formattedDueDate = this.fmt.date(vp.dueDate, this.fmt.df) as string;
+        vp.formattedDueDate = this.fmt.dateOrValue(vp.dueDate, this.fmt.dateFormat) as string;
       }
       this.loandetails!.repaymentSchedule = data;
     });
@@ -277,11 +279,11 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale;
-    this.formData.dateFormat = this.fmt.df;
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.exceptions = this.constructRequestData();
     this.api.scheduleCommand<CommandResult>('addVariations', { loanId: this.accountId }, this.formData).subscribe((data) => {
-      this.nav.go('/viewloanaccount/' + data.loanId);
+      this.nav.navigate('/viewloanaccount/' + data.loanId);
     });
   }
 }

@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angu
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { LoanSchedule } from '../loans.models';
-import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/loans/:loanId/previewloanrepaymentschedule/:requestId` (S6-R032). Port of previewloanrepaymentschedule.html + PreviewLoanRepaymentScheduleController.js. */
 @Component({
@@ -16,7 +16,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class ReschedulePreviewComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
@@ -28,15 +28,15 @@ export class ReschedulePreviewComponent implements OnInit {
   }
 
   reject(): void {
-    this.nav.go('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
+    this.nav.navigate('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
   }
 
   approve(): void {
-    this.nav.go('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
+    this.nav.navigate('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
   }
 
   back(): void {
-    this.nav.go('/loans/' + this.loanId + '/viewreschedulerequest/' + this.requestId);
+    this.nav.navigate('/loans/' + this.loanId + '/viewreschedulerequest/' + this.requestId);
   }
 
   submit(): void {

@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import { LoanCollateralDetails, NamedOption } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/loan/:loanId/editcollateral/:id` (S6-R018). Port of editloancollateral.html + EditLoanCollateralController.js. */
 @Component({
@@ -15,9 +17,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanCollateralEditComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
@@ -41,7 +43,7 @@ export class LoanCollateralEditComponent implements OnInit {
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.loanId);
+    this.nav.navigate('/viewloanaccount/' + this.loanId);
   }
 
   submit(): void {
@@ -49,9 +51,9 @@ export class LoanCollateralEditComponent implements OnInit {
       // baseline: `this.formData.locale = …` on an undefined formData throws, nothing is sent
       throw new TypeError("Cannot set properties of undefined (setting 'locale')");
     }
-    this.formData.locale = this.fmt.locale;
+    this.formData.locale = this.fmt.localeCode;
     this.api.loanPut({ resourceType: 'collaterals', resourceId: this.id, loanId: this.loanId }, this.formData).subscribe((data) => {
-      this.nav.go('/viewloanaccount/' + data.loanId);
+      this.nav.navigate('/viewloanaccount/' + data.loanId);
     });
   }
 }

@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CommandResult, CurrencyOption, EnumOption, Id, NamedOption, apiUrl, seg } from '../common/product-http';
+import { CurrencyOption, EnumOption, Id, NamedOption, seg } from '../common/product-http';
+import { CommandResult, apiPath } from '../../../core/api-url';
 
 export interface IncomeOrLiabilityAccountOptions {
   incomeAccountOptions?: NamedOption[];
@@ -103,16 +104,16 @@ export class ChargesApi {
   private readonly http = inject(HttpClient);
 
   getAll(): Observable<Charge[]> {
-    return this.http.get<Charge[]>(apiUrl('/charges'));
+    return this.http.get<Charge[]>(apiPath('/charges'));
   }
 
   get(id: Id, template = false): Observable<Charge> {
-    return this.http.get<Charge>(apiUrl('/charges' + seg(id), template ? { template: true } : {}));
+    return this.http.get<Charge>(apiPath('/charges' + seg(id), template ? { template: true } : {}));
   }
 
   template(): Observable<ChargeTemplate> {
     return this.http.get<ChargeTemplate>(
-      apiUrl('/charges/template', {
+      apiPath('/charges/template', {
         get: { method: 'GET', params: {}, isArray: true },
         getChargeTemplates: { method: 'GET', params: {} },
       }),
@@ -120,24 +121,24 @@ export class ChargesApi {
   }
 
   create(body: ChargeForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/charges'), body);
+    return this.http.post<CommandResult>(apiPath('/charges'), body);
   }
 
   update(id: Id, body: ChargeForm): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/charges' + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/charges' + seg(id)), body);
   }
 
   delete(id: Id): Observable<CommandResult> {
-    return this.http.delete<CommandResult>(apiUrl('/charges' + seg(id)));
+    return this.http.delete<CommandResult>(apiPath('/charges' + seg(id)));
   }
 
   paymentTypes(): Observable<PaymentType[]> {
-    return this.http.get<PaymentType[]>(apiUrl('/paymenttypes'));
+    return this.http.get<PaymentType[]>(apiPath('/paymenttypes'));
   }
 
   /** `loanProductResource.get({resourceType: 'template'})`: repayment frequency options for the restart frequency. */
   loanProductTemplate(): Observable<RepaymentFrequencyTemplate> {
-    return this.http.get<RepaymentFrequencyTemplate>(apiUrl('/loanproducts/template'));
+    return this.http.get<RepaymentFrequencyTemplate>(apiPath('/loanproducts/template'));
   }
 }
 

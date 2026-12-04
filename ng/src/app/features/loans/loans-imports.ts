@@ -10,7 +10,7 @@ import { LateValidateDirective } from '../../shared/late-validate.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
-import { NGJS_PIPES, NgjsPipe } from '../../shared/ngjs-pipes';
+import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe, StatusLookupPipe } from '../../shared/pipes';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
@@ -49,7 +49,7 @@ export const LOANS_IMPORTS = [
   DateFormatPipe,
   DotRemovePipe,
   PrettifyDataTableColumnPipe,
-  ...NGJS_PIPES,
+  ...FORMAT_PIPES,
   // AngularJS option values (number:1, string:x, '' placeholder): existing ContextQA cases pick options by value
   ...LEGACY_SELECT,
   // AngularJS ng-options "unknown" option (value `?`) while the model matches no option
@@ -58,7 +58,6 @@ export const LOANS_IMPORTS = [
   TabDirective,
   CollapseDirective,
   StatusLookupPipe,
-  NgjsPipe,
   NumberFormatDirective,
   NgTrimDirective,
   LateValidateDirective,

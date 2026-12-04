@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiService } from '../../core/api.service';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { PaginationComponent } from '../../shared/pagination.component';
 
@@ -68,7 +68,7 @@ export const NOTIFICATIONS_PER_PAGE = 15;
 })
 export class NotificationsComponent implements OnInit {
   private readonly api = inject(ApiService);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly storage = inject(LocalStorageService);
 
   readonly perPage = NOTIFICATIONS_PER_PAGE;
@@ -106,6 +106,6 @@ export class NotificationsComponent implements OnInit {
     if (!url) {
       return;
     }
-    this.bridge.navigate(url + n.objectId);
+    this.nav.go(url + n.objectId);
   }
 }

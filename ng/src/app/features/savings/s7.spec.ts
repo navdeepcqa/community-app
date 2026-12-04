@@ -4,7 +4,7 @@ import { describe, expect, it, beforeEach } from 'vitest';
 import { PermissionService } from '../../core/permission.service';
 import { S7_DEAD_ROUTES, S7_ROUTES, S7_SCREENS } from './s7-routes';
 import { TabDirective, TabsetComponent } from './legacy-tabs';
-import { DropdownDirective, DropdownToggleDirective } from './legacy-dropdown';
+import { DropdownDirective, DropdownToggleDirective } from '../../shared/dropdown.directive';
 import { CollapseDirective, TypeaheadDirective, ngjsFilterMatch } from './legacy-widgets';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';

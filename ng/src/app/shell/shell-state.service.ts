@@ -1,5 +1,6 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { LocalStorageService } from '../core/local-storage.service';
+import { LANGS, Lang, SEARCH_SCOPES, SearchScope, ShellSession, UiConfig } from './shell-models';
 
 /**
  * The session/UI state MainController kept on its scope (S11: typed, outside any scope). Screens read it directly
@@ -21,8 +22,28 @@ export class ShellState {
   activity = '';
   activityQueue: string[] = [];
 
-  readonly version = signal<string | undefined>(undefined);
-  readonly releasedate = signal<string | undefined>(undefined);
+  /** `{}` when signed out, `{user}` when signed in (undefined before the session is restored). */
+  currentSession: ShellSession | undefined;
+  /** Sign-in answered "password expired": the reset form shows. */
+  resetPassword = false;
+  /** The user id of an expired-password sign-in (used by the reset form). */
+  loggedInUserId: number | undefined;
+  authenticationFailed = false;
+
+  readonly langs: Lang[] = LANGS;
+  optlang: Lang = LANGS[0];
+
+  /** scripts/config/UIconfig.json (white-label options, hidden fields). */
+  response: UiConfig | undefined;
+
+  readonly searchScopes: SearchScope[] = SEARCH_SCOPES;
+  currentScope: SearchScope = SEARCH_SCOPES[0];
+  /** The top-bar search text (`search.query`). */
+  searchQuery: string | null | undefined;
+
+  readonly leftnav = false;
+  version: string | undefined;
+  releasedate: string | undefined;
 
   constructor() {
     this.loadSC();

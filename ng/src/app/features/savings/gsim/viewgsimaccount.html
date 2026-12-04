@@ -1,9 +1,9 @@
 <div class="content-container">
     <div>
         <ul class="breadcrumb">
-            <li [class.ng-hide]="!(s.groupLevel == 1)"><a href="#/viewcenter/{{ s.savingaccountdetails?.groupId }}">{{ s.savingaccountdetails?.groupName }}</a>
-            </li><li [class.ng-hide]="!(s.groupLevel == 2)"><a href="#/viewgroup/{{ s.savingaccountdetails?.groupId }}">{{ s.savingaccountdetails?.groupName }}</a>
-            </li><li class="active">{{ s.savingaccountdetails?.savingsProductName }}({{ s.gsimAccountNumber }})</li>
+            <li [class.ng-hide]="!(groupLevel == 1)"><a href="#/viewcenter/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
+            </li><li [class.ng-hide]="!(groupLevel == 2)"><a href="#/viewgroup/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
+            </li><li class="active">{{ savingaccountdetails?.savingsProductName }}({{ gsimAccountNumber }})</li>
         </ul>
     </div>
 
@@ -14,8 +14,8 @@
             <div class="span gray-head" style="margin-left:0%;">
                 <div class="col-xs-1"></div>
                 <span style="...">
-                        <strong><i [class.ng-hide]="!(s.savingaccountdetails?.subStatus?.id==0)" class="fa fa-stop {{ (s.savingaccountdetails?.status?.code) | ngjs:'StatusLookup' }}"></i>
-                            <i [class.ng-hide]="s.savingaccountdetails?.subStatus?.id==0" class="fa fa-stop {{ (s.savingaccountdetails?.status?.code+s.savingaccountdetails?.subStatus?.value) | ngjs:'StatusLookup' }}"></i>&nbsp;{{ s.savingaccountdetails?.savingsProductName }}(#{{ s.groupAccounts?.accountNumber }})
+                        <strong><i [class.ng-hide]="!(savingaccountdetails?.subStatus?.id==0)" class="fa fa-stop {{ (savingaccountdetails?.status?.code) | ngjs:'StatusLookup' }}"></i>
+                            <i [class.ng-hide]="savingaccountdetails?.subStatus?.id==0" class="fa fa-stop {{ ($any(savingaccountdetails?.status?.code)+savingaccountdetails?.subStatus?.value) | ngjs:'StatusLookup' }}"></i>&nbsp;{{ savingaccountdetails?.savingsProductName }}(#{{ groupAccounts?.accountNumber }})
                         </strong>
                  </span>
                 <br>
@@ -25,17 +25,17 @@
             <div class="col-sm-12 col-md-12 primarydiv">
                 <div class="pull-right btn-group">
 
-                    <a *ngFor="let button of s.buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="s.clickEvent?.(button.name.replace('button.',''), s.savingaccountdetails.id); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
+                    <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails.id); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
 
 
-                    <span [class.ng-hide]="!(s.buttons?.options)" uib-dropdown class="btn-group dropdown">
+                    <span [class.ng-hide]="!(buttons?.options)" uib-dropdown class="btn-group dropdown">
                           <a uib-dropdown-toggle class="btn btn-primary">
                               {{ ('label.button.more') | translate }}
                               <span class="caret"></span>
                           </a>
                           <ul class="dropdown dropdown-menu dropdown-menu-right">
-                              <li *ngFor="let button of s.buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
-                                  <a (click)="s.clickEvent?.(button.name.replace('button.',''), s.savingaccountdetails.id); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
+                              <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
+                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails.id); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
                               </li>
                           </ul>
                       </span>
@@ -50,7 +50,7 @@
             <div class="col-sm-1"></div>
             <div class="row client">
                 <div class="col-sm-9 col-md-9 ">
-                    <div [class.ng-hide]="!(s.groupAccounts?.childGSIMAccounts)">
+                    <div [class.ng-hide]="!(groupAccounts?.childGSIMAccounts)">
 
                         <div class="span gray-head">
                                     <span class="boldlabel">
@@ -69,14 +69,14 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr *ngFor="let savingaccount of (s.groupAccounts?.childGSIMAccounts) | ngjs:'orderBy':'productName':s.reverse | ngjs:'filter':s.isSavingNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                                <td class="pointer" (click)="s.routeToSaving?.(savingaccount.id, savingaccount.depositType.code); null"> {{ savingaccount?.displayName }}</td>
-                                <td class="pointer" (click)="s.routeToSaving?.(savingaccount.id, savingaccount.depositType.code); null">
+                            <tr *ngFor="let savingaccount of (groupAccounts?.childGSIMAccounts) | ngjs:'orderBy':'productName':reverse | ngjs:'filter':isSavingNotClosed; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                                <td class="pointer" (click)="routeToSaving(savingaccount.id, savingaccount.depositType.code); null"> {{ savingaccount?.displayName }}</td>
+                                <td class="pointer" (click)="routeToSaving(savingaccount.id, savingaccount.depositType.code); null">
                                     <i placement="right" ngbTooltip="{{ savingaccount?.status?.value }}" class="fa fa-stop {{ (savingaccount?.status?.code) | ngjs:'StatusLookup' }}"></i>
                                     {{ savingaccount?.accountNo }}
                                 </td>
-                                <td class="pointer" (click)="s.routeToSaving?.(savingaccount.id); null">{{ savingaccount?.productName }}</td>
-                                <td class="pointer" (click)="s.routeToSaving?.(savingaccount.id); null">{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
+                                <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ savingaccount?.productName }}</td>
+                                <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
                                 <td *ngIf="savingaccount?.status?.active" class="pointer">
                                     <a ngbTooltip="{{ ('label.button.deposit') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/deposit" class="btn btn-xs btn-primary ng-binding" [class.ng-hide]="!(savingaccount?.depositType?.id == '100')">
                                         <i class="fa fa-arrow-right "></i>

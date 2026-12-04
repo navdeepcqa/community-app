@@ -1,20 +1,22 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { ShareProductDividendController, ShareProductDividendControllerDeps } from './share-product-dividend.ctrl';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { ShareDividendsBase } from './share-dividends';
 
-/**
- * `#/dividends/:productId/` (S4-R051). Port of `views/products/dividendlisting.html` + ShareProductDividendController.
- */
+/** `#/dividends/:productId/` (S4-R051), ShareProductDividendController.js: the product's dividends. */
 @Component({
   selector: 'mifos-p-dividendlisting',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './dividendlisting.html',
 })
-export class DividendlistingComponent extends LegacyScreen {
-  protected readonly controllerFn = ShareProductDividendController;
-  protected readonly controllerDeps = ShareProductDividendControllerDeps;
+export class DividendlistingComponent extends ShareDividendsBase {
+  protected dividendKey(): string | null {
+    return null;
+  }
+
+  routeTo(id: number, status: string | undefined): void {
+    this.nav.go('/dividends/' + this.productId() + '/dividend/' + id + '/' + status);
+  }
 }

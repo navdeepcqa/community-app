@@ -6,7 +6,7 @@
     <div class="card well">
         <div class="row">
             <div class="col-md-9 col-sm-9">
-                <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                <input [mifosAutofocus]="true" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ ('label.input.filterbynameshortname') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
             </div>
             <div class="col-md-3 col-sm-3 paddedbottom20">
                 <a href="#/createfixeddepositproduct" [mifosHasPermission]="'CREATE_FIXEDDEPOSITPRODUCT'" class="btn btn-primary pull-right"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createfixeddepositproduct') | translate }}</a>
@@ -20,12 +20,12 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let product of ((s.depositproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.FixedDepositsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(product.id); null">{{ product?.name }}</td>
-                <td class="pointer" (click)="s.routeTo?.(product.id); null">{{ product?.shortName }}</td>
+            <tr *ngFor="let product of ((depositproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText) | ngjsPage:page:(FixedDepositsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(product.id); null">{{ product?.name }}</td>
+                <td class="pointer" (click)="routeTo(product.id); null">{{ product?.shortName }}</td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="__pg" [totalItems]="((s.depositproducts) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText)?.length || 0" [itemsPerPage]="s.FixedDepositsPerPage" (pageChange)="__pg = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((depositproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText)?.length || 0" [itemsPerPage]="FixedDepositsPerPage" (pageChange)="page = $event" />
     </div>
 </div>

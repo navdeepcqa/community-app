@@ -1,20 +1,33 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { CollateralController, CollateralControllerDeps } from './collateral.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { Collateral, CollateralsApi } from './collaterals.api';
 
-/**
- * `#/collaterals` (S4-R009). Port of `views/products/collaterals.html` + CollateralController.
- */
+/** `#/collaterals` (S4-R009), CollateralController.js. */
 @Component({
   selector: 'mifos-p-collaterals',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './collaterals.html',
 })
-export class CollateralsComponent extends LegacyScreen {
-  protected readonly controllerFn = CollateralController;
-  protected readonly controllerDeps = CollateralControllerDeps;
+export class CollateralsComponent implements OnInit {
+  private readonly api = inject(CollateralsApi);
+  private readonly nav = inject(ProductNavigation);
+
+  /**
+   * The legacy view pages by `CollateralsPerPage` while its controller set `CollateralPerPage`, so the page size was
+   * never defined; kept undefined to show exactly the same rows and pager.
+   */
+  readonly CollateralsPerPage: number | undefined = undefined;
+  page = 1;
+  collaterals: Collateral[] | undefined;
+
+  ngOnInit(): void {
+    this.api.getAll().subscribe((data) => (this.collaterals = data));
+  }
+
+  routeTo(id: number): void {
+    this.nav.go('/viewcollateral/' + id);
+  }
 }

@@ -10,14 +10,14 @@
             <h4>{{ ('label.heading.createcollateral') | translate }}</h4>
         </div>
         <br />
-        <form name="createcollateralform" class="form-horizontal" #createcollateralform="ngForm" (ngSubmit)="s.submit?.()">
+        <form name="createcollateralform" class="form-horizontal" #createcollateralform="ngForm" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
                 <div class="form-group">
                     <label class="control-label col-sm-2" for="name">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input id="name" name="name" type="text" class="form-control" required mifosLateValidate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)">
+                        <input id="name" name="name" type="text" class="form-control" required mifosLateValidate ng-model="formData.name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event">
                     </div>
                     
                     <div class="col-sm-2">
@@ -29,7 +29,7 @@
                     <label class="control-label col-sm-2" for="quality">{{ ('label.input.type') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input id="quality" name="quality" type="text" class="form-control" required mifosLateValidate ng-model="formData.quality" [ngModel]="s.formData?.quality" (ngModelChange)="s.$set?.('formData.quality', $event)">
+                        <input id="quality" name="quality" type="text" class="form-control" required mifosLateValidate ng-model="formData.quality" [ngModel]="formData?.quality" (ngModelChange)="formData.quality = $event">
                     </div>
                     
                     <div class="col-sm-2">
@@ -41,7 +41,7 @@
                     <label class="control-label col-sm-2" for="unitType">{{ ('label.input.unittype') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input id="unitType" class="form-control" required mifosLateValidate ng-model="formData.unitType" [ngModel]="s.formData?.unitType" (ngModelChange)="s.$set?.('formData.unitType', $event)" [ngModelOptions]="{ standalone: true }">
+                        <input id="unitType" class="form-control" required mifosLateValidate ng-model="formData.unitType" [ngModel]="formData?.unitType" (ngModelChange)="formData.unitType = $event" [ngModelOptions]="{ standalone: true }">
                     </div>
                     <div class="col-sm-3">
                         <mifos-form-validate [control]="createcollateralform?.controls?.['unitType'] ?? null" [submitted]="!!(attempted['createcollateralform'] || createcollateralform?.submitted)" />
@@ -51,7 +51,7 @@
                     <label class="control-label col-sm-2" for="basePrice">{{ ('label.input.baseprice') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input id="basePrice" name="basePrice" type="text" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.basePrice" [ngModel]="s.formData?.basePrice" (ngModelChange)="s.$set?.('formData.basePrice', $event)" />
+                        <input id="basePrice" name="basePrice" type="text" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.basePrice" [ngModel]="formData?.basePrice" (ngModelChange)="formData.basePrice = $event" />
                     </div>
                     <div class="col-sm-3">
                         <mifos-form-validate [control]="createcollateralform?.controls?.['basePrice'] ?? null" [submitted]="!!(attempted['createcollateralform'] || createcollateralform?.submitted)" />
@@ -61,7 +61,7 @@
                     <label class="control-label col-sm-2" for="pctToBase">{{ ('label.input.pcttobase') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <input id="pctToBase" name="pctToBase" type="text" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.pctToBase" [ngModel]="s.formData?.pctToBase" (ngModelChange)="s.$set?.('formData.pctToBase', $event)" />
+                        <input id="pctToBase" name="pctToBase" type="text" class="form-control" mifosNumberFormat required late-Validate ng-model="formData.pctToBase" [ngModel]="formData?.pctToBase" (ngModelChange)="formData.pctToBase = $event" />
                     </div>
                     <div class="col-sm-3">
                         <mifos-form-validate [control]="createcollateralform?.controls?.['pctToBase'] ?? null" [submitted]="!!(attempted['createcollateralform'] || createcollateralform?.submitted)" />
@@ -71,11 +71,11 @@
                     <label class="control-label col-sm-2" for="currency">{{ ('label.input.currency') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select id="currency" name="currency" class="form-control" ng-model="formData.currency" [ngModel]="(s.formData?.currency) ?? null" (ngModelChange)="s.$set?.('formData.currency', $event)" [compareWith]="$cmp" mifosNgOptions><option *ngFor="let currency of s.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
+                        <select id="currency" name="currency" class="form-control" ng-model="formData.currency" [ngModel]="(formData?.currency) ?? null" (ngModelChange)="formData.currency = $event" [compareWith]="cmp" mifosNgOptions><option *ngFor="let currency of currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option></select>
                     </div>
                 </div>
                 <div class="col-md-offset-3">
-                    <button id="cancel" type="reset" class="btn btn-default" (click)="s.cancel?.(); null">{{ ('label.button.cancel') | translate }}
+                    <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">{{ ('label.button.cancel') | translate }}
                     </button>
                     <button id="save" type="submit" [mifosHasPermission]="'CREATE_COLLATERAL_PRODUCT'" class="btn btn-primary">{{ ('label.button.save') | translate }}</button>
                 </div>

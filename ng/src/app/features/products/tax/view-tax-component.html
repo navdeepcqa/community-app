@@ -10,7 +10,7 @@
         <fieldset>
             <div class="pull-right">
                 <div class="btn-group">
-                    <a href="#/edittaxcomponent/{{ s.taxComponent?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TAXCOMPONENT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+                    <a href="#/edittaxcomponent/{{ taxComponent?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TAXCOMPONENT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
                 </div>
             </div>
             <legend>{{ ('label.heading.viewtaxcomponent') | translate }}</legend>
@@ -18,47 +18,47 @@
                 <label class="text-right  col-sm-2">{{ ('label.input.name') | translate }}</label>
 
                 <div class="col-sm-3">
-                    {{ s.taxComponent?.name }}
+                    {{ taxComponent?.name }}
                 </div>
             </div>
 
             <div class="form-group">
                 <label class="text-right  col-sm-2">{{ ('label.input.percentage') | translate }}</label>
                 <div class="col-sm-3">
-                    {{ s.taxComponent?.percentage }}
+                    {{ taxComponent?.percentage }}
                 </div>
             </div>
 
 
-            <div class="form-group" [class.ng-hide]="!(s.taxComponent?.debitAccountType)">
+            <div class="form-group" [class.ng-hide]="!(taxComponent?.debitAccountType)">
                 <label class="text-right  col-sm-2">{{ ('label.input.debitaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    {{ (s.taxComponent?.debitAccountType?.code) | translate }}
+                    {{ (taxComponent?.debitAccountType?.code) | translate }}
                 </div>
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(s.taxComponent?.debitAccount)">
+            <div class="form-group" [class.ng-hide]="!(taxComponent?.debitAccount)">
                 <label class="text-right  col-sm-2">{{ ('label.input.debitaccount') | translate }}</label>
 
                 <div class="col-sm-2">
-                    {{ s.taxComponent?.debitAccount?.name }}
+                    {{ taxComponent?.debitAccount?.name }}
                 </div>
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(s.taxComponent?.creditAccountType)">
+            <div class="form-group" [class.ng-hide]="!(taxComponent?.creditAccountType)">
                 <label class="text-right  col-sm-2">{{ ('label.input.creditaccounttype') | translate }}</label>
 
                 <div class="col-sm-3">
-                    {{ (s.taxComponent?.creditAccountType?.code) | translate }}
+                    {{ (taxComponent?.creditAccountType?.code) | translate }}
                 </div>
             </div>
 
-            <div class="form-group" [class.ng-hide]="!(s.taxComponent?.creditAccount)">
+            <div class="form-group" [class.ng-hide]="!(taxComponent?.creditAccount)">
                 <label class="text-right  col-sm-2">{{ ('label.input.creditaccount') | translate }}</label>
 
                 <div class="col-sm-3">
-                    {{ s.taxComponent?.creditAccount?.name }}
+                    {{ taxComponent?.creditAccount?.name }}
                 </div>
             </div>
 
@@ -66,7 +66,7 @@
                 <label class="text-right  col-sm-2">{{ ('label.input.startdate') | translate }}</label>
 
                 <div class="col-sm-3">
-                    {{ (s.taxComponent?.startDate) | ngjs:'DateFormat' }}
+                    {{ (taxComponent?.startDate) | ngjs:'DateFormat' }}
                 </div>
             </div>
 

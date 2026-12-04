@@ -3,18 +3,18 @@
         <ul class="breadcrumb">
             <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
             <li><a href="#/shareproducts">{{ ('label.anchor.shareproducts') | translate }}</a></li>
-            <li class="active">{{ s.shareproduct?.name }}</li>
+            <li class="active">{{ shareproduct?.name }}</li>
         </ul>
 
 <div class="card">
     <div class="content">
-<legend>{{ s.shareproduct?.name }}
+<legend>{{ shareproduct?.name }}
     <div class="pull-right" style="position: relative; bottom: 10px; margin-bottom: 30px;">
         <div class="btn-group">
-            <a href="#/editshareproduct/{{ s.shareproduct?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SHAREPRODUCT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+            <a href="#/editshareproduct/{{ shareproduct?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SHAREPRODUCT'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
         </div>
         <div class="btn-group">
-            <a href="#/dividends/{{ s.shareproduct?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SHAREPRODUCT'"><i class="fa fa-archive "></i>&nbsp;&nbsp;{{ ('label.button.dividends') | translate }}</a>
+            <a href="#/dividends/{{ shareproduct?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SHAREPRODUCT'"><i class="fa fa-archive "></i>&nbsp;&nbsp;{{ ('label.button.dividends') | translate }}</a>
         </div>
     </div>
 </legend>
@@ -26,11 +26,11 @@
 </tr>
 <tr>
     <td>{{ ('label.heading.description') | translate }}</td>
-    <td colspan="3">{{ s.shareproduct?.description }}</td>
+    <td colspan="3">{{ shareproduct?.description }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.shortname') | translate }} :</td>
-    <td colspan="3">{{ s.shareproduct?.shortName }}</td>
+    <td colspan="3">{{ shareproduct?.shortName }}</td>
 </tr>
 <tr>
     <td colspan="4"><br /></td>
@@ -40,31 +40,31 @@
 </tr>
 <tr>
     <td>{{ ('label.heading.currency') | translate }}</td>
-    <td colspan="3">{{ s.shareproduct?.currency?.name }}</td>
+    <td colspan="3">{{ shareproduct?.currency?.name }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.decimalplaces') | translate }}</td>
-    <td colspan="3">{{ s.shareproduct?.currency?.decimalPlaces }}</td>
+    <td colspan="3">{{ shareproduct?.currency?.decimalPlaces }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.currencyinmultiplesof') | translate }}</td>
-    <td colspan="3">{{ s.shareproduct?.currency?.inMultiplesOf }}</td>
+    <td colspan="3">{{ shareproduct?.currency?.inMultiplesOf }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.totalshares') | translate }}</td>
-    <td colspan="3">{{ (s.shareproduct?.totalShares) | ngjs:'number' }}</td>
+    <td colspan="3">{{ (shareproduct?.totalShares) | ngjs:'number' }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.totalsharestobeissued') | translate }}</td>
-    <td colspan="3">{{ (s.shareproduct?.totalSharesIssued) | ngjs:'number' }}</td>
+    <td colspan="3">{{ (shareproduct?.totalSharesIssued) | ngjs:'number' }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.sharenominalprice') | translate }}</td>
-    <td colspan="3">{{ (s.shareproduct?.unitPrice) | ngjs:'number' }}</td>
+    <td colspan="3">{{ (shareproduct?.unitPrice) | ngjs:'number' }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.sharecapitalvalue') | translate }}</td>
-    <td colspan="3">{{ (s.shareproduct?.shareCapital) | ngjs:'number' }}</td>
+    <td colspan="3">{{ (shareproduct?.shareCapital) | ngjs:'number' }}</td>
 </tr>
 <tr>
     <td colspan="4"><br /></td>
@@ -75,22 +75,22 @@
 
 <tr>
     <td>{{ ('label.heading.shareperclient') | translate }}:</td>
-    <td colspan="3">{{ (s.shareproduct?.nominalShares) | ngjs:'number' }}&nbsp;&nbsp;&nbsp;( Min:{{ (s.shareproduct?.minimumShares) | ngjs:'number' }}&nbsp;, Max
-        :{{ (s.shareproduct?.maximumShares) | ngjs:'number' }} )
+    <td colspan="3">{{ (shareproduct?.nominalShares) | ngjs:'number' }}&nbsp;&nbsp;&nbsp;( Min:{{ (shareproduct?.minimumShares) | ngjs:'number' }}&nbsp;, Max
+        :{{ (shareproduct?.maximumShares) | ngjs:'number' }} )
     </td>
 </tr>
 
 <tr>
     <td>{{ ('label.heading.minimumactiveperiod') | translate }}</td>
-    <td colspan="3">{{ s.shareproduct?.minimumActivePeriod }} {{ s.shareproduct?.minimumActivePeriodForDividendsTypeEnum?.value }}</td>
+    <td colspan="3">{{ shareproduct?.minimumActivePeriod }} {{ shareproduct?.minimumActivePeriodForDividendsTypeEnum?.value }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.lockinPeriodFrequency') | translate }}</td>
-    <td colspan="3">{{ s.shareproduct?.lockinPeriod }} {{ s.shareproduct?.lockPeriodTypeEnum?.value }}</td>
+    <td colspan="3">{{ shareproduct?.lockinPeriod }} {{ shareproduct?.lockPeriodTypeEnum?.value }}</td>
 </tr>
 <tr>
     <td>{{ ('label.heading.allowdividendsforinactiveclients') | translate }}</td>
-    <td colspan="3">{{ s.shareproduct?.allowDividendCalculationForInactiveClients }}</td>
+    <td colspan="3">{{ shareproduct?.allowDividendCalculationForInactiveClients }}</td>
 </tr>
 <tr>
     <td colspan="4"><br /></td>
@@ -102,7 +102,7 @@
     <td>{{ ('label.heading.fromdate') | translate }}</td>
     <td>{{ ('label.heading.sharenominalprice') | translate }}</td>
 </tr>
-<tr *ngFor="let marketPriceData of s.shareproduct?.marketPrice; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+<tr *ngFor="let marketPriceData of shareproduct?.marketPrice; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
     <td>{{ (marketPriceData?.fromDate) | ngjs:'DateFormat' }}</td>
     <td>{{ (marketPriceData?.shareValue) | ngjs:'FormatNumber' }}</td>
 </tr>
@@ -119,7 +119,7 @@
     <td>{{ ('label.heading.amount') | translate }}</td>
     <td>{{ ('label.heading.collectedon') | translate }}</td>
 </tr>
-<tr *ngFor="let charge of s.shareproduct?.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+<tr *ngFor="let charge of shareproduct?.charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
     <td>{{ charge?.name }}</td>
     <td>{{ charge?.chargeCalculationType?.value }}</td>
     <td>{{ (charge?.amount) | ngjs:'number' }}</td>
@@ -131,25 +131,25 @@
 </tr>
     <tr>
         <td colspan="4">
-            <table width="100%" [class.ng-hide]="!(s.hasAccounting)">
+            <table width="100%" [class.ng-hide]="!(hasAccounting)">
                 <tbody><tr>
                     <td>{{ ('label.heading.sharereference') | translate }}({{ ('label.heading.assets') | translate }})
                     </td>
-                    <td colspan="3">{{ s.shareproduct?.accountingMappings?.shareReferenceId?.name }}</td>
+                    <td colspan="3">{{ shareproduct?.accountingMappings?.shareReferenceId?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.sharecontrol') | translate }}({{ ('label.heading.liabilities') | translate }})
                     </td>
-                    <td colspan="3">{{ s.shareproduct?.accountingMappings?.shareSuspenseId?.name }}</td>
+                    <td colspan="3">{{ shareproduct?.accountingMappings?.shareSuspenseId?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.shareequity') | translate }}({{ ('label.heading.equity') | translate }})
                     </td>
-                    <td colspan="3">{{ s.shareproduct?.accountingMappings?.shareEquityId?.name }}</td>
+                    <td colspan="3">{{ shareproduct?.accountingMappings?.shareEquityId?.name }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.incomefromfee') | translate }}({{ ('label.heading.income') | translate }})</td>
-                    <td colspan="3">{{ s.shareproduct?.accountingMappings?.incomeFromFeeAccountId?.name }}</td>
+                    <td colspan="3">{{ shareproduct?.accountingMappings?.incomeFromFeeAccountId?.name }}</td>
                 </tr>
             </tbody></table>
         </td>
@@ -159,7 +159,7 @@
     <td colspan="3">
     </td>
     <td class="pull-right">
-        <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+        <a (click)="scrollto('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
     </td>
 </tr>
 </tbody></table>

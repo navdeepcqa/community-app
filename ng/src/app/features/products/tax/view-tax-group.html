@@ -10,7 +10,7 @@
         <fieldset>
             <div class="pull-right">
                 <div class="btn-group">
-                    <a href="#/edittaxgroup/{{ s.taxgroup?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TAXGROUP'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+                    <a href="#/edittaxgroup/{{ taxgroup?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TAXGROUP'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
                 </div>
             </div>
             <legend>{{ ('label.heading.viewtaxgroup') | translate }}</legend>
@@ -18,7 +18,7 @@
                 <label class="text-right  col-sm-2">{{ ('label.input.name') | translate }}</label>
 
                 <div class="col-sm-3">
-                    {{ s.taxgroup?.name }}
+                    {{ taxgroup?.name }}
                 </div>
             </div>
 
@@ -27,7 +27,7 @@
                 <label class=" col-sm-4">{{ ('label.input.startdate') | translate }}</label>
                 <label class=" col-sm-4">{{ ('label.input.enddate') | translate }}</label>
             </div>
-            <div *ngFor="let taxgroup of s.taxgroup?.taxAssociations; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group col-sm-12">
+            <div *ngFor="let taxgroup of taxgroup?.taxAssociations; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group col-sm-12">
                 <div class="col-sm-4">
                     {{ taxgroup?.taxComponent?.name }}
                 </div>

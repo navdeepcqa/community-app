@@ -1,19 +1,13 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 
-/**
- * `#/taxconfiguration` (S4-R042). Port of `views/products/tax/TaxConfigurations.html`.
- */
+/** `#/taxconfiguration` (S4-R042): links to tax components and tax groups (views/products/tax/TaxConfigurations.html). */
 @Component({
   selector: 'mifos-p-tax-configurations',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './tax-configurations.html',
 })
-export class TaxConfigurationsComponent extends LegacyScreen {
-  protected readonly controllerFn = (): void => undefined;
-  protected readonly controllerDeps: string[] = [];
-}
+export class TaxConfigurationsComponent {}

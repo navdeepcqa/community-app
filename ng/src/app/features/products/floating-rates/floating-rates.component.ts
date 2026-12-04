@@ -1,20 +1,28 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { FloatingRatesController, FloatingRatesControllerDeps } from './floating-rates.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { FloatingRate, FloatingRatesApi } from './floating-rates.api';
 
-/**
- * `#/floatingrates` (S4-R011). Port of `views/products/floatingrates/FloatingRates.html` + FloatingRatesController.
- */
+/** `#/floatingrates` (S4-R011), FloatingRatesController.js: name-ordered list with a (not remembered) text filter. */
 @Component({
   selector: 'mifos-p-floating-rates',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './floating-rates.html',
 })
-export class FloatingRatesComponent extends LegacyScreen {
-  protected readonly controllerFn = FloatingRatesController;
-  protected readonly controllerDeps = FloatingRatesControllerDeps;
+export class FloatingRatesComponent implements OnInit {
+  private readonly api = inject(FloatingRatesApi);
+  private readonly nav = inject(ProductNavigation);
+
+  floatingrates: FloatingRate[] = [];
+  filterText: string | undefined;
+
+  ngOnInit(): void {
+    this.api.getAll().subscribe((data) => (this.floatingrates = data));
+  }
+
+  routeTo(id: number): void {
+    this.nav.go('/viewfloatingrate/' + id);
+  }
 }

@@ -190,7 +190,8 @@ export interface Incentive {
 export interface ChartSlab {
   id?: number;
   description?: string;
-  periodType?: EnumOption | string;
+  /** The API's period type; `''` (or a copy of the previous one) on a new row. */
+  periodType?: EnumOption;
   fromPeriod?: number | string;
   toPeriod?: number | string;
   amountRangeFrom?: number | string;
@@ -290,19 +291,19 @@ export function removeEmptyValues<T extends object>(obj: T): T {
 export function addChartRow(chart: InterestRateChart): void {
   let fromPeriod: number | string = '';
   let amountRangeFrom: number | string = '';
-  let periodType: EnumOption | string = '';
+  let periodType = '' as unknown as EnumOption | undefined;
   if (chart.chartSlabs === null || chart.chartSlabs === undefined) {
     chart.chartSlabs = [];
   } else if (chart.chartSlabs.length > 0) {
     const last = structuredClone(chart.chartSlabs[chart.chartSlabs.length - 1]);
     fromPeriod = parseInt(String(last.toPeriod)) + 1;
     amountRangeFrom = parseFloat(String(last.amountRangeTo)) + 1;
-    periodType = structuredClone(last.periodType) as EnumOption | string;
+    periodType = structuredClone(last.periodType);
   } else {
     // `lastChartSlab = {}`: its undefined fields give NaN and undefined
     fromPeriod = NaN;
     amountRangeFrom = NaN;
-    periodType = undefined as unknown as string;
+    periodType = undefined;
   }
   chart.chartSlabs.push({ periodType, fromPeriod, amountRangeFrom });
 }

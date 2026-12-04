@@ -148,7 +148,7 @@ export class ViewSavingAccountDetailsComponent extends AccountDetailsBase {
     this.showDataTableEditButton = !!data.isData && !data.isMultirow;
   }
 
-  isDebit(type: SavingsTransaction['transactionType'] & { feeDeduction?: boolean; overdraftInterest?: boolean; withholdTax?: boolean; amountHold?: boolean }): boolean {
+  isDebit(type: (NonNullable<SavingsTransaction['transactionType']> & { feeDeduction?: boolean; overdraftInterest?: boolean; withholdTax?: boolean; amountHold?: boolean }) | undefined): boolean {
     return type?.withdrawal == true || type?.feeDeduction == true || type?.overdraftInterest == true || type?.withholdTax == true || type?.amountHold == true;
   }
 

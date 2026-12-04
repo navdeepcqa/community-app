@@ -61,7 +61,12 @@ export class EditAccountApplicationComponent extends DepositApplicationBase {
       f.depositPeriod = data.depositPeriod;
       f.lockinPeriodFrequency = data.lockinPeriodFrequency;
       f.withHoldTax = data.withHoldTax;
-      f.maturityInstructionId = data.onAccountClosure?.id;
+      if (!data.onAccountClosure) {
+        // The legacy controller read `data.onAccountClosure.id` here and stopped with a TypeError for accounts without a
+        // maturity instruction, so nothing below was filled in (interest types, chart, deposit terms); kept for parity.
+        return;
+      }
+      f.maturityInstructionId = data.onAccountClosure.id;
       f.transferToSavingsId = data.transferToSavingsId;
       this.applyInterestTypes(data, false);
       this.setChart(data.accountChart);

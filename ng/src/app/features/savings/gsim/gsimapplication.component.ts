@@ -66,7 +66,8 @@ export class GsimapplicationComponent implements OnInit {
   formData1: GsimApplication = { datatables: [] };
   formDat: { datatables: DatatableEntry[] } = { datatables: [] };
   data?: ApplicationTemplate;
-  datatables: EntityDatatable[] = [];
+  /** The product's datatables; undefined when the product has none (the form then shows Cancel/Save, not Proceed). */
+  datatables?: EntityDatatable[] = [];
   date: { submittedOnDate?: Date | string } = { submittedOnDate: new Date() };
   group: { clients?: GroupClient[]; activeClientMembers?: GroupClient[] } = { clients: [] };
   isAllClientSelected = false;
@@ -106,7 +107,7 @@ export class GsimapplicationComponent implements OnInit {
   }
 
   private setDatatables(datatables: EntityDatatable[] | undefined): void {
-    this.datatables = datatables ?? [];
+    this.datatables = datatables;
     this.noOfTabs = handleDatatables(datatables, this.fmt.locale(), this.formData1, this.formDat);
   }
 
@@ -132,7 +133,7 @@ export class GsimapplicationComponent implements OnInit {
   }
 
   changeProduct(): void {
-    this.wizard?.removeSteps(1, this.datatables.length);
+    this.wizard?.removeSteps(1, (this.datatables ?? []).length);
     this.inparams['productId'] = this.formData1.productId;
     run(this.api.template<ApplicationTemplate>({ ...this.inparams }), (data) => {
       const f = this.formData1;
@@ -185,7 +186,7 @@ export class GsimapplicationComponent implements OnInit {
     f.dateFormat = this.fmt.df();
     f.monthDayFormat = 'dd MMM';
     f.charges = chargeRequests(this.fmt, this.charges, true);
-    if (this.datatables.length > 0) {
+    if (this.datatables && this.datatables.length > 0) {
       formatDatatableDates(this.fmt, this.datatables, f, this.formDat);
     } else {
       delete f.datatables;

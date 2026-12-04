@@ -102,6 +102,10 @@ describe('ApiValidateComponent', () => {
   it('scrolls to the top when a new API error arrives (the original showed the banner from the top)', async () => {
     vi.useFakeTimers();
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const container = document.createElement('div');
+    container.id = 'mifos-reskin-ui-container';
+    container.scrollTo = vi.fn() as unknown as typeof container.scrollTo;
+    document.body.appendChild(container);
     const fixture = TestBed.createComponent(ApiValidateComponent);
     fixture.detectChanges();
     const store = TestBed.inject(ApiErrorStore);
@@ -110,6 +114,8 @@ describe('ApiValidateComponent', () => {
     fixture.detectChanges();
     await vi.runAllTimersAsync();
     expect(scroll).toHaveBeenCalledWith(0, 0);
+    expect(container.scrollTo).toHaveBeenCalledWith({ top: 0 });
+    container.remove();
     vi.useRealTimers();
     scroll.mockRestore();
   });

@@ -54,12 +54,16 @@ export class ApiValidateComponent {
   constructor() {
     // The original app showed a failed submit's error banner from the top of the page (re-rendering the view reset the
     // scroll). Angular keeps the scroll position, so a long form stayed scrolled at Submit with the banner above the
-    // viewport (ContextQA case 203). Bring the page back to the top whenever a new API error arrives.
+    // viewport (ContextQA case 203). Bring the shell's scroll container (and the window) back to the top whenever a new API error arrives.
     effect(() => {
       const s = this.store.state();
       untracked(() => {
         if ((s.status || s.details.length > 0) && typeof window !== 'undefined') {
-          setTimeout(() => window.scrollTo(0, 0), 0);
+          setTimeout(() => {
+            // The shell scrolls inside #mifos-reskin-ui-container (the window itself never scrolls).
+            document.getElementById('mifos-reskin-ui-container')?.scrollTo({ top: 0 });
+            window.scrollTo(0, 0);
+          }, 0);
         }
       });
     });

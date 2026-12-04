@@ -207,9 +207,9 @@ describe('product screen logic', () => {
     expect(Object.keys(body)).toEqual(['name', 'fromDate', 'endDate', 'productId', 'dateFormat', 'locale', 'chartSlabs']);
     // '' survives the legacy `!v && v != 0` clean-up ('' == 0).
     expect(body.chartSlabs![0]).toEqual({ fromPeriod: 1, toPeriod: '12', amountRangeFrom: '', annualInterestRate: 5, locale: 'en', incentives: [], periodType: 1 });
-    const row = { attributeName: '' as const };
+    const row: { attributeName: '' | { id?: number } } = { attributeName: '' };
     setOptionId(row, 'attributeName', 2);
-    expect(row.attributeName).toBe('');
+    expect(row.attributeName).toEqual({ id: 2 });
   });
 
   it('show/hide toggle of the advanced accounting rules', () => {

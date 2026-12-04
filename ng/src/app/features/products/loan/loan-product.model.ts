@@ -59,8 +59,6 @@ export interface LoanProduct {
   floatingRateOptions?: Lookup[];
   paymentTypeOptions?: NamedOption[];
   graceOnInterestPayment?: Scalar;
-  /** Read by the create wizard's variation selects under this (misspelt) name, which Fineract never sends. */
-  ValueConditionTypeOptions?: Lookup[];
   penaltyOptions?: LoanCharge[];
   accountingMappingOptions?: AccountingMappingOptions;
   allowAttributeOverrides?: Record<AttributeOverride, boolean> | null;

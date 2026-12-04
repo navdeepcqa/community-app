@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { NgForm } from '@angular/forms';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { CreditBureauApi, LoanProductOption, OrgCreditBureau } from './creditbureau.api';
 import { NavigationService } from '../../../core/navigation.service';
@@ -26,8 +25,6 @@ export class CbMapLpComponent implements OnInit {
   private readonly api = inject(CreditBureauApi);
   private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
-  /** The template reads `stale.controls` (a form that does not exist under that name): no message, as on the baseline. */
-  stale: NgForm | undefined;
   formData: MappingForm = { skipCreditcheckInFailure: false, isCreditcheckMandatory: false, locale: 'en' };
   lps: LoanProductOption[] = [];
   creditbureaus: OrgCreditBureau[] = [];

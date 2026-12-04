@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_VERSION_PATH } from '../../core/api-config';
+import { LEGACY_QUERY_CODEC } from '../../core/api-url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -10,7 +11,7 @@ export type Query = Record<string, string | number | boolean | null | undefined>
 
 /** `$http`'s param serializer: keys in alphabetical order, null/undefined dropped. */
 export function toParams(query: Query = {}): HttpParams {
-  let params = new HttpParams();
+  let params = new HttpParams({ encoder: LEGACY_QUERY_CODEC });
   for (const [key, value] of Object.entries(query).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (value === undefined || value === null) {
       continue;

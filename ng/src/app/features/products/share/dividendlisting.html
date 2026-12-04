@@ -37,8 +37,8 @@
         </table>
 
         <ul class="pager">
-            <li class="previous"><a id="prev" href="" disabled="disabled">&larr; {{ ('label.button.previous') | translate }}</a></li>
-            <li class="next"><a id="next" href="" disabled="disabled">{{ ('label.button.next') | translate }} </a></li>
+            <li class="previous"><a id="prev" (click)="$event.preventDefault(); dividendTransactions?.previous(); null" href="" [attr.disabled]="(!dividendTransactions?.hasPrevious()) ? 'disabled' : null">&larr; {{ ('label.button.previous') | translate }}</a></li>
+            <li class="next"><a id="next" (click)="$event.preventDefault(); dividendTransactions?.next(); null" href="" [attr.disabled]="(!dividendTransactions?.hasNext()) ? 'disabled' : null">{{ ('label.button.next') | translate }} </a></li>
         </ul>
     </div>
 </div>

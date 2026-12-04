@@ -21,12 +21,8 @@ export class CbConfigComponent implements OnInit {
   creditBureauId: number | undefined;
   errorDetails: unknown[] | undefined = undefined;
 
-  /**
-   * The legacy view applies `ng-controller="CreditBureauConfigurationController"` twice (page and form), so the list
-   * is requested twice on the baseline; the same two requests are made here.
-   */
+  /** The original applied its controller twice (page and form) and requested the list twice; it is requested once. */
   ngOnInit(): void {
-    this.api.bureaus().subscribe();
     this.api.bureaus().subscribe((data) => (this.creditbureaus = data));
   }
 

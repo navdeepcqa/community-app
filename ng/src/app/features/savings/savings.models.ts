@@ -306,8 +306,6 @@ export interface ShareAccount {
   productOptions?: ProductOption[];
   chargeOptions?: SavingsCharge[];
   clientSavingsAccounts?: AccountOption[];
-  /** Misspelt by the legacy create form's review step (so the savings account number stays empty there). */
-  clientSavingsAccount?: never;
   lockinPeriodFrequencyTypeOptions?: EnumOption[];
   minimumActivePeriodFrequencyTypeOptions?: EnumOption[];
 }
@@ -322,8 +320,6 @@ export interface ShareAccountForm {
   unitPrice?: number | string;
   applicationDate?: Date | string;
   minimumActivePeriod?: number | string;
-  /** Misspelt in the legacy review step, so the review always shows it empty. */
-  minimumAcctivePeriod?: never;
   minimumActivePeriodFrequencyType?: number;
   lockinPeriodFrequency?: number | string;
   lockinPeriodFrequencyType?: number;
@@ -498,8 +494,6 @@ export interface ApplicationTemplate {
   interestPostingPeriodTypeOptions?: EnumOption[];
   interestCalculationTypeOptions?: EnumOption[];
   interestCalculationDaysInYearTypeOptions?: EnumOption[];
-  depositPeriodFrequencyIdOptions?: EnumOption[];
-  depositPeriodTypeOptions?: EnumOption[];
   periodFrequencyTypeOptions?: EnumOption[];
   preClosurePenalInterestOnTypeOptions?: EnumOption[];
 }

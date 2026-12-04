@@ -79,7 +79,8 @@ describe('OfficeTreeComponent', () => {
     fixture.componentRef.setInput('root', true);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.textContent).toContain('() Head Office');
+    expect(el.textContent).toContain('Head Office');
+    expect(el.textContent).not.toContain('() Head Office');
     expect(el.querySelector('i.collapsed')).not.toBeNull();
     (el.querySelector('i.collapsed') as HTMLElement).click();
     fixture.detectChanges();
@@ -106,11 +107,23 @@ describe('ApiValidateComponent', () => {
     store.set(mapApiError(new HttpErrorResponse({ status: 403, error: { errors: [{ userMessageGlobalisationCode: 'error.msg.x' }] } }), '/x'));
     fixture.detectChanges();
     const alert = fixture.nativeElement.querySelector('.alert.alert-danger');
-    expect(alert.textContent).toContain('field is required');
+    expect(alert.textContent).not.toContain('field is required');
     expect(alert.textContent).toContain('error.msg.x -');
     store.clear();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.alert')).toBeNull();
+  });
+
+  it('shows the status text for a 500 and the field name for client-side required messages', () => {
+    const fixture = TestBed.createComponent(ApiValidateComponent);
+    const store = TestBed.inject(ApiErrorStore);
+    store.set(mapApiError(new HttpErrorResponse({ status: 500 }), '/x'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.alert.alert-danger').textContent).toContain('Internal Server Error [500].');
+    store.clear();
+    fixture.componentRef.setInput('details', [{ args: { params: [{ value: 'label.input.codevalue' }] } }]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.alert.alert-danger').textContent).toContain('label.input.codevalue field is required');
   });
 });
 

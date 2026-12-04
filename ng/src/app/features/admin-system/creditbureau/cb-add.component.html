@@ -24,7 +24,7 @@
                     <input ng-model="formData.alias" type="text" id="alias" name="alias" [ngModel]="formData?.alias" (ngModelChange)="formData.alias = $event" class="form-control">
                 </div>
                 <div class="col-sm-2">
-                    <mifos-form-validate [control]="alias?.controls?.['alias'] ?? null" [submitted]="!!alias?.submitted"></mifos-form-validate>
+                    <mifos-form-validate [control]="addNewCreditBureauConfiguration.controls['alias'] ?? null" [submitted]="addNewCreditBureauConfiguration.submitted"></mifos-form-validate>
                 </div>
             </div>
 

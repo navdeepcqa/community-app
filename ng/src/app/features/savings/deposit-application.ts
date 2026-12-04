@@ -30,17 +30,13 @@ export function idOrEmpty(option: EnumOption | null | undefined): number | '' {
 
 /** The deposit review step: the application review plus deposit names. */
 export interface DepositReview extends AccountApplicationForm, ApplicationReview {
-  depositPeriodFrequencyIdValue?: unknown;
   depositPeriodTypeValue?: unknown;
   linkAccountName?: unknown;
   recurringFrequencyTypeValue?: unknown;
 }
 
 /** Fields only the deposit forms use. */
-export interface DepositApplicationForm extends AccountApplicationForm {
-  /** Read by the legacy recurring review step (never set). */
-  depositPeriodType?: number;
-}
+export type DepositApplicationForm = AccountApplicationForm;
 
 /**
  * Shared state and logic of the fixed / recurring deposit application forms (the Create/Edit fixed and recurring deposit controllers):

@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_VERSION_PATH } from './api-config';
+import { LEGACY_QUERY_CODEC } from './api-url';
 
 type Params = Record<string, string | number | boolean | undefined | null>;
 
@@ -9,7 +10,7 @@ function toParams(params?: Params): HttpParams | undefined {
   if (!params) {
     return undefined;
   }
-  let p = new HttpParams();
+  let p = new HttpParams({ encoder: LEGACY_QUERY_CODEC });
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== null) {
       p = p.set(k, String(v));

@@ -3,6 +3,7 @@ import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { DialogContext, Guarantor, LoanAccount } from '../loans.models';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { LOAN_ACTION_ROUTES } from '../view/loan-buttons';
 import { NavigationService } from '../../../core/navigation.service';
 import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
@@ -56,9 +57,12 @@ export class GuarantorListComponent implements OnInit {
     this.isHideDeletedGuarantorsCheckboxChecked = !this.isHideDeletedGuarantorsCheckboxChecked;
   }
 
-  /** Not defined by the legacy controller: the "unassign loan officer" icon does nothing here. */
-  clickEvent(_e?: unknown, _id?: unknown): void {
-    /* no-op, as on the baseline */
+  /** The original controller never defined `clickEvent`; the "unassign loan officer" icon opens the same action as on the loan view. */
+  clickEvent(eventName: string, accountId: number | string): void {
+    const route = LOAN_ACTION_ROUTES[eventName];
+    if (route) {
+      this.nav.navigate(route(accountId));
+    }
   }
 
   showDetails(parentindex: number | null, index: number | null): void {

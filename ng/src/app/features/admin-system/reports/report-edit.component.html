@@ -97,7 +97,7 @@
                                                     <td>
                                                         <label class="form-label">{{ 'label.input.sql' | translate }}<span class="required">*</span></label>
                                                         <textarea ng-model="reportdetail.reportSql" id="reportSql" class="form-control width100" rows="4" name="sql" [ngModel]="reportdetail?.reportSql" (ngModelChange)="reportdetail.reportSql = $event" required [disabled]="disableFields"></textarea>
-                                                        <mifos-form-validate [control]="createreportrform?.controls?.['sql'] ?? null" [submitted]="!!createreportrform?.submitted"></mifos-form-validate>
+                                                        <mifos-form-validate [control]="editreportrform.controls['sql'] ?? null" [submitted]="editreportrform.submitted"></mifos-form-validate>
                                                     </td>
                                                 </tr>
                                             </tbody></table>

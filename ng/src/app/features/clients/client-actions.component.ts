@@ -9,6 +9,7 @@ import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PrettifyDataTableColumnPipe } from '../../shared/pipes';
+import { UserDatePipe } from '../../shared/format/format.pipes';
 import { useLegacyFormat } from '../organization/org-shared';
 import { MIN_2000 } from './client-form.component';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
@@ -188,7 +189,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, DatePopDirective, HasPermissionDirective, PrettifyDataTableColumnPipe, UserDatePipe],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -276,7 +277,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
                 <div class="form-group" [class.ng-hide]="!showTransferDate()">
                   <label class="control-label col-sm-2">{{ 'label.heading.transfer.date' | translate }}</label>
                   <div class="col-sm-5">
-                    <label class="control-label">{{ transferDate() }}</label>
+                    <label class="control-label">{{ transferDate() | userDate }}</label>
                   </div>
                 </div>
                 <div class="form-group" [class.ng-hide]="!cfg().showNoteField">
@@ -472,11 +473,13 @@ export class ClientActionsComponent implements OnInit {
       });
     }
     if (cfg.transferDate) {
-      // Legacy `$resource` always yields a (truthy) Resource object here, which the DateFormat filter turns into an
-      // Invalid Date and AngularJS interpolates as "null" — so the row always shows "null" once the call succeeds.
-      this.api.get(['clients', id, 'transferproposaldate']).pipe(quiet()).subscribe(() => {
-        this.transferDate.set('null');
-        this.showTransferDate.set(true);
+      // The original always showed the row with the text "null" (its `$resource` result was a truthy object even for an
+      // empty response); the row now shows the proposed date, and only when Fineract returns one.
+      this.api.get(['clients', id, 'transferproposaldate']).pipe(quiet()).subscribe((date) => {
+        if (date) {
+          this.transferDate.set(date);
+          this.showTransferDate.set(true);
+        }
       });
     }
   }

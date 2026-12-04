@@ -79,7 +79,7 @@
             <div class="col-sm-12 col-md-12 primarydiv">
                 <div class="float-end btn-group">
 
-                          <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
+                          <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" [mifosHasPermission]="button.taskPermissionName ?? ''" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
                     <button type="button" class="btn btn-primary" (click)="clickEvent('assignSavingsOfficer',savingaccountdetails!.id!); null" [class.ng-hide]="savingaccountdetails?.fieldOfficerId" [mifosHasPermission]="'UPDATESAVINGSOFFICER_SAVINGSACCOUNT'">
                         <i class="fa fa-user "></i>{{ ("label.button.assignstaff") | translate }}
                     </button>
@@ -93,7 +93,7 @@
                           </a>
                           <ul class="dropdown dropdown-menu dropdown-menu-end">
                               <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
-                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" [mifosHasPermission]="'{{button.taskPermissionName}}'" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
+                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" [mifosHasPermission]="button.taskPermissionName ?? ''" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
                               </li>
                           </ul>
                       </span>
@@ -508,9 +508,9 @@
                         <br>
                         <mifos-api-validate />
                         <div [class.ng-hide]="!(choice)" class="btn-group float-end">
-                            <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger float-end" [mifosHasPermission]="'DELETE_{{savingdatatable.registeredTableName}}'" (click)="deleteAll(savingdatatable.registeredTableName, savingaccountdetails!.id!); null"><i class="fa fa-trash "></i>{{ ('label.button.deleteall') | translate }}</a>
-                            <a [class.ng-hide]="!(showDataTableAddButton)" href="#/makedatatableentry/{{ savingdatatable?.registeredTableName }}/{{ savingaccountdetails?.id }}?fromEntity=savings" class="btn btn-primary" [mifosHasPermission]="'CREATE_{{savingdatatable.registeredTableName}}'"><i class="fa fa-plus "></i>{{ ('label.button.add') | translate }}</a>
-                            <a [class.ng-hide]="!(showDataTableEditButton)" href="#/viewsingledatatableentry/{{ savingdatatable?.registeredTableName }}/{{ savingaccountdetails?.id }}?mode=edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_{{savingdatatable.registeredTableName}}'"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
+                            <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger float-end" [mifosHasPermission]="'DELETE_' + savingdatatable.registeredTableName" (click)="deleteAll(savingdatatable.registeredTableName, savingaccountdetails!.id!); null"><i class="fa fa-trash "></i>{{ ('label.button.deleteall') | translate }}</a>
+                            <a [class.ng-hide]="!(showDataTableAddButton)" href="#/makedatatableentry/{{ savingdatatable?.registeredTableName }}/{{ savingaccountdetails?.id }}?fromEntity=savings" class="btn btn-primary" [mifosHasPermission]="'CREATE_' + savingdatatable.registeredTableName"><i class="fa fa-plus "></i>{{ ('label.button.add') | translate }}</a>
+                            <a [class.ng-hide]="!(showDataTableEditButton)" href="#/viewsingledatatableentry/{{ savingdatatable?.registeredTableName }}/{{ savingaccountdetails?.id }}?mode=edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_' + savingdatatable.registeredTableName"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
                         </div>
                         <br>
                         <br>

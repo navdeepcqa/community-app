@@ -38,7 +38,7 @@
                             <input ng-model="formData.value" type="text" id="value" [ngModel]="formData?.value" (ngModelChange)="formData.value = $event" name="value" class="form-control" required late-Validate />
                         </div>
                         <div class="col-sm-3">
-                            <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
+                            <mifos-form-validate [control]="creditbureauconfigform?.controls?.['value']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -51,13 +51,13 @@
 
                         </div>
                         <div class="col-sm-3">
-                            <mifos-form-validate [control]="creditbureauconfigform?.controls?.['name']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
+                            <mifos-form-validate [control]="creditbureauconfigform?.controls?.['description']" [submitted]="creditbureauconfigform?.submitted"></mifos-form-validate>
                         </div>
 
                     </div>
                     <div class="row mb-3">
                         <div class="col-sm-3">
-                            <a id="submits" class="btn btn-outline-secondary" (click)="submits(creditBureauConfigurationId); null">{{ 'label.button.submit' | translate }}</a>
+                            <a id="submits" class="btn btn-outline-secondary" (click)="creditbureauconfigform.onSubmit($any($event)); null">{{ 'label.button.submit' | translate }}</a>
 
                             <button type="reset" (click)="cancel(); null" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}
                             </button>

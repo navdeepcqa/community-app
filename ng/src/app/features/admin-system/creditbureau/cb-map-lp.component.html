@@ -58,7 +58,7 @@
                     <input ng-model="formData.stalePeriod" type="text" id="stale" name="stale" [ngModel]="formData?.stalePeriod" (ngModelChange)="formData.stalePeriod = $event" class="form-control" required late-Validate />
                 </div>
                 <div class="col-sm-2">
-                    <mifos-form-validate [control]="stale?.controls?.['stale'] ?? null" [submitted]="!!stale?.submitted"></mifos-form-validate>
+                    <mifos-form-validate [control]="MapCreditBureauToLpController.controls['stale'] ?? null" [submitted]="MapCreditBureauToLpController.submitted"></mifos-form-validate>
                 </div>
             </div>
 

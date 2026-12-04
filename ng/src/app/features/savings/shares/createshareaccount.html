@@ -126,7 +126,7 @@
                                     </label>
                                 </td>
                                 <td class="width36 paddedbottom20">
-                                    <select id="savingsAccountId" class="form-select width170px" ng-model="formData.savingsAccountId" [ngModel]="(formData?.savingsAccountId) ?? null" (ngModelChange)="formData.savingsAccountId = $event; sharedetails.savingsAccountNo = formValue(data?.clientSavingsAccount,formData.savingsAccountId,'id','accountNo')" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let savingsAccount of data?.clientSavingsAccounts" [ngValue]="savingsAccount?.id">{{ savingsAccount?.accountNo }}</option>
+                                    <select id="savingsAccountId" class="form-select width170px" ng-model="formData.savingsAccountId" [ngModel]="(formData?.savingsAccountId) ?? null" (ngModelChange)="formData.savingsAccountId = $event; sharedetails.savingsAccountNo = formValue(data?.clientSavingsAccounts,formData.savingsAccountId,'id','accountNo')" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let savingsAccount of data?.clientSavingsAccounts" [ngValue]="savingsAccount?.id">{{ savingsAccount?.accountNo }}</option>
                                         
                                     </select>
                                 </td>
@@ -315,7 +315,7 @@
                         </tr>
                         <tr>
                             <td>{{ ('label.input.minimumactiveperiod') | translate }}</td>
-                            <td colspan="6">{{ formData?.minimumAcctivePeriod }} {{ sharedetails?.minimumActivePeriodFrequencyValue }}
+                            <td colspan="6">{{ formData?.minimumActivePeriod }} {{ sharedetails?.minimumActivePeriodFrequencyValue }}
                             </td>
                         </tr>
                         <tr>

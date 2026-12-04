@@ -79,9 +79,9 @@ describe('shared S1 helpers', () => {
     expect(searchRoute(undefined)).toBe('/home');
   });
 
-  it('notifications map keeps the baseline object types', () => {
+  it('notifications map has a leading slash for every object type', () => {
     expect(OBJECT_TYPE_URLS['client']).toBe('/viewclient/');
-    expect(OBJECT_TYPE_URLS['fixedDeposit']).toBe('viewfixeddepositaccount/');
+    expect(OBJECT_TYPE_URLS['fixedDeposit']).toBe('/viewfixeddepositaccount/');
     expect(HELP_SHORTCUTS.length).toBe(19);
   });
 });
@@ -91,7 +91,7 @@ describe('rich dashboard helpers', () => {
     const locs = ['/', '/home', '/offices', '/clients', '/offices', '/richdashboard', '/tasks'];
     const recents = recentActivities(locs);
     expect(recents.slice(0, 3)).toEqual(['/tasks', '/offices', '/clients']);
-    expect(renderableRecents(recents)).toEqual([]); // undefined duplicates → ngRepeat:dupes in the baseline
+    expect(renderableRecents(recents)).toEqual(['/tasks', '/offices', '/clients']); // empty slots dropped (the original showed nothing)
     expect(renderableRecents(['/a', '/b'])).toEqual(['/a', '/b']);
     expect(frequentActivities(locs)[0]).toBe('/offices');
   });
@@ -99,6 +99,11 @@ describe('rich dashboard helpers', () => {
   it('period labels, counts and bar data', () => {
     expect(lastDays(new Date(2026, 0, 3)).slice(0, 3)).toEqual(['2/1', '1/1', '31/12']);
     expect(lastWeeks(new Date(2026, 11, 1)).length).toBe(12);
+    // early January wraps to the previous year's weeks instead of going to 0 and below
+    const jan = lastWeeks(new Date(2026, 0, 14));
+    expect(jan[0]).toBe(2);
+    expect(jan.slice(0, 4)).toEqual([2, 1, 52, 51]);
+    expect(jan.every((w) => w >= 1 && w <= 52)).toBe(true);
     expect(lastMonths(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], new Date(2026, 1, 1)).slice(0, 3)).toEqual(['b', 'a', 'l']);
     expect(countsFor(['1/1', '2/1'], ['2/1'], [{ count: 4 }], 'count')).toEqual([0, 4]);
     const bars = barData(Array.from({ length: 12 }, (_, i) => i), Array(12).fill(1), Array(12).fill(2));

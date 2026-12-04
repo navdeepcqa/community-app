@@ -14,13 +14,13 @@ export interface Notification {
   isRead?: boolean;
 }
 
-/** Same map as NotificationsController.objTypeUrlMap (including the baseline's missing slash for fixedDeposit). */
+/** Same map as NotificationsController.objTypeUrlMap (the original's missing slash for fixedDeposit is fixed). */
 export const OBJECT_TYPE_URLS: Record<string, string> = {
   client: '/viewclient/',
   group: '/viewgroup/',
   loan: '/viewloanaccount/',
   shareAccount: '/viewshareaccount/',
-  fixedDeposit: 'viewfixeddepositaccount/',
+  fixedDeposit: '/viewfixeddepositaccount/',
   recurringDepositAccount: '/viewrecurringdepositaccount/',
   shareProduct: '/viewshareproduct/',
   savingsAccount: '/viewsavingaccount/',

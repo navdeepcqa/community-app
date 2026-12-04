@@ -6,8 +6,8 @@ import { ApplicationTemplate, formValue } from '../savings.models';
 
 /**
  * `#/newclientrecurringdepositaccount/:clientId` (S7-R035). Port of `views/deposits/recurring/newapplication.html` +
- * CreateRecurringDepositAccountController. (The legacy controller's dependency list was one short, so its `$uibModal`
- * was undefined and the incentives link did not open a dialog; that is kept.)
+ * CreateRecurringDepositAccountController. (The original controller's dependency list was one short, so its `$uibModal`
+ * was undefined and the incentives link did nothing; here it opens the incentives dialog as on the FD application.)
  */
 @Component({
   selector: 'mifos-v-deposits-recurring-newapplication',
@@ -68,11 +68,6 @@ export class NewapplicationComponent extends DepositApplicationBase {
       f.allowWithdrawal = data.allowWithdrawal;
       f.adjustAdvanceTowardsFuturePayments = data.adjustAdvanceTowardsFuturePayments;
     });
-  }
-
-  /** `$uibModal` was undefined in the legacy controller (see above). */
-  override incentives(_index: number): void {
-    return;
   }
 
   override addNewRow(): void {

@@ -292,12 +292,12 @@ export function optionValue(option: OptionRef): string | undefined {
 }
 
 /**
- * `ng-model="row.key.id"` on a select: sets the enum id, creating the object when missing. On new rows the field
- * holds `''`, which AngularJS could not assign into (the assignment failed), so the choice is not stored there either.
+ * `ng-model="row.key.id"` on a select: sets the enum id, creating the object when missing. New rows hold `''`, which
+ * the original could not assign into (the choice was lost); it is replaced by the object here.
  */
 export function setOptionId<T extends object>(row: T, key: keyof T, id: number | undefined): void {
   const current = row[key] as unknown;
-  if (current === null || current === undefined) {
+  if (current === null || current === undefined || current === '') {
     (row[key] as unknown) = { id };
   } else if (typeof current === 'object') {
     (current as { id?: number }).id = id;

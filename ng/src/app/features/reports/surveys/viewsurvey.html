@@ -10,28 +10,28 @@
               <div class="toolbar">
                   <h4>{{ ('label.heading.survey') | translate }}</h4>
                   <div class="col-sm-5 pull-right">
-                          <a type="button" class="btn btn-primary pull-right" href="#/editsurvey/{{ s.id }}"><i class="fa fa-edit"></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
+                          <a type="button" class="btn btn-primary pull-right" href="#/editsurvey/{{ id() }}"><i class="fa fa-edit"></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
                       </div>
               </div>
                 <div novalidate="" class="card form-horizontal well">                 
                     <div class="form-group">
                        <label class="control-label col-sm-2">{{ ('label.heading.key') | translate }}&nbsp; :</label>
                        <div class="col-sm-3">
-                              <label class="control-label">{{ s.formData?.key }}</label>
+                              <label class="control-label">{{ formData?.key }}</label>
                        </div>
                        <label class="control-label col-sm-1">{{ ('label.input.name') | translate }}&nbsp; :</label>
                        <div class="col-sm-3">
-                             <label class="control-label">{{ s.formData?.name }}</label>
+                             <label class="control-label">{{ formData?.name }}</label>
                        </div>
                     </div>
                     <div class="form-group">
                        <label class="control-label col-sm-2">{{ ('label.heading.countrycode') | translate }}&nbsp; :</label>
                        <div class="col-sm-3">
-                             <label class="control-label">{{ s.formData?.countryCode }}</label>
+                             <label class="control-label">{{ formData?.countryCode }}</label>
                        </div>
                        <label class="control-label col-sm-1">{{ ('label.input.description') | translate }}&nbsp; :</label>
                        <div class="col-sm-3">
-                            <label class="control-label">{{ s.formData?.description }}</label>
+                            <label class="control-label">{{ formData?.description }}</label>
                        </div>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
                         <br>
                         <br />
                         <div class="row">
-                            <div *ngFor="let question of s.formData?.questionDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="col-sm-12 well" [class.ng-hide]="!(s.formData?.questionDatas?.length>0)">
+                            <div *ngFor="let question of formData?.questionDatas; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="col-sm-12 well" [class.ng-hide]="!((formData.questionDatas?.length ?? 0) > 0)">
                                 <div name="addquestion" class="form-horizontal">
                                   <div class="col-sm-12">
                                       <label class="col-sm-2">{{ ('label.heading.question') | translate }} :&nbsp;{{ ($index+1) }}<label>

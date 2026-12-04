@@ -1,3 +1,4 @@
+import { HttpParameterCodec } from '@angular/common/http';
 import { Observable, Observer, Subscription } from 'rxjs';
 import { API_VERSION_PATH } from './api-config';
 
@@ -25,6 +26,17 @@ export function encodeUriQuery(val: string, pctEncodeSpaces = false): string {
     .replace(/%3B/gi, ';')
     .replace(/%20/g, pctEncodeSpaces ? '%20' : '+');
 }
+
+/**
+ * `HttpParams` codec with the AngularJS query encoding (space as `+`, `,` `:` `@` `$` `;` kept), for screens that
+ * build `HttpParams` themselves; Angular's default codec sends spaces as `%20`.
+ */
+export const LEGACY_QUERY_CODEC: HttpParameterCodec = {
+  encodeKey: (key) => encodeUriQuery(key),
+  encodeValue: (value) => encodeUriQuery(value),
+  decodeKey: (key) => decodeURIComponent(key.replace(/\+/g, ' ')),
+  decodeValue: (value) => decodeURIComponent(value.replace(/\+/g, ' ')),
+};
 
 /** AngularJS `encodeUriSegment`. */
 export function encodeUriSegment(val: string): string {

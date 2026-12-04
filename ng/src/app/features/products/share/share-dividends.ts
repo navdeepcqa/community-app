@@ -9,8 +9,8 @@ import { SearchCriteriaService } from '../../../core/search-criteria.service';
  * Shared part of the dividend screens (ShareProductDividendController.js / ViewShareProductDividendController.js):
  * the product, the remembered filter (`searchCriteria.savingP`) and the dividends paged 10 at a time.
  *
- * Their pager links call `entries.previous()/next()`, a name neither controller defined, so in the original they
- * never page and always render disabled; the templates keep that (static `disabled`, no click handler).
+ * Their pager links page through `dividendTransactions` (the original called `entries.previous()/next()`, a name
+ * neither controller defined, so its links never paged and always rendered disabled).
  */
 @Directive()
 export abstract class ShareDividendsBase implements OnInit {

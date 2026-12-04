@@ -242,8 +242,8 @@ export class ClientIdentifierAddComponent implements OnInit {
             </div>
             <div class="col-sm-3">
               <span [class.ng-hide]="!f.controls['name']?.invalid">
-                <!-- The original tests a 'req' error that is never set, so the message stays hidden. -->
-                <small class="error ng-hide"> Required Field </small>
+                <!-- Shown once the empty name was touched (Save stays disabled); the original tested an unset 'req' error. -->
+                <small class="error" [class.ng-hide]="!f.controls['name']?.touched"> Required Field </small>
               </span>
             </div>
           </div>
@@ -522,10 +522,7 @@ export class ClientSurveyComponent implements OnInit {
                       mifosNumberFormat required />
                   </div>
                   <div class="col-sm-2">
-                    <!-- The edit page points this message at a form that does not exist, so it never shows there. -->
-                    @if (!isEdit()) {
-                      <mifos-form-validate [control]="f.controls['quantity']" [submitted]="f.submitted" />
-                    }
+                    <mifos-form-validate [control]="f.controls['quantity']" [submitted]="f.submitted" />
                   </div>
                 </div>
                 <div class="row mb-3">

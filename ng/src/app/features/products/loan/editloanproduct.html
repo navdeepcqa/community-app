@@ -66,7 +66,7 @@
 	    </label>
 	    <div class="form-check col-sm-2">
 	        <label>
-	            <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.includeInBorrowerCycle" [ngModel]="formData?.includeInBorrowerCycle" (ngModelChange)="formData.includeInBorrowerCycle = $event" [ngModelOptions]="{ standalone: true }">
+	            <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.includeInBorrowerCycle" [ngModel]="(formData?.includeInBorrowerCycle) === true" (ngModelChange)="formData.includeInBorrowerCycle = $event" [ngModelOptions]="{ standalone: true }">
 	        </label>
 	    </div>
 	</div>
@@ -417,7 +417,7 @@
     </div>
     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.isequalamortization') | translate }}</label> 
     <div class="form-check col-sm-1">               
-        <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.isEqualAmortization" [ngModel]="formData?.isEqualAmortization" (ngModelChange)="formData.isEqualAmortization = $event" [ngModelOptions]="{ standalone: true }">
+        <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.isEqualAmortization" [ngModel]="(formData?.isEqualAmortization) === true" (ngModelChange)="formData.isEqualAmortization = $event" [ngModelOptions]="{ standalone: true }">
     </div>
 </div>
 <div class="row mb-3 px-0" [class.ng-hide]="!(formData?.amortizationType == 0)">

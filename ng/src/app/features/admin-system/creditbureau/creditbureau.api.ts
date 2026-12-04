@@ -89,6 +89,11 @@ export class CreditBureauApi {
     return this.http.get<CreditBureauConfiguration[]>(['CreditBureauConfiguration', 'config', organisationCreditBureauId]);
   }
 
+  /** PUT CreditBureauConfiguration/configuration/:configurationId (resource `updateCreditBureauConfiguration`). */
+  updateConfiguration(configurationId: number | undefined, body: object): QuietObservable<CommandResult> {
+    return this.http.put<CommandResult>(['CreditBureauConfiguration', 'configuration', configurationId], body);
+  }
+
   addConfiguration(creditBureauId: number | undefined, body: object): QuietObservable<CommandResult> {
     return this.http.post<CommandResult>(['CreditBureauConfiguration', 'configuration', creditBureauId], body);
   }

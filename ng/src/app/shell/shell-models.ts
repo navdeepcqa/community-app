@@ -34,7 +34,7 @@ export const NOTIFICATION_TARGETS: Record<string, string> = {
   group: '/viewgroup/',
   loan: '/viewloanaccount/',
   shareAccount: '/viewshareaccount/',
-  fixedDeposit: 'viewfixeddepositaccount/',
+  fixedDeposit: '/viewfixeddepositaccount/',
   recurringDepositAccount: '/viewrecurringdepositaccount/',
   shareProduct: '/viewshareproduct/',
   savingsAccount: '/viewsavingaccount/',

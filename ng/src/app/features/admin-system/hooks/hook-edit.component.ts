@@ -20,7 +20,7 @@ export class HookEditComponent implements OnInit {
   private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
 
-  /** Read by the breadcrumb; the legacy controller never sets it (renders empty, as on the baseline). */
+  /** The hook, for the breadcrumb (the original never set it, so its breadcrumb entry was empty). */
   hook: Hook | undefined;
   hookId: number | undefined;
   groupings: HookGrouping[] = [];
@@ -43,6 +43,7 @@ export class HookEditComponent implements OnInit {
   ngOnInit(): void {
     this.api.documentTemplates().subscribe((data) => (this.allUgdTemplates = data));
     this.api.get(this.id, true).subscribe((data) => {
+      this.hook = data;
       this.formData.name = data.name;
       this.formData.displayName = data.displayName;
       this.formData.isActive = data.isActive;

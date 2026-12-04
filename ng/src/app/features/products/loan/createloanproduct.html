@@ -75,7 +75,7 @@
 
                 <div class="form-check col-sm-2">
                     <label>
-                        <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.includeInBorrowerCycle" [ngModel]="formData?.includeInBorrowerCycle" (ngModelChange)="formData.includeInBorrowerCycle = $event" [ngModelOptions]="{ standalone: true }">
+                        <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.includeInBorrowerCycle" [ngModel]="(formData?.includeInBorrowerCycle) === true" (ngModelChange)="formData.includeInBorrowerCycle = $event" [ngModelOptions]="{ standalone: true }">
                     </label>
                 </div>
             </div>
@@ -413,7 +413,7 @@
                         </tr>
                         <tr *ngFor="let borrowerCycleVariation of formData?.interestRateVariationsForBorrowerCycle; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td class="col-sm-2">
-                                <select class="marginleftn19px form-select" id="interestRateValueUsageCondition{{ $index }}" ng-model="borrowerCycleVariation.valueConditionType" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; setSummary(loanproduct, 'interestRateVariationsForBorrowerCycle[$index].code', product?.ValueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let valueConditionType of product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
+                                <select class="marginleftn19px form-select" id="interestRateValueUsageCondition{{ $index }}" ng-model="borrowerCycleVariation.valueConditionType" [ngModel]="borrowerCycleVariation?.valueConditionType" (ngModelChange)="borrowerCycleVariation.valueConditionType = $event; setSummary(loanproduct, 'interestRateVariationsForBorrowerCycle[$index].code', product?.valueConditionTypeOptions,borrowerCycleVariation.valueConditionType,'id','code')" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let valueConditionType of product?.valueConditionTypeOptions" [ngValue]="valueConditionType?.id">{{ valueConditionType?.value }}</option></select>
                             </td>
                             <td><input id="interestRateCycleNumber{{ $index }}" type="text" class="form-control" ng-model="borrowerCycleVariation.borrowerCycleNumber" [ngModel]="borrowerCycleVariation?.borrowerCycleNumber" (ngModelChange)="borrowerCycleVariation.borrowerCycleNumber = $event" [ngModelOptions]="{ standalone: true }" />
                             </td>
@@ -485,7 +485,7 @@
                 </div>
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.isequalamortization') | translate }}</label>
                 <div class="form-check col-sm-1">
-                    <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.isEqualAmortization" [ngModel]="formData?.isEqualAmortization" (ngModelChange)="formData.isEqualAmortization = $event" [ngModelOptions]="{ standalone: true }">
+                    <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.isEqualAmortization" [ngModel]="(formData?.isEqualAmortization) === true" (ngModelChange)="formData.isEqualAmortization = $event" [ngModelOptions]="{ standalone: true }">
                 </div>
             </div>
             <div class="row mb-3" [class.ng-hide]="!(formData?.amortizationType == 0)">

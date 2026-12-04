@@ -14,6 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
 import { openLegacyModal } from '../../shared/legacy-modal';
 import { formatDate } from '../../shared/format/date-format';
+import { LEGACY_QUERY_CODEC } from '../../core/api-url';
 
 /**
  * S11 (reports): small Angular-native helpers shared by the Reports & misc. screens, replacing what the S4
@@ -21,9 +22,9 @@ import { formatDate } from '../../shared/format/date-format';
  * `$route.reload()` hop, `$resource`-style quiet subscriptions and UI Bootstrap template dialogs.
  */
 
-/** Query parameters in AngularJS `$httpParamSerializer` order (sorted keys; null/undefined dropped). */
+/** Query parameters in AngularJS `$httpParamSerializer` order and encoding (sorted keys; null/undefined dropped; space `+`). */
 export function legacyParams(params: Record<string, unknown> | null | undefined): HttpParams {
-  let out = new HttpParams();
+  let out = new HttpParams({ encoder: LEGACY_QUERY_CODEC });
   if (!params) {
     return out;
   }

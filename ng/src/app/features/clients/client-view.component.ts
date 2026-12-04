@@ -1544,8 +1544,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   }
 
   viewCollaterals(): void {
-    // The original navigates to '/clients/:id/viewallclientcollaterals', a route that does not exist.
-    this.nav.go('/clients/' + this.clientId() + '/viewallclientcollaterals');
+    this.nav.go('/viewclient/' + this.clientId() + '/viewallclientcollaterals');
   }
 
   navigateToSavingsOrDepositAccount(eventName: string, accountId: unknown, savingProductType?: unknown): void {

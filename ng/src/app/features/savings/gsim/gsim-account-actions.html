@@ -211,13 +211,13 @@
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.areyousure') | translate }}</label>
             </div>
             <div class="offset-md-3" [class.ng-hide]="!(showDelete)">
-                <button type="reset" (click)="submit(); null" [mifosHasPermission]="'{{taskPermissionName}}'" class="btn btn-outline-secondary">{{ ('label.button.confirm') | translate }}</button>
+                <button type="reset" (click)="submit(); null" [mifosHasPermission]="taskPermissionName ?? ''" class="btn btn-outline-secondary">{{ ('label.button.confirm') | translate }}</button>
                 <button type="submit" (click)="cancel(); null" class="btn btn-primary">{{ ('label.button.cancel') | translate }}</button>
             </div>
 
             <div class="offset-md-3" [class.ng-hide]="showDelete">
                 <button id="cancel" (click)="cancel(); null" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</button>
-                <button id="save" type="submit" [mifosHasPermission]="'{{taskPermissionName}}'" class="btn btn-primary">{{ ('label.button.save') | translate }}</button>
+                <button id="save" type="submit" [mifosHasPermission]="taskPermissionName ?? ''" class="btn btn-primary">{{ ('label.button.save') | translate }}</button>
             </div>
 
         </fieldset>

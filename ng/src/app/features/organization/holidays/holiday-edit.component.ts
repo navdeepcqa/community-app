@@ -79,7 +79,7 @@ export function buildHolidayTree(offices: (OfficeOption & { parentId?: number })
             /><i class="collapsed" [class.ng-hide]="!(node.children.length && node.collapsed)" (click)="toggle(node)"></i
             ><i class="expanded" [class.ng-hide]="!(node.children.length && !node.collapsed)" (click)="toggle(node)"></i
             ><i class="normal" [class.ng-hide]="node.children.length"></i>
-            <span [class]="node === current() ? 'selected' : ''" (click)="selectLabel(node)">() {{ node.name }} </span>
+            <span [class]="node === current() ? 'selected' : ''" (click)="selectLabel(node)">{{ node.name }} </span>
             <div [class.ng-hide]="node.collapsed">
               <ng-container *ngTemplateOutlet="tree; context: { $implicit: node.children }" />
             </div>

@@ -35,9 +35,9 @@ export class CodeEditComponent implements OnInit {
     this.api.values(this.id).subscribe((data) => (this.codevalues = data));
   }
 
-  /** The legacy form has `ng-submit="submit()"` but EditCodeController defines no submit: nothing happens. */
+  /** The original form had `ng-submit="submit()"` with no handler; a form submit adds the code value like the Add button. */
   submit(): void {
-    // intentionally empty (baseline parity)
+    this.addCv();
   }
 
   addCv(): void {

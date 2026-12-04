@@ -5,7 +5,7 @@ import { AddressApi, AddressForm, ClientAddress, CodeOption } from './address.ap
 import { NavigationService } from '../../../core/navigation.service';
 import { sameOption } from '../../../shared/forms';
 
-/** Fields copied from the address into the form (when enabled). Latitude is never copied: the legacy check reads a misspelt `latitue`. */
+/** Fields copied from the address into the form (when enabled). The original never copied latitude (its check read a misspelt `latitue`). */
 const COPIED_FIELDS = [
   'street',
   'addressLine1',
@@ -17,6 +17,7 @@ const COPIED_FIELDS = [
   'stateProvinceId',
   'countryId',
   'postalCode',
+  'latitude',
   'longitude',
 ] as const;
 

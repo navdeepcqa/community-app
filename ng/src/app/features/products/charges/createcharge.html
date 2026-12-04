@@ -150,7 +150,7 @@
                 	<label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.addfeefrequency') | translate }}&nbsp;</label>
 					<div class="col-sm-3">
                         <label class="form-check">
-							<input id="addfeefrequency" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="addfeefrequency" [ngModel]="addfeefrequency" (ngModelChange)="addfeefrequency = $event" [ngModelOptions]="{ standalone: true }">
+							<input id="addfeefrequency" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="addfeefrequency" [ngModel]="(addfeefrequency) === true" (ngModelChange)="addfeefrequency = $event" [ngModelOptions]="{ standalone: true }">
 						</label>
 					</div>
                 </div>
@@ -214,7 +214,7 @@
 
                     <div class="col-sm-3">
                         <label class="form-check">
-                            <input id="ispenalty" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.penalty" [ngModel]="formData?.penalty" (ngModelChange)="formData.penalty = $event" [ngModelOptions]="{ standalone: true }">
+                            <input id="ispenalty" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.penalty" [ngModel]="(formData?.penalty) === true" (ngModelChange)="formData.penalty = $event" [ngModelOptions]="{ standalone: true }">
                         </label>
                     </div>
                 </div>

@@ -5,6 +5,7 @@ import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { API_VERSION_PATH } from '../../../core/api-config';
+import { LEGACY_QUERY_CODEC } from '../../../core/api-url';
 import { ApiErrorStore } from '../../../core/api-errors';
 import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
@@ -13,11 +14,28 @@ import { DatePopDirective } from '../../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { cleanBody, useLegacyFormat } from '../org-shared';
 import { LEGACY_SELECT } from '../../../shared/legacy-select';
-import { PlainElementsDirective } from '../../../shared/plain-elements.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 const V = API_VERSION_PATH;
+
+/** `HH:mm:ss` of a campaign time (a Date holding only the time of day), for the schedule-time input. */
+export function timeText(t: Date | undefined): string {
+  if (!(t instanceof Date) || isNaN(t.getTime())) {
+    return '';
+  }
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${two(t.getHours())}:${two(t.getMinutes())}:${two(t.getSeconds())}`;
+}
+
+/** The campaign time with the input's `HH:mm[:ss]` value applied; an empty or invalid value keeps the old time. */
+export function withTime(old: Date, value: string): Date {
+  const m = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value ?? '');
+  if (!m) {
+    return old;
+  }
+  return new Date(0, 0, 0, +m[1], +m[2], +(m[3] ?? 0));
+}
 
 /** One business-rule (report) parameter, built from `FullParameterList` like the legacy controllers. */
 export interface ReportField {
@@ -52,7 +70,7 @@ export function toReportField(row: unknown[]): ReportField {
 
 /** AngularJS `$http` params: sorted keys, objects as JSON, undefined/null dropped. */
 export function legacyParams(values: Record<string, unknown>): HttpParams {
-  let p = new HttpParams();
+  let p = new HttpParams({ encoder: LEGACY_QUERY_CODEC });
   for (const key of Object.keys(values).sort()) {
     const v = values[key];
     if (v === undefined || v === null) {
@@ -205,15 +223,15 @@ interface WizardStep {
 /**
  * Route `#/createsmscampaign` (S2-R033). Port of createsmscampaign.html + CreateSmsCampaignController.js: the
  * three-step wizard (Campaign → Message → Preview) with the same progress indicator, the business-rule parameters,
- * template column headers, message preview and POST /smscampaigns. `<timepicker>` is kept as an empty element: the
- * legacy app registers no `timepicker` directive (UI Bootstrap 1.x only has `uib-timepicker`), so it renders nothing.
+ * template column headers, message preview and POST /smscampaigns. The schedule time is a time input bound to
+ * `campaignData.time` (the original's `<timepicker>` was not a registered directive and rendered nothing).
  */
 @Component({
   selector: 'mifos-sms-campaign-create',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT, PlainElementsDirective],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -309,7 +327,7 @@ interface WizardStep {
                           <div class="row mb-3">
                             <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.scheduletime' | translate }}<span class="required">*</span></label>
                             <div class="col-sm-3">
-                              <timepicker id="scheduleTime" name="scheduleTime"></timepicker>
+                              <input id="scheduleTime" name="scheduleTime" type="time" step="1" class="form-control" [value]="timeText(c.time)" (change)="c.time = withTime(c.time, $any($event.target).value)" />
                             </div>
                           </div>
                           <div class="row mb-3">
@@ -366,35 +384,32 @@ interface WizardStep {
                             <div class="row mb-3 info">
                               <label class="col-form-label text-sm-end col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                               <div class="col-sm-3">
-                                <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [(ngModel)]="rp.formData[p.inputName]" class="form-select input-xlarge" required (ngModelChange)="getDependencies(p)">
+                                <select chosen="p.selectOptions" [mifosChosen]="p.selectOptions" [id]="p.inputName" [name]="p.inputName" [(ngModel)]="rp.formData[p.inputName]" #pv="ngModel" class="form-select input-xlarge" required (ngModelChange)="getDependencies(p)">
                                   <option [ngValue]="undefined">--{{ 'label.menu.selectone' | translate }}--</option>
                                   @for (o of p.selectOptions ?? []; track $index) {
                                     <option [ngValue]="o.id">{{ o.name }}</option>
                                   }
                                 </select>
                               </div>
-                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
-                              <span class="col-auto px-0"><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
+                                                            <span class="col-auto px-0"><mifos-form-validate [control]="pv.control" [submitted]="attempted()[0]" /></span>
                             </div>
                           }
                           @for (p of rp.reportTextParams(); track p.name) {
                             <div class="row mb-3 info">
                               <label class="col-form-label text-sm-end col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                               <div class="col-sm-3">
-                                <input [id]="p.inputName" [name]="p.inputName" type="text" [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
+                                <input [id]="p.inputName" [name]="p.inputName" type="text" [(ngModel)]="rp.formData[p.inputName]" #pv="ngModel" class="form-control" required />
                               </div>
-                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
-                              <span class="col-auto px-0"><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
+                                                            <span class="col-auto px-0"><mifos-form-validate [control]="pv.control" [submitted]="attempted()[0]" /></span>
                             </div>
                           }
                           @for (p of rp.reportDateParams(); track p.name) {
                             <div class="row mb-3 info">
                               <label class="col-form-label text-sm-end col-sm-2" [attr.for]="p.inputName">{{ p.label | translate }} <span class="required">*</span></label>
                               <div class="col-sm-3">
-                                <input [id]="p.inputName" [name]="p.inputName" type="text" mifosDatePop [(ngModel)]="rp.formData[p.inputName]" class="form-control" required />
+                                <input [id]="p.inputName" [name]="p.inputName" type="text" mifosDatePop [(ngModel)]="rp.formData[p.inputName]" #pv="ngModel" class="form-control" required />
                               </div>
-                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
-                              <span class="col-auto px-0"><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
+                                                            <span class="col-auto px-0"><mifos-form-validate [control]="pv.control" [submitted]="attempted()[0]" /></span>
                             </div>
                           }
                         </div>
@@ -504,6 +519,8 @@ interface WizardStep {
   `,
 })
 export class SmsCampaignCreateComponent implements OnInit {
+  protected readonly timeText = timeText;
+  protected readonly withTime = withTime;
   private readonly http = inject(HttpClient);
   private readonly nav = inject(NavigationService);
   private readonly errors = inject(ApiErrorStore);
@@ -668,7 +685,7 @@ export class SmsCampaignCreateComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, ...LEGACY_SELECT, PlainElementsDirective],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, ...LEGACY_SELECT],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -747,7 +764,7 @@ export class SmsCampaignCreateComponent implements OnInit {
                 <div class="row mb-3">
                   <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.scheduletime' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
-                    <timepicker id="scheduleTime" name="scheduleTime"></timepicker>
+                    <input id="scheduleTime" name="scheduleTime" type="time" step="1" class="form-control" [value]="timeText(c.time)" disabled />
                   </div>
                 </div>
               }
@@ -776,8 +793,6 @@ export class SmsCampaignCreateComponent implements OnInit {
                         }
                       </select>
                     </div>
-                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
-                              <span class="col-auto px-0"><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                   </div>
                 }
                 @for (p of rp.reportTextParams(); track p.name) {
@@ -786,8 +801,6 @@ export class SmsCampaignCreateComponent implements OnInit {
                     <div class="col-sm-3">
                       <input [id]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
                     </div>
-                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
-                              <span class="col-auto px-0"><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                   </div>
                 }
                 @for (p of rp.reportDateParams(); track p.name) {
@@ -796,8 +809,6 @@ export class SmsCampaignCreateComponent implements OnInit {
                     <div class="col-sm-3">
                       <input [id]="p.inputName" [name]="p.inputName" type="text" [value]="rp.formData[p.inputName] ?? ''" class="form-control" disabled />
                     </div>
-                              <!-- the legacy form-validate here never compiles (parse error in its expression), so both messages always show -->
-                              <span class="col-auto px-0"><small class="error">{{ 'label.requirefield' | translate }}</small><small class="required error">{{ 'label.mustbenumeric' | translate }}</small></span>
                   </div>
                 }
                 <hr />
@@ -832,6 +843,7 @@ export class SmsCampaignCreateComponent implements OnInit {
   `,
 })
 export class SmsCampaignEditComponent implements OnInit {
+  protected readonly timeText = timeText;
   readonly campaignId = input<string | number | null>(null);
   private readonly http = inject(HttpClient);
   private readonly nav = inject(NavigationService);

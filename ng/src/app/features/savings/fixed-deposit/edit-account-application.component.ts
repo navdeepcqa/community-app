@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DepositApplicationBase, idOrEmpty } from '../deposit-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
-import { Params, SavingsHttp, run } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { ApplicationTemplate } from '../savings.models';
 import { legacyDate } from '../account-application';
 
@@ -17,7 +17,6 @@ import { legacyDate } from '../account-application';
 })
 export class EditAccountApplicationComponent extends DepositApplicationBase {
   protected readonly kind = 'fixeddepositaccounts';
-  private readonly http = inject(SavingsHttp);
 
   accountId = '';
   clientName?: string;
@@ -60,12 +59,9 @@ export class EditAccountApplicationComponent extends DepositApplicationBase {
       f.depositPeriod = data.depositPeriod;
       f.lockinPeriodFrequency = data.lockinPeriodFrequency;
       f.withHoldTax = data.withHoldTax;
-      if (!data.onAccountClosure) {
-        // The legacy controller read `data.onAccountClosure.id` here and stopped with a TypeError for accounts without a
-        // maturity instruction, so nothing below was filled in (interest types, chart, deposit terms); kept for parity.
-        return;
-      }
-      f.maturityInstructionId = data.onAccountClosure.id;
+      // The original read `data.onAccountClosure.id` and stopped with a TypeError for accounts without a maturity
+      // instruction, leaving the fields below empty; they are filled for every account here.
+      f.maturityInstructionId = data.onAccountClosure?.id;
       f.transferToSavingsId = data.transferToSavingsId;
       this.applyInterestTypes(data, false);
       this.setChart(data.accountChart);
@@ -75,12 +71,12 @@ export class EditAccountApplicationComponent extends DepositApplicationBase {
     });
   }
 
-  /** The legacy controller read the savings product template here (not the fixed deposit one). */
+  /** Loads the fixed deposit product template (the original read the savings product template here by mistake). */
   changeProduct(): void {
     const inparams: Params = { productId: this.formData.productId };
     if (this.formData.clientId) inparams['clientId'] = this.formData.clientId;
     if (this.formData.groupId) inparams['groupId'] = this.formData.groupId;
-    run(this.http.get<ApplicationTemplate & { linkAccountId?: number }>('/savingsaccounts/template', inparams), (data) => {
+    run(this.deposits.template<ApplicationTemplate & { linkAccountId?: number }>(this.kind, inparams), (data) => {
       const f = this.formData;
       this.data = data;
       this.fieldOfficers = data.fieldOfficerOptions ?? [];

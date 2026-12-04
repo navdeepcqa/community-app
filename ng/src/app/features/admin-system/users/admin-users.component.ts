@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { NavigationService } from '../../../core/navigation.service';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { AppUser, UsersApi } from './users.api';
 
@@ -13,14 +14,15 @@ import { AppUser, UsersApi } from './users.api';
 })
 export class AdminUsersComponent implements OnInit {
   private readonly api = inject(UsersApi);
+  private readonly nav = inject(NavigationService);
   users: AppUser[] = [];
 
   ngOnInit(): void {
     this.api.list('id,firstname,lastname,username,officeName').subscribe((data) => (this.users = data));
   }
 
-  /** The legacy controller broadcast `OpenUserFormDialog`, which nothing listens to: clicking does nothing. */
+  /** The original broadcast `OpenUserFormDialog`, which nothing handled; the create-user screen is opened instead. */
   newUserFormDialog(): void {
-    // intentionally empty (baseline parity)
+    this.nav.go('/createuser');
   }
 }

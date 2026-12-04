@@ -299,12 +299,13 @@ export class LoanCreateComponent implements OnInit, DoCheck {
     this.calculateRates();
   }
 
-  /** `_.find(array, o => o[findattr] === model)[retAttr]` (throws like the legacy helper when nothing matches). */
+  /** `_.find(array, o => o[findattr] === model)[retAttr]`; undefined when nothing matches (the original threw a TypeError). */
   formValue<T extends object>(array: T[] | undefined, model: unknown, findattr?: string, retAttr?: string): DynamicJson {
     findattr = findattr ? findattr : 'id';
     retAttr = retAttr ? retAttr : 'value';
     console.log(findattr, retAttr, model);
-    return ((array || []).find((obj) => (obj as Record<string, unknown>)[findattr!] === model) as Record<string, unknown>)[retAttr];
+    const found = (array || []).find((obj) => (obj as Record<string, unknown>)[findattr!] === model) as Record<string, unknown> | undefined;
+    return found?.[retAttr];
   }
 
   addCharge(): void {

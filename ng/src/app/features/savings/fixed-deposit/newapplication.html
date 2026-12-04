@@ -120,7 +120,7 @@
                             <td class="width36 paddedbottom10">
                                 <div class="form-inline">
                                     <input id="depositPeriod" class="form-control" type="text" name="depositPeriod" required mifosLateValidate ng-model="formData.depositPeriod" [ngModel]="formData?.depositPeriod" (ngModelChange)="formData.depositPeriod = $event">
-                                    <select id="depositPeriodFrequencyId" class="form-select width170px" ng-model="formData.depositPeriodFrequencyId" [ngModel]="(formData?.depositPeriodFrequencyId) ?? null" (ngModelChange)="formData.depositPeriodFrequencyId = $event; recurringDetails.depositPeriodFrequencyIdValue = formValue(data?.depositPeriodFrequencyIdOptions,formData.depositPeriodFrequencyId)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of data?.periodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                                    <select id="depositPeriodFrequencyId" class="form-select width170px" ng-model="formData.depositPeriodFrequencyId" [ngModel]="(formData?.depositPeriodFrequencyId) ?? null" (ngModelChange)="formData.depositPeriodFrequencyId = $event; recurringDetails.depositPeriodTypeValue = formValue(data?.periodFrequencyTypeOptions,formData.depositPeriodFrequencyId)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of data?.periodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                                         
                                     </select>
                                     <mifos-form-validate [control]="Terms?.controls?.['depositPeriod'] ?? null" [submitted]="!!(attempted['Terms'] || Terms?.submitted)" />
@@ -196,7 +196,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.transferInterestToSavings" [ngModel]="formData?.transferInterestToSavings" (ngModelChange)="formData.transferInterestToSavings = $event" [ngModelOptions]="{ standalone: true }">
+                                <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.transferInterestToSavings" [ngModel]="(formData?.transferInterestToSavings) === true" (ngModelChange)="formData.transferInterestToSavings = $event" [ngModelOptions]="{ standalone: true }">
                                 <label class="form-label">{{ ('label.input.trasfertosavings') | translate }}</label>
                             </td>
                         </tr>

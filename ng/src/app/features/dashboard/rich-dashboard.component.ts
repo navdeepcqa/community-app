@@ -29,18 +29,11 @@ export function recentActivities(locations: string[]): (string | undefined)[] {
 }
 
 /**
- * What the baseline renders for the recent list: AngularJS `ng-repeat` (no `track by`) refuses lists with duplicate
- * values (`ngRepeat:dupes`) and renders nothing, which happens whenever fewer than 8 recent locations exist.
+ * The recent locations to list (the empty slots dropped). The original's `ng-repeat` (no `track by`) refused the list
+ * with its undefined slots (`ngRepeat:dupes`) and rendered nothing while fewer than 8 recent locations existed.
  */
 export function renderableRecents(recents: (string | undefined)[]): string[] {
-  const seen = new Set<string | undefined>();
-  for (const r of recents) {
-    if (seen.has(r)) {
-      return [];
-    }
-    seen.add(r);
-  }
-  return recents as string[];
+  return recents.filter((r): r is string => !!r);
 }
 
 /** Frequent activities: up to 10 most visited locations (by count, highest first), without `/` and `/home`. */
@@ -75,7 +68,10 @@ export function lastDays(today = new Date()): string[] {
   return out;
 }
 
-/** The last 12 ISO-ish week numbers (RichDashboard.getWeek, including its week-0 → 52 quirk). */
+/**
+ * The last 12 ISO-ish week numbers (RichDashboard.getWeek; week 0 counts as 52). Weeks before week 1 wrap to the
+ * previous year (…, 2, 1, 52, 51); the original went on to 0, -1, -2 in early January.
+ */
 export function lastWeeks(today = new Date()): number[] {
   const check = new Date(today.getTime());
   check.setDate(check.getDate() + 4 - (check.getDay() || 7));
@@ -83,12 +79,13 @@ export function lastWeeks(today = new Date()): number[] {
   check.setMonth(0);
   check.setDate(1);
   let week = Math.floor(Math.round((time - check.getTime()) / 86400000) / 7);
+  if (week == 0) {
+    week = 52;
+  }
   const out: number[] = [];
   for (let i = 0; i < 12; i++) {
-    if (week == 0) {
-      week = 52;
-    }
-    out.push(week - i);
+    const w = week - i;
+    out.push(w > 0 ? w : w + 52);
   }
   return out;
 }

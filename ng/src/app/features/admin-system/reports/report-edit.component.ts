@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
-import { NgForm } from '@angular/forms';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { Report, ReportForm, ReportParameter, ReportsApi } from './reports.api';
 import { NavigationService } from '../../../core/navigation.service';
@@ -20,8 +19,6 @@ export class ReportEditComponent implements OnInit {
   private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   formData: ReportForm = {};
-  /** Read by the template (a form name that does not exist): no message, as on the baseline. */
-  createreportrform: NgForm | undefined;
   reportdetail: Report = {};
   disableFields = false;
   allowedParameterId: number | string | undefined;

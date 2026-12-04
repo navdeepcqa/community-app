@@ -309,26 +309,26 @@
                         </thead>
                         <tbody>
                         <tr *ngFor="let transaction of savingaccountdetails?.transactions; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main" [ngClass]="{strikeoff : transaction?.reversed==true}">
-                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                 {{ transaction?.id }}
                             </td>
-                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                 {{ (transaction?.date) | userDate }}
                             </td>
-                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                 {{ transaction?.transactionType?.value }}
                             </td>
-                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                 <div [class.ng-hide]="!(isDebit(transaction?.transactionType))">
                                     {{ (transaction?.amount) | fmtNumber }}
                                 </div>
                             </td>
-                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                 <div [class.ng-hide]="!(!isDebit(transaction?.transactionType))">
                                     {{ (transaction?.amount) | fmtNumber }}
                                 </div>
                             </td>
-                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                            <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                 {{ (transaction?.runningBalance) | fmtNumber }}
                             </td>
                         </tr></tbody>

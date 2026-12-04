@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { NgForm } from '@angular/forms';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { CreditBureau, CreditBureauApi } from './creditbureau.api';
 import { NavigationService } from '../../../core/navigation.service';
@@ -18,8 +17,6 @@ export class CbAddComponent implements OnInit {
   private readonly api = inject(CreditBureauApi);
   private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
-  /** The template reads `alias.controls` (a form that does not exist under that name): no message, as on the baseline. */
-  alias: NgForm | undefined;
   formData: { alias?: string } = {};
   creditbureaus: CreditBureau[] = [];
   creditBureauId: number | undefined;

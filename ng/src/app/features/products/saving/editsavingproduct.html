@@ -112,7 +112,7 @@
 	        <div class="row mb-3 px-0">
 	        	<label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.applywithdrawalfeefortransfers') | translate }}</label>
 	        	<div class="col-sm-2">
-                    <input id="withdrawalFeeForTransfers" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.withdrawalFeeForTransfers" [ngModel]="formData?.withdrawalFeeForTransfers" (ngModelChange)="formData.withdrawalFeeForTransfers = $event" [ngModelOptions]="{ standalone: true }">
+                    <input id="withdrawalFeeForTransfers" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.withdrawalFeeForTransfers" [ngModel]="(formData?.withdrawalFeeForTransfers) === true" (ngModelChange)="formData.withdrawalFeeForTransfers = $event" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.minbalanceforinterest') | translate }}</label>
                 <div class="col-sm-2">
@@ -135,7 +135,7 @@
 
                 <label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.allowoverdraft') | translate }}</label>
                 <div class="col-sm-2">
-                    <input id="allowOverdraft" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.allowOverdraft" [ngModel]="formData?.allowOverdraft" (ngModelChange)="formData.allowOverdraft = $event" [ngModelOptions]="{ standalone: true }">
+                    <input id="allowOverdraft" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.allowOverdraft" [ngModel]="(formData?.allowOverdraft) === true" (ngModelChange)="formData.allowOverdraft = $event" [ngModelOptions]="{ standalone: true }">
                 </div>
 	            <label class="col-form-label text-sm-end col-sm-2" [class.ng-hide]="!(formData?.allowOverdraft)">{{ ('label.input.overdraftlimit') | translate }}</label>
 	            <div class="col-sm-2" [class.ng-hide]="!(formData?.allowOverdraft)">
@@ -157,7 +157,7 @@
 
                 <label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.lienallowed') | translate }}</label>
                 <div class="col-sm-2">
-                    <input id="lienAllowed" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.lienAllowed" [ngModel]="formData?.lienAllowed" (ngModelChange)="formData.lienAllowed = $event" [ngModelOptions]="{ standalone: true }">
+                    <input id="lienAllowed" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.lienAllowed" [ngModel]="(formData?.lienAllowed) === true" (ngModelChange)="formData.lienAllowed = $event" [ngModelOptions]="{ standalone: true }">
                 </div>
 	            <label class="col-form-label text-sm-end col-sm-2" [class.ng-hide]="!(formData?.lienAllowed)">{{ ('label.input.maxallowedlienlimit') | translate }}</label>
 	            <div class="col-sm-2" [class.ng-hide]="!(formData?.lienAllowed)">
@@ -169,7 +169,7 @@
                     <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.withholdtax') | translate }}" container="body"></i>
                 </label>
                 <div class="col-sm-2">
-                    <input id="withHoldTax" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.withHoldTax" [ngModel]="formData?.withHoldTax" (ngModelChange)="formData.withHoldTax = $event" [ngModelOptions]="{ standalone: true }">
+                    <input id="withHoldTax" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.withHoldTax" [ngModel]="(formData?.withHoldTax) === true" (ngModelChange)="formData.withHoldTax = $event" [ngModelOptions]="{ standalone: true }">
                 </div>
                 <div [class.ng-hide]="!(formData?.withHoldTax)" class="row mx-0 px-0">
                     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.taxgroup') | translate }}</label>
@@ -183,7 +183,7 @@
 			<div class="row mb-3 px-0">
 				<label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.isDormancyTrackingActive') | translate }}</label>
 				<div class="col-sm-2">
-					<input id="isDormancyTrackingActive" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.isDormancyTrackingActive" [ngModel]="formData?.isDormancyTrackingActive" (ngModelChange)="formData.isDormancyTrackingActive = $event" [ngModelOptions]="{ standalone: true }">
+					<input id="isDormancyTrackingActive" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.isDormancyTrackingActive" [ngModel]="(formData?.isDormancyTrackingActive) === true" (ngModelChange)="formData.isDormancyTrackingActive = $event" [ngModelOptions]="{ standalone: true }">
 				</div>
 				<label class="col-form-label text-sm-end col-sm-2" [class.ng-hide]="!(formData?.isDormancyTrackingActive)">{{ ('label.input.daysToInactive') | translate }}</label>
 				<div class="col-sm-2" [class.ng-hide]="!(formData?.isDormancyTrackingActive)">

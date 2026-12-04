@@ -23,8 +23,6 @@ export class LoanChargeEditComponent implements OnInit {
   @Input() loanId?: string;
   @Input() id?: string;
   formData: { amount?: number; locale?: string } = {};
-  /** The legacy breadcrumb link is malformed (`{{loanId{{…}}`): AngularJS leaves the raw text in href and renders no label. */
-  readonly brokenHref = "#/viewloanaccount/{{loanId{{'label.anchor.viewloanaccount' | translate}}";
 
   ngOnInit(): void {
     this.api.loanGet<LoanCharge>({ resourceType: 'charges', loanId: this.loanId, resourceId: this.id, template: true })

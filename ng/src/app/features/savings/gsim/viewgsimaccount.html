@@ -25,7 +25,7 @@
             <div class="col-sm-12 col-md-12 primarydiv">
                 <div class="float-end btn-group">
 
-                    <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
+                    <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [mifosHasPermission]="button.taskPermissionName ?? ''" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
 
 
                     <span [class.ng-hide]="!(buttons?.options)" uib-dropdown class="btn-group dropdown">
@@ -35,7 +35,7 @@
                           </a>
                           <ul class="dropdown dropdown-menu dropdown-menu-end">
                               <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
-                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" [mifosHasPermission]="'{{button.taskPermissionName}}'" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
+                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" [mifosHasPermission]="button.taskPermissionName ?? ''" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
                               </li>
                           </ul>
                       </span>

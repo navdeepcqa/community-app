@@ -5,7 +5,7 @@ import { SAVINGS_IMPORTS } from '../savings-imports';
 
 /**
  * `#/viewrecurringdepositaccount/:id` (S7-R036). Port of `views/deposits/recurring/viewaccountdetails.html` +
- * ViewRecurringDepositAccountDetailsController (its view has no `routeTo`, so transaction rows do not navigate).
+ * ViewRecurringDepositAccountDetailsController (its controller had no `routeTo`; transaction rows now open the transaction).
  */
 @Component({
   selector: 'mifos-v-deposits-recurring-viewaccountdetails',
@@ -72,8 +72,12 @@ export class ViewaccountdetailsComponent extends DepositDetailsBase {
     }
   }
 
-  /** Not defined by the legacy controller: clicking a transaction does nothing. */
-  routeTo(..._args: unknown[]): void {
-    return;
+  /** The original controller never defined `routeTo`; it opens the transaction as the FD and savings views do. */
+  routeTo(accountId: number | undefined, transactionId: number, accountTransfer: unknown, transferId: number | undefined): void {
+    if (accountTransfer) {
+      this.nav.go('/viewaccounttransfers/' + transferId);
+    } else {
+      this.nav.go('/viewrecurringdepositaccounttrxn/' + accountId + '/' + transactionId);
+    }
   }
 }

@@ -149,7 +149,7 @@
                     <label class="form-label">{{ ('label.input.trasfertosavings') | translate }}</label>
                 </td>
                 <td>
-                    <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.transferInterestToSavings" [ngModel]="formData?.transferInterestToSavings" (ngModelChange)="formData.transferInterestToSavings = $event" [ngModelOptions]="{ standalone: true }">
+                    <input type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.transferInterestToSavings" [ngModel]="(formData?.transferInterestToSavings) === true" (ngModelChange)="formData.transferInterestToSavings = $event" [ngModelOptions]="{ standalone: true }">
                 </td>
             </tr>
             <tr>

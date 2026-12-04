@@ -165,8 +165,8 @@ export class GsimAccountActionsComponent implements OnInit {
         this.depositArray = [];
         this.showDepositTable = true;
         paymentTypes();
-        // the legacy controller always asked for group 2
-        run(this.lookups.gsimAccounts<GsimAccount[]>({ groupId: 2, parentGSIMId: p['parentId'] }), (data) => {
+        // the original always asked for group 2; the route's group is used
+        run(this.lookups.gsimAccounts<GsimAccount[]>({ groupId: p['groupId'], parentGSIMId: p['parentId'] }), (data) => {
           this.gsimAccounts = data[0].childGSIMAccounts ?? [];
           this.parentGSIM = data[0];
           this.depositArray = this.gsimAccounts.map((a) => ({ childAccountId: a.id, accountNo: a.accountNo, accountBalance: a.accountBalance }));

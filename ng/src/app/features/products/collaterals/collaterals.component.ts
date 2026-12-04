@@ -16,11 +16,8 @@ export class CollateralsComponent implements OnInit {
   private readonly api = inject(CollateralsApi);
   private readonly nav = inject(NavigationService);
 
-  /**
-   * The legacy view pages by `CollateralsPerPage` while its controller set `CollateralPerPage`, so the page size was
-   * never defined; kept undefined to show exactly the same rows and pager.
-   */
-  readonly CollateralsPerPage: number | undefined = undefined;
+  /** 15 per page (the original view read `CollateralsPerPage` while its controller set `CollateralPerPage = 15`). */
+  readonly CollateralsPerPage = 15;
   page = 1;
   collaterals: Collateral[] | undefined;
 

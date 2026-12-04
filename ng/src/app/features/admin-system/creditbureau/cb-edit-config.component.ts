@@ -28,23 +28,25 @@ export class CbEditConfigComponent implements OnInit {
 
   ngOnInit(): void {
     this.bureauId = this.creditbureauId;
-    // the legacy view applies the controller twice (page + form): two identical requests on the baseline
-    this.api.configurations(this.bureauId).subscribe();
     this.api.configurations(this.bureauId).subscribe((data) => (this.creditBureauConfigurations = data));
   }
 
-  /** The form's submit is not defined by the legacy controller: nothing happens. */
+  /** Enter in the form saves like the Submit button (the original form had no submit handler). */
   submit(): void {
-    // intentionally empty (baseline parity)
+    this.submits();
   }
 
   /**
-   * The legacy submit reads `creditBureauConfiguration.creditBureauConfigurationId` from the page scope, where it
-   * never exists (the select writes into the form's scope), so it stops with a TypeError before any request.
-   * Nothing is sent here either.
+   * PUT the value and description of the chosen configuration (resource `updateCreditBureauConfiguration`), staying on
+   * the page like the original (its success callback was empty). Nothing is sent until a configuration is chosen (the
+   * original stopped with a TypeError then).
    */
   submits(_id?: string): void {
-    // intentionally empty (baseline parity)
+    const configurationId = this.chosen.creditBureauConfigurationId;
+    if (configurationId == null) {
+      return;
+    }
+    this.api.updateConfiguration(configurationId, this.formData).subscribe();
   }
 
   cancel(): void {

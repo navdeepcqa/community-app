@@ -257,7 +257,7 @@
                         <label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.withholdtax') | translate }}</label>
                         <i class="fa fa-question-circle col-sm-1" ngbTooltip="{{ ('label.tooltip.withholdtax') | translate }}"></i>
                         <div class="col-sm-2">
-                            <input id="withHoldTax" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.withHoldTax" [ngModel]="formData?.withHoldTax" (ngModelChange)="formData.withHoldTax = $event" [ngModelOptions]="{ standalone: true }">
+                            <input id="withHoldTax" type="checkbox" ng-true-value="true" ng-false-value="false" ng-model="formData.withHoldTax" [ngModel]="(formData?.withHoldTax) === true" (ngModelChange)="formData.withHoldTax = $event" [ngModelOptions]="{ standalone: true }">
                         </div>
                         <div *ngIf="formData?.withHoldTax" class="row mx-0 px-0">
                             <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.taxgroup') | translate }}<span class="required">*</span></label>

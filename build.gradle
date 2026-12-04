@@ -1,39 +1,48 @@
-apply plugin:"war"
-apply plugin:"maven"
+// WAR packaging of the Mifos X community app (Angular 22, built by the Angular CLI).
+//
+//   gradle war                      # runs ./build.sh (npm ci, production build, tool tests, build stamp), then packages
+//   gradle war -PskipUiBuild        # packages an existing dist/mifos-ng/browser (e.g. after `npm run build` in CI)
+//   gradle publishToMavenLocal      # installs org.mifosplatform.angularui:community-app:<version> (war) into ~/.m2
+//
+// The WAR contains only the Angular CLI output (dist/mifos-ng/browser: index.html, the bundles and the static assets)
+// plus WEB-INF/web.xml. Its root serves index.html (welcome file); routes are hash URLs (#/...), so the servlet
+// container needs no rewrite rules. Requires Gradle 7+ (the legacy `maven` plugin is replaced by `maven-publish`).
 
-war {
-	// TODO This, for now, really *SHOULD* normally be:
-	//    from "app"
-	// but, because of pending https://github.com/openMF/community-app/issues/201
-	// we unfortunately need to package the entiry project (and then access /app), so:
-	from "."
-	exclude "build/**"
-	exclude "node_modules"
-	exclude "dist"
-	exclude ".settings"
-	exclude ".gradle"
-	exclude "app/WEB-INF/"
-	webInf { from 'app/WEB-INF' }  
-
-	// TODO Package the Angular CLI output instead:
-	//    from "dist/mifos-ng/browser"
+plugins {
+    id 'war'
+    id 'maven-publish'
 }
 
-war.doFirst {
-    exec {
-        // Angular CLI build (slice S0b); Bower and Grunt are gone.
-        commandLine 'npm', 'ci'
-    }
-    exec {
-        commandLine 'npm', 'run', 'build'
+group = 'org.mifosplatform.angularui'
+version = '1.0.0-SNAPSHOT'
+
+def uiDist = layout.projectDirectory.dir('dist/mifos-ng/browser')
+
+def buildUi = tasks.register('buildUi', Exec) {
+    description = 'Builds the Angular app into dist/mifos-ng/browser (./build.sh).'
+    group = 'build'
+    workingDir = projectDir
+    commandLine 'bash', 'build.sh'
+    onlyIf { !project.hasProperty('skipUiBuild') }
+}
+
+tasks.named('war', War) {
+    dependsOn buildUi
+    archiveBaseName = 'community-app'
+    from uiDist
+    webInf { from 'app/WEB-INF' }
+    doFirst {
+        if (!uiDist.file('index.html').asFile.exists()) {
+            throw new GradleException("${uiDist.asFile} has no index.html: run `npm run build` (or drop -PskipUiBuild)")
+        }
     }
 }
 
-install {
-    repositories.mavenInstaller {
-        pom.groupId = 'org.mifosplatform.angularui'
-        pom.artifactId = 'community-app'
-        pom.version = '1.0.0-SNAPSHOT'
+publishing {
+    publications {
+        communityApp(MavenPublication) {
+            artifactId = 'community-app'
+            from components.web
+        }
     }
 }
-

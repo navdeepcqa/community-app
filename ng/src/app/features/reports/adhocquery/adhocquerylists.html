@@ -6,7 +6,7 @@
     <div class="card well">
         <div class="row">
             <div class="col-md-9 col-sm-9">
-                <input type="text" (keyup)="s.onFilter?.()" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+                <input type="text" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [(ngModel)]="filterText" [ngModelOptions]="{ standalone: true }">
             </div>
             <div class="col-md-3 col-sm-3">
                 <a class="btn btn-primary pull-right" href="#/createadhocquery" [mifosHasPermission]="'CREATE_ADHOC'"><i class="fa fa-plus fa fa-large"></i>{{ ('label.anchor.createadhoc') | translate }}</a>
@@ -26,15 +26,15 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let adhocquery of (s.adhocquerys) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let adhocquery of adhocquerys | ngjs:'orderBy':'name':reverse | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <!-- <td class="pointer" data-ng-click="routeTo(aduocquery.id)">{{aduocquery.name}}</td> -->
-                <td class="pointer" (click)="s.routeTo?.(adhocquery.id); null">{{ adhocquery?.name }}</td>
-                <td class="pointer" (click)="s.routeTo?.(adhocquery.id); null">{{ adhocquery?.query }}</td>
-                <td class="pointer" (click)="s.routeTo?.(adhocquery.id); null">{{ adhocquery?.tableName }}</td>
-                <td class="pointer" (click)="s.routeTo?.(adhocquery.id); null">{{ adhocquery?.email }}</td>
-                <td class="pointer" (click)="s.routeTo?.(adhocquery.id); null">{{ (adhocquery?.reportRunFrequency) | translate }} </td>
-                <td class="pointer" (click)="s.routeTo?.(adhocquery.id); null">{{ adhocquery?.isActive }} </td>
-                <td class="pointer" (click)="s.routeTo?.(adhocquery.id); null">{{ adhocquery?.createdBy }}</td>
+                <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.name }}</td>
+                <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.query }}</td>
+                <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.tableName }}</td>
+                <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.email }}</td>
+                <td class="pointer" (click)="routeTo(adhocquery.id)">{{ $any(adhocquery?.reportRunFrequency) | translate }} </td>
+                <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.isActive }} </td>
+                <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.createdBy }}</td>
             </tr>
             </tbody>
         </table>

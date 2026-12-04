@@ -29,10 +29,10 @@ export const S9_SCREENS: Record<string, ScreenLoader> = {
 
 /** S9 routes (appendix A S9-R001..R023) re-pointed at S1's lazy `<mifos-route>` host. */
 export const S9_ROUTES: MigratedRoute[] = [
-  { id: 'S9-R001', path: '/templates', screen: 'r-templates', inputs: { routeParams: '*' } },
-  { id: 'S9-R002', path: '/createtemplate', screen: 'r-createtemplate', inputs: { routeParams: '*' } },
-  { id: 'S9-R003', path: '/viewtemplate/:id', screen: 'r-viewtemplate', inputs: { routeParams: '*' } },
-  { id: 'S9-R004', path: '/edittemplate/:id', screen: 'r-edittemplate', inputs: { routeParams: '*' } },
+  { id: 'S9-R001', path: '/templates', screen: 'r-templates' },
+  { id: 'S9-R002', path: '/createtemplate', screen: 'r-createtemplate' },
+  { id: 'S9-R003', path: '/viewtemplate/:id', screen: 'r-viewtemplate', inputs: { id: 'id' } },
+  { id: 'S9-R004', path: '/edittemplate/:id', screen: 'r-edittemplate', inputs: { id: 'id' } },
   { id: 'S9-R005', path: '/viewsurvey/:id', screen: 'r-viewsurvey', inputs: { routeParams: '*' } },
   { id: 'S9-R006', path: '/clients/survey/:clientId', screen: 'r-viewclientsurvey', inputs: { routeParams: '*' } },
   { id: 'S9-R007', path: '/search/:query', screen: 'r-glresults', inputs: { routeParams: '*' } },
@@ -47,10 +47,10 @@ export const S9_ROUTES: MigratedRoute[] = [
   { id: 'S9-R016', path: '/surveys', screen: 'r-surveys', inputs: { routeParams: '*' } },
   { id: 'S9-R017', path: '/surveys/add', screen: 'r-createsurvey', inputs: { routeParams: '*' } },
   { id: 'S9-R018', path: '/editsurvey/:id', screen: 'r-editsurvey', inputs: { routeParams: '*' } },
-  { id: 'S9-R019', path: '/adhocquery/', screen: 'r-adhocquerylists', inputs: { routeParams: '*' } },
-  { id: 'S9-R020', path: '/createadhocquery/', screen: 'r-createadhocquery', inputs: { routeParams: '*' } },
-  { id: 'S9-R021', path: '/viewadhocquery/:id', screen: 'r-viewadhocquery', inputs: { routeParams: '*' } },
-  { id: 'S9-R022', path: '/editadhocquery/:id', screen: 'r-editadhocquery', inputs: { routeParams: '*' } },
+  { id: 'S9-R019', path: '/adhocquery/', screen: 'r-adhocquerylists' },
+  { id: 'S9-R020', path: '/createadhocquery/', screen: 'r-createadhocquery' },
+  { id: 'S9-R021', path: '/viewadhocquery/:id', screen: 'r-viewadhocquery', inputs: { id: 'id' } },
+  { id: 'S9-R022', path: '/editadhocquery/:id', screen: 'r-editadhocquery', inputs: { id: 'id' } },
   { id: 'S9-R023', path: '/selfservice/createuser/:clientId', screen: 'r-createuser', inputs: { routeParams: '*' } },
 ];
 

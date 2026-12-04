@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, Injector, OnInit, TemplateRef, comp
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { DateFormatPipe, PrettifyDataTableColumnPipe } from '../../shared/pipes';
@@ -678,7 +678,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
 export class GroupViewComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
 
@@ -753,15 +753,15 @@ export class GroupViewComponent implements OnInit {
   }
 
   routeTo(path: string): void {
-    this.bridge.navigate(path);
+    this.nav.go(path);
   }
 
   routeToGLIM(glim: any): void {
-    this.bridge.navigate('/viewglimaccount/' + this.groupId() + '/' + glim.accountNumber + '/' + glim.glimId);
+    this.nav.go('/viewglimaccount/' + this.groupId() + '/' + glim.accountNumber + '/' + glim.glimId);
   }
 
   routeToGSIM(accountNumber: unknown): void {
-    this.bridge.navigate('/viewgsimaccount/' + this.groupId() + '/' + accountNumber);
+    this.nav.go('/viewgsimaccount/' + this.groupId() + '/' + accountNumber);
   }
 
   openModal(tpl: TemplateRef<unknown>): void {
@@ -773,7 +773,7 @@ export class GroupViewComponent implements OnInit {
     this.api.delete(['groups', this.groupId()]).subscribe({
       next: () => {
         this.ref?.close('delete');
-        this.bridge.navigate('/groups');
+        this.nav.go('/groups');
       },
       error: () => undefined,
     });
@@ -783,7 +783,7 @@ export class GroupViewComponent implements OnInit {
     this.api.post(['groups', this.groupId()], { staffId: this.group().staffId }, { command: 'unassignstaff' }).subscribe({
       next: () => {
         this.ref?.close('unassign');
-        this.bridge.reloadRoute();
+        this.nav.reload();
       },
       error: () => undefined,
     });
@@ -792,7 +792,7 @@ export class GroupViewComponent implements OnInit {
   delrole(roleId: unknown): void {
     const id = this.groupId();
     this.api.post(['groups', id], {}, { command: 'unassignRole', roleId: roleId as number }).subscribe({
-      next: () => this.api.get(['groups', id]).pipe(quiet()).subscribe(() => this.bridge.reloadRoute()),
+      next: () => this.api.get(['groups', id]).pipe(quiet()).subscribe(() => this.nav.reload()),
       error: () => undefined,
     });
   }
@@ -811,16 +811,16 @@ export class GroupViewComponent implements OnInit {
 
   deleteAll(table: string, entityId: unknown): void {
     this.api.delete(['datatables', table, entityId as string], { genericResultSet: 'true' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   viewDataTable(table: string, data: any): void {
     if (this.dt()?.isMultirow) {
-      this.bridge.navigate('/viewdatatableentry/' + table + '/' + this.group().id + '/' + data.row[0]);
+      this.nav.go('/viewdatatableentry/' + table + '/' + this.group().id + '/' + data.row[0]);
     } else {
-      this.bridge.navigate('/viewsingledatatableentry/' + table + '/' + this.group().id);
+      this.nav.go('/viewsingledatatableentry/' + table + '/' + this.group().id);
     }
   }
 }

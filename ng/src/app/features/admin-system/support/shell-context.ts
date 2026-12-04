@@ -24,6 +24,8 @@ export interface ShellState {
   updateDf?: (df: string) => void;
   logout?: () => void;
   currentSession?: { user?: { userId?: number } };
+  /** True while API requests run (the legacy `$rootScope.blockUI`). */
+  blockUI?: boolean;
 }
 
 /** The shell's state, or null when the screen is rendered outside the shell (unit tests). */

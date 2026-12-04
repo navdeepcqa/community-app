@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { injectShell } from '../admin-system/support/shell-context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -7,12 +7,12 @@ import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 export const TIME_FORMAT = 'HH:mm';
 
 /**
- * `$rootScope.blockUI` (set by the request pipeline while a call is in flight): Save buttons hide and a
- * "Processing" button shows, like `ng-hide="blockUI"` / `ng-show="blockUI"` in the legacy forms.
+ * The application's `blockUI` flag (set by the request pipeline while a call is in flight, read through the shell):
+ * Save buttons hide and a "Processing" button shows, like `ng-hide="blockUI"` / `ng-show="blockUI"` in the legacy forms.
  */
 export function useBlockUi(): () => boolean {
-  const bridge = inject(LegacyBridgeService);
-  return () => !!bridge.get<any>('$rootScope')?.blockUI;
+  const shell = injectShell();
+  return () => !!shell?.blockUI;
 }
 
 /** `scope.fieldType(type)` from the client/group/center controllers. */

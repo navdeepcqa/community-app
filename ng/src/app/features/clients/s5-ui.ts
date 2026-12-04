@@ -1,29 +1,22 @@
 import { AfterViewInit, Component, Directive, ElementRef, HostListener, OnDestroy, Pipe, PipeTransform, computed, inject, input, output, signal } from '@angular/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NgjsNumberPipe } from '../../shared/ngjs-pipes';
 import { LocalStorageService } from '../../core/local-storage.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /**
- * AngularJS `number` filter (locale aware through the legacy `$filter` while the hybrid runs): null/undefined and
- * non-numeric values render as an empty string, like `{{value | number}}` in the legacy templates.
+ * AngularJS `number` filter (locale aware, same output as the original app through the shared `ngjsNumber`): null,
+ * undefined and non-numeric values render as an empty string, like `{{value | number}}` in the legacy templates.
  */
 @Pipe({ name: 'ngNumber', standalone: true, pure: false })
 export class NgNumberPipe implements PipeTransform {
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly number = new NgjsNumberPipe();
 
   transform(value: unknown, fractionSize?: number): string {
     if (value === null || value === undefined || value === '' || isNaN(Number(value))) {
       return '';
     }
-    const $filter = this.bridge.get<any>('$filter');
-    if ($filter) {
-      return $filter('number')(value, fractionSize);
-    }
-    const n = Number(value);
-    return fractionSize === undefined
-      ? n.toLocaleString('en-US', { maximumFractionDigits: 3 })
-      : n.toLocaleString('en-US', { minimumFractionDigits: fractionSize, maximumFractionDigits: fractionSize });
+    return this.number.transform(value, fractionSize);
   }
 }
 

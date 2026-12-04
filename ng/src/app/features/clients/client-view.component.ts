@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../../core/api-config';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
@@ -1299,7 +1299,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   readonly clientId = input.required<string>();
 
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly tabs = useTabPersistence('clientTabset');
@@ -1515,38 +1515,38 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   }
 
   routeToChargeOverview(): void {
-    this.bridge.navigate(this.pathToChargeOverview());
+    this.nav.go(this.pathToChargeOverview());
   }
 
   routeToCharge(chargeId: unknown): void {
-    this.bridge.navigate('/viewclient/' + this.client().id + '/charges/' + chargeId);
+    this.nav.go('/viewclient/' + this.client().id + '/charges/' + chargeId);
   }
 
   routeToLoan(id: unknown): void {
-    this.bridge.navigate('/viewloanaccount/' + id);
+    this.nav.go('/viewloanaccount/' + id);
   }
 
   routeToSaving(id: unknown, depositTypeCode: string): void {
     if (depositTypeCode === 'depositAccountType.savingsDeposit') {
-      this.bridge.navigate('/viewsavingaccount/' + id);
+      this.nav.go('/viewsavingaccount/' + id);
     } else if (depositTypeCode === 'depositAccountType.fixedDeposit') {
-      this.bridge.navigate('/viewfixeddepositaccount/' + id);
+      this.nav.go('/viewfixeddepositaccount/' + id);
     } else if (depositTypeCode === 'depositAccountType.recurringDeposit') {
-      this.bridge.navigate('/viewrecurringdepositaccount/' + id);
+      this.nav.go('/viewrecurringdepositaccount/' + id);
     }
   }
 
   routeToShareAccount(id: unknown): void {
-    this.bridge.navigate('/viewshareaccount/' + id);
+    this.nav.go('/viewshareaccount/' + id);
   }
 
   routeToCollateral(id: unknown): void {
-    this.bridge.navigate('/viewclient/' + this.clientId() + '/viewclientcollateral/' + id);
+    this.nav.go('/viewclient/' + this.clientId() + '/viewclientcollateral/' + id);
   }
 
   viewCollaterals(): void {
     // The original navigates to '/clients/:id/viewallclientcollaterals', a route that does not exist.
-    this.bridge.navigate('/clients/' + this.clientId() + '/viewallclientcollaterals');
+    this.nav.go('/clients/' + this.clientId() + '/viewallclientcollaterals');
   }
 
   navigateToSavingsOrDepositAccount(eventName: string, accountId: unknown, savingProductType?: unknown): void {
@@ -1554,14 +1554,14 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     const type = savingProductType as number;
     if (eventName === 'deposit') {
       // eslint-disable-next-line eqeqeq
-      if (type == 100) this.bridge.navigate('/savingaccount/' + accountId + '/deposit');
+      if (type == 100) this.nav.go('/savingaccount/' + accountId + '/deposit');
       // eslint-disable-next-line eqeqeq
-      if (type == 300) this.bridge.navigate('/recurringdepositaccount/' + accountId + '/deposit');
+      if (type == 300) this.nav.go('/recurringdepositaccount/' + accountId + '/deposit');
     } else if (eventName === 'withdraw') {
       // eslint-disable-next-line eqeqeq
-      if (type == 100) this.bridge.navigate('/savingaccount/' + accountId + '/withdrawal');
+      if (type == 100) this.nav.go('/savingaccount/' + accountId + '/withdrawal');
       // eslint-disable-next-line eqeqeq
-      if (type == 300) this.bridge.navigate('/recurringdepositaccount/' + accountId + '/withdrawal');
+      if (type == 300) this.nav.go('/recurringdepositaccount/' + accountId + '/withdrawal');
     }
   }
 
@@ -1569,17 +1569,17 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     // $resource `waive(params, success)` on a POST action: the params object becomes the body (and fills the URL).
     const id = this.clientId();
     this.api.post(['clients', id, 'charges', chargeId as string], { clientId: id, resourceType: chargeId }, { command: 'waive' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   viewstandinginstruction(): void {
-    this.bridge.navigate('/liststandinginstructions/' + this.client().officeId + '/' + this.client().id);
+    this.nav.go('/liststandinginstructions/' + this.client().officeId + '/' + this.client().id);
   }
 
   createstandinginstruction(): void {
-    this.bridge.navigate('/createstandinginstruction/' + this.client().officeId + '/' + this.client().id + '/fromsavings');
+    this.nav.go('/createstandinginstruction/' + this.client().officeId + '/' + this.client().id + '/fromsavings');
   }
 
   // --- modals ---
@@ -1598,7 +1598,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     this.api.delete(['clients', this.clientId()]).subscribe({
       next: () => {
         this.closeModal('delete');
-        this.bridge.navigate('/clients');
+        this.nav.go('/clients');
       },
       error: () => undefined,
     });
@@ -1608,7 +1608,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     this.api.post(['clients', this.clientId()], { staffId: this.client().staffId }, { command: 'unassignstaff' }).subscribe({
       next: () => {
         this.closeModal('unassign');
-        this.bridge.reloadRoute();
+        this.nav.reload();
       },
       error: () => undefined,
     });
@@ -1629,7 +1629,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     }
     this.api.upload(['clients', this.clientId(), 'images'], { file: this.file }).subscribe(() => {
       this.closeModal('upload');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
@@ -1646,7 +1646,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
       .upload(['clients', this.clientId(), 'documents'], { name: 'clientSignature', description: 'client signature', file: this.file })
       .subscribe(() => {
         this.closeModal('upload');
-        this.bridge.reloadRoute();
+        this.nav.reload();
       });
   }
 
@@ -1665,14 +1665,14 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   deleteSigConfirm(): void {
     this.api.delete(['clients', this.clientId(), 'documents', this.modalDocId()]).subscribe(() => {
       this.closeModal('upload');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
   deletePicConfirm(): void {
     this.api.delete(['clients', this.clientId(), 'images']).subscribe(() => {
       this.closeModal('delete');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
@@ -1757,7 +1757,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
     this.api.post(['clients', this.clientId(), 'images'], this.picture).subscribe(() => {
       this.stopStream();
       this.closeModal('upload');
-      this.bridge.reloadRoute();
+      this.nav.reload();
     });
   }
 
@@ -1788,33 +1788,33 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   // --- address / family ---
 
   routeToAddress(): void {
-    this.bridge.navigate('/address/' + this.clientId());
+    this.nav.go('/address/' + this.clientId());
   }
 
   changeAddressStatus(id: unknown, status: boolean, addressId: unknown): void {
     this.api.put(['client', id as string, 'addresses'], { isActive: !status, addressId }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   routeToEditAddress(clientId: unknown, addressId: unknown): void {
-    this.bridge.navigate('/editAddress/' + clientId + '/' + addressId + '/' + this.clientId());
+    this.nav.go('/editAddress/' + clientId + '/' + addressId + '/' + this.clientId());
   }
 
   deleteFamilyMember(familyId: unknown): void {
     this.api.delete(['clients', this.clientId(), 'familymembers', familyId as string]).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   editFamilyMember(familyId: unknown): void {
-    this.bridge.navigate('/editfamilymember/' + this.clientId() + '/' + familyId);
+    this.nav.go('/editfamilymember/' + this.clientId() + '/' + familyId);
   }
 
   routeToAddFamilyMember(): void {
-    this.bridge.navigate('/addfamilymembers/' + this.clientId());
+    this.nav.go('/addfamilymembers/' + this.clientId());
   }
 
   // --- identities / documents ---
@@ -1900,16 +1900,16 @@ export class ClientViewComponent implements OnInit, OnDestroy {
 
   deleteAll(apptableName: string, entityId: unknown): void {
     this.api.delete(['datatables', apptableName, entityId as string], { genericResultSet: 'true' }).subscribe({
-      next: () => this.bridge.reloadRoute(),
+      next: () => this.nav.reload(),
       error: () => undefined,
     });
   }
 
   viewDataTable(registeredTableName: string, data: any): void {
     if (this.dt()?.isMultirow) {
-      this.bridge.navigate('/viewdatatableentry/' + registeredTableName + '/' + this.client().id + '/' + data.row[0]);
+      this.nav.go('/viewdatatableentry/' + registeredTableName + '/' + this.client().id + '/' + data.row[0]);
     } else {
-      this.bridge.navigate('/viewsingledatatableentry/' + registeredTableName + '/' + this.client().id);
+      this.nav.go('/viewsingledatatableentry/' + registeredTableName + '/' + this.client().id);
     }
   }
 
@@ -1974,7 +1974,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   getcreditreport(creditBureauId: unknown): void {
     // eslint-disable-next-line eqeqeq
     if (creditBureauId == 1) {
-      this.bridge.navigate('/creditreport/thitsaworkCreditbureau/' + creditBureauId);
+      this.nav.go('/creditreport/thitsaworkCreditbureau/' + creditBureauId);
     } else {
       alert('Please Select Respective integrated Credit Bureau');
     }
@@ -1983,7 +1983,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   uploadReport(creditBureauId: unknown): void {
     // eslint-disable-next-line eqeqeq
     if (creditBureauId == 1) {
-      this.bridge.navigate('/creditreport/thitsaworkUploadCreditbureau/' + this.clientId() + '/' + creditBureauId);
+      this.nav.go('/creditreport/thitsaworkUploadCreditbureau/' + this.clientId() + '/' + creditBureauId);
     }
   }
 }

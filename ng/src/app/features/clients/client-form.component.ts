@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, computed,
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -629,7 +629,7 @@ export class ClientCreateComponent implements OnInit {
   readonly officeId = input<string | null>(null);
 
   private readonly api = inject(S5Api);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(AppNav);
   private readonly fmt = useLegacyFormat();
   readonly blockUi = useBlockUi();
 
@@ -898,7 +898,7 @@ export class ClientCreateComponent implements OnInit {
       body.familyMembers.push(temp);
     }
     this.api.post(['clients'], body).subscribe({
-      next: (data: any) => this.bridge.navigate('/viewclient/' + data.clientId),
+      next: (data: any) => this.nav.go('/viewclient/' + data.clientId),
       error: () => undefined,
     });
   }

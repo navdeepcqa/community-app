@@ -25,16 +25,16 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let collateral of ((s.collaterals) | ngjs:'orderBy':'name':s.reverse) | ngjsPage:__pg:(s.CollateralsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.name) | translate }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ (collateral?.quality) | translate }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.basePrice }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.pctToBase }}</td>
-                <td class="pointer" (click)="s.routeTo?.(collateral.id); null">{{ collateral?.unitType }}</td>
+            <tr *ngFor="let collateral of ((collaterals) | ngjs:'orderBy':'name') | ngjsPage:page:$any(CollateralsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ (collateral?.name) | translate }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ (collateral?.quality) | translate }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ collateral?.basePrice }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ collateral?.pctToBase }}</td>
+                <td class="pointer" (click)="routeTo(collateral.id); null">{{ collateral?.unitType }}</td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="__pg" [totalItems]="((s.collaterals) | ngjs:'orderBy':'name':s.reverse)?.length || 0" [itemsPerPage]="s.CollateralsPerPage" (pageChange)="__pg = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((collaterals) | ngjs:'orderBy':'name')?.length || 0" [itemsPerPage]="$any(CollateralsPerPage)" (pageChange)="page = $event" />
     </div>
     
 </div>

@@ -5,7 +5,7 @@
         <li><a href="#/taxgroups">{{ ('label.anchor.managetaxgroup') | translate }}</a></li>
         <li class="active">{{ ('label.anchor.createtaxgroup') | translate }}</li>
     </ul>
-    <form name="createtaxgroupform" novalidate="" class="card form-horizontal well" #createtaxgroupform="ngForm" (ngSubmit)="attempted['createtaxgroupform'] = true; createtaxgroupform.valid && (s.submit?.())">
+    <form name="createtaxgroupform" novalidate="" class="card form-horizontal well" #createtaxgroupform="ngForm" (ngSubmit)="attempted['createtaxgroupform'] = true; createtaxgroupform.valid && (submit())">
         <mifos-api-validate />
         <fieldset>
             <legend>{{ ('label.heading.createtaxgroup') | translate }}</legend>
@@ -13,7 +13,7 @@
                 <label class="control-label col-sm-2">{{ ('label.input.name') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="s.formData?.name" (ngModelChange)="s.$set?.('formData.name', $event)" />
+                    <input id="name" [mifosAutofocus]="true" type="text" name="name" class="form-control" required late-Validate ng-model="formData.name" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" />
                 </div>
                 <div class="col-sm-3">
                     <mifos-form-validate [control]="createtaxgroupform?.controls?.['name'] ?? null" [submitted]="!!(attempted['createtaxgroupform'] || createtaxgroupform?.submitted)" />
@@ -24,18 +24,18 @@
             <div class="form-group col-sm-12 grbgcolor">
                 <label class="col-sm-4">{{ ('label.input.taxcomponent') | translate }}</label>
                 <label class="col-sm-4">{{ ('label.input.startdate') | translate }}</label>
-                <label class="col-sm-2"> <a class="btn btn-primary" (click)="s.addTaxComponent?.(); null"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.add.row') | translate }}</a></label>
+                <label class="col-sm-2"> <a class="btn btn-primary" (click)="addTaxComponent(); null"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.add.row') | translate }}</a></label>
             </div>
-            <div *ngFor="let taxcomponent of s.taxComponents; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group col-sm-12">
+            <div *ngFor="let taxcomponent of taxComponents; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group col-sm-12">
                 <div class="col-sm-4">
-                    <select id="taxComponents[{{ $index }}].taxcomponent" chosen="data.taxComponents" [mifosChosen]="s.data?.taxComponents" class="form-control" ng-model="taxcomponent.taxComponentId" [ngModel]="taxcomponent?.taxComponentId" (ngModelChange)="taxcomponent.taxComponentId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let component of s.data?.taxComponents" [ngValue]="component?.id">{{ component?.name }}</option>
+                    <select id="taxComponents[{{ $index }}].taxcomponent" chosen="data.taxComponents" [mifosChosen]="data?.taxComponents" class="form-control" ng-model="taxcomponent.taxComponentId" [ngModel]="taxcomponent?.taxComponentId" (ngModelChange)="taxcomponent.taxComponentId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.select') | translate }}</option><option *ngFor="let component of data?.taxComponents" [ngValue]="component?.id">{{ component?.name }}</option>
                         
                     </select>
                 </div>
                 <div class="col-sm-4">
                     <input id="taxComponents[{{ $index }}].startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="taxcomponent.date" [ngModel]="taxcomponent?.date" (ngModelChange)="taxcomponent.date = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
-                <div class="col-sm-2"><a (click)="s.deleteTaxComponent?.($index); null"><i class="fa fa-times-circle fa-2x "></i></a></div>
+                <div class="col-sm-2"><a (click)="deleteTaxComponent($index); null"><i class="fa fa-times-circle fa-2x "></i></a></div>
             </div>
 
             <div class="col-md-offset-3">

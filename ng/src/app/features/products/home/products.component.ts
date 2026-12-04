@@ -1,19 +1,13 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 
-/**
- * `#/products` (S4-R001). Port of `views/products/products.html`.
- */
+/** `#/products` (S4-R001): links to the product screens, each shown for its read permission (views/products/products.html). */
 @Component({
   selector: 'mifos-p-products',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './products.html',
 })
-export class ProductsComponent extends LegacyScreen {
-  protected readonly controllerFn = (): void => undefined;
-  protected readonly controllerDeps: string[] = [];
-}
+export class ProductsComponent {}

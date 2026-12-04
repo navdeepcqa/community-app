@@ -18,9 +18,9 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let taxcomponent of (s.taxcomponents) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(taxcomponent.id); null">{{ taxcomponent?.name }}</td>
-                <td class="pointer" (click)="s.routeTo?.(taxcomponent.id); null">{{ (taxcomponent?.percentage) | ngjs:'number' }}</td>
+            <tr *ngFor="let taxcomponent of (taxcomponents) | ngjs:'orderBy':'name'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(taxcomponent.id); null">{{ taxcomponent?.name }}</td>
+                <td class="pointer" (click)="routeTo(taxcomponent.id); null">{{ (taxcomponent?.percentage) | ngjs:'number' }}</td>
             </tr>
             </tbody>
         </table>

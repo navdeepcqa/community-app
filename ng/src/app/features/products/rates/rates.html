@@ -8,7 +8,7 @@
   <div class="card well">
     <div class="row">
       <div class="col-m-9 col-sm-9">
-        <input [mifosAutofocus]="true" type="text" (keyup)="s.onFilter?.()" class="form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+        <input [mifosAutofocus]="true" type="text" (keyup)="onFilter()" class="form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="filterText" (ngModelChange)="filterText = $event" [ngModelOptions]="{ standalone: true }">
       </div>
       <div class="col-m-3 col-sm-3">
         <a href="#/createrate" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_RATE'"><i class="fa fa-plus "></i>{{ ('label.button.createrate') | translate }}</a>
@@ -25,14 +25,14 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let rate of ((s.rates) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText) | ngjsPage:__pg:(s.RatesPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-        <td class="pointer" (click)="s.routeTo?.(rate.id); null">{{ rate?.name }}</td>
-        <td class="pointer" (click)="s.routeTo?.(rate.id); null">{{ (rate?.productApply) | translate }}</td>
-        <td class="pointer" (click)="s.routeTo?.(rate.id); null">{{ (rate?.active) | ngjs:'YesOrNo' | translate }}
+      <tr *ngFor="let rate of ((rates) | ngjs:'orderBy':'name' | ngjs:'filter':filterText) | ngjsPage:page:(RatesPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+        <td class="pointer" (click)="routeTo(rate.id); null">{{ rate?.name }}</td>
+        <td class="pointer" (click)="routeTo(rate.id); null">{{ (rate?.productApply) | translate }}</td>
+        <td class="pointer" (click)="routeTo(rate.id); null">{{ (rate?.active) | ngjs:'YesOrNo' | translate }}
         </td>
       </tr>
       </tbody>
     </table>
-    <mifos-pagination [page]="__pg" [totalItems]="((s.rates) | ngjs:'orderBy':'name':s.reverse | ngjs:'filter':s.filterText)?.length || 0" [itemsPerPage]="s.RatesPerPage" (pageChange)="__pg = $event" />
+    <mifos-pagination [page]="page" [totalItems]="((rates) | ngjs:'orderBy':'name' | ngjs:'filter':filterText)?.length || 0" [itemsPerPage]="RatesPerPage" (pageChange)="page = $event" />
   </div>
 </div>

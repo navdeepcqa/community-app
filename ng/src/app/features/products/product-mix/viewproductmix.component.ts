@@ -1,20 +1,14 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { ViewProductMixController, ViewProductMixControllerDeps } from './view-product-mix.ctrl';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { ProductMixDetail } from './product-mix-detail';
 
-/**
- * `#/viewproductmix/:id` (S4-R039). Port of `views/products/productmix/viewproductmix.html` + ViewProductMixController.
- */
+/** `#/viewproductmix/:id` (S4-R039). */
 @Component({
   selector: 'mifos-p-viewproductmix',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './viewproductmix.html',
 })
-export class ViewproductmixComponent extends LegacyScreen {
-  protected readonly controllerFn = ViewProductMixController;
-  protected readonly controllerDeps = ViewProductMixControllerDeps;
-}
+export class ViewproductmixComponent extends ProductMixDetail {}

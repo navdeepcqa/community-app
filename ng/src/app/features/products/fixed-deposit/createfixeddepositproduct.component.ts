@@ -1,20 +1,16 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { CreateFixedDepositProductController, CreateFixedDepositProductControllerDeps } from './create-fixed-deposit-product.ctrl';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { DepositProductCreateBase } from '../common/deposit-product-create';
 
-/**
- * `#/createfixeddepositproduct` (S4-R023). Port of `views/products/createfixeddepositproduct.html` + CreateFixedDepositProductController.
- */
+/** `#/createfixeddepositproduct` (S4-R023), CreateFixedDepositProductController.js. */
 @Component({
   selector: 'mifos-p-createfixeddepositproduct',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './createfixeddepositproduct.html',
 })
-export class CreatefixeddepositproductComponent extends LegacyScreen {
-  protected readonly controllerFn = CreateFixedDepositProductController;
-  protected readonly controllerDeps = CreateFixedDepositProductControllerDeps;
+export class CreatefixeddepositproductComponent extends DepositProductCreateBase {
+  protected readonly kind = 'fixeddepositproducts';
 }

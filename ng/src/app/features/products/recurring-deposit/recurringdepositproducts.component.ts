@@ -1,20 +1,18 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { RecurringDepositProductController, RecurringDepositProductControllerDeps } from './recurring-deposit-product.ctrl';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { DepositProductList } from '../common/deposit-product-screens';
 
-/**
- * `#/recurringdepositproducts` (S4-R025). Port of `views/products/recurringdepositproducts.html` + RecurringDepositProductController.
- */
+/** `#/recurringdepositproducts` (S4-R025), RecurringDepositProductController.js: name filter remembered in `searchCriteria.rdp`. */
 @Component({
   selector: 'mifos-p-recurringdepositproducts',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './recurringdepositproducts.html',
 })
-export class RecurringdepositproductsComponent extends LegacyScreen {
-  protected readonly controllerFn = RecurringDepositProductController;
-  protected readonly controllerDeps = RecurringDepositProductControllerDeps;
+export class RecurringdepositproductsComponent extends DepositProductList {
+  protected readonly kind = 'recurringdepositproducts';
+  protected readonly criteriaKey = 'rdp';
+  readonly RecurringDepositsPerPage = 15;
 }

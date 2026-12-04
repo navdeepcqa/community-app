@@ -1,20 +1,54 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { ViewChargeController, ViewChargeControllerDeps } from './view-charge.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
+import { EnumOption } from '../common/product-http';
+import { PRODUCT_UI_IMPORTS, ProductDialogs, ProductNavigation } from '../common/product-ui';
+import { Charge, ChargesApi, withoutSecondOption } from './charges.api';
 
-/**
- * `#/viewcharge/:id` (S4-R008). Port of `views/products/viewcharge.html` + ViewChargeController.
- */
+/** `#/viewcharge/:id` (S4-R008), ViewChargeController.js: details, restart frequency name and the delete dialog. */
 @Component({
   selector: 'mifos-p-viewcharge',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './viewcharge.html',
 })
-export class ViewchargeComponent extends LegacyScreen {
-  protected readonly controllerFn = ViewChargeController;
-  protected readonly controllerDeps = ViewChargeControllerDeps;
+export class ViewchargeComponent implements OnInit {
+  readonly id = input<string | null>(null);
+  private readonly api = inject(ChargesApi);
+  private readonly nav = inject(ProductNavigation);
+  private readonly dialogs = inject(ProductDialogs);
+
+  @ViewChild('deletech') private deleteTemplate?: TemplateRef<unknown>;
+
+  charge: Charge | null = null;
+  frequencyType: string | undefined;
+
+  ngOnInit(): void {
+    this.api.get(this.id()).subscribe((charge) => {
+      this.charge = charge;
+      this.api.loanProductTemplate().subscribe((product) => {
+        const items: EnumOption[] = withoutSecondOption(product.repaymentFrequencyTypeOptions);
+        for (const item of items) {
+          // eslint-disable-next-line eqeqeq
+          if (item.id == charge.restartFrequencyEnum) {
+            this.frequencyType = item.value;
+          }
+        }
+      });
+    });
+  }
+
+  deleteCharge(): void {
+    if (!this.deleteTemplate) {
+      return;
+    }
+    const ref = this.dialogs.open(this.deleteTemplate, {
+      delete: () =>
+        this.api.delete(this.id()).subscribe(() => {
+          ref.close('delete');
+          this.nav.go('/charges');
+        }),
+      cancel: () => ref.dismiss('cancel'),
+    });
+  }
 }

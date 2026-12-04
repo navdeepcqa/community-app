@@ -1,20 +1,29 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../legacy-screen';
-import { PRODUCT_IMPORTS } from '../product-imports';
-import { EditInterestRateChartController, EditInterestRateChartControllerDeps } from './edit-interest-rate-chart.ctrl';
+import { ChangeDetectionStrategy, Component, OnInit, input } from '@angular/core';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
+import { ChartForm } from './chart-form';
 
 /**
- * `#/editinterestratecharts/:chartId/:productId/:productName/:productType` (S4-R031). Port of `views/products/editinterestratechart.html` + EditInterestRateChartController.
+ * `#/editinterestratecharts/:chartId/:productId/:productName/:productType` (S4-R031), EditInterestRateChartController.js.
  */
 @Component({
   selector: 'mifos-p-editinterestratechart',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: PRODUCT_IMPORTS,
+  imports: PRODUCT_UI_IMPORTS,
   templateUrl: './editinterestratechart.html',
 })
-export class EditinterestratechartComponent extends LegacyScreen {
-  protected readonly controllerFn = EditInterestRateChartController;
-  protected readonly controllerDeps = EditInterestRateChartControllerDeps;
+export class EditinterestratechartComponent extends ChartForm implements OnInit {
+  readonly chartId = input<string | null>(null);
+
+  ngOnInit(): void {
+    this.editor = this.createEditor({
+      firstPeriodType: () => '',
+      idKey: 'afterName',
+      dropEmptyChartFields: false,
+      editIncentives: true,
+      initIncentivesOnOpen: true,
+    });
+    this.api.chart(this.chartId(), this.productId()).subscribe((data) => this.editor.loadChart(data));
+  }
 }

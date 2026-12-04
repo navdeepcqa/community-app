@@ -30,7 +30,7 @@ test('orphan columns: parent becomes a gutterless row; non-column children of ro
   const out = t('<div class="toolbar"><h4 class="col-md-8">T</h4><div class="col-md-4"><a class="btn pull-right">x</a></div></div>');
   assert.equal(out, '<div class="toolbar row mx-0"><h4 class="col-md-8">T</h4><div class="col-md-4"><a class="btn float-end">x</a></div></div>');
   const out2 = t('<div class="row"><h4>T</h4><button class="btn pull-right">b</button><mifos-x></mifos-x></div>');
-  assert.equal(out2, '<div class="row"><h4 class="px-0">T</h4><button class="btn float-end col-auto px-0 ms-auto">b</button><mifos-x class="col-auto px-0"></mifos-x></div>');
+  assert.equal(out2, '<div class="row"><h4 class="px-0">T</h4><button class="btn float-end col-auto ms-auto">b</button><mifos-x class="col-auto px-0"></mifos-x></div>');
 });
 
 test('table cells keep their widths and are not wrapped in rows', () => {
@@ -87,4 +87,9 @@ test('inline templates in TypeScript; idempotent', () => {
 test('single-quoted inline templates and [class.in] on a collapse', () => {
   const src = "template: '<div role=\"tablist\" class=\"panel-group\"><div class=\"panel-collapse collapse\" [class.in]=\"open\"></div></div>',";
   assert.equal(transformTs(src).code, "template: '<div role=\"tablist\" class=\"accordion\"><div class=\"panel-collapse collapse\" [class.show]=\"open\"></div></div>',");
+});
+
+test('btn-xs becomes btn-sm with the btn-xs size modifier (idempotent)', () => {
+  assert.equal(t('<a class="btn btn-default btn-xs">x</a>'), '<a class="btn btn-outline-secondary btn-sm btn-xs">x</a>');
+  assert.equal(t('<a class="btn btn-sm btn-xs">x</a>'), '<a class="btn btn-sm btn-xs">x</a>');
 });

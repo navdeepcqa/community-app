@@ -329,7 +329,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                     @if (savingaccount.depositType?.id == button.type) {
                       <a [ngbTooltip]="'label.' + button.name | translate" [mifosHasPermission]="button.taskPermissionName"
                         (click)="navigateToSavingsOrDepositAccount(button.name.replace('button.', ''), savingaccount.id, savingaccount.depositType?.id)"
-                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="{{ button.icon }} "></i>
+                        class="btn btn-sm btn-xs btn-primary ng-binding"><i class="{{ button.icon }} "></i>
                       </a>
                     }
                   </span>
@@ -339,7 +339,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
             @if (savingaccount.status?.submittedAndPendingApproval) {
               <td class="pointer">
                 <a [ngbTooltip]="'label.button.approve' | translate" [mifosHasPermission]="'APPROVE_SAVINGSACCOUNT'" [attr.href]="'#/savingaccount/' + savingaccount.id + '/approve'"
-                  class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                  class="btn btn-sm btn-xs btn-primary ng-binding">
                   <i class="fa fa-check "></i>
                 </a>
               </td>
@@ -347,11 +347,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
             @if (!savingaccount.status?.submittedAndPendingApproval && !savingaccount.status?.active) {
               <td class="pointer">
                 <a [ngbTooltip]="'label.button.undoapproval' | translate" [mifosHasPermission]="'APPROVALUNDO_SAVINGSACCOUNT'"
-                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/undoapproval'" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/undoapproval'" class="btn btn-sm btn-xs btn-primary ng-binding">
                   <i class="fa fa-undo "></i>
                 </a>
                 <a [ngbTooltip]="'label.button.activate' | translate" [mifosHasPermission]="'ACTIVATE_SAVINGSACCOUNT'"
-                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/activate'" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                  [attr.href]="'#/savingaccount/' + savingaccount.id + '/activate'" class="btn btn-sm btn-xs btn-primary ng-binding">
                   <i class="fa fa-check-circle "></i>
                 </a>
               </td>
@@ -392,30 +392,30 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
           <div class="overflowhidden marginbottom0 scrollable">
             <ul class="nav nav-tabs">
               <li class="uib-tab nav-item" [class.active]="active() === tab.general">
-                <a href="" class="nav-link" (click)="select(tab.general, $event)">{{ 'label.heading.general' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.general, $event)" [class.active]="active() === tab.general">{{ 'label.heading.general' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.address" [class.ng-hide]="!enableAddress()">
-                <a href="" class="nav-link" (click)="select(tab.address, $event)">{{ 'label.heading.address' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.address, $event)" [class.active]="active() === tab.address">{{ 'label.heading.address' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.family">
-                <a href="" class="nav-link" (click)="select(tab.family, $event)">{{ 'label.heading.familymembers' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.family, $event)" [class.active]="active() === tab.family">{{ 'label.heading.familymembers' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.identities" [mifosHasPermission]="'READ_CLIENTIDENTIFIER'">
-                <a href="" class="nav-link" (click)="select(tab.identities, $event)">{{ 'label.heading.identities' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.identities, $event)" [class.active]="active() === tab.identities">{{ 'label.heading.identities' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.documents" [mifosHasPermission]="'READ_DOCUMENT'">
-                <a href="" class="nav-link" (click)="select(tab.documents, $event)">{{ 'label.heading.documents' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.documents, $event)" [class.active]="active() === tab.documents">{{ 'label.heading.documents' | translate }}</a>
               </li>
               @for (clientdatatable of filteredDatatables(); track $index; let i = $index) {
                 <li class="uib-tab nav-item" [class.active]="active() === tab.firstDatatable + i" [mifosHasPermission]="'READ_' + clientdatatable.registeredTableName">
-                  <a href="" class="nav-link" (click)="select(tab.firstDatatable + i, $event)">{{ clientdatatable.registeredTableName }}</a>
+                  <a href="" class="nav-link" (click)="select(tab.firstDatatable + i, $event)" [class.active]="active() === tab.firstDatatable + i">{{ clientdatatable.registeredTableName }}</a>
                 </li>
               }
               <li class="uib-tab nav-item" [class.active]="active() === tab.notes" [mifosHasPermission]="'READ_CLIENTNOTE'">
-                <a href="" class="nav-link" (click)="select(tab.notes, $event)">{{ 'label.heading.notes' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.notes, $event)" [class.active]="active() === tab.notes">{{ 'label.heading.notes' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === tab.credit" [mifosHasPermission]="'READ_CLIENTNOTE'">
-                <a href="" class="nav-link" (click)="select(tab.credit, $event)">{{ 'label.heading.creditreportcheck' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(tab.credit, $event)" [class.active]="active() === tab.credit">{{ 'label.heading.creditreportcheck' | translate }}</a>
               </li>
             </ul>
             <div class="tab-content">
@@ -423,17 +423,17 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
               <div class="tab-pane row mx-0" [class.active]="active() === tab.general">
                 <div class="col-md-11 col-sm-11 btn-group row float-end">
                   @for (button of singleButtons(); track $index) {
-                    <a [attr.href]="button.href + '/' + client().id + '/' + (button.subhref ?? '')" class="btn btn-primary btn-offset col-auto px-0"
+                    <a [attr.href]="button.href + '/' + client().id + '/' + (button.subhref ?? '')" class="btn btn-primary btn-offset col-auto"
                       [mifosHasPermission]="button.taskPermissionName"><i class="{{ button.icon }} icon-white"></i>{{ button.name | translate }}</a>
                   }
-                  <button type="button" class="btn btn-primary col-auto px-0" (click)="openModal(deleteClientTpl)" [class.ng-hide]="client().status?.value !== 'Pending'"
+                  <button type="button" class="btn btn-primary col-auto" (click)="openModal(deleteClientTpl)" [class.ng-hide]="client().status?.value !== 'Pending'"
                     [mifosHasPermission]="'DELETE_CLIENT'">
                     <i class="fa fa-trash-o "></i>{{ 'label.button.delete' | translate }}
                   </button>
-                  <a [attr.href]="'#/client/' + client().id + '/updatedefaultaccount'" class="btn btn-primary btn-offset col-auto px-0" [class.ng-hide]="!updateDefaultSavings()"
+                  <a [attr.href]="'#/client/' + client().id + '/updatedefaultaccount'" class="btn btn-primary btn-offset col-auto" [class.ng-hide]="!updateDefaultSavings()"
                     [mifosHasPermission]="'UPDATESAVINGSACCOUNT_CLIENT'"><i class="fa fa-edit "></i>{{ 'label.button.updatedefaultsavings' | translate }}
                   </a>
-                  <button type="button" class="btn btn-primary col-auto px-0" (click)="openModal(unassignTpl)" [class.ng-hide]="!client().staffId"
+                  <button type="button" class="btn btn-primary col-auto" (click)="openModal(unassignTpl)" [class.ng-hide]="!client().staffId"
                     [mifosHasPermission]="'UNASSIGNSTAFF_CLIENT'">
                     <i class="fa fa-user "></i>{{ 'label.button.unassignstaff' | translate }}
                   </button>
@@ -544,11 +544,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               <td class="pointer" (click)="routeToCharge(charge.id)">{{ charge.amountOutstanding | ngNumber }}</td>
                               <td class="pointer center">
                                 <a [ngbTooltip]="'label.button.paycharge' | translate" [mifosHasPermission]="'PAY_CLIENTCHARGE'"
-                                  [attr.href]="'#/viewclient/' + client().id + '/paycharge/' + charge.id" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                  [attr.href]="'#/viewclient/' + client().id + '/paycharge/' + charge.id" class="btn btn-sm btn-xs btn-primary ng-binding">
                                   <i class="fa fa-dollar "></i> </a
                                 >&thinsp;
                                 <a [ngbTooltip]="'label.button.waivecharge' | translate" [mifosHasPermission]="'WAIVE_CLIENTCHARGE'" (click)="waiveCharge(charge.id)"
-                                  class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                  class="btn btn-sm btn-xs btn-primary ng-binding">
                                   <i class="fa fa-flag "></i>
                                 </a>
                               </td>
@@ -607,7 +607,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (loanaccount.status?.active) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.makerepayment' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/repayment'"
-                                    class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-dollar"></i>
                                   </a>
                                 </td>
@@ -615,7 +615,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (loanaccount.status?.pendingApproval) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.approve' | translate" [mifosHasPermission]="'APPROVE_LOAN'"
-                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/approve'" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/approve'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-check"></i>
                                   </a>
                                 </td>
@@ -623,7 +623,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (!loanaccount.status?.pendingApproval && !loanaccount.status?.active && !loanaccount.status?.overpaid) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.disburse' | translate" [mifosHasPermission]="'DISBURSE_LOAN'"
-                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/disburse'" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    [attr.href]="'#/loanaccount/' + loanaccount.id + '/disburse'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-flag"></i>
                                   </a>
                                 </td>
@@ -631,7 +631,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (!loanaccount.status?.pendingApproval && !loanaccount.status?.active && loanaccount.status?.overpaid) {
                                 <td class="pointer center">
                                   <a [ngbTooltip]="'label.button.transferFunds' | translate" [mifosHasPermission]="'DISBURSE_LOAN'"
-                                    [attr.href]="'#/accounttransfers/fromloans/' + loanaccount.id" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    [attr.href]="'#/accounttransfers/fromloans/' + loanaccount.id" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-exchange"></i>
                                   </a>
                                 </td>
@@ -857,7 +857,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                                       @if (shareaccount.depositType?.id == button.type) {
                                         <a [ngbTooltip]="'label.' + button.name | translate" [mifosHasPermission]="button.taskPermissionName"
                                           (click)="navigateToSavingsOrDepositAccount(button.name.replace('button.', ''), shareaccount.id)"
-                                          class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="{{ button.icon }} "></i>
+                                          class="btn btn-sm btn-xs btn-primary ng-binding"><i class="{{ button.icon }} "></i>
                                         </a>
                                       }
                                     </span>
@@ -867,7 +867,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (shareaccount.status?.submittedAndPendingApproval) {
                                 <td class="pointer">
                                   <a [ngbTooltip]="'label.button.approve' | translate" [mifosHasPermission]="'APPROVE_SHAREACCOUNT'"
-                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/approve'" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/approve'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-check "></i>
                                   </a>
                                 </td>
@@ -875,11 +875,11 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                               @if (!shareaccount.status?.submittedAndPendingApproval && !shareaccount.status?.active) {
                                 <td class="pointer">
                                   <a [ngbTooltip]="'label.button.undoapproval' | translate" [mifosHasPermission]="'APPROVALUNDO_SHAREACCOUNT'"
-                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/undoapproval'" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/undoapproval'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-undo "></i>
                                   </a>
                                   <a [ngbTooltip]="'label.button.activate' | translate" [mifosHasPermission]="'ACTIVATE_SHAREACCOUNT'"
-                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/activate'" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    [attr.href]="'#/shareaccount/' + shareaccount.id + '/activate'" class="btn btn-sm btn-xs btn-primary ng-binding">
                                     <i class="fa fa-check-circle "></i>
                                   </a>
                                 </td>

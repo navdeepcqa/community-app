@@ -127,8 +127,8 @@
                        </fieldset>
                        <br>
                         <div class="row offset-sm-5">
-                            <a class="btn btn-md btn-primary col-auto px-0" (click)="showQuestionForm()"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.addquestion') | translate }}</a>
-                            <a class="btn btn-md btn-primary col-auto px-0" (click)="updateSurvey()" [attr.disabled]="!formData.questionDatas?.length ? 'disabled' : null">{{ ('label.heading.editsurvey') | translate }}</a> 
+                            <a class="btn btn-md btn-primary col-auto" (click)="showQuestionForm()"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.addquestion') | translate }}</a>
+                            <a class="btn btn-md btn-primary col-auto" (click)="updateSurvey()" [attr.disabled]="!formData.questionDatas?.length ? 'disabled' : null">{{ ('label.heading.editsurvey') | translate }}</a> 
                         </div>
                         <br />
                     </div>

@@ -722,7 +722,7 @@ export class GroupMembersComponent implements OnInit {
                         </div>
                       </div>
                       <div class="row mb-3">
-                        <button id="save1" type="button" class="btn btn-primary float-end col-auto px-0 ms-auto" [class.ng-hide]="!isEntityDatatables()" (click)="next()">
+                        <button id="save1" type="button" class="btn btn-primary float-end col-auto ms-auto" [class.ng-hide]="!isEntityDatatables()" (click)="next()">
                           {{ 'label.button.proceed' | translate }}
                         </button>
                         <div class="col-sm-3 offset-md-2" [class.ng-hide]="isEntityDatatables()">

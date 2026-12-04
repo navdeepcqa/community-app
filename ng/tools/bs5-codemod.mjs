@@ -44,7 +44,7 @@ export const SIMPLE_MAP = {
   'visible-md': ['d-none', 'd-md-block', 'd-lg-none'],
   'visible-lg': ['d-none', 'd-lg-block'],
   'btn-default': ['btn-outline-secondary'],
-  'btn-xs': ['btn-sm', 'py-0', 'px-1'],
+  'btn-xs': ['btn-sm', 'btn-xs'],
   'btn-block': ['d-block', 'w-100'],
   'help-block': ['form-text'],
   'form-control-static': ['form-control-plaintext'],
@@ -157,6 +157,7 @@ export function mapClasses(tokens, ctx = {}) {
     if (t === 'pull-right' && has.has('dropdown-menu')) { push('dropdown-menu-end'); continue; }
     if (t === 'pull-left' && has.has('dropdown-menu')) { push('dropdown-menu-start'); continue; }
     if (t === 'divider' && parentClasses.has('dropdown-menu')) { push('dropdown-divider'); continue; }
+    if (t === 'btn-xs' && has.has('btn-sm')) { push(t); continue; } // already migrated (btn-sm + btn-xs size)
     if (Object.prototype.hasOwnProperty.call(SIMPLE_MAP, t)) { push(...SIMPLE_MAP[t]); continue; }
     push(t);
   }
@@ -303,7 +304,9 @@ export function transformTemplate(src, where = 'template', lineOffset = 0) {
     if (['script', 'style', 'hr', 'template'].includes(el.tag)) continue;
     if (hasGridCol(el.finalClasses) || [...el.finalClasses].some((c) => /^(offset-|d-none$|clearfix$|w-100$)/.test(c))) continue;
     const inline = INLINE_TAGS.has(el.tag) || el.tag.includes('-');
-    if (inline) addTokens(el, 'col-auto', 'px-0');
+    // `.btn` keeps its own padding (it wins over `.row > *`); other inline elements must not get the gutter.
+    if (inline && el.finalClasses.has('btn')) addTokens(el, 'col-auto');
+    else if (inline) addTokens(el, 'col-auto', 'px-0');
     else addTokens(el, 'px-0');
     if (el.finalClasses.has('float-end')) addTokens(el, 'ms-auto');
   }
@@ -356,13 +359,13 @@ export function transformTemplate(src, where = 'template', lineOffset = 0) {
       }
     }
     // Bootstrap 5 styles the active tab on the link: copy the tab <li>'s active state to its new .nav-link.
-    if (el.tag === 'a' && el.finalClasses.has('nav-link') && !el.origClasses.has('nav-link') && el.parent?.tag === 'li') {
+    if (el.tag === 'a' && el.finalClasses.has('nav-link') && el.parent?.tag === 'li') {
       const p = el.parent;
       const binding = p.attrs.find((a) => a.name === '[class.active]');
       if (binding && !el.attrs.some((a) => a.name === '[class.active]')) {
         el.attrs.push({ ws: ' ', name: '[class.active]', eq: '=', raw: binding.raw });
         changed = true;
-      } else if (p.origClasses.has('active') && p.classAttr && !el.finalClasses.has('active') && el.classAttr) {
+      } else if (p.origTokens.includes('active') && p.classAttr && !el.finalClasses.has('active') && el.classAttr) {
         el.tokens.push('active');
         el.classAttr.raw = `"${el.tokens.join(' ')}"`;
         changed = true;

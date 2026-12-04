@@ -151,7 +151,7 @@ export class BulkImportHomeComponent {
                       </select>
                     </div>
                   }
-                  <a target="_blank" class="btn btn-primary col-auto px-0" [attr.href]="downloadHref()" [mifosHasPermission]="c.downloadPermission"
+                  <a target="_blank" class="btn btn-primary col-auto" [attr.href]="downloadHref()" [mifosHasPermission]="c.downloadPermission"
                     ><i class="fa fa-cloud-download"></i>{{ 'label.button.download' | translate }}</a
                   >
                 </div>

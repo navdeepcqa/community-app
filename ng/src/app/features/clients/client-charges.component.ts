@@ -317,7 +317,7 @@ export class ClientChargePayComponent implements OnInit {
                 <td class="pointer">
                   @if (!transaction.reversed) {
                     <a [ngbTooltip]="'label.button.delete' | translate" [mifosHasPermission]="'UNDOTRANSACTION_CLIENT'" (click)="undoTransaction(transaction.id)"
-                      class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                      class="btn btn-sm btn-xs btn-primary ng-binding">
                       <i class="fa fa-trash-o"></i>
                     </a>
                   }

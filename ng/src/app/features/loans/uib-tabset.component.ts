@@ -42,7 +42,7 @@ export class UibTabDirective {
             [class.ng-hide]="tab.hideTab()"
             [style.display]="tab.permission() && !permissions.has(tab.permission()!) ? 'none' : null"
           >
-            <a href="" class="nav-link" (click)="selectTab($index, $event)">{{ tab.heading() }}</a>
+            <a href="" class="nav-link" (click)="selectTab($index, $event)" [class.active]="active() === $index">{{ tab.heading() }}</a>
           </li>
         }
       </ul>

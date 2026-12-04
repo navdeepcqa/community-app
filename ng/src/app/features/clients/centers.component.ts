@@ -101,14 +101,14 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
           <div class="overflowhidden marginbottom0 scrollable">
             <ul class="nav nav-tabs">
               <li class="uib-tab nav-item" [class.active]="active() === 0">
-                <a href="" class="nav-link" (click)="select(0, $event)">{{ 'label.heading.general' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(0, $event)" [class.active]="active() === 0">{{ 'label.heading.general' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === 1" [mifosHasPermission]="'READ_GROUPNOTE'">
-                <a href="" class="nav-link" (click)="select(1, $event)">{{ 'label.heading.notes' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(1, $event)" [class.active]="active() === 1">{{ 'label.heading.notes' | translate }}</a>
               </li>
               @for (t of centerdatatables(); track $index; let i = $index) {
                 <li class="uib-tab nav-item" [class.active]="active() === 2 + i" [mifosHasPermission]="'READ_' + t.registeredTableName">
-                  <a href="" class="nav-link" (click)="select(2 + i, $event)">{{ t.registeredTableName }}</a>
+                  <a href="" class="nav-link" (click)="select(2 + i, $event)" [class.active]="active() === 2 + i">{{ t.registeredTableName }}</a>
                 </li>
               }
             </ul>
@@ -254,27 +254,27 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                                 <td class="pointer" (click)="routeTo(s.id)">{{ s.accountBalance }}</td>
                                 @if (s.status?.active) {
                                   <td class="pointer">
-                                    <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                    <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-right "></i></a>
                                     <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/deposit'"
-                                      class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
-                                    <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                      class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
+                                    <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-left "></i></a>
                                     <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/withdrawal'"
-                                      class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
+                                      class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
                                   </td>
                                 }
                                 @if (s.status?.submittedAndPendingApproval) {
                                   <td class="pointer">
-                                    <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                    <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       ><i class="fa fa-check"></i></a>
                                   </td>
                                 }
                                 @if (!s.status?.submittedAndPendingApproval && !s.status?.active) {
                                   <td class="pointer">
                                     <a [ngbTooltip]="'label.button.undoapproval' | translate" [attr.href]="'#/savingaccount/' + s.id + '/undoapproval'"
-                                      class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-undo "></i></a>
-                                    <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                      class="btn btn-sm btn-xs btn-primary ng-binding"><i class="fa fa-undo "></i></a>
+                                    <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                       ><i class="fa fa-power-off"></i></a>
                                   </td>
                                 }

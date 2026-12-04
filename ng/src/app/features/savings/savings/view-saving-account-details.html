@@ -59,7 +59,7 @@
             </div>
         </div>
         <div [mifosShowHide]="[!!(report), !!(hidePentahoReport)]" class="alert-block span tab-content row mx-0">
-            <button [class.ng-hide]="!(printbtn)" (click)="printReport(); null" class="btn btn-primary col-auto px-0">{{ ('label.button.print') | translate }}
+            <button [class.ng-hide]="!(printbtn)" (click)="printReport(); null" class="btn btn-primary col-auto">{{ ('label.button.print') | translate }}
             </button>
             <div id="printcontent" class="px-0">
                 <iframe id="rptLoadingFrame" [class.ng-hide]="!(viewReport)" [attr.src]="viewReportDetails ?? null" frameborder="0" width="100%" height="600px"></iframe>

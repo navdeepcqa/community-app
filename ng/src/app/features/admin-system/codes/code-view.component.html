@@ -30,9 +30,9 @@
                     <div class="col-sm-3">
                         <input data-ng-model="codename.name" type="text" [ngModel]="codename?.name" (ngModelChange)="codename.name = $event" [ngModelOptions]="{standalone: true}" class="form-control" />
                     </div>
-                    <button type="button" class="btn btn-outline-secondary col-auto px-0" (click)="showEditCode(1); null">{{ 'label.button.cancel' | translate }}
+                    <button type="button" class="btn btn-outline-secondary col-auto" (click)="showEditCode(1); null">{{ 'label.button.cancel' | translate }}
                     </button>
-                    <button type="button" class="btn btn-primary col-auto px-0" (click)="updateCode(); null" [mifosHasPermission]="'UPDATE_CODE'">{{ 'label.button.save' | translate }}
+                    <button type="button" class="btn btn-primary col-auto" (click)="updateCode(); null" [mifosHasPermission]="'UPDATE_CODE'">{{ 'label.button.save' | translate }}
                     </button>
                     <hr />
                 </div>

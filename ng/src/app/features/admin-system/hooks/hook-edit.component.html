@@ -82,7 +82,7 @@
                                 <option style="display:none" value="">{{ 'label.selectaction' | translate }}</option>
                             <option *ngFor="let action of entity?.actions" [ngValue]="action">{{ action }}</option></select>
                         </div>
-                        <a (click)="addEvent(); null" class="btn btn-primary col-auto px-0"><i class="fa fa-plus "></i></a>
+                        <a (click)="addEvent(); null" class="btn btn-primary col-auto"><i class="fa fa-plus "></i></a>
                     </div>
 
                     <table class="table" width="100%" [class.ng-hide]="!(events?.length>0)">

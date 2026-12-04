@@ -98,17 +98,17 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
           <div class="overflowhidden marginbottom0 scrollable">
             <ul class="nav nav-tabs">
               <li class="uib-tab nav-item" [class.active]="active() === 0">
-                <a href="" class="nav-link" (click)="select(0, $event)">{{ 'label.heading.general' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(0, $event)" [class.active]="active() === 0">{{ 'label.heading.general' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === 1" [mifosHasPermission]="'READ_GROUPNOTE'">
-                <a href="" class="nav-link" (click)="select(1, $event)">{{ 'label.heading.notes' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(1, $event)" [class.active]="active() === 1">{{ 'label.heading.notes' | translate }}</a>
               </li>
               <li class="uib-tab nav-item" [class.active]="active() === 2">
-                <a href="" class="nav-link" (click)="select(2, $event)">{{ 'label.heading.committee' | translate }}</a>
+                <a href="" class="nav-link" (click)="select(2, $event)" [class.active]="active() === 2">{{ 'label.heading.committee' | translate }}</a>
               </li>
               @for (t of groupdatatables(); track $index; let i = $index) {
                 <li class="uib-tab nav-item" [class.active]="active() === 3 + i" [mifosHasPermission]="'READ_' + t.registeredTableName">
-                  <a href="" class="nav-link" (click)="select(3 + i, $event)">{{ t.registeredTableName }}</a>
+                  <a href="" class="nav-link" (click)="select(3 + i, $event)" [class.active]="active() === 3 + i">{{ t.registeredTableName }}</a>
                 </li>
               }
             </ul>
@@ -378,19 +378,19 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                   @if (loanaccount.status?.active) {
                                     <td class="pointer center">
                                       <a [ngbTooltip]="'label.button.makerepayment' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/repayment'"
-                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-dollar "></i></a>
+                                        class="btn btn-sm btn-xs btn-primary ng-binding"><i class="fa fa-dollar "></i></a>
                                     </td>
                                   }
                                   @if (loanaccount.status?.pendingApproval) {
                                     <td class="pointer center">
                                       <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/approve'"
-                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-check "></i></a>
+                                        class="btn btn-sm btn-xs btn-primary ng-binding"><i class="fa fa-check "></i></a>
                                     </td>
                                   }
                                   @if (!loanaccount.status?.pendingApproval && !loanaccount.status?.active) {
                                     <td class="pointer center">
                                       <a [ngbTooltip]="'label.button.disburse' | translate" [attr.href]="'#/loanaccount/' + loanaccount.id + '/disburse'"
-                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-flag "></i></a>
+                                        class="btn btn-sm btn-xs btn-primary ng-binding"><i class="fa fa-flag "></i></a>
                                     </td>
                                   }
                                 </tr>
@@ -468,27 +468,27 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
                                   <td class="pointer" (click)="routeTo('/viewsavingaccount/' + s.id)">{{ s.accountBalance | ngNumber }}</td>
                                   @if (s.status?.active) {
                                     <td class="pointer">
-                                      <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                      <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/savingaccount/' + s.id + '/deposit'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                         [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-right "></i></a>
                                       <a [ngbTooltip]="'label.button.deposit' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/deposit'"
-                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
-                                      <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                        class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-right "></i></a>
+                                      <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/savingaccount/' + s.id + '/withdrawal'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                         [class.ng-hide]="s.depositType?.id != '100'"><i class="fa fa-arrow-left "></i></a>
                                       <a [ngbTooltip]="'label.button.withdraw' | translate" [attr.href]="'#/recurringdepositaccount/' + s.id + '/withdrawal'"
-                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
+                                        class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="s.depositType?.id != '300'"><i class="fa fa-arrow-left "></i></a>
                                     </td>
                                   }
                                   @if (s.status?.submittedAndPendingApproval) {
                                     <td class="pointer">
-                                      <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                      <a [ngbTooltip]="'label.button.approve' | translate" [attr.href]="'#/savingaccount/' + s.id + '/approve'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                         ><i class="fa fa-check "></i></a>
                                     </td>
                                   }
                                   @if (!s.status?.submittedAndPendingApproval && !s.status?.active) {
                                     <td class="pointer">
                                       <a [ngbTooltip]="'label.button.undoapproval' | translate" [attr.href]="'#/savingaccount/' + s.id + '/undoapproval'"
-                                        class="btn btn-sm py-0 px-1 btn-primary ng-binding"><i class="fa fa-undo "></i></a>
-                                      <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-sm py-0 px-1 btn-primary ng-binding"
+                                        class="btn btn-sm btn-xs btn-primary ng-binding"><i class="fa fa-undo "></i></a>
+                                      <a [ngbTooltip]="'label.button.activate' | translate" [attr.href]="'#/savingaccount/' + s.id + '/activate'" class="btn btn-sm btn-xs btn-primary ng-binding"
                                         ><i class="fa fa-check-circle-o "></i></a>
                                     </td>
                                   }

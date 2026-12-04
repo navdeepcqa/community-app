@@ -22,7 +22,7 @@
                             <input type="checkbox" name="name1" ng-model="formData.createjournalentries" [ngModel]="s.formData?.createjournalentries" (ngModelChange)="s.$set?.('formData.createjournalentries', $event)" /> {{ 'Create Journal Entries' }}
                         </div>
 
-                        <button id="save" type="submit" class="btn btn-primary col-auto px-0" [mifosHasPermission]="'CREATE_PROVISIONING_ENTRIES'">
+                        <button id="save" type="submit" class="btn btn-primary col-auto" [mifosHasPermission]="'CREATE_PROVISIONING_ENTRIES'">
                             {{ ('label.button.save') | translate }}
                         </button>
                     </div>

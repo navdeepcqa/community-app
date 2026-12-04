@@ -78,25 +78,25 @@
                                 <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ savingaccount?.productName }}</td>
                                 <td class="pointer" (click)="routeToSaving(savingaccount.id); null">{{ (savingaccount?.accountBalance) | ngjs:'number' }}</td>
                                 <td *ngIf="savingaccount?.status?.active" class="pointer">
-                                    <a ngbTooltip="{{ ('label.button.deposit') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/deposit" class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="!($any(savingaccount?.depositType?.id) == '100')">
+                                    <a ngbTooltip="{{ ('label.button.deposit') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/deposit" class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="!($any(savingaccount?.depositType?.id) == '100')">
                                         <i class="fa fa-arrow-right "></i>
                                     </a>
 
-                                    <a ngbTooltip="{{ ('label.button.withdraw') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/withdrawal" class="btn btn-sm py-0 px-1 btn-primary ng-binding" [class.ng-hide]="!($any(savingaccount?.depositType?.id) == '100')">
+                                    <a ngbTooltip="{{ ('label.button.withdraw') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/withdrawal" class="btn btn-sm btn-xs btn-primary ng-binding" [class.ng-hide]="!($any(savingaccount?.depositType?.id) == '100')">
                                         <i class="fa fa-arrow-left "></i>
                                     </a>
 
                                 </td>
                                 <td *ngIf="savingaccount?.status?.submittedAndPendingApproval" class="pointer">
-                                    <a ngbTooltip="{{ ('label.button.approve') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/approve" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    <a ngbTooltip="{{ ('label.button.approve') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/approve" class="btn btn-sm btn-xs btn-primary ng-binding">
                                         <i class="fa fa-check "></i>
                                     </a>
                                 </td>
                                 <td *ngIf="!savingaccount?.status?.submittedAndPendingApproval && !savingaccount?.status?.active" class="pointer">
-                                    <a ngbTooltip="{{ ('label.button.undoapproval') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/undoapproval" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    <a ngbTooltip="{{ ('label.button.undoapproval') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/undoapproval" class="btn btn-sm btn-xs btn-primary ng-binding">
                                         <i class="fa fa-undo "></i>
                                     </a>
-                                    <a ngbTooltip="{{ ('label.button.activate') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/activate" class="btn btn-sm py-0 px-1 btn-primary ng-binding">
+                                    <a ngbTooltip="{{ ('label.button.activate') | translate }}" href="#/savingaccount/{{ savingaccount?.id }}/activate" class="btn btn-sm btn-xs btn-primary ng-binding">
                                         <i class="fa fa-check-circle-o "></i>
                                     </a>
                                 </td>

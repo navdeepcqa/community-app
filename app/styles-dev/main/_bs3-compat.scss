@@ -63,3 +63,10 @@ th { text-align: left; }
 // BS3 `.form-control` / `.form-select` were block-level at full width (BS5 too) but `.form-select` adds an arrow; the
 // app's selects always had the native arrow.
 .form-select { background-image: none; padding-right: $input-btn-padding-x; appearance: auto; }
+
+// `btn-xs` (BS3 extra-small button, dropped in BS5) is kept as a size modifier on `.btn-sm`, through BS5's button
+// variables, so the many icon buttons in tables keep their 22px height.
+.btn-xs { --bs-btn-padding-y: 1px; --bs-btn-padding-x: 5px; --bs-btn-font-size: 12px; --bs-btn-border-radius: 3px; --bs-btn-line-height: 1.5; }
+
+// `.panel-title` became `.card-title`: BS3 panel titles were 16px with no margins inside the heading.
+.card-header .card-title { margin-top: 0; margin-bottom: 0; font-size: 16px; color: inherit; }

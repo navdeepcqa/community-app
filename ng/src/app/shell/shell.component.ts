@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, NgZone, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { NgTrimDirective } from '../shared/ng-trim.directive';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../core/api-config';
@@ -91,6 +92,7 @@ export function helpPageFor(whereweare: string): string {
     DropdownToggleDirective,
     LoginFormComponent,
     LoginResetPasswordComponent,
+    NgTrimDirective,
   ],
   templateUrl: './shell.html',
 })

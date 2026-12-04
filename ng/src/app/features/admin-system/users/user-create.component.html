@@ -58,7 +58,7 @@
 	                    <label class="col-form-label text-sm-end col-sm-2" for="email">{{ 'label.input.email' | translate }}<span class="required">*</span></label>
 
 	                    <div class="col-sm-3">
-	                        <input ng-model="formData.email" type="email" id="email" name="email" class="form-control" [ngModel]="formData?.email" (ngModelChange)="formData.email = $event" required late-Validate />
+	                        <input ng-model="formData.email" type="email" email id="email" name="email" class="form-control" [ngModel]="formData?.email" (ngModelChange)="formData.email = $event" required late-Validate />
 	                    </div>
 	                    <div class="col-sm-3">
 	                        <mifos-form-validate [control]="createuserform?.controls?.['email']" [submitted]="createuserform?.submitted"></mifos-form-validate>
@@ -70,7 +70,7 @@
 	                    <label class="col-form-label text-sm-end col-sm-2" for="email1">{{ 'label.input.email' | translate }}</label>
 
 	                    <div class="col-sm-3">
-	                        <input ng-model="formData.email" type="email" id="email1" name="email1" class="form-control" [ngModel]="formData?.email" (ngModelChange)="formData.email = $event" />
+	                        <input ng-model="formData.email" type="email" email id="email1" name="email1" class="form-control" [ngModel]="formData?.email" (ngModelChange)="formData.email = $event" />
 	                    </div>
 	                </div>
 	            </div>

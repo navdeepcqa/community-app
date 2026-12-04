@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ContentChild, OnDestroy, booleanAttribute, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ContentChild, ElementRef, OnDestroy, booleanAttribute, inject, input, output } from '@angular/core';
 import { NgForm } from '@angular/forms';
 
 /**
@@ -44,6 +44,7 @@ import { NgForm } from '@angular/forms';
 export class WizardComponent {
   readonly finish = output<void>();
 
+  private readonly host = inject(ElementRef, { optional: true });
   private readonly steps: WzStepComponent[] = [];
   private selectedStep: WzStepComponent | null = null;
   private firstRun = true;
@@ -99,6 +100,24 @@ export class WizardComponent {
     this.unselectAll();
     this.selectedStep = step;
     step.selected = true;
+    this.revealProgress();
+  }
+
+  /**
+   * After a step change, bring the progress indicator back into view when it has scrolled above the viewport, so the
+   * new step's header is visible (Bootstrap 5 form rows are slightly taller than Bootstrap 3, so a long step can leave
+   * the header just off-screen where the original app still showed it). No scroll when it is already visible.
+   */
+  private revealProgress(): void {
+    const el = this.host?.nativeElement as HTMLElement | undefined;
+    if (!el) {
+      return;
+    }
+    setTimeout(() => {
+      if (typeof el.getBoundingClientRect === 'function' && el.getBoundingClientRect().top < 0) {
+        el.scrollIntoView?.({ block: 'start' });
+      }
+    }, 0);
   }
 
   /** `WizardHandler.wizard().checkValid(form, onClick)`. */

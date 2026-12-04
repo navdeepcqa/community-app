@@ -186,7 +186,7 @@ export class CashierListComponent implements OnInit {
 
   remove(tellerId: number, cashierId: number): void {
     this.api.deleteCashier(tellerId, cashierId).subscribe({
-      next: () => this.nav.go('/tellers/' + tellerId + '/cashiers/'),
+      next: () => this.nav.go('/tellers/' + tellerId + '/cashiers'),
       error: () => undefined,
     });
   }

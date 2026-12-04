@@ -144,7 +144,7 @@ export class TellerListComponent implements OnInit {
   }
 
   routeToCashiers(id: number): void {
-    this.nav.go('/tellers/' + id + '/cashiers/');
+    this.nav.go('/tellers/' + id + '/cashiers');
   }
 
   routeToDelete(id: number): void {

@@ -422,28 +422,28 @@
                             <tbody>
                             <tr *ngFor="let transaction of (savingaccountdetails?.transactions) | fmtOrderBy:transactionSort?.column?.[2]:transactionSort?.ascending; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main" [ngClass]="{'pointer-main strike-grey' : transaction?.reversed, 'pointer-main amber' : transaction?.isReversal, 
                             'pointer-main': !(transaction?.reversed || transaction?.isReversal)}">
-                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                     {{ transaction?.id }}
                                 </td>
-                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                     {{ (transaction?.date) | userDate }}
                                 </td>
-                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                     {{ transaction?.transactionType?.value }}<span *ngIf="transaction?.isReversal">(R)</span>
                                 </td>
-                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                     <div [class.ng-hide]="!((isDebit(transaction?.transactionType)&&!transaction?.isReversal)||
                                     (!isDebit(transaction?.transactionType)&&transaction?.isReversal))">
                                         {{ (transaction?.amount) | fmtNumber }}
                                     </div>
                                 </td>
-                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                     <div [class.ng-hide]="!((!isDebit(transaction?.transactionType)&&!transaction?.isReversal)||
                                     (isDebit(transaction?.transactionType)&&transaction?.isReversal))">
                                         {{ (transaction?.amount) | fmtNumber }}
                                     </div>
                                 </td>
-                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer!.id); null">
+                                <td class="pointer" (click)="routeTo(transaction.accountId,transaction.id,transaction.transfer,transaction.transfer?.id); null">
                                     {{ (transaction?.runningBalance) | fmtNumber }}
                                 </td>
                                 <td><span *ngIf="transaction?.reversed!=true" (click)="viewSavingsTransactionReceipts(transaction.id); null">

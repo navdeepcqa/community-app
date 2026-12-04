@@ -37,16 +37,16 @@ export class CbEditConfigComponent implements OnInit {
   }
 
   /**
-   * PUT the value and description of the chosen configuration (resource `updateCreditBureauConfiguration`), then back
-   * to the configuration list. The original read the id from the wrong scope and stopped with a TypeError, so Submit
-   * did nothing there.
+   * PUT the value and description of the chosen configuration (resource `updateCreditBureauConfiguration`), staying on
+   * the page like the original (its success callback was empty). Nothing is sent until a configuration is chosen (the
+   * original stopped with a TypeError then).
    */
   submits(_id?: string): void {
     const configurationId = this.chosen.creditBureauConfigurationId;
     if (configurationId == null) {
       return;
     }
-    this.api.updateConfiguration(configurationId, this.formData).subscribe(() => this.cancel());
+    this.api.updateConfiguration(configurationId, this.formData).subscribe();
   }
 
   cancel(): void {

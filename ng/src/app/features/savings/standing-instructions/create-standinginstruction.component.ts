@@ -1,10 +1,14 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../../products/legacy-screen';
+import { Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
-import { CreateStandingInstructionController, CreateStandingInstructionControllerDeps } from './create-standing-instruction.ctrl';
+import { TransfersApi } from '../savings.api';
+import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { StandingInstruction } from '../savings.models';
+import { StandingInstructionForm } from './si-form';
 
 /**
- * `#/createstandinginstruction/:officeId/:clientId/:accountType` (S7-R001). Port of `views/accounttransfers/create_standinginstruction.html` + CreateStandingInstructionController.
+ * `#/createstandinginstruction/:officeId/:clientId/:accountType` (S7-R001). Port of
+ * `views/accounttransfers/create_standinginstruction.html` + CreateStandingInstructionController: the template is re-read
+ * with the form as query on every source/destination change; "own account" copies the source office and client.
  */
 @Component({
   selector: 'mifos-v-accounttransfers-create-standinginstruction',
@@ -14,7 +18,71 @@ import { CreateStandingInstructionController, CreateStandingInstructionControlle
   imports: SAVINGS_IMPORTS,
   templateUrl: './create-standinginstruction.html',
 })
-export class CreateStandinginstructionComponent extends LegacyScreen {
-  protected readonly controllerFn = CreateStandingInstructionController;
-  protected readonly controllerDeps = CreateStandingInstructionControllerDeps;
+export class CreateStandinginstructionComponent implements OnInit {
+  readonly routeParams = input<Record<string, string> | null>(null);
+  private readonly api = inject(TransfersApi);
+  private readonly nav = inject(SavingsNav);
+  private readonly fmt = inject(LegacyFormat);
+  readonly cmp = sameValue;
+
+  readonly restrictDate = new Date();
+  readonly destinationOptions = [
+    { id: 1, name: 'own account' },
+    { id: 2, name: 'with in bank' },
+  ];
+  attempted: Record<string, boolean> = {};
+  formData: StandingInstructionForm = {};
+  standinginstruction?: StandingInstruction;
+  destination?: number;
+  recurrenceOnMonthDay?: Date | string;
+  showselctclient = 'false';
+  allowclientedit = 'true';
+
+  ngOnInit(): void {
+    const p = this.routeParams() ?? {};
+    const accountType = p['accountType'] || '';
+    const fromAccountType = accountType == 'fromsavings' ? 2 : accountType == 'fromloans' ? 1 : 0;
+    this.formData = { fromOfficeId: Number(p['officeId']), fromClientId: Number(p['clientId']), fromAccountType };
+    run(this.api.standingInstructionTemplate<StandingInstruction>({ ...this.formData }), (data) => {
+      this.standinginstruction = data;
+    });
+  }
+
+  changeEvent(): void {
+    run(this.api.standingInstructionTemplate<StandingInstruction>({ ...this.formData } as Params), (data) => {
+      this.standinginstruction = data;
+      this.formData.transferAmount = data.transferAmount;
+    });
+  }
+
+  changedestination(): void {
+    if (this.destination == 1) {
+      this.allowclientedit = 'false';
+      this.formData.toOfficeId = this.formData.fromOfficeId;
+      this.formData.toClientId = this.formData.fromClientId;
+      this.changeEvent();
+    } else {
+      this.allowclientedit = 'true';
+      this.formData.toOfficeId = null;
+      this.formData.toClientId = null;
+    }
+  }
+
+  submit(): void {
+    this.formData.locale = this.fmt.locale();
+    this.formData.dateFormat = this.fmt.df();
+    if (this.formData.validFrom) {
+      this.formData.validFrom = this.fmt.date(this.formData.validFrom);
+    }
+    if (this.formData.validTill) {
+      this.formData.validTill = this.fmt.date(this.formData.validTill);
+    }
+    if (this.recurrenceOnMonthDay) {
+      this.formData.recurrenceOnMonthDay = this.fmt.date(this.recurrenceOnMonthDay, 'dd MMMM');
+      this.formData.monthDayFormat = 'dd MMMM';
+    }
+    this.formData.fromClientId = this.standinginstruction?.fromClient?.id;
+    this.formData.fromOfficeId = this.standinginstruction?.fromClient?.officeId;
+    run(this.api.createStandingInstruction<{ clientId?: number }>(this.formData), (data) => this.nav.go('/viewclient/' + data.clientId));
+  }
 }

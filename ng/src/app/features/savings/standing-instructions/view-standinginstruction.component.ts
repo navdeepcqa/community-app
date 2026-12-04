@@ -1,11 +1,10 @@
-import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LegacyScreen } from '../../products/legacy-screen';
+import { Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
-import { ViewStandingInstructionController, ViewStandingInstructionControllerDeps } from './view-standing-instruction.ctrl';
+import { TransfersApi } from '../savings.api';
+import { SavingsNav, run } from '../savings-shared';
+import { StandingInstruction } from '../savings.models';
 
-/**
- * `#/viewstandinginstruction/:instructionId` (S7-R003). Port of `views/accounttransfers/view_standinginstruction.html` + ViewStandingInstructionController.
- */
+/** `#/viewstandinginstruction/:instructionId` (S7-R003). Port of `views/accounttransfers/view_standinginstruction.html` + ViewStandingInstructionController. */
 @Component({
   selector: 'mifos-v-accounttransfers-view-standinginstruction',
   standalone: true,
@@ -14,7 +13,28 @@ import { ViewStandingInstructionController, ViewStandingInstructionControllerDep
   imports: SAVINGS_IMPORTS,
   templateUrl: './view-standinginstruction.html',
 })
-export class ViewStandinginstructionComponent extends LegacyScreen {
-  protected readonly controllerFn = ViewStandingInstructionController;
-  protected readonly controllerDeps = ViewStandingInstructionControllerDeps;
+export class ViewStandinginstructionComponent implements OnInit {
+  readonly routeParams = input<Record<string, string> | null>(null);
+  private readonly api = inject(TransfersApi);
+  private readonly nav = inject(SavingsNav);
+
+  attempted: Record<string, boolean> = {};
+  standinginstruction?: StandingInstruction;
+  /** `'true'`, or `false` when the instruction transfers between accounts of the same client. */
+  allowclientedit: string | boolean = 'true';
+
+  ngOnInit(): void {
+    const standingInstructionId = this.routeParams()?.['instructionId'];
+    run(this.api.standingInstruction<StandingInstruction>({ standingInstructionId }), (data) => {
+      this.standinginstruction = data;
+      if (data.fromClient?.id == data.toClient?.id) {
+        this.allowclientedit = false;
+      }
+    });
+  }
+
+  cancel(): void {
+    const c = this.standinginstruction?.fromClient;
+    this.nav.go('/liststandinginstructions/' + c?.officeId + '/' + c?.id);
+  }
 }

@@ -109,3 +109,123 @@ export interface CodeValue {
   description?: string;
   isActive?: boolean;
 }
+
+export interface OfficeOption {
+  id: number;
+  name?: string;
+}
+
+export interface ClientOption {
+  id: number;
+  displayName?: string;
+  officeId?: number;
+  officeName?: string;
+}
+
+export interface AccountOption {
+  id: number;
+  accountNo?: string;
+  productName?: string;
+  productId?: number;
+  clientId?: number;
+  clientName?: string;
+}
+
+// ----- account transfers / standing instructions ------------------------------------------------------------------------
+
+/** `/accounttransfers/template` */
+export interface TransferTemplate {
+  currency?: Currency;
+  fromAccount?: AccountOption;
+  fromAccountType?: EnumOption;
+  fromClient?: ClientOption;
+  fromOffice?: OfficeOption;
+  transferAmount?: number;
+  toOfficeOptions?: OfficeOption[];
+  toAccountTypeOptions?: EnumOption[];
+  toClientOptions?: ClientOption[];
+  toAccountOptions?: AccountOption[];
+}
+
+/** `/accounttransfers/:id` */
+export interface AccountTransfer {
+  id?: number;
+  fromAccount?: AccountOption;
+  fromAccountType?: EnumOption;
+  fromClient?: ClientOption;
+  fromOffice?: OfficeOption;
+  toAccount?: AccountOption;
+  toAccountType?: EnumOption;
+  toClient?: ClientOption;
+  toOffice?: OfficeOption;
+  currency?: Currency;
+  transferAmount?: number;
+  transferDate?: FineractDate;
+  transferDescription?: string;
+  reversed?: boolean;
+}
+
+/** `/standinginstructions/:id` (with `associations=template` for editing) and `/standinginstructions/template`. */
+export interface StandingInstruction {
+  id?: number;
+  name?: string;
+  amount?: number;
+  fromOffice?: OfficeOption;
+  fromClient?: ClientOption;
+  fromAccountType?: EnumOption;
+  fromAccount?: AccountOption;
+  toOffice?: OfficeOption;
+  toClient?: ClientOption;
+  toAccountType?: EnumOption;
+  toAccount?: AccountOption;
+  transferType?: EnumOption;
+  priority?: EnumOption;
+  status?: EnumOption;
+  instructionType?: EnumOption;
+  recurrenceType?: EnumOption;
+  recurrenceFrequency?: EnumOption;
+  recurrenceInterval?: number;
+  recurrenceOnMonthDay?: number[];
+  validFrom?: FineractDate;
+  validTill?: FineractDate;
+  transferAmount?: number;
+  fromAccountOptions?: AccountOption[];
+  fromAccountTypeOptions?: EnumOption[];
+  toOfficeOptions?: OfficeOption[];
+  toClientOptions?: ClientOption[];
+  toAccountTypeOptions?: EnumOption[];
+  toAccountOptions?: AccountOption[];
+  transferTypeOptions?: EnumOption[];
+  priorityOptions?: EnumOption[];
+  statusOptions?: EnumOption[];
+  instructionTypeOptions?: EnumOption[];
+  recurrenceTypeOptions?: EnumOption[];
+  recurrenceFrequencyOptions?: EnumOption[];
+}
+
+/** A transfer made by a standing instruction (`associations=transactions`). */
+export interface StandingInstructionTransfer {
+  id?: number;
+  reversed?: boolean;
+  transferAmount?: number;
+  transferDate?: FineractDate;
+  transferDescription?: string;
+}
+
+/** `/standinginstructionrunhistory` row. */
+export interface StandingInstructionRun {
+  standingInstructionId?: number;
+  name?: string;
+  fromOffice?: OfficeOption;
+  fromClient?: ClientOption;
+  fromAccountType?: EnumOption;
+  fromAccount?: AccountOption;
+  toOffice?: OfficeOption;
+  toClient?: ClientOption;
+  toAccountType?: EnumOption;
+  toAccount?: AccountOption;
+  amount?: number;
+  status?: string;
+  executionTime?: FineractDate;
+  errorLog?: string;
+}

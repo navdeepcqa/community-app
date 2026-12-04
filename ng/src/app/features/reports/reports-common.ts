@@ -15,6 +15,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable } from 'rxjs';
 import { openLegacyModal } from '../../shared/legacy-modal';
+import { NgjsPipe } from '../../shared/ngjs-pipes';
 
 /**
  * S11 (reports): small Angular-native helpers shared by the Reports & misc. screens, replacing what the S4
@@ -152,3 +153,16 @@ export function fromLocalDate(value: number[] | null | undefined): Date | null {
  * (`<option value="">`, rendered with `[ngValue]="null"`).
  */
 export const legacyCompare = (a: unknown, b: unknown): boolean => a === b || (a == null && b == null);
+
+/**
+ * AngularJS `dateFilter(value, format)` with the app's locale data (through the shared `ngjs` pipe), for request
+ * bodies and values the controllers formatted in code.
+ */
+@Injectable({ providedIn: 'root' })
+export class LegacyDates {
+  private readonly pipe = new NgjsPipe();
+
+  format(value: unknown, format: string): string {
+    return this.pipe.transform(value, 'date', format);
+  }
+}

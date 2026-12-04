@@ -1,3 +1,4 @@
+import type { ApplicationCharge, ChargeRequest, DatatableEntry, EntityDatatable, InterestRateChart } from './account-application';
 import { EnumOption } from './savings-shared';
 
 /**
@@ -336,4 +337,168 @@ export interface ShareAccountForm {
 export function formValue<T extends object>(array: T[] | undefined, model?: unknown, findattr = 'id', retAttr = 'value'): unknown {
   const found = (array ?? []).find((obj) => (obj as Record<string, unknown>)[findattr] === model);
   return found ? (found as Record<string, unknown>)[retAttr] : undefined;
+}
+
+// ----- account applications (savings, fixed/recurring deposit, GSIM) ---------------------------------------------------------
+
+/**
+ * Request body of the savings / deposit / GSIM application forms. The form starts empty and is filled by the product
+ * template, the user and submit (in that order, which is also the key order of the request).
+ */
+export interface AccountApplicationForm {
+  productId?: number;
+  clientId?: number | string;
+  groupId?: number | string;
+  centerId?: number | string;
+  fieldOfficerId?: number;
+  submittedOnDate?: Date | string;
+  externalId?: string;
+  nominalAnnualInterestRate?: number | string;
+  minRequiredOpeningBalance?: number | string;
+  lockinPeriodFrequency?: number | string;
+  lockinPeriodFrequencyType?: number;
+  withdrawalFeeAmount?: number | string;
+  withdrawalFeeForTransfers?: boolean;
+  withdrawalFeeType?: number;
+  annualFeeAmount?: number | string;
+  allowOverdraft?: boolean;
+  overdraftLimit?: number | string;
+  nominalAnnualInterestRateOverdraft?: number | string;
+  minOverdraftForInterestCalculation?: number | string;
+  lienAllowed?: boolean;
+  maxAllowedLienLimit?: number | string;
+  enforceMinRequiredBalance?: boolean;
+  minRequiredBalance?: number | string;
+  withHoldTax?: boolean;
+  interestCompoundingPeriodType?: number;
+  interestPostingPeriodType?: number;
+  interestCalculationType?: number;
+  interestCalculationDaysInYearType?: number;
+  // deposits
+  depositAmount?: number | string;
+  depositPeriod?: number | string;
+  depositPeriodFrequencyId?: number;
+  linkAccountId?: number;
+  transferInterestToSavings?: boolean | string;
+  maturityInstructionId?: number;
+  transferToSavingsId?: number;
+  interestFreePeriodApplicable?: boolean;
+  interestFreeFromPeriod?: number | string;
+  interestFreeToPeriod?: number | string;
+  interestFreePeriodFrequencyTypeId?: number | string;
+  preClosurePenalApplicable?: boolean;
+  preClosurePenalInterest?: number | string;
+  preClosurePenalInterestOnTypeId?: number | string;
+  minDepositTerm?: number | string;
+  maxDepositTerm?: number | string;
+  minDepositTermTypeId?: number | string;
+  maxDepositTermTypeId?: number | string;
+  inMultiplesOfDepositTerm?: number | string;
+  inMultiplesOfDepositTermTypeId?: number | string;
+  // recurring deposits
+  mandatoryRecommendedDepositAmount?: number | string;
+  isMandatoryDeposit?: boolean;
+  allowWithdrawal?: boolean;
+  adjustAdvanceTowardsFuturePayments?: boolean;
+  isCalendarInherited?: boolean;
+  recurringFrequency?: number | string;
+  recurringFrequencyType?: number;
+  recurringDepositFrequency?: number;
+  expectedFirstDepositOnDate?: Date | string;
+  // GSIM
+  clientArray?: unknown[];
+  savingsArray?: unknown[];
+  childAccounts?: unknown[];
+  // submit
+  locale?: string;
+  dateFormat?: string;
+  monthDayFormat?: string;
+  charges?: ChargeRequest[];
+  charts?: Record<string, unknown>[];
+  datatables?: DatatableEntry[];
+}
+
+/** Product template of an application (`/savingsaccounts/template`, `/fixeddepositaccounts/template`, ...) or an account read with `template=true`. */
+export interface ApplicationTemplate {
+  id?: number;
+  accountNo?: string;
+  clientId?: number;
+  clientName?: string;
+  groupId?: number;
+  groupName?: string;
+  savingsProductId?: number;
+  depositProductId?: number;
+  fieldOfficerId?: number;
+  externalId?: string;
+  currency?: Currency;
+  timeline?: Timeline;
+  taxGroup?: { id?: number; name?: string };
+  status?: EnumOption;
+  nominalAnnualInterestRate?: number;
+  minRequiredOpeningBalance?: number;
+  lockinPeriodFrequency?: number;
+  lockinPeriodFrequencyType?: EnumOption;
+  withdrawalFeeAmount?: number;
+  withdrawalFeeForTransfers?: boolean;
+  withdrawalFeeType?: EnumOption;
+  annualFeeAmount?: number;
+  allowOverdraft?: boolean;
+  overdraftLimit?: number;
+  nominalAnnualInterestRateOverdraft?: number;
+  minOverdraftForInterestCalculation?: number;
+  lienAllowed?: boolean;
+  maxAllowedLienLimit?: number;
+  enforceMinRequiredBalance?: boolean;
+  minRequiredBalance?: number;
+  minBalanceForInterestCalculation?: number;
+  withHoldTax?: boolean;
+  interestCompoundingPeriodType?: EnumOption;
+  interestPostingPeriodType?: EnumOption;
+  interestCalculationType?: EnumOption;
+  interestCalculationDaysInYearType?: EnumOption;
+  depositAmount?: number;
+  depositPeriod?: number;
+  depositPeriodFrequency?: EnumOption;
+  linkedAccount?: AccountOption;
+  transferInterestToSavings?: boolean;
+  maturityInstructionOptions?: EnumOption[];
+  interestFreePeriodApplicable?: boolean;
+  interestFreeFromPeriod?: number;
+  interestFreeToPeriod?: number;
+  interestFreePeriodFrequencyType?: EnumOption | null;
+  preClosurePenalApplicable?: boolean;
+  preClosurePenalInterest?: number;
+  preClosurePenalInterestOnType?: EnumOption | null;
+  minDepositTerm?: number;
+  maxDepositTerm?: number;
+  minDepositTermType?: EnumOption | null;
+  maxDepositTermType?: EnumOption | null;
+  inMultiplesOfDepositTerm?: number;
+  inMultiplesOfDepositTermType?: EnumOption | null;
+  mandatoryRecommendedDepositAmount?: number;
+  isMandatoryDeposit?: boolean;
+  allowWithdrawal?: boolean;
+  adjustAdvanceTowardsFuturePayments?: boolean;
+  isCalendarInherited?: boolean;
+  recurringFrequency?: number;
+  recurringFrequencyType?: EnumOption;
+  recurringDepositFrequency?: number;
+  expectedFirstDepositOnDate?: FineractDate;
+  accountChart?: InterestRateChart;
+  charges?: ApplicationCharge[];
+  datatables?: EntityDatatable[];
+  productOptions?: ProductOption[];
+  chargeOptions?: SavingsCharge[];
+  fieldOfficerOptions?: StaffOption[];
+  savingsAccounts?: AccountOption[];
+  lockinPeriodFrequencyTypeOptions?: EnumOption[];
+  withdrawalFeeTypeOptions?: EnumOption[];
+  interestCompoundingPeriodTypeOptions?: EnumOption[];
+  interestPostingPeriodTypeOptions?: EnumOption[];
+  interestCalculationTypeOptions?: EnumOption[];
+  interestCalculationDaysInYearTypeOptions?: EnumOption[];
+  depositPeriodFrequencyIdOptions?: EnumOption[];
+  depositPeriodTypeOptions?: EnumOption[];
+  periodFrequencyTypeOptions?: EnumOption[];
+  preClosurePenalInterestOnTypeOptions?: EnumOption[];
 }

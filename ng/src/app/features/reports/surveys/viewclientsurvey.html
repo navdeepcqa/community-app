@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
     	<li><a href="#/clients">{{ ('label.anchor.clients') | translate }}</a></li>
-        <li><a href="#/viewclient/{{ s.clientId }}">{{ ('label.anchor.viewclient') | translate }}</a></li>
+        <li><a href="#/viewclient/{{ clientId() }}">{{ ('label.anchor.viewclient') | translate }}</a></li>
         <li class="active">{{ ('label.anchor.survey') | translate }}</li>
     </ul>
     <div class="card">
@@ -15,7 +15,7 @@
                     <form name="filtersurveys" class="form-horizontal" #filtersurveys="ngForm">
                         <div class="col-md-6">
                                 <div class="input-group">
-                                    <input type="text" placeholder="{{ ('label.input.searchsurveys') | translate }}" class="form-control unstyled" data-ng-model="searchText" [ngModel]="s.searchText" (ngModelChange)="s.$set?.('searchText', $event)" [ngModelOptions]="{ standalone: true }" />
+                                    <input type="text" placeholder="{{ ('label.input.searchsurveys') | translate }}" class="form-control unstyled" data-ng-model="searchText" [(ngModel)]="searchText" [ngModelOptions]="{ standalone: true }" />
                                     <span class="input-group-btn">
                                         <button class="btn btn-default form-control">
                                             <span class="fa fa-search"></span>
@@ -26,7 +26,7 @@
                     </form>
                 </div>
                 <div class="col-sm-2">
-                    <a (click)="s.routeTo?.(); null" class="btn btn-primary pull-right"><i class="fa fa-plus"></i> {{ ('label.button.takesurvey') | translate }}</a>
+                    <a (click)="routeTo()" class="btn btn-primary pull-right"><i class="fa fa-plus"></i> {{ ('label.button.takesurvey') | translate }}</a>
                 </div>
             </div>
             <hr />
@@ -41,7 +41,7 @@
                 </thead>
 
                 <tbody>
-                    <tr *ngFor="let survey of (s.surveys) | ngjs:'filter':s.searchText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                    <tr *ngFor="let survey of surveys | ngjs:'filter':searchText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
 	                    <td class="pointer">{{ survey?.surveyName }}</td>
 	                    <td class="pointer">{{ survey?.createdby }}</td>
 	                    <td class="pointer">{{ (survey?.date) | ngjs:'DateFormat' }}</td>

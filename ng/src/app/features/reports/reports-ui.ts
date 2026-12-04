@@ -25,7 +25,22 @@ import { Editor, NgxEditorComponent, NgxEditorMenuComponent } from 'ngx-editor';
 import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { CollapseDirective, TabDirective, TabsetComponent, TypeaheadDirective } from '../../shared/ui-bootstrap';
 import { LegacyChartComponent } from '../dashboard/legacy-chart.component';
-import { PRODUCT_IMPORTS } from '../products/product-imports';
+import { CommonModule } from '@angular/common';
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ApiValidateComponent } from '../../shared/api-validate.component';
+import { ChosenDirective } from '../../shared/chosen.directive';
+import { DatePopDirective } from '../../shared/date-pop.directive';
+import { FormValidateComponent } from '../../shared/form-validate.component';
+import { HasPermissionDirective } from '../../shared/has-permission.directive';
+import { LEGACY_SELECT } from '../../shared/legacy-select';
+import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
+import { NgTrimDirective } from '../../shared/ng-trim.directive';
+import { NgjsPagePipe, NgjsPipe } from '../../shared/ngjs-pipes';
+import { PaginationComponent } from '../../shared/pagination.component';
+import { ShowHideDirective } from '../../shared/show-hide.directive';
+import { NumberFormatDirective } from '../organization/number-format.directive';
+import { ReportAutofocusDirective, ReportModalTemplateDirective } from './reports-common';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -248,15 +263,29 @@ export class RichTextComponent implements ControlValueAccessor, OnDestroy {
   constructor() {
     effect(() => {
       CKEDITOR.instances[this.editorId()] = {
-        setData: (h: string) => {
-          this.html = h ?? '';
-          this.editor.setContent(this.html);
-        },
-        getData: () => this.html,
-        insertText: (t: string) => this.editor.commands.focus().insertText(t).exec(),
-        insertHtml: (h: string) => this.editor.commands.focus().insertHTML(h ?? '').exec(),
+        setData: (h: string) => this.setData(h),
+        getData: () => this.getData(),
+        insertText: (t: string) => this.insertText(t),
+        insertHtml: (h: string) => this.insertHtml(h),
       };
     });
+  }
+
+  setData(h: string): void {
+    this.html = h ?? '';
+    this.editor.setContent(this.html);
+  }
+
+  getData(): string {
+    return this.html;
+  }
+
+  insertText(t: string): void {
+    this.editor.commands.focus().insertText(t).exec();
+  }
+
+  insertHtml(h: string): void {
+    this.editor.commands.focus().insertHTML(h ?? '').exec();
   }
 
   changed(v: string): void {
@@ -308,9 +337,27 @@ export class LegacyTrustedHtmlPipe implements PipeTransform {
   }
 }
 
-/** Everything the ported S9 templates use: the S4 set plus the pieces above. */
+/** Everything the S9 screens' templates use (S11: shared helpers only, no compatibility base). */
 export const REPORT_IMPORTS = [
-  ...PRODUCT_IMPORTS,
+  CommonModule,
+  FormsModule,
+  TranslatePipe,
+  NgbTooltip,
+  NgjsPipe,
+  NgjsPagePipe,
+  ApiValidateComponent,
+  FormValidateComponent,
+  HasPermissionDirective,
+  ChosenDirective,
+  DatePopDirective,
+  NumberFormatDirective,
+  NgTrimDirective,
+  PaginationComponent,
+  ShowHideDirective,
+  ...LEGACY_SELECT,
+  NgOptionsUnknownDirective,
+  ReportAutofocusDirective,
+  ReportModalTemplateDirective,
   // shared (S1/S3): ui-bootstrap tabs, collapse and typeahead; nvd3 charts through the legacy directives
   TabsetComponent,
   TabDirective,

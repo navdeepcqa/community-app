@@ -1,11 +1,11 @@
 <div id="viewlptop"></div>
 <div class="content-container">
     <ul class="breadcrumb">
-        <li class="active">{{ s.type }}</li>
+        <li class="active">{{ type }}</li>
     </ul>
     <div class="card well">
         <br>
-        <input type="text" (keyup)="s.addLocaleReportName?.();" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [ngModel]="s.filterText" (ngModelChange)="s.$set?.('filterText', $event)" [ngModelOptions]="{ standalone: true }">
+        <input type="text" (keyup)="addLocaleReportName()" class="span marginbottom0px form-control" placeholder="{{ ('label.input.filterbyname') | translate }}" ng-model="filterText" [(ngModel)]="filterText" [ngModelOptions]="{ standalone: true }">
         <table class="table">
             <thead>
             <tr class="graybg">
@@ -15,23 +15,23 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let report of ((s.reports) | ngjs:'orderBy':'report_name':s.reverse | ngjs:'filter':{report_name:s.filterText} | ngjs:'filter':s.filterByReportSubType) | ngjsPage:__pg:(s.ReportsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
-                <td class="pointer" (click)="s.routeTo?.(report); null">{{ (''+report?.report_name+'') | translate }}</td>
-                <td class="pointer" (click)="s.routeTo?.(report); null">{{ report?.report_type }}</td>
-                <td class="pointer" (click)="s.routeTo?.(report); null">{{ report?.report_category }}</td>
+            <tr *ngFor="let report of ((reports) | ngjs:'orderBy':'report_name':reverse | ngjs:'filter':{report_name:filterText} | ngjs:'filter':filterByReportSubType) | ngjsPage:page:ReportsPerPage; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <td class="pointer" (click)="routeTo(report)">{{ (''+report?.report_name+'') | translate }}</td>
+                <td class="pointer" (click)="routeTo(report)">{{ report?.report_type }}</td>
+                <td class="pointer" (click)="routeTo(report)">{{ report?.report_category }}</td>
             </tr>
             </tbody>
             <tbody><tr>
                 <td colspan="2">
                 </td>
                 <td class="pull-right">
-                    <a (click)="s.scrollto?.('viewlptop'); null"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
+                    <a (click)="scrollto('viewlptop')"><i class="fa fa-upload"></i>{{ ('label.button.top') | translate }}</a>
                 </td>
             </tr>
         </tbody></table>
-        <div *ngFor="let report of s.reports; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="true">
-            <input type="hidden" id="locale_name_{{ $index }}" [attr.name]="'locale_name'" [name]="'locale_name_' + $index" value="{{ (report?.report_name) | translate }}" ng-model="report.report_locale_name" [ngModel]="report?.report_locale_name" (ngModelChange)="report.report_locale_name = $event" />
+        <div *ngFor="let report of reports; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="true">
+            <input type="hidden" id="locale_name_{{ $index }}" name="locale_name" [attr.value]="(report?.report_name) | translate" ng-model="report.report_locale_name" />
         </div>
-        <mifos-pagination [page]="__pg" [totalItems]="((s.reports) | ngjs:'orderBy':'report_name':s.reverse | ngjs:'filter':{report_name:s.filterText} | ngjs:'filter':s.filterByReportSubType)?.length || 0" [itemsPerPage]="s.ReportsPerPage" (pageChange)="__pg = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((reports) | ngjs:'orderBy':'report_name':reverse | ngjs:'filter':{report_name:filterText} | ngjs:'filter':filterByReportSubType)?.length || 0" [itemsPerPage]="ReportsPerPage" (pageChange)="page = $event" />
     </div>
 </div>

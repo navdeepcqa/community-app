@@ -1,10 +1,10 @@
 <div class="content-container">
    <div class="card well">
     <mifos-api-validate />
-    <h2><strong [class.ng-hide]="!(s.XbrlSuccess)" class="display-save-message">{{ ('label.savesuccessfully') | translate }}</strong>
+    <h2><strong [class.ng-hide]="!(XbrlSuccess)" class="display-save-message">{{ ('label.savesuccessfully') | translate }}</strong>
     </h2>
 
-    <div [class.ng-hide]="s.XbrlSuccess">
+    <div [class.ng-hide]="XbrlSuccess">
         <div class="col-sm-12 col-md-12">
             <hr class="marginbottom" />
             <mifos-tabset>
@@ -12,11 +12,11 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (s.mixtaxonomyArray) | ngjs:'filter':s.isPortfolio; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isPortfolio; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a ngbTooltip="{{ mixtaxonomy?.description }}" placement="right"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>
-                                <td class="col-sm-3"><input autocomplete="off" type="text" [mifosTypeahead]="s.glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
+                                <td class="col-sm-3"><input autocomplete="off" type="text" [mifosTypeahead]="glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
                             </tr>
                         </tbody></table>
                     </div>
@@ -26,11 +26,11 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (s.mixtaxonomyArray) | ngjs:'filter':s.isBalanceSheet; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isBalanceSheet; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a ngbTooltip="{{ mixtaxonomy?.description }}" placement="right"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>
-                                <td class="col-sm-3"><input style="margin-left:20px;" autocomplete="off" type="text" [mifosTypeahead]="s.glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
+                                <td class="col-sm-3"><input style="margin-left:20px;" autocomplete="off" type="text" [mifosTypeahead]="glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
                             </tr>
                         </tbody></table>
                     </div>
@@ -39,11 +39,11 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (s.mixtaxonomyArray) | ngjs:'filter':s.isIncome; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isIncome; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a placement="right" ngbTooltip="{{ mixtaxonomy?.description }}"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>
-                                <td class="col-sm-3"><input style="margin-left:20px;" autocomplete="off" type="text" [mifosTypeahead]="s.glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
+                                <td class="col-sm-3"><input style="margin-left:20px;" autocomplete="off" type="text" [mifosTypeahead]="glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
                             </tr>
                         </tbody></table>
                     </div>
@@ -52,11 +52,11 @@
                     <div class="span">
                         <table class="table table-striped">
                             <tbody><tr class="span2"></tr>
-                            <tr *ngFor="let mixtaxonomy of (s.mixtaxonomyArray) | ngjs:'filter':s.isExpense; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                            <tr *ngFor="let mixtaxonomy of (mixtaxonomyArray) | ngjs:'filter':isExpense; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td class="col-sm-1"><a ngbTooltip="{{ mixtaxonomy?.description }}" placement="right"><i class="fa fa-question-circle  "></i></a></td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.name }}</td>
                                 <td class="col-sm-4">{{ mixtaxonomy?.dimension }}</td>
-                                <td class="col-sm-3"><input style="margin-left:20px;" autocomplete="off" type="text" [mifosTypeahead]="s.glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
+                                <td class="col-sm-3"><input style="margin-left:20px;" autocomplete="off" type="text" [mifosTypeahead]="glaccounts" [itemLabel]="glLabel" (selectItem)="mixtaxonomy.mapping = $any($event)?.value" class="form-control" ng-model="mixtaxonomy.mapping" [ngModel]="mixtaxonomy?.mapping" (ngModelChange)="mixtaxonomy.mapping = $event" [ngModelOptions]="{ standalone: true }"></td>
                             </tr>
                         </tbody></table>
                     </div>
@@ -64,7 +64,7 @@
             </mifos-tabset>
         </div>
         <div class="col-md-offset-9 paddedtop">
-            <button (click)="s.submit?.(); null" class="btn btn-primary ng-binding">{{ ('label.button.save') | translate }}</button>
+            <button (click)="submit()" class="btn btn-primary ng-binding">{{ ('label.button.save') | translate }}</button>
         </div>
         <div>
             <table class="paddedtop width100">
@@ -75,13 +75,13 @@
                 </tr>
                 <tr>
                     <td class="col-sm-3">
-                        <input id="startDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.startDate" [ngModel]="s.date?.startDate" (ngModelChange)="s.$set?.('date.startDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                        <input id="startDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.startDate" [(ngModel)]="date.startDate" [ngModelOptions]="{ standalone: true }" />
                     </td>
                     <td class="col-sm-3">
-                        <input id="startDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.endDate" [ngModel]="s.date?.endDate" (ngModelChange)="s.$set?.('date.endDate', $event)" [ngModelOptions]="{ standalone: true }" />
+                        <input id="startDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.endDate" [(ngModel)]="date.endDate" [ngModelOptions]="{ standalone: true }" />
                     </td>
                     <td class="col-sm-3">
-                        <button (click)="s.run?.(); null" class="btn btn-primary ng-binding">{{ ('label.button.runreport') | translate }}
+                        <button (click)="run()" class="btn btn-primary ng-binding">{{ ('label.button.runreport') | translate }}
                         </button>
                     </td>
                 </tr>

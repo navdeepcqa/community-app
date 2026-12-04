@@ -85,3 +85,5 @@ th { text-align: left; }
 
 // BS3 button groups were floats and wrapped on narrow screens; BS5's inline-flex group would overflow instead.
 .btn-group { flex-wrap: wrap; }
+// BS3 pagination items were inline and wrapped on narrow screens.
+.pagination { flex-wrap: wrap; }

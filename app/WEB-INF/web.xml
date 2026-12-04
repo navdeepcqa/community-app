@@ -11,6 +11,10 @@
   id="mifosng-platform-provider" version="2.5">
 
 	<display-name>Mifos Community Reference App</display-name>
-	<description>Microfinance AngularJS UI.</description>
-	
+	<description>Microfinance Angular UI (static files built by the Angular CLI; routes are hash URLs).</description>
+
+	<welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+	</welcome-file-list>
+
 </web-app>

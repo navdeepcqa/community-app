@@ -134,7 +134,7 @@ export class RunReportsComponent implements OnInit {
       },
     );
     if (this.reportType == 'Pentaho') {
-      quiet(this.api.reportParameters(this.reportId()), (data) => (this.pentahoReportParameters = data.reportParameters || []));
+      quiet(this.api.reportParameters(this.reportId()), (data) => (this.pentahoReportParameters = data?.reportParameters || []));
     }
   }
 

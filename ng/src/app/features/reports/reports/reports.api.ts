@@ -66,7 +66,7 @@ export class ReportsApi {
   }
 
   /** `reportsResource.get({id, fields: 'reportParameters'})` */
-  reportParameters(id: string | number | null): Observable<{ reportParameters?: PentahoParameter[] }> {
+  reportParameters(id: string | number | null): Observable<{ reportParameters?: PentahoParameter[] } | null> {
     const path = id === null || id === undefined || id === '' ? '' : '/' + encodeURIComponent(String(id));
     return this.http.get<{ reportParameters?: PentahoParameter[] }>(`${this.base}/reports${path}`, { params: { fields: 'reportParameters' } });
   }

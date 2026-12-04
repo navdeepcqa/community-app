@@ -4,7 +4,7 @@ import { ApiService } from '../../core/api.service';
 import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { UrlToStringPipe } from '../../shared/pipes';
-import { LegacyChartComponent } from './legacy-chart.component';
+import { ChartComponent, PieSpec } from './chart.component';
 
 type Row = Record<string, unknown>;
 type BarSeries = { key: string; values: [unknown, unknown][] }[];
@@ -142,21 +142,17 @@ function dayLabels(rows: Row[]): (string | undefined)[] {
 const COLORS = ['#0f82f5', '#008000', '#808080', '#000000', '#FFE6E6'];
 const PIE_COLORS = ['#008000', '#ff4500'];
 
-export const PIE_MARKUP = (id: string, width: number, height: number) =>
-  `<nvd3-pie-chart data="data" id="${id}" width="${width}" height="${height}" x="xFunction()" y="yFunction()" showLabels="true" tooltips="true" donut="true" donutRatio=".015" color="colorFunctionPie()"><svg height="300"></svg></nvd3-pie-chart>`;
-export const BAR_MARKUP =
-  '<nvd3-multi-bar-chart data="data" id="barchart" width="800" height="380" showXAxis="true" showYAxis="true" interactive="true" tooltips="true" color="colorFunction()" showLegend="true"><svg></svg></nvd3-multi-bar-chart>';
 
 /**
  * Route `#/richdashboard` (S1-R004). Port of views/private/rich_dashboard.html + RichDashboard.js: recent and frequent
  * activities, amount disbursed / collected today (pie charts) and client/loan trends by day, week or month (bar chart),
- * each with an office selector. Charts are rendered by the legacy nvd3 directives (LegacyChartComponent).
+ * each with an office selector. Charts are drawn with Chart.js (ChartComponent; nvd3 until S11 B2).
  */
 @Component({
   selector: 'mifos-rich-dashboard',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, UrlToStringPipe, LegacyChartComponent],
+  imports: [TranslatePipe, UrlToStringPipe, ChartComponent],
   template: `
     <div class="content-container">
       <div id="expertsearch" class="card card-body mb-4">
@@ -177,7 +173,7 @@ export const BAR_MARKUP =
               <div class="card-body">
                 <div class="list-group">
                   @for (recent of recents; track recent) {
-                    <a [attr.href]="'#' + recent" class="list-group-item">{{ recent | urlToString | translate }}</a>
+                    <a [attr.href]="'#' + recent" class="list-group-item list-group-item-action">{{ recent | urlToString | translate }}</a>
                   }
                 </div>
               </div>
@@ -191,7 +187,7 @@ export const BAR_MARKUP =
               <div class="card-body">
                 <div class="list-group">
                   @for (freq of frequent; track $index) {
-                    <a [attr.href]="'#' + freq" class="list-group-item">{{ freq | urlToString | translate }}</a>
+                    <a [attr.href]="'#' + freq" class="list-group-item list-group-item-action">{{ freq | urlToString | translate }}</a>
                   }
                 </div>
               </div>
@@ -219,7 +215,7 @@ export const BAR_MARKUP =
               <div class="card-body">
                 <h3 class="required panel-error" [class.ng-hide]="!showDisbursementError()">{{ 'label.nodata' | translate }}</h3>
                 <div [class.ng-hide]="showDisbursementError()" style="margin: -42px 0 0; height: 242px">
-                  <mifos-legacy-chart [markup]="pieDisbursedMarkup" [scopeValues]="disbursedScope()" />
+                  <mifos-chart kind="pie" chartId="piechart2" [width]="425" [height]="300" [pie]="disbursedPie()" [colors]="pieColors" [donutRatio]="0.015" sliceLabels="key" />
                 </div>
               </div>
             </div>
@@ -252,7 +248,7 @@ export const BAR_MARKUP =
                   <button type="button" class="btn btn-outline-secondary" (click)="getDailyData()"><i class="fa fa-table"></i>&nbsp;{{ 'label.button.day' | translate }}</button>
                 </div>
                 <div style="height: 300px">
-                  <mifos-legacy-chart [markup]="barMarkup" [scopeValues]="barScope()" />
+                  <mifos-chart kind="bar" chartId="barchart" [height]="300" [bars]="bars() ?? null" [colors]="barColors" />
                 </div>
               </div>
             </div>
@@ -279,7 +275,7 @@ export const BAR_MARKUP =
               <div class="card-body" style="min-height: 310px">
                 <h3 class="required panel-error" [class.ng-hide]="!showCollectionError()">{{ 'label.nodata' | translate }}</h3>
                 <div [class.ng-hide]="showCollectionError()" style="margin: -30px 40px 0; height: 310px">
-                  <mifos-legacy-chart [markup]="pieCollectedMarkup" [scopeValues]="collectedScope()" />
+                  <mifos-chart kind="pie" chartId="piechart1" [width]="380" [height]="300" [pie]="collectedPie()" [colors]="pieColors" [donutRatio]="0.015" sliceLabels="key" />
                 </div>
               </div>
             </div>
@@ -294,9 +290,8 @@ export class RichDashboardComponent implements OnInit {
   private readonly bridge = inject(LegacyBridgeService);
   private readonly storage = inject(LocalStorageService);
 
-  readonly barMarkup = BAR_MARKUP;
-  readonly pieDisbursedMarkup = PIE_MARKUP('piechart2', 425, 375);
-  readonly pieCollectedMarkup = PIE_MARKUP('piechart1', 380, 420);
+  readonly barColors = COLORS;
+  readonly pieColors = PIE_COLORS;
   readonly recents: string[];
   readonly frequent: string[];
   readonly offices = signal<Row[]>([]);
@@ -311,13 +306,8 @@ export class RichDashboardComponent implements OnInit {
   readonly officeIdDisbursed = 1;
   readonly officeIdCollection = 1;
 
-  readonly barScope = computed(() => ({
-    data: this.bars(),
-    colorFunction: () => (_d: unknown, i: number) => COLORS[i],
-  }));
-
-  readonly disbursedScope = computed(() => this.pieScope(this.disbursedData()));
-  readonly collectedScope = computed(() => this.pieScope(this.collectedData()));
+  readonly disbursedPie = computed(() => this.pieSpec(this.disbursedData()));
+  readonly collectedPie = computed(() => this.pieSpec(this.collectedData()));
 
   private readonly days = lastDays();
   private readonly weeks = lastWeeks();
@@ -330,13 +320,9 @@ export class RichDashboardComponent implements OnInit {
     this.frequent = frequentActivities(locations);
   }
 
-  pieScope(data: Row[] | undefined): Record<string, unknown> {
-    return {
-      data,
-      xFunction: () => (d: Row) => d['key'],
-      yFunction: () => (d: Row) => d['y'],
-      colorFunctionPie: () => (_d: unknown, i: number) => PIE_COLORS[i],
-    };
+  /** nvd3 pie accessors `x = d.key`, `y = d.y`. */
+  pieSpec(data: Row[] | undefined): PieSpec<Row> {
+    return { rows: data ?? [], x: (d) => d['key'], y: (d) => d['y'] };
   }
 
   ngOnInit(): void {

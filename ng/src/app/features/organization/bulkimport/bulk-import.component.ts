@@ -34,7 +34,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
               <div class="col-sm-6 col-md-6">
                 <div class="list-group">
                   @for (link of column; track link.href) {
-                    <a class="list-group-item" [attr.href]="link.href" [mifosHasPermission]="'READ_OFFICE'">
+                    <a class="list-group-item list-group-item-action" [attr.href]="link.href" [mifosHasPermission]="'READ_OFFICE'">
                       <h4 class="mt-0 mb-1">
                         <i class="{{ link.icon }} icon-large"></i>&nbsp;&nbsp;{{ link.label | translate }}
                       </h4>
@@ -207,7 +207,7 @@ export class BulkImportHomeComponent {
             </thead>
             <tbody>
               @for (imp of imports(); track $index) {
-                <tr [class.bg-success]="imp.completed" [class.bg-danger]="!imp.completed">
+                <tr [class.bg-success-subtle]="imp.completed" [class.bg-danger-subtle]="!imp.completed">
                   <td>{{ imp.name }}</td>
                   <td>{{ imp.importTime | dateFormat }}</td>
                   <td>{{ imp.endTime | dateFormat }}</td>

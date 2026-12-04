@@ -1,0 +1,65 @@
+// S11 B2: the few Bootstrap 3 base behaviours that Bootstrap 5 dropped and that the (migrated) markup still relies on for
+// the same layout. Kept deliberately small; everything else is plain Bootstrap 5.
+
+// Reboot differences: BS3 headings had top margins, labels were bold, lists/dd had BS3 spacing, links without href were
+// still coloured as links (BS5 resets `a:not([href]):not([class])` to the text colour), legends had a rule underneath.
+h1, h2, h3, .h1, .h2, .h3 { margin-top: 20px; }
+h4, h5, h6, .h4, .h5, .h6 { margin-top: 10px; }
+label { max-width: 100%; margin-bottom: 5px; font-weight: 700; }
+ol, ul, dl { margin-bottom: 10px; }
+ul ul, ol ol, ul ol, ol ul { margin-bottom: 0; }
+dd { margin-bottom: 0; }
+a:not([href]):not([class]) { color: var(--bs-link-color); }
+a:not([href]):not([class]):hover { color: var(--bs-link-hover-color); text-decoration: underline; }
+legend { float: none; width: 100%; padding: 0; line-height: inherit; color: #333; border-bottom: 1px solid #e5e5e5; }
+legend + * { clear: none; }
+
+// Check boxes and radios keep the native look (no .form-check-input): BS3 hung the input in the label's left padding.
+.form-check { position: relative; min-height: 0; padding-left: 0; margin-top: 10px; margin-bottom: 10px; }
+.form-check > label, label.form-check { padding-left: 20px; font-weight: 400; cursor: pointer; }
+.form-check input[type="checkbox"]:not(.form-check-input), .form-check input[type="radio"]:not(.form-check-input) {
+  position: absolute; margin-top: 4px; margin-left: -20px;
+}
+label.form-check-inline, .form-check-inline { display: inline-block; margin-top: 0; margin-bottom: 0; margin-right: 0; vertical-align: middle; }
+.form-check-inline + .form-check-inline { margin-left: 10px; }
+
+// BS3 tab look: 2px between tabs.
+.nav-tabs .nav-link { margin-right: 2px; line-height: $line-height-base; }
+
+// Dropdown caret spans (`<span class="caret">`) used next to toggles that are not `.dropdown-toggle`.
+.caret {
+  display: inline-block; width: 0; height: 0; margin-left: 2px; vertical-align: middle;
+  border-top: 4px dashed; border-right: 4px solid transparent; border-left: 4px solid transparent;
+}
+.dropdown-toggle > .caret { display: none; }
+
+// Pager (previous/next links): no Bootstrap 5 component.
+.pager { padding-left: 0; margin: 20px 0; text-align: center; list-style: none;
+  > li { display: inline; }
+  > li > a, > li > span { display: inline-block; padding: 5px 14px; background-color: #fff; border: 1px solid #ddd; border-radius: 15px; }
+  > li > a:hover, > li > a:focus { text-decoration: none; background-color: #eee; }
+  > .next > a, > .next > span { float: right; }
+  > .previous > a, > .previous > span { float: left; }
+  > .disabled > a, > .disabled > span, > li > a[disabled] { color: #777; cursor: not-allowed; background-color: #fff; }
+}
+
+// `btn-default` became `btn-outline-secondary`: keep the BS3 default button colours (white, grey border, dark text).
+.btn-outline-secondary {
+  --bs-btn-color: #333; --bs-btn-bg: #fff; --bs-btn-border-color: #ccc;
+  --bs-btn-hover-color: #333; --bs-btn-hover-bg: #e6e6e6; --bs-btn-hover-border-color: #adadad;
+  --bs-btn-active-color: #333; --bs-btn-active-bg: #e6e6e6; --bs-btn-active-border-color: #adadad;
+  --bs-btn-disabled-color: #333; --bs-btn-disabled-bg: #fff; --bs-btn-disabled-border-color: #ccc;
+  --bs-btn-focus-shadow-rgb: 204, 204, 204;
+}
+
+// Tables: BS3 drew the row rules above the cells (none under the last row) and a 2px rule under the header.
+.table > :not(caption) > * > * { border-bottom-width: 0; border-top: 1px solid var(--bs-border-color); }
+.table > thead > tr > th { vertical-align: bottom; border-bottom: 2px solid var(--bs-border-color); }
+.table > thead:first-child > tr:first-child > th, .table > thead:first-child > tr:first-child > td { border-top: 0; }
+.table-bordered > :not(caption) > * > * { border-width: 1px; }
+.table-bordered > :not(caption) > * { border-width: 0; }
+th { text-align: left; }
+
+// BS3 `.form-control` / `.form-select` were block-level at full width (BS5 too) but `.form-select` adds an arrow; the
+// app's selects always had the native arrow.
+.form-select { background-image: none; padding-right: $input-btn-padding-x; appearance: auto; }

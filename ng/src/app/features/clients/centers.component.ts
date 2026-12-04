@@ -191,7 +191,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                             <div class="card-body">
                               <div class="list-group">
                                 @for (group of c.groupMembers ?? []; track $index) {
-                                  <a [attr.href]="'#/viewgroup/' + group.id" class="list-group-item">
+                                  <a [attr.href]="'#/viewgroup/' + group.id" class="list-group-item list-group-item-action">
                                     <i [ngbTooltip]="group.status?.value" class="fa fa-stop {{ group.status?.code | statusLookup }}"></i> {{ group.name }}
                                   </a>
                                 }

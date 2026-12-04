@@ -8,34 +8,34 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="list-group">
-                        <a class="list-group-item" href="#/loanproducts" [mifosHasPermission]="'READ_LOANPRODUCT'">
+                        <a class="list-group-item list-group-item-action" href="#/loanproducts" [mifosHasPermission]="'READ_LOANPRODUCT'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-tags fa-large"></i>&nbsp;&nbsp;{{ ('label.anchor.loanproducts') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.addnewloanproductor') | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/savingproducts" [mifosHasPermission]="'READ_SAVINGSPRODUCT'">
+                        <a class="list-group-item list-group-item-action" href="#/savingproducts" [mifosHasPermission]="'READ_SAVINGSPRODUCT'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-briefcase"></i>&nbsp;&nbsp;{{ ('label.anchor.savingproducts') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.addnewsavingproductor') | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/shareproducts" [mifosHasPermission]="'READ_SHAREPRODUCT'">
+                        <a class="list-group-item list-group-item-action" href="#/shareproducts" [mifosHasPermission]="'READ_SHAREPRODUCT'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-briefcase"></i>&nbsp;&nbsp;{{ ('label.anchor.shareproducts') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.addnewshareproductor') | translate }}</p>
                         </a>
 
-                        <a class="list-group-item" href="#/charges" [mifosHasPermission]="'READ_CHARGE'">
+                        <a class="list-group-item list-group-item-action" href="#/charges" [mifosHasPermission]="'READ_CHARGE'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-money fa-large"></i>&nbsp;&nbsp;{{ ('label.anchor.charges') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.definecharges') | translate }}</p>
                         </a>
                         <!--Rates Module-->
-                        <a class="list-group-item" href="#/rates" [mifosHasPermission]="'READ_RATE'">
+                        <a class="list-group-item list-group-item-action" href="#/rates" [mifosHasPermission]="'READ_RATE'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-bar-chart-o fa-large"></i>&nbsp;&nbsp;{{ ('label.anchor.rates') | translate }}</h4>
                             <p class="mb-0">{{ ('label.rates') | translate }}</p>
                         </a>
 
-                        <a class="list-group-item" href="#/collaterals" [mifosHasPermission]="'READ_COLLATERALS'">
+                        <a class="list-group-item list-group-item-action" href="#/collaterals" [mifosHasPermission]="'READ_COLLATERALS'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-bar-chart-o fa-large"></i>&nbsp;&nbsp;{{ ('label.anchor.collaterals') | translate }}</h4>
                             <p class="mb-0">{{ ('label.collaterals') | translate }}</p>
                         </a>
@@ -44,29 +44,29 @@
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <div class="list-group">
-                        <a class="list-group-item" href="#/productmix" [mifosHasPermission]="'READ_PRODUCTMIX'">
+                        <a class="list-group-item list-group-item-action" href="#/productmix" [mifosHasPermission]="'READ_PRODUCTMIX'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-random"></i>&nbsp;&nbsp;{{ ('label.anchor.productsmix') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.definesrulesfortakingmul') | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/fixeddepositproducts" [mifosHasPermission]="'READ_FIXEDDEPOSITPRODUCT'">
+                        <a class="list-group-item list-group-item-action" href="#/fixeddepositproducts" [mifosHasPermission]="'READ_FIXEDDEPOSITPRODUCT'">
                             <h4 class="mt-0 mb-1">
                                 <i class="fa fa-large fa-briefcase"></i>&nbsp;&nbsp;{{ ('label.anchor.fixeddepositproducts') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.fixeddepositproduct.def') | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/recurringdepositproducts" [mifosHasPermission]="'READ_RECURRINGDEPOSITPRODUCT'">
+                        <a class="list-group-item list-group-item-action" href="#/recurringdepositproducts" [mifosHasPermission]="'READ_RECURRINGDEPOSITPRODUCT'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-briefcase"></i>&nbsp;&nbsp;{{ ('label.anchor.recurringdepositproducts') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.recurringdepositproduct.def') | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/taxconfiguration" [mifosHasPermission]="'READ_TAXGROUP'">
+                        <a class="list-group-item list-group-item-action" href="#/taxconfiguration" [mifosHasPermission]="'READ_TAXGROUP'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-cogs fa-large"></i>&nbsp;&nbsp;
                                 {{ ('label.anchor.managetaxconfigurations') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.view.taxconfiguration') | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/floatingrates" [mifosHasPermission]="'READ_FLOATINGRATE'">
+                        <a class="list-group-item list-group-item-action" href="#/floatingrates" [mifosHasPermission]="'READ_FLOATINGRATE'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-money fa-large"></i>&nbsp;&nbsp;{{ ('label.anchor.floatingrates') | translate }}</h4>
 
                             <p class="mb-0">{{ ('label.definefloatingrates') | translate }}</p>

@@ -83,3 +83,8 @@ test('inline templates in TypeScript; idempotent', () => {
   const a = t(page);
   assert.equal(t(a), a);
 });
+
+test('single-quoted inline templates and [class.in] on a collapse', () => {
+  const src = "template: '<div role=\"tablist\" class=\"panel-group\"><div class=\"panel-collapse collapse\" [class.in]=\"open\"></div></div>',";
+  assert.equal(transformTs(src).code, "template: '<div role=\"tablist\" class=\"accordion\"><div class=\"panel-collapse collapse\" [class.show]=\"open\"></div></div>',");
+});

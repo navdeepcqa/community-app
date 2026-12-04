@@ -120,13 +120,13 @@ describe('UI Bootstrap ports', () => {
     const tg = el.querySelector('#tg') as HTMLElement;
     expect(tg.getAttribute('aria-haspopup')).toBe('true');
     tg.click();
-    expect(dd.classList.contains('open')).toBe(true);
+    expect(dd.classList.contains('show')).toBe(true);
     (el.querySelector('#it') as HTMLElement).click();
-    expect(dd.classList.contains('open')).toBe(false);
+    expect(dd.classList.contains('show')).toBe(false);
     el.remove();
   });
 
-  it('uib-collapse: collapsed → .collapse height 0; expanded → .collapse.in with aria', async () => {
+  it('uib-collapse: collapsed → .collapse height 0; expanded → .collapse.show with aria', async () => {
     const f = TestBed.createComponent(HostComponent);
     f.detectChanges();
     await f.whenStable();
@@ -137,7 +137,7 @@ describe('UI Bootstrap ports', () => {
     f.changeDetectorRef.markForCheck();
     f.detectChanges();
     await f.whenStable();
-    expect(col.className).toBe('in collapse');
+    expect(col.className).toBe('show collapse');
     expect(col.getAttribute('aria-expanded')).toBe('true');
   });
 

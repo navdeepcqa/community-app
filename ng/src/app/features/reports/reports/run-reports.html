@@ -90,10 +90,10 @@
 	    <div style="margin-left:-45px;overflow:auto">
 	        <div [class.ng-hide]="hideChart">
 	            <div [class.ng-hide]="!(chartType=='pie')">
-	                <mifos-legacy-chart markup='<nvd3-pie-chart data="chartData" id="pie" width="1100" height="900" x="xFunction()" y="yFunction()" tooltips="true" showLegend="true" showLabels="true" labelType="percent"><svg height="1300"></svg></nvd3-pie-chart>' [scopeValues]="{ chartData: chartData, xFunction: xFunction, yFunction: yFunction }" />
+	                <mifos-chart kind="pie" chartId="pie" [width]="1100" [height]="900" [pie]="{ rows: chartData, x: pieX, y: pieY }" sliceLabels="percent" />
 	            </div>
 	            <div style="margin-left: 100px" [class.ng-hide]="!(chartType=='bar')">
-	                <mifos-legacy-chart markup='<nvd3-multi-bar-chart data="barData" id="barchart" width="1000" height="600" showValues="true" tooltips="true" rotateLabels="90"><svg></svg></nvd3-multi-bar-chart>' [scopeValues]="{ barData: barData }" />
+	                <mifos-chart kind="bar" chartId="barchart" [width]="1000" [height]="600" [bars]="barData" [showValues]="true" [rotateLabels]="90" />
 	            </div>
 	        </div>
 	    </div>

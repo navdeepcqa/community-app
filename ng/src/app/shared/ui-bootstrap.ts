@@ -48,7 +48,7 @@ export class TabDirective {
       <ul class="nav nav-tabs">
         @for (tab of tabs(); track $index) {
           <li class="uib-tab nav-item" [class.active]="active() === $index" [style.display]="tab.hiddenTab() ? 'none' : null">
-            <a href="" class="nav-link" (click)="select($index, $event)">{{ tab.heading() }}</a>
+            <a href="" class="nav-link" [class.active]="active() === $index" (click)="select($index, $event)">{{ tab.heading() }}</a>
           </li>
         }
       </ul>
@@ -75,11 +75,11 @@ export class TabsetComponent {
 
 // ---------------------------------------------------------------- collapse (uib-collapse)
 
-/** `[mifosCollapse]="collapsed"`: Bootstrap 3 `collapse` / `collapse in` classes like `uib-collapse`. */
+/** `[mifosCollapse]="collapsed"`: `collapse` / `collapse show` classes (Bootstrap 5; `uib-collapse` used BS3 `in`). */
 @Directive({
   selector: '[mifosCollapse]',
   standalone: true,
-  host: { class: 'collapse', '[class.in]': '!mifosCollapse()', '[attr.aria-expanded]': '!mifosCollapse()', '[attr.aria-hidden]': 'mifosCollapse()' },
+  host: { class: 'collapse', '[class.show]': '!mifosCollapse()', '[attr.aria-expanded]': '!mifosCollapse()', '[attr.aria-hidden]': 'mifosCollapse()' },
 })
 export class CollapseDirective {
   readonly mifosCollapse = input(false);
@@ -108,7 +108,7 @@ export class ActiveModal<R = unknown> implements ModalRef<R> {
 }
 
 /**
- * Opens a component in the ui-bootstrap modal markup: `.modal-backdrop.fade.in` + `.modal.fade.in > .modal-dialog >
+ * Opens a component in the Bootstrap 5 modal markup: `.modal-backdrop.fade.show` + `.modal.fade.show > .modal-dialog >
  * .modal-content`, `modal-open` on body, Esc and backdrop click dismiss, focus moves into the dialog and back.
  */
 @Injectable({ providedIn: 'root' })
@@ -120,10 +120,10 @@ export class ModalService {
     const opener = document.activeElement as HTMLElement | null;
     const active = new ActiveModal<R>();
     const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop fade in';
+    backdrop.className = 'modal-backdrop fade show';
     backdrop.style.zIndex = '1040';
     const windowEl = document.createElement('div');
-    windowEl.className = 'modal fade in';
+    windowEl.className = 'modal fade show';
     windowEl.setAttribute('role', 'dialog');
     windowEl.setAttribute('tabindex', '-1');
     windowEl.style.zIndex = '1050';
@@ -157,7 +157,7 @@ export class ModalService {
       ref.destroy();
       backdrop.remove();
       windowEl.remove();
-      if (!document.querySelector('.modal.in')) {
+      if (!document.querySelector('.modal.show')) {
         document.body.classList.remove('modal-open');
       }
       opener?.focus?.();
@@ -211,7 +211,7 @@ export function typeaheadMatches<T>(items: T[], query: string, label: (item: T) 
       <ul class="dropdown-menu" uib-typeahead-popup role="listbox" style="display: block" [style.top.px]="top()" [style.left.px]="left()">
         @for (m of matches(); track $index) {
           <li role="option" [class.active]="activeIndex() === $index" (mouseenter)="activeIndex.set($index)" (mousedown)="$event.preventDefault()" (click)="pick.emit($index)">
-            <div><a href="" tabindex="-1" [attr.title]="m" [innerHTML]="highlightLabel(m)" (click)="$event.preventDefault()"></a></div>
+            <div><a href="" tabindex="-1" class="dropdown-item" [class.active]="activeIndex() === $index" [attr.title]="m" [innerHTML]="highlightLabel(m)" (click)="$event.preventDefault()"></a></div>
           </li>
         }
       </ul>

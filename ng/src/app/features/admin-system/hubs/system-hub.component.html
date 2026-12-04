@@ -8,36 +8,36 @@
             <div class="row">
                 <div class="col-sm-6 col-md-6">
                     <div class="list-group">
-                        <a class="list-group-item" href="#/datatables" [mifosHasPermission]="'READ_DATATABLE'">
+                        <a class="list-group-item list-group-item-action" href="#/datatables" [mifosHasPermission]="'READ_DATATABLE'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-table fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.managedatatables' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.addnewextrafieldstoanyentityintheformofdatatable' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/codes" [mifosHasPermission]="'READ_CODE'">
+                        <a class="list-group-item list-group-item-action" href="#/codes" [mifosHasPermission]="'READ_CODE'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-list-ul fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.managecodes' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.codesareusedtodefinedropdownvalues' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/admin/roles" [mifosHasPermission]="'READ_ROLE'">
+                        <a class="list-group-item list-group-item-action" href="#/admin/roles" [mifosHasPermission]="'READ_ROLE'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-key fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.manageroleandpermissions' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.defineormodifyrolesandassociatedpermissions' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/admin/viewmctasks" [mifosHasPermission]="'READ_PERMISSION'">
+                        <a class="list-group-item list-group-item-action" href="#/admin/viewmctasks" [mifosHasPermission]="'READ_PERMISSION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-sitemap fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.configuremakercheckertask' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.defineormodifymakercheckertasks' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/hooks" [mifosHasPermission]="'READ_PERMISSION'">
+                        <a class="list-group-item list-group-item-action" href="#/hooks" [mifosHasPermission]="'READ_PERMISSION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-anchor fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.managehooks' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.defineormodifyhooks' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/entitytoentitymapping" [mifosHasPermission]="'READ_PERMISSION'">
+                        <a class="list-group-item list-group-item-action" href="#/entitytoentitymapping" [mifosHasPermission]="'READ_PERMISSION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-road fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.entitytoentitymapping' | translate }}</h4>
                             <p class="mb-0">{{ 'label.definemappings' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/surveys" [mifosHasPermission]="'READ_PERMISSION'">
+                        <a class="list-group-item list-group-item-action" href="#/surveys" [mifosHasPermission]="'READ_PERMISSION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-file-text-o fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.managesurveys' | translate }}</h4>
                             <p class="mb-0">{{ 'label.managesurveys' | translate }}</p>
                         </a>
@@ -45,37 +45,37 @@
                 </div>
                 <div class="col-sm-6 col-md-6">
                     <div class="list-group">
-                        <a class="list-group-item" href="#/audit" [mifosHasPermission]="'READ_AUDIT'">
+                        <a class="list-group-item list-group-item-action" href="#/audit" [mifosHasPermission]="'READ_AUDIT'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-list-alt"></i>&nbsp;&nbsp;{{ 'label.anchor.audittrails' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.auditlogsofalltheactivities' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/reports" [mifosHasPermission]="'READ_REPORT'">
+                        <a class="list-group-item list-group-item-action" href="#/reports" [mifosHasPermission]="'READ_REPORT'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-file-word-o"></i>&nbsp;&nbsp;{{ 'label.anchor.managereports' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.addnewreportand' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/jobs" [mifosHasPermission]="'READ_SCHEDULER'">
+                        <a class="list-group-item list-group-item-action" href="#/jobs" [mifosHasPermission]="'READ_SCHEDULER'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-clock-o"></i>&nbsp;&nbsp;{{ 'label.anchor.schedulerjobs' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.scheduleajobmodifyjobs' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/global" [mifosHasPermission]="'READ_CONFIGURATION'">
+                        <a class="list-group-item list-group-item-action" href="#/global" [mifosHasPermission]="'READ_CONFIGURATION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-gears"></i>&nbsp;&nbsp;{{ 'label.anchor.configuration' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.globalconfigurationsand' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/accountnumberpreferences" [mifosHasPermission]="'READ_PERMISSION'">
+                        <a class="list-group-item list-group-item-action" href="#/accountnumberpreferences" [mifosHasPermission]="'READ_PERMISSION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-key fa-large"></i>&nbsp;&nbsp;{{ 'label.anchor.accountNumberPreferences' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.accountNumberPreferences' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/externalservices" [mifosHasPermission]="'READ_CONFIGURATION'">
+                        <a class="list-group-item list-group-item-action" href="#/externalservices" [mifosHasPermission]="'READ_CONFIGURATION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-large fa-cog"></i>&nbsp;&nbsp;{{ 'label.anchor.externalServices' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.externalServices' | translate }}</p>
                         </a>
-                        <a class="list-group-item" href="#/twofactorconfig" [mifosHasPermission]="'READ_CONFIGURATION'">
+                        <a class="list-group-item list-group-item-action" href="#/twofactorconfig" [mifosHasPermission]="'READ_CONFIGURATION'">
                             <h4 class="mt-0 mb-1"><i class="fa fa-key fa-cog"></i>&nbsp;&nbsp;{{ 'label.anchor.twofactorconfig' | translate }}</h4>
 
                             <p class="mb-0">{{ 'label.twofactorconfig' | translate }}</p>

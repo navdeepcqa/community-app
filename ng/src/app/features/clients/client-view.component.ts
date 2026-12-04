@@ -920,7 +920,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
                       <h4 class="px-0"><strong>{{ client().displayName }}</strong></h4>
                       <img [class.ng-hide]="client().imagePresent" src="./images/client-image-placeholder.png" alt="Avatar" class="col-auto px-0" />
                       <img [class.ng-hide]="!client().imagePresent" [attr.src]="image() || null" alt="Avatar" (click)="showPicture()" [attr.title]="'label.zoom' | translate" class="col-auto px-0" />
-                      <div class="btn-group-xs center px-0">
+                      <div class="btn-group-sm center px-0">
                         <button type="button" class="btn btn-primary" (click)="uploadPic()" [mifosHasPermission]="'CREATE_CLIENTIMAGE'"
                           [ngbTooltip]="'label.button.uploadpic' | translate" [attr.uib-tooltip]="'label.button.uploadpic' | translate">
                           <i class="fa fa-upload"></i>

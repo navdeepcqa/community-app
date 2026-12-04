@@ -1,3 +1,4 @@
+@use "sass:color";
 .btn{
   border-radius:2px;
 
@@ -7,7 +8,7 @@
     color:$brand-primary;
 
     &:hover{
-      color:darken($brand-primary,10);
+      color:color.adjust($brand-primary, $lightness: -10%);
     }
     &:active,&:focus{
       -webkit-box-shadow: none;
@@ -19,7 +20,7 @@
 
   &.btn-round{
     border-radius:50%;
-    &.btn-xs{
+    &.btn-sm.py-0{
       width:22px;
       height:22px;
     }

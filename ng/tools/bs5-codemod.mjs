@@ -62,6 +62,7 @@ export const SIMPLE_MAP = {
   'dropdown-menu-left': ['dropdown-menu-start'],
   'input-group-addon': ['input-group-text'],
   'input-group-btn': ['d-flex'],
+  'btn-group-xs': ['btn-group-sm'],
   'alert-dismissable': ['alert-dismissible'],
   panel: ['card', 'border'],
   'panel-default': [],
@@ -114,7 +115,7 @@ export function mapClasses(tokens, ctx = {}) {
   const tag = (ctx.tag || '').toLowerCase();
   const parentClasses = ctx.parent?.origClasses ?? new Set();
   const grandClasses = ctx.grandParent?.origClasses ?? new Set();
-  const has = new Set(tokens);
+  const has = new Set([...tokens, ...(ctx.origClasses ?? [])]);
   const out = [];
   const push = (...t) => t.forEach((x) => out.push(x));
   for (const t of tokens) {
@@ -159,6 +160,8 @@ export function mapClasses(tokens, ctx = {}) {
     if (Object.prototype.hasOwnProperty.call(SIMPLE_MAP, t)) { push(...SIMPLE_MAP[t]); continue; }
     push(t);
   }
+  // Bootstrap 5 styles linked list-group items (hover, colour) only with .list-group-item-action.
+  if ((tag === 'a' || tag === 'button') && has.has('list-group-item') && !has.has('list-group-item-action')) out.push('list-group-item-action');
   // Context additions (children of Bootstrap list components); not for class bindings.
   if (ctx.dynamic) return [...new Set(out)];
   if (tag === 'li' && (parentClasses.has('breadcrumb'))) out.push('breadcrumb-item');
@@ -380,11 +383,14 @@ export function transformTemplate(src, where = 'template', lineOffset = 0) {
 /** Transform the inline templates (`template: \`...\``) of a TypeScript source. */
 export function transformTs(src, where = 'file.ts') {
   const warnings = [];
-  const code = src.replace(/(template\s*:\s*`)([\s\S]*?)(`)/g, (all, open, body, close, offset) => {
+  const code = src.replace(/(template\s*:\s*)(`[\s\S]*?`|'(?:[^'\\\n]|\\.)*')/g, (all, open, literal, offset) => {
+    const q = literal[0];
+    const body = literal.slice(1, -1);
+    const close = q;
     const line = src.slice(0, offset).split('\n').length - 1;
     const r = transformTemplate(body, where, line);
     warnings.push(...r.warnings);
-    return open + r.code + close;
+    return open + q + r.code + close;
   });
   return { code, warnings };
 }

@@ -131,12 +131,12 @@ describe('shared fixes adopted in S2', () => {
     expect(sel.selectedIndex).toBe(1);
   });
 
-  it('legacy modal styles are added once and make ngb windows display:block', () => {
+  it('legacy modal styles are added once (focus ring of the ngbAutofocus root hidden)', () => {
     addLegacyModalStyles(document);
     addLegacyModalStyles(document);
     const styles = document.head.querySelectorAll('style[data-mifos="legacy-modal"]');
     expect(styles.length).toBe(1);
-    expect(styles[0].textContent).toContain('ngb-modal-window.modal{display:block');
+    expect(styles[0].textContent).toBe('[ngbautofocus]:focus{outline:none}');
   });
 
   it('ngTrim: the model gets the trimmed text, the input keeps what was typed', () => {

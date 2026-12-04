@@ -108,8 +108,9 @@ export class RunReportsComponent implements OnInit {
   /** `undefined` until the first parameter request: the API errors show until then (see the template). */
   errorDetails: ReportError[] | undefined;
 
-  readonly xFunction = () => (d: { key: unknown }) => d.key;
-  readonly yFunction = () => (d: { values: unknown }) => d.values;
+  /** The pie's label and value accessors (nvd3 `x="xFunction()" y="yFunction()"`). */
+  readonly pieX = (d: { key: unknown }) => d.key;
+  readonly pieY = (d: { values: unknown }) => d.values;
 
   ngOnInit(): void {
     this.reportName = this.name();

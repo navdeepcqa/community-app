@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, Injectable, Injector, TemplateRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injectable, Injector, TemplateRef, inject } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -221,6 +221,8 @@ export class SavingsNav {
 @Component({
   selector: 'mifos-savings-dialog',
   standalone: true,
+  // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgTemplateOutlet],
   // UI Bootstrap focuses the dialog itself (not its first field, which would open a date picker): shared/legacy-modal.ts
   template: '<div tabindex="-1" ngbAutofocus><ng-container *ngTemplateOutlet="template; context: { $implicit: ctx }" /></div>',

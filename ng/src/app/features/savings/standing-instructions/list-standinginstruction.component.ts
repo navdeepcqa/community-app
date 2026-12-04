@@ -1,4 +1,4 @@
-import { Component, NO_ERRORS_SCHEMA, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
 import { LegacyFormat, Page, Paginator, Params, SavingsDialogs, run, sameValue } from '../savings-shared';
@@ -20,6 +20,8 @@ interface SearchForm {
 @Component({
   selector: 'mifos-v-accounttransfers-list-standinginstruction',
   standalone: true,
+  // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,

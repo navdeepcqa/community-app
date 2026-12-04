@@ -1,4 +1,4 @@
-import { Component, NO_ERRORS_SCHEMA, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, inject } from '@angular/core';
 import { DepositApplicationBase, idOrEmpty } from '../deposit-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { Params, SavingsHttp, run } from '../savings-shared';
@@ -9,6 +9,8 @@ import { legacyDate } from '../account-application';
 @Component({
   selector: 'mifos-v-deposits-fixed-edit-account-application',
   standalone: true,
+  // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,

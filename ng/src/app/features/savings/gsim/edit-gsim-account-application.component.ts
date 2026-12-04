@@ -1,4 +1,4 @@
-import { Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { ApplicationCharge, chargeRequests, legacyDate, prepareAccountCharges, prepareAddedCharge } from '../account-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
@@ -13,6 +13,8 @@ import { AccountApplicationForm, ApplicationTemplate, ProductOption, StaffOption
 @Component({
   selector: 'mifos-v-savings-edit-gsim-account-application',
   standalone: true,
+  // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,

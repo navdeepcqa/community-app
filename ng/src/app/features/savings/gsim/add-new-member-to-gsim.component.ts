@@ -1,4 +1,4 @@
-import { Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
 import { ApplicationCharge, chargeRequests, legacyDate, prepareAccountCharges } from '../account-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
@@ -16,6 +16,8 @@ type GroupClient = ClientOption & { isSelected?: boolean };
 @Component({
   selector: 'mifos-v-savings-add-new-member-to-gsim',
   standalone: true,
+  // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
+  changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,

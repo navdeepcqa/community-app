@@ -13,12 +13,12 @@ import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { DateFormatPipe } from '../../../shared/pipes';
-import { NumberFormatDirective } from '../number-format.directive';
 import { cleanBody, useLegacyFormat } from '../org-shared';
 import { SettingsApi } from '../settings/settings.api';
 import { CashMgmtApi, Cashier } from './cashmgmt.api';
 import { objectMatches } from './tellers.component';
 import { LEGACY_SELECT } from '../../../shared/legacy-select';
+import { NumberFormatDirective } from '../../../shared/number-format.directive';
 
 /** ViewCashiersForTellerController.compare: every own property of x equals y (so equal dates show once). */
 export function sameDate(x: unknown, y: unknown): boolean {

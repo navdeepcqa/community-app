@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
 import { SearchCriteriaService } from '../../../core/search-criteria.service';
@@ -28,7 +28,6 @@ type SavedSearch = (string | number | null)[];
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './standinginstructions-history.html',
 })

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { AuditApi, AuditEntry, commandRows } from '../audit/audit.api';
-import { LegacyModalService } from '../legacy-modal';
 import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 type ActionDialog = Record<string, () => void>;
 
@@ -20,7 +20,7 @@ export class CheckerInboxViewComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(AuditApi);
   private readonly nav = inject(NavigationService);
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly approveTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_approve');
   private readonly rejectTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_reject');
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ActionDialog }>>('tpl_delete');

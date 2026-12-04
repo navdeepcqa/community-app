@@ -21,7 +21,7 @@ import { ShowHideDirective } from '../../../shared/show-hide.directive';
 import { WizardComponent, WzStepComponent } from '../../../shared/wizard.component';
 import { AutofocusDirective } from '../../../shared/autofocus.directive';
 import { DecimalsDirective } from '../../../shared/decimals.directive';
-import { NumberFormatDirective } from '../../organization/number-format.directive';
+import { NumberFormatDirective } from '../../../shared/number-format.directive';
 
 /** Dialog body: the screen's `<ng-template let-m>` rendered with the dialog's context (focus on the dialog itself). */
 @Component({

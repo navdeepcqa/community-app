@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
@@ -87,7 +87,6 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
 export class SmsCampaignsComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly nav = inject(NavigationService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly criteria = useSearchCriteria('criterias');
   readonly campaigns = signal<any[]>([]);
   readonly total = signal(0);

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Injector, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -10,10 +10,10 @@ import { HasPermissionDirective } from '../../../shared/has-permission.directive
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { objectMatches } from '../cashmgmt/tellers.component';
 import { openConfirm } from '../confirm-modal.component';
-import { NumberFormatDirective } from '../number-format.directive';
 import { useLegacyFormat, useSearchCriteria } from '../org-shared';
 import { ProvisioningApi } from './provisioning.api';
 import { LEGACY_SELECT } from '../../../shared/legacy-select';
+import { NumberFormatDirective } from '../../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -93,7 +93,6 @@ export function orderByKey<T>(list: T[], key: string): T[] {
 export class ProvisioningListComponent implements OnInit {
   private readonly api = inject(ProvisioningApi);
   private readonly nav = inject(NavigationService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly criteria = useSearchCriteria('criterias');
   readonly criterias = signal<any[]>([]);
   readonly filterText = signal('');

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalRef, LegacyModalService } from '../legacy-modal';
 import { JobRun, JobsApi } from './jobs.api';
 import { OffsetPager } from '../../../shared/offset-pager';
+import { TemplateDialogRef, TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ErrorDialog {
   error: string | undefined;
@@ -21,7 +21,7 @@ interface ErrorDialog {
 export class JobHistoryComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(JobsApi);
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly errorTpl = viewChild.required<TemplateRef<{ $implicit: ErrorDialog }>>('tpl_errorlog');
   filterText: string | undefined;
   /** Pages of 14 runs. */
@@ -32,7 +32,7 @@ export class JobHistoryComponent implements OnInit {
   }
 
   errorLog(history: JobRun): void {
-    const ref: LegacyModalRef = this.modal.open(this.errorTpl(), {
+    const ref: TemplateDialogRef = this.modal.open(this.errorTpl(), {
       $implicit: { error: history.jobRunErrorLog, cancel: () => ref.dismiss('close') },
     });
   }

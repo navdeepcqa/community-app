@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
 import { ShellState } from '../../../shell/shell-state.service';
 import { AppUser, UserForm, UsersApi } from './users.api';
 import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface PasswordDialog {
   save(): void;
@@ -29,7 +29,7 @@ export class UserViewComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(UsersApi);
   private readonly nav = inject(NavigationService);
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly shell = inject(ShellState);
   private readonly passwordTpl = viewChild.required<TemplateRef<{ $implicit: PasswordDialog }>>('tpl_password');
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: DeleteDialog }>>('tpl_deleteuser');

@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EnvironmentInjector, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EnvironmentInjector, OnInit, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiService } from '../../core/api.service';
 import { LocaleService } from '../../core/locale.service';
-import { NavigationService } from '../../core/navigation.service';
 import { ShellState } from '../../shell/shell-state.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
@@ -51,7 +50,6 @@ interface UserData {
 export class ChangePasswordComponent {
   readonly modal = inject(ActiveModal);
   private readonly api = inject(ApiService);
-  private readonly nav = inject(NavigationService);
   userId: number | undefined;
   onLogout: () => void = () => undefined;
   private readonly formData: Record<string, string> = {};
@@ -137,7 +135,6 @@ export class ChangePasswordComponent {
 export class ProfileComponent implements OnInit {
   private readonly api = inject(ApiService);
   private readonly storage = inject(LocalStorageService);
-  private readonly nav = inject(NavigationService);
   private readonly modals = inject(ModalService);
   private readonly env = inject(EnvironmentInjector);
   private readonly locale = inject(LocaleService);

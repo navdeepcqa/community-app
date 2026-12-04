@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
-import { LegacyModalService } from '../../admin-system/legacy-modal';
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { DialogContext, Guarantor, LoanAccount } from '../loans.models';
 import { LOANS_IMPORTS } from '../loans-imports';
 import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** Route `#/listguarantors/:id` (S6-R026). Port of list_guarantor.html + ListGuarantorController.js. */
 @Component({
@@ -21,7 +21,7 @@ export class GuarantorListComponent implements OnInit {
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly viewTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_viewguarantor');
   private readonly deleteTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_deleteguarantor');
   modified = 0;

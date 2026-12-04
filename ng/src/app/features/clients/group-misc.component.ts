@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
@@ -17,6 +17,7 @@ import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { TypeaheadComponent } from './s5-ui';
 import { NavigationService } from '../../core/navigation.service';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -226,8 +227,7 @@ export class AttachMeetingComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, DatePopDirective, HasPermissionDirective, PlainElementsDirective],
   template: `
     <div class="col-md-12">
       <ul class="breadcrumb">

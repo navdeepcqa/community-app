@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
 import { EntityMapping, EntityMappingType, Mappable, MappingApi, MappingForm } from './mapping.api';
 import { NavigationService } from '../../../core/navigation.service';
 import { FormatService, injectDateFormatter } from '../../../shared/format/format.service';
 import { sameOption } from '../../../shared/forms';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -27,7 +27,7 @@ export class EntityMappingComponent implements OnInit {
   private readonly nav = inject(NavigationService);
   private readonly prefs = inject(FormatService);
   private readonly date = injectDateFormatter();
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   readonly sameOption = sameOption;
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletemap');
   entityMappings: EntityMappingType[] = [];

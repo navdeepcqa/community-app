@@ -103,7 +103,6 @@ export class ShellComponent implements OnInit {
   private readonly blockUi = inject(BlockUiService);
   private readonly locale = inject(LocaleService);
   private readonly uiConfig = inject(UiConfigService);
-  // MainController loaded the remembered list filters at start-up (an empty object is stored on first use).
   private readonly searchCriteria = inject(SearchCriteriaService);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
@@ -129,6 +128,8 @@ export class ShellComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // MainController.loadSC() at start-up: the remembered list filters (an empty object is stored on first use).
+    this.searchCriteria.load();
     this.destroyRef.onDestroy(() => {
       this.idle.unwatch();
       this.bell.stop();

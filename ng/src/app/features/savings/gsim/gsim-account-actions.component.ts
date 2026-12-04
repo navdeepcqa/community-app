@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
 import { Params, run } from '../savings-shared';
@@ -89,7 +89,6 @@ const SIMPLE: Record<string, [string, string | undefined, DateField | undefined,
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './gsim-account-actions.html',
 })

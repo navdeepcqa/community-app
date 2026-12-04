@@ -114,7 +114,7 @@ export class SavingsDialogs {
 
   /**
    * Opens `template` with `ctx` as the template's `m` (`let-m`); `build` receives the dialog handle and returns the
-   * context, like a dialog controller filling its `$scope`.
+   * context, like a dialog controller filling its scope.
    */
   open<C extends object>(template: TemplateRef<unknown> | undefined, build: (dialog: DialogRef) => C, size?: string): NgbModalRef {
     const ref = openLegacyModal(this.modals, SavingsDialogHostComponent, this.injector, { size, backdrop: true });

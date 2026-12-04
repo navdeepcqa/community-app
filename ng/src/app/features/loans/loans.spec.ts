@@ -10,7 +10,6 @@ import { LoanChargeAddComponent } from './charges/charge-add.component';
 import { LoanCreateComponent } from './create/loan-create.component';
 import { JlgLoanCreateComponent } from './jlg/jlg-create.component';
 import { StatusLookupPipe } from '../../shared/pipes';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { RescheduleCreateComponent } from './reschedule/reschedule-create.component';
 import { S6_SCREENS } from './screens';
 import { LOAN_ACTION_ROUTES, loanButtons } from './view/loan-buttons';
@@ -21,6 +20,7 @@ import { FormsModule } from '@angular/forms';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { NavigationService } from '../../core/navigation.service';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({

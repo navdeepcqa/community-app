@@ -917,12 +917,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1055,12 +1055,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1202,12 +1202,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1371,12 +1371,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1493,12 +1493,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1621,12 +1621,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1749,12 +1749,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1840,12 +1840,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -1985,12 +1985,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -2165,12 +2165,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -2320,12 +2320,12 @@ const angular = {
                     barinteractive: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -2502,12 +2502,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -2609,12 +2609,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -2679,12 +2679,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
-                        $scope.d3Call = function ( data, chart ) {
-                            checkElementID( $scope, $attrs, $element, chart, data );
+                    function ( ctrlScope, $element, $attrs ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
+                            checkElementID( ctrlScope, $attrs, $element, chart, data );
                         };
                     }
                 ],
@@ -2765,12 +2765,12 @@ const angular = {
                     transitionduration: '@'
                 },
                 controller: [
-                    '$scope',
+                    'ctrlScope',
                     '$element',
                     '$attrs',
-                    function ( $scope, $element, $attrs ) {
+                    function ( ctrlScope, $element, $attrs ) {
                         //expect scope to contain bandlineProperties
-                        $scope.d3Call = function ( data, chart ) {
+                        ctrlScope.d3Call = function ( data, chart ) {
                             var dataAttributeChartID;
                             //randomly generated if id attribute doesn't exist
                             var selectedChart;
@@ -2780,16 +2780,16 @@ const angular = {
                             if ( !$attrs.id ) {
                                 dataAttributeChartID = 'chartid' + Math.floor( Math.random() * 1000000001 );
                                 angular.element( $element ).attr( 'data-chartid', dataAttributeChartID );
-                                selectedChart = d3.select( '[data-iem-chartid=' + dataAttributeChartID + '] svg' ).attr( 'height', $scope.height ).attr( 'width', $scope.width ).datum( data );
-                                //chart.yScale()($scope.bandlineProperties.median)
+                                selectedChart = d3.select( '[data-iem-chartid=' + dataAttributeChartID + '] svg' ).attr( 'height', ctrlScope.height ).attr( 'width', ctrlScope.width ).datum( data );
+                                //chart.yScale()(ctrlScope.bandlineProperties.median)
                                 //var sLineSelection = d3.select('svg#' + $attrs.id + ' g.nvd3.nv-wrap.nv-sparkline');
                                 sLineSelection = d3.select( '[data-iem-chartid=' + dataAttributeChartID + '] svg' + ' g.nvd3.nv-wrap.nv-sparkline' );
                                 bandlineData = [
-                                    $scope.bandlineProperties.min,
-                                    $scope.bandlineProperties.twentyFithPercentile,
-                                    $scope.bandlineProperties.median,
-                                    $scope.bandlineProperties.seventyFithPercentile,
-                                    $scope.bandlineProperties.max
+                                    ctrlScope.bandlineProperties.min,
+                                    ctrlScope.bandlineProperties.twentyFithPercentile,
+                                    ctrlScope.bandlineProperties.median,
+                                    ctrlScope.bandlineProperties.seventyFithPercentile,
+                                    ctrlScope.bandlineProperties.max
                                 ];
                                 bandLines = sLineSelection.selectAll( '.nv-bandline' ).data( [ bandlineData ] );
                                 bandLines.enter().append( 'g' ).attr( 'class', 'nv-bandline' );
@@ -2798,15 +2798,15 @@ const angular = {
                                 if ( !d3.select( '#' + $attrs.id + ' svg' ) ) {
                                     d3.select( '#' + $attrs.id ).append( 'svg' );
                                 }
-                                selectedChart = d3.select( '#' + $attrs.id + ' svg' ).attr( 'height', $scope.height ).attr( 'width', $scope.width ).datum( data );
-                                //chart.yScale()($scope.bandlineProperties.median)
+                                selectedChart = d3.select( '#' + $attrs.id + ' svg' ).attr( 'height', ctrlScope.height ).attr( 'width', ctrlScope.width ).datum( data );
+                                //chart.yScale()(ctrlScope.bandlineProperties.median)
                                 sLineSelection = d3.select( 'svg#' + $attrs.id + ' g.nvd3.nv-wrap.nv-sparkline' );
                                 bandlineData = [
-                                    $scope.bandlineProperties.min,
-                                    $scope.bandlineProperties.twentyFithPercentile,
-                                    $scope.bandlineProperties.median,
-                                    $scope.bandlineProperties.seventyFithPercentile,
-                                    $scope.bandlineProperties.max
+                                    ctrlScope.bandlineProperties.min,
+                                    ctrlScope.bandlineProperties.twentyFithPercentile,
+                                    ctrlScope.bandlineProperties.median,
+                                    ctrlScope.bandlineProperties.seventyFithPercentile,
+                                    ctrlScope.bandlineProperties.max
                                 ];
                                 bandLines = sLineSelection.selectAll( '.nv-bandline' ).data( [ bandlineData ] );
                                 bandLines.enter().append( 'g' ).attr( 'class', 'nv-bandline' );

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
 import { ENTITY_ID_COLUMNS } from './datatable-entry';
 import { Datatable, DatatablesApi } from './datatables.api';
 import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -24,7 +24,7 @@ export class DatatableViewComponent implements OnInit {
   @Input() tableName?: string;
   private readonly api = inject(DatatablesApi);
   private readonly nav = inject(NavigationService);
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletetable');
   datatable: Datatable | undefined;
   errorDetails: unknown[] | undefined = undefined;

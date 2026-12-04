@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Directive, ElementRef, OnInit, effect, inject, input, output } from '@angular/core';
+import { Directive, OnInit, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
@@ -18,9 +18,9 @@ import { DateFormatPipe } from '../../shared/pipes';
 import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { CollapseDirective } from '../../shared/ui-bootstrap';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { AccTreeviewComponent } from './acc-treeview.component';
 import { AutofocusDirective } from '../../shared/autofocus.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /**
  * `ng-init="row.x = expr"` on an element inside an `ng-repeat` row (the frequent-posting debit/credit selects): runs

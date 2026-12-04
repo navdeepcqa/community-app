@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
 import { dropKeyColumns, entryDestination, fieldType, prepareEntryBody } from './datatable-entry';
 import { DatatableValue, DatatablesApi, EntryRef, ResultColumn } from './datatables.api';
 import { NavigationService } from '../../../core/navigation.service';
 import { FormatService, injectDateFormatter } from '../../../shared/format/format.service';
 import { sameOption } from '../../../shared/forms';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -34,7 +34,7 @@ export class DatatableEntryViewComponent implements OnInit {
   private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   private readonly prefs = inject(FormatService);
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly date = injectDateFormatter();
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletedatatable');
   readonly fieldType = fieldType;

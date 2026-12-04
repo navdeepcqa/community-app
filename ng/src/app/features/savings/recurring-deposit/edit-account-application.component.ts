@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { legacyDate } from '../account-application';
 import { DepositApplicationBase, idOrEmpty } from '../deposit-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
@@ -12,7 +12,6 @@ import { ApplicationTemplate } from '../savings.models';
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './edit-account-application.html',
 })

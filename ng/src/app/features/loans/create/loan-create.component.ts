@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DoCheck, Input, NO_ERRORS_SCHEMA, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DoCheck, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import {
   ClientCollateralOption,
@@ -35,7 +35,6 @@ import { sameOption } from '../../../shared/forms';
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   imports: [...LOANS_IMPORTS],
-  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './loan-create.component.html',
 })
 export class LoanCreateComponent implements OnInit, DoCheck {

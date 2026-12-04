@@ -39,9 +39,9 @@ import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { ReportModalTemplateDirective } from './reports-common';
 import { AutofocusDirective } from '../../shared/autofocus.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 

@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -234,7 +234,6 @@ export class EntityDatatableChecksComponent implements OnInit {
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly nav = inject(NavigationService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly criteria = useSearchCriteria('criterias');
   readonly checks = signal<any[]>([]);
   readonly total = signal(0);

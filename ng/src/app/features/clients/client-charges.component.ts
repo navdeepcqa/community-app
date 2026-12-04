@@ -8,7 +8,6 @@ import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe } from '../../shared/pipes';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { StatusLookupPipe, useLegacyFormat } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
@@ -16,6 +15,7 @@ import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { NgNumberPipe } from './s5-ui';
 import { NavigationService } from '../../core/navigation.service';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 

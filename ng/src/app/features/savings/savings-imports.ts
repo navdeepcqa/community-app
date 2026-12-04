@@ -16,11 +16,12 @@ import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { WizardComponent, WzStepComponent } from '../../shared/wizard.component';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { SelectSameValueGuardDirective } from './legacy-select-guard';
 import { DropdownDirective, DropdownToggleDirective } from '../../shared/dropdown.directive';
 import { TAB_IMPORTS } from './legacy-tabs';
 import { CollapseDirective, NgjsResourceUrlPipe, TypeaheadDirective } from './legacy-widgets';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /**
  * Everything the savings templates use (savings, deposits, GSIM, shares, standing instructions, transfers):
@@ -31,6 +32,7 @@ import { CollapseDirective, NgjsResourceUrlPipe, TypeaheadDirective } from './le
  * - the UI Bootstrap ports of this module (tabs, dropdown, collapse, typeahead, iframe URL).
  */
 export const SAVINGS_IMPORTS = [
+  PlainElementsDirective,
   CommonModule,
   FormsModule,
   TranslatePipe,

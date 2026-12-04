@@ -66,7 +66,7 @@ export class WizardComponent {
     }
   }
 
-  /** angular-wizard `removeSteps(index, length)` (`$scope.steps.splice`), used before re-adding data-table steps (S7). */
+  /** angular-wizard `removeSteps(index, length)` (`steps.splice` on the wizard scope), used before re-adding data-table steps (S7). */
   removeSteps(index: number, length: number): void {
     this.steps.splice(index, length);
   }
@@ -79,7 +79,7 @@ export class WizardComponent {
     return this.selectedStep;
   }
 
-  /** `$scope.goTo(step, onClick)`. */
+  /** angular-wizard `goTo(step, onClick)`. */
   goTo(step: WzStepComponent | undefined, onClick = false): void {
     if (!step) {
       return;

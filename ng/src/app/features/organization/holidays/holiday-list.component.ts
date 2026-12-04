@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { NavigationService } from '../../../core/navigation.service';
 import { SearchCriteriaService } from '../../../core/search-criteria.service';
-import { LocalStorageService } from '../../../core/local-storage.service';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
@@ -121,8 +120,6 @@ export class HolidayListComponent implements OnInit {
   private readonly lookups = inject(OrgLookupsApi);
   private readonly nav = inject(NavigationService);
   private readonly searchCriteria = inject(SearchCriteriaService);
-  private readonly storage = inject(LocalStorageService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly perPage = 15;
   readonly holidays = signal<Holiday[]>([]);

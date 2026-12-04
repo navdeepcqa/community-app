@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
-import { LegacyModalService } from '../../admin-system/legacy-modal';
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { DialogContext, LoanCharge } from '../loans.models';
 import { LOANS_IMPORTS } from '../loans-imports';
 import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** Route `#/loan/:loanId/viewcharge/:id` (S6-R020). Port of viewloancharge.html + ViewLoanChargeController.js. */
 @Component({
@@ -24,7 +24,7 @@ export class LoanChargeViewComponent implements OnInit {
   @Input() id?: string;
   /** `?loanstatus=` query parameter. */
   @Input() loanstatus?: string;
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly deleteTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_deletecharge');
   charge: DynamicJson;
   showEditButtons: boolean | undefined;

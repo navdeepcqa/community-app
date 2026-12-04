@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, ViewChild, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, ViewChild, inject, input } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { WizardComponent } from '../../../shared/wizard.component';
 import { SAVINGS_IMPORTS } from '../savings-imports';
@@ -27,7 +27,6 @@ interface ShareReview extends ShareAccountForm {
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './createshareaccount.html',
 })

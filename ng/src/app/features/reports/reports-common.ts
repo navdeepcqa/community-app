@@ -2,11 +2,9 @@ import { HttpParams } from '@angular/common/http';
 import {
   Component,
   Directive,
-  ElementRef,
   Injectable,
   Injector,
   TemplateRef,
-  effect,
   inject,
   input,
 } from '@angular/core';
@@ -19,7 +17,7 @@ import { formatDate } from '../../shared/format/date-format';
 
 /**
  * S11 (reports): small Angular-native helpers shared by the Reports & misc. screens, replacing what the S4
- * compatibility base (`LegacyScreen`) provided: Router navigation with `$location.path` semantics, the
+ * compatibility base class provided: Router navigation with `$location.path` semantics, the
  * `$route.reload()` hop, `$resource`-style quiet subscriptions and UI Bootstrap template dialogs.
  */
 

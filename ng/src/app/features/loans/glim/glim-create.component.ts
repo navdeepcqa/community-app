@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import {
   BatchRequest,
@@ -30,7 +30,6 @@ import { sameOption } from '../../../shared/forms';
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   imports: [...LOANS_IMPORTS],
-  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './glim-create.component.html',
 })
 export class GlimCreateComponent implements OnInit {

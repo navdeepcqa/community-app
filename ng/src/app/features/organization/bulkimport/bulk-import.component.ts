@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, si
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { API_VERSION_PATH, currentApiConfig } from '../../../core/api-config';
-import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
@@ -233,7 +232,6 @@ export class BulkImportComponent implements OnInit {
   /** The route path, e.g. `/bulkimportclients`. */
   readonly path = input<string>('');
   private readonly http = inject(HttpClient);
-  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
 
   readonly cfg = computed<BulkImportScreen>(() => BULK_IMPORT_SCREENS[this.path()] ?? BULK_IMPORT_SCREENS['/bulkimportoffices']);

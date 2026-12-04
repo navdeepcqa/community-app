@@ -71,8 +71,8 @@
                     </tbody>
                 </table>
                 <ul class="pager">
-                    <li class="previous"><a id="prev" (click)="transactions!.previous(); null" href="" [disabled]="!transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
-                    <li class="next"><a id="next" (click)="transactions!.next(); null" href="" [disabled]="!transactions?.hasNext?.()">{{ ('label.button.next') | translate }} &rarr; </a></li>
+                    <li class="previous"><a id="prev" (click)="transactions!.previous(); null" href="" [attr.disabled]="!transactions?.hasPrevious?.() ? 'disabled' : null">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                    <li class="next"><a id="next" (click)="transactions!.next(); null" href="" [attr.disabled]="!transactions?.hasNext?.() ? 'disabled' : null">{{ ('label.button.next') | translate }} &rarr; </a></li>
                 </ul>
             </div>
         </div>

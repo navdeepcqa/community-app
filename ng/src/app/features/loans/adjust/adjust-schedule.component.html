@@ -140,7 +140,7 @@
                 <tr *ngFor="let period of loandetails?.repaymentSchedule?.periods; let $index = index; let $first = first; let $last = last">
                     <td scope="row">{{ period?.period }}</td>
                     <td>
-                        <ng-form name="dueDate{{ $index }}">
+                        <ng-form [attr.name]="'dueDate' + $index">
                             <input ng-model="period.dueDate" mifosDatePop id="dueDate" name="dueDate" class="form-control" type="text" [ngModel]="period?.dueDate" (ngModelChange)="period.dueDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" required />
                             <!-- legacy ng-show="visitValidation&&dueDate{{$index}}.dueDate.$error.required": the attribute is interpolated first, so it shows when the row's date is missing after Validate/Save -->
                             <span class="error" [class.ng-hide]="!(visitValidation && !period?.dueDate)">{{ 'label.requirefield' | translate }}</span>

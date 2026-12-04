@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { API_VERSION_PATH, apiHost } from '../../../core/api-config';
-import { LegacyModalService } from '../../admin-system/legacy-modal';
 import { legacyPaginate } from '../../admin-system/legacy-paginator';
 
 type LegacyPaginator = ReturnType<typeof legacyPaginate>;
@@ -27,6 +26,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 import { LOAN_ACTION_ROUTES, loanButtons } from './loan-buttons';
 import { FormatService } from '../../../shared/format/format.service';
 import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** Route `#/viewloanaccount/:id` (S6-R006). Port of viewloanaccountdetails.html + ViewLoanDetailsController.js. */
 @Component({
@@ -36,7 +36,6 @@ import { NavigationService } from '../../../core/navigation.service';
   preserveWhitespaces: true,
   imports: [...LOANS_IMPORTS],
   // the legacy view uses the obsolete <center> element
-  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './loan-view.component.html',
 })
 export class LoanViewComponent implements OnInit {
@@ -46,7 +45,7 @@ export class LoanViewComponent implements OnInit {
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly delChargeTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_delcharge');
   private readonly delInstructionTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_delInstruction');

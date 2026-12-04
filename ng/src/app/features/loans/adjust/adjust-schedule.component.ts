@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
-import { LegacyModalService } from '../../admin-system/legacy-modal';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { CommandResult, DialogContext, InstallmentChange, LoanAccount, LoanSchedule, SchedulePeriod } from '../loans.models';
@@ -7,6 +6,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 import { FormatService } from '../../../shared/format/format.service';
 import { NavigationService } from '../../../core/navigation.service';
 import { sameOption } from '../../../shared/forms';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** Route `#/adjustrepaymentschedule/:accountId` (S6-R008). Port of AdjustRepaymentSchdule.html + AdjustRepaymentSchedule.js. */
 @Component({
@@ -16,7 +16,6 @@ import { sameOption } from '../../../shared/forms';
   preserveWhitespaces: true,
   imports: [...LOANS_IMPORTS],
   // the legacy view uses AngularJS `<ng-form>` row groups
-  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './adjust-schedule.component.html',
 })
 export class AdjustRepaymentScheduleComponent implements OnInit {
@@ -27,7 +26,7 @@ export class AdjustRepaymentScheduleComponent implements OnInit {
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() accountId?: string;
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly patternTpl = viewChild.required<TemplateRef<{ $implicit: PatternDialog }>>('tpl_pattern');
   private readonly resetTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_resetschedule');
   formData: { exceptions?: ScheduleExceptions; locale?: string; dateFormat?: string } = {};

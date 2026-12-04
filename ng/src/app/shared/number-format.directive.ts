@@ -1,7 +1,7 @@
 import { Directive, ElementRef, HostListener, forwardRef, inject } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { currentLocaleData } from '../../shared/format/locale-data';
-import { formatNumber } from '../../shared/format/number-format';
+import { currentLocaleData } from './format/locale-data';
+import { formatNumber } from './format/number-format';
 
 /**
  * Port of the legacy `number-format` attribute (directives/NumberFormatDirective.js): the model holds the digits with

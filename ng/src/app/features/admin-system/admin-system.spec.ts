@@ -9,11 +9,11 @@ import { S3_ROUTES } from '../../route-tables';
 import { CodeAddComponent } from './codes/code-add.component';
 import { CodeEditComponent } from './codes/code-edit.component';
 import { DatatableCreateComponent } from './datatables/datatable-create.component';
-import { LegacyModalService } from './legacy-modal';
 import { RoleViewComponent } from './roles/role-view.component';
 import { S3_SCREENS } from './screens';
 import { UserCreateComponent } from './users/user-create.component';
 import { NavigationService } from '../../core/navigation.service';
+import { TemplateDialogService } from '../../shared/template-dialog.service';
 
 function setup(): HttpTestingController {
   TestBed.configureTestingModule({
@@ -139,10 +139,10 @@ describe('S3 behaviour', () => {
 })
 class ModalHostComponent {
   readonly tpl = viewChild.required<TemplateRef<object>>('tpl');
-  readonly modal = inject(LegacyModalService);
+  readonly modal = inject(TemplateDialogService);
 }
 
-describe('LegacyModalService', () => {
+describe('TemplateDialogService', () => {
   it('renders the uib-modal DOM, closes on the context action and on Escape', async () => {
     TestBed.configureTestingModule({});
     const fixture = TestBed.createComponent(ModalHostComponent);

@@ -16,10 +16,11 @@ import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe, StatusLooku
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { CollapseDirective, TabDirective, TabsetComponent } from '../../shared/ui-bootstrap';
 import { WizardComponent, WzStepComponent } from '../../shared/wizard.component';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { AsyncTypeaheadDirective } from './async-typeahead.directive';
 import { DropdownDirective, DropdownToggleDirective } from './dropdown.directive';
 import { UibTabDirective, UibTabsetComponent } from './uib-tabset.component';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /**
  * Everything the loan screen templates use: Angular common/forms, translations, the shared Bootstrap 3 / AngularJS
@@ -28,6 +29,7 @@ import { UibTabDirective, UibTabsetComponent } from './uib-tabset.component';
  * uib-tabset / dropdown / async typeahead pieces only the loan screens need.
  */
 export const LOANS_IMPORTS = [
+  PlainElementsDirective,
   NgIf,
   NgFor,
   NgClass,

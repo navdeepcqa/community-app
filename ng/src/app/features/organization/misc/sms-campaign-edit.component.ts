@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -13,6 +13,7 @@ import { DatePopDirective } from '../../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { cleanBody, useLegacyFormat } from '../org-shared';
 import { LEGACY_SELECT } from '../../../shared/legacy-select';
+import { PlainElementsDirective } from '../../../shared/plain-elements.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -212,8 +213,7 @@ interface WizardStep {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT, PlainElementsDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -668,8 +668,7 @@ export class SmsCampaignCreateComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, ...LEGACY_SELECT],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, ...LEGACY_SELECT, PlainElementsDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">

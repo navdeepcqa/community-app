@@ -1,6 +1,6 @@
 import { LowerCasePipe, UpperCasePipe } from '@angular/common';
 import { recoverFromStaleChunk } from '../core/stale-chunk';
-import { Component, ElementRef, EnvironmentInjector, Injectable, OnInit, inject, signal } from '@angular/core';
+import { Component, EnvironmentInjector, Injectable, OnInit, inject, signal } from '@angular/core';
 import { AppEvents } from '../core/app-events.service';
 import { SessionService } from '../core/session.service';
 import { ShellState } from '../shell/shell-state.service';

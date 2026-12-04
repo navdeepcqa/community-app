@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
 import { Report, ReportsApi } from './reports.api';
 import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -22,7 +22,7 @@ export class ReportViewComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(ReportsApi);
   private readonly nav = inject(NavigationService);
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletenoncorereport');
   report: Report | undefined;
   noncoreReport: boolean | undefined;

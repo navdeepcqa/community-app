@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, NO_ERRORS_SCHEMA, Injector, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -9,7 +9,6 @@ import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { useLegacyFormat } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
@@ -18,6 +17,8 @@ import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { legacyModalOptions } from '../../shared/legacy-modal';
 import { NavigationService } from '../../core/navigation.service';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -305,7 +306,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, PlainElementsDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -366,7 +367,6 @@ export class ClientIdentifierDocumentComponent implements OnInit {
       </div>
     </div>
   `,
-  schemas: [NO_ERRORS_SCHEMA],
 })
 export class ClientSurveyComponent implements OnInit {
   readonly clientId = input.required<string>();

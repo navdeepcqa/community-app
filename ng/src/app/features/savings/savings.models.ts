@@ -149,6 +149,7 @@ export interface AccountOption {
   id: number;
   accountNo?: string;
   productName?: string;
+  savingsProductName?: string;
   productId?: number;
   clientId?: number;
   clientName?: string;
@@ -377,11 +378,11 @@ export interface AccountApplicationForm {
   // deposits
   depositAmount?: number | string;
   depositPeriod?: number | string;
-  depositPeriodFrequencyId?: number;
+  depositPeriodFrequencyId?: number | string;
   linkAccountId?: number;
   transferInterestToSavings?: boolean | string;
   maturityInstructionId?: number;
-  transferToSavingsId?: number;
+  transferToSavingsId?: number | null;
   interestFreePeriodApplicable?: boolean;
   interestFreeFromPeriod?: number | string;
   interestFreeToPeriod?: number | string;

@@ -277,10 +277,10 @@ export function chartRequest(fmt: LegacyFormat, chart: InterestRateChart, fromDa
   return out;
 }
 
-/** `removeEmptyValues`: top-level null, undefined and '' values removed. */
-export function removeEmptyValues<T extends object>(obj: T): T {
+/** `removeEmptyValues`: top-level null, undefined and '' values removed (except the `keep` keys). */
+export function removeEmptyValues<T extends object>(obj: T, keep: string[] = []): T {
   for (const [k, v] of Object.entries(obj)) {
-    if (v === null || v === undefined || v === '') {
+    if ((v === null || v === undefined || v === '') && !keep.includes(k)) {
       delete (obj as Loose)[k];
     }
   }

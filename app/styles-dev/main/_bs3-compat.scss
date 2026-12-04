@@ -70,3 +70,15 @@ th { text-align: left; }
 
 // `.panel-title` became `.card-title`: BS3 panel titles were 16px with no margins inside the heading.
 .card-header .card-title { margin-top: 0; margin-bottom: 0; font-size: 16px; color: inherit; }
+
+// `.form-inline` (dropped in BS5, kept as a class): from 768px its groups and controls sit on one line, as in BS3.
+// `.mb-3` inside it is the former `.form-group`.
+@include media-breakpoint-up(sm) {
+  .form-inline {
+    .mb-3 { display: inline-block; margin-bottom: 0 !important; vertical-align: middle; }
+    .form-control, .form-select { display: inline-block; width: auto; vertical-align: middle; }
+    .input-group { display: inline-flex; width: auto; vertical-align: middle; }
+    .form-label, .col-form-label { margin-bottom: 0; vertical-align: middle; }
+    .form-check { display: inline-block; margin-top: 0; margin-bottom: 0; vertical-align: middle; }
+  }
+}

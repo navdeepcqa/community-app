@@ -33,7 +33,7 @@ export const HELP_SHORTCUTS: { label: string; prefix: string; key: string }[] = 
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li class="active">{{ 'label.anchor.help' | translate }}</li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.help' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -43,7 +43,7 @@ export const HELP_SHORTCUTS: { label: string; prefix: string; key: string }[] = 
           <br />
           <div class="row">
             <div class="col-sm-7 col-md-7">
-              <i class="fa fa-keyboard fa fa-2x"></i>
+              <i class="fa fa-keyboard fa-2x"></i>
               <h3 class="inline bolder">{{ 'label.heading.keyboarshortcuts' | translate }}</h3>
               <table class="table table-bordered view-table">
                 @for (s of shortcuts; track s.label) {

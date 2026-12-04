@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.define.openingbalances') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.define.openingbalances') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -10,36 +10,36 @@
             </div>
             <br />
             <mifos-api-validate [details]="errorDetails" />
-            <form name="openingbalancesform" novalidate="" class="form-horizontal" #openingbalancesform="ngForm" (ngSubmit)="submit()">
-                <div class="form-group">
-                    <label class="control-label col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
+            <form name="openingbalancesform" novalidate="" #openingbalancesform="ngForm" (ngSubmit)="submit()">
+                <div class="row mb-3">
+                    <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.office') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select chosen="offices" [mifosChosen]="offices" id="officeId" class="form-control" name="officeId" required="required" mifosLateValidate ng-model="formData.officeId" [ngModel]="(formData?.officeId) ?? null" (ngModelChange)="formData.officeId = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                        <select chosen="offices" [mifosChosen]="offices" id="officeId" class="form-select" name="officeId" required="required" mifosLateValidate ng-model="formData.officeId" [ngModel]="(formData?.officeId) ?? null" (ngModelChange)="formData.officeId = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             
                         </select>
                     </div>
-                    <mifos-form-validate [control]="openingbalancesform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['openingbalancesform'] || openingbalancesform?.submitted)" />
-                    <label class="control-label col-sm-2">{{ ('label.input.currency') | translate }}&nbsp;<span class="required">*</span></label>
+                    <mifos-form-validate [control]="openingbalancesform?.controls?.['officeId'] ?? null" [submitted]="!!(attempted['openingbalancesform'] || openingbalancesform?.submitted)" class="col-auto px-0" />
+                    <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.currency') | translate }}&nbsp;<span class="required">*</span></label>
                     <div class="col-sm-3">
-                        <select id="currencyCode" name="currency" class="form-control" required ng-model="formData.currencyCode" [ngModel]="(formData?.currencyCode) ?? null" (ngModelChange)="formData.currencyCode = $event" [compareWith]="cmp" mifosNgOptions><option *ngFor="let currency of currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
+                        <select id="currencyCode" name="currency" class="form-select" required ng-model="formData.currencyCode" [ngModel]="(formData?.currencyCode) ?? null" (ngModelChange)="formData.currencyCode = $event" [compareWith]="cmp" mifosNgOptions><option *ngFor="let currency of currencyOptions" [ngValue]="currency?.code">{{ (currency?.name+' ('+ currency?.displaySymbol +')') }}</option>
                         </select>
                     </div>
-                    <div class="col-md-offset-3 center">
+                    <div class="offset-md-3 center">
                         <a (click)="retrieveOpeningBalances(formData.officeId, formData.currencyCode ); null" class="btn btn-primary"> {{ ('label.button.searchdata') | translate }} </a>
                     </div>
                 </div>
 
-                <div class="form-group" [class.ng-hide]="!(data?.contraAccount?.name)">
-                    <label class="control-label col-sm-2">{{ ('label.input.opening.balances.contra.account') | translate }}</label>
+                <div class="row mb-3" [class.ng-hide]="!(data?.contraAccount?.name)">
+                    <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.opening.balances.contra.account') | translate }}</label>
 
                     <div class="col-sm-3">
-                        <label class="control-label">{{ data?.contraAccount?.name }}({{ data?.contraAccount?.glCode }})</label>
+                        <label class="col-form-label text-sm-end">{{ data?.contraAccount?.name }}({{ data?.contraAccount?.glCode }})</label>
                     </div>
                 </div>
 
-                <div class="form-group" [class.ng-hide]="!(data?.contraAccount?.name)">
-                    <label class="control-label col-sm-2">{{ ('label.input.date.of.opening.balances') | translate }}<span class="required">*</span></label>
+                <div class="row mb-3" [class.ng-hide]="!(data?.contraAccount?.name)">
+                    <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.date.of.opening.balances') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
                         <input class="date-disable form-control" type="text" mifosDatePop min="'2000-01-01'" max="restrictDate" ng-model="first.date" [ngModel]="first?.date" (ngModelChange)="first.date = $event" [ngModelOptions]="{ standalone: true }" />
@@ -72,8 +72,8 @@
                     </tr>
                     </tbody>
                 </table>
-                <div class="col-md-offset-3" [class.ng-hide]="!(data?.contraAccount?.name)">
-                    <a id="cancel" href="#/accounting" class="btn btn-default">{{ ('label.button.cancel') | translate }}</a>
+                <div class="offset-md-3" [class.ng-hide]="!(data?.contraAccount?.name)">
+                    <a id="cancel" href="#/accounting" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</a>
                     <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'DEFINEOPENINGBALANCE_JOURNALENTRY'">{{ ('label.button.save') | translate }}</button>
                 </div>
             </form>

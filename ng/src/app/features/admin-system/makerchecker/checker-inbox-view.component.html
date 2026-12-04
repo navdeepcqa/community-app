@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/tasks">{{ 'label.anchor.tasks' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewcheckerinbox' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/tasks">{{ 'label.anchor.tasks' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewcheckerinbox' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -9,7 +9,7 @@
                 <h4>{{ 'label.heading.viewcheckerinbox' | translate }}</h4>
             </div>
             <br>
-            <div class="pull-right form-group">
+            <div class="float-end mb-3">
                 <button type="button" class="btn btn-success" (click)="checkerApprove('approve'); null"><i class="fa fa-check"></i>&nbsp;&nbsp;{{ 'label.button.approve' | translate }}</button>
                 <button type="button" class="btn btn-danger" (click)="checkerDelete(); null"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}</button>
                 <button type="button" class="btn btn-warning" (click)="checkerReject('reject'); null"><i class="fa fa-times"></i>&nbsp;&nbsp;{{ 'label.button.reject' | translate }}</button>
@@ -85,7 +85,7 @@
         <div class="modal-body ">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <br>
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>
@@ -96,7 +96,7 @@
         <div class="modal-body ">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <br>
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.approve(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>
@@ -107,7 +107,7 @@
         <div class="modal-body ">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <br>
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" (click)="m.reject(); null">{{ 'label.button.confirm' | translate }}</button>
         </div>
     </ng-template>

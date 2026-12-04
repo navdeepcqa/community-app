@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li><a href="#/datatables">{{ 'label.anchor.managedatatables' | translate }}</a></li>
-        <li class="active">{{ datatable?.registeredTableName }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/datatables">{{ 'label.anchor.managedatatables' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ datatable?.registeredTableName }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -15,8 +15,8 @@
                     <strong>{{ 'label.heading.associatedwith' | translate }}</strong>&nbsp;&nbsp;{{ datatable?.applicationTableName }}
                 </div>
                 <div class="col-md-6">
-                    <div class="pull-right">
-                        <div class="form-group">
+                    <div class="float-end">
+                        <div class="mb-3">
                             <a href="#/editdatatable/{{ datatable?.registeredTableName }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_DATATABLE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ 'label.button.edit' | translate }}</a>
                             <button type="button" class="btn btn-danger" (click)="deleteTable(); null" [mifosHasPermission]="'DELETE_DATATABLE'"><i class="fa fa-trash-o "></i>&nbsp;&nbsp;{{ 'label.button.delete' | translate }}
                             </button>
@@ -54,7 +54,7 @@
                 <div class="modal-body ">
                     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                     <br>
-                    <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
+                    <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.cancel' | translate }}</button>
                     <button class="btn btn-primary" (click)="m.delete(); null">{{ 'label.button.confirm' | translate }}</button>
                 </div>
         </ng-template>

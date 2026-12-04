@@ -1,8 +1,8 @@
 <div class="content-container">
     <div class="paddedbottom10">
         <ul class="breadcrumb">
-            <li><a href="#/viewsavingaccount/{{ transaction?.accountId }}">{{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
-            <li class="active">{{ ('label.anchor.viewtransaction') | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/viewsavingaccount/{{ transaction?.accountId }}">{{ ('label.anchor.viewsavingaccount') | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ ('label.anchor.viewtransaction') | translate }}</li>
         </ul>
     </div>
 
@@ -17,12 +17,12 @@
             <button class="btn btn-primary" (click)="m.undoTransaction?.(); null">{{ ('label.button.undo') | translate }}</button>
         </div>
     </ng-template>
-<div class="card well">
+<div class="card card-body mb-4">
     <mifos-api-validate />
     <br>
     <h3>{{ ('label.heading.transactiondetails') | translate }}</h3>
     <hr>
-    <div [class.ng-hide]="transaction?.interestedPostedAsOn==false && (transaction?.transactionType?.id==17 || transaction?.transactionType?.id==3)" class="pull-right">
+    <div [class.ng-hide]="transaction?.interestedPostedAsOn==false && (transaction?.transactionType?.id==17 || transaction?.transactionType?.id==3)" class="float-end">
         <div class="btn-group">
             <a [class.ng-hide]="!(flag)" [mifosHasPermission]="'ADJUSTTRANSACTION_SAVINGSACCOUNT'" href="#/savingaccount/{{ transaction?.accountId }}/modifytransaction?transactionId={{ transaction?.id }}" class="btn btn-primary"><i class="fa fa-pencil "></i>{{ ('label.button.edit') | translate }}</a>
             <a (click)="undo(transaction!.accountId, transaction!.id); null" class="btn btn-danger" [mifosHasPermission]="'UNDOTRANSACTION_SAVINGSACCOUNT'"><i class="fa fa-trash-o "></i>{{ ('label.button.undo') | translate }}</a>
@@ -30,7 +30,7 @@
     </div>
 
     <div class="row">
-        <table class="width100">
+        <table class="width100 px-0">
             <tbody><tr>
                 <td class="width20">{{ ('label.heading.transactionid') | translate }}</td>
                 <td class="width80">{{ transaction?.id }}</td>
@@ -61,7 +61,7 @@
             </tr>
 
         </tbody></table>
-        <table class="width100" [class.ng-hide]="!(transaction?.paymentDetailData)">
+        <table class="width100 px-0" [class.ng-hide]="!(transaction?.paymentDetailData)">
             <tbody><tr>
                 <td class="width20"><strong>{{ ('label.heading.paymentdetails') | translate }}</strong></td>
                 <td class="width80"></td>

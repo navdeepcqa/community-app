@@ -1,58 +1,58 @@
 <div class="content-container" xmlns="http://www.w3.org/1999/html">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.searchjournalentries') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.searchjournalentries') | translate }}</li>
     </ul>
 
     <div class="card">
         <div class="content">
           <br>
             <div class="form-inline" [class.ng-hide]="!(isCollapsed)">
-                <div class="form-group">
-                    <div class="form-group">
-                        <select id="glAccounts" chosen="glAccounts" [mifosChosen]="glAccounts" [mifosAutofocus]="true" class="form-control" ng-model="formData.glAccount" [ngModel]="(formData?.glAccount) ?? null" (ngModelChange)="formData.glAccount = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.input.selectaccountnameorcode') | translate }}</option><option *ngFor="let glAccount of glAccounts" [ngValue]="glAccount?.id">{{ glAccount?.name + ' ' + glAccount?.glCode }}</option>
+                <div class="mb-3">
+                    <div class="mb-3">
+                        <select id="glAccounts" chosen="glAccounts" [mifosChosen]="glAccounts" [mifosAutofocus]="true" class="form-select" ng-model="formData.glAccount" [ngModel]="(formData?.glAccount) ?? null" (ngModelChange)="formData.glAccount = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.input.selectaccountnameorcode') | translate }}</option><option *ngFor="let glAccount of glAccounts" [ngValue]="glAccount?.id">{{ glAccount?.name + ' ' + glAccount?.glCode }}</option>
                             
                         </select>
                     </div>
-                    <div class="form-group">
-                        <select id="offices" chosen="offices" [mifosChosen]="offices" class="form-control" ng-model="formData.officeId" [ngModel]="(formData?.officeId) ?? null" (ngModelChange)="formData.officeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of offices" [ngValue]="office?.id">{{ office?.name }}</option>
+                    <div class="mb-3">
+                        <select id="offices" chosen="offices" [mifosChosen]="offices" class="form-select" ng-model="formData.officeId" [ngModel]="(formData?.officeId) ?? null" (ngModelChange)="formData.officeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectoffice') | translate }}</option><option *ngFor="let office of offices" [ngValue]="office?.id">{{ office?.name }}</option>
                             
                         </select>
                     </div>
-                    <div class="form-group">
-                        <select id="filters" chosen="filters" [mifosChosen]="filters" class="form-control" ng-model="formData.manualEntriesOnly" [ngModel]="(formData?.manualEntriesOnly) ?? null" (ngModelChange)="formData.manualEntriesOnly = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectfilter') | translate }}</option><option *ngFor="let filter of filters" [ngValue]="filter?.value">{{ filter?.option }}</option>
+                    <div class="mb-3">
+                        <select id="filters" chosen="filters" [mifosChosen]="filters" class="form-select" ng-model="formData.manualEntriesOnly" [ngModel]="(formData?.manualEntriesOnly) ?? null" (ngModelChange)="formData.manualEntriesOnly = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectfilter') | translate }}</option><option *ngFor="let filter of filters" [ngValue]="filter?.value">{{ filter?.option }}</option>
                             
                         </select>
                     </div>
-                    <div class="form-group clear">
+                    <div class="mb-3 clear">
                         <a (click)="clearFilters(); null" class="btn btn-primary control"><i class="fa fa-undo"></i></a>
                     </div>
                 </div>
                 <br>
-                <div class="form-group">
-                    <h4 class="control-label ng-binding">{{ ('label.heading.daterange') | translate }}</h4>
+                <div class="mb-3">
+                    <h4 class="form-label ng-binding">{{ ('label.heading.daterange') | translate }}</h4>
                     <br>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" style="width: 155px;" ng-model="date.first" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [ngModelOptions]="{ standalone: true }" />
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <input class="form-control" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" style="width: 155px;" ng-model="date.second" [ngModel]="date?.second" (ngModelChange)="date.second = $event" [ngModelOptions]="{ standalone: true }" />
                     </div>
                 </div>
                 <br>
-                <div class="form-group">
-                    <h4 class="control-label ng-binding">{{ ('label.heading.transactionid') | translate }}</h4>
+                <div class="mb-3">
+                    <h4 class="form-label ng-binding">{{ ('label.heading.transactionid') | translate }}</h4>
                         <br>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <input type="text" placeholder="{{ ('label.input.searchbytransaction') | translate }}" class="form-control" ng-model="formData.transactionId" [ngModel]="formData?.transactionId" (ngModelChange)="formData.transactionId = $event" [ngModelOptions]="{ standalone: true }" />
                         </div>&nbsp;&nbsp;
-                        <div class="form-group">
-                            <a (click)="searchTransaction(); null" class="btn btn-primary btn-space pull-left btn-toolbar" [mifosHasPermission]="'READ_JOURNALENTRY'"> Search <i class="fa fa-search "></i></a>
+                        <div class="mb-3">
+                            <a (click)="searchTransaction(); null" class="btn btn-primary btn-space float-start btn-toolbar" [mifosHasPermission]="'READ_JOURNALENTRY'"> Search <i class="fa fa-search "></i></a>
                         </div>
                 </div>
             </div>
 
-            <div class="pull-right" [class.ng-hide]="!(!isCollapsed)">
+            <div class="float-end" [class.ng-hide]="!(!isCollapsed)">
                 <button (click)="isCollapsed = !isCollapsed; null" class="btn btn-primary"><i class="fa fa-chevron-down "></i>&nbsp;&nbsp;
                     {{ ('label.button.parameters') | translate }}
                 </button>
@@ -104,7 +104,7 @@
                     </tbody>
                 </table>
                 <div class="center" [class.ng-hide]="!((formData?.loanaccountId != null && isValid == true) || (formData?.savingsaccountId != null && isValid == true))">
-                    <a href="{{ path }}" class="btn btn-default center"><i class=""></i>{{ ('label.button.back') | translate }}</a></div>
+                    <a href="{{ path }}" class="btn btn-outline-secondary center"><i class=""></i>{{ ('label.button.back') | translate }}</a></div>
                 <ul class="pager">
                     <li class="previous"><a id="prev" (click)="transactions?.previous?.(); null" href="" [attr.disabled]="(!transactions?.hasPrevious?.()) ? 'disabled' : null">&larr; {{ ('label.button.previous') | translate }}</a></li>
                     <li class="next"><a id="next" (click)="transactions?.next?.(); null" href="" [attr.disabled]="(!transactions?.hasNext?.()) ? 'disabled' : null">{{ ('label.button.next') | translate }} &rarr;</a></li>

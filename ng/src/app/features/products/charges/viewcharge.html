@@ -1,12 +1,12 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/charges">{{ ('label.anchor.charges') | translate }}</a></li>
-        <li class="active">{{ charge?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/charges">{{ ('label.anchor.charges') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ charge?.name }}</li>
     </ul>
-    <div class="card well">
+    <div class="card card-body mb-4">
         <h3 class="bolder">{{ charge?.name }}
-        	<div class="form-group pull-right">
+        	<div class="mb-3 float-end">
              <a href="#/editcharge/{{ charge?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_CHARGE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
              <button type="button" (click)="deleteCharge(); null" class="btn btn-danger" [mifosHasPermission]="'DELETE_CHARGE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
              </button>
@@ -20,7 +20,7 @@
             <div class="modal-body ">
                 <mifos-api-validate />
                 <br>
-                <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
+                <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.cancel') | translate }}</button>
                 <button class="btn btn-primary" (click)="m.delete?.(); null">{{ ('label.button.confirm') | translate }}</button>
             </div>
         </ng-template>

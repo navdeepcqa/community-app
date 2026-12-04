@@ -1,19 +1,19 @@
 
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/shareproducts">{{ ('label.anchor.shareproducts') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.createshareproduct') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/shareproducts">{{ ('label.anchor.shareproducts') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.createshareproduct') | translate }}</li>
     </ul>
-    <div mifosWizard #wiz="mifosWizard" (finish)="submit()" class="card well">
+    <div mifosWizard #wiz="mifosWizard" (finish)="submit()" class="card card-body mb-4">
         <div mifosWzStep wzTitle="{{ ('label.heading.details') | translate }}">
-            <form name="Details" novalidate="" class="form-horizontal" #Details="ngForm" (ngSubmit)="goNext(Details)">
+            <form name="Details" novalidate="" #Details="ngForm" (ngSubmit)="goNext(Details)">
                 <mifos-api-validate />
                 <fieldset>
                     <!--<h3>{{ 'label.heading.details' | translate }}</h3>-->
                     <hr>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.productname') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.productname') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductname') | translate }}" container="body"></i>
                         </label>
@@ -24,8 +24,8 @@
                             <mifos-form-validate [control]="Details?.controls?.['name'] ?? null" [submitted]="!!(attempted['Details'] || Details?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.product.shortname') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.product.shortname') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductshortname') | translate }}" container="body"></i>
                         </label>
@@ -36,8 +36,8 @@
                             <mifos-form-validate [control]="Details?.controls?.['shortName'] ?? null" [submitted]="!!(attempted['Details'] || Details?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.description') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.description') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductdescription') | translate }}" container="body"></i>
                         </label>
@@ -49,29 +49,29 @@
                         </div>
                     </div>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null" disabled><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start" (click)="wiz.previous(); $event.preventDefault(); null" disabled><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    <button class="btn btn-outline-secondary float-end" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
                 </fieldset>
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.currency') | translate }}">
-            <form name="Currency" novalidate="" class="form-horizontal" #Currency="ngForm" (ngSubmit)="goNext(Currency)">
+            <form name="Currency" novalidate="" #Currency="ngForm" (ngSubmit)="goNext(Currency)">
                 <mifos-api-validate />
                 <fieldset>
                     <!--<h3>{{ 'label.heading.currency' | translate }}</h3>-->
                     <hr>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.currency') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.currency') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.currency') | translate }}" container="body"></i>
                         </label>
                         <div class="col-sm-2">
-                            <select id="currencyCode" class="form-control" ng-model="formData.currencyCode" [ngModel]="(formData?.currencyCode) ?? null" (ngModelChange)="formData.currencyCode = $event; setSummary(shareproduct, 'currency.name', product?.currencyOptions,formData.currencyCode,'code','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let currency of product?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option>
+                            <select id="currencyCode" class="form-select" ng-model="formData.currencyCode" [ngModel]="(formData?.currencyCode) ?? null" (ngModelChange)="formData.currencyCode = $event; setSummary(shareproduct, 'currency.name', product?.currencyOptions,formData.currencyCode,'code','name')" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let currency of product?.currencyOptions" [ngValue]="currency?.code">{{ currency?.name }}</option>
                             </select>
                         </div>
-                        <label class="control-label col-sm-2 col-sm-offset-2">{{ ('label.input.decimalplaces') | translate }}
+                        <label class="col-form-label text-sm-end col-sm-2 offset-sm-2">{{ ('label.input.decimalplaces') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductdecimalplaces') | translate }}" container="body"></i>
                         </label>
@@ -82,8 +82,8 @@
                             <mifos-form-validate [control]="Currency?.controls?.['decimalplace'] ?? null" [submitted]="!!(attempted['Currency'] || Currency?.submitted)" />
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.multiplesof') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.multiplesof') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.multiplesof') | translate }}" container="body"></i>
                         </label>
@@ -95,21 +95,21 @@
                         </div>
                     </div>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    <button class="btn btn-outline-secondary float-end" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
                 </fieldset>
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.terms') | translate }}">
-            <form name="Terms" novalidate="" class="form-horizontal" #Terms="ngForm" (ngSubmit)="goNext(Terms)">
+            <form name="Terms" novalidate="" #Terms="ngForm" (ngSubmit)="goNext(Terms)">
                 <mifos-api-validate />
                 <fieldset>
                     <!--<h3>{{ 'label.heading.terms' | translate }}</h3>-->
                     <hr>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.totalnumberofshares') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.totalnumberofshares') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.totalshares') | translate }}" container="body"></i>
                         </label>
@@ -120,7 +120,7 @@
                             <mifos-form-validate [control]="Terms?.controls?.['totalnumberofshares'] ?? null" [submitted]="!!(attempted['Terms'] || Terms?.submitted)" />
                         </div>
 
-                        <label class="control-label col-sm-2">{{ ('label.input.totalsharestobeissue') | translate }}
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.totalsharestobeissue') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.totalsharestobeissued') | translate }}" container="body"></i>
                         </label>
@@ -130,8 +130,8 @@
                         </div>
 
                     </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ ('label.input.nominalprice') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.nominalprice') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.nominalprice') | translate }}" container="body"></i>
                         </label>
@@ -142,7 +142,7 @@
                             <mifos-form-validate [control]="Terms?.controls?.['nominalprice'] ?? null" [submitted]="!!(attempted['Terms'] || Terms?.submitted)" />
                         </div>
 
-                        <label class="control-label col-sm-2">{{ ('label.input.capitalvalue') | translate }}
+                        <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.capitalvalue') | translate }}
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.capitalvalue') | translate }}" container="body"></i>
                         </label>
                         <div class="col-sm-2">
@@ -150,23 +150,23 @@
                         </div>
                     </div>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    <button class="btn btn-outline-secondary float-end" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
                 </fieldset>
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.settings') | translate }}">
-            <form name="Settings" novalidate="" class="form-horizontal" #Settings="ngForm" (ngSubmit)="goNext(Settings)">
+            <form name="Settings" novalidate="" #Settings="ngForm" (ngSubmit)="goNext(Settings)">
                 <mifos-api-validate />
                 <fieldset>
                     <!--<h3>{{ 'label.heading.settings' | translate }}</h3>-->
 
                     <hr>
 
-                    <div class="form-group">
-                        <label class="control-label col-sm-3">{{ ('label.input.sharesperclient') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.sharesperclient') | translate }}
                             <span class="required">*</span>
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharesperclient') | translate }}" container="body"></i>
                         </label>
@@ -184,8 +184,8 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label class="control-label col-sm-3">{{ ('label.input.minimumactiveperiod') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.minimumactiveperiod') | translate }}
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.minimumactiveperiod') | translate }}" container="body"></i>
                         </label>
                         <div class="col-sm-2">
@@ -194,14 +194,14 @@
                         </div>
 
                         <div class="col-sm-2">
-                            <select id="minimumactiveperiodFrequencyType" class="form-control" ng-model="formData.minimumactiveperiodFrequencyType" [ngModel]="(formData?.minimumactiveperiodFrequencyType) ?? null" (ngModelChange)="formData.minimumactiveperiodFrequencyType = $event; setSummary(shareproduct, 'minimumActivePeriod', product?.minimumActivePeriodFrequencyTypeOptions,formData.minimumactiveperiodFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of product?.minimumActivePeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                            <select id="minimumactiveperiodFrequencyType" class="form-select" ng-model="formData.minimumactiveperiodFrequencyType" [ngModel]="(formData?.minimumactiveperiodFrequencyType) ?? null" (ngModelChange)="formData.minimumactiveperiodFrequencyType = $event; setSummary(shareproduct, 'minimumActivePeriod', product?.minimumActivePeriodFrequencyTypeOptions,formData.minimumactiveperiodFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of product?.minimumActivePeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                                 
                             </select>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label class="control-label col-sm-3">{{ ('label.input.lockinPeriodFrequency') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.lockinPeriodFrequency') | translate }}
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductlockinPeriodFrequency') | translate }}" container="body"></i>
                         </label>
                         <div class="col-sm-2">
@@ -209,14 +209,14 @@
                             <mifos-form-validate [control]="Settings?.controls?.['lockinPeriodFrequency'] ?? null" [submitted]="!!(attempted['Settings'] || Settings?.submitted)" />
                         </div>
                         <div class="col-sm-2">
-                            <select id="lockinPeriodFrequencyType" class="form-control" ng-model="formData.lockinPeriodFrequencyType" [ngModel]="(formData?.lockinPeriodFrequencyType) ?? null" (ngModelChange)="formData.lockinPeriodFrequencyType = $event; setSummary(shareproduct, 'lockinPeriod', product?.lockinPeriodFrequencyTypeOptions,formData.lockinPeriodFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of product?.lockinPeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
+                            <select id="lockinPeriodFrequencyType" class="form-select" ng-model="formData.lockinPeriodFrequencyType" [ngModel]="(formData?.lockinPeriodFrequencyType) ?? null" (ngModelChange)="formData.lockinPeriodFrequencyType = $event; setSummary(shareproduct, 'lockinPeriod', product?.lockinPeriodFrequencyTypeOptions,formData.lockinPeriodFrequencyType)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectone') | translate }}</option><option *ngFor="let type of product?.lockinPeriodFrequencyTypeOptions" [ngValue]="type?.id">{{ type?.value }}</option>
                                 
                             </select>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label class="control-label col-sm-3">{{ ('label.input.allowdividendsforinactiveclients') | translate }}
+                    <div class="row mb-3">
+                        <label class="col-form-label text-sm-end col-sm-3">{{ ('label.input.allowdividendsforinactiveclients') | translate }}
                             <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.shareproductallowdividends') | translate }}" container="body"></i>
                         </label>
                         <div class="col-sm-2">
@@ -224,21 +224,21 @@
                         </div>
                     </div>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    <button class="btn btn-outline-secondary float-end" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
                 </fieldset>
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.marketprice') | translate }}">
-            <form name="marketprice" novalidate="" class="form-horizontal" #marketprice="ngForm" (ngSubmit)="goNext(marketprice)">
+            <form name="marketprice" novalidate="" #marketprice="ngForm" (ngSubmit)="goNext(marketprice)">
                 <mifos-api-validate />
                 <fieldset>
                     <h3>{{ ('label.heading.marketprice') | translate }}</h3>
                     <hr>
 
-                    <div class="form-group">
+                    <div class="row mb-3">
                         <div class="col-sm-3">
                             <label class="bolder">{{ ('label.input.marketpriceperiods') | translate }}
                                 &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.marketpriceaddition') | translate }}" container="body"></i>
@@ -277,22 +277,22 @@
                         </tr>
                     </tbody></table>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    <button class="btn btn-outline-secondary float-end" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
                 </fieldset>
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.charges') | translate }}">
-            <form name="Charges" novalidate="" class="form-horizontal" #Charges="ngForm" (ngSubmit)="goNext(Charges)">
+            <form name="Charges" novalidate="" #Charges="ngForm" (ngSubmit)="goNext(Charges)">
                 <mifos-api-validate />
-                <fieldset>
+                <fieldset class="row mx-0">
                     <!--<h3>{{ 'label.heading.charges' | translate }}</h3>-->
                     <hr>
-                    <div class="form-group">
+                    <div class="row mb-3 px-0">
                         <div class="col-sm-3">
-                            <select class="form-control" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
+                            <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
                                 
                             </select>
                         </div>
@@ -300,8 +300,8 @@
                             <a class="btn btn-primary" (click)="chargeSelected(chargeId); null"><i class="fa fa-plus"></i>&nbsp;&nbsp;{{ ('label.button.add') | translate }}</a>
                         </div>
                     </div>
-                    <div class="form-group col-md-12">
-                        <table class="table">
+                    <div class="row mb-3 col-md-12">
+                        <table class="table px-0">
                             <tbody><tr class="graybg">
                                 <th>{{ ('label.heading.name') | translate }}</th>
                                 <th>{{ ('label.heading.type') | translate }}</th>
@@ -325,25 +325,25 @@
                         </tbody></table>
                     </div>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start col-auto" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    <button class="btn btn-outline-secondary float-end col-auto ms-auto" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
                 </fieldset>
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.accounting') | translate }}">
-            <form name="Accounting" novalidate="" class="form-horizontal" #Accounting="ngForm" (ngSubmit)="goNext(Accounting)">
+            <form name="Accounting" novalidate="" #Accounting="ngForm" (ngSubmit)="goNext(Accounting)">
                 <mifos-api-validate />
-                <fieldset>
+                <fieldset class="row mx-0">
                     <!--<h3>{{ 'label.heading.accounting' | translate }}</h3>-->
                     <hr>
-                    <div class="radio-inline">
+                    <div class="form-check form-check-inline px-0">
                         <label>
                             <input type="radio" value="1" ng-model="formData.accountingRule" [ngModel]="formData?.accountingRule" (ngModelChange)="formData.accountingRule = $event" [ngModelOptions]="{ standalone: true }">{{ ('label.input.none') | translate }}
                         </label>
                     </div>
-                    <div class="radio-inline">
+                    <div class="form-check form-check-inline px-0">
                         <label>
                             <input type="radio" value="2" ng-model="formData.accountingRule" [ngModel]="formData?.accountingRule" (ngModelChange)="formData.accountingRule = $event" [ngModelOptions]="{ standalone: true }">{{ ('label.input.cash') | translate }}
                         </label>
@@ -351,9 +351,9 @@
                     <hr>
 
                     <div class="col-md-12" [class.ng-hide]="!(formData?.accountingRule==2)">
-                        <div class="form-group">
-                            <h4>{{ ("label.heading.assets") | translate }}</h4>
-                            <label class="control-label col-sm-2">{{ ('label.input.sharereference') | translate }}
+                        <div class="row mb-3">
+                            <h4 class="px-0">{{ ("label.heading.assets") | translate }}</h4>
+                            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.sharereference') | translate }}
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharereference') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
@@ -362,9 +362,9 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="form-group">
-                            <h4>{{ ("label.heading.liabilities") | translate }}</h4>
-                            <label class="control-label col-sm-2">{{ ('label.input.sharecontrol') | translate }}
+                        <div class="row mb-3">
+                            <h4 class="px-0">{{ ("label.heading.liabilities") | translate }}</h4>
+                            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.sharecontrol') | translate }}
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.sharecontrol') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
@@ -373,9 +373,9 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="form-group">
-                            <h4>{{ ("label.heading.shareequity") | translate }}</h4>
-                            <label class="control-label col-sm-2">{{ ('label.input.equity') | translate }}
+                        <div class="row mb-3">
+                            <h4 class="px-0">{{ ("label.heading.shareequity") | translate }}</h4>
+                            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.equity') | translate }}
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.equityaccount') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
@@ -384,9 +384,9 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="form-group">
-                            <h4>{{ ("label.heading.income") | translate }}</h4>
-                            <label class="control-label col-sm-2">{{ ('label.input.incomefromfees') | translate }}
+                        <div class="row mb-3">
+                            <h4 class="px-0">{{ ("label.heading.income") | translate }}</h4>
+                            <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.incomefromfees') | translate }}
                                 <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.incomefromfees') | translate }}" container="body"></i>
                             </label>
                             <div class="col-sm-3">
@@ -396,15 +396,15 @@
                         </div>
                     </div>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start col-auto" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                    <button class="btn btn-outline-secondary float-end col-auto ms-auto" type="submit">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
                 </fieldset>
             </form>
         </div>
         <div mifosWzStep wzTitle="Preview" *ngIf="isClicked">
-            <form name="Preview" novalidate="" class="form-horizontal" #Preview="ngForm">
+            <form name="Preview" novalidate="" #Preview="ngForm">
                 <fieldset>
                     <mifos-api-validate />
                     <br>
@@ -559,17 +559,17 @@
                     </tbody></table>
                     <br>
                     <br>
-                    <div class="col-md-offset-5 paddedtop">
-                        <button id="cancel" type="reset" class="btn btn-default" (click)="cancel(); null">
+                    <div class="offset-md-5 paddedtop">
+                        <button id="cancel" type="reset" class="btn btn-outline-secondary" (click)="cancel(); null">
                             {{ ('label.button.cancel') | translate }}
                         </button>
                         <button id="save" (click)="wiz.next(); $event.preventDefault(); null" class="btn btn-primary" [mifosHasPermission]="'CREATE_SAVINGSPRODUCT'">{{ ('label.button.createshareproduct') | translate }}
                         </button>
                     </div>
                     <hr>
-                    <button class="btn btn-default pull-left" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <button class="btn btn-outline-secondary float-start" (click)="wiz.previous(); $event.preventDefault(); null"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" disabled>Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i></button>
+                    <button class="btn btn-outline-secondary float-end" disabled>Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i></button>
                 </fieldset>
             </form>
         </div>

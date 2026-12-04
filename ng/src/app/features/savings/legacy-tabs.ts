@@ -54,7 +54,7 @@ export class TabDirective {
         [class.active]="active() === i"
         [class.ng-hide]="!!t.tabHidden()"
         [style.display]="hiddenByPermission(t) ? 'none' : null"
-      ><a href="" class="nav-link" (click)="select(i, $event)">{{ t.heading() }}</a></li>}</ul>
+      ><a href="" class="nav-link" (click)="select(i, $event)" [class.active]="active() === i">{{ t.heading() }}</a></li>}</ul>
     <div class="tab-content">@for (t of tabs; track t; let i = $index) {<div class="tab-pane" [class.active]="active() === i"><ng-container *ngTemplateOutlet="t.template" /></div>}</div>`,
 })
 export class TabsetComponent implements AfterContentInit, OnDestroy {

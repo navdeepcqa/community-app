@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li><a href="#/jobs">{{ 'label.anchor.manageschedulerjobs' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.schedularjobhistory' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/jobs">{{ 'label.anchor.manageschedulerjobs' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.schedularjobhistory' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -54,7 +54,7 @@
             <pre class="pre-wrap">{{ m.error }}</pre>
         </div>
         <div class="modal-footer">
-            <button class="btn btn-default" (click)="m.cancel(); null">{{ 'label.button.close' | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel(); null">{{ 'label.button.close' | translate }}</button>
         </div>
     </ng-template>
     

@@ -110,35 +110,12 @@
             "stylePreprocessorOptions": {
               "includePaths": [
                 "node_modules"
-              ]
-            },
-            "scripts": [
-              {
-                "input": "node_modules/underscore/underscore-min.js",
-                "bundleName": "scripts",
-                "inject": false
-              },
-              {
-                "input": "node_modules/jquery/dist/jquery.min.js",
-                "bundleName": "scripts",
-                "inject": false
-              },
-              {
-                "input": "ng/vendor/chosen/1.0.0/chosen.jquery.min.js",
-                "bundleName": "scripts",
-                "inject": false
-              },
-              {
-                "input": "ng/vendor/d3/3.3.13/d3.min.js",
-                "bundleName": "scripts",
-                "inject": false
-              },
-              {
-                "input": "ng/vendor/nvd3/1.1.15-beta/nv.d3.min.js",
-                "bundleName": "scripts",
-                "inject": false
+              ],
+              "sass": {
+                "silenceDeprecations": ["import"]
               }
-            ]
+            },
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -147,12 +124,6 @@
                   "type": "initial",
                   "maximumWarning": "850kB",
                   "maximumError": "1mb"
-                },
-                {
-                  "type": "bundle",
-                  "name": "scripts",
-                  "maximumWarning": "4MB",
-                  "maximumError": "5MB"
                 }
               ],
               "outputHashing": "all"

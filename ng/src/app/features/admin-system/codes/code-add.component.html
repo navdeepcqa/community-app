@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-        <li><a href="#/codes">{{ 'label.anchor.managecodes' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.addcode' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/codes">{{ 'label.anchor.managecodes' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.addcode' | translate }}</li>
     </ul>
     <div class="card">
     	<div class="content">
@@ -10,11 +10,11 @@
     			<h4>{{ 'label.heading.addcode' | translate }}</h4>
     		</div>
     		<br />
-    		<form name="addcodeform" novalidate="" class="form-horizontal" (ngSubmit)="addcodeform.valid && (submit())" #addcodeform="ngForm">
+    		<form name="addcodeform" novalidate="" (ngSubmit)="addcodeform.valid && (submit())" #addcodeform="ngForm">
     		    <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
     		    <fieldset>
-    		        <div class="form-group">
-    		            <label class="control-label col-sm-2" for="codename">{{ 'label.input.codename' | translate }}<span class="required">*</span></label>
+    		        <div class="row mb-3">
+    		            <label class="col-form-label text-sm-end col-sm-2" for="codename">{{ 'label.input.codename' | translate }}<span class="required">*</span></label>
     		
     		            <div class="col-sm-3">
     		                <input ng-model="formData.name" type="text" id="codename" name="codename" [ngModel]="formData?.name" (ngModelChange)="formData.name = $event" class="form-control" required late-Validate />
@@ -25,9 +25,9 @@
     		        </div>
     		        <br>
     		
-    		        <div class="col-md-offset-3">
+    		        <div class="offset-md-3">
     		            <a href="#/codes">
-    		                <button class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+    		                <button class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</button>
     		            </a>
     		            <button type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_CODE'">{{ 'label.button.save' | translate }}</button>
     		        </div>

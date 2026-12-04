@@ -1,10 +1,10 @@
 <div class="content-container">
-   <div class="card well">
+   <div class="card card-body mb-4">
     <mifos-api-validate />
     <h2><strong [class.ng-hide]="!(XbrlSuccess)" class="display-save-message">{{ ('label.savesuccessfully') | translate }}</strong>
     </h2>
 
-    <div [class.ng-hide]="XbrlSuccess">
+    <div [class.ng-hide]="XbrlSuccess" class="row mx-0">
         <div class="col-sm-12 col-md-12">
             <hr class="marginbottom" />
             <mifos-tabset>
@@ -63,10 +63,10 @@
                 </ng-template>
             </mifos-tabset>
         </div>
-        <div class="col-md-offset-9 paddedtop">
+        <div class="offset-md-9 paddedtop">
             <button (click)="submit()" class="btn btn-primary ng-binding">{{ ('label.button.save') | translate }}</button>
         </div>
-        <div>
+        <div class="px-0">
             <table class="paddedtop width100">
                 <tbody><tr>
                     <th class="col-sm-3 ng-binding">{{ ('label.input.startdate') | translate }}</th>

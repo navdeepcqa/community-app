@@ -1,17 +1,17 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.collaterals') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.collaterals') | translate }}</li>
     </ul>
     
-    <div class="card well">
+    <div class="card card-body mb-4">
         <div class="toolbar">
         <h4>List of Collaterals</h4>
         </div>
         <br>
         <div class="row">
             <div class="col-md-2 col-sm-3 paddedbottom20">
-                <a href="#/createcollateral" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_COLLATERAL'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcollateral') | translate }}</a>
+                <a href="#/createcollateral" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_COLLATERAL'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createcollateral') | translate }}</a>
             </div>
         </div>
         <table class="table">

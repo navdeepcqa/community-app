@@ -13,7 +13,7 @@ export class UibTabDirective {
   readonly heading = input<string>('');
   /** `ng-hide` on `<uib-tab>`: the tab header `<li>` gets the `ng-hide` class (its pane stays in the DOM). */
   readonly hideTab = input<boolean>(false);
-  /** `has-permission` on `<uib-tab>`: without it the header `<li>` is hidden with `display: none` (jQuery `.hide()`). */
+  /** `has-permission` on `<uib-tab>`: without it the header `<li>` is hidden with `display: none` (what the legacy jQuery `.hide()` did). */
   readonly permission = input<string | null>(null);
   /** uib-tab `select` callback (also fired for the tab that is active at start-up). */
   readonly select = output<void>();
@@ -40,7 +40,7 @@ export class UibTabDirective {
             [class.ng-hide]="tab.hideTab()"
             [style.display]="tab.permission() && !permissions.has(tab.permission()!) ? 'none' : null"
           >
-            <a href="" class="nav-link" (click)="selectTab($index, $event)">{{ tab.heading() }}</a>
+            <a href="" class="nav-link" (click)="selectTab($index, $event)" [class.active]="active() === $index">{{ tab.heading() }}</a>
           </li>
         }
       </ul>

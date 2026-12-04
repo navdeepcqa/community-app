@@ -1,16 +1,16 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
-        <li><a href="#/floatingrates">{{ ('label.anchor.floatingrates') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.floatingrate') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/products">{{ ('label.anchor.products') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/floatingrates">{{ ('label.anchor.floatingrates') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.floatingrate') | translate }}</li>
     </ul>
 
-    <form name="newfloatingrateform" novalidate="" class="card form-horizontal well" #newfloatingrateform="ngForm" (ngSubmit)="attempted['newfloatingrateform'] = true; newfloatingrateform.valid && (submit())">
+    <form name="newfloatingrateform" novalidate="" class="card card-body mb-4" #newfloatingrateform="ngForm" (ngSubmit)="attempted['newfloatingrateform'] = true; newfloatingrateform.valid && (submit())">
         <mifos-api-validate />
         <fieldset>
-            <div class="form-group">
+            <div class="row mb-3">
                 <div class="col-sm-3">
-                    <label class="control-label" for="name">{{ ('label.input.floatingratename') | translate }}<span class="required">*</span>
+                    <label class="col-form-label text-sm-end" for="name">{{ ('label.input.floatingratename') | translate }}<span class="required">*</span>
                         &nbsp;
                         <i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.floatingratename') | translate }}"></i>
                     </label>
@@ -24,23 +24,23 @@
 
                 <div class="col-sm-3">
                     <input type="checkbox" name="name1" ng-model="formData.isBaseLendingRate" [ngModel]="formData?.isBaseLendingRate" (ngModelChange)="formData.isBaseLendingRate = $event" />
-                    <label class="control-label">{{ ('label.input.isbaselendingrate') | translate }}
+                    <label class="col-form-label text-sm-end">{{ ('label.input.isbaselendingrate') | translate }}
                         &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.isBaseLendingRate') | translate }}" container="body"></i>
                     </label>
                 </div>
 
                 <div class="col-sm-2">
                     <input type="checkbox" name="name1" ng-model="formData.isActive" [ngModel]="formData?.isActive" (ngModelChange)="formData.isActive = $event" />
-                    <label class="control-label">{{ ('label.input.active') | translate }}
+                    <label class="col-form-label text-sm-end">{{ ('label.input.active') | translate }}
                         &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.isActive') | translate }}"></i>
                     </label>
                 </div>
 
             </div>
             <hr />
-            <div class="form-group">
+            <div class="row mb-3">
                 <div class="col-sm-3">
-                    <label class="control-label bolder">{{ ('label.heading.rateperiods') | translate }}
+                    <label class="col-form-label text-sm-end bolder">{{ ('label.heading.rateperiods') | translate }}
                         &nbsp;<i class="fa fa-question-circle" ngbTooltip="{{ ('label.tooltip.rateperiods') | translate }}"></i>
                     </label>
                 </div>
@@ -86,9 +86,9 @@
                 </tr>
             </tbody></table>
 
-            <div class="col-md-offset-4">
+            <div class="offset-md-4">
                 <a id="cancel" href="#/floatingrates">
-                    <button type="reset" class="btn btn-default">{{ ('label.button.cancel') | translate }}</button>
+                    <button type="reset" class="btn btn-outline-secondary">{{ ('label.button.cancel') | translate }}</button>
                 </a>
                 <button id="save" type="submit" (click)="visitValidation=true; null" class="btn btn-primary" [mifosHasPermission]="'UPDATE_FLOATINGRATE'">{{ ('label.button.save') | translate }}
                 </button>

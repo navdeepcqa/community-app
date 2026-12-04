@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Stamps the built host page with its build identity (spec MIFOS-NG-MIGRATION, slices S0a/S0b):
 //  - adds the build marker <meta name="build" content="<git SHA>">;
-//  - appends ?v=<SHA> to the CLI bundles referenced by app/index.html (polyfills.js, scripts.js, main.js,
-//    styles.css), because the build keeps their file names stable (outputHashing "media");
-//  - preloads scripts.js, the largest bundle, so it downloads while the page is parsed;
+//  - appends ?v=<SHA> to the CLI bundles referenced by app/index.html (polyfills.js, main.js, styles.css), because
+//    the build keeps their file names stable (outputHashing "media");
+//  - preloads main.js, the largest bundle, as a module so it downloads while the page is parsed (S11 B2: the classic
+//    scripts.js bundle of global libraries is gone);
 //  - writes version.json next to the page: { app, commit, angular, hybrid: false, build: "angular-cli" }
 //    (S10: AngularJS is gone, so the `angularjs` field was dropped and `hybrid: false` added).
 // Since S0b app/index.html already references the Angular CLI bundles; RequireJS is gone.
@@ -14,7 +15,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-export const BUNDLES = ['polyfills.js', 'scripts.js', 'main.js', 'styles.css'];
+export const BUNDLES = ['polyfills.js', 'main.js', 'styles.css'];
 
 /**
  * The built file for each logical bundle name in `siteDir`: `main.js` → `main-<HASH>.js` when the build hashed it,
@@ -52,7 +53,7 @@ export function patchIndex(html, commit, files = {}) {
   }
   const head =
     `\n    <meta name="build" content="${commit}">` +
-    `\n    <link rel="preload" as="script" href="${files['scripts.js'] && files['scripts.js'] !== 'scripts.js' ? files['scripts.js'] : `scripts.js?v=${v}`}">`;
+    `\n    <link rel="modulepreload" href="${files['main.js'] && files['main.js'] !== 'main.js' ? files['main.js'] : `main.js?v=${v}`}">`;
   return out.replace(/<head[^>]*>/i, (h) => h + head);
 }
 

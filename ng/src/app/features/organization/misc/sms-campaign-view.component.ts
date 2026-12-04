@@ -47,13 +47,13 @@ type CampaignCommand = 'activate' | 'close' | 'reactivate' | 'delete';
         <br />
         @if (command === 'delete') {
           <br />
-          <div class="col-md-offset-4">
+          <div class="offset-md-4">
             <button class="btn btn-warning" type="button" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
             <button class="btn btn-primary" type="button" (click)="confirm()">{{ 'label.button.confirm' | translate }}</button>
           </div>
         } @else {
-          <div>
-            <label class="control-label col-sm-3" [attr.for]="inputId()">{{ dateLabel() | translate }}<span class="required">*</span></label>
+          <div class="row mx-0">
+            <label class="form-label col-sm-3" [attr.for]="inputId()">{{ dateLabel() | translate }}<span class="required">*</span></label>
             <div class="col-sm-4">
               <input [id]="inputId()" [name]="inputId()" type="text" mifosDatePop [(ngModel)]="date" #d="ngModel" [minDate]="min" [maxDate]="max" class="form-control" required />
             </div>
@@ -63,7 +63,7 @@ type CampaignCommand = 'activate' | 'close' | 'reactivate' | 'delete';
             <br />
             <br />
             <br />
-            <div class="col-md-offset-4">
+            <div class="offset-md-4">
               <button class="btn btn-warning" type="button" (click)="modal.dismiss('cancel')">{{ 'label.button.cancel' | translate }}</button>
               <button class="btn btn-primary" type="button" (click)="confirm()">{{ 'label.button.confirm' | translate }}</button>
             </div>
@@ -143,9 +143,9 @@ export class SmsCampaignDialogComponent {
     <div class="content-container">
       <div>
         <ul class="breadcrumb">
-          <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-          <li><a href="#/smscampaigns">{{ 'label.anchor.smscampaings' | translate }}</a></li>
-          <li class="active">{{ cd?.campaignName }}</li>
+          <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+          <li class="breadcrumb-item"><a href="#/smscampaigns">{{ 'label.anchor.smscampaings' | translate }}</a></li>
+          <li class="active breadcrumb-item">{{ cd?.campaignName }}</li>
         </ul>
       </div>
       <mifos-api-validate />
@@ -157,24 +157,24 @@ export class SmsCampaignDialogComponent {
           <br />
           <div>
             <ul class="nav nav-tabs">
-              <li class="uib-tab" [class.active]="activeTab() === 'campaign'">
-                <a href="" (click)="select('campaign', $event)">{{ 'label.heading.campaign' | translate }}</a>
+              <li class="uib-tab nav-item" [class.active]="activeTab() === 'campaign'">
+                <a href="" (click)="select('campaign', $event)" class="nav-link" [class.active]="activeTab() === 'campaign'">{{ 'label.heading.campaign' | translate }}</a>
               </li>
               @if (status !== 'Pending') {
                 @for (t of tabs; track t.id) {
-                  <li class="uib-tab" [class.active]="activeTab() === t.id" [mifosHasPermission]="'READ_SMS'">
-                    <a href="" (click)="select(t.id, $event)">{{ t.name }}</a>
+                  <li class="uib-tab nav-item" [class.active]="activeTab() === t.id" [mifosHasPermission]="'READ_SMS'">
+                    <a href="" (click)="select(t.id, $event)" class="nav-link" [class.active]="activeTab() === t.id">{{ t.name }}</a>
                   </li>
                 }
               }
             </ul>
             <div class="tab-content">
               <div class="tab-pane" [class.active]="activeTab() === 'campaign'">
-                <div class="container">
+                <div class="container row mx-0">
                   <div class="row col-md-12">
                     <h3 class="bolder col-md-12">
                       {{ cd?.campaignName }}
-                      <div class="pull-right">
+                      <div class="float-end">
                         <div class="btn-group">
                           <a [attr.href]="'#/editsmscampaign/' + (cd?.id ?? '')" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SMSCAMPAIGN'" [class.ng-hide]="status === 'active'"
                             ><i class="icon-edit icon-white"></i>{{ 'label.button.edit' | translate }}</a
@@ -249,17 +249,17 @@ export class SmsCampaignDialogComponent {
               @if (status !== 'Pending') {
                 @for (t of tabs; track t.id) {
                   <div class="tab-pane" [class.active]="activeTab() === t.id">
-                    <div class="container">
+                    <div class="container row mx-0">
                       <div class="row col-md-12">
-                        <h4 class="control-label ng-binding">{{ 'label.heading.daterange' | translate }}</h4>
-                        <div class="form-group">
-                          <label class="control-label col-sm-1" [attr.for]="'fromDate' + t.id">{{ 'label.input.fromdate' | translate }}</label>
+                        <h4 class="form-label ng-binding px-0">{{ 'label.heading.daterange' | translate }}</h4>
+                        <div class="mb-3 row mx-0 px-0">
+                          <label class="form-label col-sm-1" [attr.for]="'fromDate' + t.id">{{ 'label.input.fromdate' | translate }}</label>
                           <div class="col-sm-3">
                             <input class="form-control" [id]="'fromDate' + t.id" name="fromDate" type="text" mifosDatePop [(ngModel)]="fromDate" [attr.placeholder]="'label.input.fromdate' | translate" />
                           </div>
                         </div>
-                        <div class="form-group">
-                          <label class="control-label col-sm-1" [attr.for]="'toDate' + t.id">{{ 'label.input.todate' | translate }}</label>
+                        <div class="mb-3 row mx-0 px-0">
+                          <label class="form-label col-sm-1" [attr.for]="'toDate' + t.id">{{ 'label.input.todate' | translate }}</label>
                           <div class="col-sm-3">
                             <input class="form-control" [id]="'toDate' + t.id" name="toDate" type="text" mifosDatePop [(ngModel)]="toDate" [attr.placeholder]="'label.input.todate' | translate" />
                           </div>
@@ -268,7 +268,7 @@ export class SmsCampaignDialogComponent {
                           <a (click)="fetchSMSByStatus(t.status)" class="btn btn-sm btn-primary" [mifosHasPermission]="'READ_SMS'">Search <i class="icon-search icon-white"></i></a>
                         </div>
                         @if (smsList().length === 0) {
-                          <div><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /></div>
+                          <div class="px-0"><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /></div>
                         }
                         <div class="col-md-12">
                           <br /><br />

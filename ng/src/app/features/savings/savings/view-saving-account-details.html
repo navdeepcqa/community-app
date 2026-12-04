@@ -1,10 +1,10 @@
 <div class="content-container">
     <div>
         <ul class="breadcrumb">
-            <li [class.ng-hide]="!(groupLevel == 1)"><a href="#/viewcenter/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
-            </li><li [class.ng-hide]="!(groupLevel == 2)"><a href="#/viewgroup/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
-            </li><li [class.ng-hide]="!(savingaccountdetails?.clientName)"><a href="#/viewclient/{{ savingaccountdetails?.clientId }}">{{ savingaccountdetails?.clientName }}</a>
-            </li><li class="active">{{ savingaccountdetails?.savingsProductName }}({{ savingaccountdetails?.accountNo }})</li>
+            <li [class.ng-hide]="!(groupLevel == 1)" class="breadcrumb-item"><a href="#/viewcenter/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
+            </li><li [class.ng-hide]="!(groupLevel == 2)" class="breadcrumb-item"><a href="#/viewgroup/{{ savingaccountdetails?.groupId }}">{{ savingaccountdetails?.groupName }}</a>
+            </li><li [class.ng-hide]="!(savingaccountdetails?.clientName)" class="breadcrumb-item"><a href="#/viewclient/{{ savingaccountdetails?.clientId }}">{{ savingaccountdetails?.clientName }}</a>
+            </li><li class="active breadcrumb-item">{{ savingaccountdetails?.savingsProductName }}({{ savingaccountdetails?.accountNo }})</li>
         </ul>
     </div>
     <ng-template #unassignStaffDialog let-m>
@@ -23,7 +23,7 @@
             <h3 class="bolder">{{ ('label.heading.assignstaff') | translate }}</h3>
         </div>
         <div class="modal-body">
-            <select chosen="m.fieldOfficers" [mifosChosen]="m.fieldOfficers" id="fieldOfficerId" class="form-control" ng-model="formData.fieldOfficerId" [ngModel]="m.formData?.fieldOfficerId" (ngModelChange)="m.formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null"></option><option *ngFor="let fieldOfficer of m.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
+            <select chosen="m.fieldOfficers" [mifosChosen]="m.fieldOfficers" id="fieldOfficerId" class="form-select" ng-model="formData.fieldOfficerId" [ngModel]="m.formData?.fieldOfficerId" (ngModelChange)="m.formData.fieldOfficerId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null"></option><option *ngFor="let fieldOfficer of m.fieldOfficers" [ngValue]="fieldOfficer?.id">{{ fieldOfficer?.displayName }}</option>
                 
             </select>
             <mifos-api-validate />
@@ -37,47 +37,47 @@
     </ng-template>
     <div class="card">
         <br>
-        <div class="form-horizontal" [class.ng-hide]="!(report)">
-            <div class="form-group" [class.ng-hide]="!(viewSavingReport)">
-                <label class="control-label col-sm-2">{{ ('label.input.fromdate') | translate }}<span class="required">*</span></label>
+        <div [class.ng-hide]="!(report)">
+            <div class="row mb-3" [class.ng-hide]="!(viewSavingReport)">
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.fromdate') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
                     <input id="fromDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.fromDate" [ngModel]="date?.fromDate" (ngModelChange)="date.fromDate = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
-                <label class="control-label col-sm-2">{{ ('label.input.todate') | translate }}<span class="required">*</span></label>
+                <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.todate') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
                     <input id="toDate" class="date-disable form-control" readonly type="text" mifosDatePop min="minDate" max="restrictDate" ng-model="date.toDate" [ngModel]="date?.toDate" (ngModelChange)="date.toDate = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
             </div>
             <div class="center" [class.ng-hide]="!(viewSavingReport)">
-                <button (click)="viewSavingDetails(); null" class="btn btn-default ng-binding">{{ ('label.button.back') | translate }}
+                <button (click)="viewSavingDetails(); null" class="btn btn-outline-secondary ng-binding">{{ ('label.button.back') | translate }}
                 </button>
                 <button (click)="viewPrintDetails(); null" class="btn btn-primary ng-binding">
                     {{ ('label.button.viewprint') | translate }}
                 </button>
             </div>
         </div>
-        <div [mifosShowHide]="[!!(report), !!(hidePentahoReport)]" class="alert-block span tab-content">
-            <button [class.ng-hide]="!(printbtn)" (click)="printReport(); null" class="btn btn-primary">{{ ('label.button.print') | translate }}
+        <div [mifosShowHide]="[!!(report), !!(hidePentahoReport)]" class="alert-block span tab-content row mx-0">
+            <button [class.ng-hide]="!(printbtn)" (click)="printReport(); null" class="btn btn-primary col-auto">{{ ('label.button.print') | translate }}
             </button>
-            <div id="printcontent">
+            <div id="printcontent" class="px-0">
                 <iframe id="rptLoadingFrame" [class.ng-hide]="!(viewReport)" [attr.src]="viewReportDetails ?? null" frameborder="0" width="100%" height="600px"></iframe>
             </div>
             <div class="col-md-13 center" [class.ng-hide]="!(viewTransactionReport)">
-                <button (click)="viewSavingDetails(); null" class="btn btn-default ng-binding">{{ ('label.button.back') | translate }}
+                <button (click)="viewSavingDetails(); null" class="btn btn-outline-secondary ng-binding">{{ ('label.button.back') | translate }}
                 </button>
             </div>
         </div>
-        <div [class.ng-hide]="report">
-            <div class="span gray-head" style="margin-left:0%;">
+        <div [class.ng-hide]="report" class="row mx-0">
+            <div class="span gray-head px-0" style="margin-left:0%;">
                   <span style="margin-left: 10px;font-size:24px">
                         <strong><i [class.ng-hide]="!(savingaccountdetails?.subStatus?.id==0)" class="fa fa-stop {{ (savingaccountdetails?.status?.code) | ngjs:'StatusLookup' }}"></i><i [class.ng-hide]="savingaccountdetails?.subStatus?.id==0" class="fa fa-stop {{ ($any(savingaccountdetails?.status?.code)+savingaccountdetails?.subStatus?.value) | ngjs:'StatusLookup' }}"></i>&nbsp;{{ savingaccountdetails?.savingsProductName }}(#{{ savingaccountdetails?.accountNo }})</strong>
              <br>     </span>
             </div>
             <br>
             <div class="col-sm-12 col-md-12 primarydiv">
-                <div class="pull-right btn-group">
+                <div class="float-end btn-group">
 
                           <a *ngFor="let button of buttons?.singlebuttons; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="!(button?.name)" [mifosHasPermission]="'{{button.taskPermissionName}}'" (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" class="btn btn-primary"><i class="{{ button?.icon }} "></i>{{ ('label.'+button?.name) | translate }}</a>
                     <button type="button" class="btn btn-primary" (click)="clickEvent('assignSavingsOfficer',savingaccountdetails!.id!); null" [class.ng-hide]="savingaccountdetails?.fieldOfficerId" [mifosHasPermission]="'UPDATESAVINGSOFFICER_SAVINGSACCOUNT'">
@@ -91,9 +91,9 @@
                               {{ ('label.button.more') | translate }}
                               <span class="caret"></span>
                           </a>
-                          <ul class="dropdown dropdown-menu dropdown-menu-right">
+                          <ul class="dropdown dropdown-menu dropdown-menu-end">
                               <li *ngFor="let button of buttons?.options; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="{{ button?.icon }}">
-                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" [mifosHasPermission]="'{{button.taskPermissionName}}'">{{ ('label.'+button?.name) | translate }}</a>
+                                  <a (click)="clickEvent(button.name.replace('button.',''), savingaccountdetails!.id!); null" [mifosHasPermission]="'{{button.taskPermissionName}}'" class="dropdown-item">{{ ('label.'+button?.name) | translate }}</a>
                               </li>
                           </ul>
                       </span>
@@ -104,7 +104,7 @@
                 <h3>{{ ('label.heading.currentBalance') | translate }}: {{ savingaccountdetails?.currency?.displaySymbol }} {{ (savingaccountdetails?.summary?.accountBalance) | ngjs:'number' }}</h3>
                 <h3>{{ ('label.heading.availableBalance') | translate }}: {{ savingaccountdetails?.currency?.displaySymbol }} {{ (savingaccountdetails?.summary?.availableBalance) | ngjs:'number' }}</h3>
             </div>
-            <div class="row" style="margin-left:-1px;margin-right: 1px;">
+            <div class="row px-0" style="margin-left:-1px;margin-right: 1px;">
                 <div class="col-sm-7 col-md-7">
 
                     <table class="table table-striped table-bordered" [class.ng-hide]="!savingaccountdetails?.status?.rejected && !savingaccountdetails?.status?.submittedAndPendingApproval">
@@ -383,15 +383,15 @@
                     </tbody></table>
                 </div>
             </div>
-            <div class="paddedleft" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
+            <div class="paddedleft px-0" style="margin-left:-1px;margin-top: -20px; margin-right: 1px; padding: 10px;">
                 <hr class="marginbottom" />
                 <div mifosTabset class="scrollable" tabset-name="savingsAccountDetails" scrollable>
                     <ng-template mifosTab (tabSelect)="convertDateArrayToObject('date')" heading="{{ ('label.heading.transactions') | translate }}" [tabHidden]="!(savingaccountdetails?.transactions)">
                         <br>
-                        <button class="btn btn-primary pull-right" [class.ng-hide]="!(checkStatus())" (click)="export(); null">
+                        <button class="btn btn-primary float-end" [class.ng-hide]="!(checkStatus())" (click)="export(); null">
                             {{ ('label.button.export') | translate }}
                         </button>
-                        <button class="btn btn-primary pull-right" [class.ng-hide]="!(checkStatus())" (click)="viewJournalEntries(); null" style="margin-right: 8px;">
+                        <button class="btn btn-primary float-end" [class.ng-hide]="!(checkStatus())" (click)="viewJournalEntries(); null" style="margin-right: 8px;">
                             {{ ('label.button.viewjournalentries') | translate }}
                         </button>
                         <br>
@@ -447,7 +447,7 @@
                                     {{ (transaction?.runningBalance) | ngjs:'number' }}
                                 </td>
                                 <td><span *ngIf="transaction?.reversed!=true" (click)="viewSavingsTransactionReceipts(transaction.id); null">
-                                    <i class="fa fa-file-text fa fa-large"></i>
+                                    <i class="fa fa-file-text fa-large"></i>
                                 </span>
                                 </td>
                             </tr>
@@ -507,8 +507,8 @@
                     <ng-container *ngFor="let savingdatatable of savingdatatables; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><ng-template mifosTab (tabSelect)="dataTableChange(savingdatatable)" heading="{{ savingdatatable?.registeredTableName }}" [tabPermission]="'READ_{{savingdatatable.registeredTableName}}'">
                         <br>
                         <mifos-api-validate />
-                        <div [class.ng-hide]="!(choice)" class="btn-group pull-right">
-                            <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger pull-right" [mifosHasPermission]="'DELETE_{{savingdatatable.registeredTableName}}'" (click)="deleteAll(savingdatatable.registeredTableName, savingaccountdetails!.id!); null"><i class="fa fa-trash "></i>{{ ('label.button.deleteall') | translate }}</a>
+                        <div [class.ng-hide]="!(choice)" class="btn-group float-end">
+                            <a [class.ng-hide]="!(datatabledetails?.isData)" class="btn btn-danger float-end" [mifosHasPermission]="'DELETE_{{savingdatatable.registeredTableName}}'" (click)="deleteAll(savingdatatable.registeredTableName, savingaccountdetails!.id!); null"><i class="fa fa-trash "></i>{{ ('label.button.deleteall') | translate }}</a>
                             <a [class.ng-hide]="!(showDataTableAddButton)" href="#/makedatatableentry/{{ savingdatatable?.registeredTableName }}/{{ savingaccountdetails?.id }}?fromEntity=savings" class="btn btn-primary" [mifosHasPermission]="'CREATE_{{savingdatatable.registeredTableName}}'"><i class="fa fa-plus "></i>{{ ('label.button.add') | translate }}</a>
                             <a [class.ng-hide]="!(showDataTableEditButton)" href="#/viewsingledatatableentry/{{ savingdatatable?.registeredTableName }}/{{ savingaccountdetails?.id }}?mode=edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_{{savingdatatable.registeredTableName}}'"><i class="fa fa-edit "></i>{{ ('label.button.edit') | translate }}</a>
                         </div>
@@ -537,8 +537,8 @@
                     </ng-template></ng-container>
                     <ng-template mifosTab [tabHidden]="!(chargeTableShow)" [tabPermission]="'READ_SAVINGSACCOUNTCHARGE'" heading="{{ ('label.heading.charges') | translate }}">
                         <br>
-                        <a class="btn btn-primary pull-right" [class.ng-hide]="!(showActiveCharges)" (click)="showActiveCharges=!showActiveCharges; null">{{ ('label.button.showInactiveCharges') | translate }}</a>
-                        <a class="btn btn-primary pull-right" [class.ng-hide]="showActiveCharges" (click)="showActiveCharges=!showActiveCharges; null">{{ ('label.button.showActiveCharges') | translate }}</a><br>
+                        <a class="btn btn-primary float-end" [class.ng-hide]="!(showActiveCharges)" (click)="showActiveCharges=!showActiveCharges; null">{{ ('label.button.showInactiveCharges') | translate }}</a>
+                        <a class="btn btn-primary float-end" [class.ng-hide]="showActiveCharges" (click)="showActiveCharges=!showActiveCharges; null">{{ ('label.button.showActiveCharges') | translate }}</a><br>
                         <table class="table width100">
                             <tbody><tr class="graybg">
                                 <th>{{ ('label.heading.name') | translate }}</th>

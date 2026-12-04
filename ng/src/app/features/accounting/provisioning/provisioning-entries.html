@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.viewprovisioningeentries') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/accounting">{{ ('label.anchor.accounting') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.viewprovisioningeentries') | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -9,7 +9,7 @@
                 <h4></h4>
             </div>
             <br />
-            <a href="#/createprovisioningentries" class="btn btn-primary pull-right" [mifosHasPermission]="'VIEW_ALL_PROVISIONING_ENTRIES'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createprovisioning.entry') | translate }}</a>
+            <a href="#/createprovisioningentries" class="btn btn-primary float-end" [mifosHasPermission]="'VIEW_ALL_PROVISIONING_ENTRIES'"><i class="fa fa-plus "></i>&nbsp;&nbsp;{{ ('label.button.createprovisioning.entry') | translate }}</a>
             <br>
             <hr />
             <table class="table">

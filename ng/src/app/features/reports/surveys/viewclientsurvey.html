@@ -1,8 +1,8 @@
 <div class="content-container">
     <ul class="breadcrumb">
-    	<li><a href="#/clients">{{ ('label.anchor.clients') | translate }}</a></li>
-        <li><a href="#/viewclient/{{ clientId() }}">{{ ('label.anchor.viewclient') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.survey') | translate }}</li>
+    	<li class="breadcrumb-item"><a href="#/clients">{{ ('label.anchor.clients') | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/viewclient/{{ clientId() }}">{{ ('label.anchor.viewclient') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.survey') | translate }}</li>
     </ul>
     <div class="card">
         <div class="toolbar">
@@ -12,12 +12,12 @@
             <br>
             <div class="row">
                 <div class="col-sm-10">
-                    <form name="filtersurveys" class="form-horizontal" #filtersurveys="ngForm">
+                    <form name="filtersurveys" class="row mx-0" #filtersurveys="ngForm">
                         <div class="col-md-6">
                                 <div class="input-group">
                                     <input type="text" placeholder="{{ ('label.input.searchsurveys') | translate }}" class="form-control unstyled" data-ng-model="searchText" [(ngModel)]="searchText" [ngModelOptions]="{ standalone: true }" />
-                                    <span class="input-group-btn">
-                                        <button class="btn btn-default form-control">
+                                    <span class="d-flex">
+                                        <button class="btn btn-outline-secondary form-control">
                                             <span class="fa fa-search"></span>
                                         </button>
                                     </span>
@@ -26,7 +26,7 @@
                     </form>
                 </div>
                 <div class="col-sm-2">
-                    <a (click)="routeTo()" class="btn btn-primary pull-right"><i class="fa fa-plus"></i> {{ ('label.button.takesurvey') | translate }}</a>
+                    <a (click)="routeTo()" class="btn btn-primary float-end"><i class="fa fa-plus"></i> {{ ('label.button.takesurvey') | translate }}</a>
                 </div>
             </div>
             <hr />

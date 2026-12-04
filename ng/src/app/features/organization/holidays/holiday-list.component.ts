@@ -35,8 +35,8 @@ export function orderByFromDate(list: Holiday[]): Holiday[] {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.manageholidays' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.manageholidays' | translate }}</li>
       </ul>
       <div class="card">
         <div class="content">
@@ -56,7 +56,7 @@ export function orderByFromDate(list: Holiday[]): Holiday[] {
               <select
                 name="office"
                 id="office"
-                class="form-control input-sm"
+                class="form-select form-select-sm"
                 [ngModel]="officeId()"
                 (ngModelChange)="getHolidays($event)"
                 chosen="offices()" [mifosChosen]="offices()"
@@ -70,7 +70,7 @@ export function orderByFromDate(list: Holiday[]): Holiday[] {
               </select>
             </div>
             <div class="col-md-2">
-              <a href="#/createholiday" class="btn btn-primary pull-right" [mifosHasPermission]="'CREATE_HOLIDAY'"
+              <a href="#/createholiday" class="btn btn-primary float-end" [mifosHasPermission]="'CREATE_HOLIDAY'"
                 ><i class="fa fa-plus "></i>{{ 'label.button.createholiday' | translate }}</a
               >
             </div>

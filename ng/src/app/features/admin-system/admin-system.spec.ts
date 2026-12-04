@@ -152,9 +152,9 @@ describe('LegacyModalService', () => {
       $implicit: { ok: () => ref.close('ok') },
     });
     await fixture.whenStable();
-    // shared legacy dialog (ng-bootstrap + Bootstrap 3 `in` class)
-    expect(document.querySelector('ngb-modal-window.modal.in .modal-dialog .modal-content .modal-header')).not.toBeNull();
-    expect(document.querySelector('ngb-modal-backdrop.modal-backdrop.in')).not.toBeNull();
+    // shared legacy dialog (ng-bootstrap, Bootstrap 5 `show` class)
+    expect(document.querySelector('ngb-modal-window.modal.show .modal-dialog .modal-content .modal-header')).not.toBeNull();
+    expect(document.querySelector('ngb-modal-backdrop.modal-backdrop.show')).not.toBeNull();
     ref.result.then(() => (closed = true));
     (document.getElementById('ok') as HTMLButtonElement).click();
     await ref.result;

@@ -33,17 +33,17 @@ import { NgNumberPipe } from './s5-ui';
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.button.addcharge' | translate }}</li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.button.addcharge' | translate }}</li>
       </ul>
 
-      <form #f="ngForm" name="clientchargeform" novalidate="" class="card form-horizontal" (ngSubmit)="rcSubmit(f)">
+      <form #f="ngForm" name="clientchargeform" novalidate="" class="card" (ngSubmit)="rcSubmit(f)">
         <mifos-api-validate />
         <fieldset class="content">
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.charges' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.charges' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
-              <select ng-model="formData.chargeId" mifosNgOptions [compareWith]="eq" [(ngModel)]="formData.chargeId" id="chargeId" name="charge" (ngModelChange)="chargeSelected($event)" class="form-control" required>
+              <select ng-model="formData.chargeId" mifosNgOptions [compareWith]="eq" [(ngModel)]="formData.chargeId" id="chargeId" name="charge" (ngModelChange)="chargeSelected($event)" class="form-select" required>
                 <option style="display:none" [ngValue]="undefined">{{ 'label.selectcharge' | translate }}</option>
                 @for (charge of chargeOptions(); track charge.id) {
                   <option [ngValue]="charge.id">{{ charge.name + '(' + charge.currency?.name + ')' }}</option>
@@ -54,43 +54,43 @@ import { NgNumberPipe } from './s5-ui';
           </div>
 
           <div [class.ng-hide]="!chargeDetails()">
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
               <div class="col-sm-3">
                 <input ng-model="formData.amount" id="amount" type="text" name="amount" mifosNumberFormat [(ngModel)]="formData.amount" class="form-control" required />
                 <mifos-form-validate [control]="f.controls['amount']" [submitted]="attempted()" />
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.chargecalculation' | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.chargecalculation' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="chargeCalculationType" mifosNgOptions [compareWith]="eq" id="chargeCalculationType" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-control">
+                <select ng-model="chargeCalculationType" mifosNgOptions [compareWith]="eq" id="chargeCalculationType" [name]="'chargeCalculationType'" [ngModel]="chargeCalculationType()" disabled="disabled" class="form-select">
                   @for (o of chargeDetails()?.chargeCalculationTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.chargetimetype' | translate }}</label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.chargetimetype' | translate }}</label>
               <div class="col-sm-3">
-                <select ng-model="chargeTimeType" mifosNgOptions [compareWith]="eq" id="chargeTimeType" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-control">
+                <select ng-model="chargeTimeType" mifosNgOptions [compareWith]="eq" id="chargeTimeType" [name]="'chargeTimeType'" [ngModel]="chargeTimeType()" disabled="disabled" class="form-select">
                   @for (o of chargeDetails()?.chargeTimeTypeOptions ?? []; track o.id) {
                     <option [ngValue]="o.id">{{ o.value }}</option>
                   }
                 </select>
               </div>
             </div>
-            <div class="form-group">
-              <label class="control-label col-sm-2">{{ 'label.input.dueforcollectedon' | translate }}<span class="required">*</span></label>
+            <div class="row mb-3">
+              <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.dueforcollectedon' | translate }}<span class="required">*</span></label>
               <div class="col-sm-3">
                 <input ng-model="date.specificduedate" sort type="text" mifosDatePop name="specificduedate" [(ngModel)]="specificduedate" class="form-control" />
               </div>
             </div>
           </div>
 
-          <div class="col-md-offset-3">
-            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+          <div class="offset-md-3">
+            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
             <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'CREATE_CLIENTCHARGE'">{{ 'label.button.save' | translate }}</button>
           </div>
         </fieldset>
@@ -157,27 +157,27 @@ export class ClientChargeAddComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/viewclient/">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.button.paycharge' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewclient/">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.button.paycharge' | translate }}</li>
       </ul>
-      <form #f="ngForm" name="payclientchargeform" novalidate="" class="card form-horizontal well" (ngSubmit)="rcSubmit(f)">
+      <form #f="ngForm" name="payclientchargeform" novalidate="" class="card card-body mb-4" (ngSubmit)="rcSubmit(f)">
         <mifos-api-validate />
         <fieldset>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.amount' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="formData.amount" id="amount" type="text" name="amount" [(ngModel)]="formData.amount" class="form-control" mifosNumberFormat required />
               <mifos-form-validate [control]="f.controls['amount']" [submitted]="attempted()" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="control-label col-sm-2">{{ 'label.input.transactiondate' | translate }}<span class="required">*</span></label>
+          <div class="row mb-3">
+            <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.transactiondate' | translate }}<span class="required">*</span></label>
             <div class="col-sm-3">
               <input ng-model="paymentDate" sort type="text" mifosDatePop [name]="'paymentDate'" [(ngModel)]="paymentDate" class="form-control" />
             </div>
           </div>
-          <div class="col-md-offset-3">
-            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+          <div class="offset-md-3">
+            <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
             <button id="save" type="submit" class="btn btn-primary" [mifosHasPermission]="'PAY_CLIENTCHARGE'">
               {{ 'label.button.save' | translate }}
             </button>
@@ -232,14 +232,14 @@ export class ClientChargePayComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.viewcharge' | translate }}</li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.viewcharge' | translate }}</li>
       </ul>
-      <div class="card well">
+      <div class="card card-body mb-4">
         @let c = charge();
         <h3 class="bolder">
           <i class="fa fa-stop  {{ !(c?.isWaived || c?.isPaid) | statusLookup }}"></i>&nbsp;&nbsp;{{ c?.name }}
-          <div class="btn-group pull-right">
+          <div class="btn-group float-end">
             <a [ngbTooltip]="'label.button.paycharge' | translate" [class.ng-hide]="!(!c?.isPaid && !c?.isWaived)" [mifosHasPermission]="'PAY_CLIENTCHARGE'"
               [attr.href]="'#/viewclient/' + clientId() + '/paycharge/' + (c?.id ?? '')" class="btn btn-primary">
               <i class="fa fa-dollar ">{{ 'label.button.pay' | translate }}</i>
@@ -297,8 +297,8 @@ export class ClientChargePayComponent implements OnInit {
           </div>
         </div>
         <div class="row">
-          <h3>{{ 'label.heading.transactions' | translate }}</h3>
-          <table id="transactionsTable" [class.ng-hide]="!((c?.clientTransactionDatas?.length ?? 0) > 0)" class="table table-condensed"><tbody>
+          <h3 class="px-0">{{ 'label.heading.transactions' | translate }}</h3>
+          <table id="transactionsTable" [class.ng-hide]="!((c?.clientTransactionDatas?.length ?? 0) > 0)" class="table table-sm px-0"><tbody>
             <tr class="graybg">
               <th>{{ 'label.heading.id' | translate }}</th>
               <th>{{ 'label.heading.officeName' | translate }}</th>
@@ -317,7 +317,7 @@ export class ClientChargePayComponent implements OnInit {
                 <td class="pointer">
                   @if (!transaction.reversed) {
                     <a [ngbTooltip]="'label.button.delete' | translate" [mifosHasPermission]="'UNDOTRANSACTION_CLIENT'" (click)="undoTransaction(transaction.id)"
-                      class="btn btn-xs btn-primary ng-binding">
+                      class="btn btn-sm btn-xs btn-primary ng-binding">
                       <i class="fa fa-trash-o"></i>
                     </a>
                   }
@@ -326,8 +326,8 @@ export class ClientChargePayComponent implements OnInit {
             }</tbody>
           </table>
         </div>
-        <div class="col-md-offset-5">
-          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.back' | translate }}</a>
+        <div class="offset-md-5">
+          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.back' | translate }}</a>
         </div>
       </div>
     </div>
@@ -378,14 +378,14 @@ export class ClientChargeViewComponent implements OnInit {
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
+        <li class="breadcrumb-item"><a [attr.href]="'#/viewclient/' + clientId()">{{ 'label.anchor.viewclient' | translate }}</a></li>
         <!-- The original binds the undefined expression label.heading.charges, so this crumb is empty. -->
-        <li class="active"></li>
+        <li class="active breadcrumb-item"></li>
       </ul>
-      <form novalidate="" class="card form-horizontal well">
+      <form novalidate="" class="card card-body mb-4">
         <h3>{{ 'label.heading.charges' | translate }}</h3>
         <hr />
-        <table id="chargesTable" [class.ng-hide]="!(charges().length > 0)" class="table table-condensed"><tbody>
+        <table id="chargesTable" [class.ng-hide]="!(charges().length > 0)" class="table table-sm"><tbody>
           <tr class="graybg">
             <th>{{ 'label.heading.name' | translate }}</th>
             <th>{{ 'label.heading.dueasof' | translate }}</th>
@@ -408,8 +408,8 @@ export class ClientChargeViewComponent implements OnInit {
           }</tbody>
         </table>
         <mifos-pagination [page]="page()" [totalItems]="total()" [itemsPerPage]="perPage" (pageChange)="load($event)" />
-        <div class="col-md-offset-5">
-          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-default">{{ 'label.button.back' | translate }}</a>
+        <div class="offset-md-5">
+          <a id="cancel" [attr.href]="'#/viewclient/' + clientId()" class="btn btn-outline-secondary">{{ 'label.button.back' | translate }}</a>
         </div>
       </form>
     </div>

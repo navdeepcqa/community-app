@@ -1,54 +1,54 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/reports/all">{{ ('label.anchor.reports') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.runreport') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/reports/all">{{ ('label.anchor.reports') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.runreport') | translate }}</li>
     </ul>
-	<div class="card well">
+	<div class="card card-body mb-4">
     <mifos-api-validate [details]="errorDetails" />
 	    <div class="span gray-head" style="margin-left:0%;height:30px;">
 	          <span style="margin-left: 10px;font-size:20px;">
 	                <strong>{{ (''+reportName+'') | translate }}</strong>
-	                <button type="button" class="btn btn-primary pull-right" [class.ng-hide]="!(checkStatus())" (click)="isCollapsed=!isCollapsed"><i class="fa fa-chevron-down "></i>{{ ('label.button.parameters') | translate }}
+	                <button type="button" class="btn btn-primary float-end" [class.ng-hide]="!(checkStatus())" (click)="isCollapsed=!isCollapsed"><i class="fa fa-chevron-down "></i>{{ ('label.button.parameters') | translate }}
 	                </button>
-	                <button type="button" [class.ng-hide]="hideChart" class="btn btn-primary pull-right" (click)="setTypePie()">
+	                <button type="button" [class.ng-hide]="hideChart" class="btn btn-primary float-end" (click)="setTypePie()">
 	                    {{ ('label.input.piechart') | translate }}
 	                </button>
-	                <button type="button" [class.ng-hide]="hideChart" class="btn btn-primary pull-right" (click)="setTypeBar()">
+	                <button type="button" [class.ng-hide]="hideChart" class="btn btn-primary float-end" (click)="setTypeBar()">
 	                    <i class="fa fa-bar-chart-o"></i>&nbsp;&nbsp;{{ ('label.input.barchart') | translate }}
 	                </button>
 	          </span>
 	    </div>
-	    <div [class.ng-hide]="isCollapsed" class="alert-block form-horizontal">
+	    <div [class.ng-hide]="isCollapsed" class="alert-block">
 	        <br>
 
-	        <div *ngFor="let reportParam of reportParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group info">
-	            <label class="control-label col-sm-2" for="{{ reportParam?.variable }}">{{ (reportParam?.label) | translate }}</label>
+	        <div *ngFor="let reportParam of reportParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="row mb-3 info">
+	            <label class="col-form-label text-sm-end col-sm-2" for="{{ reportParam?.variable }}">{{ (reportParam?.label) | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select chosen="reportParam.selectOptions" [mifosChosen]="reportParam?.selectOptions" id="{{ reportParam?.inputName }}" class="form-control input-xlarge" required ng-model="formData[reportParam.inputName]" [ngModel]="formData[reportParam.inputName] ?? null" (ngModelChange)="formData[reportParam.inputName] = $event; getDependencies(reportParam)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">--{{ ("label.menu.selectone") | translate }}--</option><option *ngFor="let selectOption of reportParam?.selectOptions" [ngValue]="selectOption?.id">{{ selectOption?.name }}</option>
+                    <select chosen="reportParam.selectOptions" [mifosChosen]="reportParam?.selectOptions" id="{{ reportParam?.inputName }}" class="form-select input-xlarge" required ng-model="formData[reportParam.inputName]" [ngModel]="formData[reportParam.inputName] ?? null" (ngModelChange)="formData[reportParam.inputName] = $event; getDependencies(reportParam)" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">--{{ ("label.menu.selectone") | translate }}--</option><option *ngFor="let selectOption of reportParam?.selectOptions" [ngValue]="selectOption?.id">{{ selectOption?.name }}</option>
 	                    
 	                </select>
 	            </div>
 	        </div>
-	        <div *ngFor="let reportTextParam of reportTextParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group info">
-	            <label class="control-label col-sm-2" for="{{ reportTextParam?.variable }}">{{ (reportTextParam?.label) | translate }}</label>
+	        <div *ngFor="let reportTextParam of reportTextParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="row mb-3 info">
+	            <label class="col-form-label text-sm-end col-sm-2" for="{{ reportTextParam?.variable }}">{{ (reportTextParam?.label) | translate }}</label>
 
 	            <div class="col-sm-3">
 	                <input style="width: 257px" id="{{ reportTextParam?.inputName }}" type="text" class="form-control" required late-Validate ng-model="formData[reportTextParam.inputName]" [ngModel]="formData[reportTextParam.inputName]" (ngModelChange)="formData[reportTextParam.inputName] = $event" [ngModelOptions]="{ standalone: true }" />
 	            </div>
 	        </div>
-	        <div *ngFor="let reportDateParam of reportDateParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="form-group info">
-	            <label class="control-label col-sm-2" for="{{ reportDateParam?.variable }}">{{ (reportDateParam?.label) | translate }}</label>
+	        <div *ngFor="let reportDateParam of reportDateParams; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="row mb-3 info">
+	            <label class="col-form-label text-sm-end col-sm-2" for="{{ reportDateParam?.variable }}">{{ (reportDateParam?.label) | translate }}</label>
 
 	            <div class="col-sm-3">
 	                <input style="width: 257px" id="{{ reportDateParam?.inputName }}" type="text" mifosDatePop min="minDate" date-disabled="disabled(date, mode)" class="form-control" required late-Validate ng-model="formData[reportDateParam.inputName]" [ngModel]="formData[reportDateParam.inputName]" (ngModelChange)="formData[reportDateParam.inputName] = $event" [ngModelOptions]="{ standalone: true }" />
 	            </div>
 	        </div>
-	        <div class="form-group info" [class.ng-hide]="!(reportType == 'Pentaho')">
-	            <label class="control-label col-sm-2" for="outputType">{{ ('label.input.outputtype') | translate }}</label>
+	        <div class="row mb-3 info" [class.ng-hide]="!(reportType == 'Pentaho')">
+	            <label class="col-form-label text-sm-end col-sm-2" for="outputType">{{ ('label.input.outputtype') | translate }}</label>
 
 	            <div class="col-sm-3">
-	                <select mifosSelectUnknown class="form-control input-xlarge" ng-model="formData.outputType" [(ngModel)]="formData['outputType']" [ngModelOptions]="{ standalone: true }">
+	                <select mifosSelectUnknown class="form-select input-xlarge" ng-model="formData.outputType" [(ngModel)]="formData['outputType']" [ngModelOptions]="{ standalone: true }">
 	                    <option value="HTML">{{ ('label.input.showreport') | translate }}</option>
 	                    <option value="XLS">{{ ('label.input.exportexcel') | translate }}</option>
 	                    <option value="XLSX">{{ ('label.input.exportexcel2') | translate }}</option>
@@ -57,10 +57,10 @@
 	                </select>
 	            </div>
 	        </div>
-	        <div class="form-group info">
-	            <label class="control-label col-sm-2" for="decimalsChoice">{{ ('label.input.decimalplace') | translate }}</label>
+	        <div class="row mb-3 info">
+	            <label class="col-form-label text-sm-end col-sm-2" for="decimalsChoice">{{ ('label.input.decimalplace') | translate }}</label>
 				<div class="col-sm-3">
-					<select mifosSelectUnknown id="decimalsChoice" class="form-control input-xlarge" ng-model="decimalsChoice" [(ngModel)]="decimalsChoice" [ngModelOptions]="{ standalone: true }">
+					<select mifosSelectUnknown id="decimalsChoice" class="form-select input-xlarge" ng-model="decimalsChoice" [(ngModel)]="decimalsChoice" [ngModelOptions]="{ standalone: true }">
 			            <option value="">{{ ('label.input.no.decimalplaces') | translate }}</option>
 			            <option value="4">4</option>
 			            <option value="3">3</option>
@@ -71,7 +71,7 @@
 				</div>
 	        </div>
 
-	        <span class="col-md-offset-3 paddedleft52px"><a id="run" (click)="runReport()" class="btn btn-primary control">
+	        <span class="offset-md-3 paddedleft52px"><a id="run" (click)="runReport()" class="btn btn-primary control">
 	            &nbsp;&nbsp;{{ ('label.button.runreport') | translate }}</a></span>
 	    </div>
 	    <div style="visibility: hidden">
@@ -90,16 +90,16 @@
 	    <div style="margin-left:-45px;overflow:auto">
 	        <div [class.ng-hide]="hideChart">
 	            <div [class.ng-hide]="!(chartType=='pie')">
-	                <mifos-legacy-chart markup='<nvd3-pie-chart data="chartData" id="pie" width="1100" height="900" x="xFunction()" y="yFunction()" tooltips="true" showLegend="true" showLabels="true" labelType="percent"><svg height="1300"></svg></nvd3-pie-chart>' [scopeValues]="{ chartData: chartData, xFunction: xFunction, yFunction: yFunction }" />
+	                <mifos-chart kind="pie" chartId="pie" [width]="1100" [height]="900" [pie]="{ rows: chartData, x: pieX, y: pieY }" sliceLabels="percent" />
 	            </div>
 	            <div style="margin-left: 100px" [class.ng-hide]="!(chartType=='bar')">
-	                <mifos-legacy-chart markup='<nvd3-multi-bar-chart data="barData" id="barchart" width="1000" height="600" showValues="true" tooltips="true" rotateLabels="90"><svg></svg></nvd3-multi-bar-chart>' [scopeValues]="{ barData: barData }" />
+	                <mifos-chart kind="bar" chartId="barchart" [width]="1000" [height]="600" [bars]="barData" [showValues]="true" [rotateLabels]="90" />
 	            </div>
 	        </div>
 	    </div>
 
 	    <div [class.ng-hide]="hideTable">
-	        <div class="pull-right" [class.ng-hide]="!(reportType == 'Table')">
+	        <div class="float-end" [class.ng-hide]="!(reportType == 'Table')">
 	            <div type="button" class="btn btn-primary csv-wrap" [mifosCsv]="csvData"><div class="element"><i class="fa fa-file "></i>&nbsp;&nbsp;{{ ('label.button.exportcsv') | translate }}
 	            </div><a class="hidden-link ng-hide"></a></div>
 	        </div>
@@ -124,7 +124,7 @@
 	    </div>
 	    <div [mifosCollapse]="!!hidePentahoReport" class="row alert-block span tab-content">
 	        <br>
-	        <iframe id="rptLoadingFrame" [attr.src]="baseURL | legacyResourceUrl" frameborder="0" width="100%" height="600px"></iframe>
+	        <iframe id="rptLoadingFrame" [attr.src]="baseURL | legacyResourceUrl" frameborder="0" width="100%" height="600px" class="px-0"></iframe>
 	    </div>
 	</div>
 </div>

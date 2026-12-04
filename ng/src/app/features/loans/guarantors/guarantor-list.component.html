@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewloanaccount/{{ loandetails?.id }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
-        <li class="active">{{ 'label.anchor.guarantordetails' | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/viewloanaccount/{{ loandetails?.id }}">{{ 'label.anchor.viewloanaccount' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ 'label.anchor.guarantordetails' | translate }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -68,9 +68,9 @@
                     <thead>
                     <tr>
                         <td colspan="8">
-                            <div class="pull-right">
+                            <div class="float-end">
                                 <input data-ng-model="hideDeletedGuarantors" type="checkbox" [checked]="isHideDeletedGuarantorsCheckboxChecked" (change)="hideDeletedGuarantors = $any($event.target).checked ? true : ''; updateCheckBoxStatus()">&nbsp;&nbsp;
-                                <label class="control-label">{{ 'label.input.hide.deleted.guarantor' | translate }}</label>&nbsp;&nbsp;
+                                <label class="form-label">{{ 'label.input.hide.deleted.guarantor' | translate }}</label>&nbsp;&nbsp;
                             </div>
                         </td>
                     </tr>
@@ -100,7 +100,7 @@
                         <td>{{ guarantorfund?.status?.code | translate }}</td>
                         <td>
                             <button class="btn btn-info" (click)="showDetails(gi,$index); null"><i class="fa fa-eye "></i></button>
-                            <a [mifosHasPermission]="'READ_SAVINGSACCOUNT'" id="viewtransactions" href="#/viewguarantortransactions/{{ guarantorfund?.savingsAccount?.id }}/{{ guarantorfund?.id }}/listguarantors/{{ guarantor?.loanId }}" class="btn btn-default">{{ 'label.button.viewtransactions' | translate }}</a>
+                            <a [mifosHasPermission]="'READ_SAVINGSACCOUNT'" id="viewtransactions" href="#/viewguarantortransactions/{{ guarantorfund?.savingsAccount?.id }}/{{ guarantorfund?.id }}/listguarantors/{{ guarantor?.loanId }}" class="btn btn-outline-secondary">{{ 'label.button.viewtransactions' | translate }}</a>
                             <button class="btn btn-warning" [class.ng-hide]="!(guarantorfund?.status?.code == 'guarantorFundStatusType.active')" (click)="deleteGuarantor(guarantor.id,guarantorfund.id); null" [mifosHasPermission]="'DELETE_GUARANTOR'"><i class="fa fa-trash-o "></i></button>
                         </td>
                     </tr>
@@ -213,8 +213,8 @@
             </div>
 
 
-            <div [class.ng-hide]="!(guarantorDetails)" class="col-md-offset-10" style="margin-bottom: 40px">
-                <a id="cancel" href="#/viewloanaccount/{{ loandetails?.id }}" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+            <div [class.ng-hide]="!(guarantorDetails)" class="offset-md-10" style="margin-bottom: 40px">
+                <a id="cancel" href="#/viewloanaccount/{{ loandetails?.id }}" class="btn btn-outline-secondary">{{ 'label.button.cancel' | translate }}</a>
             </div>
         </div>
     </div>

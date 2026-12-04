@@ -1,42 +1,42 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/organization">{{ ('label.anchor.organization') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.standinginstruction.history') | translate }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ ('label.anchor.organization') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.standinginstruction.history') | translate }}</li>
     </ul>
     <mifos-api-validate />
     <div class="card">
         <div class="content">
             <div class="form-inline" [class.ng-hide]="!(isCollapsed)">
-                <div class="form-group">
+                <div class="mb-3">
                     <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientName') | translate }}" ng-model="formData.clientName" [ngModel]="formData?.clientName" (ngModelChange)="formData.clientName = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                     <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientId') | translate }}" ng-model="formData.clientId" [ngModel]="formData?.clientId" (ngModelChange)="formData.clientId = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
-                <div class="form-group">
-                    <select id="transferType" name="transferType" class="form-control" ng-model="formData.transferType" [ngModel]="(formData?.transferType) ?? null" (ngModelChange)="formData.transferType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.transfertype') | translate }}</option><option *ngFor="let transferType of template?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                <div class="mb-3">
+                    <select id="transferType" name="transferType" class="form-select" ng-model="formData.transferType" [ngModel]="(formData?.transferType) ?? null" (ngModelChange)="formData.transferType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.transfertype') | translate }}</option><option *ngFor="let transferType of template?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
                         
                     </select>
                 </div>
-                <div class="form-group">
-                    <select id="fromAccountType" name="fromAccountType" class="form-control" ng-model="formData.fromAccountType" [ngModel]="(formData?.fromAccountType) ?? null" (ngModelChange)="formData.fromAccountType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.accounttype') | translate }}</option><option *ngFor="let fromAccountType of template?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
+                <div class="mb-3">
+                    <select id="fromAccountType" name="fromAccountType" class="form-select" ng-model="formData.fromAccountType" [ngModel]="(formData?.fromAccountType) ?? null" (ngModelChange)="formData.fromAccountType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.accounttype') | translate }}</option><option *ngFor="let fromAccountType of template?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
                         
                     </select>
                 </div>
-                <div class="form-group" [class.ng-hide]="!(formData?.fromAccountType)">
+                <div class="mb-3" [class.ng-hide]="!(formData?.fromAccountType)">
                     <input class="form-control width155px" type="text" placeholder="{{ ('label.input.fromAccountId') | translate }}" ng-model="formData.fromAccountId" [ngModel]="formData?.fromAccountId" (ngModelChange)="formData.fromAccountId = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                     <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" ng-model="date.first" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                     <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" ng-model="date.second" [ngModel]="date?.second" (ngModelChange)="date.second = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
-                <div class="form-group clear">
+                <div class="mb-3 clear">
                     <a (click)="getTransactions(); null" class="btn btn-primary control" [mifosHasPermission]="'READ_STANDINGINSTRUCTION '"><i class="fa fa-search "></i></a>
                 </div>
             </div>
-            <div class="pull-right" [class.ng-hide]="!(!isCollapsed)">
+            <div class="float-end" [class.ng-hide]="!(!isCollapsed)">
                 <button (click)="isCollapsed = !isCollapsed; null" class="btn btn-primary control"><i class="fa fa-chevron-down "></i>&nbsp;&nbsp;{{ ('label.button.parameters') | translate }}
                 </button>
             </div>
@@ -85,7 +85,7 @@
             <p>{{ m.error }}</p>
         </div>
         <div class="modal-footer">
-            <button class="btn btn-default" (click)="m.cancel?.(); null">{{ ('label.button.close') | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel?.(); null">{{ ('label.button.close') | translate }}</button>
         </div>
     </ng-template>
 </div>

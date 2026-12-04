@@ -1,7 +1,7 @@
 <div class="content-container">
         <ul class="breadcrumb">
-            <li><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
-            <li class="active">{{ 'label.anchor.viewtwofactorconfig' | translate }}</li>
+            <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>
+            <li class="active breadcrumb-item">{{ 'label.anchor.viewtwofactorconfig' | translate }}</li>
         </ul>
 <div class="card">
     <div class="content" [class.ng-hide]="disabledTwoFactor">
@@ -10,7 +10,7 @@
         <mifos-tabset [active]="activeTab" (activeChange)="selectTab($event)">
             <ng-container *ngFor="let __kv of (tabs | ngjsEntries)">
                 <ng-template [mifosTab]="'label.heading.' + __kv.key | translate">
-                <a href="#/twofactorconfig/edit/{{ __kv.key }}" class="btn btn-primary pull-right" [mifosHasPermission]="'UPDATE_TWOFACTOR_CONFIGURATION'"><i class="fa fa-plus "></i>{{ 'label.button.edit' | translate }}</a>
+                <a href="#/twofactorconfig/edit/{{ __kv.key }}" class="btn btn-primary float-end" [mifosHasPermission]="'UPDATE_TWOFACTOR_CONFIGURATION'"><i class="fa fa-plus "></i>{{ 'label.button.edit' | translate }}</a>
                 <table class="table">
                     <thead>
                     <tr class="graybg">

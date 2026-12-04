@@ -1,14 +1,14 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/liststandinginstructions/{{ standinginstruction?.fromOffice?.id }}/{{ standinginstruction?.fromClient?.id }}">{{ ('label.heading.liststandinginstruction') | translate }}</a></li>
-        <li class="active">{{ ('label.anchor.standinginstruction') | translate }}>
+        <li class="breadcrumb-item"><a href="#/liststandinginstructions/{{ standinginstruction?.fromOffice?.id }}/{{ standinginstruction?.fromClient?.id }}">{{ ('label.heading.liststandinginstruction') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ ('label.anchor.standinginstruction') | translate }}>
     </li></ul>
     <div class="card">
         <div class="content">
             <div class="toolbar">
                 <h4>{{ ('label.heading.viewstandinginstruction') | translate }}</h4>
             </div>
-            <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true">
+            <form name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true">
                 <fieldset>
                     <div class="">
                         <a title="{{ ('label.button.viewtransactionhistory') | translate }}" [mifosHasPermission]="'READ_ACCOUNTTRANSFER'" href="#/listaccounttransactions/{{ standinginstruction?.id }}">{{ ('label.button.viewtransactionhistory') | translate }}</a>
@@ -128,7 +128,7 @@
                 <tr>
                     <td>&nbsp;</td>
                     <td>
-                        <a id="cancel" class="btn btn-default" (click)="cancel(); null" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'">{{ ('label.button.cancel') | translate }}</a>
+                        <a id="cancel" class="btn btn-outline-secondary" (click)="cancel(); null" [mifosHasPermission]="'READ_STANDINGINSTRUCTION'">{{ ('label.button.cancel') | translate }}</a>
                         <a id="edit" class="btn btn-primary" [mifosHasPermission]="'UPDATE_STANDINGINSTRUCTION'" [class.ng-hide]="!(standinginstruction?.status?.value!='Deleted')" href="#/editstandinginstruction/{{ standinginstruction?.id }}/view">{{ ('label.button.edit') | translate }}</a>
                     </td>
                 </tr>

@@ -15,15 +15,15 @@ import { Employee, EmployeesApi } from './employees.api';
     @let employee = data();
     <div class="content-container">
       <ul class="breadcrumb">
-        <li><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
-        <li><a href="#/employees">{{ 'label.anchor.manageemployees' | translate }}</a></li>
-        <li class="active">{{ employee?.firstname }}&nbsp;&nbsp;{{ employee?.lastname }}</li>
+        <li class="breadcrumb-item"><a href="#/organization">{{ 'label.anchor.organization' | translate }}</a></li>
+        <li class="breadcrumb-item"><a href="#/employees">{{ 'label.anchor.manageemployees' | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ employee?.firstname }}&nbsp;&nbsp;{{ employee?.lastname }}</li>
       </ul>
       <div class="card">
         <div class="content">
           <div class="toolbar">
             <h4>{{ employee?.displayName }}</h4>
-            <div class="pull-right">
+            <div class="float-end">
               <div class="btn-group">
                 <a
                   [attr.href]="'#/editemployee/' + (employee?.id ?? '')"

@@ -1,7 +1,7 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/templates">{{ ('label.anchor.templates') | translate }}</a></li>
-        <li class="active">{{ template?.name }}</li>
+        <li class="breadcrumb-item"><a href="#/templates">{{ ('label.anchor.templates') | translate }}</a></li>
+        <li class="active breadcrumb-item">{{ template?.name }}</li>
     </ul>
     <div class="card">
         <div class="content">
@@ -10,7 +10,7 @@
             <div class="row">
                 <div class="col-md-6"></div>
                 <div class="col-md-6">
-                    <div class="pull-right">
+                    <div class="float-end">
                         <a href="#/edittemplate/{{ template?.id }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_TEMPLATE'"><i class="fa fa-edit "></i>&nbsp;&nbsp;{{ ('label.button.edit') | translate }}</a>
                         <button type="button" class="btn btn-danger" (click)="deleteTemplate()" [mifosHasPermission]="'DELETE_TEMPLATE'"><i class="fa fa-trash-o"></i>&nbsp;&nbsp;{{ ('label.button.delete') | translate }}
                         </button>
@@ -44,7 +44,7 @@
         <div class="modal-body ">
             <mifos-api-validate />
             <br>
-            <button class="btn btn-default" (click)="m.cancel()">{{ ('label.button.cancel') | translate }}</button>
+            <button class="btn btn-outline-secondary" (click)="m.cancel()">{{ ('label.button.cancel') | translate }}</button>
             <button class="btn btn-primary" (click)="m.delete()">{{ ('label.button.confirm') | translate }}</button>
         </div>
     </ng-template>

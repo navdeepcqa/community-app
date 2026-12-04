@@ -46,9 +46,13 @@ export class OffsetPager<T> {
   }
 
   private load(): void {
-    this.fetch(this.currentOffset, this.pageSize).subscribe((items) => {
-      this.currentPageItems = items.pageItems;
-      this.hasNextVar = items.pageItems.length === this.pageSize;
+    this.fetch(this.currentOffset, this.pageSize).subscribe({
+      next: (items) => {
+        this.currentPageItems = items.pageItems;
+        this.hasNextVar = items.pageItems.length === this.pageSize;
+      },
+      // a failed page is reported by the API interceptor, like the legacy paginator's `$resource` call
+      error: () => undefined,
     });
   }
 }

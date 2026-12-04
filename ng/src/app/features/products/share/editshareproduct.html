@@ -228,7 +228,7 @@
 <hr>
 <div class="row mb-3 px-0">
     <div class="col-sm-3">
-        <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
+        <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | fmtFilter:formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
             
         </select>
     </div>
@@ -252,7 +252,7 @@
             <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
             <td>{{ charge?.chargeCalculationType?.value }}</td>
             <td></td>
-            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+            <td>{{ (charge?.amount) | fmtNumber }}</td>
             <td></td>
             <td>{{ charge?.chargeTimeType?.value }}</td>
             <td></td>

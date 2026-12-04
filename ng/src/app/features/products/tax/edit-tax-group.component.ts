@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { TaxApi, TaxGroup, TaxGroupComponentBody, TaxGroupForm } from './tax.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 interface TaxComponentRow {
   id?: number;
@@ -27,10 +30,10 @@ interface TaxComponentRow {
 export class EditTaxGroupComponent implements OnInit {
   readonly taxGroupId = input<string | null>(null);
   private readonly api = inject(TaxApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   data: TaxGroup | null = null;
   taxComponents: TaxComponentRow[] = [];
@@ -63,7 +66,7 @@ export class EditTaxGroupComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     this.formData.taxComponents = this.taxComponents.map((row) => {
       const body: TaxGroupComponentBody = { id: row.id, taxComponentId: row.taxComponentId };
       if (row.new) {
@@ -73,7 +76,7 @@ export class EditTaxGroupComponent implements OnInit {
       }
       return body;
     });
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.api.updateGroup(this.taxGroupId(), this.formData).subscribe((data) => this.nav.go('/viewtaxgroup/' + data.resourceId));
   }
 }

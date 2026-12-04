@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Injectable, OnInit, TemplateRef, inject, input, viewChild } from '@angular/core';
-import { LegacyModalRef, LegacyModalService } from '../../admin-system/legacy-modal';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 import { JournalEntry } from '../accounting.models';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogRef, TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** Route and query parameters of `#/viewtransactions/:transactionId?productName=…&loanId=…`. */
 export type ViewTransactionParams = Partial<
@@ -43,8 +43,8 @@ interface ReverseScope {
 export class ViewTransactionsComponent implements OnInit {
   readonly routeParams = input<ViewTransactionParams | null>(null);
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
-  private readonly modal = inject(LegacyModalService);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly pending = inject(PendingReversal);
   private readonly confirmationTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmationScope }>>('tpl_confirmation');
   private readonly entryTpl = viewChild.required<TemplateRef<{ $implicit: EntryScope }>>('tpl_viewjournalentry');
@@ -104,7 +104,7 @@ export class ViewTransactionsComponent implements OnInit {
         transactionnumber: id.transactionId,
         redirect: () => {
           ref.close('delete');
-          this.nav.go('/viewtransactions/' + id.transactionId);
+          this.nav.navigate('/viewtransactions/' + id.transactionId);
         },
         cancel: () => ref.dismiss('cancel'),
       },
@@ -113,7 +113,7 @@ export class ViewTransactionsComponent implements OnInit {
 
   showTransaction(transaction: JournalEntry): void {
     this.transaction = transaction;
-    const ref: LegacyModalRef = this.modal.open(this.entryTpl(), { $implicit: { transaction, cancel: () => ref.dismiss('cancel') } });
+    const ref: TemplateDialogRef = this.modal.open(this.entryTpl(), { $implicit: { transaction, cancel: () => ref.dismiss('cancel') } });
   }
 
   reverseTransaction(transactionId: string | null | undefined): void {

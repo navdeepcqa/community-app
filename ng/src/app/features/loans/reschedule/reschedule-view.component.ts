@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angu
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { RescheduleRequest, RescheduleRequestView } from '../loans.models';
-import { LegacyFormat, ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/loans/:loanId/viewreschedulerequest/:requestId` (S6-R029). Port of viewreschedulerequest.html + ViewRescheduleRequestController.js. */
 @Component({
@@ -16,8 +17,8 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class RescheduleViewComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
@@ -37,13 +38,13 @@ export class RescheduleViewComponent implements OnInit {
     this.api.reschedule<RescheduleRequestView>({ scheduleId: this.requestId }).subscribe((data) => {
       this.loanRescheduleDetails = data;
       this.loanTermVariationsData = data.loanTermVariationsData;
-      this.rescheduleFromDate = <string>this.fmt.date(new Date(data.rescheduleFromDate as number[] & string), 'dd MMMM yyyy');
-      this.submittedOnDate = <string>this.fmt.date(new Date(data.timeline!.submittedOnDate as number[] & string), 'dd MMMM yyyy');
+      this.rescheduleFromDate = <string>this.fmt.dateOrValue(new Date(data.rescheduleFromDate as number[] & string), 'dd MMMM yyyy');
+      this.submittedOnDate = <string>this.fmt.dateOrValue(new Date(data.timeline!.submittedOnDate as number[] & string), 'dd MMMM yyyy');
       data.emichange = [];
       for (const v of this.loanTermVariationsData ?? []) {
         switch (v.termType.value) {
           case 'dueDate':
-            data.adjustedDueDate = this.fmt.date(v.dateValue, 'dd MMMM yyyy') as string;
+            data.adjustedDueDate = this.fmt.dateOrValue(v.dateValue, 'dd MMMM yyyy') as string;
             this.changeRepaymentDate = true;
             break;
           case 'graceOnPrincipal':
@@ -67,7 +68,7 @@ export class RescheduleViewComponent implements OnInit {
             this.changeFixedPrincipalPercentagePerInstallment = true;
             break;
           case 'emiAmount':
-            data.emichange!.push({ emi: v.decimalValue, instDate: this.fmt.date(v.dateValue, 'dd MMMM yyyy') as string });
+            data.emichange!.push({ emi: v.decimalValue, instDate: this.fmt.dateOrValue(v.dateValue, 'dd MMMM yyyy') as string });
             this.changeEMI = true;
             break;
         }
@@ -76,18 +77,18 @@ export class RescheduleViewComponent implements OnInit {
   }
 
   reject(): void {
-    this.nav.go('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
+    this.nav.navigate('/loans/' + this.loanId + '/rejectreschedulerequest/' + this.requestId);
   }
 
   approve(): void {
-    this.nav.go('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
+    this.nav.navigate('/loans/' + this.loanId + '/approvereschedulerequest/' + this.requestId);
   }
 
   cancel(): void {
-    this.nav.go('/loans/' + this.loanId + '/reschedule/');
+    this.nav.navigate('/loans/' + this.loanId + '/reschedule/');
   }
 
   submit(): void {
-    this.nav.go('/loans/' + this.loanId + '/previewloanrepaymentschedule/' + this.requestId);
+    this.nav.navigate('/loans/' + this.loanId + '/previewloanrepaymentschedule/' + this.requestId);
   }
 }

@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -16,6 +15,7 @@ import { NgTrimDirective } from '../../shared/ng-trim.directive';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { DatatableEntry, buildDatatablesPayload, fieldType, initDatatableModels, updateColumnHeaders, useBlockUi } from './s5-forms';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -57,7 +57,6 @@ const ADDRESS_FIELDS = [
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, NgTrimDirective, 
     FormsModule,
     TranslatePipe,
@@ -629,7 +628,7 @@ export class ClientCreateComponent implements OnInit {
   readonly officeId = input<string | null>(null);
 
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly blockUi = useBlockUi();
 

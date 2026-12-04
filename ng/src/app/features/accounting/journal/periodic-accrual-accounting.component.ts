@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { LegacyFormat, ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/run_periodic_accrual` (S8-R016). Port of `periodic_accrual_accounting.html` + PeriodicAccrualAccountingController. */
 @Component({
@@ -14,8 +15,8 @@ import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 })
 export class PeriodicAccrualAccountingComponent {
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   attempted: Record<string, boolean> = {};
   first: Record<string, never> = {};
   formData: { locale?: string; dateFormat?: string; tillDate?: string | Date } = {};
@@ -23,10 +24,10 @@ export class PeriodicAccrualAccountingComponent {
   restrictDate = new Date();
 
   submit(): void {
-    const reqDate = this.fmt.date(this.accrueTill, this.fmt.df);
-    this.formData.locale = this.fmt.locale;
-    this.formData.dateFormat = this.fmt.df;
+    const reqDate = this.fmt.dateOrValue(this.accrueTill, this.fmt.dateFormat);
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.tillDate = reqDate;
-    this.api.runAccruals(this.formData).subscribe(() => this.nav.go('/accounting'));
+    this.api.runAccruals(this.formData).subscribe(() => this.nav.navigate('/accounting'));
   }
 }

@@ -23,14 +23,14 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr class="pointer-main" *ngFor="let hook of (hooks | ngjsFilter:{displayName:filterText} | ngjsPage:pager.page:HooksPerPage); let $index = index">
+                <tr class="pointer-main" *ngFor="let hook of (hooks | fmtFilter:{displayName:filterText} | fmtPage:pager.page:HooksPerPage); let $index = index">
                     <td class="pointer" (click)="routeTo(hook.id); null">{{ hook?.name }}</td>
                     <td class="pointer" (click)="routeTo(hook.id); null">{{ hook?.displayName }}</td>
                     <td class="pointer" (click)="routeTo(hook.id); null">{{ hook?.isActive }}</td>
                 </tr>
                 </tbody>
             </table>
-            <mifos-pagination [page]="pager.page" [totalItems]="(hooks | ngjsFilter:{displayName:filterText})?.length || 0" [itemsPerPage]="HooksPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+            <mifos-pagination [page]="pager.page" [totalItems]="(hooks | fmtFilter:{displayName:filterText})?.length || 0" [itemsPerPage]="HooksPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
         </div>
     </div>
 </div>

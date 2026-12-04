@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
 import { RolesApi } from './roles.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface PermissionGroup {
   permissions: { code: string }[];
@@ -21,8 +21,8 @@ export class RoleViewComponent implements OnInit {
   /** Route `:id` (`$routeParams.id`). */
   @Input() id?: string;
   private readonly api = inject(RolesApi);
-  private readonly nav = inject(AppNav);
-  private readonly modal = inject(LegacyModalService);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: Record<string, () => void> }>>('tpl_deleterole');
   private readonly disableTpl = viewChild.required<TemplateRef<{ $implicit: Record<string, () => void> }>>('tpl_disablerole');
   private readonly enableTpl = viewChild.required<TemplateRef<{ $implicit: Record<string, () => void> }>>('tpl_enablerole');

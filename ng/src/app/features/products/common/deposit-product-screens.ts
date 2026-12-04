@@ -1,15 +1,17 @@
 import { Directive, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
 import { DepositKind, DepositProductsApi } from './deposit-products.api';
 import { DepositProduct } from './deposit-product.model';
-import { ProductDialogs, ProductNavigation, ProductSearchCriteria } from './product-ui';
+import { ProductDialogs } from './product-ui';
 import { ChartSlab, incentivesForView, optionValue } from '../interest-chart/deposit-chart';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 
 /** Fixed/RecurringDepositProductController.js: name filter remembered under `criteriaKey`, 15 rows per page. */
 @Directive()
 export abstract class DepositProductList implements OnInit {
   private readonly api = inject(DepositProductsApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly criteria = inject(ProductSearchCriteria);
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
 
   protected abstract readonly kind: DepositKind;
   protected abstract readonly criteriaKey: string;
@@ -24,7 +26,7 @@ export abstract class DepositProductList implements OnInit {
   }
 
   onFilter(): void {
-    this.criteria.save(this.criteriaKey, this.filterText);
+    this.criteria.write(this.criteriaKey, this.filterText);
   }
 
   routeTo(id: number): void {
@@ -37,7 +39,7 @@ export abstract class DepositProductList implements OnInit {
 export abstract class DepositProductView implements OnInit {
   readonly productId = input<string | null>(null);
   private readonly api = inject(DepositProductsApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
   private readonly dialogs = inject(ProductDialogs);
 
   @ViewChild('incentive') private incentiveTemplate?: TemplateRef<unknown>;

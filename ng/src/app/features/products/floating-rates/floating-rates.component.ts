@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { FloatingRate, FloatingRatesApi } from './floating-rates.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/floatingrates` (S4-R011), FloatingRatesController.js: name-ordered list with a (not remembered) text filter. */
 @Component({
@@ -13,7 +14,7 @@ import { FloatingRate, FloatingRatesApi } from './floating-rates.api';
 })
 export class FloatingRatesComponent implements OnInit {
   private readonly api = inject(FloatingRatesApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
   floatingrates: FloatingRate[] = [];
   filterText: string | undefined;

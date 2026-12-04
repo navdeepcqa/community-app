@@ -1,7 +1,10 @@
 import { Directive, OnInit, inject, input } from '@angular/core';
 import { LookupApi, SavingsApi } from './savings.api';
-import { LegacyFormat, SavingsNav, run, sameValue } from './savings-shared';
+import { run } from './savings-shared';
 import { SavingsCharge } from './savings.models';
+import { FormatService } from '../../shared/format/format.service';
+import { NavigationService } from '../../core/navigation.service';
+import { sameValue } from '../../shared/forms';
 
 export interface AccountChargeForm {
   chargeId?: number;
@@ -29,8 +32,8 @@ export abstract class AccountChargeFormBase implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
 
   /** The account view to return to, e.g. `/viewsavingaccount/`. */
@@ -80,13 +83,13 @@ export abstract class AccountChargeFormBase implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     if (this.noDueDate !== true) {
       if (this.chargeTimeTypeAnnualOrMonth === true) {
         this.formData.monthDayFormat = 'dd MMMM';
         this.formData.feeOnMonthDay = this.date.due ? this.fmt.date(this.date.due, 'dd MMMM') : '';
       } else {
-        this.formData.dateFormat = this.fmt.df();
+        this.formData.dateFormat = this.fmt.dateFormat;
         this.formData.dueDate = this.date.specificduedate ? this.fmt.date(this.date.specificduedate) : '';
       }
     }

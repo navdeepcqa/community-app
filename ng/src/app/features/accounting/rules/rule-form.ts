@@ -1,8 +1,8 @@
 import { Directive, inject } from '@angular/core';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { optionEq } from '../accounting-imports';
 import { NamedItem } from '../accounting.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** The accounting rule form (`formData` of AccCreateRuleController / AccEditRuleController). */
 export interface RuleForm {
@@ -36,7 +36,7 @@ export interface RuleBody {
 @Directive()
 export abstract class RuleFormScreen {
   protected readonly api = inject(AccountingApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   readonly cmp = optionEq;
   attempted: Record<string, boolean> = {};
 

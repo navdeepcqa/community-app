@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import { NamedOption } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/addcollateral/:id` (S6-R017). Port of addloancollateral.html + AddLoanCollateralController.js. */
 @Component({
@@ -15,9 +17,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanCollateralAddComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
@@ -36,13 +38,13 @@ export class LoanCollateralAddComponent implements OnInit {
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.id);
+    this.nav.navigate('/viewloanaccount/' + this.id);
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale;
+    this.formData.locale = this.fmt.localeCode;
     this.api.loanSave({ resourceType: 'collaterals', loanId: this.id }, this.formData).subscribe((data) => {
-      this.nav.go('/loan/' + data.loanId + '/viewcollateral/' + data.resourceId);
+      this.nav.navigate('/loan/' + data.loanId + '/viewcollateral/' + data.resourceId);
     });
   }
 }

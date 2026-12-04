@@ -25,7 +25,7 @@
 		        </tr>
 		        </thead>
 		        <tbody>
-		        <tr class="pointer-main" *ngFor="let role of ((roles | ngjsOrderBy:'name':reverse) | ngjsFilter:filterText | ngjsPage:pager.page:RolesPerPage); let $index = index">
+		        <tr class="pointer-main" *ngFor="let role of ((roles | fmtOrderBy:'name':reverse) | fmtFilter:filterText | fmtPage:pager.page:RolesPerPage); let $index = index">
 		            <td class="pointer" (click)="routeTo(role.id); null">{{ role?.name }}</td>
 		            <td class="pointer" (click)="routeTo(role.id); null">{{ role?.description }}</td>
 					<td class="pointer" (click)="routeTo(role.id); null">
@@ -36,6 +36,6 @@
 		        </tbody>
 		    </table>
 	    </div>
-        <mifos-pagination [page]="pager.page" [totalItems]="((roles | ngjsOrderBy:'name':reverse) | ngjsFilter:filterText)?.length || 0" [itemsPerPage]="RolesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+        <mifos-pagination [page]="pager.page" [totalItems]="((roles | fmtOrderBy:'name':reverse) | fmtFilter:filterText)?.length || 0" [itemsPerPage]="RolesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
 	</div>
 </div>

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { AccountNumberApi, AccountNumberForm } from './acctnum.api';
 import { PrefixState } from './prefix-options';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/editaccountnumberpreferences/:id` (S3-R040). Port of views/system/editaccountnumberpreferences.html + EditAccountNumberPreferencesController.js. */
 @Component({
@@ -17,7 +17,7 @@ import { PrefixState } from './prefix-options';
 export class AnpEditComponent implements OnInit {
   @Input() id?: string;
   private readonly api = inject(AccountNumberApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   readonly prefix = new PrefixState();
   resourceId: string | undefined;

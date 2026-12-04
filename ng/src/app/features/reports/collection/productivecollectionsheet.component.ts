@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { LocalStorageService } from '../../../core/local-storage.service';
-import { ShellState } from '../../../shell/shell-state.service';
+import { LocaleService } from '../../../core/locale.service';
 import { REPORT_IMPORTS } from '../reports-ui';
 import { LegacyDates, ReportsNavigation, legacyCompare, quiet } from '../reports-common';
 import { CollectionApi, CollectionSheet, MeetingFallCenter, defaultAttendance } from './collection.api';
@@ -93,7 +93,7 @@ export class ProductivecollectionsheetComponent implements OnInit {
   private readonly nav = inject(ReportsNavigation);
   private readonly dates = inject(LegacyDates);
   private readonly storage = inject(LocalStorageService);
-  private readonly shell = inject(ShellState);
+  private readonly locale = inject(LocaleService);
   readonly cmp = legacyCompare;
 
   submitNextShow = true;
@@ -116,7 +116,7 @@ export class ProductivecollectionsheetComponent implements OnInit {
     const staffId = this.staffId();
     const params = {
       locale: this.storage.languageCode(),
-      dateFormat: this.shell.df,
+      dateFormat: this.locale.df,
       meetingDate: this.meetingDate(),
       officeId: this.officeId(),
       staffId: staffId === 'undefined' ? null : staffId,
@@ -146,7 +146,7 @@ export class ProductivecollectionsheetComponent implements OnInit {
     this.centerId = centerId;
     this.calendarId = calendarId;
     this.formData = {
-      dateFormat: this.shell.df,
+      dateFormat: this.locale.df,
       locale: this.storage.languageCode(),
       calendarId,
       transactionDate: this.meetingDate() ?? undefined,
@@ -184,9 +184,9 @@ export class ProductivecollectionsheetComponent implements OnInit {
 
   submit(): void {
     this.formData.calendarId = this.calendarId;
-    this.formData.dateFormat = this.shell.df;
+    this.formData.dateFormat = this.locale.df;
     this.formData.locale = this.storage.languageCode();
-    this.formData.transactionDate = this.dates.format(this.meetingDate(), this.shell.df);
+    this.formData.transactionDate = this.dates.format(this.meetingDate(), this.locale.df);
     this.formData.clientsAttendance = undefined;
     this.formData.bulkDisbursementTransactions = [];
     this.formData.bulkRepaymentTransactions = this.bulkRepaymentTransactions;

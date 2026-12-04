@@ -221,7 +221,7 @@
                     </div>
                     <div class="form-control row mx-0" [class.ng-hide]="!(data?.minBalanceForInterestCalculation)">
                         <div class="col-sm-2"> {{ ('label.heading.minbalanceforinterestcalculation') | translate }}</div>
-                        <div class="col-sm-2">{{ (data?.minBalanceForInterestCalculation) | ngjs:'number' }}</div>
+                        <div class="col-sm-2">{{ (data?.minBalanceForInterestCalculation) | fmtNumber }}</div>
                     </div>
                     <div class="form-control row mx-0" [class.ng-hide]="!(data?.taxGroup)">
                         <div class="col-sm-4">
@@ -254,7 +254,7 @@
                     <hr>
                     <div class="row mb-3">
                         <div class="col-sm-3">
-                            <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | ngjs:'filter':data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
+                            <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | fmtFilter:data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
                                 
                             </select>
                         </div>
@@ -320,7 +320,7 @@
                     <!--<h3><strong>{{datatable.registeredTableName}}</strong></h3>-->
                     <hr />
                     <div *ngFor="let columnHeader of datatable?.columnHeaderData; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="row mb-3">
-                        <label class="col-form-label text-sm-end col-sm-3">{{ (columnHeader?.columnName) | ngjs:'prettifyDataTableColumn' }}
+                        <label class="col-form-label text-sm-end col-sm-3">{{ (columnHeader?.columnName) | prettifyDataTableColumn }}
                             <span [class.ng-hide]="!(!columnHeader?.isColumnNullable)" class="required">*</span>
                         </label>
 
@@ -390,7 +390,7 @@
                         </tr>
                         <tr>
                             <td>{{ ('label.input.submittedon') | translate }}</td>
-                            <td colspan="6">{{ (date?.submittedOnDate) | ngjs:'DateFormat' }}</td>
+                            <td colspan="6">{{ (date?.submittedOnDate) | userDate }}</td>
                         </tr>
                         <tr [class.ng-hide]="!(formData?.fieldOfficerId)">
                             <td>{{ ('label.input.fieldofficer') | translate }}</td>
@@ -518,7 +518,7 @@
                             <td>{{ charge?.amount }}</td>
                             <td>{{ charge?.chargeTimeType?.value }}</td>
                             <td>
-                                {{ (charge?.feeOnMonthDay) | ngjs:'DateFormat' }} {{ (charge?.dueDate) | ngjs:'DateFormat' }}
+                                {{ (charge?.feeOnMonthDay) | userDate }} {{ (charge?.dueDate) | userDate }}
                             </td>
                             <td colspan="2">
                                 {{ charge?.feeInterval }}
@@ -533,11 +533,11 @@
                             </td>
                         </tr>
                         <tr *ngFor="let columnHeader of datatable?.columnHeaderData; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
-                            <td colspan="6">{{ (columnHeader?.columnName) | ngjs:'prettifyDataTableColumn' }}</td>
+                            <td colspan="6">{{ (columnHeader?.columnName) | prettifyDataTableColumn }}</td>
                             <td [class.ng-hide]="fieldType(columnHeader?.columnDisplayType) == 'DATETIME' || fieldType(columnHeader?.columnDisplayType) == 'DATE'">{{ formData?.datatables?.[datatables?.indexOf?.(datatable)]?.data?.[columnHeader?.columnName] }}</td>
-                            <td [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATETIME')">{{ (formData?.datatables?.[datatables?.indexOf?.(datatable)]?.data?.[columnHeader?.columnName]?.date) | ngjs:'DateFormat' }}
+                            <td [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATETIME')">{{ (formData?.datatables?.[datatables?.indexOf?.(datatable)]?.data?.[columnHeader?.columnName]?.date) | userDate }}
                                 {{ formData?.datatables?.[datatables?.indexOf?.(datatable)]?.data?.[columnHeader?.columnName]?.time }}</td>
-                            <td [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATE')">{{ (formData?.datatables?.[datatables?.indexOf?.(datatable)]?.data?.[columnHeader?.columnName]) | ngjs:'DateFormat' }}</td>
+                            <td [class.ng-hide]="!(fieldType(columnHeader?.columnDisplayType) == 'DATE')">{{ (formData?.datatables?.[datatables?.indexOf?.(datatable)]?.data?.[columnHeader?.columnName]) | userDate }}</td>
                         </tr>
                     </tbody></table>
                     <br>

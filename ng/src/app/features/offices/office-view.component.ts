@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { DataTable, DataTableDetails, Office, OfficesApi } from './offices.api';
@@ -176,7 +176,7 @@ export function toDataTableView(data: DataTableDetails): DataTableView {
 export class OfficeViewComponent implements OnInit {
   readonly officeId = input.required<string | number>();
   private readonly api = inject(OfficesApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
 
   readonly office = signal<Office | null>(null);
   readonly dataTables = signal<DataTable[]>([]);
@@ -204,15 +204,15 @@ export class OfficeViewComponent implements OnInit {
 
   deleteAll(name: string, event: Event): void {
     event.preventDefault();
-    this.api.deleteDataTableEntries(name, this.officeId()).subscribe({ next: () => this.bridge.reloadRoute(), error: () => undefined });
+    this.api.deleteDataTableEntries(name, this.officeId()).subscribe({ next: () => this.nav.reload(), error: () => undefined });
   }
 
   viewDataTable(name: string, row: unknown[]): void {
     const id = this.office()?.id;
     if (this.tableView()?.isMultirow) {
-      this.bridge.navigate('/viewdatatableentry/' + name + '/' + id + '/' + row[0]);
+      this.nav.go('/viewdatatableentry/' + name + '/' + id + '/' + row[0]);
     } else {
-      this.bridge.navigate('/viewsingledatatableentry/' + name + '/' + id);
+      this.nav.go('/viewsingledatatableentry/' + name + '/' + id);
     }
   }
 }

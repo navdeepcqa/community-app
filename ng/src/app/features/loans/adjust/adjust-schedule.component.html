@@ -40,7 +40,7 @@
                     <label class="form-label col-sm-3" for="fromDate">{{ 'label.input.fromdate' | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-4">
-                        <select ng-model="adjustmentData.fromDate" mifosNgOptions id="fromDate" name="fromDate" [ngModel]="(m.adjustmentData?.fromDate) ?? null" class="form-select" required (ngModelChange)="m.adjustmentData.fromDate = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.fromDate" mifosNgOptions id="fromDate" name="fromDate" [ngModel]="(m.adjustmentData?.fromDate) ?? null" class="form-select" required (ngModelChange)="m.adjustmentData.fromDate = $event" [compareWith]="sameOption">
                             <option [ngValue]="null">{{ 'label.selectfromdate' | translate }}</option>
                         <option *ngFor="let period of m.periods" [ngValue]="period.dueDate">{{ period?.formattedDueDate }}</option></select>
                     </div>
@@ -53,7 +53,7 @@
                     <label class="form-label col-sm-3">{{ 'label.input.todate' | translate }}</label>
 
                     <div class="col-sm-4">
-                        <select ng-model="adjustmentData.toDate" mifosNgOptions id="toDate" name="toDate" [ngModel]="(m.adjustmentData?.toDate) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.toDate = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.toDate" mifosNgOptions id="toDate" name="toDate" [ngModel]="(m.adjustmentData?.toDate) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.toDate = $event" [compareWith]="sameOption">
                             <option [ngValue]="null">{{ 'label.selecttodate' | translate }}</option>
                         <option *ngFor="let period of m.periods" [ngValue]="period.dueDate">{{ period?.formattedDueDate }}</option></select>
                     </div>
@@ -69,14 +69,14 @@
                     </label>
 
                     <div class="col-sm-2">
-                        <select ng-model="adjustmentData.month" mifosNgOptions id="month" name="month" [ngModel]="(m.adjustmentData?.month) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.month = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.month" mifosNgOptions id="month" name="month" [ngModel]="(m.adjustmentData?.month) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.month = $event" [compareWith]="sameOption">
                         <option *ngFor="let o of months" [ngValue]="o">{{ o }}</option></select>
                     </div>
                     <label class="form-label col-sm-3">{{ 'label.input.dayofmonth' | translate }}
                     </label>
 
                     <div class="col-sm-2">
-                        <select ng-model="adjustmentData.day" mifosNgOptions id="dayofmonth" name="dayofmonth" [ngModel]="(m.adjustmentData?.day) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.day = $event" [compareWith]="ngjsEq">
+                        <select ng-model="adjustmentData.day" mifosNgOptions id="dayofmonth" name="dayofmonth" [ngModel]="(m.adjustmentData?.day) ?? null" class="form-select" (ngModelChange)="m.adjustmentData.day = $event" [compareWith]="sameOption">
                         <option *ngFor="let o of days" [ngValue]="o">{{ o }}</option></select>
                     </div>
                 </div>
@@ -140,7 +140,7 @@
                 <tr *ngFor="let period of loandetails?.repaymentSchedule?.periods; let $index = index; let $first = first; let $last = last">
                     <td scope="row">{{ period?.period }}</td>
                     <td>
-                        <ng-form name="dueDate{{ $index }}">
+                        <ng-form [attr.name]="'dueDate' + $index">
                             <input ng-model="period.dueDate" mifosDatePop id="dueDate" name="dueDate" class="form-control" type="text" [ngModel]="period?.dueDate" (ngModelChange)="period.dueDate = $event" [minDate]="[2000, 1, 1]" [maxDate]="restrictDate" required />
                             <!-- legacy ng-show="visitValidation&&dueDate{{$index}}.dueDate.$error.required": the attribute is interpolated first, so it shows when the row's date is missing after Validate/Save -->
                             <span class="error" [class.ng-hide]="!(visitValidation && !period?.dueDate)">{{ 'label.requirefield' | translate }}</span>
@@ -150,13 +150,13 @@
                         <input ng-model="period.principalDue" id="principalDue" name="principalDue" class="form-control" type="text" [ngModel]="period?.principalDue" (ngModelChange)="period.principalDue = $event" mifosNumberFormat />
 
                     </td>
-                    <td [class.ng-hide]="!(!enablePrincipal)">{{ period?.principalDue | ngjsNumber }}</td>
-                    <td>{{ period?.principalLoanBalanceOutstanding | ngjsNumber }}</td>
-                    <td>{{ period?.interestOriginalDue | ngjsNumber }}</td>
+                    <td [class.ng-hide]="!(!enablePrincipal)">{{ period?.principalDue | fmtNumber }}</td>
+                    <td>{{ period?.principalLoanBalanceOutstanding | fmtNumber }}</td>
+                    <td>{{ period?.interestOriginalDue | fmtNumber }}</td>
                     <td [class.ng-hide]="!(enableInstallment)">
                         <input ng-model="period.totalInstallmentAmountForPeriod" id="totalInstallmentAmountForPeriod" name="totalInstallmentAmountForPeriod" class="form-control" type="text" [ngModel]="period?.totalInstallmentAmountForPeriod" (ngModelChange)="period.totalInstallmentAmountForPeriod = $event" mifosNumberFormat />
                     </td>
-                    <td [class.ng-hide]="!(!enableInstallment)">{{ period?.totalInstallmentAmountForPeriod | ngjsNumber }}</td>
+                    <td [class.ng-hide]="!(!enableInstallment)">{{ period?.totalInstallmentAmountForPeriod | fmtNumber }}</td>
 
                     <td>
                         <div>
@@ -174,10 +174,10 @@
                 <tfoot class="ui-widget-header">
                 <tr>
                     <th colspan="2">{{ 'label.heading.total' | translate }}</th>
-                    <th>{{ loandetails?.repaymentSchedule?.totalPrincipalExpected | ngjsNumber }}</th>
+                    <th>{{ loandetails?.repaymentSchedule?.totalPrincipalExpected | fmtNumber }}</th>
                     <th>&nbsp;</th>
-                    <th>{{ loandetails?.repaymentSchedule?.totalInterestCharged | ngjsNumber }}</th>
-                    <th>{{ loandetails?.repaymentSchedule?.totalOutstanding | ngjsNumber }}</th>
+                    <th>{{ loandetails?.repaymentSchedule?.totalInterestCharged | fmtNumber }}</th>
+                    <th>{{ loandetails?.repaymentSchedule?.totalOutstanding | fmtNumber }}</th>
                 </tr>
                 </tfoot>
             </table>

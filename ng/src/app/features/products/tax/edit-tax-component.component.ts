@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { TaxApi, TaxComponent, TaxComponentForm } from './tax.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/edittaxcomponent/:taxComponentId` (S4-R046), EditTaxComponentController.js: name, percentage and start date. */
 @Component({
@@ -14,8 +16,8 @@ import { TaxApi, TaxComponent, TaxComponentForm } from './tax.api';
 export class EditTaxComponentComponent implements OnInit {
   readonly taxComponentId = input<string | null>(null);
   private readonly api = inject(TaxApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
   attempted: Record<string, boolean> = {};
   taxComponent: TaxComponent | null = null;
@@ -33,9 +35,9 @@ export class EditTaxComponentComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     const reqDate = this.fmt.date(this.start.date);
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.startDate = reqDate;
     this.api
       .updateComponent(this.taxComponentId(), this.formData)

@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { NamedOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { GlAccountOptions, TaxApi, TaxComponentForm, TaxComponentTemplate } from './tax.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/createtaxcomponent` (S4-R043), CreateTaxComponentController.js. */
 @Component({
@@ -14,10 +17,10 @@ import { GlAccountOptions, TaxApi, TaxComponentForm, TaxComponentTemplate } from
 })
 export class CreateTaxComponentComponent implements OnInit {
   private readonly api = inject(TaxApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   data: TaxComponentTemplate | null = null;
   private accounts: GlAccountOptions = {};
@@ -59,9 +62,9 @@ export class CreateTaxComponentComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     const reqDate = this.fmt.date(this.start.date);
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.startDate = reqDate;
     this.api.createComponent(this.formData).subscribe((data) => this.nav.go('/viewtaxcomponent/' + data.resourceId));
   }

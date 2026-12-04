@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { LocalStorageService } from '../../../core/local-storage.service';
-import { ShellState } from '../../../shell/shell-state.service';
+import { LocaleService } from '../../../core/locale.service';
 import { REPORT_IMPORTS } from '../reports-ui';
 import { LegacyDates, ReportsNavigation, legacyCompare, quiet } from '../reports-common';
 import {
@@ -69,7 +69,7 @@ export class CollectionsheetComponent implements OnInit {
   private readonly nav = inject(ReportsNavigation);
   private readonly dates = inject(LegacyDates);
   private readonly storage = inject(LocalStorageService);
-  private readonly shell = inject(ShellState);
+  private readonly locale = inject(LocaleService);
   readonly cmp = legacyCompare;
 
   offices: IdNameItem[] = [];
@@ -118,7 +118,7 @@ export class CollectionsheetComponent implements OnInit {
     // Without office and loan officer the form's required messages show (the button submits the form).
     if (this.officeId && this.loanOfficerId) {
       const officeName = this.offices.find((o) => o.id === this.officeId)?.name;
-      const meetingDate = this.dates.format(this.date.transactionDate, this.shell.df);
+      const meetingDate = this.dates.format(this.date.transactionDate, this.locale.df);
       this.nav.go('/productivesheet/' + this.officeId + '/' + officeName + '/' + meetingDate + '/' + this.loanOfficerId);
     }
   }
@@ -146,7 +146,7 @@ export class CollectionsheetComponent implements OnInit {
 
   private meetingDate(recent: number[] | undefined): void {
     if (recent && !this.date.transactionDate) {
-      this.date.transactionDate = new Date(this.dates.format(recent, this.shell.df));
+      this.date.transactionDate = new Date(this.dates.format(recent, this.locale.df));
     }
   }
 
@@ -190,10 +190,10 @@ export class CollectionsheetComponent implements OnInit {
   }
 
   previewCollectionSheet(): void {
-    this.formData = { dateFormat: this.shell.df, locale: this.storage.languageCode(), calendarId: this.calendarId };
+    this.formData = { dateFormat: this.locale.df, locale: this.storage.languageCode(), calendarId: this.calendarId };
     this.showPaymentDetails = false;
     if (this.date.transactionDate) {
-      this.formData.transactionDate = this.dates.format(this.date.transactionDate, this.shell.df);
+      this.formData.transactionDate = this.dates.format(this.date.transactionDate, this.locale.df);
     }
     const generated = (data: CollectionSheet) => {
       if ((data.groups ?? []).length > 0) {
@@ -286,10 +286,10 @@ export class CollectionsheetComponent implements OnInit {
 
   submit(): void {
     this.formData.calendarId = this.calendarId;
-    this.formData.dateFormat = this.shell.df;
+    this.formData.dateFormat = this.locale.df;
     this.formData.locale = this.storage.languageCode();
     if (this.date.transactionDate) {
-      this.formData.transactionDate = this.dates.format(this.date.transactionDate, this.shell.df);
+      this.formData.transactionDate = this.dates.format(this.date.transactionDate, this.locale.df);
     }
     this.formData.actualDisbursementDate = this.formData.transactionDate;
     for (const group of this.savingsgroups ?? []) {

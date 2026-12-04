@@ -15,7 +15,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let report of ((reports) | ngjs:'orderBy':'report_name':reverse | ngjs:'filter':{report_name:filterText} | ngjs:'filter':filterByReportSubType) | ngjsPage:page:ReportsPerPage; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let report of ((reports) | fmtOrderBy:'report_name':reverse | fmtFilter:{report_name:filterText} | fmtFilter:filterByReportSubType) | fmtPage:page:ReportsPerPage; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(report)">{{ (''+report?.report_name+'') | translate }}</td>
                 <td class="pointer" (click)="routeTo(report)">{{ report?.report_type }}</td>
                 <td class="pointer" (click)="routeTo(report)">{{ report?.report_category }}</td>
@@ -32,6 +32,6 @@
         <div *ngFor="let report of reports; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" [class.ng-hide]="true">
             <input type="hidden" id="locale_name_{{ $index }}" name="locale_name" [attr.value]="(report?.report_name) | translate" ng-model="report.report_locale_name" />
         </div>
-        <mifos-pagination [page]="page" [totalItems]="((reports) | ngjs:'orderBy':'report_name':reverse | ngjs:'filter':{report_name:filterText} | ngjs:'filter':filterByReportSubType)?.length || 0" [itemsPerPage]="ReportsPerPage" (pageChange)="page = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((reports) | fmtOrderBy:'report_name':reverse | fmtFilter:{report_name:filterText} | fmtFilter:filterByReportSubType)?.length || 0" [itemsPerPage]="ReportsPerPage" (pageChange)="page = $event" />
     </div>
 </div>

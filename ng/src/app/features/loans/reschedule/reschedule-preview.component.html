@@ -43,23 +43,23 @@
                         <tbody>
                             <tr *ngFor="let period of data?.periods; let $index = index; let $first = first; let $last = last">
                                 <td>{{ period?.dueDate | dateFormat }}</td>
-                                <td>{{ period?.principalDue | ngjsNumber }}</td>
-                                <td>{{ period?.principalLoanBalanceOutstanding | ngjsNumber }}</td>
-                                <td>{{ period?.interestOriginalDue | ngjsNumber }}</td>
-                                <td>{{ period?.feeChargesDue | ngjsNumber }}</td>
-                                <td>{{ period?.penaltyChargesDue | ngjsNumber }}</td>
-                                <td>{{ period?.totalOutstandingForPeriod | ngjsNumber }}</td>
+                                <td>{{ period?.principalDue | fmtNumber }}</td>
+                                <td>{{ period?.principalLoanBalanceOutstanding | fmtNumber }}</td>
+                                <td>{{ period?.interestOriginalDue | fmtNumber }}</td>
+                                <td>{{ period?.feeChargesDue | fmtNumber }}</td>
+                                <td>{{ period?.penaltyChargesDue | fmtNumber }}</td>
+                                <td>{{ period?.totalOutstandingForPeriod | fmtNumber }}</td>
                             </tr>
                         </tbody>
                         <tfoot class="ui-widget-header">
                             <tr>
                                 <th>{{ 'label.heading.total' | translate }}</th>
-                                <th>{{ data?.totalPrincipalExpected | ngjsNumber }}</th>
+                                <th>{{ data?.totalPrincipalExpected | fmtNumber }}</th>
                                 <th>&nbsp;</th>
-                                <th>{{ data?.totalInterestCharged | ngjsNumber }}</th>
-                                <th>{{ data?.totalFeeChargesCharged | ngjsNumber }}</th>
-                                <th>{{ data?.totalPenaltyChargesCharged | ngjsNumber }}</th>
-                                <th>{{ data?.totalRepaymentExpected | ngjsNumber }}</th>
+                                <th>{{ data?.totalInterestCharged | fmtNumber }}</th>
+                                <th>{{ data?.totalFeeChargesCharged | fmtNumber }}</th>
+                                <th>{{ data?.totalPenaltyChargesCharged | fmtNumber }}</th>
+                                <th>{{ data?.totalRepaymentExpected | fmtNumber }}</th>
                             </tr>
                         </tfoot>
                     </table>

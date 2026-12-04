@@ -27,17 +27,17 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let charge of ((charges) | ngjs:'orderBy':'name' | ngjs:'filter':{name:filterText}) | ngjsPage:page:(ChargesPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let charge of ((charges) | fmtOrderBy:'name' | fmtFilter:{name:filterText}) | fmtPage:page:(ChargesPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(charge.id); null">{{ charge?.name }}</td>
                 <td class="pointer" (click)="routeTo(charge.id); null">{{ (charge?.chargeAppliesTo?.code) | translate }}</td>
                 <td class="pointer" (click)="routeTo(charge.id); null">{{ charge?.penalty }}</td>
                 <td class="pointer" (click)="routeTo(charge.id); null">
-                    <i class="fa fa-stop {{ ('charges.StatusType.active.' + charge?.active) | ngjs:'StatusLookup' }}" ngbTooltip="{{ ('label.tooltip.charges.active.' + charge?.active) | translate }}" placement="right"></i>
+                    <i class="fa fa-stop {{ ('charges.StatusType.active.' + charge?.active) | statusLookup }}" ngbTooltip="{{ ('label.tooltip.charges.active.' + charge?.active) | translate }}" placement="right"></i>
                 </td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="page" [totalItems]="((charges) | ngjs:'orderBy':'name' | ngjs:'filter':{name:filterText})?.length || 0" [itemsPerPage]="ChargesPerPage" (pageChange)="page = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((charges) | fmtOrderBy:'name' | fmtFilter:{name:filterText})?.length || 0" [itemsPerPage]="ChargesPerPage" (pageChange)="page = $event" />
     </div>
     
 </div>

@@ -5,19 +5,22 @@ import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../core/api-config';
+import { AppEvents } from '../core/app-events.service';
+import { BlockUiService } from '../core/block-ui.service';
+import { LocaleService } from '../core/locale.service';
 import { LocalStorageService } from '../core/local-storage.service';
-import { PermissionService } from '../core/permission.service';
-import { DropdownDirective, DropdownToggleDirective } from '../features/savings/legacy-dropdown';
+import { SearchCriteriaService } from '../core/search-criteria.service';
+import { SessionService } from '../core/session.service';
+import { UiConfigService } from '../core/ui-config.service';
+import { DropdownDirective, DropdownToggleDirective } from '../shared/dropdown.directive';
 import { LoginFormComponent, LoginResetPasswordComponent } from '../login/login.components';
 import { EmptyHrefDirective } from '../shared/empty-href.directive';
+import { UppercasePipe } from '../shared/format/format.pipes';
 import { HasPermissionDirective } from '../shared/has-permission.directive';
-import { NgjsPipe } from '../shared/ngjs-pipes';
-import { ShellBridge, ShellScopeFacade } from './shell-bridge';
 import { HELP_PAGES, HELP_REPORT_PATHS, USER_MANUAL } from './shell-help';
 import { ShellIdle } from './shell-idle.service';
-import { Lang, LogoConfig, SearchScope, ShellNotification, UiConfig, UserData } from './shell-models';
+import { Lang, LogoConfig, SearchScope, ShellNotification, UserData } from './shell-models';
 import { ShellNotifications } from './shell-notifications.service';
-import { ShellSessionManager } from './shell-session.service';
 import { SHORTCUTS, shortcutMatches } from './shell-shortcuts';
 import { ShellState } from './shell-state.service';
 
@@ -80,7 +83,7 @@ export function helpPageFor(whereweare: string): string {
     CommonModule,
     FormsModule,
     TranslatePipe,
-    NgjsPipe,
+    UppercasePipe,
     HasPermissionDirective,
     EmptyHrefDirective,
     RouterOutlet,
@@ -94,14 +97,17 @@ export function helpPageFor(whereweare: string): string {
 export class ShellComponent implements OnInit {
   readonly state = inject(ShellState);
   readonly bell = inject(ShellNotifications);
-  private readonly sessions = inject(ShellSessionManager);
+  private readonly sessions = inject(SessionService);
   private readonly idle = inject(ShellIdle);
-  private readonly bridge = inject(ShellBridge);
+  private readonly events = inject(AppEvents);
+  private readonly blockUi = inject(BlockUiService);
+  private readonly locale = inject(LocaleService);
+  private readonly uiConfig = inject(UiConfigService);
+  private readonly searchCriteria = inject(SearchCriteriaService);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly zone = inject(NgZone);
   private readonly storage = inject(LocalStorageService);
-  private readonly permissions = inject(PermissionService);
   private readonly destroyRef = inject(DestroyRef);
 
   /** Hides the start-up loader. */
@@ -116,21 +122,15 @@ export class ShellComponent implements OnInit {
     '<span>Mifos X is designed by the <a href="http://www.openmf.org/">Mifos Initiative</a>.' +
     '<a href="http://mifos.org/resources/community/"> A global community </a> that aims to speed the elimination of poverty by enabling Organizations to more effectively and efficiently deliver responsible financial services to the world’s poor and unbanked </span><br/>' +
     '<span>Sounds interesting?<a href="http://mifos.org/take-action/volunteer/"> Get involved!</a></span>';
-  logo: { folder?: string; favicon?: string; bigLogo?: string; headerLogo?: string; largeLogo?: string } = {};
-  /** Not-yet-rewritten screens read the shell's state as their parent scope (see shell-bridge.ts). */
-  private readonly scope = this.scopeFacade();
-
-  /** `$rootScope.blockUI` (set by apiInterceptor while API requests run). */
+  /** The loading overlay (an API request is running). */
   get blockUI(): boolean {
-    return this.bridge.blockUI();
+    return this.blockUi.active();
   }
 
   ngOnInit(): void {
-    this.bridge.publishScope(this.scope);
+    // MainController.loadSC() at start-up: the remembered list filters (an empty object is stored on first use).
+    this.searchCriteria.load();
     this.destroyRef.onDestroy(() => {
-      if (this.bridge.publishedScope() === this.scope) {
-        this.bridge.publishScope(null);
-      }
       this.idle.unwatch();
       this.bell.stop();
     });
@@ -138,10 +138,6 @@ export class ShellComponent implements OnInit {
     this.loadLogoConfig();
     this.loadUiConfig();
     this.domReady = true;
-    this.bridge.exposeRootHelpers(
-      (p) => this.setPermissions(p),
-      (p) => this.permissions.has(p),
-    );
     this.watchRoute();
     this.idle.onTimeout = () => {
       this.logout();
@@ -192,7 +188,7 @@ export class ShellComponent implements OnInit {
       next: (configs) => {
         for (const c of Object.values(configs ?? {})) {
           if (c.tenantIdentifier != undefined && c.tenantIdentifier == tenant && c.logofoldername) {
-            this.logo = {
+            this.state.logo = {
               folder: c.logofoldername,
               favicon: c.faviconPath,
               bigLogo: c.bigLogoPath,
@@ -206,14 +202,12 @@ export class ShellComponent implements OnInit {
     });
   }
 
-  /** UIConfigService.init: the shell keeps the configuration and caches it for the screens. */
+  /** UIConfigService.init: read once at start-up; the screens get the same copy from UiConfigService. */
   private loadUiConfig(): void {
-    this.http.get<UiConfig>('scripts/config/UIconfig.json').subscribe({
-      next: (data) => {
+    this.uiConfig.load().subscribe((data) => {
+      if (data) {
         this.state.response = data;
-        this.bridge.cacheUiConfig(Promise.resolve(data));
-      },
-      error: () => undefined,
+      }
     });
   }
 
@@ -221,7 +215,7 @@ export class ShellComponent implements OnInit {
 
   setPermissions(permissions: string[]): void {
     this.storage.set('userPermissions', permissions);
-    this.bridge.broadcast('permissionsChanged');
+    this.events.emit('permissionsChanged');
   }
 
   /** `scope.start(session)`: any session object (even `{}`) starts the idle watch. */
@@ -234,14 +228,14 @@ export class ShellComponent implements OnInit {
 
   private listen(): void {
     const offs = [
-      this.bridge.on('UserAuthenticationTwoFactorRequired', (_e, data: UserData) => {
-        if (this.sessions.get(data)) {
+      this.events.on('UserAuthenticationTwoFactorRequired', (data) => {
+        if (this.sessions.start(data as UserData)) {
           this.start(this.state.currentSession);
         }
       }),
-      this.bridge.on('UserAuthenticationSuccessEvent', (_e, data: UserData) => this.zone.run(() => this.onSignedIn(data))),
-      this.bridge.on('UserAuthenticationSuccessEvent', () => this.zone.run(() => this.bell.onSignedIn())),
-      this.bridge.on('eventFired', (_e, data: { notificationStatus?: string | null }) => this.bell.onApiResponse(data?.notificationStatus)),
+      this.events.on('UserAuthenticationSuccessEvent', (data) => this.zone.run(() => this.onSignedIn(data as UserData))),
+      this.events.on('UserAuthenticationSuccessEvent', () => this.zone.run(() => this.bell.onSignedIn())),
+      this.events.on('eventFired', (notificationStatus) => this.bell.onApiResponse(notificationStatus)),
     ];
     this.destroyRef.onDestroy(() => offs.forEach((off) => off()));
   }
@@ -249,7 +243,7 @@ export class ShellComponent implements OnInit {
   private onSignedIn(data: UserData): void {
     this.state.authenticationFailed = false;
     this.state.resetPassword = !!data.shouldRenewPassword;
-    const session = this.sessions.get(data);
+    const session = this.sessions.start(data);
     if (session) {
       this.state.currentSession = session;
       this.start(session);
@@ -263,10 +257,7 @@ export class ShellComponent implements OnInit {
   }
 
   logout(): void {
-    this.bridge.broadcast('OnUserPreLogout');
-    this.state.currentSession = this.sessions.clear();
-    this.state.resetPassword = false;
-    void this.router.navigateByUrl('/', { replaceUrl: true });
+    this.state.logout();
   }
 
   // ----- route activity -----
@@ -296,18 +287,11 @@ export class ShellComponent implements OnInit {
   // ----- language, search, help -----
 
   private initLanguage(): void {
-    const stored = this.storage.get<Lang>('Language');
-    const match = stored && typeof stored === 'object' ? this.state.langs.find((l) => l.code == stored.code) : undefined;
-    this.state.optlang = match ?? this.state.langs[0];
-    this.bridge.setLocale(this.state.optlang.code);
-    this.bridge.useLanguage(this.state.optlang.code);
+    this.locale.initLanguage();
   }
 
   changeLang(lang: Lang): void {
-    this.bridge.useLanguage(lang.code);
-    this.storage.set('Language', lang);
-    this.bridge.setLocale(lang.code);
-    this.state.optlang = lang;
+    this.locale.changeLang(lang);
   }
 
   changeScope(scope: SearchScope): void {
@@ -369,72 +353,5 @@ export class ShellComponent implements OnInit {
     };
     this.zone.runOutsideAngular(() => document.addEventListener('keydown', handler, false));
     this.destroyRef.onDestroy(() => document.removeEventListener('keydown', handler, false));
-  }
-
-  // ----- the scope view for not-yet-rewritten screens -----
-
-  /**
-   * What LegacyScreen/admin-system/S1–S2 screens read from MainController's scope: `searchCriteria`/`saveSC`,
-   * `currentSession`, `df`/`dft`/`dateformat`, `optlang`/`langs`/`changeLang`, `setDf`/`updateDf`, `logout`,
-   * `resetPassword`/`loggedInUserId`, `response`, `search` (with `.query`), `searchScopes`, `activity`, `isActive`.
-   * Live getters over ShellState, so the values are always current.
-   */
-  private scopeFacade(): ShellScopeFacade {
-    const st = this.state;
-    const searchFn = Object.defineProperty(() => this.search(), 'query', {
-      get: () => st.searchQuery,
-      set: (v: string) => (st.searchQuery = v),
-      enumerable: true,
-    });
-    const facade: ShellScopeFacade = {};
-    const live: Record<string, () => unknown> = {
-      activity: () => st.activity,
-      currentSession: () => st.currentSession,
-      dateformat: () => st.dateformat,
-      df: () => st.df,
-      dft: () => st.dft,
-      langs: () => st.langs,
-      leftnav: () => st.leftnav,
-      loggedInUserId: () => st.loggedInUserId,
-      optlang: () => st.optlang,
-      response: () => st.response,
-      searchCriteria: () => st.searchCriteria,
-      searchScopes: () => st.searchScopes,
-      currentScope: () => st.currentScope,
-      resetPassword: () => st.resetPassword,
-      authenticationFailed: () => st.authenticationFailed,
-      version: () => st.version,
-      releasedate: () => st.releasedate,
-      domReady: () => this.domReady,
-      started: () => this.started,
-      // White-label logos (LogoConfig.json): the home page reads the large logo.
-      islogofoldernameconfig: () => !!this.logo.folder,
-      logofoldername: () => this.logo.folder,
-      isFaviconPath: () => !!this.logo.favicon,
-      faviconPath: () => this.logo.favicon,
-      isBigLogoPath: () => !!this.logo.bigLogo,
-      bigLogoPath: () => this.logo.bigLogo,
-      isHeaderLogoPath: () => !!this.logo.headerLogo,
-      headerLogoPath: () => this.logo.headerLogo,
-      isLargeLogoPath: () => !!this.logo.largeLogo,
-      largeLogoPath: () => this.logo.largeLogo,
-    };
-    for (const [name, get] of Object.entries(live)) {
-      Object.defineProperty(facade, name, { get, enumerable: true });
-    }
-    Object.assign(facade, {
-      search: searchFn,
-      saveSC: () => st.saveSC(),
-      loadSC: () => st.loadSC(),
-      setDf: () => st.setDf(),
-      updateDf: (format: string) => st.updateDf(format),
-      isActive: (route: string) => this.isActive(route),
-      changeLang: (lang: Lang) => this.changeLang(lang),
-      changeScope: (scope: SearchScope) => this.changeScope(scope),
-      logout: () => this.logout(),
-      helpf: () => this.helpf(),
-      start: (session: unknown) => this.start(session),
-    });
-    return facade;
   }
 }

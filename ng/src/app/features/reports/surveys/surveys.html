@@ -44,7 +44,7 @@
                 </thead>
 
                 <tbody>
-                    <tr *ngFor="let survey of surveys | ngjs:'filter':searchText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" (click)="routeTo(survey.id)" class="pointer-main">
+                    <tr *ngFor="let survey of surveys | fmtFilter:searchText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" (click)="routeTo(survey.id)" class="pointer-main">
                         <td class="pointer">{{ survey?.key }}</td>
                         <td class="pointer">{{ survey?.name }}</td>
                         <td class="pointer">{{ survey?.description }}</td>

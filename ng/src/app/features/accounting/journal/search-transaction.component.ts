@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { LegacyFormat, ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS, optionEq } from '../accounting-imports';
 import { GlAccount, JournalEntry, NamedItem } from '../accounting.models';
 import { Paginator } from '../paginator';
-import { SearchCriteria, SearchCriteriaStore } from '../search-criteria';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `searchCriteria.journals`: transaction id, GL account, office, manual-only, from, to, loan id, savings id. */
 type JournalCriteria = (string | number | boolean | Date | null | undefined)[];
@@ -23,10 +24,10 @@ export class SearchTransactionComponent implements OnInit {
   readonly loanId = input<string | null>(null);
   readonly savingsId = input<string | null>(null);
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
-  private readonly fmt = inject(LegacyFormat);
-  private readonly criteriaStore = inject(SearchCriteriaStore);
-  private criteria: SearchCriteria = {};
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
+  private readonly criteriaStore = inject(SearchCriteriaService);
+  private criteria: Record<string, unknown> = {};
   readonly cmp = optionEq;
 
   readonly filters = [
@@ -59,10 +60,10 @@ export class SearchTransactionComponent implements OnInit {
     this.api.glAccounts({ manualEntriesAllowed: true, usage: 1, disabled: false }).subscribe((data) => (this.glAccounts = data));
     this.api.offices().subscribe((data) => (this.offices = data));
 
-    this.criteria = this.criteriaStore.load();
+    this.criteria = this.criteriaStore.all();
     if (!this.criteria['journals']) {
       this.criteria['journals'] = [null, null, null, null, null, null];
-      this.criteriaStore.save(this.criteria);
+      this.criteriaStore.save();
     }
     const j = this.journals();
     this.formData.transactionId = j[0] as string | null;
@@ -92,15 +93,15 @@ export class SearchTransactionComponent implements OnInit {
   }
 
   private readonly fetchFunction = (offset: number, limit: number, callback: (page: { pageItems: JournalEntry[] }) => void): void => {
-    const reqFirstDate = this.fmt.date(this.date.first, this.fmt.df);
-    const reqSecondDate = this.fmt.date(this.date.second, this.fmt.df);
+    const reqFirstDate = this.fmt.dateOrValue(this.date.first, this.fmt.dateFormat);
+    const reqSecondDate = this.fmt.dateOrValue(this.date.second, this.fmt.dateFormat);
     const f = this.formData;
     const j = this.journals();
     const params: Record<string, string | number | boolean | Date | null | undefined> = {
       offset,
       limit,
-      locale: this.fmt.locale,
-      dateFormat: this.fmt.df,
+      locale: this.fmt.localeCode,
+      dateFormat: this.fmt.dateFormat,
     };
     if (f.transactionId) {
       params['transactionId'] = f.transactionId;
@@ -134,12 +135,12 @@ export class SearchTransactionComponent implements OnInit {
       params['savingsId'] = f.savingsaccountId;
       j[7] = params['savingsId'];
     } else j[7] = null;
-    this.criteriaStore.save(this.criteria);
+    this.criteriaStore.save();
     this.api.searchJournalEntries(params).subscribe(callback);
   };
 
   routeTo(id: string | undefined): void {
-    this.nav.go('/viewtransactions/' + id);
+    this.nav.navigate('/viewtransactions/' + id);
   }
 
   clearFilters(): void {

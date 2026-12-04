@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { ApplicationCharge, chargeRequests, legacyDate, prepareAccountCharges, prepareAddedCharge } from '../account-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { AccountApplicationForm, ApplicationTemplate, ProductOption, StaffOption } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/editsavingaccount/:id` (S7-R018). Port of `views/savings/edit_saving_account_application.html` + EditSavingAccountController. */
 @Component({
@@ -12,7 +15,6 @@ import { AccountApplicationForm, ApplicationTemplate, ProductOption, StaffOption
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './edit-saving-account-application.html',
 })
@@ -20,8 +22,8 @@ export class EditSavingAccountApplicationComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
   /** The comparator of the legacy `filter:currency.code:strict` (never defined, so a substring match). */
   readonly strict = undefined;
@@ -130,8 +132,8 @@ export class EditSavingAccountApplicationComponent implements OnInit {
   submit(): void {
     const f = this.formData;
     if (f.submittedOnDate) f.submittedOnDate = this.fmt.date(f.submittedOnDate);
-    f.locale = this.fmt.locale();
-    f.dateFormat = this.fmt.df();
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.monthDayFormat = 'dd MMM';
     f.charges = chargeRequests(this.fmt, this.charges, true);
     run(this.api.update({ accountId: this.accountId }, f), (data) => this.nav.go('/viewsavingaccount/' + data.savingsId));

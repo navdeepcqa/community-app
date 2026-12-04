@@ -140,7 +140,7 @@
             <tr>
                 <td colspan="4">
                     <div class="form-inline" [class.ng-hide]="!(formData?.preClosurePenalApplicable)">
-                        <label class="form-label">{{ ('label.checkbox.applypreclosurepenalinterest') | translate }}&nbsp;&nbsp;{{ (formData?.preClosurePenalInterest) | ngjs:'number' }}&nbsp;&nbsp;-&nbsp;&nbsp;On&nbsp;&nbsp;{{ data?.preClosurePenalInterestOnType?.value }}</label>
+                        <label class="form-label">{{ ('label.checkbox.applypreclosurepenalinterest') | translate }}&nbsp;&nbsp;{{ (formData?.preClosurePenalInterest) | fmtNumber }}&nbsp;&nbsp;-&nbsp;&nbsp;On&nbsp;&nbsp;{{ data?.preClosurePenalInterestOnType?.value }}</label>
                     </div>
                 </td>
             </tr>
@@ -199,9 +199,9 @@
         <label [class.ng-hide]="!(data)"><strong>{{ ('label.heading.interestchart') | translate }}</strong></label>
         <table class="width100">
             <tbody><tr>
-                <td class="width50"><label class="form-label">{{ ('label.input.interestratechart.valid.from') | translate }}<span class="required">*</span>: {{ (fromDate?.date) | ngjs:'DateFormat' }}</label>
+                <td class="width50"><label class="form-label">{{ ('label.input.interestratechart.valid.from') | translate }}<span class="required">*</span>: {{ (fromDate?.date) | userDate }}</label>
                 </td>
-                <td class="width50"><label class="form-label">{{ ('label.input.interestratechart.valid.to') | translate }}: {{ (endDate?.date) | ngjs:'DateFormat' }}</label>
+                <td class="width50"><label class="form-label">{{ ('label.input.interestratechart.valid.to') | translate }}: {{ (endDate?.date) | userDate }}</label>
                 </td>
             </tr>
             <tr>
@@ -234,7 +234,7 @@
         </tbody></table>
         <hr />
         <label class="form-label"><strong>{{ ('label.heading.charges') | translate }}</strong></label>
-        <select class="form-select width170px" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (data?.chargeOptions) | ngjs:'filter':data?.currency?.code:strict" [ngValue]="charge?.id">{{ (charge?.name + ',' + charge?.currency?.displaySymbol) }}</option>
+        <select class="form-select width170px" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (data?.chargeOptions) | fmtFilter:data?.currency?.code:strict" [ngValue]="charge?.id">{{ (charge?.name + ',' + charge?.currency?.displaySymbol) }}</option>
             
         </select>
         <a (click)="addCharge(chargeId); null"><i class="fa fa-plus "></i></a>
@@ -298,7 +298,7 @@
                         <td>{{ (incentiveData?.conditionType?.code) | translate }} </td>
                         <td>{{ incentiveData?.attributeValueDesc }} </td>
                         <td>{{ (incentiveData?.incentiveType?.code) | translate }} </td>
-                        <td>{{ (incentiveData?.amount) | ngjs:'number' }}</td>
+                        <td>{{ (incentiveData?.amount) | fmtNumber }}</td>
                     </tr>
                 </tbody></table>
             </div>

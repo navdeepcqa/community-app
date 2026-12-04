@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { RolePicker } from './user-roles';
 import { IdName, Staff, UserForm, UsersApi } from './users.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/edituser/:id` (S3-R012). Port of views/administration/edituser.html + EditUserController.js. */
 @Component({
@@ -18,7 +18,7 @@ export class UserEditComponent implements OnInit {
   /** Route `:id`. */
   @Input() id?: string;
   private readonly api = inject(UsersApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
 
   formData: UserForm = { roles: [] };

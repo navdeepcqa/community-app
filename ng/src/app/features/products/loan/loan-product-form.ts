@@ -2,10 +2,12 @@ import { Directive, inject } from '@angular/core';
 import { ChargesApi } from '../charges/charges.api';
 import { ChargeIncomeRow, FundSourceRow, chargeIds, chargeIncomeMappings, fundSourceMappings, toggleShowOrHide } from '../common/product-accounting';
 import { NamedOption } from '../common/product-http';
-import { ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
 import { LoanProductForm } from './loan-product-form.model';
 import { AttributeOverride, BorrowerCycleVariation, LoanCharge, LoanProduct, LoanRate, Lookup } from './loan-product.model';
 import { LoanProductsApi } from './loan-products.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** Variation lists of the loan product form. */
 type VariationList = 'principalVariationsForBorrowerCycle' | 'interestRateVariationsForBorrowerCycle' | 'numberOfRepaymentVariationsForBorrowerCycle';
@@ -18,10 +20,10 @@ type VariationList = 'principalVariationsForBorrowerCycle' | 'interestRateVariat
 export abstract class LoanProductFormBase {
   protected readonly api = inject(LoanProductsApi);
   protected readonly chargesApi = inject(ChargesApi);
-  protected readonly nav = inject(ProductNavigation);
-  protected readonly fmt = inject(ProductFormat);
+  protected readonly nav = inject(NavigationService);
+  protected readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   readonly restrictDate = new Date();
   /** Day of month 1–28 for the interest recalculation "on day" selects. */
   readonly interestRecalculationOnDayTypeOptions = Array.from({ length: 28 }, (_, i) => i + 1);

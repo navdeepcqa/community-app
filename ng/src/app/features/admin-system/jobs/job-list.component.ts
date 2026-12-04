@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalRef, LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
 import { Job, JobsApi } from './jobs.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogRef, TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ErrorDialog {
   error: string | undefined;
@@ -20,8 +20,8 @@ interface ErrorDialog {
 })
 export class JobListComponent implements OnInit {
   private readonly api = inject(JobsApi);
-  private readonly nav = inject(AppNav);
-  private readonly modal = inject(LegacyModalService);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly errorTpl = viewChild.required<TemplateRef<{ $implicit: ErrorDialog }>>('tpl_errorlog');
   private jobIdArray: number[] = [];
   activeall = false;
@@ -55,7 +55,7 @@ export class JobListComponent implements OnInit {
   errorLog(id: number): void {
     this.id = id;
     const job = [...this.jobs].reverse().find((j) => j.jobId === id);
-    const ref: LegacyModalRef = this.modal.open(this.errorTpl(), {
+    const ref: TemplateDialogRef = this.modal.open(this.errorTpl(), {
       $implicit: { error: job?.lastRunHistory?.jobRunErrorLog, cancel: () => ref.dismiss('close') },
     });
   }

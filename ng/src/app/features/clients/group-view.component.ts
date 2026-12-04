@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, Injector, OnInit, TemplateRef, comp
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { DateFormatPipe, PrettifyDataTableColumnPipe } from '../../shared/pipes';
@@ -14,6 +13,7 @@ import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { DropdownDirective, DropdownToggleDirective, NgNumberPipe } from './s5-ui';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -678,7 +678,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
 export class GroupViewComponent implements OnInit {
   readonly groupId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
 

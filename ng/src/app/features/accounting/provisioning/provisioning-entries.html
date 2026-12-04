@@ -24,9 +24,9 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr *ngFor="let entryObject of (entries?.currentPageItems) | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                <tr *ngFor="let entryObject of (entries?.currentPageItems) | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                     <td>{{ entryObject?.createdUser }}</td>
-                    <td>{{ (entryObject?.createdDate) | ngjs:'DateFormat' }}</td>
+                    <td>{{ (entryObject?.createdDate) | userDate }}</td>
 
                     <td><input type="checkbox" [attr.name]="'name1'" [name]="'name1_' + $index" disabled ng-model="entryObject.journalEntry" [ngModel]="entryObject?.journalEntry" (ngModelChange)="entryObject.journalEntry = $event" />&nbsp;</td>
                     <td>

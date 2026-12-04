@@ -4,7 +4,6 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../../core/api-config';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -21,6 +20,7 @@ import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { DropdownDirective, DropdownToggleDirective, TypeaheadComponent } from './s5-ui';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -408,7 +408,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
 export class CenterViewComponent implements OnInit {
   readonly centerId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly sanitizer = inject(DomSanitizer);
@@ -684,7 +684,7 @@ export class CenterViewComponent implements OnInit {
 })
 export class CenterCreateComponent implements OnInit {
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly eq = eq;
@@ -860,7 +860,7 @@ export class CenterEditComponent implements OnInit {
   readonly centerId = input.required<string>();
   readonly managecode = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly eq = eq;

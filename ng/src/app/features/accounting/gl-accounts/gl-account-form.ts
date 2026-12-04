@@ -1,8 +1,8 @@
 import { Directive, inject } from '@angular/core';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { optionEq } from '../accounting-imports';
 import { GlAccountTemplate, NamedItem } from '../accounting.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** The GL account form (`POST/PUT glaccounts` body). */
 export interface GlAccountForm {
@@ -20,7 +20,7 @@ export interface GlAccountForm {
 @Directive()
 export abstract class GlAccountFormScreen {
   protected readonly api = inject(AccountingApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   readonly cmp = optionEq;
   attempted: Record<string, boolean> = {};
 

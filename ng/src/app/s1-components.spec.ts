@@ -1,3 +1,4 @@
+import { NavigationService } from './core/navigation.service';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -6,7 +7,6 @@ import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ApiErrorStore, mapApiError } from './core/api-errors';
-import { LegacyBridgeService } from './core/legacy-bridge.service';
 import { OfficeTreeComponent, buildOfficeTree } from './features/offices/office-tree.component';
 import { OfficeViewComponent } from './features/offices/office-view.component';
 import { OfficesApi } from './features/offices/offices.api';
@@ -20,19 +20,19 @@ const translate = () => provideTranslateService({ fallbackLang: 'en' });
 
 describe('OfficeViewComponent', () => {
   let ctrl: HttpTestingController;
-  let bridge: LegacyBridgeService;
+  let nav: NavigationService;
 
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem('mifosX.userPermissions', JSON.stringify(['ALL_FUNCTIONS']));
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), translate(), OfficesApi] });
     ctrl = TestBed.inject(HttpTestingController);
-    bridge = TestBed.inject(LegacyBridgeService);
+    nav = TestBed.inject(NavigationService);
   });
 
   it('shows the general tab and a data table tab, and navigates rows', () => {
-    const navigate = vi.spyOn(bridge, 'navigate').mockImplementation(() => undefined);
-    const reload = vi.spyOn(bridge, 'reloadRoute').mockImplementation(() => undefined);
+    const navigate = vi.spyOn(nav, 'go').mockImplementation(() => undefined);
+    const reload = vi.spyOn(nav, 'reload').mockImplementation(() => undefined);
     const fixture = TestBed.createComponent(OfficeViewComponent);
     fixture.componentRef.setInput('officeId', '2');
     fixture.detectChanges();
@@ -178,32 +178,6 @@ describe('shared directives', () => {
     (links[3] as HTMLElement).click(); // page 2
     expect(fixture.componentInstance.page).toBe(2);
     fixture.destroy();
-  });
-});
-
-describe('LegacyBridgeService', () => {
-  it('is a no-op without AngularJS and uses $location/$route/$rootScope when attached', () => {
-    const bridge = TestBed.inject(LegacyBridgeService);
-    expect(bridge.attached).toBe(false);
-    expect(bridge.get('$rootScope')).toBeNull();
-    expect(bridge.on('x', () => undefined)()).toBeUndefined();
-    bridge.broadcast('x');
-    expect(bridge.dateFilter()).toBeNull();
-
-    const rootScope = { $$phase: null, $applyAsync: vi.fn((fn: () => void) => fn()), $broadcast: vi.fn(), $on: vi.fn(() => () => 'off') };
-    const location = { path: vi.fn() };
-    const route = { reload: vi.fn() };
-    const services: Record<string, unknown> = { $rootScope: rootScope, $location: location, $route: route };
-    bridge.attach({ get: (n: string) => services[n] });
-    expect(bridge.attached).toBe(true);
-    bridge.navigate('/offices');
-    expect(location.path).toHaveBeenCalledWith('/offices');
-    bridge.reloadRoute();
-    expect(route.reload).toHaveBeenCalled();
-    bridge.broadcast('evt', 1);
-    expect(rootScope.$broadcast).toHaveBeenCalledWith('evt', 1);
-    expect(bridge.on('evt', () => undefined)()).toBe('off');
-    expect(bridge.scopeOf(document.body)).toBeNull();
   });
 });
 

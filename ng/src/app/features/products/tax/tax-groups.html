@@ -16,7 +16,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let taxgroup of (taxgroups) | ngjs:'orderBy':'name'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let taxgroup of (taxgroups) | fmtOrderBy:'name'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(taxgroup.id); null">{{ taxgroup?.name }}</td>
             </tr>
             </tbody>

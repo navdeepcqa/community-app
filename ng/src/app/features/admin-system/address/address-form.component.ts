@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { AddressFieldFlags, AddressFields } from './address-fields';
 import { AddressApi, AddressForm, AddressTypeParam, CodeOption } from './address.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/address/:id` (S3-R053, add a client address). Port of views/administration/AddressForm.html + AddressFormController.js. */
 @Component({
@@ -18,7 +18,7 @@ export class AddressFormComponent implements OnInit {
   /** Route `:id` (client id). */
   @Input() id?: string;
   private readonly api = inject(AddressApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   readonly fields = new AddressFields();
   formData: AddressForm = {};

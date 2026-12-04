@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { fieldType } from '../account-application';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsHttp, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, SavingsHttp, run } from '../savings-shared';
 import { PaymentType, SavingsCharge, SavingsTransaction, TransactionTemplate } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** The action form (request body); `modelName` picks the date field the action shows. */
 interface SavingsActionForm {
@@ -73,7 +76,6 @@ const SIMPLE: Record<string, [string | undefined, string | undefined, DateField 
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './saving-account-actions.html',
 })
@@ -82,8 +84,8 @@ export class SavingAccountActionsComponent implements OnInit {
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
   private readonly http = inject(SavingsHttp);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
   readonly fieldType = fieldType;
 
@@ -336,7 +338,7 @@ export class SavingAccountActionsComponent implements OnInit {
       const entry = this.entityformData.datatables[cnt];
       entry.registeredTableName = this.datatables[cnt].registeredTableName;
       const params: Params = { datatablename: entry.registeredTableName, entityId: this.p['id'], genericResultSet: 'true' };
-      Object.assign(entry.data, { dateFormat: this.fmt.df(), locale: this.fmt.locale() });
+      Object.assign(entry.data, { dateFormat: this.fmt.dateFormat, locale: this.fmt.localeCode });
       const url = '/datatables/:datatablename/:entityId/:resourceId';
       const request = this.submitStatus[cnt] == 'save' ? this.http.post(url, params, entry.data) : this.http.put(url, params, entry.data);
       request.subscribe({
@@ -359,8 +361,8 @@ export class SavingAccountActionsComponent implements OnInit {
     const toAccount = (data: { savingsId?: number }) => this.nav.go('/viewsavingaccount/' + data.savingsId);
     const action = this.action;
     if (action != 'undoapproval') {
-      f.locale = this.fmt.locale();
-      f.dateFormat = this.fmt.df();
+      f.locale = this.fmt.localeCode;
+      f.dateFormat = this.fmt.dateFormat;
     }
     if (action == 'deposit' || action == 'withdrawal' || action == 'modifytransaction' || action == 'postInterestAsOn') {
       const params: Params = { command: action };

@@ -24,16 +24,16 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let loanproduct of ((loanproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText) | ngjsPage:page:(LoanProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let loanproduct of ((loanproducts) | fmtOrderBy:'name' | fmtFilter:filterText) | fmtPage:page:(LoanProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(loanproduct.id); null">{{ loanproduct?.name }}</td>
                 <td class="pointer" (click)="routeTo(loanproduct.id); null">{{ loanproduct?.shortName }}</td>
-                <td class="pointer" (click)="routeTo(loanproduct.id); null">{{ (loanproduct?.closeDate) | ngjs:'DateFormat' }}</td>
+                <td class="pointer" (click)="routeTo(loanproduct.id); null">{{ (loanproduct?.closeDate) | userDate }}</td>
                 <td class="pointer" (click)="routeTo(loanproduct.id); null">
-                    <i class="fa fa-stop {{ (loanproduct?.status) | ngjs:'StatusLookup' }}" ngbTooltip="{{ ('label.tooltip.' + loanproduct?.status) | translate }}" placement="right"></i>
+                    <i class="fa fa-stop {{ (loanproduct?.status) | statusLookup }}" ngbTooltip="{{ ('label.tooltip.' + loanproduct?.status) | translate }}" placement="right"></i>
                 </td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="page" [totalItems]="((loanproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText)?.length || 0" [itemsPerPage]="LoanProductsPerPage" (pageChange)="page = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((loanproducts) | fmtOrderBy:'name' | fmtFilter:filterText)?.length || 0" [itemsPerPage]="LoanProductsPerPage" (pageChange)="page = $event" />
     </div>
 </div>

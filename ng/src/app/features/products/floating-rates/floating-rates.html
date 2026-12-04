@@ -23,7 +23,7 @@
         </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let floatingrate of (floatingrates) | ngjs:'orderBy':'name' | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+        <tr *ngFor="let floatingrate of (floatingrates) | fmtOrderBy:'name' | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
             <td class="pointer" (click)="routeTo(floatingrate.id); null">{{ floatingrate?.name }}</td>
             <td class="pointer" (click)="routeTo(floatingrate.id); null">{{ floatingrate?.createdBy }}</td>
             <td class="pointer" (click)="routeTo(floatingrate.id); null">{{ floatingrate?.isBaseLendingRate }}</td>

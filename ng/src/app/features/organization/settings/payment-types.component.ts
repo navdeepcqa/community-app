@@ -3,7 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
@@ -98,7 +98,7 @@ export class PaymentTypeListComponent implements OnInit {
   private readonly api = inject(SettingsApi);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly paymentTypes = signal<PaymentType[]>([]);
 
   ngOnInit(): void {
@@ -106,12 +106,12 @@ export class PaymentTypeListComponent implements OnInit {
   }
 
   showEdit(id: number): void {
-    this.bridge.navigate('/editPaymentType/' + id);
+    this.nav.go('/editPaymentType/' + id);
   }
 
   deletePaymentType(id: number): void {
     openConfirm(this.modals, 'label.heading.delete', () => this.api.deletePaymentType(id), false, this.injector).then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }
@@ -204,7 +204,7 @@ export class PaymentTypeListComponent implements OnInit {
 export class PaymentTypeEditComponent implements OnInit {
   readonly paymentTypeId = input<string | number | null>(null);
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly attempted = signal(false);
   readonly isEdit = computed(() => this.paymentTypeId() !== null && this.paymentTypeId() !== undefined && this.paymentTypeId() !== '');
 
@@ -241,6 +241,6 @@ export class PaymentTypeEditComponent implements OnInit {
     const request = this.isEdit()
       ? this.api.updatePaymentType(this.paymentTypeId()!, body)
       : this.api.createPaymentType(body);
-    request.subscribe({ next: () => this.bridge.navigate('/viewpaymenttype/'), error: () => undefined });
+    request.subscribe({ next: () => this.nav.go('/viewpaymenttype/'), error: () => undefined });
   }
 }

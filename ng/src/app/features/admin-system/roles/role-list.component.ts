@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { autofocus, injectFilterMemory } from '../support/shell-context';
 import { Role, RolesApi } from './roles.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { autofocus } from '../../../shared/forms';
+import { injectFilterMemory } from '../../../core/search-criteria.service';
 
 /** Route `#/admin/roles` (S3-R002). Port of views/administration/roles.html + RoleController.js. */
 @Component({
@@ -15,7 +16,7 @@ import { Role, RolesApi } from './roles.api';
 })
 export class RoleListComponent implements OnInit {
   private readonly api = inject(RolesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly memory = injectFilterMemory('rolesFilterText');
   roles: Role[] = [];

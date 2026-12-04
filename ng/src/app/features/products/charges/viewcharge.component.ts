@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
 import { EnumOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductDialogs, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS, ProductDialogs } from '../common/product-ui';
 import { Charge, ChargesApi, withoutSecondOption } from './charges.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/viewcharge/:id` (S4-R008), ViewChargeController.js: details, restart frequency name and the delete dialog. */
 @Component({
@@ -15,7 +16,7 @@ import { Charge, ChargesApi, withoutSecondOption } from './charges.api';
 export class ViewchargeComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(ChargesApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
   private readonly dialogs = inject(ProductDialogs);
 
   @ViewChild('deletech') private deleteTemplate?: TemplateRef<unknown>;

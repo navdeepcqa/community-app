@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CommandResult, Id, apiUrl, seg } from './product-http';
+import { Id, seg } from './product-http';
 import { InterestChart } from '../interest-chart/deposit-chart';
+import { CommandResult, apiPath } from '../../../core/api-url';
 
 /** `fixeddepositproducts` or `recurringdepositproducts`. */
 export type DepositKind = 'fixeddepositproducts' | 'recurringdepositproducts';
@@ -16,35 +17,35 @@ export class DepositProductsApi {
   private readonly http = inject(HttpClient);
 
   getAll<T>(kind: DepositKind): Observable<T[]> {
-    return this.http.get<T[]>(apiUrl('/' + kind));
+    return this.http.get<T[]>(apiPath('/' + kind));
   }
 
   get<T>(kind: DepositKind, id: Id, template = false): Observable<T> {
-    return this.http.get<T>(apiUrl('/' + kind + seg(id), template ? { template: 'true' } : {}));
+    return this.http.get<T>(apiPath('/' + kind + seg(id), template ? { template: 'true' } : {}));
   }
 
   template<T>(kind: DepositKind): Observable<T> {
-    return this.http.get<T>(apiUrl('/' + kind + '/template'));
+    return this.http.get<T>(apiPath('/' + kind + '/template'));
   }
 
   create(kind: DepositKind, body: object): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/' + kind), body);
+    return this.http.post<CommandResult>(apiPath('/' + kind), body);
   }
 
   update(kind: DepositKind, id: Id, body: object): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/' + kind + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/' + kind + seg(id)), body);
   }
 
   charts(productId: Id): Observable<InterestChart[]> {
-    return this.http.get<InterestChart[]>(apiUrl('/interestratecharts', { productId }));
+    return this.http.get<InterestChart[]>(apiPath('/interestratecharts', { productId }));
   }
 
   chart(chartId: Id, productId: Id): Observable<InterestChart> {
-    return this.http.get<InterestChart>(apiUrl('/interestratecharts' + seg(chartId), { productId, template: true, associations: 'chartSlabs' }));
+    return this.http.get<InterestChart>(apiPath('/interestratecharts' + seg(chartId), { productId, template: true, associations: 'chartSlabs' }));
   }
 
   chartTemplate(): Observable<InterestChart> {
-    return this.http.get<InterestChart>(apiUrl('/interestratecharts/template'));
+    return this.http.get<InterestChart>(apiPath('/interestratecharts/template'));
   }
 }
 

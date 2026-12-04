@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { SavingsApi } from '../savings.api';
-import { SavingsDialogs, SavingsNav, run } from '../savings-shared';
+import { SavingsDialogs, run } from '../savings-shared';
 import { SavingsCharge } from '../savings.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /**
  * `#/savings/:savingId/viewcharge/:id` (S7-R014). Port of `views/savings/viewsavingscharge.html` + ViewSavingChargeController:
@@ -14,7 +15,6 @@ import { SavingsCharge } from '../savings.models';
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './viewsavingscharge.html',
 })
@@ -23,7 +23,7 @@ export class ViewsavingschargeComponent implements OnInit {
   @ViewChild('deleteChargeDialog') private deleteChargeDialog?: TemplateRef<unknown>;
 
   private readonly api = inject(SavingsApi);
-  private readonly nav = inject(SavingsNav);
+  private readonly nav = inject(NavigationService);
   private readonly dialogs = inject(SavingsDialogs);
 
   savingId = '';

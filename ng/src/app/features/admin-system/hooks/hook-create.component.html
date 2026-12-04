@@ -56,7 +56,7 @@
                     <div class="col-sm-3">
                         <select ng-model="ugdTemplate" [ngModel]="(ugdTemplate) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="ugdTemplate = $event" [compareWith]="sameOption"><option *ngIf="ugdUnknown()" [ngValue]="ugdTemplate" legacyUnknown></option>
                             <option style="display:none" value="">{{ 'label.selectugdtemplate' | translate }}</option>
-                        <option *ngFor="let ugdTemplate of ugdTemplates | ngjsFilter:filterText" [ngValue]="ugdTemplate">{{ ugdTemplate?.name }}</option></select>
+                        <option *ngFor="let ugdTemplate of ugdTemplates | fmtFilter:filterText" [ngValue]="ugdTemplate">{{ ugdTemplate?.name }}</option></select>
                     </div>
                     </div>
 

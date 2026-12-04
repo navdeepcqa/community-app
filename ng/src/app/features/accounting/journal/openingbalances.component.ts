@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { LegacyFormat, ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS, optionEq } from '../accounting-imports';
 import { AccountingClosure, CurrencyOption, NamedItem, OpeningBalanceGl, OpeningBalances } from '../accounting.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 type Entry = { glAccountId?: number; amount?: number | string };
 
@@ -17,8 +18,8 @@ type Entry = { glAccountId?: number; amount?: number | string };
 })
 export class OpeningbalancesComponent implements OnInit {
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = optionEq;
   attempted: Record<string, boolean> = {};
 
@@ -54,9 +55,9 @@ export class OpeningbalancesComponent implements OnInit {
 
   submit(): void {
     const f = this.formData;
-    f.locale = this.fmt.locale;
-    f.dateFormat = this.fmt.df;
-    f.transactionDate = this.fmt.date(this.first.date, this.fmt.df);
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
+    f.transactionDate = this.fmt.dateOrValue(this.first.date, this.fmt.dateFormat);
     f.currencyCode = this.formData.currencyCode;
     f.credits = [];
     f.debits = [];
@@ -76,7 +77,7 @@ export class OpeningbalancesComponent implements OnInit {
     }
     if (noErrors) {
       this.errorDetails = undefined;
-      this.api.createJournalEntry({ command: 'defineOpeningBalance' }, f).subscribe((data) => this.nav.go('/viewtransactions/' + data.transactionId));
+      this.api.createJournalEntry({ command: 'defineOpeningBalance' }, f).subscribe((data) => this.nav.navigate('/viewtransactions/' + data.transactionId));
     }
   }
 

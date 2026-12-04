@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
-import { UserPrefs, injectLegacyDate, sameOption } from '../support/shell-context';
 import { EntityMapping, EntityMappingType, Mappable, MappingApi, MappingForm } from './mapping.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { FormatService, injectDateFormatter } from '../../../shared/format/format.service';
+import { sameOption } from '../../../shared/forms';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -23,10 +24,10 @@ export class EntityMappingComponent implements OnInit {
   /** read by the template; never set by the legacy controller (renders empty, as on the baseline) */
   filterText: string | undefined;
   private readonly api = inject(MappingApi);
-  private readonly nav = inject(AppNav);
-  private readonly prefs = inject(UserPrefs);
-  private readonly date = injectLegacyDate();
-  private readonly modal = inject(LegacyModalService);
+  private readonly nav = inject(NavigationService);
+  private readonly prefs = inject(FormatService);
+  private readonly date = injectDateFormatter();
+  private readonly modal = inject(TemplateDialogService);
   readonly sameOption = sameOption;
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletemap');
   entityMappings: EntityMappingType[] = [];
@@ -136,10 +137,10 @@ export class EntityMappingComponent implements OnInit {
       this.editFormData.fromId = this.entityMap[0].fromId;
       this.editFormData.toId = this.entityMap[0].toId;
       if (this.entityMap[0].startDate) {
-        this.editFormData.startDate = new Date(this.date(this.entityMap[0].startDate, this.prefs.df));
+        this.editFormData.startDate = new Date(this.date(this.entityMap[0].startDate, this.prefs.dateFormat));
       }
       if (this.entityMap[0].endDate) {
-        this.editFormData.endDate = new Date(this.date(this.entityMap[0].endDate, this.prefs.df));
+        this.editFormData.endDate = new Date(this.date(this.entityMap[0].endDate, this.prefs.dateFormat));
       }
     });
     this.fetchRelatedData(this.relId);
@@ -160,10 +161,10 @@ export class EntityMappingComponent implements OnInit {
 
   submit(id: number): void {
     this.relId = id;
-    const startDate = this.date(this.addFormData.startDate, this.prefs.df);
-    const endDate = this.date(this.addFormData.endDate, this.prefs.df);
+    const startDate = this.date(this.addFormData.startDate, this.prefs.dateFormat);
+    const endDate = this.date(this.addFormData.endDate, this.prefs.dateFormat);
     this.addFormData.locale = this.prefs.localeCode;
-    this.addFormData.dateFormat = this.prefs.df;
+    this.addFormData.dateFormat = this.prefs.dateFormat;
     this.addFormData.startDate = startDate;
     this.addFormData.endDate = endDate;
     this.api.create(this.relId, this.addFormData).subscribe(() => this.showFilteredData());
@@ -171,10 +172,10 @@ export class EntityMappingComponent implements OnInit {
 
   submitEdit(editId: number | undefined): void {
     this.editMap = editId;
-    const startDate = this.date(this.editFormData.startDate, this.prefs.df);
-    const endDate = this.date(this.editFormData.endDate, this.prefs.df);
+    const startDate = this.date(this.editFormData.startDate, this.prefs.dateFormat);
+    const endDate = this.date(this.editFormData.endDate, this.prefs.dateFormat);
     this.editFormData.locale = this.prefs.localeCode;
-    this.editFormData.dateFormat = this.prefs.df;
+    this.editFormData.dateFormat = this.prefs.dateFormat;
     this.editFormData.startDate = startDate;
     this.editFormData.endDate = endDate;
     this.api.update(this.editMap, this.editFormData).subscribe(() => this.showFilteredData());

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { AppUser, UsersApi } from './users.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/users/` (S3-R009). Port of views/administration/userslist.html + UserListController.js. */
 @Component({
@@ -14,7 +14,7 @@ import { AppUser, UsersApi } from './users.api';
 })
 export class UserListComponent implements OnInit {
   private readonly api = inject(UsersApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   users: AppUser[] = [];
   filterText = '';
   reverse = false;

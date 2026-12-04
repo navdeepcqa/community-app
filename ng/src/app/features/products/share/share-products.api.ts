@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CommandResult, Id, QueryValue, apiUrl, seg } from '../common/product-http';
+import { Id, seg } from '../common/product-http';
 import { ShareProduct, ShareProductForm, ShareProductTemplate } from './share-product.model';
+import { CommandResult, QueryValue, apiPath } from '../../../core/api-url';
 
 export interface ShareProductPage {
   totalFilteredRecords?: number;
@@ -38,35 +39,35 @@ export class ShareProductsApi {
   private readonly http = inject(HttpClient);
 
   getAll(): Observable<ShareProductPage> {
-    return this.http.get<ShareProductPage>(apiUrl('/products/share'));
+    return this.http.get<ShareProductPage>(apiPath('/products/share'));
   }
 
   get(id: Id, template = false): Observable<ShareProduct> {
-    return this.http.get<ShareProduct>(apiUrl('/products/share' + seg(id), template ? { template: 'true' } : {}));
+    return this.http.get<ShareProduct>(apiPath('/products/share' + seg(id), template ? { template: 'true' } : {}));
   }
 
   template(): Observable<ShareProductTemplate> {
-    return this.http.get<ShareProductTemplate>(apiUrl('/products/share/template'));
+    return this.http.get<ShareProductTemplate>(apiPath('/products/share/template'));
   }
 
   create(body: ShareProductForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/products/share'), body);
+    return this.http.post<CommandResult>(apiPath('/products/share'), body);
   }
 
   update(id: Id, body: ShareProductForm): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/products/share' + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/products/share' + seg(id)), body);
   }
 
   dividends(productId: Id, dividendId: Id, params: Record<string, QueryValue>): Observable<DividendPage> {
-    return this.http.get<DividendPage>(apiUrl('/shareproduct' + seg(productId) + '/dividend' + seg(dividendId), params));
+    return this.http.get<DividendPage>(apiPath('/shareproduct' + seg(productId) + '/dividend' + seg(dividendId), params));
   }
 
   createDividend(productId: Id, body: DividendForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/shareproduct' + seg(productId) + '/dividend'), body);
+    return this.http.post<CommandResult>(apiPath('/shareproduct' + seg(productId) + '/dividend'), body);
   }
 
   approveDividend(productId: Id, dividendId: Id): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/shareproduct' + seg(productId) + '/dividend' + seg(dividendId), { command: 'approve' }), null);
+    return this.http.put<CommandResult>(apiPath('/shareproduct' + seg(productId) + '/dividend' + seg(dividendId), { command: 'approve' }), null);
   }
 }
 

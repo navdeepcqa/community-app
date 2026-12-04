@@ -1,16 +1,14 @@
-import { ChangeDetectionStrategy, Component, ElementRef, NO_ERRORS_SCHEMA, Injector, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AppNav } from '../admin-system/support/app-nav';
-import { NgjsDatePipe } from '../../shared/ngjs-pipes';
+import { formatDate } from '../../shared/format/date-format';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { useLegacyFormat } from '../organization/org-shared';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
@@ -18,6 +16,9 @@ import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -86,7 +87,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
 export class ClientDocumentAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly documenttypes = signal<any[]>([]);
   readonly attempted = signal(false);
@@ -183,7 +184,7 @@ export class ClientDocumentAddComponent implements OnInit {
 export class ClientIdentifierAddComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly eq = eq;
   readonly statusTypes = [
     { id: 1, label: 'Active' },
@@ -269,7 +270,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly resourceId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   formData: any = {};
   private file: File | null = null;
@@ -305,7 +306,7 @@ export class ClientIdentifierDocumentComponent implements OnInit {
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent],
+  imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, PlainElementsDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -366,12 +367,11 @@ export class ClientIdentifierDocumentComponent implements OnInit {
       </div>
     </div>
   `,
-  schemas: [NO_ERRORS_SCHEMA],
 })
 export class ClientSurveyComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly storage = inject(LocalStorageService);
   readonly surveys = signal<any[]>([]);
   /**
@@ -557,7 +557,7 @@ export class ClientCollateralEditComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly collateralId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isEdit = computed(() => !!this.collateralId());
@@ -725,8 +725,7 @@ export class ClientCollateralViewComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly collateralId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
-  private readonly datePipe = new NgjsDatePipe();
+  private readonly nav = inject(NavigationService);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   readonly collateral = signal<any>(null);
@@ -752,7 +751,7 @@ export class ClientCollateralViewComponent implements OnInit {
     if (!value) {
       return '';
     }
-    return this.datePipe.transform(value);
+    return formatDate(value) as string;
   }
 
   openDelete(): void {
@@ -901,7 +900,7 @@ export class FamilyMemberEditComponent implements OnInit {
   readonly clientId = input.required<string>();
   readonly familyMemberId = input<string | null>(null);
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly eq = eq;
   readonly isEdit = computed(() => !!this.familyMemberId());

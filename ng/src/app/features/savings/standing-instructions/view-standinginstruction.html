@@ -98,16 +98,16 @@
                  </tr>
                  <tr>
                     <td>{{ ('label.input.amount') | translate }}</td>
-                    <td>{{ (standinginstruction?.amount) | ngjs:'number' }}</td>
+                    <td>{{ (standinginstruction?.amount) | fmtNumber }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.validfrom') | translate }}</td> 
-                    <td>{{ (standinginstruction?.validFrom) | ngjs:'DateFormat' }}</td>
+                    <td>{{ (standinginstruction?.validFrom) | userDate }}</td>
                     </tr><tr>
                     </tr>
                     <tr><td>{{ ('label.heading.validtill') | translate }}</td>
 
-                    <td>{{ (standinginstruction?.validTill) | ngjs:'DateFormat' }}</td>
+                    <td>{{ (standinginstruction?.validTill) | userDate }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.recurrencetype') | translate }}</td>
@@ -123,7 +123,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.recurrenceonmonthday') | translate }}</td>
-                    <td>{{ (standinginstruction?.recurrenceOnMonthDay) | ngjs:'DayMonthFormat' }}</td>
+                    <td>{{ (standinginstruction?.recurrenceOnMonthDay) | dayMonth }}</td>
                 </tr>
                 <tr>
                     <td>&nbsp;</td>

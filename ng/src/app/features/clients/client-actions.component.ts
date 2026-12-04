@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { API_VERSION_PATH } from '../../core/api-config';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { DatePopDirective } from '../../shared/date-pop.directive';
@@ -17,6 +16,7 @@ import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.direc
 import { S5Api, toParams } from './s5.api';
 import { quiet } from './s5-shared';
 import { fieldType, updateColumnHeaders } from './s5-forms';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -397,7 +397,7 @@ export class ClientActionsComponent implements OnInit {
   readonly staffId = input<string | null>(null);
 
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;
@@ -641,7 +641,7 @@ export class ClientActionsComponent implements OnInit {
 export class ClientTransferComponent implements OnInit {
   readonly clientId = input.required<string>();
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   // eslint-disable-next-line eqeqeq
   readonly eq = (a: unknown, b: unknown): boolean => a == b;

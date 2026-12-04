@@ -3,13 +3,15 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { forkJoin } from 'rxjs';
 import { ApiService } from '../../core/api.service';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
+import { formatDate } from '../../shared/format/date-format';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { DatePopDirective } from '../../shared/date-pop.directive';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PaginationComponent } from '../../shared/pagination.component';
-import { AngularNumberPipe, DateFormatPipe, formatFineractDate } from '../../shared/pipes';
+import { FormatNumberPipe } from '../../shared/format/format.pipes';
+import { DateFormatPipe, formatFineractDate } from '../../shared/pipes';
 import { ActiveModal, CollapseDirective, ModalService, TabDirective, TabsetComponent, TypeaheadDirective } from '../../shared/ui-bootstrap';
 import { PermissionService } from '../../core/permission.service';
 import { matchesFilter } from '../offices/office-list.component';
@@ -138,7 +140,7 @@ export class TaskApproveClientComponent {
     HasPermissionDirective,
     PaginationComponent,
     DateFormatPipe,
-    AngularNumberPipe,
+    FormatNumberPipe,
     TabsetComponent,
     TabDirective,
     CollapseDirective,
@@ -148,7 +150,7 @@ export class TaskApproveClientComponent {
 })
 export class TasksComponent implements OnInit, OnDestroy {
   private readonly api = inject(ApiService);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly storage = inject(LocalStorageService);
   private readonly modals = inject(ModalService);
   private readonly env = inject(EnvironmentInjector);
@@ -270,9 +272,7 @@ export class TasksComponent implements OnInit, OnDestroy {
 
   search(): void {
     this.isCollapsed.set(true);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const dateFilter = this.bridge.dateFilter() as any;
-    const fmt = (v: Date | string | null) => (dateFilter ? dateFilter(v, 'yyyy-MM-dd') : formatFineractDate(v, 'yyyy-MM-dd', null));
+    const fmt = (v: Date | string | null) => formatDate(v, 'yyyy-MM-dd');
     const params: Row = {};
     if (this.formData['action']) params['actionName'] = this.formData['action'];
     if (this.formData['entity']) params['entityName'] = this.formData['entity'];
@@ -338,11 +338,11 @@ export class TasksComponent implements OnInit, OnDestroy {
   }
 
   routeTo(id: unknown): void {
-    this.bridge.navigate('viewcheckerinbox/' + id);
+    this.nav.go('viewcheckerinbox/' + id);
   }
 
   routeToClient(id: unknown): void {
-    this.bridge.navigate('viewclient/' + id);
+    this.nav.go('viewclient/' + id);
   }
 
   // ---- client approval
@@ -354,7 +354,7 @@ export class TasksComponent implements OnInit, OnDestroy {
         d.onApprove = (act) => {
           const df = this.storage.dateFormat();
           const activate = {
-            activationDate: act instanceof Date ? formatFineractDate(act, df, this.bridge.dateFilter()) : act,
+            activationDate: act instanceof Date ? formatFineractDate(act, df) : act,
             dateFormat: df,
             locale: this.storage.languageCode(),
           };
@@ -362,7 +362,7 @@ export class TasksComponent implements OnInit, OnDestroy {
           const requests = batchRequests(ids, (id) => 'clients/' + id + '?command=activate', activate);
           this.api.post<Row[]>('batches', requests).subscribe({
             next: (data) => {
-              if (data.length >= ids.length) this.bridge.reloadRoute();
+              if (data.length >= ids.length) this.nav.reload();
             },
             error: () => undefined,
           });
@@ -376,7 +376,7 @@ export class TasksComponent implements OnInit, OnDestroy {
 
   // ---- loan approval / disbursal / reschedule (formData shared like the baseline)
   private bulkLoanCommand(map: Record<string, boolean>, url: (id: string) => string, dateKey: string): void {
-    this.formData[dateKey] = formatFineractDate(new Date(), this.storage.dateFormat(), this.bridge.dateFilter());
+    this.formData[dateKey] = formatFineractDate(new Date(), this.storage.dateFormat());
     this.formData['dateFormat'] = this.storage.dateFormat();
     this.formData['locale'] = this.storage.languageCode();
     const ids = selectedIds(map);
@@ -400,7 +400,7 @@ export class TasksComponent implements OnInit, OnDestroy {
   approveLoan(): void {
     this.confirm('label.heading.approve', 'label.button.confirm', 'label.button.cancel', (modal) => {
       this.bulkLoanCommand(this.loanTemplate, (id) => 'loans/' + id + '?command=approve', 'approvedOnDate');
-      this.bridge.reloadRoute();
+      this.nav.reload();
       modal.close('approve');
     });
   }
@@ -408,7 +408,7 @@ export class TasksComponent implements OnInit, OnDestroy {
   disburseLoan(): void {
     this.confirm('label.heading.rescheduleloan', 'label.button.confirm', 'label.button.cancel', (modal) => {
       this.bulkLoanCommand(this.loanDisbursalTemplate, (id) => 'loans/' + id + '?command=disburse', 'actualDisbursementDate');
-      this.bridge.reloadRoute();
+      this.nav.reload();
       modal.close('disburse');
     });
   }
@@ -416,7 +416,7 @@ export class TasksComponent implements OnInit, OnDestroy {
   approveBulkLoanReschedule(): void {
     this.confirm('label.heading.rescheduleloan', 'label.button.confirm', 'label.button.cancel', (modal) => {
       this.bulkLoanCommand(this.rescheduleChecks, (id) => 'rescheduleloans/' + id + '?command=approve', 'approvedOnDate');
-      this.bridge.reloadRoute();
+      this.nav.reload();
       modal.close('approveLoanReschedule');
     });
   }

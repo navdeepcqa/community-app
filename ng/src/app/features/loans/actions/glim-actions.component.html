@@ -266,7 +266,7 @@
                         <label class="col-form-label text-sm-end col-sm-2" for="paymentTypeId">{{ 'label.input.paymenttype' | translate }}</label>
 
                         <div class="col-sm-3">
-                            <select ng-model="formData.paymentTypeId" mifosNgOptions id="paymentTypeId" [ngModel]="(formData?.paymentTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.paymentTypeId = $event" [compareWith]="ngjsEq"><option *ngFor="let paymentType of paymentTypes" [ngValue]="paymentType.id">{{ paymentType?.name }}</option></select>
+                            <select ng-model="formData.paymentTypeId" mifosNgOptions id="paymentTypeId" [ngModel]="(formData?.paymentTypeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.paymentTypeId = $event" [compareWith]="sameOption"><option *ngFor="let paymentType of paymentTypes" [ngValue]="paymentType.id">{{ paymentType?.name }}</option></select>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -379,7 +379,7 @@
                 <label class="col-form-label text-sm-end col-sm-2" for="note">{{ 'label.input.installment' | translate }}</label>
 
                 <div class="col-sm-3">
-                    <select ng-model="formData.installmentNumber" mifosNgOptions id="installmentNumber" [ngModel]="(formData?.installmentNumber) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.installmentNumber = $event" [compareWith]="ngjsEq"><option *ngFor="let installmentCharge of installmentCharges" [ngValue]="installmentCharge.installmentNumber">{{ installmentCharge?.installmentNumber }}</option></select>
+                    <select ng-model="formData.installmentNumber" mifosNgOptions id="installmentNumber" [ngModel]="(formData?.installmentNumber) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.installmentNumber = $event" [compareWith]="sameOption"><option *ngFor="let installmentCharge of installmentCharges" [ngValue]="installmentCharge.installmentNumber">{{ installmentCharge?.installmentNumber }}</option></select>
                 </div>
             </div>
             <div class="row mb-3 px-0" [class.ng-hide]="!(paymentDatefield)">

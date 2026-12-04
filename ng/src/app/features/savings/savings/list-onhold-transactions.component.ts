@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { SavingsApi } from '../savings.api';
-import { LegacyFormat, Page, Paginator } from '../savings-shared';
+import { Page, Paginator } from '../savings-shared';
 import { OnHoldTransaction } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
 
 /**
  * `#/viewonholdtransactions/:savingsId/:fromPath/:fromPathId` (S7-R015) and
@@ -15,14 +16,13 @@ import { OnHoldTransaction } from '../savings.models';
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './list-onhold-transactions.html',
 })
 export class ListOnholdTransactionsComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly fmt = inject(FormatService);
 
   fromPath = '';
   fromPathId = '';
@@ -36,8 +36,8 @@ export class ListOnholdTransactionsComponent implements OnInit {
       const params = {
         offset,
         limit,
-        locale: this.fmt.locale(),
-        dateFormat: this.fmt.df(),
+        locale: this.fmt.localeCode,
+        dateFormat: this.fmt.dateFormat,
         guarantorFundingId: p['fundingId'],
         savingsId: p['savingsId'],
       };

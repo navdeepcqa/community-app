@@ -38,7 +38,7 @@
         <tbody>
         <tr *ngFor="let accountClosure of accountClosures; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
             <td class="pointer" (click)="routeTo(accountClosure.id); null">{{ accountClosure?.officeName }}</td>
-            <td class="pointer" (click)="routeTo(accountClosure.id); null">{{ (accountClosure?.closingDate) | ngjs:'DateFormat' }}</td>
+            <td class="pointer" (click)="routeTo(accountClosure.id); null">{{ (accountClosure?.closingDate) | userDate }}</td>
             <td class="pointer" (click)="routeTo(accountClosure.id); null">{{ accountClosure?.comments }}</td>
             <td class="pointer" (click)="routeTo(accountClosure.id); null">{{ accountClosure?.createdByUsername }}</td>
         </tr>

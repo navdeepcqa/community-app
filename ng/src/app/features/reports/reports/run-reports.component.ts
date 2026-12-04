@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { currentApiConfig } from '../../../core/api-config';
 import { LocalStorageService } from '../../../core/local-storage.service';
-import { ShellState } from '../../../shell/shell-state.service';
+import { LocaleService } from '../../../core/locale.service';
 import { REPORT_IMPORTS } from '../reports-ui';
 import { LegacyDates, legacyCompare, quiet } from '../reports-common';
 import { ColumnHeader, PentahoParameter, ReportsApi, ResultSet } from './reports.api';
@@ -80,7 +80,7 @@ export class RunReportsComponent implements OnInit {
   readonly reportId = input<string | null>(null);
   private readonly api = inject(ReportsApi);
   private readonly dates = inject(LegacyDates);
-  private readonly shell = inject(ShellState);
+  private readonly locale = inject(LocaleService);
   private readonly storage = inject(LocalStorageService);
 
   readonly cmp = legacyCompare;
@@ -299,7 +299,7 @@ export class RunReportsComponent implements OnInit {
           '?output-type=' + encodeURIComponent(String(this.formData['outputType'])) +
           '&tenantIdentifier=' + currentApiConfig().tenantId +
           '&locale=' + this.storage.languageCode() +
-          '&dateFormat=' + this.shell.df;
+          '&dateFormat=' + this.locale.df;
         const inQuery = this.buildReportParams();
         if (inQuery > '') url += '&' + inQuery;
         this.api.pentaho(url).subscribe({

@@ -25,7 +25,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let collateral of ((collaterals) | ngjs:'orderBy':'name') | ngjsPage:page:$any(CollateralsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let collateral of ((collaterals) | fmtOrderBy:'name') | fmtPage:page:$any(CollateralsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(collateral.id); null">{{ (collateral?.name) | translate }}</td>
                 <td class="pointer" (click)="routeTo(collateral.id); null">{{ (collateral?.quality) | translate }}</td>
                 <td class="pointer" (click)="routeTo(collateral.id); null">{{ collateral?.basePrice }}</td>
@@ -34,7 +34,7 @@
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="page" [totalItems]="((collaterals) | ngjs:'orderBy':'name')?.length || 0" [itemsPerPage]="$any(CollateralsPerPage)" (pageChange)="page = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((collaterals) | fmtOrderBy:'name')?.length || 0" [itemsPerPage]="$any(CollateralsPerPage)" (pageChange)="page = $event" />
     </div>
     
 </div>

@@ -39,13 +39,13 @@
                     <input id="taxComponents[{{ $index }}].startDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="taxcomponent.date" [ngModel]="taxcomponent?.date" (ngModelChange)="taxcomponent.date = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="col-sm-3" [class.ng-hide]="taxcomponent?.new">
-                    {{ (taxcomponent?.date) | ngjs:'DateFormat' }}
+                    {{ (taxcomponent?.date) | userDate }}
                 </div>
                 <div class="col-sm-3" [class.ng-hide]="!(taxcomponent?.canModify)">
                     <input id="taxComponents[{{ $index }}].endDate" sort type="text" mifosDatePop class="form-control" min="minDate" max="restrictDate" ng-model="taxcomponent.endDate" [ngModel]="taxcomponent?.endDate" (ngModelChange)="taxcomponent.endDate = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="col-sm-3" [class.ng-hide]="taxcomponent?.canModify">
-                    {{ (taxcomponent?.endDate) | ngjs:'DateFormat' }}
+                    {{ (taxcomponent?.endDate) | userDate }}
                 </div>
                 <div class="col-sm-2" [class.ng-hide]="!(taxcomponent?.new)"><a (click)="deleteTaxComponent($index); null"><i class="fa fa-times-circle fa-2x"></i></a></div>
             </div>

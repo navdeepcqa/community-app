@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { SavingsApi, SharesApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { PurchasedShares, SavingsCharge, ShareAccount } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 interface ShareActionForm {
   approvedDate?: Date | string;
@@ -40,7 +42,6 @@ const APPLIED = (s: PurchasedShares) => s.status?.code == 'purchasedSharesStatus
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './shareaccountactions.html',
 })
@@ -48,8 +49,8 @@ export class ShareaccountactionsComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SharesApi);
   private readonly savings = inject(SavingsApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
   readonly restrictDate = new Date();
   attempted: Record<string, boolean> = {};
@@ -178,8 +179,8 @@ export class ShareaccountactionsComponent implements OnInit {
     const chargeParams = { accountId: this.p['id'], resourceType: 'charges', chargeId: this.p['chargeId'] };
     const toSavings = (data: { savingsId?: number }) => this.nav.go('/viewsavingaccount/' + data.savingsId);
     if (this.action != 'undoapproval') {
-      f.locale = this.fmt.locale();
-      f.dateFormat = this.fmt.df();
+      f.locale = this.fmt.localeCode;
+      f.dateFormat = this.fmt.dateFormat;
     }
     if (this.action == 'editsavingcharge') {
       if (f.feeOnMonthDayFullDate) {

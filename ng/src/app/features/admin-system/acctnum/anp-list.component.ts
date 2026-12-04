@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { injectFilterMemory } from '../support/shell-context';
 import { AccountNumberApi, AccountNumberFormat } from './acctnum.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { injectFilterMemory } from '../../../core/search-criteria.service';
 
 /** Route `#/accountnumberpreferences` (S3-R037). Port of views/system/accountnumberpreferences.html + AccountNumberPreferencesController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { AccountNumberApi, AccountNumberFormat } from './acctnum.api';
 })
 export class AnpListComponent implements OnInit {
   private readonly api = inject(AccountNumberApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly memory = injectFilterMemory('anp');
   preferences: AccountNumberFormat[] = [];
   filterText = '';

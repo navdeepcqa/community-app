@@ -8,8 +8,11 @@ import { addChartRow, chargeRequests, chartRequest, fieldType, handleDatatables,
 import { HoldSavingsAccountComponent } from './savings/hold-savings-account.component';
 import { AssignsavingsofficerComponent } from './savings/assignsavingsofficer.component';
 import { DepositApi, LookupApi, SavingsApi, SharesApi, TransfersApi } from './savings.api';
-import { LegacyFormat, Paginator, bodyDefaults, resourceUrl, sameValue, serializeQuery } from './savings-shared';
+import { Paginator, bodyDefaults, resourceUrl } from './savings-shared';
 import { formValue } from './savings.models';
+import { FormatService } from '../../shared/format/format.service';
+import { sameValue } from '../../shared/forms';
+import { serializeQuery } from '../../core/api-url';
 
 const API = '/fineract-provider/api/v1';
 
@@ -138,14 +141,14 @@ describe('S11 savings: API services send the legacy requests', () => {
     expect(c.formData.toSavingsOfficerId).toBe(6);
     c.submit();
     const req = http.expectOne(API + '/savingsaccounts?command=assignSavingsOfficer');
-    const fmt = TestBed.inject(LegacyFormat);
-    expect(req.request.body).toEqual({ toSavingsOfficerId: 6, locale: fmt.locale(), dateFormat: fmt.df(), fromSavingsOfficerId: 4 });
+    const fmt = TestBed.inject(FormatService);
+    expect(req.request.body).toEqual({ toSavingsOfficerId: 6, locale: fmt.localeCode, dateFormat: fmt.dateFormat, fromSavingsOfficerId: 4 });
     req.flush({});
   });
 });
 
 describe('S11 savings: application helpers', () => {
-  const fmt = { date: (v: unknown, f?: string) => (v ? 'D(' + String(v) + (f ? ',' + f : '') + ')' : v), df: () => 'dd MMMM yyyy', locale: () => 'en' } as unknown as LegacyFormat;
+  const fmt = { date: (v: unknown, f?: string) => (v ? 'D(' + String(v) + (f ? ',' + f : '') + ')' : v), dateFormat: 'dd MMMM yyyy', localeCode: 'en' } as unknown as FormatService;
 
   it('charge requests by charge time (weekly fees only where the legacy form handled them)', () => {
     const charges = [

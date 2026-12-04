@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { Page } from '../support/offset-pager';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { Page } from '../../../shared/offset-pager';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 /** One audited command (`/audits/:id`, also the maker-checker inbox entries). */
 export interface AuditEntry {
@@ -54,7 +55,7 @@ export interface AuditSearch {
 /** `/audits` and `/makercheckers` (legacy `auditResource`, `checkerInboxResource`). */
 @Injectable({ providedIn: 'root' })
 export class AuditApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   searchTemplate(): QuietObservable<AuditSearchTemplate> {
     return this.http.get<AuditSearchTemplate>(['audits', 'searchtemplate']);

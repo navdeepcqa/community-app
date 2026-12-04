@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Directive, ElementRef, OnInit, effect, inject, input, output } from '@angular/core';
+import { Directive, OnInit, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
@@ -12,14 +12,15 @@ import { LateValidateDirective } from '../../shared/late-validate.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
-import { NgjsEntriesPipe, NgjsPagePipe, NgjsPipe } from '../../shared/ngjs-pipes';
+import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe } from '../../shared/pipes';
 import { SelectUnknownDirective } from '../../shared/select-unknown.directive';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { CollapseDirective } from '../../shared/ui-bootstrap';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { AccTreeviewComponent } from './acc-treeview.component';
+import { AutofocusDirective } from '../../shared/autofocus.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /**
  * `ng-init="row.x = expr"` on an element inside an `ng-repeat` row (the frequent-posting debit/credit selects): runs
@@ -35,21 +36,6 @@ export class InitDirective implements OnInit {
   }
 }
 
-/** Port of directives/AutofocusDirective.js (`ng-autofocus="expr"`): focuses the element when the value becomes true. */
-@Directive({ selector: '[mifosAutofocus]', standalone: true })
-export class AutofocusDirective {
-  readonly mifosAutofocus = input<unknown>(false);
-  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  constructor() {
-    effect(() => {
-      if (this.mifosAutofocus() === true) {
-        setTimeout(() => this.el.nativeElement.focus());
-      }
-    });
-  }
-}
-
 /**
  * Everything the accounting templates use: Angular common/forms, translations, the shared Bootstrap 3 / AngularJS
  * look-alike directives (select option values, ng-options and plain-select unknown options, Chosen, date picker,
@@ -60,9 +46,7 @@ export const ACCOUNTING_IMPORTS = [
   CommonModule,
   FormsModule,
   TranslatePipe,
-  NgjsPipe,
-  NgjsEntriesPipe,
-  NgjsPagePipe,
+  ...FORMAT_PIPES,
   DateFormatPipe,
   ApiValidateComponent,
   FormValidateComponent,

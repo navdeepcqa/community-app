@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, si
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
@@ -189,7 +189,7 @@ export class EmployeeEditComponent implements OnInit {
 
   private readonly api = inject(EmployeesApi);
   private readonly lookups = inject(OrgLookupsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
 
   readonly today = new Date();
@@ -261,7 +261,7 @@ export class EmployeeEditComponent implements OnInit {
     });
     const request = this.isEdit() ? this.api.update(this.staffId()!, body) : this.api.create(body);
     request.subscribe({
-      next: (data) => this.bridge.navigate('/viewemployee/' + data.resourceId),
+      next: (data) => this.nav.go('/viewemployee/' + data.resourceId),
       error: () => undefined,
     });
   }

@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { MixProduct, ProductMix, ProductMixApi } from './product-mix.api';
 import { moveProducts, restrictedIds } from './product-mix-lists';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/addproductmix` (S4-R041), AddProductMixController.js. */
 @Component({
@@ -14,9 +16,9 @@ import { moveProducts, restrictedIds } from './product-mix-lists';
 })
 export class AddproductmixComponent implements OnInit {
   private readonly api = inject(ProductMixApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   formData: { productId?: number } = {};
   products: { id: number; name?: string }[] | undefined = [];

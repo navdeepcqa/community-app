@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
-import { UserPrefs, injectLegacyDate, sameOption } from '../support/shell-context';
 import { dropKeyColumns, entryDestination, fieldType, prepareEntryBody } from './datatable-entry';
 import { DatatableValue, DatatablesApi, EntryRef, ResultColumn } from './datatables.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { FormatService, injectDateFormatter } from '../../../shared/format/format.service';
+import { sameOption } from '../../../shared/forms';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface ConfirmDialog {
   delete(): void;
@@ -30,11 +31,11 @@ export class DatatableEntryViewComponent implements OnInit {
   @Input() resourceId?: string;
   @Input() mode?: string;
   private readonly api = inject(DatatablesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
-  private readonly prefs = inject(UserPrefs);
-  private readonly modal = inject(LegacyModalService);
-  private readonly date = injectLegacyDate();
+  private readonly prefs = inject(FormatService);
+  private readonly modal = inject(TemplateDialogService);
+  private readonly date = injectDateFormatter();
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: ConfirmDialog }>>('tpl_deletedatatable');
   readonly fieldType = fieldType;
 
@@ -91,7 +92,7 @@ export class DatatableEntryViewComponent implements OnInit {
       } else if (col.columnDisplayType == 'DATETIME') {
         this.formDat[col.columnName] = {};
         if (col.value != null) {
-          this.formDat[col.columnName] = { date: this.date(new Date(col.value), this.prefs.df), time: new Date(col.value) };
+          this.formDat[col.columnName] = { date: this.date(new Date(col.value), this.prefs.dateFormat), time: new Date(col.value) };
         }
       } else {
         this.formData[col.columnName] = col.value;

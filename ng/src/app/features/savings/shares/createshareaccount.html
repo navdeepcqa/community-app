@@ -206,7 +206,7 @@
                     <hr>
                     <div class="row mb-3">
                         <div class="col-sm-3">
-                            <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | ngjs:'filter':data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
+                            <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (chargeOptions) | fmtFilter:data?.currency?.code:strict" [ngValue]="charge?.id">{{ charge?.name }}</option>
                                 
                             </select>
                         </div>
@@ -272,7 +272,7 @@
                         </tr>
                         <tr>
                             <td>{{ ('label.input.submittedon') | translate }}</td>
-                            <td colspan="6">{{ (formData?.submittedDate) | ngjs:'DateFormat' }}</td>
+                            <td colspan="6">{{ (formData?.submittedDate) | userDate }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.input.externalid') | translate }}</td>
@@ -325,7 +325,7 @@
                         </tr>
                         <tr>
                             <td>{{ ('label.input.applicationdate') | translate }}</td>
-                            <td colspan="6">{{ (formData?.applicationDate) | ngjs:'DateFormat' }}</td>
+                            <td colspan="6">{{ (formData?.applicationDate) | userDate }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.input.allowdividendsforinactiveclients') | translate }}</td>

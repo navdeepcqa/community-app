@@ -1,7 +1,9 @@
 import { Directive, OnInit, TemplateRef, ViewChild, inject, input } from '@angular/core';
-import { ProductDialogs, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { ProductDialogs } from '../common/product-ui';
 import { MixProduct, ProductMix, ProductMixApi } from './product-mix.api';
 import { moveProducts, restrictedIds } from './product-mix-lists';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /**
  * ViewProductMixController.js, which served both `#/viewproductmix/:id` and `#/editproductmix/:id`: the product mix,
@@ -11,12 +13,12 @@ import { moveProducts, restrictedIds } from './product-mix-lists';
 export abstract class ProductMixDetail implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(ProductMixApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
   private readonly dialogs = inject(ProductDialogs);
 
   @ViewChild('deleteproductmix') private deleteTemplate?: TemplateRef<unknown>;
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   productmix: ProductMix | null = null;
   allowedProducts: MixProduct[] = [];
   restrictedProducts: MixProduct[] = [];

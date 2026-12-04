@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export interface CodeOption {
   id: number;
@@ -52,7 +53,7 @@ export type AddressTypeParam = number | string | object | undefined;
  */
 @Injectable({ providedIn: 'root' })
 export class AddressApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   template(): QuietObservable<AddressTemplate> {
     return this.http.get<AddressTemplate>(['client', 'addresses', 'template']);

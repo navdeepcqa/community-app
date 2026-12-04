@@ -114,7 +114,7 @@
 	                <!-- http://www.anujgakhar.com/2013/06/15/duplicates-in-a-repeater-are-not-allowed-in-angularjs/ -->
 	                <tr *ngFor="let row of reportData?.data; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" id="{{ $index }}" (click)="highlight($index)">
 						<td *ngFor="let col of row?.row; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
-							<span [class.ng-hide]="!(isDecimal($index))">{{ (col) | ngjs:'FormatNumber':decimalsChoice }}</span>
+							<span [class.ng-hide]="!(isDecimal($index))">{{ (col) | formatAmount:decimalsChoice }}</span>
 							<span [class.ng-hide]="isDecimal($index)">{{ col }}</span>
 						</td>
 	                </tr>

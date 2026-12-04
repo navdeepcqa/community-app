@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
 import { Code, CodesApi } from '../codes/codes.api';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { ColumnForm, DatatableForm, DatatablesApi } from './datatables.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/createdatatable` (S3-R016). Port of views/system/createdatatable.html + CreateDataTableController.js. */
 @Component({
@@ -17,7 +17,7 @@ import { ColumnForm, DatatableForm, DatatablesApi } from './datatables.api';
 export class DatatableCreateComponent implements OnInit {
   private readonly api = inject(DatatablesApi);
   private readonly codesApi = inject(CodesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   columns: ColumnForm[] = [];
   columnnameerror = false;

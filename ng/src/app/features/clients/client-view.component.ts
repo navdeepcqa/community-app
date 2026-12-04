@@ -1,10 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, NO_ERRORS_SCHEMA, OnDestroy, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnDestroy, OnInit, TemplateRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { currentApiConfig } from '../../core/api-config';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
@@ -18,6 +17,7 @@ import { quiet } from './s5-shared';
 import { ngOrderBy } from './s5-shared';
 import { DropdownDirective, DropdownToggleDirective, NgNumberPipe, useTabPersistence } from './s5-ui';
 import { legacyModalOptions } from '../../shared/legacy-modal';
+import { NavigationService } from '../../core/navigation.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -121,7 +121,6 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, 
     FormsModule,
     NgTemplateOutlet,
@@ -1299,7 +1298,7 @@ export class ClientViewComponent implements OnInit, OnDestroy {
   readonly clientId = input.required<string>();
 
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
   private readonly tabs = useTabPersistence('clientTabset');

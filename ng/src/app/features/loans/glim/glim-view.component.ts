@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angu
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { FineractDate, GlimChildLoan, GlimGroupAccount, LoanAccount, LoanButtons } from '../loans.models';
-import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/viewglimaccount/:groupId/:id/:glimId` (S6-R007). Port of viewglimaccount.html + ViewGLIMAccountController.js. */
 @Component({
@@ -16,7 +16,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class GlimViewComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   @Input() groupId?: string;
   /** Parent loan account number. */
   @Input() id?: string;
@@ -72,24 +72,24 @@ export class GlimViewComponent implements OnInit {
   }
 
   routeToLoan(id: number | string): void {
-    this.nav.go('/viewloanaccount/' + id);
+    this.nav.navigate('/viewloanaccount/' + id);
   }
 
   clickEvent(eventName: string | undefined, accountId: number | string | undefined): void {
     eventName = eventName || '';
-    const glim = (action: string) => this.nav.go('/glimloanaccount/' + this.id + '/' + action + '/' + accountId + '/' + this.groupId);
+    const glim = (action: string) => this.nav.navigate('/glimloanaccount/' + this.id + '/' + action + '/' + accountId + '/' + this.groupId);
     switch (eventName) {
       case 'addloancharge':
-        this.nav.go('/addloancharge/' + accountId);
+        this.nav.navigate('/addloancharge/' + accountId);
         return;
       case 'addcollateral':
-        this.nav.go('/addcollateral/' + accountId);
+        this.nav.navigate('/addcollateral/' + accountId);
         return;
       case 'assignloanofficer':
-        this.nav.go('/assignloanofficer/' + accountId);
+        this.nav.navigate('/assignloanofficer/' + accountId);
         return;
       case 'modifyapplication':
-        this.nav.go('/editloanaccount/' + this.parentglimid);
+        this.nav.navigate('/editloanaccount/' + this.parentglimid);
         return;
       case 'approve':
         glim('glimApprove');
@@ -98,13 +98,13 @@ export class GlimViewComponent implements OnInit {
         glim('reject');
         return;
       case 'withdrawnbyclient':
-        this.nav.go('/loanaccount/' + accountId + '/withdrawnByApplicant');
+        this.nav.navigate('/loanaccount/' + accountId + '/withdrawnByApplicant');
         return;
       case 'delete':
         this.api.loanAccountDelete({ loanId: accountId }, {}).subscribe((data) => {
           let destination = '/viewgroup/' + data.groupId;
           if (data.clientId) destination = '/viewclient/' + data.clientId;
-          this.nav.go(destination);
+          this.nav.navigate(destination);
         });
         return;
       case 'undoapproval':
@@ -120,10 +120,10 @@ export class GlimViewComponent implements OnInit {
         glim('glimrepayment');
         return;
       case 'transferFunds':
-        if (this.loandetails?.clientId) this.nav.go('/accounttransfers/fromloans/' + accountId);
+        if (this.loandetails?.clientId) this.nav.navigate('/accounttransfers/fromloans/' + accountId);
         return;
       case 'foreclosure':
-        this.nav.go('/loanforeclosure/' + accountId);
+        this.nav.navigate('/loanforeclosure/' + accountId);
         return;
       default: {
         const simple: Record<string, string> = {
@@ -142,7 +142,7 @@ export class GlimViewComponent implements OnInit {
           reschedule: '/loans/' + accountId + '/reschedule',
           adjustrepaymentschedule: '/adjustrepaymentschedule/' + accountId,
         };
-        if (simple[eventName]) this.nav.go(simple[eventName]);
+        if (simple[eventName]) this.nav.navigate(simple[eventName]);
       }
     }
   }

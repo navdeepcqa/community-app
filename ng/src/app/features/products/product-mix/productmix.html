@@ -16,7 +16,7 @@
 	        </tr>
 	        </thead>
 	        <tbody>
-	        <tr *ngFor="let productmix of (productmixes) | ngjs:'orderBy':'productName'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+	        <tr *ngFor="let productmix of (productmixes) | fmtOrderBy:'productName'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
 	            <td class="pointer" (click)="routeTo(productmix.productId); null">{{ productmix?.productName }}</td>
 	        </tr>
 	        </tbody>

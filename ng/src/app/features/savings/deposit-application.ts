@@ -17,8 +17,11 @@ import {
   removeEmptyValues,
 } from './account-application';
 import { DepositApi, DepositKind, LookupApi } from './savings.api';
-import { EnumOption, LegacyFormat, Params, SavingsDialogs, SavingsNav, run, sameValue } from './savings-shared';
+import { EnumOption, Params, SavingsDialogs, run } from './savings-shared';
 import { AccountApplicationForm, AccountOption, ApplicationTemplate, ProductOption, SavingsCharge, StaffOption, formValue } from './savings.models';
+import { FormatService } from '../../shared/format/format.service';
+import { NavigationService } from '../../core/navigation.service';
+import { sameValue } from '../../shared/forms';
 
 /** `(_.isNull(x) || _.isUndefined(x)) ? '' : x.id`. */
 export function idOrEmpty(option: EnumOption | null | undefined): number | '' {
@@ -50,8 +53,8 @@ export abstract class DepositApplicationBase implements OnInit {
   @ViewChild('incentiveDialog') private incentiveDialog?: TemplateRef<unknown>;
   protected readonly deposits = inject(DepositApi);
   protected readonly lookups = inject(LookupApi);
-  protected readonly nav = inject(SavingsNav);
-  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(NavigationService);
+  protected readonly fmt = inject(FormatService);
   protected readonly dialogs = inject(SavingsDialogs);
   readonly cmp = sameValue;
   readonly formValue = formValue;
@@ -176,8 +179,8 @@ export abstract class DepositApplicationBase implements OnInit {
   /** Locale, formats, charges (`weekly`: weekly fees carry a due date and interval) and the chart; empty values removed. */
   protected requestBody(weekly: boolean, keep: string[] = []): DepositApplicationForm {
     const f = this.formData;
-    f.locale = this.fmt.locale();
-    f.dateFormat = this.fmt.df();
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.monthDayFormat = 'dd MMM';
     f.charges = chargeRequests(this.fmt, this.charges, weekly);
     return f;

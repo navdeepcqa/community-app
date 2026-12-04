@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { SavingsApi } from '../savings.api';
-import { LegacyFormat, SavingsNav, run, sameValue } from '../savings-shared';
+import { run } from '../savings-shared';
 import { StaffOption } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 interface AssignOfficerForm {
   toSavingsOfficerId?: number;
@@ -19,15 +22,14 @@ interface AssignOfficerForm {
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './assignsavingsofficer.html',
 })
 export class AssignsavingsofficerComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
 
   accountNo = '';
@@ -51,8 +53,8 @@ export class AssignsavingsofficerComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.fromSavingsOfficerId = this.data?.fieldOfficerId || '';
     this.formData.assignmentDate = this.fmt.date(this.formData.assignmentDate);
     run(this.api.save({ accountId: this.accountNo, command: 'assignSavingsOfficer' }, this.formData), () => {

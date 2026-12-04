@@ -16,8 +16,10 @@ import {
   NamedOption,
   TrancheRow,
 } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /**
  * Routes `#/loanaccount/:id/:action`, `#/loanaccountcharge/:id/:action/:chargeId`,
@@ -37,9 +39,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanActionsComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
@@ -488,7 +490,7 @@ export class LoanActionsComponent implements OnInit {
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.id);
+    this.nav.navigate('/viewloanaccount/' + this.id);
   }
 
   addTrancheAmounts(): void {
@@ -510,7 +512,7 @@ export class LoanActionsComponent implements OnInit {
     const out: TrancheRow[] = [];
     for (const i in this.disbursementDetails) {
       const d = this.disbursementDetails[i];
-      out.push({ id: d.id, principal: d.principal, expectedDisbursementDate: this.fmt.date(d.expectedDisbursementDate, this.fmt.df) as string, loanChargeId: d.loanChargeId });
+      out.push({ id: d.id, principal: d.principal, expectedDisbursementDate: this.fmt.dateOrValue(d.expectedDisbursementDate, this.fmt.dateFormat) as string, loanChargeId: d.loanChargeId });
     }
     return out;
   }
@@ -520,12 +522,12 @@ export class LoanActionsComponent implements OnInit {
     const f = this.formData;
     const rf = this.api;
     const params: LoanCommandParams = { command: this.action };
-    const toLoan = (data: CommandResult) => this.nav.go('/viewloanaccount/' + data.loanId);
+    const toLoan = (data: CommandResult) => this.nav.navigate('/viewloanaccount/' + data.loanId);
     if (this.action == 'recoverguarantee') {
       params.command = 'recoverGuarantees';
     }
     if (this.action == 'approve') {
-      f.expectedDisbursementDate = this.fmt.date(this.form.expectedDisbursementDate, this.fmt.df) as string;
+      f.expectedDisbursementDate = this.fmt.dateOrValue(this.form.expectedDisbursementDate, this.fmt.dateFormat) as string;
       if (this.disbursementDetails != null) {
         f.disbursementData = this.disbursementData();
         console.log('DISBURSEMENT DATA', f.expectedDisbursementDate);
@@ -535,13 +537,13 @@ export class LoanActionsComponent implements OnInit {
       }
     }
     if (f[this.modelName!]) {
-      f[this.modelName!] = this.fmt.date(f[this.modelName!], this.fmt.df);
+      f[this.modelName!] = this.fmt.dateOrValue(f[this.modelName!], this.fmt.dateFormat);
     }
     const act: string = this.action;
     // same condition as the legacy controller (the `paycharge` clause is redundant there too)
     if ((act != 'undoapproval' && act != 'undodisbursal') || (act as string) === 'paycharge') {
-      f.locale = this.fmt.locale;
-      f.dateFormat = this.fmt.df;
+      f.locale = this.fmt.localeCode;
+      f.dateFormat = this.fmt.dateFormat;
     }
     const a = this.action;
     if (['repayment', 'waiveinterest', 'writeoff', 'close-rescheduled', 'close', 'modifytransaction', 'recoverypayment', 'prepayloan'].includes(a)) {
@@ -556,27 +558,27 @@ export class LoanActionsComponent implements OnInit {
     } else if (a === 'waivecharge') {
       rf.loanAccountSave({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'waive' }, f).subscribe(toLoan);
     } else if (a === 'paycharge') {
-      f.transactionDate = this.fmt.date(f.transactionDate, this.fmt.df);
+      f.transactionDate = this.fmt.dateOrValue(f.transactionDate, this.fmt.dateFormat);
       rf.loanAccountSave({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId, command: 'pay' }, f).subscribe(toLoan);
     } else if (a === 'editcharge') {
-      f.dueDate = this.fmt.date(f.dueDate, this.fmt.df);
+      f.dueDate = this.fmt.dateOrValue(f.dueDate, this.fmt.dateFormat);
       rf.loanAccountUpdate({ loanId: this.id, resourceType: 'charges', chargeId: this.chargeId }, f).subscribe(toLoan);
     } else if (a === 'editdisbursedate') {
-      f.expectedDisbursementDate = this.fmt.date(f.expectedDisbursementDate, this.fmt.df);
+      f.expectedDisbursementDate = this.fmt.dateOrValue(f.expectedDisbursementDate, this.fmt.dateFormat);
       for (const i in this.disbursementDetails) {
         if (this.disbursementDetails[i].id == this.editedDisbursementId) {
           this.disbursementDetails[i].principal = f.updatedPrincipal;
-          this.disbursementDetails[i].expectedDisbursementDate = this.fmt.date(f.updatedExpectedDisbursementDate, this.fmt.df);
+          this.disbursementDetails[i].expectedDisbursementDate = this.fmt.dateOrValue(f.updatedExpectedDisbursementDate, this.fmt.dateFormat);
         }
       }
       f.disbursementData = [];
-      f.updatedExpectedDisbursementDate = this.fmt.date(f.updatedExpectedDisbursementDate, this.fmt.df);
-      f.expectedDisbursementDate = this.fmt.date(this.form.expectedDisbursementDate, this.fmt.df) as string;
+      f.updatedExpectedDisbursementDate = this.fmt.dateOrValue(f.updatedExpectedDisbursementDate, this.fmt.dateFormat);
+      f.expectedDisbursementDate = this.fmt.dateOrValue(this.form.expectedDisbursementDate, this.fmt.dateFormat) as string;
       f.disbursementData = this.disbursementData();
       rf.editDisbursement({ loanId: this.id, disbursementId: this.disbursementId }, f).subscribe(toLoan);
     } else if (a === 'adddisbursedetails' || a === 'deletedisbursedetails') {
       f.disbursementData = this.disbursementData();
-      f.expectedDisbursementDate = this.fmt.date(this.form.expectedDisbursementDate, this.fmt.df) as string;
+      f.expectedDisbursementDate = this.fmt.dateOrValue(this.form.expectedDisbursementDate, this.fmt.dateFormat) as string;
       rf.editDisbursements({ loanId: this.id }, f).subscribe(toLoan);
     } else {
       params.loanId = this.id;
@@ -600,7 +602,7 @@ export class LoanActionsComponent implements OnInit {
       const tables = this.datatables!;
       formData.registeredTableName = tables[cnt].registeredTableName;
       const params = { datatablename: formData.registeredTableName, entityId: this.id, genericResultSet: 'true' };
-      Object.assign(formData.data, { dateFormat: this.fmt.df, locale: this.fmt.locale });
+      Object.assign(formData.data, { dateFormat: this.fmt.dateFormat, locale: this.fmt.localeCode });
       const action = this.submitStatus[cnt];
       this.api.dataTableWrite(action, params, formData.data).subscribe({
         next: () => {
@@ -630,9 +632,9 @@ export class LoanActionsComponent implements OnInit {
   onDateChange(): void {
     if (this.processDate) {
       const params = {
-        locale: this.fmt.locale,
-        dateFormat: this.fmt.df,
-        transactionDate: this.fmt.date(this.formData.transactionDate, this.fmt.df),
+        locale: this.fmt.localeCode,
+        dateFormat: this.fmt.dateFormat,
+        transactionDate: this.fmt.dateOrValue(this.formData.transactionDate, this.fmt.dateFormat),
         loanId: this.id,
         command: 'prepayLoan',
       };

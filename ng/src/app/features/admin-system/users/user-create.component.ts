@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { RolePicker } from './user-roles';
 import { IdName, Staff, UserForm, UsersApi } from './users.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/createuser/` (S3-R010). Port of views/administration/createuser.html + CreateUserController.js. */
 @Component({
@@ -16,7 +16,7 @@ import { IdName, Staff, UserForm, UsersApi } from './users.api';
 })
 export class UserCreateComponent implements OnInit {
   private readonly api = inject(UsersApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   /** The legacy name pattern (unanchored test, like AngularJS `ng-pattern` with a regex literal). */
   readonly namePattern = /(^[A-z])[A-z.'-]*/;

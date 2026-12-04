@@ -54,7 +54,7 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.paymentdueasof') | translate }}</td>
-                    <td>{{ (charge?.dueDate) | ngjs:'DateFormat' }}</td>
+                    <td>{{ (charge?.dueDate) | userDate }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.calculationtype') | translate }}</td>
@@ -62,19 +62,19 @@
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.due') | translate }}</td>
-                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amount) | ngjs:'number' }}</td>
+                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amount) | fmtNumber }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.paid') | translate }}</td>
-                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amountPaid) | ngjs:'number' }}</td>
+                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amountPaid) | fmtNumber }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.waived') | translate }}</td>
-                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amountWaived) | ngjs:'number' }}</td>
+                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amountWaived) | fmtNumber }}</td>
                 </tr>
                 <tr>
                     <td>{{ ('label.heading.outstanding') | translate }}</td>
-                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amountOutstanding) | ngjs:'number' }}</td>
+                    <td>{{ charge?.currency?.displaySymbol }}&nbsp;{{ (charge?.amountOutstanding) | fmtNumber }}</td>
                 </tr>
             </tbody></table>
         </form>

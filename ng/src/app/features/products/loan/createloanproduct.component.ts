@@ -167,8 +167,8 @@ export class CreateloanproductComponent extends LoanProductFormBase implements O
     const f = this.formData;
     this.addMappings();
     f.allowAttributeOverrides = this.attributeOverrides();
-    f.locale = this.fmt.locale();
-    f.dateFormat = this.fmt.df();
+    f.locale = this.fmt.localeCode;
+    f.dateFormat = this.fmt.dateFormat;
     f.startDate = reqFirstDate;
     f.closeDate = reqSecondDate;
     f.rates = this.rates;

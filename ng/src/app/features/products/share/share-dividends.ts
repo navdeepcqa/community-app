@@ -1,7 +1,9 @@
 import { Directive, OnInit, inject, input } from '@angular/core';
-import { ProductFormat, ProductNavigation, ProductSearchCriteria } from '../common/product-ui';
 import { ShareProduct } from './share-product.model';
 import { Dividend, OffsetPaginator, ShareProductsApi } from './share-products.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
 
 /**
  * Shared part of the dividend screens (ShareProductDividendController.js / ViewShareProductDividendController.js):
@@ -14,9 +16,9 @@ import { Dividend, OffsetPaginator, ShareProductsApi } from './share-products.ap
 export abstract class ShareDividendsBase implements OnInit {
   readonly productId = input<string | null>(null);
   protected readonly api = inject(ShareProductsApi);
-  protected readonly nav = inject(ProductNavigation);
-  private readonly criteria = inject(ProductSearchCriteria);
-  private readonly fmt = inject(ProductFormat);
+  protected readonly nav = inject(NavigationService);
+  private readonly criteria = inject(SearchCriteriaService);
+  private readonly fmt = inject(FormatService);
 
   shareproduct: ShareProduct | null = null;
   dividendTransactions: OffsetPaginator<Dividend> | null = null;
@@ -31,12 +33,12 @@ export abstract class ShareDividendsBase implements OnInit {
     this.filterText = this.criteria.read('savingP');
     this.dividendTransactions = new OffsetPaginator<Dividend>((offset, limit, done) => {
       this.api
-        .dividends(this.productId(), this.dividendKey(), { offset, limit, locale: this.fmt.locale(), dateFormat: this.fmt.df() })
+        .dividends(this.productId(), this.dividendKey(), { offset, limit, locale: this.fmt.localeCode, dateFormat: this.fmt.dateFormat })
         .subscribe((page) => done(page));
     }, 10);
   }
 
   onFilter(): void {
-    this.criteria.save('savingP', this.filterText);
+    this.criteria.write('savingP', this.filterText);
   }
 }

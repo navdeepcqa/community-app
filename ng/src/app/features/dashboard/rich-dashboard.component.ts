@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiService } from '../../core/api.service';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { UrlToStringPipe } from '../../shared/pipes';
 import { ChartComponent, PieSpec } from './chart.component';
@@ -287,7 +287,7 @@ const PIE_COLORS = ['#008000', '#ff4500'];
 })
 export class RichDashboardComponent implements OnInit {
   private readonly api = inject(ApiService);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly storage = inject(LocalStorageService);
 
   readonly barColors = COLORS;
@@ -429,6 +429,6 @@ export class RichDashboardComponent implements OnInit {
   }
 
   switchToHome(): void {
-    this.bridge.navigate('/home');
+    this.nav.go('/home');
   }
 }

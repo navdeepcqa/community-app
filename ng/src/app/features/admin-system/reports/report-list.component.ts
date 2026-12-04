@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { injectFilterMemory } from '../support/shell-context';
 import { Report, ReportsApi } from './reports.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { injectFilterMemory } from '../../../core/search-criteria.service';
 
 /** Route `#/reports` (S3-R033). Port of views/system/reports.html + ReportsController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { Report, ReportsApi } from './reports.api';
 })
 export class ReportListComponent implements OnInit {
   private readonly api = inject(ReportsApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   private readonly memory = injectFilterMemory('manrep');
   reports: Report[] = [];
   filterText = '';

@@ -1,11 +1,12 @@
 import { Directive, ElementRef, HostListener, forwardRef, inject } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { currentLocaleData } from './format/locale-data';
+import { formatNumber } from './format/number-format';
 
 /**
  * Port of the legacy `number-format` attribute (directives/NumberFormatDirective.js): the model holds the digits with
- * the locale's decimal separator and no grouping ("12345.5"); the input shows them grouped through the AngularJS
- * `number` filter ("12,345.5"), re-formatted after each keystroke.
+ * the locale's decimal separator and no grouping ("12345.5"); the input shows them grouped through the `number`
+ * format ("12,345.5"), re-formatted after each keystroke.
  */
 @Directive({
   selector: 'input[mifosNumberFormat]',
@@ -14,23 +15,15 @@ import { LegacyBridgeService } from '../../core/legacy-bridge.service';
 })
 export class NumberFormatDirective implements ControlValueAccessor {
   private readonly el = inject<ElementRef<HTMLInputElement>>(ElementRef);
-  private readonly bridge = inject(LegacyBridgeService);
   private onChange: (v: string | null | undefined) => void = () => undefined;
   private onTouched: () => void = () => undefined;
 
   private decimalSep(): string {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const locale = this.bridge.get<any>('$locale');
-    return locale?.NUMBER_FORMATS?.DECIMAL_SEP ?? '.';
+    return currentLocaleData().NUMBER_FORMATS.DECIMAL_SEP;
   }
 
   private format(value: number, fractionLength?: number): string {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const $filter = this.bridge.get<any>('$filter');
-    if ($filter) {
-      return $filter('number')(value, fractionLength);
-    }
-    return value.toLocaleString('en-US', fractionLength === undefined ? {} : { minimumFractionDigits: fractionLength, maximumFractionDigits: fractionLength });
+    return formatNumber(value, fractionLength) as string;
   }
 
   /** The model value as the legacy parser last set it (`modelCtrl.$modelValue`). */

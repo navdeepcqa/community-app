@@ -32,7 +32,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                    <tr *ngFor="let coadata of ((coadatas) | ngjs:'orderBy':['type.value','glCode'] | ngjs:'SearchFilter':filterText) | ngjsPage:__pg:(ChartsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                    <tr *ngFor="let coadata of ((coadatas) | fmtOrderBy:['type.value','glCode'] | searchFilter:filterText) | fmtPage:__pg:(ChartsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                         <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.name }}</td>
                         <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.glCode }}</td>
                         <td class="pointer" (click)="routeTo(coadata.id); null">{{ coadata?.type?.value }}</td>
@@ -49,7 +49,7 @@
                         </td>
                     </tr>
                 </tbody></table>
-                <mifos-pagination [page]="__pg" [totalItems]="((coadatas) | ngjs:'orderBy':['type.value','glCode'] | ngjs:'SearchFilter':filterText)?.length || 0" [itemsPerPage]="ChartsPerPage" (pageChange)="__pg = $event" />
+                <mifos-pagination [page]="__pg" [totalItems]="((coadatas) | fmtOrderBy:['type.value','glCode'] | searchFilter:filterText)?.length || 0" [itemsPerPage]="ChartsPerPage" (pageChange)="__pg = $event" />
             </div>
             <div [class.ng-hide]="!(isTreeView)" class="row mx-0">
                 <div [class.ng-hide]="!(root.tempNodeID >= 0)" class="col-md-6 divscrollable">

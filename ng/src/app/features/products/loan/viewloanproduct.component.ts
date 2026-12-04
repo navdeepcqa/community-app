@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { LoanProductsApi } from './loan-products.api';
 import { LoanProduct } from './loan-product.model';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/viewloanproduct/:id` (S4-R032), ViewLoanProductController.js. */
 @Component({
@@ -15,7 +16,7 @@ import { LoanProduct } from './loan-product.model';
 export class ViewloanproductComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(LoanProductsApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
   loanproduct: LoanProduct | null = null;
   isAccountingEnabled = false;

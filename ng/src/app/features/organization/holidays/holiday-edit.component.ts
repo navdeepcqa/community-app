@@ -3,7 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
@@ -244,7 +244,7 @@ export class HolidayEditComponent implements OnInit {
 
   private readonly api = inject(HolidaysApi);
   private readonly lookups = inject(OrgLookupsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
 
   readonly specific = SPECIFIC_RESCHEDULE;
@@ -389,7 +389,7 @@ export class HolidayEditComponent implements OnInit {
         body['repaymentsRescheduledTo'] = this.fmt.date(v.third);
       }
       this.api.update(this.holidayId()!, cleanBody(body)).subscribe({
-        next: () => this.bridge.navigate('/viewholiday/' + this.holidayId()),
+        next: () => this.nav.go('/viewholiday/' + this.holidayId()),
         error: () => undefined,
       });
       return;
@@ -423,7 +423,7 @@ export class HolidayEditComponent implements OnInit {
     body['description'] = v.description;
     body['offices'] = this.selectedOffices.map((officeId) => ({ officeId }));
     this.api.create(cleanBody(body)).subscribe({
-      next: () => this.bridge.navigate('/holidays'),
+      next: () => this.nav.go('/holidays'),
       error: () => undefined,
     });
   }

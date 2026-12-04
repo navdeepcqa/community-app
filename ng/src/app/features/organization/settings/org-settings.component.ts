@@ -4,7 +4,7 @@ import { NgbTypeahead, NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-boot
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { Observable, OperatorFunction, map } from 'rxjs';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { useLegacyFormat } from '../org-shared';
@@ -103,7 +103,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
 })
 export class WorkingDaysComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly workingDays = signal<{ day: string; code: string; value: boolean }[]>([]);
   readonly options = signal<WorkingDays['repaymentRescheduleOptions']>([]);
@@ -127,7 +127,7 @@ export class WorkingDaysComponent implements OnInit {
       locale: this.fmt.locale(),
       extendTermForDailyRepayments: this.extendTermForDailyRepayments,
     };
-    this.api.updateWorkingDays(body).subscribe({ next: () => this.bridge.navigate('/organization/'), error: () => undefined });
+    this.api.updateWorkingDays(body).subscribe({ next: () => this.nav.go('/organization/'), error: () => undefined });
   }
 }
 
@@ -183,7 +183,7 @@ export class WorkingDaysComponent implements OnInit {
 })
 export class PasswordPreferencesComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly dataOptions = signal<PasswordPolicy[]>([]);
   /**
    * A number from the template; a string once a radio is clicked (`value={{data.id}}`), as in the baseline body.
@@ -206,7 +206,7 @@ export class PasswordPreferencesComponent implements OnInit {
   submit(): void {
     const body = this.validationPolicyId === undefined ? {} : { validationPolicyId: this.validationPolicyId };
     this.api.updatePasswordPreference(body).subscribe({
-      next: () => this.bridge.navigate('/organization/'),
+      next: () => this.nav.go('/organization/'),
       error: () => undefined,
     });
   }
@@ -324,7 +324,7 @@ function anyField(item: Record<string, unknown>, text: string): boolean {
 })
 export class CurrencyConfigComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly hideview = signal(false);
   readonly selected = signal<Currency[]>([]);
   private all: Currency[] = [];
@@ -370,11 +370,11 @@ export class CurrencyConfigComponent implements OnInit {
   submit(): void {
     this.api
       .updateCurrencies({ currencies: this.selected().map((c) => c.code) })
-      .subscribe({ next: () => this.bridge.reloadRoute(), error: () => undefined });
+      .subscribe({ next: () => this.nav.reload(), error: () => undefined });
   }
 
   cancel(): void {
-    this.bridge.reloadRoute();
+    this.nav.reload();
   }
 }
 
@@ -470,7 +470,7 @@ export class CurrencyConfigComponent implements OnInit {
 })
 export class ManageFundsComponent implements OnInit {
   private readonly api = inject(SettingsApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly funds = signal<(Fund & { edit?: boolean })[]>([]);
   readonly addfunderror = signal(false);
   formData: Record<number, string> = {};
@@ -493,7 +493,7 @@ export class ManageFundsComponent implements OnInit {
   saveFund(id: number): void {
     if (this.formData[id]) {
       this.funderror[id] = false;
-      this.api.updateFund(id, this.formData[id]).subscribe({ next: () => this.bridge.navigate('/managefunds'), error: () => undefined });
+      this.api.updateFund(id, this.formData[id]).subscribe({ next: () => this.nav.go('/managefunds'), error: () => undefined });
     } else {
       this.funderror[id] = true;
     }
@@ -502,7 +502,7 @@ export class ManageFundsComponent implements OnInit {
   addFund(): void {
     if (this.newfund !== undefined && this.newfund !== '') {
       this.addfunderror.set(false);
-      this.api.createFund(this.newfund).subscribe({ next: () => this.bridge.navigate('/managefunds'), error: () => undefined });
+      this.api.createFund(this.newfund).subscribe({ next: () => this.nav.go('/managefunds'), error: () => undefined });
     } else {
       this.addfunderror.set(true);
     }

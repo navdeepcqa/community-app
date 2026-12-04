@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 import { AccountingRule } from '../accounting.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/accounting_rules` (S8-R012). Port of `accounting_rules.html` + AccountingRuleController. */
 @Component({
@@ -15,7 +15,7 @@ import { AccountingRule } from '../accounting.models';
 })
 export class AccountingRulesComponent implements OnInit {
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
+  private readonly nav = inject(NavigationService);
   rules: AccountingRule[] | undefined;
   /** `orderBy:'name':reverse` (never set: ascending). */
   reverse: boolean | undefined;
@@ -25,7 +25,7 @@ export class AccountingRulesComponent implements OnInit {
   }
 
   routeTo(id: number | undefined): void {
-    this.nav.go('/viewaccrule/' + id);
+    this.nav.navigate('/viewaccrule/' + id);
   }
 
   /** `location.hash(link); anchorScroll()`: scrolls to the anchor (the URL fragment is not changed). */

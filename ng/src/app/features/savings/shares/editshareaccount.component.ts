@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SharesApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { ProductOption, SavingsCharge, ShareAccount, ShareAccountForm } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/editshareaccount/:accountId` (S7-R047). Port of `views/shares/editshareaccount.html` + EditShareAccountController. */
 @Component({
@@ -11,7 +14,6 @@ import { ProductOption, SavingsCharge, ShareAccount, ShareAccountForm } from '..
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './editshareaccount.html',
 })
@@ -19,8 +21,8 @@ export class EditshareaccountComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SharesApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
   /** The comparator of the legacy `filter:currency.code:strict` (never defined, so a substring match). */
   readonly strict = undefined;
@@ -96,8 +98,8 @@ export class EditshareaccountComponent implements OnInit {
   submit(): void {
     this.formData.submittedDate = this.fmt.date(this.formData.submittedDate);
     this.formData.applicationDate = this.fmt.date(this.formData.applicationDate);
-    this.formData.locale = this.fmt.locale();
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.charges = [];
     if (this.clientId) {
       this.formData.clientId = this.clientId;

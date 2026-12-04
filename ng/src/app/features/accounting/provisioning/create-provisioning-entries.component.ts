@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { LegacyFormat, ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/createprovisioningentries` (S8-R019). Port of `CreateProvisioningEntries.html` + CreateProvisoningEntriesController. */
 @Component({
@@ -15,8 +16,8 @@ import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 })
 export class CreateProvisioningEntriesComponent {
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly translate = inject(TranslateService);
   attempted: Record<string, boolean> = {};
   template: unknown[] = [];
@@ -24,9 +25,9 @@ export class CreateProvisioningEntriesComponent {
   submitteddate: Date | undefined = new Date();
 
   submit(): void {
-    this.formData.locale = this.fmt.locale;
-    this.formData.dateFormat = this.fmt.df;
-    this.formData.date = this.fmt.date(this.submitteddate, this.fmt.df);
-    this.api.createProvisioningEntry(this.formData).subscribe((data) => this.nav.go('/viewprovisioningentry/' + data.resourceId));
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
+    this.formData.date = this.fmt.dateOrValue(this.submitteddate, this.fmt.dateFormat);
+    this.api.createProvisioningEntry(this.formData).subscribe((data) => this.nav.navigate('/viewprovisioningentry/' + data.resourceId));
   }
 }

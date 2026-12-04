@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { LegacyModalService } from '../legacy-modal';
-import { AppNav } from '../support/app-nav';
-import { injectShell } from '../support/shell-context';
+import { ShellState } from '../../../shell/shell-state.service';
 import { AppUser, UserForm, UsersApi } from './users.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 interface PasswordDialog {
   save(): void;
@@ -28,9 +28,9 @@ export class UserViewComponent implements OnInit {
   /** Route `:id`. */
   @Input() id?: string;
   private readonly api = inject(UsersApi);
-  private readonly nav = inject(AppNav);
-  private readonly modal = inject(LegacyModalService);
-  private readonly shell = injectShell();
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
+  private readonly shell = inject(ShellState);
   private readonly passwordTpl = viewChild.required<TemplateRef<{ $implicit: PasswordDialog }>>('tpl_password');
   private readonly deleteTpl = viewChild.required<TemplateRef<{ $implicit: DeleteDialog }>>('tpl_deleteuser');
 
@@ -49,8 +49,8 @@ export class UserViewComponent implements OnInit {
         save: () =>
           this.api.update(this.id, this.formData).subscribe((data) => {
             ref.close('activate');
-            if (data.resourceId == this.shell?.currentSession?.user?.userId) {
-              this.shell?.logout?.();
+            if (data.resourceId == this.shell.currentSession?.user?.userId) {
+              this.shell.logout();
             } else {
               this.nav.reload();
             }

@@ -1,18 +1,19 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { API_VERSION_PATH } from '../../../core/api-config';
 import { ApiErrorStore } from '../../../core/api-errors';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { cleanBody, useLegacyFormat } from '../org-shared';
 import { LEGACY_SELECT } from '../../../shared/legacy-select';
+import { PlainElementsDirective } from '../../../shared/plain-elements.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -212,8 +213,7 @@ interface WizardStep {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, NgbTooltip, ApiValidateComponent, ChosenDirective, DatePopDirective, FormValidateComponent, ...LEGACY_SELECT, PlainElementsDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -505,7 +505,7 @@ interface WizardStep {
 })
 export class SmsCampaignCreateComponent implements OnInit {
   private readonly http = inject(HttpClient);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly errors = inject(ApiErrorStore);
   private readonly fmt = useLegacyFormat();
   readonly rp = new ReportParams(this.http);
@@ -652,7 +652,7 @@ export class SmsCampaignCreateComponent implements OnInit {
       ['providerId'],
     );
     this.http.post<{ resourceId: number }>(`${V}/smscampaigns`, body).subscribe({
-      next: (d) => this.bridge.navigate('/viewsmscampaign/' + d.resourceId),
+      next: (d) => this.nav.go('/viewsmscampaign/' + d.resourceId),
       error: () => undefined,
     });
   }
@@ -668,8 +668,7 @@ export class SmsCampaignCreateComponent implements OnInit {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
-  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, ...LEGACY_SELECT],
+  imports: [NgTrimDirective, FormsModule, TranslatePipe, ApiValidateComponent, ChosenDirective, ...LEGACY_SELECT, PlainElementsDirective],
   template: `
     <div class="content-container">
       <ul class="breadcrumb">
@@ -835,7 +834,7 @@ export class SmsCampaignCreateComponent implements OnInit {
 export class SmsCampaignEditComponent implements OnInit {
   readonly campaignId = input<string | number | null>(null);
   private readonly http = inject(HttpClient);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly rp = new ReportParams(this.http);
   readonly triggerTypeOptions = signal<any[]>([]);
@@ -926,7 +925,7 @@ export class SmsCampaignEditComponent implements OnInit {
       ['providerId'],
     );
     this.http.put(`${V}/smscampaigns/${this.campaignId()}`, body).subscribe({
-      next: () => this.bridge.navigate('/viewsmscampaign/' + this.campaignId()),
+      next: () => this.nav.go('/viewsmscampaign/' + this.campaignId()),
       error: () => undefined,
     });
   }

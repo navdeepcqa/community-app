@@ -1,22 +1,20 @@
 import { AfterViewInit, Component, Directive, ElementRef, HostListener, OnDestroy, Pipe, PipeTransform, computed, inject, input, output, signal } from '@angular/core';
-import { NgjsNumberPipe } from '../../shared/ngjs-pipes';
+import { formatNumber } from '../../shared/format/number-format';
 import { LocalStorageService } from '../../core/local-storage.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /**
- * AngularJS `number` filter (locale aware, same output as the original app through the shared `ngjsNumber`): null,
+ * The `number` format (locale aware, same output as the original app's `number` filter): null,
  * undefined and non-numeric values render as an empty string, like `{{value | number}}` in the legacy templates.
  */
 @Pipe({ name: 'ngNumber', standalone: true, pure: false })
 export class NgNumberPipe implements PipeTransform {
-  private readonly number = new NgjsNumberPipe();
-
   transform(value: unknown, fractionSize?: number): string {
     if (value === null || value === undefined || value === '' || isNaN(Number(value))) {
       return '';
     }
-    return this.number.transform(value, fractionSize);
+    return formatNumber(value, fractionSize) as string;
   }
 }
 

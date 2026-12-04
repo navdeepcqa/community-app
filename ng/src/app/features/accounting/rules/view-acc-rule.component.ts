@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, inject, input, viewChild } from '@angular/core';
-import { LegacyModalService } from '../../admin-system/legacy-modal';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { DialogContext } from '../../loans/loans.models';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 import { AccountingRule } from '../accounting.models';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** `#/viewaccrule/:id` (S8-R013). Port of `view_acc_rule.html` + ViewAccRuleController. */
 @Component({
@@ -18,8 +18,8 @@ import { AccountingRule } from '../accounting.models';
 export class ViewAccRuleComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
-  private readonly modal = inject(LegacyModalService);
+  private readonly nav = inject(NavigationService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly deleteTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_deleteaccrule');
   rule: AccountingRule | undefined;
 
@@ -33,7 +33,7 @@ export class ViewAccRuleComponent implements OnInit {
         delete: () =>
           this.api.deleteRule({ accountingRuleId: this.id() }).subscribe(() => {
             ref.close('delete');
-            this.nav.go('/accounting_rules');
+            this.nav.navigate('/accounting_rules');
           }),
         cancel: () => ref.dismiss('cancel'),
       },

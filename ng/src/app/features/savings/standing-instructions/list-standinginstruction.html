@@ -71,8 +71,8 @@
 
                                 </td>
                                 <td>{{ instruction?.toAccount?.accountNo }}({{ instruction?.toAccountType?.value }})</td>
-                                <td>{{ instruction?.instructionType?.value }}/{{ (instruction?.amount) | ngjs:'number' }}</td>
-                                <td>{{ (instruction?.validFrom) | ngjs:'DateFormat' }} to {{ (instruction?.validTill) | ngjs:'DateFormat' }}</td>
+                                <td>{{ instruction?.instructionType?.value }}/{{ (instruction?.amount) | fmtNumber }}</td>
+                                <td>{{ (instruction?.validFrom) | userDate }} to {{ (instruction?.validTill) | userDate }}</td>
                                 <td class="select-row:selection">
                                     <a type="button" class="btn btn-primary" [mifosHasPermission]="'UPDATE_STANDINGINSTRUCTION'" [class.ng-hide]="!(instruction?.status?.value!='Deleted')" href="#/editstandinginstruction/{{ instruction?.id }}/list">
                                         <i class="fa fa-edit"></i>

@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import { LoanAccount, LoanTransactionTemplate, NamedOption } from '../loans.models';
-import { LegacyFormat, ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/loanforeclosure/:id` (S6-R033). Port of loanforeclosure.html + LoanForeclosureController.js. */
 @Component({
@@ -15,8 +16,8 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanForeclosureComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
@@ -57,9 +58,9 @@ export class LoanForeclosureComponent implements OnInit {
     this.api.transactionTemplate({
         loanId: this.id,
         command: 'foreclosure',
-        transactionDate: this.fmt.date(this.formData.transactionDate, this.fmt.df),
-        dateFormat: this.fmt.df,
-        locale: this.fmt.locale,
+        transactionDate: this.fmt.dateOrValue(this.formData.transactionDate, this.fmt.dateFormat),
+        dateFormat: this.fmt.dateFormat,
+        locale: this.fmt.localeCode,
       })
       .subscribe((data) => {
         this.foreclosuredata = data;
@@ -99,17 +100,17 @@ export class LoanForeclosureComponent implements OnInit {
 
   submit(): void {
     this.foreclosureFormData = {
-      transactionDate: this.fmt.date(this.formData.transactionDate, this.fmt.df),
-      locale: this.fmt.locale,
-      dateFormat: this.fmt.df,
+      transactionDate: this.fmt.dateOrValue(this.formData.transactionDate, this.fmt.dateFormat),
+      locale: this.fmt.localeCode,
+      dateFormat: this.fmt.dateFormat,
       note: this.formData.note,
     };
     this.api.transactionSave({ loanId: this.id, command: 'foreclosure' }, this.foreclosureFormData).subscribe(() => {
-      this.nav.go('/viewloanaccount/' + this.id);
+      this.nav.navigate('/viewloanaccount/' + this.id);
     });
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.id);
+    this.nav.navigate('/viewloanaccount/' + this.id);
   }
 }

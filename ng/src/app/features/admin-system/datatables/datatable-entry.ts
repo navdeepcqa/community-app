@@ -49,11 +49,11 @@ export function prepareEntryBody(
   formData: Record<string, DatatableValue>,
   formDat: Record<string, DatatableValue>,
   columns: ResultColumn[],
-  prefs: { df: string; localeCode: string },
+  prefs: { dateFormat: string; localeCode: string },
   date: (value: unknown, format: string) => string,
 ): void {
   formData['locale'] = prefs.localeCode;
-  formData['dateFormat'] = dateTimeFormat(columns, prefs.df);
+  formData['dateFormat'] = dateTimeFormat(columns, prefs.dateFormat);
   for (const col of columns) {
     if (!Object.keys(formData).includes(col.columnName)) {
       formData[col.columnName] = '';
@@ -61,7 +61,7 @@ export function prepareEntryBody(
     if (col.columnDisplayType == 'DATE') {
       formData[col.columnName] = date(formDat[col.columnName], formData['dateFormat']);
     } else if (col.columnDisplayType == 'DATETIME') {
-      formData[col.columnName] = date(formDat[col.columnName].date, prefs.df) + ' ' + date(formDat[col.columnName].time, TIME_FORMAT);
+      formData[col.columnName] = date(formDat[col.columnName].date, prefs.dateFormat) + ' ' + date(formDat[col.columnName].time, TIME_FORMAT);
     }
   }
 }

@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angu
 import { LoansApi } from '../loans.api';
 import type { DynamicJson } from '../loans.models';
 import { CreditBureauProductConfig } from '../loans.models';
-import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/creditBureauSummary/:id/:productId` (S6-R034). Port of creditbureausummary.html + CreditBureauSummaryController.js. */
 @Component({
@@ -16,7 +16,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class CreditBureauSummaryComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   @Input() id?: string;
   @Input() productId?: string;
   creditBureauByLoanProduct: CreditBureauProductConfig | undefined;
@@ -42,11 +42,11 @@ export class CreditBureauSummaryComponent implements OnInit {
 
   routeToCreditBureau(): void {
     if (this.cbsummary == '1 - THITSAWORKS - Myanmar' && this.cbactive == true) {
-      this.nav.go('/creditreport/thitsaworkCreditbureau/' + this.lpId + '/' + this.cbId);
+      this.nav.navigate('/creditreport/thitsaworkCreditbureau/' + this.lpId + '/' + this.cbId);
     }
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.lpId);
+    this.nav.navigate('/viewloanaccount/' + this.lpId);
   }
 }

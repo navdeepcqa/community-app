@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
-import { ScreenNav } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/addloandocument/:loanId` (S6-R023). Port of addloandocument.html + LoanDocumentController.js. */
 @Component({
@@ -14,7 +14,7 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class LoanDocumentComponent {
   protected readonly api = inject(LoansApi);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() loanId?: string;
@@ -31,7 +31,7 @@ export class LoanDocumentComponent {
       description: this.formData.description,
       file: this.formData.file,
     }).subscribe({
-      next: () => this.nav.go('/viewloanaccount/' + this.loanId),
+      next: () => this.nav.navigate('/viewloanaccount/' + this.loanId),
       error: () => undefined,
     });
   }

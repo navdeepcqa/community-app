@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { CreditBureauApi, CreditBureauConfiguration } from './creditbureau.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/externalservicesCB/CreditBureau/editconfiguration/:creditbureauId` (S3-R059). Port of views/administration/EditCreditBureauConfiguration.html + EditCreditBureauConfigurationController.js. */
 @Component({
@@ -16,7 +16,7 @@ import { CreditBureauApi, CreditBureauConfiguration } from './creditbureau.api';
 export class CbEditConfigComponent implements OnInit {
   @Input() creditbureauId?: string;
   private readonly api = inject(CreditBureauApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   bureauId: string | undefined;
   formData: { value?: string; description?: string } = {};

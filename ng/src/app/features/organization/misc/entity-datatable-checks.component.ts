@@ -1,11 +1,11 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
 import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
@@ -233,9 +233,8 @@ export class EntityDatatableChecksComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly criteria = useSearchCriteria(() => this.host.nativeElement, 'criterias');
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = useSearchCriteria('criterias');
   readonly checks = signal<any[]>([]);
   readonly total = signal(0);
   readonly page = signal(1);
@@ -265,7 +264,7 @@ export class EntityDatatableChecksComponent implements OnInit {
 
   createDatatableCheck(): void {
     openLegacyModal(this.modals, CreateDatatableCheckComponent, this.injector).result.then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }
@@ -274,7 +273,7 @@ export class EntityDatatableChecksComponent implements OnInit {
     const ref = openLegacyModal(this.modals, DeleteDatatableCheckComponent, this.injector);
     ref.componentInstance.checkId = id;
     ref.result.then(
-      () => this.bridge.reloadRoute(),
+      () => this.nav.reload(),
       () => undefined,
     );
   }

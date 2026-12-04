@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { SavingProduct, SavingProductsApi } from './saving-products.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/viewsavingproduct/:id` (S4-R020), ViewSavingProductController.js. */
 @Component({
@@ -14,7 +15,7 @@ import { SavingProduct, SavingProductsApi } from './saving-products.api';
 export class ViewsavingproductComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(SavingProductsApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
   savingproduct: SavingProduct | null = null;
   hasAccounting = false;

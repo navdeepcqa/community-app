@@ -20,12 +20,12 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let product of ((depositproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText) | ngjsPage:page:(FixedDepositsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let product of ((depositproducts) | fmtOrderBy:'name' | fmtFilter:filterText) | fmtPage:page:(FixedDepositsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer" (click)="routeTo(product.id); null">{{ product?.name }}</td>
                 <td class="pointer" (click)="routeTo(product.id); null">{{ product?.shortName }}</td>
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="page" [totalItems]="((depositproducts) | ngjs:'orderBy':'name' | ngjs:'filter':filterText)?.length || 0" [itemsPerPage]="FixedDepositsPerPage" (pageChange)="page = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((depositproducts) | fmtOrderBy:'name' | fmtFilter:filterText)?.length || 0" [itemsPerPage]="FixedDepositsPerPage" (pageChange)="page = $event" />
     </div>
 </div>

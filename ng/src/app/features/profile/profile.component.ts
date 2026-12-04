@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EnvironmentInjector, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EnvironmentInjector, OnInit, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiService } from '../../core/api.service';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { LocaleService } from '../../core/locale.service';
+import { ShellState } from '../../shell/shell-state.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
@@ -49,7 +50,6 @@ interface UserData {
 export class ChangePasswordComponent {
   readonly modal = inject(ActiveModal);
   private readonly api = inject(ApiService);
-  private readonly bridge = inject(LegacyBridgeService);
   userId: number | undefined;
   onLogout: () => void = () => undefined;
   private readonly formData: Record<string, string> = {};
@@ -135,10 +135,10 @@ export class ChangePasswordComponent {
 export class ProfileComponent implements OnInit {
   private readonly api = inject(ApiService);
   private readonly storage = inject(LocalStorageService);
-  private readonly bridge = inject(LegacyBridgeService);
   private readonly modals = inject(ModalService);
   private readonly env = inject(EnvironmentInjector);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly locale = inject(LocaleService);
+  private readonly shell = inject(ShellState);
 
   readonly user: UserData = (this.storage.get<UserData>('userData') as UserData) ?? {};
   readonly status = this.user.authenticated == true ? 'Authenticated' : 'Not Authenticated';
@@ -150,7 +150,7 @@ export class ProfileComponent implements OnInit {
 
   /** `optlang.name` from MainController (the language chosen in the user menu). */
   languageName(): string {
-    return this.bridge.scopeOf(this.host.nativeElement)?.optlang?.name ?? '';
+    return this.locale.optlang?.name ?? '';
   }
 
   updatePassword(): void {
@@ -159,7 +159,7 @@ export class ProfileComponent implements OnInit {
       (dialog) => {
         dialog.userId = this.user.userId;
         // ProfileController calls MainController's logout() when the signed-in user's password changed.
-        dialog.onLogout = () => this.bridge.withRootScope(() => this.bridge.scopeOf(this.host.nativeElement)?.logout?.());
+        dialog.onLogout = () => this.shell.logout();
       },
       this.env,
     );

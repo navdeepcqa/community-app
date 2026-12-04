@@ -60,7 +60,7 @@
                     <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.chargecalculation') | translate }}<span class="required">*</span></label>
 
                     <div class="col-sm-3">
-                        <select id="chargeCalculationType" name="chargecalculation" class="form-select" required ng-model="formData.chargeCalculationType" [ngModel]="(formData?.chargeCalculationType) ?? null" (ngModelChange)="formData.chargeCalculationType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let chargecalculation of (chargeCalculationTypeOptions) | ngjs:'filter':filterChargeCalculations(formData?.chargeTimeType)" [ngValue]="chargecalculation?.id">{{ (chargecalculation?.code) | translate }}</option>
+                        <select id="chargeCalculationType" name="chargecalculation" class="form-select" required ng-model="formData.chargeCalculationType" [ngModel]="(formData?.chargeCalculationType) ?? null" (ngModelChange)="formData.chargeCalculationType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.selectone') | translate }}</option><option *ngFor="let chargecalculation of (chargeCalculationTypeOptions) | fmtFilter:filterChargeCalculations(formData?.chargeTimeType)" [ngValue]="chargecalculation?.id">{{ (chargecalculation?.code) | translate }}</option>
                             
                         </select>
                     </div>

@@ -28,7 +28,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr class="pointer-main" *ngFor="let user of ((users | ngjsOrderBy:'firstname':reverse) | ngjsFilter:filterText | ngjsPage:pager.page:UsersPerPage); let $index = index">
+            <tr class="pointer-main" *ngFor="let user of ((users | fmtOrderBy:'firstname':reverse) | fmtFilter:filterText | fmtPage:pager.page:UsersPerPage); let $index = index">
                 <td class="pointer" (click)="routeTo(user.id); null">{{ user?.firstname }}</td>
                 <td class="pointer" (click)="routeTo(user.id); null">{{ user?.lastname }}</td>
                 <td class="pointer" (click)="routeTo(user.id); null">{{ user?.email }}</td>
@@ -36,6 +36,6 @@
             </tr>
             </tbody>
         </table>
-        <mifos-pagination [page]="pager.page" [totalItems]="((users | ngjsOrderBy:'firstname':reverse) | ngjsFilter:filterText)?.length || 0" [itemsPerPage]="UsersPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+        <mifos-pagination [page]="pager.page" [totalItems]="((users | fmtOrderBy:'firstname':reverse) | fmtFilter:filterText)?.length || 0" [itemsPerPage]="UsersPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
     </div>
 </div>

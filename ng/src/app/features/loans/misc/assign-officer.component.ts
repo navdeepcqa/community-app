@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import { LoanTemplate, NamedOption } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/assignloanofficer/:id` (S6-R022). Port of assignloanofficer.html + AssignLoanOfficerController.js. */
 @Component({
@@ -15,9 +17,9 @@ import { LOANS_IMPORTS } from '../loans-imports';
 })
 export class AssignLoanOfficerComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
@@ -44,16 +46,16 @@ export class AssignLoanOfficerComponent implements OnInit {
   }
 
   cancel(): void {
-    this.nav.go('/viewloanaccount/' + this.id);
+    this.nav.navigate('/viewloanaccount/' + this.id);
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale;
-    this.formData.dateFormat = this.fmt.df;
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     this.formData.fromLoanOfficerId = this.data!.loanOfficerId || '';
-    this.formData.assignmentDate = this.fmt.date(this.formData.assignmentDate, this.fmt.df);
+    this.formData.assignmentDate = this.fmt.dateOrValue(this.formData.assignmentDate, this.fmt.dateFormat);
     this.api.loanSave({ command: 'assignloanofficer', loanId: this.id }, this.formData).subscribe((data) => {
-      this.nav.go('/viewloanaccount/' + data.loanId);
+      this.nav.navigate('/viewloanaccount/' + data.loanId);
     });
   }
 }

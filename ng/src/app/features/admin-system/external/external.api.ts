@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 /** One configuration property of an external service (S3, SMTP, SMS, NOTIFICATION). */
 export interface ExternalServiceProperty {
@@ -12,7 +13,7 @@ export interface ExternalServiceProperty {
 /** `/externalservice/:type` (legacy `externalServicesResource`, `externalServicesS3Resource`, `…SMTPResource`, `…NotificationResource`). */
 @Injectable({ providedIn: 'root' })
 export class ExternalServicesApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   get(type: string | undefined): QuietObservable<ExternalServiceProperty[]> {
     return this.http.get<ExternalServiceProperty[]>(['externalservice', type]);

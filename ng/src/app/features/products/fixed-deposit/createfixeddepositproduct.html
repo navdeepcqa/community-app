@@ -431,7 +431,7 @@
                     <hr>
                     <div class="row mb-3 px-0">
                         <div class="col-sm-3">
-                            <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | ngjs:'filter':formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
+                            <select class="form-select" ng-model="chargeId" [ngModel]="(chargeId) ?? null" (ngModelChange)="chargeId = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null" class="displaynone">{{ ('label.selectcharge') | translate }}</option><option *ngFor="let charge of (product?.chargeOptions) | fmtFilter:formData?.currencyCode" [ngValue]="charge?.id">{{ ((charge?.name+' '+'('+charge?.currency?.name+')')) }}</option>
                                 
                             </select>
                         </div>
@@ -451,7 +451,7 @@
                             <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                                 <td>{{ charge?.name }},{{ charge?.currency?.displaySymbol }}</td>
                                 <td>{{ charge?.chargeCalculationType?.value }}</td>
-                                <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+                                <td>{{ (charge?.amount) | fmtNumber }}</td>
                                 <td>{{ charge?.chargeTimeType?.value }}</td>
                                 <td><a href="" (click)="deleteCharge($index); null"><i class="fa fa-times-circle fa-2x"></i></a></td>
                             </tr>
@@ -677,19 +677,19 @@
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.currencyinmultiplesof') | translate }}</td>
-                            <td colspan="3">{{ (depositproduct?.inMultiplesOf) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (depositproduct?.inMultiplesOf) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.input.minDepositAmount') | translate }}</td>
-                            <td colspan="3">{{ (depositproduct?.minDepositAmount) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (depositproduct?.minDepositAmount) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.input.default.deposit.amount') | translate }}</td>
-                            <td colspan="3">{{ (depositproduct?.depositAmount) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (depositproduct?.depositAmount) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.input.maxDepositAmount') | translate }}</td>
-                            <td colspan="3">{{ (depositproduct?.maxDepositAmount) | ngjs:'number' }}</td>
+                            <td colspan="3">{{ (depositproduct?.maxDepositAmount) | fmtNumber }}</td>
                         </tr>
                         <!--<tr>
                             <td>{{'label.heading.nominalannualinterestrate' | translate}}</td>
@@ -748,7 +748,7 @@
                         </tr>-->
                         <tr [class.ng-hide]="!(depositproduct?.preClosurePenalInterest)">
                             <td>{{ ('label.heading.preclosurepenalapplicable') | translate }}</td>
-                            <td>{{ (depositproduct?.preClosurePenalInterest) | ngjs:'number' }} &nbsp; &nbsp; % &nbsp; &nbsp; On
+                            <td>{{ (depositproduct?.preClosurePenalInterest) | fmtNumber }} &nbsp; &nbsp; % &nbsp; &nbsp; On
                                 &nbsp;&nbsp; {{ depositproduct?.preClosurePenalInterestOnType?.value }}
                             </td>
                         </tr>
@@ -768,10 +768,10 @@
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.interestratechart.valid.from') | translate }} :
-                                {{ (depositproduct?.activeChart?.fromDate) | ngjs:'DateFormat' }}
+                                {{ (depositproduct?.activeChart?.fromDate) | userDate }}
                             </td>
                             <td>{{ ('label.heading.interestratechart.valid.to') | translate }} :
-                                {{ (depositproduct?.activeChart?.endDate) | ngjs:'DateFormat' }}
+                                {{ (depositproduct?.activeChart?.endDate) | userDate }}
                             </td>
                             &nbsp;
                         </tr>
@@ -821,7 +821,7 @@
                         <tr *ngFor="let charge of charges; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                             <td>{{ charge?.name }}</td>
                             <td>{{ charge?.chargeCalculationType?.value }}</td>
-                            <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+                            <td>{{ (charge?.amount) | fmtNumber }}</td>
                             <td>{{ charge?.chargeTimeType?.value }}</td>
                         </tr>
                         <tr>

@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { ChargeSummary, NamedOption } from '../common/product-http';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { ChargesApi } from '../charges/charges.api';
 import { ShareProduct, ShareProductForm } from './share-product.model';
 import { ShareProductsApi } from './share-products.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** `#/editshareproduct/:id` (S4-R018), EditShareProductController.js. */
 @Component({
@@ -18,10 +21,10 @@ export class EditshareproductComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(ShareProductsApi);
   private readonly chargesApi = inject(ChargesApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   visitValidation = false;
   formData: ShareProductForm = { marketPricePeriods: [] };
@@ -79,7 +82,7 @@ export class EditshareproductComponent implements OnInit {
   }
 
   addMarketPricePeriod(): void {
-    this.formData.marketPricePeriods.push({ locale: this.fmt.locale(), dateFormat: this.fmt.df() });
+    this.formData.marketPricePeriods.push({ locale: this.fmt.localeCode, dateFormat: this.fmt.dateFormat });
   }
 
   deleteMarketPricePeriod(index: number): void {
@@ -107,11 +110,11 @@ export class EditshareproductComponent implements OnInit {
     const chargesSelected = this.charges.map((c) => ({ id: c.id }));
     for (const period of this.formData.marketPricePeriods) {
       period.fromDate = this.fmt.date(period.fromDate);
-      period.locale = this.fmt.locale();
-      period.dateFormat = this.fmt.df();
+      period.locale = this.fmt.localeCode;
+      period.dateFormat = this.fmt.dateFormat;
     }
     this.formData.chargesSelected = chargesSelected;
-    this.formData.locale = this.fmt.locale();
+    this.formData.locale = this.fmt.localeCode;
     this.api.update(this.product?.id, this.formData).subscribe((data) => this.nav.go('/viewshareproduct/' + data.resourceId));
   }
 }

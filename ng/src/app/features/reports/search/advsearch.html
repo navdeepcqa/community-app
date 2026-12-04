@@ -147,7 +147,7 @@
 				            </tr>
 				            </thead>
 				            <tbody>
-				            <tr *ngFor="let result of (searchResults) | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+				            <tr *ngFor="let result of (searchResults) | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
 				                <td class="pointer" (click)="routeTo()">{{ result?.officeName }}</td>
 				                <td class="pointer" (click)="routeTo()">{{ result?.loanProductName }}</td>
 				                <td class="pointer" (click)="routeTo()">{{ result?.count }}</td>
@@ -180,29 +180,29 @@
 							</tr>
 							</thead>
 							<tbody>
-							<tr *ngFor="let result of (clientResults) | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+							<tr *ngFor="let result of (clientResults) | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
 								<td class="pointer">{{ result?.clientAccountNo }} - {{ result?.clientName }}</td>
 								<td class="pointer">{{ result?.loanProductId }} - {{ result?.loanProductName }}</td>
 								<td class="pointer ">{{ formatteddisbursedDate }}</td>
-								<td class="pointer justifyright">{{ (result?.disbursementAmount) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (result?.disbursementAmount) | fmtNumber }}</td>
 								<td class="pointer">{{ formattedmaturedDate }}</td>
-								<td class="pointer justifyright">{{ (result?.principalOutstanding) | ngjs:'number' }}</td>
-								<td class="pointer justifyright">{{ (result?.principalRepaid) | ngjs:'number' }}</td>
-								<td class="pointer justifyright">{{ (result?.arrearsAmount) | ngjs:'number' }}</td>
-								<td class="pointer justifyright">{{ (result?.interestOutstanding) | ngjs:'number' }}</td>
-								<td class="pointer justifyright">{{ (result?.interestRepaid) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (result?.principalOutstanding) | fmtNumber }}</td>
+								<td class="pointer justifyright">{{ (result?.principalRepaid) | fmtNumber }}</td>
+								<td class="pointer justifyright">{{ (result?.arrearsAmount) | fmtNumber }}</td>
+								<td class="pointer justifyright">{{ (result?.interestOutstanding) | fmtNumber }}</td>
+								<td class="pointer justifyright">{{ (result?.interestRepaid) | fmtNumber }}</td>
 							</tr>
 							<tr class="pointer-main">
 								<td class="pointer"><strong>{{ ('label.heading.total') | translate }} : </strong></td>
 								<td class="pointer"></td>
 								<td class="pointer"></td>
-								<td class="pointer justifyright">{{ (totaldisburementAmount) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (totaldisburementAmount) | fmtNumber }}</td>
 								<td class="pointer"></td>
-								<td class="pointer justifyright">{{ (totalPrincipalOutstanding) | ngjs:'number' }}</td>
-								<td class="pointer justifyright">{{ (totalPrincipalRepaid) | ngjs:'number' }}</td>
-								<td class="pointer">{{ (totalArrearsAmount) | ngjs:'number' }}</td>
-								<td class="pointer justifyright">{{ (totalInterestOutstanding) | ngjs:'number' }}</td>
-								<td class="pointer justifyright">{{ (totalInterestRepaid) | ngjs:'number' }}</td>
+								<td class="pointer justifyright">{{ (totalPrincipalOutstanding) | fmtNumber }}</td>
+								<td class="pointer justifyright">{{ (totalPrincipalRepaid) | fmtNumber }}</td>
+								<td class="pointer">{{ (totalArrearsAmount) | fmtNumber }}</td>
+								<td class="pointer justifyright">{{ (totalInterestOutstanding) | fmtNumber }}</td>
+								<td class="pointer justifyright">{{ (totalInterestRepaid) | fmtNumber }}</td>
 							</tr>
 							</tbody>
 						</table>

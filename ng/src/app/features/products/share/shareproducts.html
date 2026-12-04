@@ -21,13 +21,13 @@
             </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let shareproduct of ((shareproducts?.pageItems) | ngjs:'orderBy':'name' | ngjs:'filter':filterText) | ngjsPage:page:(ShareProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+        <tr *ngFor="let shareproduct of ((shareproducts?.pageItems) | fmtOrderBy:'name' | fmtFilter:filterText) | fmtPage:page:(ShareProductsPerPage); let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
             <td class="pointer" (click)="routeTo(shareproduct.id); null">{{ shareproduct?.name }}</td>
             <td class="pointer" (click)="routeTo(shareproduct.id); null">{{ shareproduct?.shortName }}</td>
             <td class="pointer" (click)="routeTo(shareproduct.id); null">{{ shareproduct?.totalShares }}</td>
         </tr>
         </tbody>
         </table>
-        <mifos-pagination [page]="page" [totalItems]="((shareproducts?.pageItems) | ngjs:'orderBy':'name' | ngjs:'filter':filterText)?.length || 0" [itemsPerPage]="ShareProductsPerPage" (pageChange)="page = $event" />
+        <mifos-pagination [page]="page" [totalItems]="((shareproducts?.pageItems) | fmtOrderBy:'name' | fmtFilter:filterText)?.length || 0" [itemsPerPage]="ShareProductsPerPage" (pageChange)="page = $event" />
     </div>
 </div>    

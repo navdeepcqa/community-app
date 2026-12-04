@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { AccountButtons, AccountDetails } from '../account-details';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { SavingsNav, run } from '../savings-shared';
+import { run } from '../savings-shared';
 import { GsimAccount, SavingsCharge } from '../savings.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 /**
  * `#/viewgsimaccount/:groupId/:gsimAccountNumber` (S7-R007). Port of `views/savings/viewgsimaccount.html` +
@@ -15,7 +16,6 @@ import { GsimAccount, SavingsCharge } from '../savings.models';
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './viewgsimaccount.html',
 })
@@ -23,7 +23,7 @@ export class ViewgsimaccountComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
+  private readonly nav = inject(NavigationService);
 
   groupId = '';
   gsimAccountNumber = '';

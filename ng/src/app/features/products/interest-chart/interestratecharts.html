@@ -15,9 +15,9 @@
     <div class="row-fluid">
         <legend>{{ ('label.heading.interestratecharts') | translate }}</legend>
 
-        <div *ngFor="let chart of (charts) | ngjs:'orderBy':'fromDate':true; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
-            <span>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (chart?.fromDate) | ngjs:'DateFormat' }}</span>
-            &nbsp;&nbsp;<span>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (chart?.endDate) | ngjs:'DateFormat' }}
+        <div *ngFor="let chart of (charts) | fmtOrderBy:'fromDate':true; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+            <span>{{ ('label.heading.interestratechart.valid.from') | translate }} : {{ (chart?.fromDate) | userDate }}</span>
+            &nbsp;&nbsp;<span>{{ ('label.heading.interestratechart.valid.to') | translate }} : {{ (chart?.endDate) | userDate }}
     </span>
 
             <div class="float-end">

@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductNavigation } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { ShareProduct } from './share-product.model';
 import { ShareProductsApi } from './share-products.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/viewshareproduct/:id` (S4-R019), ViewShareProductController.js. */
 @Component({
@@ -15,7 +16,7 @@ import { ShareProductsApi } from './share-products.api';
 export class ViewshareproductComponent implements OnInit {
   readonly id = input<string | null>(null);
   private readonly api = inject(ShareProductsApi);
-  private readonly nav = inject(ProductNavigation);
+  private readonly nav = inject(NavigationService);
 
   shareproduct: ShareProduct | null = null;
   hasAccounting = false;

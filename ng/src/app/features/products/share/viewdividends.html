@@ -22,10 +22,10 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let dividend of (dividendTransactions?.currentPageItems) | ngjs:'orderBy':'name' | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let dividend of (dividendTransactions?.currentPageItems) | fmtOrderBy:'name' | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <td class="pointer">{{ dividend?.accountData?.clientName }}</td>
                 <td class="pointer">{{ dividend?.accountData?.accountNo }}</td>
-                <td class="pointer">{{ (dividend?.amount) | ngjs:'number' }}</td>
+                <td class="pointer">{{ (dividend?.amount) | fmtNumber }}</td>
                 <td class="pointer">{{ dividend?.status?.value }}</td>
             </tr>
             </tbody>

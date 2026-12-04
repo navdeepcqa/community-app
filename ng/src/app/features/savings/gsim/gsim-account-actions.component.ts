@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { LookupApi, SavingsApi } from '../savings.api';
-import { LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { Params, run } from '../savings-shared';
 import { GsimAccount, PaymentType, SavingsCharge, SavingsTransaction, TransactionTemplate } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 interface GsimActionForm {
   approvedOnDate?: Date | string;
@@ -86,7 +89,6 @@ const SIMPLE: Record<string, [string, string | undefined, DateField | undefined,
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './gsim-account-actions.html',
 })
@@ -94,8 +96,8 @@ export class GsimAccountActionsComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SavingsApi);
   private readonly lookups = inject(LookupApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
 
   readonly restrictDate = new Date();
@@ -297,8 +299,8 @@ export class GsimAccountActionsComponent implements OnInit {
     const toParent = () => this.nav.go('/viewgsimaccount/' + this.parentGSIM?.groupId + '/' + this.parentGSIM?.accountNumber);
     let params: Params = { command: action };
     if (action != 'undoapproval' && action != 'gsimDeposit') {
-      f.locale = this.fmt.locale();
-      f.dateFormat = this.fmt.df();
+      f.locale = this.fmt.localeCode;
+      f.dateFormat = this.fmt.dateFormat;
     }
     if (action == 'gsimDeposit') {
       const savingsArray: GsimDepositRequest[] = [];
@@ -306,8 +308,8 @@ export class GsimAccountActionsComponent implements OnInit {
         const row = this.depositArray[j];
         if (row.transactionAmount) {
           const temp: GsimDepositRequest = {
-            locale: this.fmt.locale(),
-            dateFormat: this.fmt.df(),
+            locale: this.fmt.localeCode,
+            dateFormat: this.fmt.dateFormat,
             transactionDate: this.fmt.date(f.transactionDate),
             transactionAmount: row.transactionAmount,
             childAccountId: row.childAccountId,

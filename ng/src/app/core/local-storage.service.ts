@@ -1,5 +1,4 @@
-import { Injectable, inject } from '@angular/core';
-import { LegacyBridgeService } from './legacy-bridge.service';
+import { Injectable } from '@angular/core';
 
 /**
  * BR-9: local storage with the baseline key names. Port of app/scripts/modules/localstorage.js with the
@@ -9,8 +8,6 @@ export const STORAGE_PREFIX = 'mifosX.';
 
 @Injectable({ providedIn: 'root' })
 export class LocalStorageService {
-  private readonly bridge = inject(LegacyBridgeService);
-
   get<T = unknown>(key: string): T | string | null {
     const item = localStorage.getItem(STORAGE_PREFIX + key);
     if (!item || item === 'null') {
@@ -26,12 +23,6 @@ export class LocalStorageService {
     const stored = value === undefined ? null : value;
     const text = stored !== null && typeof stored === 'object' ? JSON.stringify(stored) : String(stored);
     localStorage.setItem(STORAGE_PREFIX + key, text);
-    // Same notification the legacy service broadcasts on setItem.
-    this.bridge.broadcast('LocalStorageModule.notification.setitem', {
-      key,
-      newvalue: text,
-      storageType: 'localStorage',
-    });
   }
 
   remove(key: string): void {

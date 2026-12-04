@@ -22,7 +22,7 @@
         </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let rule of (rules) | ngjs:'orderBy':'name':reverse; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+        <tr *ngFor="let rule of (rules) | fmtOrderBy:'name':reverse; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
             <td class="pointer width14" (click)="routeTo(rule.id); null">{{ rule?.name }}</td>
             <td class="pointer width14" (click)="routeTo(rule.id); null">{{ rule?.officeName }}</td>
             <td class="pointer width overflow" (click)="routeTo(rule.id); null"><span *ngFor="let tags of rule?.debitTags; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">{{ tags?.tag?.name }}, </span></td>

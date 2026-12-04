@@ -41,7 +41,7 @@
 	                </tr>
 	                <tr>
 	                    <td>{{ ('label.heading.amount') | translate }}</td>
-	                    <td>{{ (charge?.amount) | ngjs:'number' }}</td>
+	                    <td>{{ (charge?.amount) | fmtNumber }}</td>
 	                </tr>
 	                <tr>
 	                    <td>{{ ('label.heading.chargetimetype') | translate }}</td>
@@ -81,7 +81,7 @@
 					</tr>
 	                <tr>
 	                    <td>{{ ('label.heading.active') | translate }}</td>
-	                    <td>{{ (charge?.active) | ngjs:'YesOrNo' }}</td>
+	                    <td>{{ (charge?.active) | yesOrNo }}</td>
 	                </tr>
 	                <tr>
 	                    <td>{{ ('label.heading.chargepaymentmode') | translate }}</td>

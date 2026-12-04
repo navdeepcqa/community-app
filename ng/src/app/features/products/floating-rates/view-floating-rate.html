@@ -40,12 +40,12 @@
                     <th>{{ ('label.heading.interestrate') | translate }}</th>
                     <th>{{ ('label.heading.isdifferentaialtobaselendingrate') | translate }}</th>
                 </tr>
-                <tr *ngFor="let rateperiod of (ratePeriods) | ngjs:'orderBy':'rateperiod.fromDate'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
+                <tr *ngFor="let rateperiod of (ratePeriods) | fmtOrderBy:'rateperiod.fromDate'; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even">
                     <td>
-                        <label class="col-form-label text-sm-end">{{ (rateperiod?.fromDate) | ngjs:'DateFormat' }}</label>
+                        <label class="col-form-label text-sm-end">{{ (rateperiod?.fromDate) | userDate }}</label>
                     </td>
                     <td>
-                        <label class="col-form-label text-sm-end">{{ (rateperiod?.interestRate) | ngjs:'FormatNumber' }}</label>
+                        <label class="col-form-label text-sm-end">{{ (rateperiod?.interestRate) | formatAmount }}</label>
                     </td>
                     <td>
                         <input id="isDifferentialToBaseLendingRate" [attr.name]="'isDifferentialToBaseLendingRate'" [name]="'isDifferentialToBaseLendingRate_' + $index" type="checkbox" disabled ng-model="rateperiod.isDifferentialToBaseLendingRate" [ngModel]="rateperiod?.isDifferentialToBaseLendingRate" (ngModelChange)="rateperiod.isDifferentialToBaseLendingRate = $event" />

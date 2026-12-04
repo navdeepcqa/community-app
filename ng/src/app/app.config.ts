@@ -1,6 +1,6 @@
 import {
   ApplicationConfig,
-  ApplicationRef,
+  EnvironmentInjector,
   inject,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
@@ -16,38 +16,31 @@ import {
   RouteReuseStrategy,
   withHashLocation,
 } from '@angular/router';
-import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { firstValueFrom, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { buildRoutes } from './app.routes';
 import { apiInterceptor } from './core/api.interceptor';
-import { API_VERSION_PATH, currentApiConfig } from './core/api-config';
-import { LanguageSyncService, LegacyFilesTranslateLoader } from './core/i18n';
-import { LegacyBridgeService } from './core/legacy-bridge.service';
-import { LEGACY_MODELS, NativeLegacyInjector } from './core/legacy-services';
+import { API_VERSION_PATH } from './core/api-config';
+import { AppEvents } from './core/app-events.service';
+import { LegacyFilesTranslateLoader } from './core/i18n';
+import { LocaleService } from './core/locale.service';
 import { LocalStorageService } from './core/local-storage.service';
-import { loadNgLocale } from './core/native-legacy';
-import { createNativeBuiltins } from './core/native-services';
-import { ResourceFactory } from './core/resource-factory.service';
 import { featureProviders } from './features/feature-providers';
-import { resourceShim } from './features/products/legacy-screen';
 import { prefetchScreens, useRootFeatureInjector } from './lazy-route.component';
-import { registerAppFilters } from './shared/ng-app-filters';
-import { registerNgFilter } from './shared/ng-core-lite';
-import { EnvironmentInjector } from '@angular/core';
 import { initTrailingSlashParity } from './core/trailing-slash';
 import { installAnchorClickParity } from './core/anchor-click';
 
 /**
  * NotificationResponseHeaderProvider.js as an Angular interceptor: every API response except the notification
- * endpoints broadcasts `eventFired` with the `X-Notification-Refresh` header (the bell refreshes on it).
+ * endpoints emits `eventFired` with the `X-Notification-Refresh` header (the bell refreshes on it).
  */
 export const notificationRefreshInterceptor: HttpInterceptorFn = (req, next) => {
-  const bridge = inject(LegacyBridgeService);
+  const events = inject(AppEvents);
   return next(req).pipe(
     tap((event) => {
       if (event instanceof HttpResponse && !req.url.includes('notifications')) {
-        bridge.broadcast('eventFired', { notificationStatus: event.headers.get('X-Notification-Refresh') });
+        events.emit('eventFired', event.headers.get('X-Notification-Refresh'));
       }
     }),
   );
@@ -63,64 +56,35 @@ export class NgRouteReuseStrategy extends BaseRouteReuseStrategy {
   }
 }
 
-/** S10 start-up: native AngularJS services, app filters, locale and translations before the first render. */
-async function startNative(): Promise<void> {
-  const bridge = inject(LegacyBridgeService);
-  const appRef = inject(ApplicationRef);
+/**
+ * AuthenticationService 'OnUserPreLogout': drop the stored user data (it holds the base64 authentication key) and the
+ * user's two-factor token, and invalidate the two-factor token on the server (the original app sent the literal
+ * `"null"` token, since it did not keep the token in that variable).
+ */
+export function signOutCleanup(storage: LocalStorageService, http: HttpClient): void {
+  const userData = storage.get<{ username?: string }>('userData');
+  const username = userData && typeof userData === 'object' ? userData.username : undefined;
+  storage.remove('userData');
+  const tokens = storage.get<Record<string, unknown>>('twofactor');
+  if (username && tokens && typeof tokens === 'object' && username in tokens) {
+    delete tokens[username];
+    storage.set('twofactor', tokens);
+  }
+  http.post(`${API_VERSION_PATH}/twofactor/invalidate`, '{"token": "null"}').subscribe({ error: () => undefined });
+}
+
+/** Start-up: sign-out cleanup, dialogs closed on navigation, locale and translations before the first render. */
+async function startApp(): Promise<void> {
   const http = inject(HttpClient);
-  const translate = inject(TranslateService);
   const storage = inject(LocalStorageService);
   const router = inject(Router);
-  const rf = inject(ResourceFactory);
   const modals = inject(NgbModal);
   const env = inject(EnvironmentInjector);
-  const languageSync = inject(LanguageSyncService);
+  const events = inject(AppEvents);
+  const locale = inject(LocaleService);
 
   useRootFeatureInjector();
-  bridge.nativeFallback = true;
-  bridge.nativeTick = () => appRef.tick();
-  const rootScope = bridge.nativeRootScope();
-  // ResourceFactoryProvider set these on $rootScope (bulk import template links read them).
-  const api = currentApiConfig();
-  rootScope.hostUrl = api.host;
-  rootScope.tenantIdentifier = api.tenantId;
-  // The legacy controllers read mifosX.models (Langs, LoggedInUser, roleMap) as a global.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (window as any).mifosX = { models: LEGACY_MODELS };
-  const builtins = createNativeBuiltins(
-    {
-      http,
-      rootScope,
-      location: bridge.nativeLocation(),
-      translate,
-      resourceFactory: resourceShim(rf),
-      reloadRoute: () => {
-        const url = router.url;
-        router.navigateByUrl('/__reload', { skipLocationChange: true }).then(() => router.navigateByUrl(url));
-      },
-    },
-    () => appRef.tick(),
-  );
-  bridge.nativeInjector = new NativeLegacyInjector(builtins);
-
-  // Legacy AuthenticationService 'OnUserPreLogout' (removed with AngularJS in S10): drop the stored user data (it holds
-  // the base64 authentication key) and the user's two-factor token, and invalidate the two-factor token on the server.
-  bridge.on('OnUserPreLogout', () => {
-    const userData = storage.get<{ username?: string }>('userData');
-    const username = userData && typeof userData === 'object' ? userData.username : undefined;
-    storage.remove('userData');
-    const tokens = storage.get<Record<string, unknown>>('twofactor');
-    if (username && tokens && typeof tokens === 'object' && username in tokens) {
-      delete tokens[username];
-      storage.set('twofactor', tokens);
-    }
-    http.post(`${API_VERSION_PATH}/twofactor/invalidate`, '{"token": "undefined"}').subscribe({ error: () => undefined });
-  });
-
-  registerAppFilters((key) => storage.get(key));
-  registerNgFilter('translate', (key: unknown, params?: unknown) =>
-    key === undefined || key === null || key === '' ? key : translate.instant(String(key), params as Record<string, unknown>),
-  );
+  events.on('OnUserPreLogout', () => signOutCleanup(storage, http));
 
   // Fixed in S10 (build-s10.md §2.5): a dialog never outlives the page it was opened on.
   router.events.subscribe((e) => {
@@ -129,15 +93,12 @@ async function startNative(): Promise<void> {
     }
   });
 
-  const lang = storage.languageCode();
-  await loadNgLocale(lang);
-  await firstValueFrom(translate.use(lang)).catch(() => undefined);
-  languageSync.start();
+  await locale.init();
   // Bulk screen prefetch once someone is signed in (restored session, or after sign-in), not while the login form waits.
   const signedIn = localStorage.getItem('sessionData')
     ? Promise.resolve()
     : new Promise<void>((resolve) => {
-        const off = bridge.on('UserAuthenticationSuccessEvent', () => {
+        const off = events.on('UserAuthenticationSuccessEvent', () => {
           off();
           resolve();
         });
@@ -154,7 +115,7 @@ export const appConfig: ApplicationConfig = {
     ...featureProviders().slice(2),
     provideRouter(buildRoutes(), withHashLocation()),
     { provide: RouteReuseStrategy, useClass: NgRouteReuseStrategy },
-    provideAppInitializer(startNative),
+    provideAppInitializer(startApp),
     provideAppInitializer(initTrailingSlashParity),
     provideAppInitializer(() => installAnchorClickParity()),
   ],

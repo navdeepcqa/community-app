@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 /** A credit bureau Fineract knows (`GET /CreditBureauConfiguration`). */
 export interface CreditBureau {
@@ -49,7 +50,7 @@ export interface LoanProductOption {
 /** `/CreditBureauConfiguration/…` (legacy `creditBureauTemplate`, `creditBureauSummary`, `creditBureauMapping`, …). */
 @Injectable({ providedIn: 'root' })
 export class CreditBureauApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   /** `GET /CreditBureauConfiguration` (the legacy URL ends in `/`, which `$resource` strips). */
   bureaus(): QuietObservable<CreditBureau[]> {

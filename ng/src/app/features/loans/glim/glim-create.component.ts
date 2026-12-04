@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { LoansApi } from '../loans.api';
 import {
   BatchRequest,
@@ -18,8 +18,10 @@ import {
   LoanTemplate,
   NamedOption,
 } from '../loans.models';
-import { LegacyFormat, ScreenNav, ngjsEq } from '../common/screen-support';
 import { LOANS_IMPORTS } from '../loans-imports';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Route `#/newglimaccount/:groupId` (S6-R005). Port of newglimaccount.html + NewGLIMAccountController.js (GLIM applications as one enclosing-transaction batch). */
 @Component({
@@ -28,14 +30,13 @@ import { LOANS_IMPORTS } from '../loans-imports';
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
   imports: [...LOANS_IMPORTS],
-  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './glim-create.component.html',
 })
 export class GlimCreateComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
-  readonly ngjsEq = ngjsEq;
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
+  readonly sameOption = sameOption;
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   newloanaccountform: DynamicJson;
@@ -204,7 +205,7 @@ export class GlimCreateComponent implements OnInit {
             this.formDat.datatables[index] = { data: {} };
           }
           if (!this.formData.datatables![index] || !Object.keys(this.formData.datatables![index]).length) {
-            this.formData.datatables![index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.fmt.locale } };
+            this.formData.datatables![index] = { registeredTableName: datatable.registeredTableName, data: { locale: this.fmt.localeCode } };
           }
           if (datatable.columnHeaderData[i].columnDisplayType == 'DATETIME') {
             this.formDat.datatables[index].data[datatable.columnHeaderData[i].columnName] = {};
@@ -253,17 +254,17 @@ export class GlimCreateComponent implements OnInit {
       this.datatables.forEach((datatable: LoanDataTable, index: number) => {
         this.columnHeaders = datatable.columnHeaderData;
         this.columnHeaders.forEach((_c, i) => {
-          this.dateFormat = this.fmt.df + ' ' + this.tf;
+          this.dateFormat = this.fmt.dateFormat + ' ' + this.tf;
           const col = this.columnHeaders[i];
           const val = this.formDat.datatables[index].data[col.columnName];
           if (col.columnDisplayType == 'DATE') {
             if (val !== undefined) {
-              f.datatables![index].data[col.columnName] = this.fmt.date(val, this.dateFormat);
+              f.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val, this.dateFormat);
               f.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           } else if (col.columnDisplayType == 'DATETIME') {
             if (val.date !== undefined && val.time !== undefined) {
-              f.datatables![index].data[col.columnName] = this.fmt.date(val.date, this.fmt.df) + ' ' + this.fmt.date(val.time, this.tf);
+              f.datatables![index].data[col.columnName] = this.fmt.dateOrValue(val.date, this.fmt.dateFormat) + ' ' + this.fmt.dateOrValue(val.time, this.tf);
               f.datatables![index].data['dateFormat'] = this.dateFormat;
             }
           }
@@ -278,11 +279,11 @@ export class GlimCreateComponent implements OnInit {
     for (const i in clients) {
       if (clients[i].isSelected) totalLoan += parseFloat(clients[i].principal as unknown as string);
     }
-    const charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amount, dueDate: this.fmt.date(c.dueDate, this.fmt.df) }));
+    const charges = this.charges.map((c: FormCharge) => ({ chargeId: c.chargeId, amount: c.amount, dueDate: this.fmt.dateOrValue(c.dueDate, this.fmt.dateFormat) }));
     console.log('gsim id' + f.gsimAccountId);
     let child = 0;
-    const reqThirdDate = this.fmt.date(this.date.third, this.fmt.df);
-    const reqFourthDate = this.fmt.date(this.date.fourth, this.fmt.df);
+    const reqThirdDate = this.fmt.dateOrValue(this.date.third, this.fmt.dateFormat);
+    const reqFourthDate = this.fmt.dateOrValue(this.date.fourth, this.fmt.dateFormat);
     let applicationCount = 0;
     for (const i in clients) if (clients[i].isSelected) applicationCount++;
     const applicationId = Math.floor(Math.random() * 9999999999 + 1);
@@ -290,7 +291,7 @@ export class GlimCreateComponent implements OnInit {
     for (const i in clients) {
       const client = clients[Number(i)];
       if (!client.isSelected) continue;
-      const loanApplication: DynamicJson = { charges, locale: this.fmt.locale, dateFormat: this.fmt.df, groupId: this.group.id, clientId: client.id };
+      const loanApplication: DynamicJson = { charges, locale: this.fmt.localeCode, dateFormat: this.fmt.dateFormat, groupId: this.group.id, clientId: client.id };
       if (this.caledars) loanApplication.calendarId = this.caledars[0].id;
       Object.assign(loanApplication, {
         loanType: 'glim',
@@ -319,8 +320,8 @@ export class GlimCreateComponent implements OnInit {
         loanApplication.totalLoan = totalLoan;
         loanApplication.isParentAccount = true;
       }
-      loanApplication.expectedDisbursementDate = this.fmt.date(this.loanApplicationCommonData.expectedDisbursementDate, this.fmt.df);
-      loanApplication.submittedOnDate = this.fmt.date(this.loanApplicationCommonData.submittedOnDate, this.fmt.df);
+      loanApplication.expectedDisbursementDate = this.fmt.dateOrValue(this.loanApplicationCommonData.expectedDisbursementDate, this.fmt.dateFormat);
+      loanApplication.submittedOnDate = this.fmt.dateOrValue(this.loanApplicationCommonData.submittedOnDate, this.fmt.dateFormat);
       loanApplication.syncDisbursementWithMeeting = this.loanApplicationCommonData.syncDisbursementWithMeeting;
       loanApplication.lastApplication = false;
       loanApplication.applicationId = applicationId;
@@ -336,18 +337,18 @@ export class GlimCreateComponent implements OnInit {
         if (data[i].statusCode == 200) this.response.success.push(data[i]);
         else this.response.failed.push(data[i]);
       }
-      if (this.response.failed.length === 0) this.nav.go('/viewgroup/' + this.group.id);
+      if (this.response.failed.length === 0) this.nav.navigate('/viewgroup/' + this.group.id);
     });
   }
 
   cancel(): void {
     if (this.clientId) {
-      this.nav.go('/viewclient/' + this.clientId);
+      this.nav.navigate('/viewclient/' + this.clientId);
     } else if (this.centerEntity) {
-      this.nav.go('/viewcenter/' + this.groupId);
+      this.nav.navigate('/viewcenter/' + this.groupId);
     }
     if (this.group.id) {
-      this.nav.go('/viewgroup/' + this.group.id);
+      this.nav.navigate('/viewgroup/' + this.group.id);
     }
   }
 }

@@ -1,18 +1,13 @@
-import { formatDate } from '@angular/common';
 import { Pipe, PipeTransform, inject } from '@angular/core';
-import { LegacyBridgeService } from '../core/legacy-bridge.service';
 import { LocalStorageService } from '../core/local-storage.service';
+import { formatDate } from './format/date-format';
+import { formatNumber } from './format/number-format';
 
 /**
- * Formats a Fineract date (`[yyyy, M, d]` array or anything `new Date()` accepts) with the user's date format.
- * Port of app/scripts/filters/DateFormat.js. While the hybrid runs it uses the legacy `dateFilter`, which follows the
- * user's locale through tmhDynamicLocale (French month names etc.), so output matches the baseline exactly.
+ * Formats a Fineract date (`[yyyy, M, d]` array or anything `new Date()` accepts) with the user's date format, in the
+ * user's language (French month names etc.); `''` for empty or invalid input. Port of app/scripts/filters/DateFormat.js.
  */
-export function formatFineractDate(
-  input: unknown,
-  format: string,
-  legacyDateFilter: ((value: Date, format: string) => string) | null,
-): string {
+export function formatFineractDate(input: unknown, format: string): string {
   if (!input) {
     return '';
   }
@@ -20,16 +15,15 @@ export function formatFineractDate(
   if (isNaN(date.getTime())) {
     return '';
   }
-  return legacyDateFilter ? legacyDateFilter(date, format) : formatDate(date, format, 'en-US');
+  return formatDate(date, format) as string;
 }
 
 @Pipe({ name: 'dateFormat', standalone: true, pure: false })
 export class DateFormatPipe implements PipeTransform {
-  private readonly bridge = inject(LegacyBridgeService);
   private readonly storage = inject(LocalStorageService);
 
   transform(input: unknown): string {
-    return formatFineractDate(input, this.storage.dateFormat(), this.bridge.dateFilter());
+    return formatFineractDate(input, this.storage.dateFormat());
   }
 }
 
@@ -76,7 +70,7 @@ export class PrettifyDataTableColumnPipe implements PipeTransform {
   }
 }
 
-const STATUS_CLASSES: Record<string, string> = {
+export const STATUS_CLASSES: Record<string, string> = {
   true: 'statusactive',
   false: 'statusdeleted',
   Active: 'statusactive',
@@ -145,21 +139,7 @@ export class UrlToStringPipe implements PipeTransform {
   }
 }
 
-/** AngularJS `number` filter (default fraction size: up to 3 decimals, grouping with commas). */
+/** The `number` filter with its default fraction size (up to 3 decimals, locale grouping); `''` for non-numbers. */
 export function angularNumber(value: unknown): string {
-  if (value === null || value === undefined || value === '' || isNaN(Number(value))) {
-    return '';
-  }
-  return Number(value).toLocaleString('en-US', { maximumFractionDigits: 3 });
-}
-
-/** Uses the legacy `number` filter during the hybrid (locale-aware like the baseline), else `angularNumber`. */
-@Pipe({ name: 'ngNumber', standalone: true, pure: false })
-export class AngularNumberPipe implements PipeTransform {
-  private readonly bridge = inject(LegacyBridgeService);
-  transform(value: unknown): string {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const legacy = this.bridge.get<any>('$filter');
-    return legacy ? legacy('number')(value) : angularNumber(value);
-  }
+  return (formatNumber(value) ?? '') as string;
 }

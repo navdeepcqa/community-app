@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CommandResult, CurrencyOption, apiUrl, Id, seg } from '../common/product-http';
+import { CurrencyOption, Id, seg } from '../common/product-http';
+import { CommandResult, apiPath } from '../../../core/api-url';
 
 export interface Collateral {
   id: number;
@@ -30,26 +31,26 @@ export class CollateralsApi {
   private readonly http = inject(HttpClient);
 
   getAll(): Observable<Collateral[]> {
-    return this.http.get<Collateral[]>(apiUrl('/collateral-management'));
+    return this.http.get<Collateral[]>(apiPath('/collateral-management'));
   }
 
   get(id: Id): Observable<Collateral> {
-    return this.http.get<Collateral>(apiUrl('/collateral-management' + seg(id)));
+    return this.http.get<Collateral>(apiPath('/collateral-management' + seg(id)));
   }
 
   currencies(): Observable<CurrencyOption[]> {
-    return this.http.get<CurrencyOption[]>(apiUrl('/collateral-management/template'));
+    return this.http.get<CurrencyOption[]>(apiPath('/collateral-management/template'));
   }
 
   create(body: CollateralForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/collateral-management'), body);
+    return this.http.post<CommandResult>(apiPath('/collateral-management'), body);
   }
 
   update(id: Id, body: CollateralForm): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/collateral-management' + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/collateral-management' + seg(id)), body);
   }
 
   delete(id: Id): Observable<CommandResult> {
-    return this.http.delete<CommandResult>(apiUrl('/collateral-management' + seg(id)));
+    return this.http.delete<CommandResult>(apiPath('/collateral-management' + seg(id)));
   }
 }

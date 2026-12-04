@@ -10,16 +10,17 @@ import { LateValidateDirective } from '../../shared/late-validate.directive';
 import { LEGACY_SELECT } from '../../shared/legacy-select';
 import { NgOptionsUnknownDirective } from '../../shared/ng-options-unknown.directive';
 import { NgTrimDirective } from '../../shared/ng-trim.directive';
-import { NGJS_PIPES, NgjsPipe } from '../../shared/ngjs-pipes';
+import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe, StatusLookupPipe } from '../../shared/pipes';
 import { ShowHideDirective } from '../../shared/show-hide.directive';
 import { CollapseDirective, TabDirective, TabsetComponent } from '../../shared/ui-bootstrap';
 import { WizardComponent, WzStepComponent } from '../../shared/wizard.component';
-import { NumberFormatDirective } from '../organization/number-format.directive';
 import { AsyncTypeaheadDirective } from './async-typeahead.directive';
 import { DropdownDirective, DropdownToggleDirective } from './dropdown.directive';
 import { UibTabDirective, UibTabsetComponent } from './uib-tabset.component';
+import { PlainElementsDirective } from '../../shared/plain-elements.directive';
+import { NumberFormatDirective } from '../../shared/number-format.directive';
 
 /**
  * Everything the loan screen templates use: Angular common/forms, translations, the shared Bootstrap 3 / AngularJS
@@ -28,6 +29,7 @@ import { UibTabDirective, UibTabsetComponent } from './uib-tabset.component';
  * uib-tabset / dropdown / async typeahead pieces only the loan screens need.
  */
 export const LOANS_IMPORTS = [
+  PlainElementsDirective,
   NgIf,
   NgFor,
   NgClass,
@@ -49,7 +51,7 @@ export const LOANS_IMPORTS = [
   DateFormatPipe,
   DotRemovePipe,
   PrettifyDataTableColumnPipe,
-  ...NGJS_PIPES,
+  ...FORMAT_PIPES,
   // AngularJS option values (number:1, string:x, '' placeholder): existing ContextQA cases pick options by value
   ...LEGACY_SELECT,
   // AngularJS ng-options "unknown" option (value `?`) while the model matches no option
@@ -58,7 +60,6 @@ export const LOANS_IMPORTS = [
   TabDirective,
   CollapseDirective,
   StatusLookupPipe,
-  NgjsPipe,
   NumberFormatDirective,
   NgTrimDirective,
   LateValidateDirective,

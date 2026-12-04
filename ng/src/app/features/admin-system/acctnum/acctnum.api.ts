@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export interface EnumOption {
   id: number;
@@ -39,7 +40,7 @@ export interface GlobalConfiguration {
 /** `/accountnumberformats` (legacy `accountNumberResources`, `accountNumberTemplateResource`). */
 @Injectable({ providedIn: 'root' })
 export class AccountNumberApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<AccountNumberFormat[]> {
     return this.http.get<AccountNumberFormat[]>(['accountnumberformats']);

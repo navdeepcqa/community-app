@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 /**
  * Data table rows are user-defined: their columns and values are only known at run time, so row values stay
@@ -81,7 +82,7 @@ export interface EntryRef {
 /** `/datatables/…` (legacy `DataTablesResource`). */
 @Injectable({ providedIn: 'root' })
 export class DatatablesApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<Datatable[]> {
     return this.http.get<Datatable[]>(['datatables']);

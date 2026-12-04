@@ -2,8 +2,11 @@ import { Directive, OnInit, TemplateRef, ViewChild, inject, input } from '@angul
 import { Observable } from 'rxjs';
 import { ChartSlab, InterestRateChart, incentivesDialog } from './account-application';
 import { LookupApi, SavingsApi, TransfersApi } from './savings.api';
-import { EnumOption, LegacyFormat, Page, Paginator, SavingsDialogs, SavingsNav, run, sameValue } from './savings-shared';
+import { EnumOption, Page, Paginator, SavingsDialogs, run } from './savings-shared';
 import { AccountOption, Currency, FineractDate, SavingsCharge, SavingsTransaction, StandingInstruction, Timeline } from './savings.models';
+import { FormatService } from '../../shared/format/format.service';
+import { NavigationService } from '../../core/navigation.service';
+import { sameValue } from '../../shared/forms';
 
 /** `/savingsaccounts/:id?associations=all` (and the fixed / recurring deposit equivalents). */
 export interface AccountDetails {
@@ -124,8 +127,8 @@ export abstract class AccountDetailsBase implements OnInit {
   protected readonly savings = inject(SavingsApi);
   protected readonly lookups = inject(LookupApi);
   protected readonly transfers = inject(TransfersApi);
-  protected readonly nav = inject(SavingsNav);
-  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(NavigationService);
+  protected readonly fmt = inject(FormatService);
   protected readonly dialogs = inject(SavingsDialogs);
   readonly cmp = sameValue;
 
@@ -211,12 +214,12 @@ export abstract class AccountDetailsBase implements OnInit {
       const params = {
         offset,
         limit,
-        locale: this.fmt.locale(),
+        locale: this.fmt.localeCode,
         fromAccountId: this.accountId,
         fromAccountType: 2,
         clientId: this.savingaccountdetails?.clientId,
         clientName: this.savingaccountdetails?.clientName,
-        dateFormat: this.fmt.df(),
+        dateFormat: this.fmt.dateFormat,
       };
       this.transfers.standingInstruction<Page<StandingInstruction>>(params).subscribe({ next: done, error: () => undefined });
     }, 14);

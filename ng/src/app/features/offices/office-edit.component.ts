@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LegacyBridgeService } from '../../core/legacy-bridge.service';
+import { NavigationService } from '../../core/navigation.service';
 import { LocalStorageService } from '../../core/local-storage.service';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { ChosenDirective } from '../../shared/chosen.directive';
@@ -133,7 +133,7 @@ export class OfficeEditComponent implements OnInit {
   readonly officeId = input<string | number | null>(null);
 
   private readonly api = inject(OfficesApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly storage = inject(LocalStorageService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -191,7 +191,7 @@ export class OfficeEditComponent implements OnInit {
     });
     const request = this.isEdit() ? this.api.update(this.officeId()!, command) : this.api.create(command);
     request.subscribe({
-      next: (data) => this.bridge.navigate('/viewoffice/' + data.resourceId),
+      next: (data) => this.nav.go('/viewoffice/' + data.resourceId),
       // The interceptor already shows the API error (BR-8); like the legacy $resource call, nothing else happens.
       error: () => undefined,
     });
@@ -205,12 +205,12 @@ export class OfficeEditComponent implements OnInit {
     if (typeof value === 'string') {
       return value;
     }
-    return formatFineractDate(value, format, this.bridge.dateFilter());
+    return formatFineractDate(value, format);
   }
 
   /** EditOfficeController: `new Date(dateFilter(openingDate, df))`. */
   private editDate(openingDate: number[]): Date | string {
-    const text = formatFineractDate(openingDate, this.storage.dateFormat(), this.bridge.dateFilter());
+    const text = formatFineractDate(openingDate, this.storage.dateFormat());
     const date = new Date(text);
     return isNaN(date.getTime()) ? text : date;
   }

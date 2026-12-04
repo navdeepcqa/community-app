@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { SavingsApi, SharesApi } from '../savings.api';
-import { SavingsNav, run } from '../savings-shared';
+import { run } from '../savings-shared';
 import { PurchasedShares, SavingsCharge, ShareAccount } from '../savings.models';
+import { NavigationService } from '../../../core/navigation.service';
 
 interface ActionButton {
   name: string;
@@ -39,7 +40,6 @@ const ACTION_PATHS: Record<string, (id: number) => string> = {
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './viewshareaccount.html',
 })
@@ -47,7 +47,7 @@ export class ViewshareaccountComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(SharesApi);
   private readonly savings = inject(SavingsApi);
-  private readonly nav = inject(SavingsNav);
+  private readonly nav = inject(NavigationService);
 
   shareaccountdetails?: ShareAccount;
   buttons?: { singlebuttons: ActionButton[]; options?: ActionButton[] };

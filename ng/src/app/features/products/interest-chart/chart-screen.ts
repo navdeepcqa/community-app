@@ -1,6 +1,8 @@
 import { Directive, inject, input } from '@angular/core';
-import { ProductDialogs, ProductFormat, ProductNavigation } from '../common/product-ui';
+import { ProductDialogs } from '../common/product-ui';
 import { DepositProductsApi, depositKind } from '../common/deposit-products.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /**
  * Route inputs and breadcrumb links of the interest rate chart screens
@@ -12,9 +14,9 @@ export abstract class ChartScreen {
   readonly productName = input<string | null>(null);
   readonly productType = input<string | null>(null);
   protected readonly api = inject(DepositProductsApi);
-  protected readonly nav = inject(ProductNavigation);
+  protected readonly nav = inject(NavigationService);
   protected readonly dialogs = inject(ProductDialogs);
-  protected readonly fmt = inject(ProductFormat);
+  protected readonly fmt = inject(FormatService);
 
   get productsLink(): string {
     const kind = depositKind(this.productType());

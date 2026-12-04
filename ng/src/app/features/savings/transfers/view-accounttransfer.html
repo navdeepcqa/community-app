@@ -14,11 +14,11 @@
                     <table width="100%">
                         <tbody><tr>
                             <td width="20%">{{ ('label.heading.transactionamount') | translate }}</td>
-                            <td width="70%">{{ (transferData?.transferAmount) | ngjs:'number' }}</td>
+                            <td width="70%">{{ (transferData?.transferAmount) | fmtNumber }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.transactiondate') | translate }}</td>
-                            <td>{{ (transferData?.transferDate) | ngjs:'DateFormat' }}</td>
+                            <td>{{ (transferData?.transferDate) | userDate }}</td>
                         </tr>
                         <tr>
                             <td>{{ ('label.heading.description') | translate }}</td>

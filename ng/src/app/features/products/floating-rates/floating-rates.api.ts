@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiDate, CommandResult, apiUrl, Id, seg } from '../common/product-http';
+import { ApiDate, Id, seg } from '../common/product-http';
+import { CommandResult, apiPath } from '../../../core/api-url';
 
 export interface RatePeriod {
   id?: number;
@@ -40,18 +41,18 @@ export class FloatingRatesApi {
   private readonly http = inject(HttpClient);
 
   getAll(): Observable<FloatingRate[]> {
-    return this.http.get<FloatingRate[]>(apiUrl('/floatingrates'));
+    return this.http.get<FloatingRate[]>(apiPath('/floatingrates'));
   }
 
   get(id: Id): Observable<FloatingRate> {
-    return this.http.get<FloatingRate>(apiUrl('/floatingrates' + seg(id)));
+    return this.http.get<FloatingRate>(apiPath('/floatingrates' + seg(id)));
   }
 
   create(body: FloatingRateForm): Observable<CommandResult> {
-    return this.http.post<CommandResult>(apiUrl('/floatingrates'), body);
+    return this.http.post<CommandResult>(apiPath('/floatingrates'), body);
   }
 
   update(id: Id, body: FloatingRateForm): Observable<CommandResult> {
-    return this.http.put<CommandResult>(apiUrl('/floatingrates' + seg(id)), body);
+    return this.http.put<CommandResult>(apiPath('/floatingrates' + seg(id)), body);
   }
 }

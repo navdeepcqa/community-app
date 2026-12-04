@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
 import { GlobalConfiguration } from '../acctnum/acctnum.api';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export type { GlobalConfiguration } from '../acctnum/acctnum.api';
 
@@ -12,7 +13,7 @@ export interface CacheEntry {
 /** `/configurations` and `/caches` (legacy `configurationResource`, `cacheResource`). */
 @Injectable({ providedIn: 'root' })
 export class GlobalConfigApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<{ globalConfiguration: GlobalConfiguration[] }> {
     return this.http.get<{ globalConfiguration: GlobalConfiguration[] }>(['configurations']);

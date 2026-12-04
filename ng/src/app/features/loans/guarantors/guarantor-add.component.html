@@ -22,7 +22,7 @@
                         </label>
                         <div class="col-sm-3">
                             <div [class.ng-hide]="!(forceOffice == null)">
-                                <select ng-model="formData.officeId" mifosNgOptions chosen="offices" [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.officeId = $event; changeOffice(formData.officeId)" [compareWith]="ngjsEq"><option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
+                                <select ng-model="formData.officeId" mifosNgOptions chosen="offices" [mifosChosen]="offices" id="officeId" [ngModel]="(formData?.officeId) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.officeId = $event; changeOffice(formData.officeId)" [compareWith]="sameOption"><option *ngFor="let office of offices" [ngValue]="office.id">{{ office?.name }}</option></select>
                             </div>
                             <div [class.ng-hide]="!(forceOffice != null)">
                                 <p class="form-control-plaintext">{{ forceOffice?.name }}</p>
@@ -46,7 +46,7 @@
                                 <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.relationship' | translate }}</label>
 
                                 <div class="col-sm-3">
-                                    <select ng-model="formData.relationship" mifosNgOptions id="relationship" [ngModel]="(formData?.relationship) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.relationship = $event" [compareWith]="ngjsEq">
+                                    <select ng-model="formData.relationship" mifosNgOptions id="relationship" [ngModel]="(formData?.relationship) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.relationship = $event" [compareWith]="sameOption">
                                         <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                     <option *ngFor="let type of template?.allowedClientRelationshipTypes" [ngValue]="type.id">{{ type?.name }}</option></select>
                                 </div>
@@ -57,7 +57,7 @@
                                 <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.relationship' | translate }}</label>
 
                                 <div class="col-sm-3">
-                                    <select ng-model="formData.relationshipType" mifosNgOptions id="relationshipType" [ngModel]="(formData?.relationshipType) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.relationshipType = $event" [compareWith]="ngjsEq">
+                                    <select ng-model="formData.relationshipType" mifosNgOptions id="relationshipType" [ngModel]="(formData?.relationshipType) ?? null" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="formData.relationshipType = $event" [compareWith]="sameOption">
                                         <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                     <option *ngFor="let type of template?.allowedClientRelationshipTypes" [ngValue]="type.id">{{ type?.name }}</option></select>
                                 </div>
@@ -152,7 +152,7 @@
                                 <label class="col-form-label text-sm-end col-sm-2" for="savingsId">{{ 'label.input.account' | translate }}</label>
 
                                 <div class="col-sm-3">
-                                    <select ng-model="formData.savingsId" mifosNgOptions id="savingsId" [ngModel]="(formData?.savingsId) ?? null" name="savingsId" class="form-select" (ngModelChange)="formData.savingsId = $event" [compareWith]="ngjsEq">
+                                    <select ng-model="formData.savingsId" mifosNgOptions id="savingsId" [ngModel]="(formData?.savingsId) ?? null" name="savingsId" class="form-select" (ngModelChange)="formData.savingsId = $event" [compareWith]="sameOption">
                                         <option [ngValue]="null">{{ 'label.selectone' | translate }}</option>
                                     <option *ngFor="let savingsAccount of accounts" [ngValue]="savingsAccount.id">{{ (savingsAccount?.productName+' - '+savingsAccount?.accountNo) }}</option></select>
                                     <mifos-form-validate [control]="guaratorform?.controls?.['savingsId']" [submitted]="guaratorform?.submitted"></mifos-form-validate>

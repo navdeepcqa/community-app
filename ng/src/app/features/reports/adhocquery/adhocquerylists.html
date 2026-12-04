@@ -26,7 +26,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr *ngFor="let adhocquery of adhocquerys | ngjs:'orderBy':'name':reverse | ngjs:'filter':filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+            <tr *ngFor="let adhocquery of adhocquerys | fmtOrderBy:'name':reverse | fmtFilter:filterText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                 <!-- <td class="pointer" data-ng-click="routeTo(aduocquery.id)">{{aduocquery.name}}</td> -->
                 <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.name }}</td>
                 <td class="pointer" (click)="routeTo(adhocquery.id)">{{ adhocquery?.query }}</td>

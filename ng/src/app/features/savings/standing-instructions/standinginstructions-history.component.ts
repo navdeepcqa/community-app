@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
-import { SearchCriteriaStore } from '../search-criteria';
-import { LegacyFormat, Page, Paginator, Params, SavingsDialogs, run, sameValue } from '../savings-shared';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
+import { Page, Paginator, Params, SavingsDialogs, run } from '../savings-shared';
 import { StandingInstruction, StandingInstructionRun } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { sameValue } from '../../../shared/forms';
 
 interface HistoryForm {
   clientName?: string | null;
@@ -26,16 +28,15 @@ type SavedSearch = (string | number | null)[];
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './standinginstructions-history.html',
 })
 export class StandinginstructionsHistoryComponent implements OnInit {
   @ViewChild('errorLogDialog') private errorLogDialog?: TemplateRef<unknown>;
   private readonly api = inject(TransfersApi);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly fmt = inject(FormatService);
   private readonly dialogs = inject(SavingsDialogs);
-  private readonly criteria = inject(SearchCriteriaStore);
+  private readonly criteria = inject(SearchCriteriaService);
   readonly cmp = sameValue;
 
   date: { first?: Date | string | null; second?: Date | string | null } = {};
@@ -51,7 +52,7 @@ export class StandinginstructionsHistoryComponent implements OnInit {
     const saved = this.criteria.get<SavedSearch>('sih');
     if (!saved) {
       this.sih = [null, null, null, null, null, null, null];
-      this.criteria.set('sih', this.sih);
+      this.criteria.write('sih', this.sih);
     } else {
       this.sih = saved;
     }
@@ -68,7 +69,7 @@ export class StandinginstructionsHistoryComponent implements OnInit {
     this.transactions = new Paginator<StandingInstructionRun>((offset, limit, done) => {
       const reqFirstDate = this.fmt.date(this.date.first);
       const reqSecondDate = this.fmt.date(this.date.second);
-      const params: Params = { offset, limit, locale: this.fmt.locale(), dateFormat: this.fmt.df() };
+      const params: Params = { offset, limit, locale: this.fmt.localeCode, dateFormat: this.fmt.dateFormat };
       const f = this.formData;
       const keep = (index: number, key: string, value: unknown) => {
         if (value) {
@@ -85,7 +86,7 @@ export class StandinginstructionsHistoryComponent implements OnInit {
       keep(4, 'fromAccountId', f.fromAccountId);
       keep(5, 'fromDate', this.date.first ? reqFirstDate : null);
       keep(6, 'toDate', this.date.second ? reqSecondDate : null);
-      this.criteria.set('sih', this.sih);
+      this.criteria.write('sih', this.sih);
       this.api.history<Page<StandingInstructionRun>>(params).subscribe({ next: done, error: () => undefined });
     }, 14);
     this.displayResults = true;

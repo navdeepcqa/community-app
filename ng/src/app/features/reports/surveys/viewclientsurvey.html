@@ -41,10 +41,10 @@
                 </thead>
 
                 <tbody>
-                    <tr *ngFor="let survey of surveys | ngjs:'filter':searchText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                    <tr *ngFor="let survey of surveys | fmtFilter:searchText; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
 	                    <td class="pointer">{{ survey?.surveyName }}</td>
 	                    <td class="pointer">{{ survey?.createdby }}</td>
-	                    <td class="pointer">{{ (survey?.date) | ngjs:'DateFormat' }}</td>
+	                    <td class="pointer">{{ (survey?.date) | userDate }}</td>
 	                    <td class="pointer">{{ survey?.score }}</td>
 	                </tr>
                 </tbody>

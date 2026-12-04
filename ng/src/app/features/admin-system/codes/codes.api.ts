@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export interface Code {
   id: number;
@@ -27,7 +28,7 @@ export interface CodeValueForm {
 /** `/codes` and `/codes/:id/codevalues` (legacy `codeResources`, `codeValueResource`). */
 @Injectable({ providedIn: 'root' })
 export class CodesApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<Code[]> {
     return this.http.get<Code[]>(['codes']);

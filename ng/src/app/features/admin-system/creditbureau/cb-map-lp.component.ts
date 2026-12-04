@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { CreditBureauApi, LoanProductOption, OrgCreditBureau } from './creditbureau.api';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 interface MappingForm {
   loanProductId?: number;
@@ -24,7 +24,7 @@ interface MappingForm {
 })
 export class CbMapLpComponent implements OnInit {
   private readonly api = inject(CreditBureauApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   /** The template reads `stale.controls` (a form that does not exist under that name): no message, as on the baseline. */
   stale: NgForm | undefined;

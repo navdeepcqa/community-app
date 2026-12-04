@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
-import { PRODUCT_UI_IMPORTS, ProductFormat, ProductNavigation, ngOptionsCompare } from '../common/product-ui';
+import { PRODUCT_UI_IMPORTS } from '../common/product-ui';
 import { ShareProduct } from './share-product.model';
 import { DividendForm, ShareProductsApi } from './share-products.api';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 /** Transaction fields of the shared template (hidden for dividends, so never sent unless typed into). */
 interface HiddenTransactionFields {
@@ -36,10 +39,10 @@ export class ShareproductactionsComponent implements OnInit {
   readonly action = input<string | null>(null);
   readonly accountId = input<string | null>(null);
   private readonly api = inject(ShareProductsApi);
-  private readonly nav = inject(ProductNavigation);
-  private readonly fmt = inject(ProductFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
 
-  readonly cmp = ngOptionsCompare;
+  readonly cmp = sameValue;
   attempted: Record<string, boolean> = {};
   formData: DividendForm & HiddenTransactionFields = {};
   /** The template's payment date field (bound to an undefined model name in the original). */
@@ -88,8 +91,8 @@ export class ShareproductactionsComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     if (this.actionName() === 'createdividend') {
       this.formData.dividendPeriodStartDate = this.fmt.date(this.formData.dividendPeriodStartDate);
       this.formData.dividendPeriodEndDate = this.fmt.date(this.formData.dividendPeriodEndDate);

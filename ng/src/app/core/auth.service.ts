@@ -1,9 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { ApiService } from './api.service';
-import { LegacyBridgeService } from './legacy-bridge.service';
+import { AppEvents } from './app-events.service';
 import { LocalStorageService } from './local-storage.service';
-import { SECURITY } from './session.service';
+import { SECURITY, SessionService } from './session.service';
 
 export interface Credentials {
   username?: string;
@@ -19,24 +19,25 @@ interface TwoFactorToken {
  * BR-2: sign-in. Port of app/scripts/services/AuthenticationService.js.
  *
  * - `POST /authentication {username, password}` (basic auth) or the OAuth token flow when SECURITY is `oauth`;
- * - on success stores `userData` (mifosX. key) and broadcasts `UserAuthenticationSuccessEvent` on `$rootScope`, so the
- *   legacy shell (MainController/SessionManager) builds the session exactly as before (sessionData, Authorization);
+ * - on success stores `userData` (mifosX. key) and emits `UserAuthenticationSuccessEvent` (AppEvents), so the shell
+ *   builds the session exactly as before (sessionData, Authorization);
  * - two-factor: a remembered, still-valid token (`twofactor` key) is reused; otherwise
- *   `UserAuthenticationTwoFactorRequired` is broadcast; OTP validation via `POST /twofactor/validate?token=`;
- * - failures broadcast `UserAuthenticationFailureEvent` / `TwoFactorAuthenticationFailureEvent` with data and status.
+ *   `UserAuthenticationTwoFactorRequired` is emitted; OTP validation via `POST /twofactor/validate?token=`;
+ * - failures emit `UserAuthenticationFailureEvent` / `TwoFactorAuthenticationFailureEvent` with data and status.
  *
  * Logout (OnUserPreLogout) is handled in app.config.ts: it removes userData and the two-factor token, as the legacy service did.
  */
 @Injectable()
 export class AuthService {
   private readonly api = inject(ApiService);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly events = inject(AppEvents);
+  private readonly session = inject(SessionService);
   private readonly storage = inject(LocalStorageService);
   private userData: Record<string, unknown> | null = null;
   private rememberMeRequest = false;
 
   authenticate(credentials: Credentials): void {
-    this.bridge.broadcast('UserAuthenticationStartEvent');
+    this.events.emit('UserAuthenticationStartEvent');
     if (SECURITY === 'oauth') {
       this.api
         .post<Record<string, unknown>>('../oauth/token', null, {
@@ -72,7 +73,7 @@ export class AuthService {
         this.useTwoFactorToken(data.token);
         this.succeed(this.userData ?? {});
       },
-      error: (e: HttpErrorResponse) => this.bridge.broadcast('TwoFactorAuthenticationFailureEvent', e.error, e.status),
+      error: (e: HttpErrorResponse) => this.events.emit('TwoFactorAuthenticationFailureEvent', e.error, e.status),
     });
   }
 
@@ -85,7 +86,7 @@ export class AuthService {
         this.succeed(data);
       } else {
         this.userData = data;
-        this.bridge.broadcast('UserAuthenticationTwoFactorRequired', data);
+        this.events.emit('UserAuthenticationTwoFactorRequired', data);
       }
       return;
     }
@@ -93,17 +94,16 @@ export class AuthService {
   }
 
   private succeed(data: Record<string, unknown>): void {
-    this.bridge.broadcast('UserAuthenticationSuccessEvent', data);
+    this.events.emit('UserAuthenticationSuccessEvent', data);
     this.storage.set('userData', data);
   }
 
   private onLoginFailure(error: HttpErrorResponse): void {
-    this.bridge.broadcast('UserAuthenticationFailureEvent', error.error, error.status);
+    this.events.emit('UserAuthenticationFailureEvent', error.error, error.status);
   }
 
   private useTwoFactorToken(token: string): void {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    this.bridge.get<any>('HttpService')?.setTwoFactorAccessToken(token);
+    this.session.setTwoFactorAccessToken(token);
   }
 
   private twoFactorToken(username: string): TwoFactorToken | null {

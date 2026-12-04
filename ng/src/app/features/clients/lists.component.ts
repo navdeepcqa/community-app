@@ -3,15 +3,15 @@ import { Observable } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AppNav } from '../admin-system/support/app-nav';
 import { ApiValidateComponent } from '../../shared/api-validate.component';
 import { HasPermissionDirective } from '../../shared/has-permission.directive';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { StatusLookupPipe } from '../organization/org-shared';
-import { injectFilterMemory } from '../admin-system/support/shell-context';
 import { S5Api } from './s5.api';
 import { quiet } from './s5-shared';
 import { ngFilter, ngOrderBy } from './s5-shared';
+import { NavigationService } from '../../core/navigation.service';
+import { injectFilterMemory } from '../../core/search-criteria.service';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -64,7 +64,7 @@ interface SearchResult {
  */
 export class EntityListState {
   private readonly api = inject(S5Api);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
 
   readonly perPage = PER_PAGE;
   readonly rows = signal<ListRow[]>([]);

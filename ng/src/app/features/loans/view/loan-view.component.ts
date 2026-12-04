@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input, NO_ERRORS_SCHEMA, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, TemplateRef, inject, viewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyModalService } from '../../admin-system/legacy-modal';
+import { API_VERSION_PATH, apiHost } from '../../../core/api-config';
 import { legacyPaginate } from '../../admin-system/legacy-paginator';
 
 type LegacyPaginator = ReturnType<typeof legacyPaginate>;
@@ -22,10 +21,12 @@ import {
   DisbursementDetail,
   toDate,
 } from '../loans.models';
-import { LegacyFormat, ScreenNav, apiHost } from '../common/screen-support';
 import { LoanContext } from '../common/loan-context';
 import { LOANS_IMPORTS } from '../loans-imports';
 import { LOAN_ACTION_ROUTES, loanButtons } from './loan-buttons';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { TemplateDialogService } from '../../../shared/template-dialog.service';
 
 /** Route `#/viewloanaccount/:id` (S6-R006). Port of viewloanaccountdetails.html + ViewLoanDetailsController.js. */
 @Component({
@@ -35,17 +36,16 @@ import { LOAN_ACTION_ROUTES, loanButtons } from './loan-buttons';
   preserveWhitespaces: true,
   imports: [...LOANS_IMPORTS],
   // the legacy view uses the obsolete <center> element
-  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './loan-view.component.html',
 })
 export class LoanViewComponent implements OnInit {
   protected readonly api = inject(LoansApi);
-  protected readonly fmt = inject(LegacyFormat);
-  protected readonly nav = inject(ScreenNav);
+  protected readonly fmt = inject(FormatService);
+  protected readonly nav = inject(NavigationService);
   /** Client-side messages for `<mifos-api-validate>`; undefined = show the API errors. */
   errorDetails: string[] | undefined = undefined;
   @Input() id?: string;
-  private readonly modal = inject(LegacyModalService);
+  private readonly modal = inject(TemplateDialogService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly delChargeTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_delcharge');
   private readonly delInstructionTpl = viewChild.required<TemplateRef<DialogContext>>('tpl_delInstruction');
@@ -154,7 +154,7 @@ export class LoanViewComponent implements OnInit {
   routeTo(loanId: number | string, transactionId: number | string, transactionTypeId: number): void {
     if (transactionTypeId == 2 || transactionTypeId == 4 || transactionTypeId == 1) {
       this.context.rates = this.loandetails.rates;
-      this.nav.go('/viewloantrxn/' + loanId + '/trxnId/' + transactionId);
+      this.nav.navigate('/viewloantrxn/' + loanId + '/trxnId/' + transactionId);
     }
   }
 
@@ -170,19 +170,19 @@ export class LoanViewComponent implements OnInit {
       this.api.loanAccountDelete({ loanId: accountId }, {}).subscribe((data) => {
         let destination = '/viewgroup/' + data.groupId;
         if (data.clientId) destination = '/viewclient/' + data.clientId;
-        this.nav.go(destination);
+        this.nav.navigate(destination);
       });
       return;
     }
     if (eventName === 'transferFunds') {
       if (this.loandetails.clientId) {
-        this.nav.go('/accounttransfers/fromloans/' + accountId);
+        this.nav.navigate('/accounttransfers/fromloans/' + accountId);
       }
       return;
     }
     const route = LOAN_ACTION_ROUTES[eventName];
     if (route) {
-      this.nav.go(route(accountId));
+      this.nav.navigate(route(accountId));
     }
   }
 
@@ -203,12 +203,12 @@ export class LoanViewComponent implements OnInit {
     const params = {
       offset,
       limit,
-      locale: this.fmt.locale,
+      locale: this.fmt.localeCode,
       fromAccountId: this.id,
       fromAccountType: 1,
       clientId: this.loandetails.clientId,
       clientName: this.loandetails.clientName,
-      dateFormat: this.fmt.df,
+      dateFormat: this.fmt.dateFormat,
     };
     this.api.standingInstructions(params).subscribe(callback);
   };
@@ -301,7 +301,7 @@ export class LoanViewComponent implements OnInit {
   }
 
   viewJournalEntries(): void {
-    this.nav.go('/searchtransaction/', { loanId: this.loandetails.id });
+    this.nav.navigate('/searchtransaction/', { loanId: this.loandetails.id });
   }
 
   viewLoanDetails(): void {
@@ -311,19 +311,19 @@ export class LoanViewComponent implements OnInit {
   }
 
   viewLoanCollateral(collateralId: number): void {
-    this.nav.go('/loan/' + this.loandetails.id + '/viewcollateral/' + collateralId, { status: this.loandetails.status!.value });
+    this.nav.navigate('/loan/' + this.loandetails.id + '/viewcollateral/' + collateralId, { status: this.loandetails.status!.value });
   }
 
   viewDataTable(registeredTableName: string, data: { row: unknown[] }): void {
     if (this.datatabledetails!.isMultirow) {
-      this.nav.go('/viewdatatableentry/' + registeredTableName + '/' + this.loandetails.id + '/' + data.row[0]);
+      this.nav.navigate('/viewdatatableentry/' + registeredTableName + '/' + this.loandetails.id + '/' + data.row[0]);
     } else {
-      this.nav.go('/viewsingledatatableentry/' + registeredTableName + '/' + this.loandetails.id);
+      this.nav.navigate('/viewsingledatatableentry/' + registeredTableName + '/' + this.loandetails.id);
     }
   }
 
   viewLoanChargeDetails(chargeId: number): void {
-    this.nav.go('/loan/' + this.loandetails.id + '/viewcharge/' + chargeId, { loanstatus: this.loandetails.status!.value });
+    this.nav.navigate('/loan/' + this.loandetails.id + '/viewcharge/' + chargeId, { loanstatus: this.loandetails.status!.value });
   }
 
   private reportUrl(reportName: string): string {
@@ -338,7 +338,7 @@ export class LoanViewComponent implements OnInit {
       '&tenantIdentifier=' +
       tenant +
       '&locale=' +
-      this.fmt.locale
+      this.fmt.localeCode
     );
   }
 
@@ -349,8 +349,8 @@ export class LoanViewComponent implements OnInit {
     this.hidePentahoReport = true;
     this.formData.outputType = 'PDF';
     this.baseURL = this.reportUrl('Client Loan Account Schedule');
-    this.startDate = this.fmt.date(this.date.fromDate, 'yyyy-MM-dd') as string;
-    this.endDate = this.fmt.date(this.date.toDate, 'yyyy-MM-dd') as string;
+    this.startDate = this.fmt.dateOrValue(this.date.fromDate, 'yyyy-MM-dd') as string;
+    this.endDate = this.fmt.dateOrValue(this.date.toDate, 'yyyy-MM-dd') as string;
     let reportParams = '';
     reportParams += encodeURIComponent('R_startDate') + '=' + encodeURIComponent(this.startDate) + '&';
     reportParams += encodeURIComponent('R_endDate') + '=' + encodeURIComponent(this.endDate) + '&';
@@ -380,7 +380,7 @@ export class LoanViewComponent implements OnInit {
     const transactionId = 'L' + id;
     const d = this.loandetails;
     if (d.clientId != null && d.clientId != '') {
-      this.nav.go('/viewtransactions/' + transactionId, {
+      this.nav.navigate('/viewtransactions/' + transactionId, {
         productName: d.loanProductName,
         loanId: d.id,
         clientId: d.clientId,
@@ -388,7 +388,7 @@ export class LoanViewComponent implements OnInit {
         clientName: d.clientName,
       });
     } else {
-      this.nav.go('/viewtransactions/' + transactionId, {
+      this.nav.navigate('/viewtransactions/' + transactionId, {
         productName: d.loanProductName,
         loanId: d.id,
         accountNo: d.accountNo,

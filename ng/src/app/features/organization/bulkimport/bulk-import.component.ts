@@ -2,8 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { API_VERSION_PATH, currentApiConfig } from '../../../core/api-config';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
@@ -233,7 +232,6 @@ export class BulkImportComponent implements OnInit {
   /** The route path, e.g. `/bulkimportclients`. */
   readonly path = input<string>('');
   private readonly http = inject(HttpClient);
-  private readonly bridge = inject(LegacyBridgeService);
   private readonly fmt = useLegacyFormat();
 
   readonly cfg = computed<BulkImportScreen>(() => BULK_IMPORT_SCREENS[this.path()] ?? BULK_IMPORT_SCREENS['/bulkimportoffices']);
@@ -247,12 +245,12 @@ export class BulkImportComponent implements OnInit {
   private file: File | null = null;
   private clientEntityType: string | null = null;
 
-  /** `$rootScope.hostUrl` (the API base the legacy app resolved) and `$rootScope.tenantIdentifier`. */
+  /** The API host and tenant chosen at start-up (`?baseApiUrl=` / `?tenantIdentifier=`). */
   hostUrl(): string {
-    return this.bridge.get<any>('$rootScope')?.hostUrl ?? '';
+    return currentApiConfig().host;
   }
   private tenant(): string {
-    return this.bridge.get<any>('$rootScope')?.tenantIdentifier ?? '';
+    return currentApiConfig().tenantId;
   }
 
   /** `{{hostUrl}}{{first.templateUrl}}{{first.queryParams}}` (offices omits the query string). */

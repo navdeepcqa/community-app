@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, OnInit, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, input } from '@angular/core';
 import { SAVINGS_IMPORTS } from '../savings-imports';
 import { TransfersApi } from '../savings.api';
-import { EnumOption, LegacyFormat, Params, SavingsNav, run, sameValue } from '../savings-shared';
+import { EnumOption, Params, run } from '../savings-shared';
 import { AccountOption, ClientOption, OfficeOption, TransferTemplate } from '../savings.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameValue } from '../../../shared/forms';
 
 interface TransferForm {
   fromAccountId?: string;
@@ -31,15 +34,14 @@ interface TransferForm {
   // Angular 22 defaults to OnPush; the screens keep mutable state like the legacy views, checked on every pass.
   changeDetection: ChangeDetectionStrategy.Eager,
   preserveWhitespaces: true,
-  schemas: [NO_ERRORS_SCHEMA],
   imports: SAVINGS_IMPORTS,
   templateUrl: './make-accounttransfer.html',
 })
 export class MakeAccounttransferComponent implements OnInit {
   readonly routeParams = input<Record<string, string> | null>(null);
   private readonly api = inject(TransfersApi);
-  private readonly nav = inject(SavingsNav);
-  private readonly fmt = inject(LegacyFormat);
+  private readonly nav = inject(NavigationService);
+  private readonly fmt = inject(FormatService);
   readonly cmp = sameValue;
 
   readonly restrictDate = new Date();
@@ -92,8 +94,8 @@ export class MakeAccounttransferComponent implements OnInit {
   }
 
   submit(): void {
-    this.formData.locale = this.fmt.locale();
-    this.formData.dateFormat = this.fmt.df();
+    this.formData.locale = this.fmt.localeCode;
+    this.formData.dateFormat = this.fmt.dateFormat;
     if (this.formData.transferDate) {
       this.formData.transferDate = this.fmt.date(this.formData.transferDate);
     }

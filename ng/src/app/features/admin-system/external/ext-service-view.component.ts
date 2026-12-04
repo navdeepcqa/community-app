@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
 import { ExternalServiceProperty, ExternalServicesApi } from './external.api';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** Route `#/externalservices/:externalServicesType` (S3-R049). Port of views/administration/viewExternalServicesConfiguration.html + ViewExternalServicesController.js. */
 @Component({
@@ -15,7 +15,7 @@ import { ExternalServiceProperty, ExternalServicesApi } from './external.api';
 export class ExtServiceViewComponent implements OnInit {
   @Input() externalServicesType?: string;
   private readonly api = inject(ExternalServicesApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   Configs: ExternalServiceProperty[] = [];
 
   ngOnInit(): void {

@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { CommandResult, LegacyHttp, QuietObservable } from '../support/legacy-http';
+import { CommandResult, QuietObservable } from '../../../core/api-url';
+import { ApiHttp } from '../../../core/resource-http';
 
 export interface ReportParameter {
   id?: number | string;
@@ -45,7 +46,7 @@ export interface ReportForm {
 /** `/reports` (legacy `reportsResource`). */
 @Injectable({ providedIn: 'root' })
 export class ReportsApi {
-  private readonly http = inject(LegacyHttp);
+  private readonly http = inject(ApiHttp);
 
   list(): QuietObservable<Report[]> {
     return this.http.get<Report[]>(['reports']);

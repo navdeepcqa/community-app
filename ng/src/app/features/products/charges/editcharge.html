@@ -45,7 +45,7 @@
                 <label class="col-form-label text-sm-end col-sm-2">{{ ('label.input.chargecalculation') | translate }}<span class="required">*</span></label>
 
                 <div class="col-sm-3">
-                    <select id="chargeCalculationType" class="form-select" ng-model="formData.chargeCalculationType" [ngModel]="(formData?.chargeCalculationType) ?? null" (ngModelChange)="formData.chargeCalculationType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let chargecalculation of (template?.chargeCalculationTypeOptions) | ngjs:'filter':filterChargeCalculations(formData?.chargeTimeType)" [ngValue]="chargecalculation?.id">{{ chargecalculation?.value }}</option>
+                    <select id="chargeCalculationType" class="form-select" ng-model="formData.chargeCalculationType" [ngModel]="(formData?.chargeCalculationType) ?? null" (ngModelChange)="formData.chargeCalculationType = $event" [ngModelOptions]="{ standalone: true }" [compareWith]="cmp" mifosNgOptions><option *ngFor="let chargecalculation of (template?.chargeCalculationTypeOptions) | fmtFilter:filterChargeCalculations(formData?.chargeTimeType)" [ngValue]="chargecalculation?.id">{{ chargecalculation?.value }}</option>
                     </select>
                 </div>
             </div>

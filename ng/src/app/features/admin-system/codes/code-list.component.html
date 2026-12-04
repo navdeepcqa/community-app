@@ -24,13 +24,13 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr class="pointer-main" *ngFor="let code of (codes | ngjsFilter:{name:filterText} | ngjsPage:pager.page:CodesPerPage); let $index = index">
+                <tr class="pointer-main" *ngFor="let code of (codes | fmtFilter:{name:filterText} | fmtPage:pager.page:CodesPerPage); let $index = index">
                     <td class="pointer" (click)="routeTo(code.id); null">{{ code?.name | translate }}</td>
                     <td class="pointer" (click)="routeTo(code.id); null">{{ code?.systemDefined }}</td>
                 </tr>
                 </tbody>
             </table>
-            <mifos-pagination [page]="pager.page" [totalItems]="(codes | ngjsFilter:{name:filterText})?.length || 0" [itemsPerPage]="CodesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
+            <mifos-pagination [page]="pager.page" [totalItems]="(codes | fmtFilter:{name:filterText})?.length || 0" [itemsPerPage]="CodesPerPage" (pageChange)="pager.page = $event"></mifos-pagination><!-- -->
         </div>
     </div>
 </div>

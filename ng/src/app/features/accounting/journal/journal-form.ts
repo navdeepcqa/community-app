@@ -1,8 +1,9 @@
 import { Directive, inject } from '@angular/core';
-import { LegacyFormat, ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { optionEq } from '../accounting-imports';
 import { CurrencyOption, NamedItem } from '../accounting.models';
+import { FormatService } from '../../../shared/format/format.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** A credit or debit row of a journal entry form. */
 export interface EntryRow {
@@ -62,8 +63,8 @@ export interface JournalEntryBody {
 @Directive()
 export abstract class JournalFormScreen {
   protected readonly api = inject(AccountingApi);
-  protected readonly nav = inject(ScreenNav);
-  protected readonly fmt = inject(LegacyFormat);
+  protected readonly nav = inject(NavigationService);
+  protected readonly fmt = inject(FormatService);
   readonly cmp = optionEq;
   attempted: Record<string, boolean> = {};
 
@@ -96,10 +97,10 @@ export abstract class JournalFormScreen {
     // key order of the legacy body: locale, dateFormat, officeId, transactionDate, referenceNumber, comments, …
     // (credits and debits are added last by the caller)
     const ordered = {
-      locale: this.fmt.locale,
-      dateFormat: this.fmt.df,
+      locale: this.fmt.localeCode,
+      dateFormat: this.fmt.dateFormat,
       officeId: f.officeId,
-      transactionDate: this.fmt.date(this.first.date, this.fmt.df),
+      transactionDate: this.fmt.dateOrValue(this.first.date, this.fmt.dateFormat),
       referenceNumber: f.referenceNumber,
       comments: f.comments,
     } as JournalEntryBody;
@@ -119,6 +120,6 @@ export abstract class JournalFormScreen {
   }
 
   protected post(body: JournalEntryBody): void {
-    this.api.createJournalEntry({}, body).subscribe((data) => this.nav.go('/viewtransactions/' + data.transactionId));
+    this.api.createJournalEntry({}, body).subscribe((data) => this.nav.navigate('/viewtransactions/' + data.transactionId));
   }
 }

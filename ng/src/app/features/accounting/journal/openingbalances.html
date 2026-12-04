@@ -52,10 +52,10 @@
                         <th>{{ ('label.heading.type') | translate }}</th>
                         <th>{{ ('label.heading.glcode') | translate }}</th>
                         <th>{{ ('label.heading.account') | translate }}</th>
-                        <th *ngIf="totalDebitAmount > 0">{{ ('label.heading.debit') | translate }} : {{ (totalDebitAmount) | ngjs:'number' }}</th>
-                        <th *ngIf="totalDebitAmount == 0">{{ ('label.heading.debit') | translate }} : {{ (allGls) | ngjs:'AddUpTotalFor':'amount':'entryType.value':'DEBIT' | ngjs:'number' }} </th>
-                        <th *ngIf="totalCreditAmount > 0">{{ ('label.heading.credit') | translate }} : {{ (totalCreditAmount) | ngjs:'number' }}</th>
-                        <th *ngIf="totalCreditAmount == 0">{{ ('label.heading.credit') | translate }} : {{ (allGls) | ngjs:'AddUpTotalFor':'amount':'entryType.value':'CREDIT' | ngjs:'number' }} </th>
+                        <th *ngIf="totalDebitAmount > 0">{{ ('label.heading.debit') | translate }} : {{ (totalDebitAmount) | fmtNumber }}</th>
+                        <th *ngIf="totalDebitAmount == 0">{{ ('label.heading.debit') | translate }} : {{ (allGls) | addUpTotalFor:'amount':'entryType.value':'DEBIT' | fmtNumber }} </th>
+                        <th *ngIf="totalCreditAmount > 0">{{ ('label.heading.credit') | translate }} : {{ (totalCreditAmount) | fmtNumber }}</th>
+                        <th *ngIf="totalCreditAmount == 0">{{ ('label.heading.credit') | translate }} : {{ (allGls) | addUpTotalFor:'amount':'entryType.value':'CREDIT' | fmtNumber }} </th>
                     </tr>
                     </thead>
                     <tbody>

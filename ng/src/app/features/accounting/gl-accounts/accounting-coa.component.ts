@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { ScreenNav } from '../../loans/common/screen-support';
 import { AccountingApi } from '../accounting.api';
 import { ACCOUNTING_IMPORTS } from '../accounting-imports';
 import { GlAccount } from '../accounting.models';
 import { TreeHost, TreeNode, TreeSelection } from '../acc-treeview.component';
 import { scrollToAnchor } from '../rules/accounting-rules.component';
-import { SearchCriteria, SearchCriteriaStore } from '../search-criteria';
+import { SearchCriteriaService } from '../../../core/search-criteria.service';
+import { NavigationService } from '../../../core/navigation.service';
 
 /** `#/accounting_coa` (S8-R002). Port of `accounting_coa.html` + AccCoaController: list (filter, paging) and tree view. */
 @Component({
@@ -19,10 +19,10 @@ import { SearchCriteria, SearchCriteriaStore } from '../search-criteria';
 })
 export class AccountingCoaComponent implements OnInit {
   private readonly api = inject(AccountingApi);
-  private readonly nav = inject(ScreenNav);
+  private readonly nav = inject(NavigationService);
   private readonly translate = inject(TranslateService);
-  private readonly criteriaStore = inject(SearchCriteriaStore);
-  private criteria: SearchCriteria = {};
+  private readonly criteriaStore = inject(SearchCriteriaService);
+  private criteria: Record<string, unknown> = {};
 
   /** `$root.tempNodeID`: the account selected in the tree, shown in the detail table (-100 = none). */
   readonly root: TreeSelection = { tempNodeID: -100 };
@@ -44,17 +44,17 @@ export class AccountingCoaComponent implements OnInit {
   Accounting = '';
 
   ngOnInit(): void {
-    const sc = (this.criteria = this.criteriaStore.load());
+    const sc = (this.criteria = this.criteriaStore.all());
     if (!sc['acoa']) {
       sc['acoa'] = null;
-      this.criteriaStore.save(sc);
+      this.criteriaStore.save();
     }
     this.filterText = sc['acoa'] as string | null;
     this.api.glAccounts().subscribe((data) => this.buildTree(data));
   }
 
   routeTo(id: number): void {
-    this.nav.go('/viewglaccount/' + id);
+    this.nav.navigate('/viewglaccount/' + id);
   }
 
   /** `location.hash(link); anchorScroll()`: scrolls to the anchor (the URL fragment is not changed). */
@@ -64,7 +64,7 @@ export class AccountingCoaComponent implements OnInit {
 
   onFilter(): void {
     this.criteria['acoa'] = this.filterText || '';
-    this.criteriaStore.save(this.criteria);
+    this.criteriaStore.save();
   }
 
   private buildTree(data: GlAccount[]): void {

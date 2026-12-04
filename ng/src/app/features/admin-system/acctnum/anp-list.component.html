@@ -25,7 +25,7 @@
                    </tr>
                 </thead>
                 <tbody>
-                   <tr class="pointer-main" *ngFor="let preference of preferences | ngjsFilter:filterText; let $index = index; let $first = first; let $last = last">
+                   <tr class="pointer-main" *ngFor="let preference of preferences | fmtFilter:filterText; let $index = index; let $first = first; let $last = last">
                       <td class="pointer" (click)="routeTo(preference.id); null">{{ preference['accountType']?.value }}</td>
                       <td class="pointer" (click)="routeTo(preference.id); null">{{ preference['prefixType']?.value }}</td>
                    </tr>

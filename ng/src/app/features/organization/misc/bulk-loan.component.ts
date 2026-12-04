@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { API_VERSION_PATH } from '../../../core/api-config';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { ChosenDirective } from '../../../shared/chosen.directive';
 import { DatePopDirective } from '../../../shared/date-pop.directive';
@@ -160,7 +160,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
 })
 export class BulkLoanComponent implements OnInit {
   private readonly http = inject(HttpClient);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   private readonly base = API_VERSION_PATH + '/loans/loanreassignment';
   readonly offices = signal<any[]>([]);
@@ -218,6 +218,6 @@ export class BulkLoanComponent implements OnInit {
       body['toLoanOfficerId'] = this.toLoanOfficerId;
     }
     Object.assign(body, { assignmentDate: this.fmt.date(this.date), dateFormat: this.fmt.df(), locale: this.fmt.locale(), loans });
-    this.http.post(this.base, body).subscribe({ next: () => this.bridge.reloadRoute(), error: () => undefined });
+    this.http.post(this.base, body).subscribe({ next: () => this.nav.reload(), error: () => undefined });
   }
 }

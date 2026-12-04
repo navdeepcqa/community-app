@@ -1,19 +1,19 @@
-import { ChangeDetectionStrategy, Component, Injector, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgTrimDirective } from '../../../shared/ng-trim.directive';
-import { LegacyBridgeService } from '../../../core/legacy-bridge.service';
+import { NavigationService } from '../../../core/navigation.service';
 import { ApiValidateComponent } from '../../../shared/api-validate.component';
 import { FormValidateComponent } from '../../../shared/form-validate.component';
 import { HasPermissionDirective } from '../../../shared/has-permission.directive';
 import { PaginationComponent } from '../../../shared/pagination.component';
 import { objectMatches } from '../cashmgmt/tellers.component';
 import { openConfirm } from '../confirm-modal.component';
-import { NumberFormatDirective } from '../number-format.directive';
 import { useLegacyFormat, useSearchCriteria } from '../org-shared';
 import { ProvisioningApi } from './provisioning.api';
 import { LEGACY_SELECT } from '../../../shared/legacy-select';
+import { NumberFormatDirective } from '../../../shared/number-format.directive';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -92,9 +92,8 @@ export function orderByKey<T>(list: T[], key: string): T[] {
 })
 export class ProvisioningListComponent implements OnInit {
   private readonly api = inject(ProvisioningApi);
-  private readonly bridge = inject(LegacyBridgeService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly criteria = useSearchCriteria(() => this.host.nativeElement, 'criterias');
+  private readonly nav = inject(NavigationService);
+  private readonly criteria = useSearchCriteria('criterias');
   readonly criterias = signal<any[]>([]);
   readonly filterText = signal('');
   readonly page = signal(1);
@@ -112,7 +111,7 @@ export class ProvisioningListComponent implements OnInit {
   }
 
   routeTo(id: number): void {
-    this.bridge.navigate('/viewprovisioningcriteria/' + id);
+    this.nav.go('/viewprovisioningcriteria/' + id);
   }
 }
 
@@ -191,7 +190,7 @@ export class ProvisioningViewComponent implements OnInit {
   private readonly api = inject(ProvisioningApi);
   private readonly modals = inject(NgbModal);
   private readonly injector = inject(Injector);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   readonly data = signal<any>(null);
   readonly defs = computed(() => orderByKey<any>(this.data()?.definitions ?? [], 'categoryId'));
   readonly productNames = computed(() => (this.data()?.loanProducts ?? []).map((p: any) => p.name).join(', '));
@@ -202,7 +201,7 @@ export class ProvisioningViewComponent implements OnInit {
 
   remove(): void {
     openConfirm(this.modals, 'label.heading.delete', () => this.api.delete(this.data()?.criteriaId), true, this.injector).then(
-      () => this.bridge.navigate('/viewallprovisionings/'),
+      () => this.nav.go('/viewallprovisionings/'),
       () => undefined,
     );
   }
@@ -334,7 +333,7 @@ export class ProvisioningViewComponent implements OnInit {
 export class ProvisioningEditComponent implements OnInit {
   readonly criteriaId = input<string | number | null>(null);
   private readonly api = inject(ProvisioningApi);
-  private readonly bridge = inject(LegacyBridgeService);
+  private readonly nav = inject(NavigationService);
   private readonly fmt = useLegacyFormat();
   readonly isEdit = computed(() => this.criteriaId() !== null && this.criteriaId() !== undefined && this.criteriaId() !== '');
   readonly attempted = signal(false);
@@ -425,6 +424,6 @@ export class ProvisioningEditComponent implements OnInit {
     body['loanProducts'] = this.selectedProducts();
     body['definitions'] = this.definitions();
     const call = this.isEdit() ? this.api.update(this.criteriaId()!, body) : this.api.create(body);
-    call.subscribe({ next: (d) => this.bridge.navigate('/viewprovisioningcriteria/' + d.resourceId), error: () => undefined });
+    call.subscribe({ next: (d) => this.nav.go('/viewprovisioningcriteria/' + d.resourceId), error: () => undefined });
   }
 }

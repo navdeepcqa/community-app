@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { ADMIN_IMPORTS } from '../admin-imports';
-import { AppNav } from '../support/app-nav';
-import { sameOption } from '../support/shell-context';
 import { AccountNumberApi, AccountNumberForm, AccountNumberTemplate, EnumOption } from './acctnum.api';
 import { PrefixState } from './prefix-options';
+import { NavigationService } from '../../../core/navigation.service';
+import { sameOption } from '../../../shared/forms';
 
 /** Prefix type option keys of the template, by account type id. */
 const PREFIX_OPTION_KEYS: Record<number, string> = {
@@ -25,7 +25,7 @@ const PREFIX_OPTION_KEYS: Record<number, string> = {
 })
 export class AnpAddComponent implements OnInit {
   private readonly api = inject(AccountNumberApi);
-  private readonly nav = inject(AppNav);
+  private readonly nav = inject(NavigationService);
   readonly sameOption = sameOption;
   readonly prefix = new PrefixState();
   formData: AccountNumberForm = {};

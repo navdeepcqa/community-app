@@ -6,41 +6,41 @@
     <mifos-api-validate />
     <div class="card">
         <div class="content">
-            <div class="form-inline" [class.ng-hide]="!(s.isCollapsed)">
+            <div class="form-inline" [class.ng-hide]="!(isCollapsed)">
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientName') | translate }}" ng-model="formData.clientName" [ngModel]="s.formData?.clientName" (ngModelChange)="s.$set?.('formData.clientName', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientName') | translate }}" ng-model="formData.clientName" [ngModel]="formData?.clientName" (ngModelChange)="formData.clientName = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientId') | translate }}" ng-model="formData.clientId" [ngModel]="s.formData?.clientId" (ngModelChange)="s.$set?.('formData.clientId', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.clientId') | translate }}" ng-model="formData.clientId" [ngModel]="formData?.clientId" (ngModelChange)="formData.clientId = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <select id="transferType" name="transferType" class="form-control" ng-model="formData.transferType" [ngModel]="(s.formData?.transferType) ?? null" (ngModelChange)="s.$set?.('formData.transferType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.transfertype') | translate }}</option><option *ngFor="let transferType of s.template?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
+                    <select id="transferType" name="transferType" class="form-control" ng-model="formData.transferType" [ngModel]="(formData?.transferType) ?? null" (ngModelChange)="formData.transferType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.transfertype') | translate }}</option><option *ngFor="let transferType of template?.transferTypeOptions" [ngValue]="transferType?.id">{{ transferType?.value }}</option>
                         
                     </select>
                 </div>
                 <div class="form-group">
-                    <select id="fromAccountType" name="fromAccountType" class="form-control" ng-model="formData.fromAccountType" [ngModel]="(s.formData?.fromAccountType) ?? null" (ngModelChange)="s.$set?.('formData.fromAccountType', $event)" [compareWith]="$cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.accounttype') | translate }}</option><option *ngFor="let fromAccountType of s.template?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
+                    <select id="fromAccountType" name="fromAccountType" class="form-control" ng-model="formData.fromAccountType" [ngModel]="(formData?.fromAccountType) ?? null" (ngModelChange)="formData.fromAccountType = $event" [compareWith]="cmp" mifosNgOptions><option [ngValue]="null">{{ ('label.input.accounttype') | translate }}</option><option *ngFor="let fromAccountType of template?.fromAccountTypeOptions" [ngValue]="fromAccountType?.id">{{ fromAccountType?.value }}</option>
                         
                     </select>
                 </div>
-                <div class="form-group" [class.ng-hide]="!(s.formData?.fromAccountType)">
-                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.fromAccountId') | translate }}" ng-model="formData.fromAccountId" [ngModel]="s.formData?.fromAccountId" (ngModelChange)="s.$set?.('formData.fromAccountId', $event)" [ngModelOptions]="{ standalone: true }" />
+                <div class="form-group" [class.ng-hide]="!(formData?.fromAccountType)">
+                    <input class="form-control width155px" type="text" placeholder="{{ ('label.input.fromAccountId') | translate }}" ng-model="formData.fromAccountId" [ngModel]="formData?.fromAccountId" (ngModelChange)="formData.fromAccountId = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" ng-model="date.first" [ngModel]="s.date?.first" (ngModelChange)="s.$set?.('date.first', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.fromdate') | translate }}" ng-model="date.first" [ngModel]="date?.first" (ngModelChange)="date.first = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group">
-                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" ng-model="date.second" [ngModel]="s.date?.second" (ngModelChange)="s.$set?.('date.second', $event)" [ngModelOptions]="{ standalone: true }" />
+                    <input class="form-control width155px" type="text" mifosDatePop min="minDate" placeholder="{{ ('label.input.todate') | translate }}" ng-model="date.second" [ngModel]="date?.second" (ngModelChange)="date.second = $event" [ngModelOptions]="{ standalone: true }" />
                 </div>
                 <div class="form-group clear">
-                    <a (click)="s.getTransactions?.(); null" class="btn btn-primary control" [mifosHasPermission]="'READ_STANDINGINSTRUCTION '"><i class="fa fa-search "></i></a>
+                    <a (click)="getTransactions(); null" class="btn btn-primary control" [mifosHasPermission]="'READ_STANDINGINSTRUCTION '"><i class="fa fa-search "></i></a>
                 </div>
             </div>
-            <div class="pull-right" [class.ng-hide]="!(!s.isCollapsed)">
-                <button (click)="s.isCollapsed = !s.isCollapsed; null" class="btn btn-primary control"><i class="fa fa-chevron-down "></i>&nbsp;&nbsp;{{ ('label.button.parameters') | translate }}
+            <div class="pull-right" [class.ng-hide]="!(!isCollapsed)">
+                <button (click)="isCollapsed = !isCollapsed; null" class="btn btn-primary control"><i class="fa fa-chevron-down "></i>&nbsp;&nbsp;{{ ('label.button.parameters') | translate }}
                 </button>
             </div>
-            <div [class.ng-hide]="!(s.displayResults)">
+            <div [class.ng-hide]="!(displayResults)">
                 <br>
                 <table class="table">
                     <thead>
@@ -56,7 +56,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr *ngFor="let transaction of s.transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                    <tr *ngFor="let transaction of transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                         <td>{{ transaction?.fromClient?.displayName }}({{ transaction?.fromClient?.id }})</td>
                         <td>{{ transaction?.fromAccount?.productName }}({{ transaction?.fromAccount?.id }})</td>
                         <td>{{ transaction?.toClient?.displayName }}({{ transaction?.toClient?.id }})</td>
@@ -65,19 +65,19 @@
                         <td>{{ transaction?.amount }}</td>
                         <td>{{ transaction?.status }}</td>
                         <td>
-                            <button [class.ng-hide]="!(s.isFailed?.(transaction))" class="btn btn-warning" (click)="s.errorLog?.(transaction); null"><i class="fa fa-exclamation"></i></button>
+                            <button [class.ng-hide]="!(isFailed(transaction))" class="btn btn-warning" (click)="errorLog(transaction); null"><i class="fa fa-exclamation"></i></button>
                         </td>
                     </tr>
                     </tbody>
                 </table>
                 <ul class="pager">
-                    <li class="previous"><a id="prev" (click)="s.transactions.previous(); null" href="" [disabled]="!s.transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
-                    <li class="next"><a id="next" (click)="s.transactions.next(); null" href="" [disabled]="!s.transactions?.hasNext?.()">{{ ('label.button.next') | translate }} &rarr; </a></li>
+                    <li class="previous"><a id="prev" (click)="transactions!.previous(); null" href="" [disabled]="!transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                    <li class="next"><a id="next" (click)="transactions!.next(); null" href="" [disabled]="!transactions?.hasNext?.()">{{ ('label.button.next') | translate }} &rarr; </a></li>
                 </ul>
             </div>
         </div>
     </div>
-    <ng-template mifosModalTemplate="errorlog.html" let-m>
+    <ng-template #errorLogDialog let-m>
         <div class="modal-header silver">
             <h3 class="bolder">{{ ('label.heading.errorlog') | translate }}</h3>
         </div>

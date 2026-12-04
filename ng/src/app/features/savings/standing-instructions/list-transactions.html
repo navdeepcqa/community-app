@@ -1,6 +1,6 @@
 <div class="content-container">
     <ul class="breadcrumb">
-        <li><a href="#/viewstandinginstruction/{{ s.details?.id }}">{{ s.details?.name }}</a></li>
+        <li><a href="#/viewstandinginstruction/{{ details?.id }}">{{ details?.name }}</a></li>
         <li class="active">{{ ('label.heading.transactionhistory') | translate }}</li>
     </ul>
     <div class="card">
@@ -9,26 +9,26 @@
                 <h4>{{ ('label.heading.standinginstructionhistory') | translate }}</h4>
             </div>  
             <mifos-api-validate />
-            <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true; standinginstructionform.valid && (s.submit?.())">
+            <form class="form-horizontal" name="standinginstructionform" novalidate="" #standinginstructionform="ngForm" (ngSubmit)="attempted['standinginstructionform'] = true">
                     <fieldset>
                     <div class="form-group">
                         <label class="col-sm-2" for="fromAccountId">
                         {{ ('label.heading.fromaccount') | translate }}</label>
                         <div class="col-sm-3">
-                            {{ s.details?.fromAccount?.accountNo }}({{ s.details?.fromAccountType?.value }})
+                            {{ details?.fromAccount?.accountNo }}({{ details?.fromAccountType?.value }})
                         </div>
                         <div class="form-group">
                              <label class="col-sm-1" for="fromAccountId">
                              {{ ('label.heading.toaccount') | translate }}</label>
                              <div class="col-sm-3">
-                                 {{ s.details?.toAccount?.accountNo }}({{ s.details?.toAccountType?.value }})
+                                 {{ details?.toAccount?.accountNo }}({{ details?.toAccountType?.value }})
                              </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="col-sm-2" for="fromAccountId">{{ ('label.heading.destination') | translate }}</label>
                         <div class="col-sm-3">
-                            {{ s.details?.toClient?.displayName }}
+                            {{ details?.toClient?.displayName }}
                         </div>
                     </div>
 
@@ -43,7 +43,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr *ngFor="let transaction of s.transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
+                                <tr *ngFor="let transaction of transactions?.currentPageItems; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" class="pointer-main">
                                     <td>{{ (transaction?.transferDate) | ngjs:'DateFormat' }}</td>
                                     <td>{{ (transaction?.transferAmount) | ngjs:'number' }}</td>
                                     <td>{{ transaction?.transferDescription }}</td>
@@ -53,8 +53,8 @@
                             </tbody>
                         </table>
                         <ul class="pager">
-                            <li class="previous"><a id="prev" (click)="s.transactions.previous(); null" href="" [disabled]="!s.transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
-                            <li class="next"><a id="next" (click)="s.transactions.next(); null" href="" [disabled]="!s.transactions?.hasNext?.()">{{ ('label.button.next') | translate }} &rarr;</a></li>
+                            <li class="previous"><a id="prev" (click)="transactions!.previous(); null" href="" [disabled]="!transactions?.hasPrevious?.()">&larr; {{ ('label.button.previous') | translate }}</a></li>
+                            <li class="next"><a id="next" (click)="transactions!.next(); null" href="" [disabled]="!transactions?.hasNext?.()">{{ ('label.button.next') | translate }} &rarr;</a></li>
                         </ul>
                     </div>
                 </fieldset>

@@ -107,7 +107,7 @@ describe('ApiValidateComponent', () => {
     store.set(mapApiError(new HttpErrorResponse({ status: 403, error: { errors: [{ userMessageGlobalisationCode: 'error.msg.x' }] } }), '/x'));
     fixture.detectChanges();
     const alert = fixture.nativeElement.querySelector('.alert.alert-danger');
-    expect(alert.textContent).not.toContain('field is required');
+    expect(alert.textContent).toContain(' field is required'); // kept like the original: existing ContextQA cases assert it
     expect(alert.textContent).toContain('error.msg.x -');
     store.clear();
     fixture.detectChanges();

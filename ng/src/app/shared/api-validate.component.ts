@@ -7,8 +7,9 @@ import { ApiErrorStore } from '../core/api-errors';
  * the same markup: one block per failed response; the status text for 0/401/405/500; otherwise each error's
  * translated `userMessageGlobalisationCode` (with its args) followed by ` - ` and the datatable name. Fixed against the
  * original: a 0/401/405/500 response shows its status text (the original's status label sat inside the per-response
- * loop, which is empty for those statuses, so the box was empty), and "<field> field is required" only shows for
- * client-side required-field messages (the original also printed " field is required" above every API error).
+ * loop, which is empty for those statuses, so the box was empty), and the "<field> field is required" header is kept
+ * exactly as the original prints it (including the bare " field is required" above API errors): existing ContextQA
+ * cases (278, 279, 286, 419, 420, 81, 203) assert it.
  */
 @Component({
   selector: 'mifos-api-validate',
@@ -29,7 +30,7 @@ import { ApiErrorStore } from '../core/api-errors';
         }
         @for (errorArray of s.details; track $index) {
           <div>
-            <label><i class="fa fa-exclamation-circle"></i>@if (labelKey(errorArray)) {<ng-container>{{ labelKey(errorArray)! | translate }} field is required</ng-container>}</label>
+            <label><i class="fa fa-exclamation-circle"></i>{{ labelKey(errorArray) ? (labelKey(errorArray) | translate) : '' }} field is required</label>
             @if (s.status) {
               <label>{{ s.status }}</label>
             }

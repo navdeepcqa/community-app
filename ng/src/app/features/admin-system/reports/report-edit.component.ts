@@ -28,11 +28,12 @@ export class ReportEditComponent implements OnInit {
 
   ngOnInit(): void {
     this.api.get(this.id, true).subscribe((data) => {
-      this.reportdetail = data;
-      data.reportParameters = data.reportParameters || [];
-      this.formData.useReport = data.useReport;
-      this.formData.reportType = data.reportType;
-      this.disableFields = data.coreReport == true;
+      const detail: Report = data ?? {};
+      this.reportdetail = detail;
+      detail.reportParameters = detail.reportParameters || [];
+      this.formData.useReport = detail.useReport;
+      this.formData.reportType = detail.reportType;
+      this.disableFields = detail.coreReport == true;
     });
   }
 

@@ -11,6 +11,7 @@ import { FORMAT_PIPES } from '../../shared/format/format.pipes';
 import { PaginationComponent } from '../../shared/pagination.component';
 import { DateFormatPipe, DotRemovePipe, PrettifyDataTableColumnPipe } from '../../shared/pipes';
 import { MaxLengthValidatorDirective } from '../../shared/max-length.directive';
+import { RegexPatternDirective } from '../../shared/regex-pattern.directive';
 
 /** Template building blocks of the Admin & System screens (template-driven forms, shared directives and pipes). */
 export const ADMIN_IMPORTS = [
@@ -39,4 +40,5 @@ export const ADMIN_IMPORTS = [
   PrettifyDataTableColumnPipe,
   ...FORMAT_PIPES,
   MaxLengthValidatorDirective,
+  RegexPatternDirective,
 ];

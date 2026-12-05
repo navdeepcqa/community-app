@@ -122,6 +122,7 @@ describe('shared/format reproduces the original AngularJS filter output (golden 
     expect(fmt.dateOrValue(new Date(2026, 2, 4))).toBe('04/03/2026');
     expect(fmt.dateOrValue('')).toBe('');
     expect(fmt.dateOrValue(undefined)).toBeUndefined();
+    expect(fmt.dateOrValue('10/diciembre/2026')).toBe('10/diciembre/2026');
     expect(fmt.date(new Date(2026, 2, 4), 'yyyy-MM-dd')).toBe('2026-03-04');
     expect(fmt.number(1234.5678, 2)).toBe('1,234.57');
     localStorage.removeItem('mifosX.dateformat');

@@ -48,7 +48,19 @@ describe('every S3 screen renders without errors on empty data', () => {
   // error goes to Angular's ErrorHandler. Here it is collected so it does not end the test run.
   const original = rxjsConfig.onUnhandledError;
   beforeEach(() => (rxjsConfig.onUnhandledError = () => undefined));
-  afterEach(() => (rxjsConfig.onUnhandledError = original));
+  // rxjs reports an unhandled subscriber error from a setTimeout(0): restore the handler only after that timer has run,
+  // otherwise the error of the last answered request escapes to vitest as an unhandled error.
+  afterEach(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    rxjsConfig.onUnhandledError = original;
+  });
+
+  // Load every lazy screen chunk up front (once, with a generous timeout). Importing them one by one inside the tests
+  // left dynamic imports in flight on slow CI runners, which vitest reports as EnvironmentTeardownError when the
+  // worker shuts down, and made the first tests hit the 5 s test timeout.
+  beforeAll(async () => {
+    await Promise.all(Object.values(S3_SCREENS).map((load) => load()));
+  }, 120_000);
 
   for (const [key, load] of Object.entries(S3_SCREENS)) {
     it(key, async () => {
@@ -62,7 +74,7 @@ describe('every S3 screen renders without errors on empty data', () => {
       expect(() => fixture.detectChanges()).not.toThrow();
       expect((fixture.nativeElement as HTMLElement).querySelector('.content-container, #systemUsers, form, h3, .row, div')).not.toBeNull();
       fixture.destroy();
-    });
+    }, 30_000);
   }
 });
 

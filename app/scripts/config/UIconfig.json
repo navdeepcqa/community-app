@@ -1,4 +1,5 @@
 {
+  "oauthClientSecret": "123",
   "enableUIDisplayConfiguration": true,
   "uiDisplayConfigurations": {
 	"loanAccount": {

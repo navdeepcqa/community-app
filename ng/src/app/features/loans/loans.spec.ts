@@ -47,6 +47,13 @@ describe('S6 registration', () => {
 });
 
 describe('every S6 screen renders without errors on empty data', () => {
+  // Load every lazy screen chunk up front (once, with a generous timeout). Importing them one by one inside the tests
+  // left dynamic imports in flight on slow CI runners, which vitest reports as EnvironmentTeardownError when the
+  // worker shuts down, and made the first tests hit the 5 s test timeout.
+  beforeAll(async () => {
+    await Promise.all(Object.values(S6_SCREENS).map((load) => load()));
+  }, 120_000);
+
   for (const [key, load] of Object.entries(S6_SCREENS)) {
     it(key, async () => {
       const http = setup();
@@ -55,7 +62,7 @@ describe('every S6 screen renders without errors on empty data', () => {
       expect(() => fixture.detectChanges()).not.toThrow();
       fixture.destroy();
       http.match(() => true);
-    });
+    }, 30_000);
   }
 });
 

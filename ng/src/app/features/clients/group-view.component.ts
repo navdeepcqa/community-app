@@ -563,7 +563,7 @@ const CLOSED_SAVING = ['savingsAccountStatusType.withdrawn.by.applicant', 'savin
               </div>
               <div class="tab-pane" [class.active]="active() === 1">
                 <br />
-                <form (submit)="$event.preventDefault()">
+                <form ngNativeValidate (submit)="$event.preventDefault()">
                   <div class="mb-3 row">
                     <div class="col-sm-8 col-md-8">
                       <textarea ng-model="formData.note" rows="1" class="form-control" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate" [(ngModel)]="note"></textarea>

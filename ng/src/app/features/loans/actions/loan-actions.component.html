@@ -324,7 +324,7 @@
         </div>
         <ng-container *ngIf="isEntityDatatables"><ng-container *ngFor="let datatable of datatables; let $index = index; let $first = first; let $last = last"><div mifosWzStep [wzTitle]="datatable?.registeredTableName" [attr.wz-title]="datatable?.registeredTableName" wzIgnoreForm>
             <div class="card-content">
-                <form>
+                <form ngNativeValidate>
                     <div [class.ng-hide]="!(submittedDatatables?.length>0)" uib-alert type="success" class="alert alert-success" role="alert"><button type="button" class="btn-close ng-hide"><span aria-hidden="true">&times;</span><span class="visually-hidden">Close</span></button><div>
                         <span *ngFor="let table of submittedDatatables; let $index = index; let $first = first; let $last = last"><i class="fa fa-check"></i>Entry in ` {{ table }} ` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br></span>
                     </div></div>

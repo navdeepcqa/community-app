@@ -42,7 +42,7 @@ export function recurrenceOf(days: { value: boolean }[]): string {
       </ul>
       <div class="card">
         <div class="content">
-          <form (ngSubmit)="submit()">
+          <form ngNativeValidate (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset class="row mx-0">
               <legend class="px-0">{{ 'label.heading.workingDays' | translate }}</legend>
@@ -150,7 +150,7 @@ export class WorkingDaysComponent implements OnInit {
             <h4>{{ 'label.heading.passwordPreferences' | translate }}</h4>
           </div>
           <br />
-          <form (ngSubmit)="submit()">
+          <form ngNativeValidate (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
               @for (data of dataOptions(); track data.id) {

@@ -1191,7 +1191,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
               <!-- Notes -->
               <div class="tab-pane" [class.active]="active() === tab.notes">
                 <br />
-                <form class="form">
+                <form ngNativeValidate class="form">
                   <div class="mb-3 row mx-0">
                     <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px col-auto px-0" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
                       [(ngModel)]="note"></textarea>
@@ -1226,7 +1226,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
 
               <!-- Credit report -->
               <div class="tab-pane" [class.active]="active() === tab.credit">
-                <form class="form">
+                <form ngNativeValidate class="form">
                   <div class="mb-3">
                     <label>{{ 'label.input.creditbureau' | translate }} <span class="required">*</span>: </label>
                     <select ng-model="creditBureauId" mifosNgOptions chosen="creditbureaus" [mifosChosen]="creditbureaus()" id="orgcreditbureau" [name]="'creditBureauId'" [(ngModel)]="creditBureauId" class="form-select">

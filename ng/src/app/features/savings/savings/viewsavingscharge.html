@@ -16,7 +16,7 @@
     </ng-template>
     <div class="card">
         <div class="content">
-        <form #form1="ngForm">
+        <form ngNativeValidate #form1="ngForm">
             <div class="float-end">
                 <div class="btn-group" [class.ng-hide]="!(showEditButtons)">
                     <a href="#/savingaccountcharge/{{ savingId }}/editsavingcharge/{{ chargeId }}" class="btn btn-primary" [mifosHasPermission]="'UPDATE_SAVINGSACCOUNTCHARGE'">

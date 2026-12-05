@@ -210,7 +210,7 @@
                 </li>
 
             </ul>
-            <form class="d-flex ms-auto px-3" #form1="ngForm" (ngSubmit)="search()">
+            <form ngNativeValidate class="d-flex ms-auto px-3" #form1="ngForm" (ngSubmit)="search()">
                 <div class="input-group float-start">
                     <input id="search" type="text" class="form-control form-control-sm unstyled" style="width:250px;" placeholder="{{ ('label.searchorpress') | translate }}" data-ng-model="search.query" [(ngModel)]="state.searchQuery" [ngModelOptions]="{ standalone: true }">
                     <div class="d-flex search-panel" uib-dropdown="">

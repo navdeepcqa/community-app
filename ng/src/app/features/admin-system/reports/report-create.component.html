@@ -108,7 +108,7 @@
                                 <label class="form-label col-sm-2"><h4>{{ 'label.heading.reportparameters' | translate }}</h4></label>
                             </td>
                             <td class="blockquoteresult width86">
-                                <!-- legacy nested <form> (dropped by the browser HTML parser, so it never existed on the baseline): form class="form-inline" --><ng-container>
+                                <!-- legacy nested <form ngNativeValidate> (dropped by the browser HTML parser, so it never existed on the baseline): form class="form-inline" --><ng-container>
                                     <select ng-model="allowedParameterId" [ngModel]="(allowedParameterId) ?? ''" [ngModelOptions]="{standalone: true}" class="form-select" (ngModelChange)="allowedParameterId = $event">
                                         <option value="">{{ 'label.selectallowedparameter' | translate }}</option>
                                         <option *ngFor="let allowedParameter of reportdetail?.allowedParameters; let $index = index; let $first = first; let $last = last" value="{{ allowedParameter?.id }}">{{ allowedParameter?.parameterName | translate }}

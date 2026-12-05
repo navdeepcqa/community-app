@@ -10,7 +10,7 @@
                 <h4>{{ 'label.anchor.editloancollateral' | translate }}</h4>
             </div>
             <br />
-            <form (ngSubmit)="submit()">
+            <form ngNativeValidate (ngSubmit)="submit()">
                 <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                 <fieldset>
                     <div class="row mb-3">

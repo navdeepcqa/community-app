@@ -80,7 +80,7 @@ function periodOptions(period: unknown): { every: string[]; label: string } | nu
       <mifos-api-validate />
       <div class="card">
         <div class="content">
-          <form (ngSubmit)="submit()">
+          <form ngNativeValidate (ngSubmit)="submit()">
             <div class="mb-3">
               <label class="form-label offset2"><h3>{{ 'label.heading.attachmeeting' | translate }}</h3></label>
               <table class="width40">
@@ -237,7 +237,7 @@ export class AttachMeetingComponent implements OnInit {
         <li class="active breadcrumb-item">{{ 'label.anchor.editmeeting' | translate }}</li>
       </ul>
       <mifos-api-validate />
-      <form (ngSubmit)="submit()" class="card card-body bg-light mb-4">
+      <form ngNativeValidate (ngSubmit)="submit()" class="card card-body bg-light mb-4">
         <fieldset>
           <legend>
             {{ 'label.heading.editmeeting' | translate }}
@@ -409,7 +409,7 @@ export class EditMeetingComponent implements OnInit {
       <mifos-api-validate />
       <div class="card">
         <div class="content">
-          <form (ngSubmit)="submit()">
+          <form ngNativeValidate (ngSubmit)="submit()">
             <div class="row mb-3">
               <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.existingmeetingdates' | translate }}</label>
               <div class="col-sm-3">
@@ -656,7 +656,7 @@ export class AttendanceComponent implements OnInit {
           } @else {
             <hr />
           }
-          <form (submit)="$event.preventDefault()">
+          <form ngNativeValidate (submit)="$event.preventDefault()">
             <mifos-api-validate />
             <fieldset>
               <div [class]="isGroup() ? 'paddedleft' : ''">
@@ -741,7 +741,7 @@ export class CloseGroupingComponent implements OnInit {
   preserveWhitespaces: true,
   imports: [...LEGACY_SELECT, NgOptionsUnknownDirective, FormsModule, TranslatePipe, ApiValidateComponent, HasPermissionDirective],
   template: `
-    <form (submit)="$event.preventDefault()">
+    <form ngNativeValidate (submit)="$event.preventDefault()">
       <mifos-api-validate />
       <div class="paddedleft">
         <h3>{{ 'label.heading.addrole' | translate }}</h3>
@@ -818,7 +818,7 @@ export class GroupAddRoleComponent implements OnInit {
       <mifos-api-validate />
       <div class="card">
         <div class="content">
-          <form (submit)="$event.preventDefault()">
+          <form ngNativeValidate (submit)="$event.preventDefault()">
             <legend>{{ 'label.heading.assignstaff' | translate }}</legend>
             <div class="row mb-3">
               <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.staff' | translate }}<span class="required">*</span></label>

@@ -303,7 +303,7 @@ export const ACTIONS: Record<string, ActionConfig> = {
             @for (datatable of datatables(); track $index; let di = $index, last = $last) {
               <div class="step" [class.current]="steps()[di + 1]?.selected" [class.done]="steps()[di + 1]?.completed" [class.ng-hide]="!steps()[di + 1]?.selected">
                 <div class="card-content">
-                  <form class="card form-horizontal well" (submit)="$event.preventDefault()">
+                  <form ngNativeValidate class="card form-horizontal well" (submit)="$event.preventDefault()">
                     <div [class.ng-hide]="!(submittedDatatables().length > 0)" class="alert alert-success" role="alert">
                       @for (table of submittedDatatables(); track $index) {
                         <span><i class="fa fa-check"></i>Entry in \` {{ table }} \` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br /></span>
@@ -606,7 +606,7 @@ export class ClientActionsComponent implements OnInit {
         <li class="active breadcrumb-item">{{ 'label.anchor.transferclient' | translate }}</li>
       </ul>
       <mifos-api-validate />
-      <form class="card card-body mb-4" (ngSubmit)="submit()">
+      <form ngNativeValidate class="card card-body mb-4" (ngSubmit)="submit()">
         <br />
         <fieldset>
           <div class="row mb-3">

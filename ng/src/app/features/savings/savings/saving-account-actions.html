@@ -173,7 +173,7 @@
         </div>
         <ng-container *ngFor="let datatable of datatables; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><div mifosWzStep wzTitle="{{ datatable?.registeredTableName }}" *ngIf="isEntityDatatables">
             <div class="card-content">
-                <form #form1="ngForm">
+                <form ngNativeValidate #form1="ngForm">
                     <div class="alert alert-success" role="alert" [class.ng-hide]="!(submittedDatatables?.length>0)"><button type="button" class="btn-close ng-hide"><span aria-hidden="true">&times;</span><span class="visually-hidden">Close</span></button><div>
                         <span *ngFor="let table of submittedDatatables; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><i class="fa fa-check"></i>Entry in ` {{ table }} ` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br></span>
                     </div></div>

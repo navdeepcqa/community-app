@@ -536,7 +536,7 @@ const ADDRESS_FIELDS = [
               <div class="step" [class.current]="steps()[di + 1]?.selected" [class.done]="steps()[di + 1]?.completed"
                 [class.ng-hide]="!steps()[di + 1]?.selected">
                 <div class="card-content">
-                  <form (ngSubmit)="submit()">
+                  <form ngNativeValidate (ngSubmit)="submit()">
                     <mifos-api-validate />
                     <fieldset>
                       <legend>{{ datatable.registeredTableName }}</legend>

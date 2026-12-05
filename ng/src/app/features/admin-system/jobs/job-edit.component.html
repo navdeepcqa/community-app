@@ -10,7 +10,7 @@
         <div class="content">
             <div class="toolbar"></div>
             <br />
-            <form (ngSubmit)="submit()">
+            <form ngNativeValidate (ngSubmit)="submit()">
                 <fieldset>
                     <div class="row mb-3">
                         <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.jobname' | translate }}</label>

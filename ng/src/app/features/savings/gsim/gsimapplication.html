@@ -276,7 +276,7 @@
                             </div>
                         </div>
                         <ng-container *ngFor="let datatable of datatables; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even"><div mifosWzStep *ngIf="datatable?.columnHeaderData" icon="fa fa-circle-o" title="{{ datatable?.registeredTableName }}">
-                            <form class="card card-body bg-light mb-4" #form1="ngForm" (ngSubmit)="submit()">
+                            <form ngNativeValidate class="card card-body bg-light mb-4" #form1="ngForm" (ngSubmit)="submit()">
                                 <mifos-api-validate />
                                 <fieldset>
                                     <h3><strong>{{ datatable?.registeredTableName }}</strong></h3>

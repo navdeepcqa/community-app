@@ -224,7 +224,7 @@ interface WizardStep {
             @for (datatable of datatables() ?? []; track $index; let di = $index) {
               <div class="step" id="dynamicSteps" [class.current]="steps()[di + 1]?.selected" [class.done]="steps()[di + 1]?.completed"
                 [class.ng-hide]="!steps()[di + 1]?.selected">
-                <form name="Datatables" (ngSubmit)="submit()">
+                <form ngNativeValidate name="Datatables" (ngSubmit)="submit()">
                   <fieldset>
                     <mifos-api-validate />
                     <hr />
@@ -484,7 +484,7 @@ export class GroupCreateComponent implements OnInit {
             <h4>{{ 'label.heading.associatenewmembers' | translate }}</h4>
           </div>
           <br />
-          <form name="managemembers" (submit)="$event.preventDefault()">
+          <form ngNativeValidate name="managemembers" (submit)="$event.preventDefault()">
             <fieldset class="row mx-0">
               <div class="row px-0">
                 <div class="col-md-7">
@@ -713,7 +713,7 @@ export class GroupMembersComponent implements OnInit {
                   </div>
                   <div [class.ng-hide]="managecode() != '2'">
                     <legend>{{ 'label.heading.activate.group' | translate }}</legend>
-                    <form class="card card-body mb-4" (submit)="$event.preventDefault()">
+                    <form ngNativeValidate class="card card-body mb-4" (submit)="$event.preventDefault()">
                       <div class="row mb-3">
                         <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
                         <div class="col-sm-3">
@@ -738,7 +738,7 @@ export class GroupMembersComponent implements OnInit {
                 @for (datatable of datatables(); track $index; let di = $index, last = $last) {
                   <div class="step" [class.current]="steps()[di + 1]?.selected" [class.done]="steps()[di + 1]?.completed" [class.ng-hide]="!steps()[di + 1]?.selected">
                     <div class="card-content">
-                      <form (submit)="$event.preventDefault()">
+                      <form ngNativeValidate (submit)="$event.preventDefault()">
                         <div [class.ng-hide]="!(submittedDatatables().length > 0)" class="alert alert-success" role="alert">
                           @for (table of submittedDatatables(); track $index) {
                             <span><i class="fa fa-check"></i>Entry in \` {{ table }} \` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br /></span>

@@ -49,3 +49,30 @@ test('the wizard step forms that gate Next (FD/RD Terms, Settings) are native-va
     }
   }
 });
+
+/**
+ * Parity audit (final): in the forms that stay natively validated, every control the original marked `required` still
+ * carries the attribute (add-collateral `value`, FD/RD terms, create-client collateral, product collateral, surveys, bulk client
+ * legal form). The edit-collateral `value` is intentionally NOT required: the original editloancollateral.html has none.
+ */
+test('native-validated forms keep the original required controls (and edit-collateral value stays optional)', () => {
+  const read = (f) => readFileSync(join(APP, 'features', f), 'utf8');
+  const control = (text, id) => text.match(new RegExp(`<(?:input|select|textarea)(?=[\\s>])[^>]*\\bid="${id}"[^>]*>`))?.[0];
+  const mustRequire = {
+    'loans/collateral/collateral-add.component.html': ['value'],
+    'savings/fixed-deposit/newapplication.html': ['depositAmount', 'depositPeriod'],
+    'savings/recurring-deposit/newapplication.html': ['mandatoryRecommendedDepositAmount', 'recurringFrequency'],
+    'products/collaterals/createcollateral.html': ['name', 'quality', 'unitType', 'basePrice', 'pctToBase'],
+    'reports/surveys/createsurvey.html': ['key', 'name', 'countrycode', 'text'],
+    'organization/bulkimport/bulk-import.component.ts': ['legalForm'],
+  };
+  for (const [file, ids] of Object.entries(mustRequire)) {
+    const text = read(file);
+    for (const id of ids) {
+      const tag = control(text, id);
+      assert.ok(tag, `${file} #${id}`);
+      assert.match(tag, /\brequired\b/, `${file} #${id} lost required`);
+    }
+  }
+  assert.doesNotMatch(control(read('loans/collateral/collateral-edit.component.html'), 'value'), /\brequired\b/);
+});

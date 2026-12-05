@@ -1,9 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { switchMap } from 'rxjs';
 import { ApiService } from './api.service';
 import { AppEvents } from './app-events.service';
 import { LocalStorageService } from './local-storage.service';
 import { SECURITY, SessionService } from './session.service';
+import { UiConfigService } from './ui-config.service';
+
+/** Default OAuth client secret, as in the original app. Override with `oauthClientSecret` in scripts/config/UIconfig.json. */
+export const DEFAULT_OAUTH_CLIENT_SECRET = '123';
 
 export interface Credentials {
   username?: string;
@@ -33,20 +38,26 @@ export class AuthService {
   private readonly events = inject(AppEvents);
   private readonly session = inject(SessionService);
   private readonly storage = inject(LocalStorageService);
+  private readonly uiConfig = inject(UiConfigService);
   private userData: Record<string, unknown> | null = null;
   private rememberMeRequest = false;
 
   authenticate(credentials: Credentials): void {
     this.events.emit('UserAuthenticationStartEvent');
     if (SECURITY === 'oauth') {
-      this.api
-        .post<Record<string, unknown>>('../oauth/token', null, {
-          username: credentials.username,
-          password: credentials.password,
-          client_id: 'community-app',
-          grant_type: 'password',
-          client_secret: '123',
-        })
+      this.uiConfig
+        .load()
+        .pipe(
+          switchMap((config) =>
+            this.api.post<Record<string, unknown>>('../oauth/token', null, {
+              username: credentials.username,
+              password: credentials.password,
+              client_id: 'community-app',
+              grant_type: 'password',
+              client_secret: config?.oauthClientSecret || DEFAULT_OAUTH_CLIENT_SECRET,
+            }),
+          ),
+        )
         .subscribe({
           next: (token) => {
             this.storage.set('tokendetails', token);

@@ -36,3 +36,17 @@
   .navbar .navbar-header { display: flex; align-items: center; flex: 1 1 auto; }
   .navbar .navbar-toggler { order: 2; margin-left: auto; }
 }
+// Bar width 768-1099px: the single-row Bootstrap 5 flex navbar cannot hold logo + four menus + the 250px search box
+// (about 1090px), so the squeezed .navbar-header collapsed to the hamburger's width (the logo dropped below it) and the
+// menu list wrapped into two rows. Like the BS3 bar it replaces: logo, menus and user menu on row 1, search on row 2.
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .navbar > .container-fluid { flex-wrap: wrap; align-items: flex-start; }
+  .navbar .navbar-header { display: flex; align-items: flex-start; flex: 0 0 auto; }
+  .navbar #bs-example-navbar-collapse-1 { flex: 1 1 0; min-width: 0; flex-wrap: wrap; }
+  .navbar #main-menu-left { flex-wrap: nowrap; }
+  .navbar #main-menu-right { margin-left: auto; flex-wrap: nowrap; }
+  .navbar #bs-example-navbar-collapse-1 > form {
+    order: 7; flex: 0 0 100%; justify-content: flex-end; margin-left: 0; padding-top: 8px; padding-bottom: 8px;
+    .input-group { width: auto; }
+  }
+}

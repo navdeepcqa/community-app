@@ -12,6 +12,8 @@ export interface UiDisplaySection {
 /** scripts/config/UIconfig.json: white-label options and per-screen field rules. */
 export interface UiConfig {
   enableUIDisplayConfiguration?: boolean;
+  /** OAuth client secret used by the OAuth sign-in (SECURITY === 'oauth'); default '123' when absent. */
+  oauthClientSecret?: string;
   uiDisplayConfigurations?: {
     whiteLabel?: { loginPage?: { hideCommunityDetails?: boolean; releaseDetails?: boolean; companyName?: string } };
     loanAccount?: UiDisplaySection;

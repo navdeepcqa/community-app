@@ -20,5 +20,6 @@ RUN npx ng build --configuration production \
 FROM nginx:1.27-alpine
 COPY --from=build /usr/src/app/dist/mifos-ng/browser /usr/share/nginx/html
 COPY ng/nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY ng/nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

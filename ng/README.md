@@ -33,6 +33,15 @@ CI (`.github/workflows/ci.yml`, Node 22): `npm ci`, `npm run build`, `npm test`,
 S11 removed the legacy AngularJS templates (`app/views`, 357 files, 4.3 MB of build output): no screen requests them
 any more (every template is compiled into the bundles). Production output is now ~18.9 MB / 460 files (was 23.3 MB / 816).
 
+## Runtime configuration
+
+`scripts/config/UIconfig.json` is read at start-up (it is a plain static file, so edit it in the deployed container or mount your own).
+- `oauthClientSecret`: the OAuth client secret sent by the OAuth sign-in (only used when `SECURITY` is `oauth`; the default build uses basic auth). Default `"123"`, identical to the previous hard-coded value. The file is served to every browser, so this is configuration, not secrecy: use a public OAuth client or proxy the token call if the secret must stay private.
+
+## Security headers
+
+`ng/nginx/default.conf` (shipped in the image) sends CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy and HSTS on every response, from `ng/nginx/security-headers.conf`.
+
 ## Layout
 
 | Path | What |

@@ -420,7 +420,7 @@ const TAB = { general: 0, address: 1, family: 2, identities: 3, documents: 4, no
             <div class="tab-content">
               <!-- General -->
               <div class="tab-pane row mx-0" [class.active]="active() === tab.general">
-                <div class="col-md-11 col-sm-11 btn-group row float-end">
+                <div class="col-md-11 col-sm-11 btn-group row float-end client-actions">
                   @for (button of singleButtons(); track $index) {
                     <a [attr.href]="button.href + '/' + client().id + '/' + (button.subhref ?? '')" class="btn btn-primary btn-offset col-auto"
                       [mifosHasPermission]="button.taskPermissionName"><i class="{{ button.icon }} icon-white"></i>{{ button.name | translate }}</a>

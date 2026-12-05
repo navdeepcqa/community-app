@@ -5,7 +5,7 @@
                 <h4>{{ 'label.heading.viewdatatableentry' | translate }}</h4>
             </div>
             <br />
-            <form (ngSubmit)="submit()">
+            <form ngNativeValidate (ngSubmit)="submit()">
                 <div [class.ng-hide]="!(isViewMode)">
                     <div class="row">
                         <div class="offset-md-6 col-md-6">

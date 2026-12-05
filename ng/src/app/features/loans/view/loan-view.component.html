@@ -863,7 +863,7 @@
                     <ng-template mifosUibTab [heading]="'label.heading.notes' | translate" [permission]="'READ_LOANNOTE'">
                         <br />
 
-                        <form class="px-0">
+                        <form ngNativeValidate class="px-0">
                             <div class="mb-3 row mx-0">
                                 <div class="col-sm-12 col-md-12 row mx-0">
                                     <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px col-auto px-0" id="textarea" placeholder="{{ 'label.input.enternote' | translate }}" [ngModel]="formData?.note" (ngModelChange)="formData.note = $event" [ngModelOptions]="{standalone: true}" style="min-width: 1050px; max-width: 1050px; "></textarea>

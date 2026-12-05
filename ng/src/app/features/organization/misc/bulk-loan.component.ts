@@ -36,7 +36,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
             <h4>{{ 'label.heading.bulkloanreassignment' | translate }}</h4>
           </div>
           <br />
-          <form (ngSubmit)="submit()">
+          <form ngNativeValidate (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
               <div class="row mb-3">

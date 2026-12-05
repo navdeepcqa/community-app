@@ -123,7 +123,7 @@
                                         <td>{{ reportParameter?.allowedParameterName }}</td>
                                     </tr>
                                 </tbody></table>
-                                <!-- legacy nested <form> (dropped by the browser HTML parser, so it never existed on the baseline): form class="form-inline" [class.ng-hide]="reportdetail?.coreReport" --><ng-container>
+                                <!-- legacy nested <form ngNativeValidate> (dropped by the browser HTML parser, so it never existed on the baseline): form class="form-inline" [class.ng-hide]="reportdetail?.coreReport" --><ng-container>
                                     <select ng-model="allowedParameterId" class="form-select" [ngModel]="(allowedParameterId) ?? ''" [ngModelOptions]="{standalone: true}" (ngModelChange)="allowedParameterId = $event">
                                         <option value="">{{ 'label.selectallowedparameter' | translate }}</option>
                                         <option *ngFor="let allowedParameter of reportdetail?.allowedParameters; let $index = index; let $first = first; let $last = last" value="{{ allowedParameter?.id }}">{{ allowedParameter?.parameterName | translate }}

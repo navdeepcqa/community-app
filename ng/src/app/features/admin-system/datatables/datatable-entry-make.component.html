@@ -10,7 +10,7 @@
             </div>
             <br />
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
-           <form (ngSubmit)="submit()">
+           <form ngNativeValidate (ngSubmit)="submit()">
 
                <fieldset>
                    <h3>{{ 'label.heading.datatablename' | translate }}-<strong>{{ tableName }}</strong></h3>

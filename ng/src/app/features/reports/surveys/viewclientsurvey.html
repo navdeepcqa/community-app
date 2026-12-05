@@ -12,7 +12,7 @@
             <br>
             <div class="row">
                 <div class="col-sm-10">
-                    <form name="filtersurveys" class="row mx-0" #filtersurveys="ngForm">
+                    <form ngNativeValidate name="filtersurveys" class="row mx-0" #filtersurveys="ngForm">
                         <div class="col-md-6">
                                 <div class="input-group">
                                     <input type="text" placeholder="{{ ('label.input.searchsurveys') | translate }}" class="form-control unstyled" data-ng-model="searchText" [(ngModel)]="searchText" [ngModelOptions]="{ standalone: true }" />

@@ -319,7 +319,7 @@ const eq = (a: unknown, b: unknown): boolean => a == b;
                 </div>
               </div>
               <div class="tab-pane" [class.active]="active() === 1">
-                <form (submit)="$event.preventDefault()">
+                <form ngNativeValidate (submit)="$event.preventDefault()">
                   <div class="mb-3">
                     <div class="row mx-0">
                       <textarea ng-model="formData.note" rows="1" class="form-control marginbottom0px col-auto px-0" id="textarea" name="note" [attr.placeholder]="'label.input.enternote' | translate"
@@ -833,7 +833,7 @@ export class CenterCreateComponent implements OnInit {
               </form>
             }
             @if (managecode() == '1') {
-              <form (submit)="$event.preventDefault()">
+              <form ngNativeValidate (submit)="$event.preventDefault()">
                 <div class="row mb-3">
                   <label class="col-form-label text-sm-end col-sm-2">{{ 'label.input.enteractivationdate' | translate }}<span class="required">*</span></label>
                   <div class="col-sm-3">
@@ -940,7 +940,7 @@ export class CenterEditComponent implements OnInit {
       </ng-template>
       <div class="card">
         <div class="content">
-          <form name="managegroupmembers" (submit)="$event.preventDefault()">
+          <form ngNativeValidate name="managegroupmembers" (submit)="$event.preventDefault()">
             <fieldset class="row mx-0">
               <div class="row px-0">
                 <div class="col-md-7">

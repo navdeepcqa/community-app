@@ -163,7 +163,7 @@
             </form>
         </div>
         <div mifosWzStep [wzTitle]="'label.heading.terms' | translate" [attr.wz-title]="'label.heading.terms' | translate" [wzDisabled]="disabled">
-            <form name="Terms" (ngSubmit)="wz.checkValid(Terms)" class="form-inline" #Terms="ngForm">
+            <form ngNativeValidate name="Terms" (ngSubmit)="wz.checkValid(Terms)" class="form-inline" #Terms="ngForm">
                 <fieldset>
                     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                     <!--<h3>{{ 'label.heading.terms' | translate }}</h3>-->
@@ -572,7 +572,7 @@
             </form>
         </div>
         <div mifosWzStep [wzTitle]="'label.heading.charges' | translate" [attr.wz-title]="'label.heading.charges' | translate" [wzDisabled]="disabled">
-            <form name="Charges" (ngSubmit)="wz.checkValid(Charges)" #Charges="ngForm">
+            <form ngNativeValidate name="Charges" (ngSubmit)="wz.checkValid(Charges)" #Charges="ngForm">
                 <fieldset>
                     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                     <!--<h3>{{ 'label.heading.charges' | translate }}</h3>-->
@@ -765,7 +765,7 @@
             </form>
         </div>
         <ng-container *ngFor="let datatable of datatables; let $index = index; let $first = first; let $last = last"><div mifosWzStep [wzTitle]="datatable?.registeredTableName" [attr.wz-title]="datatable?.registeredTableName" [wzDisabled]="disabled" icon="fa fa-circle-o">
-            <form name="Datatables" (ngSubmit)="submit()" #Datatables="ngForm">
+            <form ngNativeValidate name="Datatables" (ngSubmit)="submit()" #Datatables="ngForm">
                 <fieldset>
                     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                     <!--<h3><strong>{{ datatable?.registeredTableName }}</strong></h3>-->
@@ -824,7 +824,7 @@
             </form>
         </div></ng-container>
         <ng-container *ngIf="!disabled"><div mifosWzStep wzTitle="Review" wz-title="Review" wzIgnoreForm>
-            <form name="review" #review="ngForm">
+            <form ngNativeValidate name="review" #review="ngForm">
                 <fieldset>
                     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
                     <!--<h3>Review</h3>-->

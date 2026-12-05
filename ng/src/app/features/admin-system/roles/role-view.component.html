@@ -48,7 +48,7 @@
         </div>
     </ng-template>
     <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
-    <form name="editroleform" class="card card-body mb-4" (ngSubmit)="submit()" #editroleform="ngForm">
+    <form ngNativeValidate name="editroleform" class="card card-body mb-4" (ngSubmit)="submit()" #editroleform="ngForm">
         <div>
             <table width="100%">
                 <tbody><tr>

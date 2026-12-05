@@ -314,7 +314,7 @@
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ datatable?.registeredTableName }}" [wzDisabled]="disabled" *ngFor="let datatable of datatables; let $index = index; let $first = first; let $last = last; let $odd = odd; let $even = even" icon="fa fa-circle-o" id="dynamicSteps">
-            <form name="Datatables" #Datatables="ngForm" (ngSubmit)="submit()">
+            <form ngNativeValidate name="Datatables" #Datatables="ngForm" (ngSubmit)="submit()">
                 <fieldset>
                     <mifos-api-validate />
                     <!--<h3><strong>{{datatable.registeredTableName}}</strong></h3>-->
@@ -373,7 +373,7 @@
             </form>
         </div>
         <div mifosWzStep wzTitle="Review" *ngIf="!disabled">
-            <form name="Preview" #Preview="ngForm">
+            <form ngNativeValidate name="Preview" #Preview="ngForm">
                 <fieldset>
                     <mifos-api-validate />
                     <!--<h3>Review</h3>-->

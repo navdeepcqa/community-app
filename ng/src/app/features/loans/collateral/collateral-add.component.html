@@ -9,7 +9,7 @@
             <h4>{{ 'label.heading.addloancollateral' | translate }}</h4>
         </div>
         <br />
-        <form name="addloancollateralform" (ngSubmit)="submit()" #addloancollateralform="ngForm">
+        <form ngNativeValidate name="addloancollateralform" (ngSubmit)="submit()" #addloancollateralform="ngForm">
             <mifos-api-validate [details]="errorDetails"></mifos-api-validate>
             <fieldset>
                 <div class="row mb-3">

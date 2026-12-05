@@ -79,14 +79,14 @@ export class BulkImportHomeComponent {
         <div class="card-body">
           <div class="mb-3 row mx-0">
             @if (c.offices === 'none') {
-              <form [attr.name]="c.formName" class="form-inline px-0" role="form">
+              <form ngNativeValidate [attr.name]="c.formName" class="form-inline px-0" role="form">
                 <a target="_blank" class="btn btn-primary" [attr.href]="downloadHref()" [mifosHasPermission]="c.downloadPermission"
                   ><i class="fa fa-cloud-download"></i>{{ 'label.button.download' | translate }}</a
                 >
               </form>
             } @else if (c.clients) {
               <div class="col-md-12">
-                <form [attr.name]="c.formName" role="form">
+                <form ngNativeValidate [attr.name]="c.formName" role="form">
                   <div class="row mb-3">
                     <label class="col-1" style="margin-top: 9px;" for="officeId">{{ 'label.input.office' | translate }}</label>
                     <div class="col-2">
@@ -123,7 +123,7 @@ export class BulkImportHomeComponent {
                 </form>
               </div>
             } @else {
-              <form [attr.name]="c.formName" role="form" class="px-0">
+              <form ngNativeValidate [attr.name]="c.formName" role="form" class="px-0">
                 <div class="mb-3 row mx-0">
                   <label class="form-label col-sm-2" for="officeId">
                     {{ c.officeLabel! | translate }}
@@ -165,7 +165,7 @@ export class BulkImportHomeComponent {
         </div>
         <div class="card-body">
           <div class="mb-3">
-            <form class="form-inline row mx-0" role="form">
+            <form ngNativeValidate class="form-inline row mx-0" role="form">
               <label class="form-label col-sm-2" for="file">{{ 'label.input.selectexcelfile' | translate }}<span class="required">*</span></label>
               <div class="col-sm-2">
                 <input type="file" id="file" accept=".xls,.xlsx" class="form-control btn btn-outline-secondary" (change)="onFileSelect($event)" />

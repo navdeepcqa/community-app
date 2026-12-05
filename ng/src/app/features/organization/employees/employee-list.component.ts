@@ -57,7 +57,7 @@ import { LEGACY_SELECT } from '../../../shared/legacy-select';
             <div class="row">
               <div class="float-end row mx-0 px-0 ms-auto">
                 <div class="col-md-12">
-                  <form>
+                  <form ngNativeValidate>
                     <input
                       type="radio"
                       id="radio_active"

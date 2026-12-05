@@ -57,7 +57,7 @@
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.terms') | translate }}" [wzDisabled]="disabled">
-            <form name="Terms" class="form-inline" #Terms="ngForm" (ngSubmit)="goNext(Terms)">
+            <form ngNativeValidate name="Terms" class="form-inline" #Terms="ngForm" (ngSubmit)="goNext(Terms)">
                 <fieldset>
                     <mifos-api-validate />
                     <hr [class.ng-hide]="!(formData?.productId)" />
@@ -152,7 +152,7 @@
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.settings') | translate }}" [wzDisabled]="disabled">
-            <form name="Settings" class="form-inline" #Settings="ngForm" (ngSubmit)="goNext(Settings)">
+            <form ngNativeValidate name="Settings" class="form-inline" #Settings="ngForm" (ngSubmit)="goNext(Settings)">
                 <fieldset>
                     <mifos-api-validate />
                     <hr>
@@ -254,7 +254,7 @@
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.interestchart') | translate }}" [wzDisabled]="disabled">
-            <form name="InterestChart" #InterestChart="ngForm" (ngSubmit)="goNext(InterestChart)">
+            <form ngNativeValidate name="InterestChart" #InterestChart="ngForm" (ngSubmit)="goNext(InterestChart)">
                 <fieldset>
                     <mifos-api-validate />
                     <hr>
@@ -303,7 +303,7 @@
             </form>
         </div>
         <div mifosWzStep wzTitle="{{ ('label.heading.charges') | translate }}" [wzDisabled]="disabled">
-            <form name="Charges" #Charges="ngForm" (ngSubmit)="goNext(Charges)">
+            <form ngNativeValidate name="Charges" #Charges="ngForm" (ngSubmit)="goNext(Charges)">
                 <fieldset class="row mx-0">
                     <mifos-api-validate class="col-auto px-0" />
                     <div class="col-sm-3">

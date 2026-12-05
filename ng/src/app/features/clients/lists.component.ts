@@ -197,7 +197,7 @@ const IMPORTS = [FormsModule, TranslatePipe, NgbTooltip, HasPermissionDirective,
           <div class="row">
             <div class="col-sm-8">
               
-  <form (submit)="list.search($event)">
+  <form ngNativeValidate (submit)="list.search($event)">
     <div class="row mb-3">
       <div class="col-md-4">
         <input ng-model="filterText" [ngModel]="list.filterText()" (ngModelChange)="list.filterText.set($event)" [name]="'filterText'" (keyup)="list.onFilter()" type="text"
@@ -325,7 +325,7 @@ export class ClientListComponent implements OnInit {
           <div class="row">
             <div class="col-sm-10">
               
-  <form (submit)="list.search($event)">
+  <form ngNativeValidate (submit)="list.search($event)">
     <div class="row mb-3">
       <div class="col-md-4">
         <input ng-model="filterText" [ngModel]="list.filterText()" (ngModelChange)="list.filterText.set($event)" [name]="'filterText'" (keyup)="list.onFilter()" type="text"
@@ -419,7 +419,7 @@ export class GroupListComponent implements OnInit {
           <div class="row">
             <div class="col-sm-8">
               
-  <form (submit)="list.search($event)">
+  <form ngNativeValidate (submit)="list.search($event)">
     <div class="row mb-3">
       <div class="col-md-4">
         <input ng-model="filterText" [ngModel]="list.filterText()" (ngModelChange)="list.filterText.set($event)" [name]="'filterText'" (keyup)="list.onFilter()" type="text"

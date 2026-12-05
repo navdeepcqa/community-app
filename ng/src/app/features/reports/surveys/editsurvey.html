@@ -5,7 +5,7 @@
         <li class="breadcrumb-item"><a href="#/viewsurvey/{{ id() }}">{{ ('label.heading.survey') | translate }}</a></li>
         <li class="active breadcrumb-item">{{ ('label.heading.editsurvey') | translate }}</li>
     </ul>   
-    <form name="createsurveyform" #createsurveyform="ngForm">     
+    <form ngNativeValidate name="createsurveyform" #createsurveyform="ngForm">     
         <div class="card">
             <div class="card-content">
                 <div novalidate="" class="card card-body mb-4">

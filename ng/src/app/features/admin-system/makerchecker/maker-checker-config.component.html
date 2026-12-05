@@ -1,4 +1,4 @@
-<form class="content-container" (ngSubmit)="submit()">
+<form ngNativeValidate class="content-container" (ngSubmit)="submit()">
     <div [class.ng-hide]="isDisabled">
         <ul class="breadcrumb">
             <li class="breadcrumb-item"><a href="#/system">{{ 'label.anchor.system' | translate }}</a></li>

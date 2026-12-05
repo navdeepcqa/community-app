@@ -466,7 +466,7 @@ export class ClientSurveyComponent implements OnInit {
             <h4>{{ (isEdit() ? 'label.heading.editcollateral' : 'label.heading.createcollateral') | translate }}</h4>
           </div>
           <br />
-          <form #f="ngForm" (ngSubmit)="submit()">
+          <form ngNativeValidate #f="ngForm" (ngSubmit)="submit()">
             <mifos-api-validate />
             <fieldset>
               @if (!isEdit()) {

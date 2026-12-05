@@ -1,5 +1,5 @@
 <div class="content-container">
-    <form class="card card-body mb-4" #form1="ngForm" (ngSubmit)="submit()">
+    <form ngNativeValidate class="card card-body mb-4" #form1="ngForm" (ngSubmit)="submit()">
         <mifos-api-validate />
         <div class="">
             <h3>{{ ('label.heading.editproductmix') | translate }}</h3>

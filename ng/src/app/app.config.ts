@@ -30,6 +30,7 @@ import { featureProviders } from './features/feature-providers';
 import { prefetchScreens, useRootFeatureInjector } from './lazy-route.component';
 import { initTrailingSlashParity } from './core/trailing-slash';
 import { installAnchorClickParity } from './core/anchor-click';
+import { installDialogLabels } from './core/dialog-label';
 
 /**
  * NotificationResponseHeaderProvider.js as an Angular interceptor: every API response except the notification
@@ -118,5 +119,8 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(startApp),
     provideAppInitializer(initTrailingSlashParity),
     provideAppInitializer(() => installAnchorClickParity()),
+    provideAppInitializer(() => {
+      installDialogLabels();
+    }),
   ],
 };

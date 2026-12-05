@@ -125,6 +125,7 @@ export class ModalService {
     const windowEl = document.createElement('div');
     windowEl.className = 'modal fade show';
     windowEl.setAttribute('role', 'dialog');
+    windowEl.setAttribute('aria-modal', 'true');
     windowEl.setAttribute('tabindex', '-1');
     windowEl.style.zIndex = '1050';
     windowEl.style.display = 'block';

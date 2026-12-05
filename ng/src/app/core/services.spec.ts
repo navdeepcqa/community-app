@@ -85,6 +85,11 @@ describe('NavigationService', () => {
     expect(spy).toHaveBeenLastCalledWith('/');
   });
 
+  it('go keeps parentheses in a path (report names like "X(Pentaho)")', () => {
+    TestBed.inject(NavigationService).go('/run_report/Client Listing(Pentaho)?type=Pentaho');
+    expect(spy).toHaveBeenLastCalledWith('/run_report/Client Listing%28Pentaho%29?type=Pentaho');
+  });
+
   it('search() and currentPath() read the hash address', () => {
     const nav = TestBed.inject(NavigationService);
     const before = window.location.hash;

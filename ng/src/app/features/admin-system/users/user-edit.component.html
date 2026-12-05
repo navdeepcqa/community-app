@@ -97,7 +97,7 @@
                     <button type="button" class="btn btn-primary" (click)="roles.removeRole(); null"><i class="fa fa-angle-double-left"></i></button>
                 </div>
                 <div class="col-sm-3 col-md-3 row mx-0">
-                  <label class="col-form-label text-sm-end col-sm-9">{{ 'label.input.selectedroles' | translate }}<span + class="required">*</span></label>
+                  <label class="col-form-label text-sm-end col-sm-9">{{ 'label.input.selectedroles' | translate }}<span class="required">*</span></label>
                     <select ng-model="selected" id="roles" [(ngModel)]="roles.selected" name="role" class="form-select multiselectmin col-auto px-0" multiple>
                         <option *ngFor="let availablerole of roles.selectedRoles; let $index = index; let $first = first; let $last = last" value="{{ availablerole?.id }}">
                             {{ availablerole?.name }}

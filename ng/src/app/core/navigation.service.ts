@@ -32,6 +32,8 @@ export class NavigationService {
     if (p.length > 1 && p.endsWith('/')) {
       p = p.slice(0, -1);
     }
+    // `(` and `)` are plain characters in a path (e.g. report names); the router would read them as an auxiliary outlet.
+    p = p.replace(/\(/g, '%28').replace(/\)/g, '%29');
     void this.router.navigateByUrl(p + query);
   }
 

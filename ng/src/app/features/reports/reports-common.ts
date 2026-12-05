@@ -60,6 +60,9 @@ export class ReportsNavigation {
   /** `$location.path(path)` (optionally `.search(query)`): one navigation to `#/path?query`. */
   go(path: string, query?: Record<string, unknown>): void {
     let url = path.startsWith('/') ? path : '/' + path;
+    // Report names such as "Active Loans - Summary(Pentaho)" contain parentheses; Angular's URL parser reads `(…)` as an
+    // auxiliary outlet and would drop it, so the wrong report ran. `$location.path()` kept them as plain characters.
+    url = url.replace(/\(/g, '%28').replace(/\)/g, '%29');
     if (query) {
       const qs = Object.entries(query)
         .filter(([, v]) => v !== null && v !== undefined)

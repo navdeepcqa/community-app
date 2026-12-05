@@ -36,6 +36,11 @@ export class FormatService {
       return value;
     }
     const d = value instanceof Date ? value : new Date(value as unknown as string);
+    // A typed text JavaScript cannot parse (e.g. "10/diciembre/2026") went to the server unchanged in the original
+    // (`dateFilter(text, df)` returns text it cannot parse); it must not become null.
+    if (!(value instanceof Date) && isNaN(d.getTime())) {
+      return value;
+    }
     return formatDate(d, format) as string;
   }
 

@@ -1,11 +1,13 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
+import { vi } from 'vitest';
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { AdHocQueryApi } from './adhocquery/adhocquery.api';
 import { CollectionApi, CollectionSheet, depositTypeCode, loanTotalDue, numberOrZero } from './collection/collection.api';
 import { productiveTotals } from './collection/productivecollectionsheet.component';
-import { legacyCompare, legacyParams } from './reports-common';
+import { ReportsNavigation, legacyCompare, legacyParams } from './reports-common';
 import { ReportsApi } from './reports/reports.api';
 import { invalidDate, paramFromRow } from './reports/run-reports.component';
 import { uniqueReports } from './reports/view-reports.component';
@@ -176,5 +178,16 @@ describe('S11 reports logic', () => {
     const html = xbrlTableHtml(xml);
     expect(html).toContain('<td>Assets</td><td>Dim</td>');
     expect(html).toContain('id="Assets|c1" value="12"');
+  });
+});
+
+describe('ReportsNavigation: report names with parentheses', () => {
+  it('keeps "(Pentaho)" in the address instead of reading it as an auxiliary outlet', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    TestBed.inject(ReportsNavigation).go('/run_report/Active Loans - Summary(Pentaho)', { reportId: 5, type: 'Pentaho' });
+    expect(spy).toHaveBeenCalledWith('/run_report/Active Loans - Summary%28Pentaho%29?reportId=5&type=Pentaho');
+    const parsed = TestBed.inject(Router).parseUrl('/run_report/Active Loans - Summary%28Pentaho%29');
+    expect(parsed.root.children['primary'].segments[1].path).toBe('Active Loans - Summary(Pentaho)');
   });
 });

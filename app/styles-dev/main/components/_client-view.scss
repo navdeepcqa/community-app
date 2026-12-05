@@ -1,0 +1,10 @@
+/* @import this file */
+
+// Client view only (S11 BS5 parity, seen at 768px width):
+// - the header details (`small` inside h3) were 0.85em in BS5 against 65% in BS3, so the line wrapped and was clipped by
+//   the tab strip below it;
+// - BS5's `.btn-group > .btn { flex: 1 1 auto }` beats `.col-auto`, so the buttons on a wrapped second row stretched and
+//   overlapped; they keep their natural width like the BS3 floated buttons.
+.client-title small { font-size: 65%; }
+.client-actions > .btn,
+.client-actions > .btn-group { flex: 0 0 auto; }

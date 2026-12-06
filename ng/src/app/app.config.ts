@@ -2,6 +2,7 @@ import {
   ApplicationConfig,
   EnvironmentInjector,
   inject,
+  NgZone,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
@@ -119,8 +120,10 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(startApp),
     provideAppInitializer(initTrailingSlashParity),
     provideAppInitializer(() => installAnchorClickParity()),
+    // Outside the Angular zone: zone.js patches MutationObserver, so a callback inside the zone runs change detection after
+    // every DOM mutation, and change detection mutates the DOM again (infinite loop while typing in a date field).
     provideAppInitializer(() => {
-      installDialogLabels();
+      inject(NgZone).runOutsideAngular(() => installDialogLabels());
     }),
   ],
 };

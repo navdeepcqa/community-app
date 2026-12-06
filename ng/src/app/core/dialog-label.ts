@@ -7,6 +7,9 @@
  * Title: `.modal-title`, else a heading in `.modal-header`, else the first heading of the dialog, else the text of
  * `.modal-header`, else the header's image (its alt). A title without an id gets one. Dialogs whose content shows the title late (translations, data) are
  * labelled as soon as it appears; the attribute is also put back if ng-bootstrap's own host binding removes it.
+ *
+ * Must be installed outside the Angular zone (see app.config.ts): zone.js patches MutationObserver, and a callback running
+ * inside the zone triggers change detection after each DOM mutation, which mutates the DOM again.
  */
 export const DIALOG_SELECTOR = 'ngb-modal-window, .modal[role="dialog"]'; // ng-bootstrap windows and shared/ui-bootstrap ModalService windows
 const HEADINGS = 'h1,h2,h3,h4,h5,h6';

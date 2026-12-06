@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, NgZone, TemplateRef, ViewChild, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { findDialogTitle, installDialogLabels, labelDialog } from './dialog-label';
@@ -125,6 +125,31 @@ describe('ModalService dialogs (Change Password, tasks)', () => {
     } finally {
       stop();
       ref.dismiss();
+    }
+  });
+});
+
+describe('dialog labels never feed change detection', () => {
+  it('installed outside the Angular zone, DOM mutations do not trigger change detection (typing hang regression)', async () => {
+    const zone = TestBed.inject(NgZone);
+    let ticks = 0;
+    const sub = zone.onMicrotaskEmpty.subscribe(() => ticks++);
+    const stop = zone.runOutsideAngular(() => installDialogLabels(document));
+    try {
+      await tick();
+      ticks = 0;
+      const div = document.createElement('div');
+      document.body.appendChild(div);
+      for (let i = 0; i < 5; i++) {
+        div.textContent = 'x' + i;
+        await tick();
+      }
+      div.remove();
+      await tick();
+      expect(ticks).toBe(0);
+    } finally {
+      stop();
+      sub.unsubscribe();
     }
   });
 });
